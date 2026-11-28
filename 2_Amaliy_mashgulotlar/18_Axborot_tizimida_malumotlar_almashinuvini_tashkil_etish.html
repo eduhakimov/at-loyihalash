@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18-amaliy mashg‘ulot. Axborot tizimida ma’lumotlar almashinuvini tashkil etish — Axborot tizimlarini loyihalash</title>
+<meta name="description" content="Axborot tizimi hech qachon yolg‘iz yashamaydi: Uzum to‘lov tizimi, logistika va SMS-shlyuz bilan, klinika — SMS va davlat servislari bilan, universitet — bank bilan ma’lumot almashadi. Bugun almashinuvni loyihalaysiz: integratsiya usulini tanlash, REST API shartnomasi, JSON validatsiyasi, format o‘z">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
+<meta name="theme-color" content="#0B1B33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('atl26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Arxitektor chizmasi — ko‘k blueprint» mavzusi */
+:root{--accent:#7DD3FC;--accent-2:#FDE68A;--accent-rgb:125,211,252;--bg:#0B1B33;--bg-2:#10243F;--text:#EAF4FF;--text-2:#AFC6E2;--muted:#7690B2;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#1D4ED8;--accent-2:#B45309;--accent-rgb:29,78,216;--bg:#F5F8FD;--bg-2:#E7EEF9;--text:#0C1A30;--text-2:#3A4E6E;--muted:#6C7E9C;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(rgba(125,211,252,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(125,211,252,.05) 1px,transparent 1px) 0 0/28px 28px;background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"";flex:none;width:28px;height:28px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2016%2016%203l5%205L8%2021zM7%2012l2%202M10%209l2%202M13%206l2%202%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2016%2016%203l5%205L8%2021zM7%2012l2%202M10%209l2%202M13%206l2%202%22/%3E%3C/svg%3E") center/contain no-repeat}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+</style>
+</head>
+<body data-prog="atl">
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "Axborot tizimida ma’lumotlar almashinuvini tashkil etish", "lead": "Axborot tizimi hech qachon yolg‘iz yashamaydi: Uzum to‘lov tizimi, logistika va SMS-shlyuz bilan, klinika — SMS va davlat servislari bilan, universitet — bank bilan ma’lumot almashadi. Bugun almashinuvni loyihalaysiz: integratsiya usulini tanlash, REST API shartnomasi, JSON validatsiyasi, format o‘zgartirish, sinxron va asinxron (navbat orqali) aloqa, qayta urinish, idempotentlik va imzolangan webhook.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["vaziyatga qarab integratsiya usulini (fayl, umumiy baza, API, xabar navbati) asoslab tanlay olasiz", "resurslarga yo‘naltirilgan REST API ni metodlar, URL va holat kodlari bilan loyihalay olasiz", "kiruvchi JSON xabarni shartnoma (sxema) bo‘yicha validatsiya qila olasiz", "bir tizim formatini boshqasiga o‘zgartiruvchi xaritalashni (mapping) yoza olasiz", "sinxron va asinxron aloqaning foydalanuvchi kutish vaqti va ishonchlilikka ta’sirini taqqoslay olasiz", "qayta urinish (backoff), idempotentlik va webhook imzosini tekshirishni amalga oshira olasiz"], "plan": ["Axborot tizimida ma’lumotlar almashinuvini tashkil etish"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Axborot tizimlarini loyihalash</span></a>
+  <span class="crumb">/ Amaliy mashg‘ulot / 18-amaliy mashg‘ulot</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Amaliy mashg‘ulot · Axborot tizimlarini loyihalash</span>
+  <h1>Axborot tizimida ma’lumotlar almashinuvini tashkil etish</h1>
+  <p class="lead">Axborot tizimi hech qachon yolg‘iz yashamaydi: Uzum to‘lov tizimi, logistika va SMS-shlyuz bilan, klinika — SMS va davlat servislari bilan, universitet — bank bilan ma’lumot almashadi. Bugun almashinuvni loyihalaysiz: integratsiya usulini tanlash, REST API shartnomasi, JSON validatsiyasi, format o‘zgartirish, sinxron va asinxron (navbat orqali) aloqa, qayta urinish, idempotentlik va imzolangan webhook.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>18-amaliy mashg‘ulot</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">:ik-olcham: <b>UML va loyiha</b> · konstruktorlar</span>
+    <span class="chip">⚡ Shartnoma — integratsiya qonuni</span>
+  </div>
+  <div class="num">18</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>vaziyatga qarab integratsiya usulini (fayl, umumiy baza, API, xabar navbati) asoslab tanlay olasiz</li><li>resurslarga yo‘naltirilgan REST API ni metodlar, URL va holat kodlari bilan loyihalay olasiz</li><li>kiruvchi JSON xabarni shartnoma (sxema) bo‘yicha validatsiya qila olasiz</li><li>bir tizim formatini boshqasiga o‘zgartiruvchi xaritalashni (mapping) yoza olasiz</li><li>sinxron va asinxron aloqaning foydalanuvchi kutish vaqti va ishonchlilikka ta’sirini taqqoslay olasiz</li><li>qayta urinish (backoff), idempotentlik va webhook imzosini tekshirishni amalga oshira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Axborot tizimida ma’lumotlar almashinuvini tashkil etish</li></ol></div></div><div class="pyto"><p>Integratsiyada eng muhim qoida: <b>tarmoq ishonchsiz</b>. Har bir tashqi chaqiruv sekinlashishi, javobsiz qolishi yoki ikki marta yetib kelishi mumkin. Loyihada har bir almashinuv uchun uch savolga javob yozing: «Javob kelmasa nima qilamiz? Ikki marta kelsa-chi? Format o‘zgarsa-chi?»</p></div></section>
+<div class="hook"><b class="q">Nega bitta SMS-shlyuz butun marketpleysni «yiqitdi»?</b><p>Kechki aksiya. Xaridorlar «Buyurtma berish»ni bosmoqda. Buyurtma, to‘lov va ombor bir zumda ishlaydi, lekin oxirida tizim SMS-shlyuzga «Buyurtmangiz qabul qilindi» deb yozadi — u esa yuklamadan javob bermay qoldi. Har bir so‘rov 30 soniya kutib, xato bilan tugayapti, pul esa yechilgan. Bir necha daqiqada serverning barcha ulanishlari band bo‘ldi va sayt to‘xtadi. Sabab — SMS emas, <b>ma’lumotlar almashinuvining noto‘g‘ri loyihasi</b>: ikkinchi darajali xabar asosiy jarayonni sinxron kutib turgan. Bugun bunday zanjirlarni to‘g‘ri chizishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Ma’lumotlar almashinuvini loyihalashda kerak bo‘ladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"API (Application Programming Interface)","d":"Tizim boshqa dasturlarga taqdim etadigan rasmiy kirish nuqtasi: operatsiyalar, ma’lumot formatlari va qoidalar to‘plami."},
+   {"t":"REST","d":"HTTP ustidagi arxitektura uslubi: <b>resurslar</b> (<code>/qabullar/15</code>) va standart <b>metodlar</b> (GET, POST, PUT, PATCH, DELETE), holatsiz so‘rovlar, standart holat kodlari."},
+   {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
+   {"t":"Shartnoma (API contract, OpenAPI)","d":"Endpointlar, so‘rov va javob sxemalari, xato kodlari yozilgan rasmiy hujjat. Ikki jamoa unga tayanib parallel ishlaydi."},
+   {"t":"Sinxron va asinxron aloqa","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
+   {"t":"Xabar navbati (message queue / broker)","d":"Xabarlarni vaqtincha saqlab, qabul qiluvchiga yetkazuvchi oraliq tizim (RabbitMQ, Kafka va h.k.). Ishlab chiqaruvchi va iste’molchini vaqt bo‘yicha ajratadi."},
+   {"t":"Idempotentlik (idempotency)","d":"Bir xil so‘rovni bir necha marta yuborish natijani bir martalikdan o‘zgartirmasligi. To‘lovda <b>idempotentlik kaliti</b> ikki marta pul yechilishining oldini oladi."},
+   {"t":"Webhook","d":"Tashqi tizim hodisa ro‘y berganda sizning URL’ingizga o‘zi HTTP so‘rov yuboradi: «101-buyurtma to‘landi». Haqiqiyligi odatda imzo (HMAC) bilan tekshiriladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar almashinuvini tashkil etish</strong> — tizim qismlari va tashqi tizimlar o‘rtasida qaysi ma’lumot, qaysi formatda, qaysi kanal va protokol orqali, qanday tezlik va kafolat bilan uzatilishini belgilash hamda xatolar, takrorlar va o‘zgarishlarga chidamli mexanizmlarni loyihalash. Natija — <b>integratsiya xaritasi</b> va har bir aloqa uchun <b>shartnoma</b>.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="To‘rt asosiy integratsiya usuli">
+      <defs>
+        <pattern id="a18-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a18-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a18-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+        <text x="90" y="26" fill="#FDE68A" font-weight="600">1. FAYL ALMASHISH</text>
+        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">A</text>
+        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B</text>
+        <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">CSV kechasi</text>
+        <text x="90" y="116" fill="#AFC6E2" font-size="10">sodda, lekin kechikadi</text>
+
+        <text x="270" y="26" fill="#FDE68A" font-weight="600">2. UMUMIY BAZA</text>
+        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">A</text>
+        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B</text>
+        <path d="M245 90h50v28h-50z" fill="none" stroke="#FB7185"/><text x="270" y="108" fill="#FB7185">DB</text>
+        <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">tez, lekin qattiq bog‘lanish</text>
+
+        <text x="450" y="26" fill="#FDE68A" font-weight="600">3. API (RPC/REST)</text>
+        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">A</text>
+        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B</text>
+        <path d="M432 52H467" stroke="#FDE68A" marker-end="url(#a18-ar)"/><path d="M467 64H435" stroke="#34D399" marker-end="url(#a18-ar)"/>
+        <text x="450" y="96" fill="#AFC6E2" font-size="10">so‘rov → javob</text><text x="450" y="116" fill="#AFC6E2" font-size="10">aniq, lekin B ishlashi shart</text>
+
+        <text x="630" y="26" fill="#FDE68A" font-weight="600">4. XABAR NAVBATI</text>
+        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">A</text>
+        <rect x="610" y="44" width="40" height="26" rx="4" fill="none" stroke="#34D399"/><path d="M618 50v14M626 50v14M634 50v14" stroke="#34D399"/>
+        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B</text>
+        <path d="M600 57h8M650 57h8" stroke="#FDE68A"/>
+        <text x="630" y="96" fill="#AFC6E2" font-size="10">A kutmaydi, B keyin oladi</text><text x="630" y="116" fill="#AFC6E2" font-size="10">chidamli, lekin murakkab</text>
+
+        <path d="M20 160H700" stroke="#7DD3FC" stroke-opacity=".5"/>
+        <text x="20" y="182" fill="#EAF4FF" text-anchor="start">Qaror mezonlari:</text>
+        <text x="20" y="202" fill="#AFC6E2" text-anchor="start">• ma’lumot qanchalik tez kerak (real vaqt / kun oxirida)   • B ishlamay qolsa A to‘xtashi mumkinmi</text>
+        <text x="20" y="222" fill="#AFC6E2" text-anchor="start">• kim kimga moslashadi (format egasi)   • yo‘qolishi va takrorlanishiga chidamlilik   • xavfsizlik chegarasi</text>
+      </g>
+    </svg>
+    <figcaption><b>18.1-rasm.</b> To‘rt asosiy integratsiya usuli va ularni tanlash mezonlari</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">18.1-jadval. REST: metodlar va holat kodlari (eng ko‘p ishlatiladiganlari)</div>
+  <table><thead><tr><th>Metod</th><th>Ma’nosi</th><th>Idempotentmi?</th><th>Muvaffaqiyat kodi</th></tr></thead><tbody>
+    <tr><td><code>GET /qabullar/15</code></td><td>resursni o‘qish</td><td>ha (va xavfsiz)</td><td>200 OK</td></tr>
+    <tr><td><code>POST /qabullar</code></td><td>yangi resurs yaratish</td><td>yo‘q (kalit bilan qilinadi)</td><td>201 Created</td></tr>
+    <tr><td><code>PUT /qabullar/15</code></td><td>resursni to‘liq almashtirish</td><td>ha</td><td>200 yoki 204</td></tr>
+    <tr><td><code>PATCH /qabullar/15</code></td><td>qisman o‘zgartirish</td><td>umuman olganda kafolatlanmaydi</td><td>200 OK</td></tr>
+    <tr><td><code>DELETE /qabullar/15</code></td><td>resursni o‘chirish (bekor qilish)</td><td>ha</td><td>204 No Content</td></tr>
+  </tbody></table></div>
+  <p>Xato kodlari: <b>400</b> — so‘rov noto‘g‘ri (validatsiya), <b>401</b> — autentifikatsiya yo‘q, <b>403</b> — huquq yo‘q, <b>404</b> — resurs topilmadi, <b>409</b> — ziddiyat (vaqt band bo‘lib qoldi), <b>429</b> — so‘rovlar juda ko‘p, <b>5xx</b> — server tomonidagi xato (qayta urinish mumkin).</p>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ikki tizimni bitta umumiy bazaga ulash — eng sodda va shuning uchun eng yaxshi integratsiya usuli.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
+   {"s":"GET so‘rovi resurs holatini o‘zgartirmasligi kerak.","a":true,"e":"GET — xavfsiz metod: uni brauzer, kesh yoki qidiruv roboti istalgancha takrorlashi mumkin."},
+   {"s":"Yangi qabul muvaffaqiyatli yaratilganda eng mos javob kodi — 201 Created.","a":true,"e":"201 va yangi resurs manzili (Location) yoki uning tasviri qaytariladi."},
+   {"s":"Asinxron aloqada xabar yo‘qolmasligini xabar navbati kafolatlaydi, shuning uchun qabul qiluvchida takrorni tekshirish shart emas.","a":false,"e":"Ko‘p navbatlar «kamida bir marta» (at-least-once) yetkazadi — xabar ikki marta kelishi mumkin. Qabul qiluvchi idempotent bo‘lishi shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ma’lumotlar almashinuvi" data-sub="18-amaliy">
+  <h2>Axborot tizimida ma’lumotlar almashinuvini tashkil etish</h2>
+  <p class="lead-p">Ish rejasi: <b>1)</b> integratsiya xaritasi — kim kim bilan nima almashadi; <b>2)</b> har bir aloqa uchun usul tanlash; <b>3)</b> API shartnomasini yozish; <b>4)</b> ishonchlilik mexanizmlari: validatsiya, timeout, qayta urinish, idempotentlik, imzo.</p>
+
+  <h3>Namunaviy topshiriq 1. Integratsiya xaritasi (marketpleys)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Barcha tashqi aloqalarni sanang</div><p>17-amaliyotdagi C4 konteyner diagrammasidan: to‘lov tizimi, SMS-shlyuz, logistika API, soliq (fiskal chek), sotuvchi kabineti (ichki), mobil ilova (ichki).</p></li>
+    <li><div class="st-title">Har biri uchun 4 savol</div><p>Qanday ma’lumot? Qaysi yo‘nalish? Qanchalik tez kerak? U ishlamasa asosiy jarayon to‘xtashi kerakmi?</p></li>
+    <li><div class="st-title">Usulni tanlang</div><p>To‘lov — natija <b>darhol</b> kerak: sinxron API + webhook tasdig‘i. SMS va logistika — ikkinchi darajali: <b>asinxron</b>, navbat orqali. Sotuvchilarga kunlik hisobot — fayl (CSV) yetarli.</p></li>
+    <li><div class="st-title">Jadvalga yozing</div><p>Quyidagi jadval — loyiha hujjatining «Integratsiyalar» bo‘limi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">18.2-jadval. Integratsiya xaritasi (namuna)</div>
+  <table><thead><tr><th>Aloqa</th><th>Ma’lumot</th><th>Usul</th><th>Format</th><th>Xatoda</th></tr></thead><tbody>
+    <tr><td>Buyurtma → To‘lov tizimi</td><td>summa, buyurtma_id</td><td>sinxron REST, timeout 10 s</td><td>JSON</td><td>«To‘lov amalga oshmadi», buyurtma «to‘lov kutilmoqda»da qoladi</td></tr>
+    <tr><td>To‘lov tizimi → Buyurtma</td><td>to‘lov holati</td><td>webhook (imzoli)</td><td>JSON + HMAC</td><td>200 qaytmasa provayder qayta yuboradi — idempotent qabul</td></tr>
+    <tr><td>Buyurtma → SMS</td><td>telefon, matn</td><td>asinxron navbat</td><td>JSON hodisa</td><td>navbatda qoladi, backoff bilan qayta urinish</td></tr>
+    <tr><td>Buyurtma → Logistika</td><td>manzil, posilka</td><td>asinxron navbat</td><td>JSON hodisa</td><td>qayta urinish, 1 soatdan keyin operatorga ogohlantirish</td></tr>
+    <tr><td>Hisobot → Sotuvchilar</td><td>kunlik savdo</td><td>fayl (CSV), kechasi</td><td>CSV, UTF-8</td><td>ertasi kuni qayta yaratiladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: sinxron va asinxron zanjir simulyatori</h3>
+  <p>Buyurtma berish jarayoni 5 ta qadamdan iborat. Rejimni tanlang, nosozlik qo‘shing va «Buyurtma berish»ni bosing. Grafik har bir qadam qachon bajarilganini va <b>foydalanuvchi qancha kutganini</b> ko‘rsatadi.</p>
+  <div class="card" id="a18-sim">
+    <style>
+      #a18-sim .a18-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.88rem;margin-bottom:10px}
+      #a18-sim svg{width:100%;height:auto;border-radius:10px;display:block}
+      #a18-sim .a18-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+      #a18-sim .a18-k{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.84rem}
+      #a18-sim .a18-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
+      #a18-sim .a18-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarmoq: Zanjir simulyatori</h4>
+    <div class="a18-ctl">
+      <label><input type="radio" name="a18-m" value="s" checked> Hammasi sinxron</label>
+      <label><input type="radio" name="a18-m" value="a"> Asosiy qism sinxron + SMS/logistika navbatda</label>
+      <label><input type="checkbox" class="a18-sms"> SMS-shlyuz javob bermayapti</label>
+      <label><input type="checkbox" class="a18-log"> Logistika API sekin (3 s)</label>
+      <button class="btn sm primary a18-go" type="button">Buyurtma berish</button>
+    </div>
+    <svg class="a18-svg" viewBox="0 0 720 230" role="img" aria-label="Qadamlar vaqt jadvali"></svg>
+    <div class="a18-res"></div>
+    <div class="a18-msg">Rejimni tanlang va «Buyurtma berish»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-sim'); if(!w) return;
+    var svg=w.querySelector('.a18-svg'), res=w.querySelector('.a18-res'), msg=w.querySelector('.a18-msg');
+    function run(){
+      var asin=w.querySelector('input[name=a18-m]:checked').value==='a', smsOff=w.querySelector('.a18-sms').checked, logSlow=w.querySelector('.a18-log').checked;
+      var TIMEOUT=5000;
+      var S=[['Buyurtma yaratish',120,1],['To‘lov (provayder)',450,1],['Ombor: qoldiqni band qilish',100,1],['SMS yuborish',smsOff?TIMEOUT:200,0,smsOff],['Logistikaga topshirish',logSlow?3000:300,0,false]];
+      var t=0, bars=[], userWait=0, ok=true, note=[];
+      if(!asin){
+        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('SMS-shlyuz '+TIMEOUT/1000+' s timeout bilan xato berdi — butun so‘rov 500 xato bilan tugadi. Pul yechilgan, buyurtma holati noaniq: kompensatsiya kerak.'); break; } }
+        userWait=t;
+        if(ok&&logSlow) note.push('Logistika sekinligi to‘g‘ridan-to‘g‘ri foydalanuvchining kutish vaqtiga qo‘shildi.');
+      } else {
+        for(var j=0;j<3;j++){ var c=S[j]; bars.push([c[0],t,c[1],'#7DD3FC']); t+=c[1]; }
+        userWait=t+30; bars.push(['Hodisani navbatga qo‘yish',t,30,'#FDE68A']); var q=t+30;
+        if(smsOff){ bars.push(['SMS: 1-urinish (xato)',q,TIMEOUT,'#FB7185']); bars.push(['SMS: navbatda, qayta urinish',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('SMS-shlyuz ishlamadi, lekin xabar navbatda saqlandi va backoff bilan qayta yuborildi. Xaridor buni sezmadi.'); }
+        else bars.push(['SMS yuborish',q,200,'#34D399']);
+        bars.push(['Logistikaga topshirish',q,logSlow?3000:300,'#34D399']);
+        if(logSlow) note.push('Logistika sekin, ammo bu fon jarayoni — foydalanuvchi kutmaydi.');
+      }
+      var maxT=Math.max.apply(null,bars.map(function(b){return b[1]+b[2];}))||1, sc=520/maxT;
+      var h='<rect width="720" height="230" fill="#0B1B33"/>';
+      for(var g=0;g<=5;g++){ var x=180+g*104; h+='<path d="M'+x+' 10V200" stroke="#7DD3FC" stroke-opacity=".12"/><text x="'+x+'" y="218" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+Math.round(maxT*g/5)+' ms</text>'; }
+      var rh=Math.min(24,180/bars.length);
+      bars.forEach(function(b,k){ var y=12+k*(rh+4); h+='<text x="174" y="'+(y+rh*0.7)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">'+b[0]+'</text><rect x="180" y="'+y+'" width="0" height="'+rh+'" rx="3" fill="'+b[3]+'" fill-opacity=".8"><animate attributeName="x" from="180" to="'+(180+b[1]*sc)+'" dur=".6s" fill="freeze"/><animate attributeName="width" from="0" to="'+Math.max(2,b[2]*sc)+'" dur=".6s" fill="freeze"/></rect>'; });
+      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">foydalanuvchi javob oldi</text>';
+      svg.innerHTML=h;
+      res.innerHTML='<div class="a18-k">Foydalanuvchi kutdi<b>'+userWait+' ms</b></div><div class="a18-k">Buyurtma natijasi<b>'+(ok?'qabul qilindi':'xato (500)')+'</b></div><div class="a18-k">Hamma ish tugadi<b>'+maxT+' ms</b></div>';
+      msg.innerHTML=(asin?'<b>Asinxron:</b> ':'<b>Sinxron:</b> ')+(note.length?note.join(' '):'Nosozlik yo‘q — farq faqat kutish vaqtida. Endi SMS-shlyuzni «o‘chirib» ko‘ring.');
+    }
+    w.querySelector('.a18-go').onclick=run;
+    run();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Klinika API shartnomasi</h3>
+  <p>REST API da URL — <b>ot</b> (resurs), harakat — <b>HTTP metodi</b>. <code>/getQabullar</code> yoki <code>/qabulYaratish</code> — fe’lli URL, REST uslubiga mos emas.</p>
+  <pre class="code"><span class="code-cap">shartnoma parchasi (OpenAPI g‘oyasi, soddalashtirilgan)</span>POST /api/v1/qabullar
+  Sarlavhalar: Authorization: Bearer &lt;token&gt;
+               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># takroriy yuborishdan himoya</span>
+  So‘rov:  { "bemor_id": 42, "shifokor_id": 7, "vaqt": "2026-03-14T09:30:00+05:00" }
+  Javoblar:
+    201  { "id": 1501, "holat": "tasdiqlangan", "vaqt": "2026-03-14T09:30:00+05:00" }
+    400  { "xato": "VALIDATSIYA", "maydon": "vaqt", "xabar": "O‘tgan vaqtga yozilib bo‘lmaydi" }
+    409  { "xato": "VAQT_BAND", "xabar": "Bu vaqt hozirgina band qilindi" }
+GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
+    200  [ "09:00", "10:30", "11:00" ]</pre>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>API <b>versiyasi</b> (<code>/v1/</code>) — shartnomaning bir qismi. Maydonni qo‘shish odatda moslikni buzmaydi, o‘chirish yoki nomini o‘zgartirish — buzadi va yangi versiya talab qiladi. Xato javoblari ham bir xil tuzilishda (kod, maydon, inson tilidagi xabar) bo‘lsin — 16-amaliyotdagi xato matnlari aynan shu yerdan keladi.</p></div>
+
+  <h3>Laboratoriya: REST loyihachisi</h3>
+  <p>Har bir operatsiya uchun HTTP metodi, URL va muvaffaqiyatli (yoki kutilgan) javob kodini tanlang.</p>
+  <div class="card" id="a18-rest">
+    <style>
+      #a18-rest .a18-r{display:grid;grid-template-columns:1.5fr 90px 1.4fr 90px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:6px;background:var(--surface-2);font-size:.86rem}
+      #a18-rest .a18-r.ok{border-color:var(--ok)} #a18-rest .a18-r.bad{border-color:var(--bad)}
+      #a18-rest select{width:100%;padding:4px;border-radius:8px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:400 .8rem var(--f-mono)}
+      #a18-rest .a18-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a18-rest .a18-fb:empty{display:none}
+      @media (max-width:700px){#a18-rest .a18-r{grid-template-columns:1fr 1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-kod: REST loyihachisi — klinika API</h4>
+    <div class="a18-rows"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">Tekshirish</button><span class="a18-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a18-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-rest'); if(!w) return;
+    var M=['—','GET','POST','PUT','PATCH','DELETE'];
+    var U=['—','/qabullar','/qabullar/{id}','/shifokorlar/{id}/bosh-vaqtlar','/bemorlar/{id}/qabullar','/getQabullar','/qabullar/yaratish','/qabullar/{id}/ochirish'];
+    var C=['—','200','201','204','400','404','409','500'];
+    var T=[
+      ['Shifokorning 14-martdagi bo‘sh vaqtlarini olish','GET','/shifokorlar/{id}/bosh-vaqtlar','200','O‘qish — GET, ichki resurs shifokor ostida; ?sana=… so‘rov parametri.'],
+      ['Yangi qabul yaratish','POST','/qabullar','201','Yaratish — kolleksiyaga POST, javob 201 Created.'],
+      ['Qabulning faqat vaqtini o‘zgartirish','PATCH','/qabullar/{id}','200','Qisman o‘zgartirish — PATCH (PUT butun resursni almashtiradi).'],
+      ['Qabulni bekor qilish','DELETE','/qabullar/{id}','204','DELETE + 204 No Content. Bazada bu «yumshoq o‘chirish» (holat = bekor) bo‘lishi mumkin — API buni yashiradi.'],
+      ['Bemorning barcha qabullari ro‘yxati','GET','/bemorlar/{id}/qabullar','200','Bemorga tegishli kolleksiya — ichma-ich resurs.'],
+      ['Boshqa bemor hozirgina band qilgan vaqtga yozilishga urinish','POST','/qabullar','409','Resurs holati bilan ziddiyat — 409 Conflict (400 emas: so‘rov formati to‘g‘ri).'],
+      ['Mavjud bo‘lmagan qabulni (id = 999999) o‘qish','GET','/qabullar/{id}','404','Resurs topilmadi — 404.']
+    ];
+    var ans=[], rows=w.querySelector('.a18-rows');
+    function mk(list,k,f){ var s=document.createElement('select'); list.forEach(function(x){ var o=document.createElement('option'); o.textContent=x; s.appendChild(o); }); s.onchange=function(){ ans[k]=ans[k]||{}; ans[k][f]=s.value; }; return s; }
+    T.forEach(function(t,k){ var r=document.createElement('div'); r.className='a18-r'; var p=document.createElement('span'); p.textContent=(k+1)+'. '+t[0]; r.appendChild(p); r.appendChild(mk(M,k,'m')); r.appendChild(mk(U,k,'u')); r.appendChild(mk(C,k,'c')); rows.appendChild(r); });
+    w.querySelector('.a18-chk').onclick=function(){
+      var ok=0, m=[], rs=rows.querySelectorAll('.a18-r');
+      T.forEach(function(t,k){ var a=ans[k]||{}; var g=a.m===t[1]&&a.u===t[2]&&a.c===t[3]; rs[k].classList.remove('ok','bad'); rs[k].classList.add(g?'ok':'bad'); if(g) ok++; else m.push('✗ '+(k+1)+': '+t[1]+' '+t[2]+' → '+t[3]+'. '+t[4]); });
+      w.querySelector('.a18-sc').textContent=ok+' / '+T.length;
+      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: Shartnoma toza! Endi uni OpenAPI faylga aylantirish mumkin.' : m.join('<br>');
+    };
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Ishonchlilik mexanizmlari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Timeout</div><p>Har bir tashqi chaqiruvda kutish chegarasi: to‘lov uchun 10 s, ichki xizmat uchun 1–2 s. Chegarasiz kutish — hook’dagi «yiqilgan sayt»ning sababi.</p></li>
+    <li><div class="st-title">Qayta urinish va eksponensial backoff</div><p>5xx yoki timeout bo‘lsa — kutish vaqtini har safar ikki baravar oshirib qayta urinish (500 → 1000 → 2000 ms …), yuqori chegara bilan. Bir vaqtda minglab mijoz qayta urinib, serverni «bosib» qolmasligi uchun ko‘pincha tasodifiy siljish (jitter) qo‘shiladi.</p></li>
+    <li><div class="st-title">Idempotentlik kaliti</div><p>Mijoz har bir mantiqiy operatsiya uchun noyob kalit yaratadi va qayta urinishda <b>o‘sha kalitni</b> yuboradi. Server kalitni ko‘rgan bo‘lsa — operatsiyani takrorlamaydi, avvalgi natijani qaytaradi.</p></li>
+    <li><div class="st-title">Webhook imzosi</div><p>Provayder xabar matnidan maxfiy kalit bilan HMAC imzo hisoblaydi. Siz ham xuddi shunday hisoblab solishtirasiz: mos kelmasa — xabar soxta.</p></li>
+  </ol>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Tarmoq ishonchsiz — nima bo‘ladi?"><script type="application/json">
+  [{"t":"Javob yo‘qoldi","task":"<p>Mobil ilova <code>POST /tolovlar</code> yubordi. Server to‘lovni bajardi, lekin javob yo‘lda yo‘qoldi (metro, signal uzildi). Ilova 10 s dan keyin xuddi shu so‘rovni qayta yubordi, idempotentlik kaliti yo‘q.</p>","predict":{"q":"Natija?","o":["Ikki marta to‘lov","Bitta to‘lov","Ikkala so‘rov ham rad etiladi","Server xato beradi"],"a":0},"result":"<b>Ikki marta to‘lov.</b>","why":"Server ikkinchi so‘rovni yangi operatsiya deb qabul qildi — POST idempotent emas.","more":"Yechim: <code>Idempotency-Key</code> sarlavhasi va serverda kalitlar jadvali (bugungi 6-topshiriq)."},
+   {"t":"Hamma bir vaqtda qayta uradi","task":"<p>Logistika API 1 daqiqaga ishlamay qoldi. 20 000 ta mijoz har biri aniq 1 soniyadan keyin qayta urinadi.</p>","predict":{"q":"API qayta ishga tushgach nima bo‘ladi?","o":["Bir zumda 20 000 so‘rov kelib, u yana yiqiladi","Yuklama tekis taqsimlanadi","Hech narsa","So‘rovlar avtomatik bekor bo‘ladi"],"a":0},"result":"«Gurkirab kelish» (thundering herd) — servis yana to‘xtaydi.","why":"Bir xil intervalli qayta urinishlar sinxronlashib qoladi.","more":"Eksponensial backoff + tasodifiy jitter + urinishlar soniga chegara."},
+   {"t":"Format o‘zgardi","task":"<p>HEMIS eksportida <code>fio</code> maydoni <code>familiya</code> va <code>ism</code> ga ajratildi. Bank tizimi eski format bo‘yicha xaritalashni (mapping) ishlatmoqda va validatsiya qilmaydi.</p>","predict":{"q":"Eng xavfli oqibat?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","Bank tizimi darhol aniq xato beradi","Hech narsa","Faqat tezlik pasayadi"],"a":0},"result":"Jim buzilish: noto‘g‘ri ma’lumot keyingi tizimga o‘tib ketadi.","why":"Validatsiyasiz qabul qiluvchi shartnoma o‘zgarganini sezmaydi.","more":"Kirishda sxema bo‘yicha validatsiya (3-topshiriq) + API versiyalash: buzuvchi o‘zgarish — yangi versiya."},
+   {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Buyurtma to‘lanmagan holda «to‘landi» bo‘lib, mahsulot jo‘natiladi","Hech narsa — URL maxfiy","Provayder buni bloklaydi","Server avtomatik rad etadi"],"a":0},"result":"Firibgarlik: tovar pulsiz jo‘natiladi.","why":"URL maxfiyligi xavfsizlik emas. Xabar manbasini faqat imzo (HMAC) yoki boshqa kriptografik mexanizm tasdiqlaydi.","more":"Boss level — aynan shu himoyani yozasiz. 19-amaliyotda xavfsizlik mavzusida davom etamiz."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Integratsiya xaritasi: kim, nima, qanday usul, qanday format, xatoda nima.</li>
+    <li>Asosiy natija darhol kerak — sinxron; ikkinchi darajali — navbat orqali asinxron.</li>
+    <li>REST: URL — resurs (ot), metod — harakat; to‘g‘ri holat kodi.</li>
+    <li>Kirishda validatsiya, chiqishda timeout; qayta urinishda backoff + jitter.</li>
+    <li>Takror keladi deb hisoblang: idempotentlik kaliti; webhook — imzo bilan.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-pul:</span><b>To‘lov tizimlari</b>To‘lov provayderlari odatda to‘lov holatini callback/webhook orqali xabar qiladi va javob olmasa qayta yuboradi — qabul qiluvchi idempotent bo‘lishi shart.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Stipendiya ro‘yxati bankka fayl yoki API orqali ketadi: format xaritalash va validatsiya — xatolarning birinchi to‘sig‘i.</div>
+    <div><span class="e">:ik-telefon:</span><b>Klinika</b>SMS eslatma navbatda: shlyuz bir soat ishlamasa ham eslatmalar keyin yetkaziladi, navbat tizimi to‘xtamaydi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 3–6-topshiriqlar integratsiya kodining eng ko‘p uchraydigan «g‘ishtlari»: validatsiya, xaritalash, backoff va idempotentlik.</p>
+
+  <div class="w-match" data-title="1. Vaziyat va integratsiya usuli"><script type="application/json">
+  [["Xaridor to‘lov natijasini shu zahoti ko‘rishi kerak","Sinxron API chaqiruvi (timeout bilan)"],
+   ["Buyurtma haqida SMS — kechiksa ham mayli, lekin yo‘qolmasin","Xabar navbati orqali asinxron"],
+   ["Sotuvchilarga kunlik savdo hisoboti","Fayl almashish (CSV, kechasi)"],
+   ["To‘lov provayderi to‘lov holati o‘zgarganini xabar qiladi","Webhook (imzoli)"],
+   ["Ikki eski ichki tizim bir xil jadvalni o‘qiydi (vaqtinchalik yechim)","Umumiy ma’lumotlar bazasi"],
+   ["Bir hodisa (buyurtma yaratildi) ko‘p qabul qiluvchiga kerak: SMS, logistika, analitika","Nashr/obuna (publish/subscribe)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. HTTP holat kodlari"><script type="application/json">
+  [{"q":"So‘rovdagi telefon raqami formati noto‘g‘ri. Qaysi kod?","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"Mijoz yuborgan ma’lumot validatsiyadan o‘tmadi."},
+   {"q":"Token yo‘q yoki muddati o‘tgan.","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — kimligingiz aniqlanmadi; 403 — aniqlandi, lekin huquq yo‘q."},
+   {"q":"Talaba boshqa talabaning baholarini so‘radi (token to‘g‘ri).","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"Shaxs ma’lum, lekin bu resursga huquqi yo‘q. Ba’zan mavjudlikni yashirish uchun 404 ham qaytariladi."},
+   {"q":"Mijoz bir daqiqada 1000 ta so‘rov yubordi, chegara 100.","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"Tezlik chegarasi (rate limit); javobda Retry-After berilishi mumkin."},
+   {"q":"Qaysi xatolarda avtomatik qayta urinish odatda ma’noli?","o":["503 va timeout (vaqtinchalik nosozlik)","400 (noto‘g‘ri so‘rov)","401 (token yo‘q)","404 (resurs yo‘q)"],"a":0,"e":"4xx — mijoz xatosi: qayta yuborish natijani o‘zgartirmaydi."}]
+  </script></div>
+
+  <div class="w-py" id="py-1" data-title="3. Kiruvchi JSON validatsiyasi" data-desc="Bir qatorda buyurtma JSON’i keladi. Qoidalar (shu tartibda tekshiring): buyurtma_id — musbat butun son; mijoz_tel — 12 ta raqamli satr, «998» bilan boshlanadi; summa — musbat butun son; qatorlar — bo‘sh bo‘lmagan ro‘yxat. Har bir buzilish uchun alohida qator chiqaring (namunadagi matnlar bilan), hammasi to‘g‘ri bo‘lsa «OK». JSON o‘qilmasa — «XATO: JSON buzilgan». Eslatma: Python’da True ham int hisoblanadi — bool’ni alohida rad eting." data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
+  <script type="text/plain" class="kod">
+import json
+matn = input()
+# XATO: buyurtma_id musbat butun son bo‘lishi kerak
+# XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak
+# XATO: summa musbat butun son bo‘lishi kerak
+# XATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak
+  </script>
+  <script type="application/json" class="testlar">[
+   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"to‘g‘ri xabar"},
+   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"satr id, + belgisi, bo‘sh qatorlar"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"maydonlar yo‘q"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": 10","out":"XATO: JSON buzilgan"},
+   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true — son emas"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+import json
+matn = input()
+try:
+    d = json.loads(matn)
+except ValueError:
+    print("XATO: JSON buzilgan")
+else:
+    xato = []
+    b = d.get("buyurtma_id")
+    if not isinstance(b, int) or isinstance(b, bool) or b <= 0:
+        xato.append("buyurtma_id musbat butun son bo‘lishi kerak")
+    t = d.get("mijoz_tel")
+    if not (isinstance(t, str) and len(t) == 12 and t.isdigit() and t.startswith("998")):
+        xato.append("mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak")
+    s = d.get("summa")
+    if not isinstance(s, int) or isinstance(s, bool) or s <= 0:
+        xato.append("summa musbat butun son bo‘lishi kerak")
+    q = d.get("qatorlar")
+    if not isinstance(q, list) or not q:
+        xato.append("qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak")
+    if xato:
+        for x in xato:
+            print("XATO:", x)
+    else:
+        print("OK")
+  </script></div>
+
+  <div class="w-py" id="py-2" data-title="4. Format xaritalash: HEMIS → bank" data-desc="Bir qatorda talabalar JSON ro‘yxati keladi (fio, jshshir, guruh, stipendiya, gpa). Bank faqat stipendiya = true bo‘lganlarni CSV ko‘rinishida qabul qiladi: sarlavha «JSHSHIR;F.I.SH.;SUMMA», F.I.Sh. katta harflarda, summa: gpa ≥ 4.5 bo‘lsa 1200000, aks holda 900000 (shartli raqamlar). F.I.Sh. bo‘yicha alifbo tartibida." data-stdin="[{&quot;fio&quot;: &quot;Karimova Madina&quot;, &quot;jshshir&quot;: &quot;41203990010022&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.8}, {&quot;fio&quot;: &quot;Aliyev Sardor&quot;, &quot;jshshir&quot;: &quot;31505990020011&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.1}]">
+  <script type="text/plain" class="kod">
+import json
+talabalar = json.loads(input())
+print("JSHSHIR;F.I.SH.;SUMMA")
+  </script>
+  <script type="application/json" class="testlar">[
+   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"aralash ro‘yxat"},
+   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"bo‘sh ro‘yxat"},
+   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"chegara 4.5"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+import json
+talabalar = json.loads(input())
+print("JSHSHIR;F.I.SH.;SUMMA")
+for t in sorted(talabalar, key=lambda x: x["fio"]):
+    if not t["stipendiya"]:
+        continue
+    summa = 1200000 if t["gpa"] >= 4.5 else 900000
+    print(f'{t["jshshir"]};{t["fio"].upper()};{summa}')
+  </script></div>
+
+  <div class="w-py" id="py-3" data-title="5. Eksponensial backoff jadvali" data-desc="Uch son kiritiladi: asos (ms), urinishlar soni n, yuqori chegara (ms). k-urinishdan oldingi kutish = min(asos · 2^(k−1), chegara). Har bir urinish uchun «k-urinish: T ms» va oxirida «Jami kutish: S ms» chiqaring." data-stdin="500\n5\n5000">
+  <script type="text/plain" class="kod">
+asos = int(input())
+n = int(input())
+chek = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"chegaraga yetadi"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"chegarada to‘xtaydi"}]</script>
+  <script type="text/plain" class="yechim">
+asos = int(input())
+n = int(input())
+chek = int(input())
+jami = 0
+for k in range(1, n + 1):
+    t = min(asos * 2 ** (k - 1), chek)
+    jami += t
+    print(f"{k}-urinish: {t} ms")
+print(f"Jami kutish: {jami} ms")
+  </script></div>
+
+  <div class="w-py" id="py-4" data-title="6. Idempotent to‘lov qabul qiluvchi" data-desc="n va n qator «kalit summa» keladi — tarmoq sababli ba’zi so‘rovlar takrorlangan. Bir xil kalitli so‘rov faqat bir marta hisobga olinadi. «Qabul qilindi: K, takror: T, balans: B» chiqaring." data-stdin="4\nk1 50000\nk2 30000\nk1 50000\nk3 20000">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"uch marta qayta urinish"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+korilgan = set()
+qabul = takror = balans = 0
+for _ in range(n):
+    kalit, summa = input().split()
+    if kalit in korilgan:
+        takror += 1
+        continue
+    korilgan.add(kalit)
+    qabul += 1
+    balans += int(summa)
+print(f"Qabul qilindi: {qabul}, takror: {takror}, balans: {balans}")
+  </script></div>
+
+  <div class="w-sql" data-title="7. Idempotentlik — baza darajasida" data-rows="6" data-tekshir="SELECT kalit, summa FROM tolov ORDER BY kalit" data-desc="tolov jadvalida kalit ustuni UNIQUE. Uchta so‘rov keldi: (k1, 50000), (k2, 30000) va yana (k1, 50000). Takroriy kalit xato bermasdan e’tiborsiz qoldirilsin — SQLite’da INSERT OR IGNORE yoki ON CONFLICT DO NOTHING bilan yozing.">
+  <script type="text/plain" class="baza">
+CREATE TABLE tolov (id INTEGER PRIMARY KEY, kalit TEXT NOT NULL UNIQUE, summa INTEGER NOT NULL);
+  </script>
+  <script type="text/plain" class="kod">
+INSERT INTO tolov (kalit, summa) VALUES ('k1', 50000);
+INSERT INTO tolov (kalit, summa) VALUES ('k2', 30000);
+INSERT INTO tolov (kalit, summa) VALUES ('k1', 50000);
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k2', 30000);
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Ma’lumotlar almashinuvi» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Integratsiya xaritasi (18.2-jadval shaklida): barcha ichki va tashqi aloqalar</li>
+    <li data-pts="1">Har bir aloqa uchun usul tanlovining asosi (sinxron / asinxron / fayl / webhook)</li>
+    <li data-pts="2">Kamida 5 endpointli REST shartnoma: metod, URL, so‘rov/javob JSON namunasi, xato kodlari</li>
+    <li data-pts="1">Bitta asosiy jarayonning sequence diagrammasi (sinxron va asinxron qismlar ajratilgan)</li>
+    <li data-pts="1">Ishonchlilik: timeout, qayta urinish siyosati, idempotentlik, imzo</li>
+    <li data-pts="1">Format xaritalash jadvali: tashqi tizim maydoni ↔ sizning maydoningiz</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Ikkinchi darajali xizmatni (SMS) asosiy jarayonda sinxron chaqirish</td><td>uning nosozligi butun tizimni to‘xtatadi</td><td>navbat orqali asinxron</td></tr>
+    <tr><td>Timeout yo‘q</td><td>ulanishlar tugaydi, server «osilib» qoladi</td><td>har bir tashqi chaqiruvga chegara</td></tr>
+    <tr><td>Fe’lli URL (<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>API izchil emas, kesh va vositalar noto‘g‘ri ishlaydi</td><td>resurs + HTTP metodi</td></tr>
+    <tr><td>Har qanday xatoga 200 va <code>{"ok": false}</code></td><td>mijoz va monitoring xatoni ko‘rmaydi</td><td>to‘g‘ri holat kodi + tuzilgan xato tanasi</td></tr>
+    <tr><td>Doimiy intervalli cheksiz qayta urinish</td><td>servis tiklanganda yana yiqiladi</td><td>eksponensial backoff + jitter + urinishlar chegarasi</td></tr>
+    <tr><td>Webhook imzosini tekshirmaslik</td><td>soxta «to‘landi» xabarlari</td><td>HMAC imzo + idempotent qayta ishlash</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-5" data-bug data-title="Bug hunt: qayta urinish funksiyasi" data-desc="Funksiya so‘rovni ko‘pi bilan n marta yuborishi, faqat «503» yoki «timeout» bo‘lsa qayta urinishi, «200» kelsa to‘xtashi va «400» (mijoz xatosi) bo‘lsa darhol to‘xtashi kerak. Kiritish: n, so‘ng javoblar ketma-ketligi bitta qatorda (bo‘sh joy bilan). Chiqish: «Natija: KOD, urinishlar: K». Javoblar tugasa, oxirgisi qaytariladi. Kodda 3 ta xato bor." data-stdin="5\n503 timeout 200">
+  <script type="text/plain" class="kod">
+n = int(input())
+javoblar = input().split()
+urinish = 0
+natija = None
+while urinish <= n:
+    natija = javoblar[urinish]
+    urinish += 1
+    if natija == "503":
+        break
+print(f"Natija: {natija}, urinishlar: {urinish}")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400 — qayta urinilmaydi"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"chegara n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"javoblar tugadi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+javoblar = input().split()
+urinish = 0
+natija = None
+while urinish < n and urinish < len(javoblar):
+    natija = javoblar[urinish]
+    urinish += 1
+    if natija not in ("503", "timeout"):
+        break
+print(f"Natija: {natija}, urinishlar: {urinish}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: imzolangan webhook qabul qiluvchi</h3>
+    <p>To‘lov provayderi buyurtma holati haqida webhook yuboradi. Birinchi qatorda maxfiy kalit, ikkinchisida n, keyin n qator: <code>JSON|imzo</code>. Imzo = <code>HMAC-SHA256(kalit, JSON matni)</code> ning hex ko‘rinishidagi birinchi 16 belgisi. Har bir xabar uchun: <span class="xp">+80 XP</span></p>
+    <ol>
+      <li>imzo mos kelmasa — <code>RAD: imzo</code>;</li>
+      <li>xabar <code>id</code>si avval <b>qabul qilingan</b> bo‘lsa — <code>TAKROR</code>;</li>
+      <li>holat o‘tishi noto‘g‘ri bo‘lsa — <code>RAD: holat</code>. Ruxsat etilgan o‘tishlar: yangi → tolandi | bekor; tolandi → yuborildi | bekor; yuborildi → yetkazildi. Har bir buyurtma «yangi» holatdan boshlanadi;</li>
+      <li>aks holda holatni yangilab — <code>QABUL</code>.</li>
+    </ol>
+    <p>Oxirida: <code>Yakuniy: 101=yuborildi, 102=bekor</code> (buyurtma raqami bo‘yicha o‘sish tartibida, faqat holati o‘zgarganlar); hech biri o‘zgarmagan bo‘lsa — <code>Yakuniy: yo‘q</code>. <b>Maslahat:</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>, solishtirish — <code>hmac.compare_digest</code>.</p>
+    <div class="w-py" id="py-6" data-title="Webhook qabul qiluvchi" data-rows="18" data-stdin="maxfiy123\n6\n{&quot;id&quot;:&quot;e1&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;tolandi&quot;}|08ed41fde08295b4\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e3&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;yetkazildi&quot;}|5fa1b45889c54169\n{&quot;id&quot;:&quot;e4&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;bekor&quot;}|5993080ae4da385a\n{&quot;id&quot;:&quot;e5&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;bekor&quot;}|deadbeefdeadbeef">
+    <script type="text/plain" class="kod">
+import json, hmac, hashlib
+kalit = input().strip()
+n = int(input())
+OTISH = {"yangi": {"tolandi", "bekor"}, "tolandi": {"yuborildi", "bekor"}, "yuborildi": {"yetkazildi"}}
+for _ in range(n):
+    matn, imzo = input().rsplit("|", 1)
+    # 1) imzo  2) takror  3) holat o‘tishi  4) qabul
+    </script>
+    <script type="application/json" class="testlar">[
+     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"aralash oqim"},
+     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"yangi id, lekin takroriy holat"},
+     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"noto‘g‘ri kalit"}
+    ]</script>
+    <script type="text/plain" class="yechim">
+import json, hmac, hashlib
+kalit = input().strip()
+n = int(input())
+OTISH = {"yangi": {"tolandi", "bekor"}, "tolandi": {"yuborildi", "bekor"}, "yuborildi": {"yetkazildi"}}
+holat = {}
+qabul_qilingan = set()
+for _ in range(n):
+    matn, imzo = input().rsplit("|", 1)
+    kutilgan = hmac.new(kalit.encode(), matn.encode(), hashlib.sha256).hexdigest()[:16]
+    if not hmac.compare_digest(kutilgan, imzo.strip()):
+        print("RAD: imzo")
+        continue
+    h = json.loads(matn)
+    if h["id"] in qabul_qilingan:
+        print("TAKROR")
+        continue
+    joriy = holat.get(h["buyurtma"], "yangi")
+    if h["holat"] not in OTISH.get(joriy, set()):
+        print("RAD: holat")
+        continue
+    qabul_qilingan.add(h["id"])
+    holat[h["buyurtma"]] = h["holat"]
+    print("QABUL")
+if holat:
+    print("Yakuniy: " + ", ".join(f"{b}={holat[b]}" for b in sorted(holat)))
+else:
+    print("Yakuniy: yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Marketpleysda SMS bildirishnomani qanday yuborish to‘g‘ri?","o":["Navbatga hodisa qo‘yib, asinxron","Buyurtma so‘rovi ichida sinxron, timeout’siz","Umumiy baza orqali","Kunlik CSV fayl bilan"],"a":0,"e":"Ikkinchi darajali, kechikishi mumkin, lekin yo‘qolmasligi kerak — navbat."},
+   {"q":"REST uslubiga mos URL qaysi?","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /qabullar/15/ochirish","GET /qabullar/ochir/15"],"a":0,"e":"Resurs — URL, harakat — metod."},
+   {"q":"Idempotentlik kalitining vazifasi nima?","o":["Qayta yuborilgan so‘rov operatsiyani ikkinchi marta bajarmasligini ta’minlash","So‘rovni shifrlash","Foydalanuvchini autentifikatsiya qilish","Javobni tezlashtirish"],"a":0,"e":"Server kalitni eslab qoladi va takrorda avvalgi natijani qaytaradi."},
+   {"q":"Eksponensial backoff’da 3-urinishdan oldingi kutish (asos 400 ms, chegara yo‘q)?","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
+   {"q":"Webhook xabarining haqiqiyligini nima tasdiqlaydi?","o":["Maxfiy kalit bilan hisoblangan imzo (HMAC) mosligi","URL’ning maxfiyligi","JSON formatining to‘g‘riligi","Xabar kelgan vaqt"],"a":0,"e":"Kalitni bilmagan odam to‘g‘ri imzo yasay olmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>To‘rt asosiy integratsiya usulini sanang va har biriga misol keltiring.</summary><p>Fayl almashish (bankka CSV), umumiy baza (eski tizimlar), API chaqiruvi (to‘lov), xabar navbati (SMS, logistika hodisalari).</p></details>
+    <details class="qa"><summary>Sinxron va asinxron aloqani qaysi mezonlar bo‘yicha tanlaysiz?</summary><p>Natija darhol kerakmi; qabul qiluvchi ishlamasa asosiy jarayon to‘xtashi joizmi; yuklama cho‘qqilari; tartib va yetkazish kafolati talablari.</p></details>
+    <details class="qa"><summary>REST API ni loyihalashning asosiy qoidalari qanday?</summary><p>URL — resurs (ot, ko‘plik), harakat — HTTP metodi; holatsiz so‘rovlar; to‘g‘ri holat kodlari; bir xil xato tuzilishi; versiyalash.</p></details>
+    <details class="qa"><summary>400, 401, 403, 404, 409 kodlarining farqi nimada?</summary><p>400 — noto‘g‘ri so‘rov; 401 — autentifikatsiya yo‘q; 403 — huquq yo‘q; 404 — resurs yo‘q; 409 — resurs holati bilan ziddiyat.</p></details>
+    <details class="qa"><summary>Idempotentlik nima va qaysi metodlar tabiatan idempotent?</summary><p>Takroriy so‘rov natijani o‘zgartirmasligi. GET, PUT, DELETE — idempotent; POST — yo‘q, uni kalit bilan idempotent qilinadi.</p></details>
+    <details class="qa"><summary>Nega qayta urinishda eksponensial backoff va jitter ishlatiladi?</summary><p>Tiklanayotgan servisni bir vaqtdagi ommaviy so‘rovlar bilan qayta yiqitmaslik uchun: kutish oshib boradi va tasodifiy siljish urinishlarni vaqt bo‘yicha tarqatadi.</p></details>
+    <details class="qa"><summary>Kiruvchi ma’lumotni validatsiya qilish nega integratsiyada majburiy?</summary><p>Shartnoma o‘zgarishi yoki xato xabar jimgina keyingi tizimlarga o‘tib ketmasligi uchun; xato chegarada, aniq xabar bilan ushlanadi.</p></details>
+    <details class="qa"><summary>Webhook imzosi qanday tekshiriladi?</summary><p>Qabul qiluvchi xabar matnidan umumiy maxfiy kalit bilan HMAC hisoblaydi va kelgan imzo bilan doimiy vaqtli funksiya (compare_digest) orqali solishtiradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining dasturiy tuzilishi va ma’lumotlar almashinuvini tashkil etishni o‘rganish»</b> (12 soat). Bu amaliyotda uning ikkinchi qismini — <b>ma’lumotlar almashinuvi</b>ni bajarasiz (birinchi qismi — 17-amaliyotda). Variantingiz uchun: integratsiya xaritasi, REST shartnomasi (kamida 5 endpoint), asosiy jarayonning sequence diagrammasi (sinxron va asinxron qismlar bilan), format xaritalash jadvali va ishonchlilik siyosatini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: onlayn chipta — to‘lov provayderi, fiskal chek, SMS, haydovchi planshetiga yo‘lovchilar ro‘yxati.",
+   "Poliklinika: navbat — SMS eslatma, davlat tibbiyot reyestri (shartli), laboratoriya natijalari.",
+   "Marketpleys: buyurtma — to‘lov webhook’i, logistika, sotuvchi kabineti, kunlik hisobot fayli.",
+   "HEMIS’ga o‘xshash tizim: stipendiya ro‘yxati bankka, kutubxona tizimi, Telegram-bot bildirishnomalari.",
+   "Kutubxona: elektron katalog, universitet talabalar bazasi bilan sinxronlash, eslatma xabarlari.",
+   "Mehmonxona: bron agregatorlari, to‘lov, mehmonlarni ro‘yxatga olish xizmati (shartli).",
+   "Ovqat yetkazish: restoran paneli, kuryer ilovasi, to‘lov, xarita servisi.",
+   "Avtomaktab: imtihon natijalari, to‘lovlar, SMS, instruktorlar jadvali.",
+   "Dorixonalar tarmog‘i: yetkazib beruvchi narxlar fayli, ombor qoldig‘i sinxronlash, elektron retsept (shartli).",
+   "Fitnes-klub: turniket kirish hodisalari, to‘lov, mobil ilova, murabbiylar jadvali.",
+   "Transport kartasi: validator hodisalari (offlayn bufer bilan), to‘ldirish, tarif serveri.",
+   "Konferensiya: ro‘yxatdan o‘tish, to‘lov, sertifikat generatsiyasi, e-mail jo‘natma."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Integratsiya xaritasi to‘liq, usullar asoslangan</td><td>1</td></tr>
+    <tr><td>REST shartnoma: resurslar, metodlar, JSON namunalar, holat kodlari, versiya</td><td>2</td></tr>
+    <tr><td>Sequence diagramma: sinxron/asinxron qismlar, xato yo‘llari</td><td>1</td></tr>
+    <tr><td>Ishonchlilik: timeout, backoff, idempotentlik, validatsiya, imzo</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tarmoq ishonchsiz</b>Javob kelmasligi, kechikishi va ikki marta kelishi — me’yor; loyiha buni hisobga oladi.</div>
+    <div><b>Xarita</b>Kim, nima, qanday usul, format va xatoda nima — integratsiya xaritasining besh ustuni.</div>
+    <div><b>Sinxron yoki navbat</b>Asosiy natija — sinxron (timeout bilan), ikkinchi darajali — asinxron.</div>
+    <div><b>REST shartnoma</b>Resurs + metod + holat kodi + bir xil xato tuzilishi + versiya.</div>
+    <div><b>Chegarada validatsiya</b>Kiruvchi ma’lumot shartnoma bo‘yicha tekshiriladi; format xaritalash alohida qatlam.</div>
+    <div><b>Takror xavfsiz</b>Idempotentlik kaliti va backoff + jitter qayta urinishni xavfsiz qiladi.</div>
+    <div><b>Imzo</b>Webhook manbasini faqat kriptografik imzo tasdiqlaydi.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← Oldingi dars</small><b>17-amaliy mashg‘ulot. Axborot tizimining dasturiy tuzilishini ishlab chiqish</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>Keyingi dars →</small><b>19-amaliy mashg‘ulot. Axborot tizimi xavfsizligini tashkil etish</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «Axborot tizimlarini loyihalash» fan dasturi (ATL1106) asosida · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'atl26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'atl26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('atl26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('atl26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=080afe63"></script>
+</body>
+</html>
