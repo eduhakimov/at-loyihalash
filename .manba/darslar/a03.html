@@ -1,0 +1,448 @@
+<!--meta
+{
+  "lead": "Avtovokzal chipta tizimi «ishlamayapti» deyishadi. Lekin aynan nima ishlamayapti: server, to‘lov shlyuzi, narx formulasi, bekatlar ma’lumotnomasi yoki kassirning yo‘riqnomasi? Bugun tizimni ikki o‘q bo‘yicha qismlarga ajratasiz: <b>funksional quyi tizimlar</b> (tizim nima qiladi) va <b>ta’minlovchi quyi tizimlar</b> (nima hisobiga ishlaydi). So‘ng simulyatorda qismlarni birma-bir «o‘chirib», qaysi biri butun tizimni yiqitishini topasiz.",
+  "goals": [
+    "axborot tizimini funksional va ta’minlovchi quyi tizimlarga ajrata olasiz",
+    "axborot, texnik, dasturiy, matematik, lingvistik, huquqiy va tashkiliy ta’minot tarkibini misollar bilan ko‘rsata olasiz",
+    "«funksional × ta’minlovchi» tarkib matritsasini tuza olasiz",
+    "qismlar orasidagi bog‘liqlikni tahlil qilib, yagona ishdan chiqish nuqtalarini (SPOF) aniqlay olasiz",
+    "axborot ta’minotining bir qismi — klassifikator jadvalini SQL’da yarata olasiz",
+    "saqlash hajmini hisoblab, texnik ta’minotga oddiy talab qo‘ya olasiz"
+  ],
+  "z": "Butunni qismlarga ajrat",
+  "pyto": "Dekompozitsiya — loyihachining asosiy quroli. Lekin qismlarni sanash yetarli emas: <b>qaysi qism nimaga bog‘liq</b> ekanini yozing. Nosozliklarning aksariyati qismlarning o‘zida emas, ular orasidagi «choklarda» tug‘iladi."
+}
+-->
+<div class="hook"><b class="q">Nega yangi server sotib olingan tizim baribir «yiqildi»?</b><p>Avtovokzal rahbariyati bayram oldidan yangi, kuchli server oldi. Bayram arafasida esa onlayn sotuv baribir to‘xtadi. Sabab — serverda emas: SMS-provayder bilan shartnoma muddati tugagan, tasdiqlash kodi kelmagani uchun hech kim to‘lovni yakunlay olmagan. Boshqa kassada esa narx noto‘g‘ri chiqqan: yangi tarif <b>matematik ta’minotga</b> kiritilmagan. Texnik ta’minot a’lo, lekin tizimning boshqa qismlari unutilgan. Bugun «tizim qismlari» degani faqat «temir va dastur» emasligini ko‘rasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Funksional quyi tizim","d":"Tizimning ma’lum biznes-funksiyasini bajaruvchi qismi: «Reyslar jadvali», «Chipta sotuvi», «Qaytarish», «Hisobotlar»."},
+   {"t":"Ta’minlovchi quyi tizim","d":"Barcha funksional quyi tizimlar ishlashi uchun umumiy asos: axborot, texnik, dasturiy, matematik, lingvistik, huquqiy, tashkiliy ta’minot."},
+   {"t":"Axborot ta’minoti","d":"Ma’lumotlar bazalari, klassifikatorlar, kodlash tizimlari, hujjat shakllari va ma’lumot oqimlari majmui."},
+   {"t":"Texnik ta’minot","d":"Serverlar, ishchi stansiyalar, tarmoq uskunalari, kassa terminallari, printerlar, validatorlar."},
+   {"t":"Dasturiy ta’minot","d":"Tizimli (OT, MBBT) va amaliy dasturlar, kutubxonalar, tashqi xizmatlar bilan ulanish modullari."},
+   {"t":"Matematik ta’minot","d":"Algoritmlar, formulalar va modellar: narx hisoblash, o‘rindiq taqsimlash, reyting, prognoz."},
+   {"t":"Lingvistik ta’minot","d":"Tizimdagi atamalar lug‘ati, interfeys tillari, kodlar va qisqartmalar, qidiruv sinonimlari."},
+   {"t":"Huquqiy va tashkiliy ta’minot","d":"Huquqiy: qonunlar, shartnomalar, litsenziyalar. Tashkiliy: tuzilma, rollar, reglamentlar, yo‘riqnomalar."},
+   {"t":"SPOF (Single Point of Failure)","d":"Yagona ishdan chiqish nuqtasi — o‘zi ishdan chiqsa butun tizim yoki muhim funksiya to‘xtaydigan, zaxirasi yo‘q qism."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Axborot tizimining tarkibi odatda <b>ikki o‘q</b> bo‘yicha tavsiflanadi. Vertikal o‘q — funksional quyi tizimlar: foydalanuvchi ko‘radigan «xizmatlar». Gorizontal o‘q — ta’minlovchi quyi tizimlar: ular barcha funksiyalar uchun umumiy. Bu yondashuv MDH davlatlarida keng tarqalgan avtomatlashtirilgan tizimlar standartlari (GOST 34 seriyasi) an’anasidan kelib chiqqan va 1-amaliyotdagi «beshta komponent» modelini kengaytiradi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 320" role="img" aria-label="Funksional va ta’minlovchi quyi tizimlar matritsasi">
+      <defs><pattern id="a03-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="320" fill="#0B1B33"/><rect width="720" height="320" fill="url(#a03-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <text x="400" y="24" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="13">FUNKSIONAL QUYI TIZIMLAR (nima qiladi)</text>
+        <g fill="none" stroke="#FDE68A" stroke-width="1.4">
+          <rect x="190" y="36" width="120" height="270" rx="4"/><rect x="320" y="36" width="120" height="270" rx="4"/><rect x="450" y="36" width="120" height="270" rx="4"/><rect x="580" y="36" width="120" height="270" rx="4"/>
+        </g>
+        <text x="250" y="56" fill="#FDE68A" text-anchor="middle">Reyslar</text><text x="380" y="56" fill="#FDE68A" text-anchor="middle">Sotuv</text><text x="510" y="56" fill="#FDE68A" text-anchor="middle">Qaytarish</text><text x="640" y="56" fill="#FDE68A" text-anchor="middle">Hisobotlar</text>
+        <g fill="rgba(125,211,252,.10)" stroke="#7DD3FC" stroke-width="1.2">
+          <rect x="20" y="70" width="680" height="28"/><rect x="20" y="102" width="680" height="28"/><rect x="20" y="134" width="680" height="28"/><rect x="20" y="166" width="680" height="28"/><rect x="20" y="198" width="680" height="28"/><rect x="20" y="230" width="680" height="28"/><rect x="20" y="262" width="680" height="28"/>
+        </g>
+        <g fill="#EAF4FF">
+          <text x="30" y="89">Axborot</text><text x="30" y="121">Texnik</text><text x="30" y="153">Dasturiy</text><text x="30" y="185">Matematik</text><text x="30" y="217">Lingvistik</text><text x="30" y="249">Huquqiy</text><text x="30" y="281">Tashkiliy</text>
+        </g>
+        <text x="105" y="312" fill="#7DD3FC" text-anchor="middle" font-size="11">TA’MINLOVCHI</text>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Tarkib matritsasi: har bir funksional quyi tizim barcha ta’minot qatlamlarini «kesib o‘tadi»</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">3.1-jadval. Ta’minlovchi quyi tizimlar (avtovokzal chipta tizimi misolida)</div>
+  <table><thead><tr><th>Ta’minot</th><th>Tarkibi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Axborot</td><td>MB, klassifikatorlar, hujjat shakllari, ma’lumot oqimlari</td><td>bekatlar klassifikatori, «Reys» va «Chipta» jadvallari, chipta shakli</td></tr>
+    <tr><td>Texnik</td><td>serverlar, tarmoq, terminallar, periferiya</td><td>server, kassa kompyuteri, chipta printeri, QR-skaner</td></tr>
+    <tr><td>Dasturiy</td><td>OT, MBBT, amaliy dasturlar, integratsiya modullari</td><td>Linux, PostgreSQL, sotuv veb-ilovasi, to‘lov moduli</td></tr>
+    <tr><td>Matematik</td><td>algoritmlar, formulalar, modellar</td><td>masofa × tarif narx formulasi, imtiyozli chegirma, o‘rindiq tanlash algoritmi</td></tr>
+    <tr><td>Lingvistik</td><td>atamalar, interfeys tillari, kodlar</td><td>o‘zbek/rus interfeysi, «reys», «yo‘nalish», «bron» atamalari lug‘ati</td></tr>
+    <tr><td>Huquqiy</td><td>qonunlar, shartnomalar, litsenziyalar</td><td>shaxsga doir ma’lumotlar to‘g‘risidagi qonun, to‘lov tizimi bilan shartnoma, ommaviy oferta</td></tr>
+    <tr><td>Tashkiliy</td><td>tuzilma, rollar, reglamentlar</td><td>kassir yo‘riqnomasi, chipta qaytarish tartibi, smena topshirish reglamenti</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ba’zi manbalar ro‘yxatga <b>ergonomik</b> (inson va texnika o‘zaro moslashuvi), <b>metrologik</b> (o‘lchov aniqligi) va <b>uslubiy</b> ta’minotni ham qo‘shadi. Ro‘yxat uzunligi muhim emas; muhimi — loyihada hech bir qatlam e’tibordan chetda qolmasin.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Chipta narxini hisoblash formulasi — dasturiy ta’minotga kiradi.","a":false,"e":"Formula — <b>matematik</b> ta’minot; uni amalga oshirgan kod dasturiy ta’minotga kiradi."},
+   {"s":"Bekatlar kodlari ro‘yxati (klassifikator) — axborot ta’minoti.","a":true,"e":"Klassifikator va kodlash tizimlari — axborot ta’minotining yadrosi."},
+   {"s":"To‘lov tizimi bilan imzolangan shartnoma — huquqiy ta’minot.","a":true,"e":"Integratsiyaning yuridik asosi; usiz texnik ulanish noqonuniy bo‘ladi."},
+   {"s":"Funksional quyi tizimlar soni ta’minlovchi quyi tizimlar soniga teng bo‘lishi shart.","a":false,"e":"Ular mustaqil o‘qlar: 4 ta funksiya va 7 ta ta’minot qatlami bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AT qismlari" data-sub="3-amaliy">
+  <h2>Axborot tizimining asosiy qismlarini aniqlash</h2>
+  <p class="lead-p">Running case — viloyat avtovokzalining chipta tizimi. Avval funksional dekompozitsiya, so‘ng ta’minot qatlamlari, keyin bog‘liqliklar va ishdan chiqish tahlili.</p>
+
+  <h3>Namunaviy topshiriq 1. Funksional dekompozitsiya</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tizim maqsadidan boshlang</div><p>«Yo‘lovchilarga reyslarga chipta sotish va o‘rindiqlardan to‘liq foydalanish». Har bir funksional quyi tizim shu maqsadga xizmat qilishi kerak.</p></li>
+    <li><div class="st-title">Fe’llarni ajrating</div><p>Reyslarni <i>rejalashtirish</i>, chipta <i>sotish</i> (onlayn va kassa), chiptani <i>qaytarish</i>, yo‘lovchilarni <i>xabardor qilish</i>, natijalarni <i>hisobot</i> qilish. Har bir guruh — bitta quyi tizim nomzodi.</p></li>
+    <li><div class="st-title">Kesishishlarni tekshiring</div><p>«Kassa sotuvi» va «Onlayn sotuv» bitta quyi tizimmi? Biznes-qoidalar bir xil (o‘rindiq, narx) — demak bitta «Sotuv» quyi tizimi, ikki xil kanal bilan.</p></li>
+    <li><div class="st-title">Natijani 4–7 ta quyi tizimga keltiring</div><p>Reyslar jadvali · Sotuv · Qaytarish · Xabarnomalar · Hisobotlar · Administrlash. Juda mayda bo‘lish (30 ta quyi tizim) ham, juda yirik (2 ta) ham tahlilga yordam bermaydi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Ta’minot qatlamlari bo‘yicha kartochka</h3>
+  <p>Endi har bir elementni qaysi ta’minot qatlamiga tegishli ekanini aniqlaymiz. Konstruktorda kartochkani tanlab, mos qatlamga bosing.</p>
+  <div class="card" id="a03-tm">
+    <style>
+      #a03-tm .a03-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a03-tm .a03-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+      #a03-tm .a03-bin{min-height:100px;padding:8px;border:1.5px solid rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a03-tm .a03-bin:hover{border-color:var(--accent-2)}
+      #a03-tm .a03-bin h5{margin:0 0 6px;font:600 .8rem var(--f-mono);color:var(--accent);text-transform:uppercase}
+      #a03-tm .a03-c{display:inline-block;margin:3px 0;padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.84rem;text-align:left;cursor:pointer;line-height:1.3}
+      #a03-tm .a03-bin .a03-c{display:block;width:100%}
+      #a03-tm .a03-c.sel{outline:2px solid var(--accent-2);outline-offset:1px}
+      #a03-tm .a03-c.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a03-tm .a03-c.bad{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a03-tm .a03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a03-tm .a03-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Ta’minot qatlamlari konstruktori</h4>
+    <div class="a03-pool"></div>
+    <div class="a03-bins"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a03-chk" type="button">Tekshirish</button><button class="btn sm a03-rst" type="button">↻ Qaytadan</button><span class="a03-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a03-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-tm'); if(!w) return;
+    var BINS=['Axborot','Texnik','Dasturiy','Matematik','Lingvistik','Huquqiy','Tashkiliy'];
+    var IT=[
+      ['Bekatlar klassifikatori (kod, nom, viloyat)',0,'Klassifikator — axborot ta’minoti.'],
+      ['Elektron chipta shakli (maydonlar tarkibi)',0,'Hujjat shakli — axborot ta’minoti.'],
+      ['Ma’lumotlar bazasi serveri',1,'Fizik uskuna — texnik ta’minot.'],
+      ['Kassadagi termoprinter',1,'Periferiya — texnik ta’minot.'],
+      ['PostgreSQL MBBT',2,'Tizimli dastur — dasturiy ta’minot.'],
+      ['To‘lov shlyuzi bilan ulanish moduli',2,'Integratsiya kodi — dasturiy ta’minot.'],
+      ['Narx = masofa × km tarifi × mavsum koeffitsiyenti',3,'Formula — matematik ta’minot.'],
+      ['Bo‘sh o‘rindiqlarni yonma-yon taqsimlash algoritmi',3,'Algoritm — matematik ta’minot.'],
+      ['O‘zbek va rus tilidagi interfeys matnlari',4,'Interfeys tillari — lingvistik ta’minot.'],
+      ['«Bron», «reys», «yo‘nalish» atamalarining yagona lug‘ati',4,'Atamalar lug‘ati — lingvistik ta’minot.'],
+      ['Shaxsga doir ma’lumotlarni qayta ishlashga rozilik matni',5,'Qonun talabi — huquqiy ta’minot.'],
+      ['SMS-provayder bilan xizmat shartnomasi',5,'Shartnoma — huquqiy ta’minot.'],
+      ['Chipta qaytarish tartibi (jo‘nashdan 2 soat oldingacha)',6,'Reglament — tashkiliy ta’minot.'],
+      ['Kassir smenasini topshirish yo‘riqnomasi',6,'Yo‘riqnoma — tashkiliy ta’minot.']
+    ];
+    var place={}, sel=null;
+    var pool=w.querySelector('.a03-pool'), bins=w.querySelector('.a03-bins'), fb=w.querySelector('.a03-fb'), sc=w.querySelector('.a03-sc');
+    function chip(i){ var b=document.createElement('button'); b.type='button'; b.className='a03-c'+(sel===i?' sel':''); b.textContent=IT[i][0]; b.dataset.i=i; return b; }
+    function render(){
+      pool.innerHTML=''; var left=0;
+      IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hamma kartochka joylandi — «Tekshirish»ni bosing.</span>';
+      bins.innerHTML='';
+      BINS.forEach(function(nm,bi){ var d=document.createElement('div'); d.className='a03-bin'; d.innerHTML='<h5>'+nm+'</h5>';
+        IT.forEach(function(it,i){ if(place[i]===bi){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval yuqoridagi kartochkalardan birini tanlang.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
+        bins.appendChild(d); });
+    }
+    w.querySelector('.a03-chk').onclick=function(){ var ok=0,n=0,msg=[];
+      IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+BINS[it[1]]+': '+it[2]); });
+      bins.querySelectorAll('.a03-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+IT.length;
+      fb.innerHTML= ok===IT.length ? 'Barakalla! 14 ta elementning hammasi o‘z qatlamida. Endi ularni 3.1-rasmdagi matritsaga joylab ko‘ring.' : (n<IT.length?'Joylanmagan kartochkalar: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+    };
+    w.querySelector('.a03-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Simulyator: qismni o‘chiring — nima buziladi?</h3>
+  <p>Chap tomonda tizim qismlari. Birini yoki bir nechtasini «o‘chiring» va funksional quyi tizimlar holatini kuzating: <b>ishlaydi</b>, <b>cheklangan</b> yoki <b>to‘xtadi</b>. Qaysi qismlar yagona ishdan chiqish nuqtasi ekanini toping.</p>
+  <div class="card" id="a03-sim">
+    <style>
+      #a03-sim .a03-sg{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:14px}
+      @media (max-width:700px){#a03-sim .a03-sg{grid-template-columns:1fr}}
+      #a03-sim label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:.9rem}
+      #a03-sim label:hover{background:var(--surface-2)}
+      #a03-sim label small{display:block;color:var(--muted);font-size:.76rem}
+      #a03-sim .a03-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+      #a03-sim .a03-s{padding:10px;border-radius:10px;border:1.5px solid var(--ok);background:rgba(52,211,153,.08);font:600 .86rem var(--f-mono)}
+      #a03-sim .a03-s span{display:block;font:400 .76rem var(--f-body);color:var(--text-2);margin-top:4px}
+      #a03-sim .a03-s.deg{border-color:var(--warn);background:rgba(251,191,36,.1)}
+      #a03-sim .a03-s.down{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a03-sim .a03-log{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem;min-height:40px}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Ishdan chiqish simulyatori</h4>
+    <div class="a03-sg"><div class="a03-comps"></div><div><div class="a03-sub"></div><div class="a03-log"></div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm a03-all" type="button">Hammasini yoqish</button><button class="btn sm primary a03-spof" type="button">SPOF tahlili</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-sim'); if(!w) return;
+    var SUB=['Reyslar jadvali','Onlayn sotuv','Kassa sotuvi','Qaytarish','SMS xabarnoma','Hisobotlar'];
+    var C=[
+      ['Ma’lumotlar bazasi serveri','texnik',{0:2,1:2,2:2,3:2,4:1,5:2},'Barcha ma’lumot shu yerda: zaxira nusxasiz server — klassik SPOF.'],
+      ['Internet kanali (provayder)','texnik',{1:2,4:2,3:1},'Onlayn kanal to‘xtaydi; kassa lokal tarmoqda ishlashda davom etadi.'],
+      ['To‘lov shlyuzi bilan ulanish','dasturiy',{1:2,3:1},'Onlayn to‘lov yo‘q; qaytarish faqat naqd kassada.'],
+      ['SMS-provayder shartnomasi','huquqiy',{4:2,1:1},'Tasdiqlash kodi kelmaydi — onlayn sotuv qisman to‘xtaydi.'],
+      ['Narx hisoblash formulasi (tarif)','matematik',{1:2,2:2,3:1},'Narx noma’lum bo‘lsa, hech bir kanal chipta sota olmaydi.'],
+      ['Bekatlar klassifikatori','axborot',{0:2,1:2,2:2,5:1},'Yo‘nalishni tanlab bo‘lmaydi — klassifikator ko‘plab funksiyalar uchun umumiy.'],
+      ['Kassir (smenadagi xodim)','tashkiliy',{2:2,3:1},'Faqat kassa kanali to‘xtaydi; onlayn kanal davom etadi.'],
+      ['Qaytarish reglamenti','tashkiliy',{3:2},'Qoida aniqlanmagan — qaytarishni rasmiylashtirib bo‘lmaydi.']
+    ];
+    var off={};
+    var cw=w.querySelector('.a03-comps'), sw=w.querySelector('.a03-sub'), log=w.querySelector('.a03-log');
+    C.forEach(function(c,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" checked data-i="'+i+'"><span>'+c[0]+'<small>'+c[1]+' ta’minot</small></span>'; cw.appendChild(l); });
+    function upd(){
+      var st=SUB.map(function(){return 0;}), why=SUB.map(function(){return [];});
+      C.forEach(function(c,i){ if(!off[i]) return; Object.keys(c[2]).forEach(function(k){ var v=c[2][k]; if(v>st[k]) st[k]=v; why[k].push(c[0]); }); });
+      sw.innerHTML='';
+      SUB.forEach(function(s,k){ var d=document.createElement('div'); d.className='a03-s'+(st[k]===2?' down':st[k]===1?' deg':''); d.innerHTML=s+'<span>'+(st[k]===2?'TO‘XTADI':st[k]===1?'cheklangan':'ishlaydi')+(why[k].length?' — '+why[k].join(', '):'')+'</span>'; sw.appendChild(d); });
+      var msgs=[]; C.forEach(function(c,i){ if(off[i]) msgs.push('<b>'+c[0]+'</b>: '+c[3]); });
+      var down=st.filter(function(x){return x===2;}).length;
+      log.innerHTML=msgs.length?msgs.join('<br>')+'<br><b>To‘xtagan quyi tizimlar: '+down+' / '+SUB.length+'</b>':'Barcha qismlar ishlayapti. Biror qismni o‘chirib ko‘ring.';
+    }
+    cw.addEventListener('change',function(e){ var i=+e.target.dataset.i; off[i]=!e.target.checked; upd(); });
+    w.querySelector('.a03-all').onclick=function(){ off={}; cw.querySelectorAll('input').forEach(function(x){x.checked=true;}); upd(); };
+    w.querySelector('.a03-spof').onclick=function(){
+      var r=C.map(function(c){ var d=0; Object.keys(c[2]).forEach(function(k){ if(c[2][k]===2) d++; }); return [c[0],d]; }).sort(function(a,b){return b[1]-a[1];});
+      log.innerHTML='<b>Har bir qism yolg‘iz o‘chsa, nechta quyi tizim to‘xtaydi:</b><br>'+r.map(function(x){return (x[1]>=3?'<b style="color:var(--bad)">'+x[0]+': '+x[1]+'</b>':x[0]+': '+x[1]);}).join('<br>')+'<br>Xulosa: 3 va undan ko‘p quyi tizimni to‘xtatadigan qismlar uchun loyihada <b>zaxira</b> (replika, ikkinchi provayder, tarif jadvali nusxasi) ko‘zda tutiladi.';
+    };
+    upd();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Qism va bog‘liqlik"><script type="application/json">
+  [{"t":"Yangi tarif","task":"<p>1-martdan chipta tarifi 12% oshdi. Dasturchi kodni o‘zgartirmadi, lekin administrator «tariflar» jadvaliga yangi qiymatni kiritdi va hammasi to‘g‘ri ishladi.</p>","predict":{"q":"Bu qaysi loyiha qarori tufayli mumkin bo‘ldi?","o":["Matematik ta’minot parametrlari axborot ta’minotida (jadvalda) saqlangan","Server kuchli bo‘lgani uchun","Kassir yaxshi o‘qitilgani uchun","Bu tasodif"],"a":0},"result":"Formula koeffitsiyentlari <b>ma’lumot</b> sifatida saqlangan.","why":"Formulaning tuzilishi kodda, raqamlari esa jadvalda — tarif o‘zgarsa, faqat ma’lumot yangilanadi.","more":"Bu tamoyil «konfiguratsiya kodga qattiq yozilmaydi» deyiladi; talablarda uni alohida ko‘rsatish foydali."},
+   {"t":"Ikki xil «reys»","task":"<p>Kassa dasturida «reys» — bitta sanadagi bitta qatnov, hisobot modulida esa «reys» — doimiy yo‘nalish (Andijon–Toshkent). Hisobotda raqamlar mos kelmay qoldi.</p>","predict":{"q":"Qaysi ta’minot qatlamidagi kamchilik?","o":["Lingvistik (atamalar lug‘ati yo‘q)","Texnik","Huquqiy","Hech qaysi — bu dasturchi xatosi"],"a":0},"result":"<b>Lingvistik ta’minot</b> kamchiligi.","why":"Bitta atama ikki ma’noda ishlatilgan. Yagona atamalar lug‘ati (glossariy) bo‘lganda bu xato loyiha bosqichida ushlanardi.","more":"Glossariy — har bir talablar hujjatining majburiy bo‘limi (5–7-amaliyotlar)."},
+   {"t":"Shartnoma tugadi","task":"<p>SMS-provayder bilan shartnoma muddati o‘tdi. Kod, server va tarmoq — hammasi joyida.</p>","predict":{"q":"Qaysi funksiya birinchi bo‘lib to‘xtaydi?","o":["SMS xabarnoma (va undan bog‘liq onlayn tasdiqlash)","Kassa sotuvi","Reyslar jadvali","Hisobotlar"],"a":0},"result":"<b>SMS xabarnoma</b> to‘xtaydi; onlayn sotuv cheklanadi.","why":"Huquqiy ta’minot ham texnik ta’minot kabi «ishdan chiqishi» mumkin. Shartnoma muddati — monitoring qilinadigan ko‘rsatkich.","more":"Tashkiliy ta’minotga «shartnomalar muddatini kuzatish» reglamentini qo‘shish — arzon va samarali yechim."},
+   {"t":"Kassir kasal","task":"<p>Kichik bekatdagi yagona kassir kasal bo‘lib qoldi, onlayn sotuv esa ishlayapti.</p>","predict":{"q":"Tizim holati qanday?","o":["Kassa kanali to‘xtagan, tizim cheklangan holda ishlaydi","Butun tizim to‘xtagan","Hech narsa o‘zgarmagan","Faqat hisobotlar to‘xtagan"],"a":0},"result":"<b>Cheklangan ish</b>: onlayn kanal ishlaydi, kassa yo‘q.","why":"Odam ham tizim qismi va SPOF bo‘lishi mumkin. Ikki kanal (onlayn + kassa) bir-birini qisman zaxiralaydi.","more":"Loyihada «zaxira xodim» yoki «chiptani haydovchidan sotib olish» kabi tashkiliy chora yoziladi."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ikki o‘q: funksional quyi tizimlar (nima qiladi) × ta’minlovchi quyi tizimlar (nima hisobiga).</li>
+    <li>Ta’minot: axborot, texnik, dasturiy, matematik, lingvistik, huquqiy, tashkiliy.</li>
+    <li>Formula — matematik, uning kodi — dasturiy, koeffitsiyentlari — axborot ta’minotida.</li>
+    <li>SPOF — zaxirasiz, o‘zi to‘xtasa ko‘p funksiyani to‘xtatadigan qism; uni loyihada zaxiralang.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>SMS shartnomasi tugashi — huquqiy qatlam nosozligi; server ham, kod ham aybsiz.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Fanlar klassifikatori (kodlar) noto‘g‘ri bo‘lsa, transkript ham, o‘quv reja ham, hisobot ham buziladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Kategoriyalar daraxti — axborot ta’minoti; qidiruv sinonimlari («krossovka» = «sport poyabzali») — lingvistik ta’minot.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tasniflash, so‘rov yo‘li, SQL’da klassifikator, saqlash hajmi hisob-kitobi va tarkib matritsasi artefakti.</p>
+
+  <div class="w-match" data-title="1. Ta’minot qatlami va misol"><script type="application/json">
+  [["Axborot ta’minoti","Fanlar klassifikatori va transkript shakli"],
+   ["Texnik ta’minot","Klinikadagi navbat terminali va printer"],
+   ["Dasturiy ta’minot","MBBT va amaliy veb-ilova"],
+   ["Matematik ta’minot","Reyting balini hisoblash formulasi"],
+   ["Lingvistik ta’minot","Interfeysning o‘zbek, rus va ingliz tilidagi matnlari"],
+   ["Huquqiy ta’minot","Dasturiy ta’minot litsenziyasi va shartnomalar"],
+   ["Tashkiliy ta’minot","Baho qo‘yish reglamenti va rollar taqsimoti"],
+   ["Funksional quyi tizim","«Qabulga yozilish» moduli"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qaysi qatlam?"><script type="application/json">
+  [{"q":"Uzum’dagi «tovar kategoriyalari daraxti» qaysi ta’minotga kiradi?","o":["Axborot","Matematik","Texnik","Huquqiy"],"a":0,"e":"Klassifikator (ierarxik kodlash) — axborot ta’minoti."},
+   {"q":"Klinikada «bir shifokorga bir vaqtga bitta bemor» qoidasini tekshiruvchi algoritm…","o":["Matematik ta’minot (algoritm), uni bajaruvchi kod — dasturiy","Faqat lingvistik ta’minot","Huquqiy ta’minot","Texnik ta’minot"],"a":0,"e":"Algoritm — matematik, uning dasturiy amalga oshirilishi — dasturiy ta’minot."},
+   {"q":"HEMIS’dagi «o‘qituvchi bahoni 3 kun ichida qo‘yadi» qoidasi qaysi qatlam?","o":["Tashkiliy","Texnik","Lingvistik","Axborot"],"a":0,"e":"Reglament — tashkiliy ta’minot."},
+   {"q":"Avtovokzal tizimidagi QR-skaner…","o":["Texnik","Dasturiy","Axborot","Matematik"],"a":0,"e":"Fizik qurilma — texnik ta’minot."},
+   {"q":"«Yo‘lovchi», «passajir», «mijoz» so‘zlari hujjatlarda aralash ishlatilyapti. Qaysi qatlam yetishmayapti?","o":["Lingvistik (yagona glossariy)","Texnik","Huquqiy","Matematik"],"a":0,"e":"Atamalar lug‘ati yo‘qligi — lingvistik ta’minot kamchiligi."},
+   {"q":"Funksional quyi tizimga misol qaysi?","o":["«Chipta qaytarish» moduli","PostgreSQL","Kassir yo‘riqnomasi","Bekatlar klassifikatori"],"a":0,"e":"Biznes-funksiyani bajaruvchi qism — funksional quyi tizim; qolganlari ta’minot."}]
+  </script></div>
+
+  <div class="w-tf" data-title="3. Bog‘liqlik va SPOF"><script type="application/json">
+  [{"s":"Yagona MB serveri zaxira nusxasiz ishlasa, u SPOF hisoblanadi.","a":true,"e":"U to‘xtasa deyarli barcha funksiyalar to‘xtaydi."},
+   {"s":"Odam (masalan, yagona administrator) SPOF bo‘la olmaydi.","a":false,"e":"Bo‘la oladi: parollar va bilim bir kishida bo‘lsa, u yo‘qligida tizimni boshqarib bo‘lmaydi."},
+   {"s":"Ikki xil sotuv kanali (onlayn va kassa) bir-birini qisman zaxiralaydi.","a":true,"e":"Biri to‘xtasa, ikkinchisi orqali xizmat davom etadi."},
+   {"s":"Klassifikator o‘zgarishi faqat bitta funksional quyi tizimga ta’sir qiladi.","a":false,"e":"Klassifikator umumiy axborot ta’minoti — odatda ko‘plab funksiyalarga ta’sir qiladi."},
+   {"s":"Shartnoma muddatini kuzatish reglamenti — tashkiliy ta’minotning bir qismi.","a":true,"e":"Bu reglament huquqiy qatlam nosozligining oldini oladi."},
+   {"s":"Matematik ta’minot parametrlarini kodga qattiq yozish moslashuvchanlikni oshiradi.","a":false,"e":"Aksincha: har bir o‘zgarish uchun dasturni qayta chiqarish kerak bo‘ladi. Parametrlar jadvalda saqlanadi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Onlayn chipta so‘rovining qismlar bo‘ylab yo‘li"><script type="application/json">
+  ["Yo‘lovchi mobil ilovada reys va o‘rindiqni tanlaydi (taqdimot qatlami)",
+   "So‘rov internet orqali API serverga keladi",
+   "Narx moduli tarif formulasi bo‘yicha narxni hisoblaydi",
+   "MB da o‘rindiq vaqtincha band qilinadi",
+   "To‘lov shlyuzi to‘lovni tasdiqlaydi",
+   "MB da chipta «sotilgan» holatiga o‘tadi",
+   "SMS-provayder orqali yo‘lovchiga QR-chipta havolasi yuboriladi"]
+  </script></div>
+
+  <div class="w-sql" data-title="5. Axborot ta’minoti: bekatlar klassifikatori" data-rows="9" data-desc="bekat jadvalini yarating: kod (TEXT, asosiy kalit), nom (TEXT, bo‘sh bo‘lmaydi va takrorlanmaydi), viloyat (TEXT, bo‘sh bo‘lmaydi). So‘ng 3 ta yozuv qo‘shing: ('AND01','Andijon markaziy avtovokzali','Andijon'), ('FAR01','Farg‘ona avtovokzali','Farg‘ona'), ('TOS03','Toshkent «Shimoliy» avtovokzali','Toshkent')." data-tekshir="SELECT kod, nom, viloyat FROM bekat ORDER BY kod">
+  <script type="text/plain" class="baza">
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE bekat (
+  -- ustunlarni shu yerga yozing
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE bekat (
+  kod TEXT PRIMARY KEY,
+  nom TEXT NOT NULL UNIQUE,
+  viloyat TEXT NOT NULL
+);
+INSERT INTO bekat VALUES ('AND01','Andijon markaziy avtovokzali','Andijon');
+INSERT INTO bekat VALUES ('FAR01','Farg‘ona avtovokzali','Farg‘ona');
+INSERT INTO bekat VALUES ('TOS03','Toshkent «Shimoliy» avtovokzali','Toshkent');
+  </script></div>
+
+  <div class="w-sql" data-title="6. Komponentlar reyestri: zaxirasiz kritik qismlar" data-rows="5" data-desc="komponent jadvalida tizim qismlari, ularning ta’minot qatlami, kritikligi va zaxirasi bor (zaxira = 0 — yo‘q). Kritikligi 'yuqori' va zaxirasi yo‘q qismlarning nomi va qatlamini nom bo‘yicha tartiblab chiqaring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE komponent (id INTEGER PRIMARY KEY, nom TEXT, qatlam TEXT, kritiklik TEXT, zaxira INTEGER);
+INSERT INTO komponent VALUES
+(1,'MB serveri','texnik','yuqori',0),(2,'Ilova serveri','texnik','yuqori',1),(3,'Internet kanali','texnik','yuqori',0),
+(4,'To‘lov moduli','dasturiy','yuqori',1),(5,'SMS shartnomasi','huquqiy','o‘rta',0),(6,'Tarif formulasi','matematik','yuqori',0),
+(7,'Chipta printeri','texnik','past',1),(8,'Administrator','tashkiliy','yuqori',0),(9,'Bekatlar klassifikatori','axborot','yuqori',1);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM komponent;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT nom, qatlam
+FROM komponent
+WHERE kritiklik = 'yuqori' AND zaxira = 0
+ORDER BY nom;
+  </script></div>
+
+  <div class="w-py" data-title="7. Texnik ta’minot: saqlash hajmi" data-desc="Kiritiladi (har biri alohida qatorda, butun son): kunlik yangi yozuvlar soni, bitta yozuv hajmi (bayt), saqlash muddati (yil), nusxalar soni (asosiy + zaxira). Yil = 365 kun, 1 GB = 1024³ bayt. Chiqish: «Hajm: X GB» (2 xona kasr bilan)." data-stdin="20000\n800\n5\n2">
+  <script type="text/plain" class="kod">
+kunlik = int(input())
+bayt = int(input())
+yil = int(input())
+nusxa = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20000\n800\n5\n2","out":"Hajm: 54.39 GB","nom":"avtovokzal"},{"in":"3000\n1200\n3\n3","out":"Hajm: 11.01 GB","nom":"klinika"},{"in":"150000\n500\n10\n2","out":"Hajm: 509.90 GB","nom":"marketpleys buyurtmalari"},{"in":"1000\n1024\n1\n1","out":"Hajm: 0.35 GB"}]</script>
+  <script type="text/plain" class="yechim">
+kunlik = int(input())
+bayt = int(input())
+yil = int(input())
+nusxa = int(input())
+hajm = kunlik * bayt * 365 * yil * nusxa
+print(f"Hajm: {hajm / 1024**3:.2f} GB")
+  </script></div>
+
+  <h3>8. Loyiha artefakti: tarkib matritsasi</h3>
+  <p>Variantingizdagi tizim uchun 3.1-rasmdagi kabi matritsa tuzing: ustunlar — 4–6 ta funksional quyi tizim, qatorlar — 7 ta ta’minot qatlami, kataklarda — aniq elementlar.</p>
+  <ul class="checklist">
+    <li data-pts="1">4–6 ta funksional quyi tizim maqsaddan kelib chiqib ajratilgan</li>
+    <li data-pts="2">Har bir ta’minot qatlamida kamida 2 ta aniq element</li>
+    <li data-pts="1">Umumiy (barcha funksiyalarga xizmat qiluvchi) elementlar alohida belgilangan</li>
+    <li data-pts="2">Kamida 3 ta SPOF aniqlangan va har biriga zaxira chorasi taklif qilingan</li>
+    <li data-pts="1">Atamalar glossariysi (kamida 8 ta atama) ilova qilingan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat «texnik + dasturiy» qismlarni sanash</td><td>huquqiy va tashkiliy nosozliklar kutilmaganda tizimni to‘xtatadi</td><td>yetti qatlamni ham ko‘rib chiqing</td></tr>
+    <tr><td>Formula va uning kodini bitta deb hisoblash</td><td>tarif o‘zgarsa, dasturni qayta yozishga to‘g‘ri keladi</td><td>matematik model, kod va parametrlarni ajrating</td></tr>
+    <tr><td>Funksional quyi tizimlarni ekranlar bilan almashtirish</td><td>«Kirish sahifasi», «Asosiy sahifa» — bu funksiya emas</td><td>biznes-fe’llar bo‘yicha ajrating: sotish, qaytarish, hisoblash</td></tr>
+    <tr><td>Bog‘liqliklarni yozmaslik</td><td>SPOF lar ko‘rinmaydi</td><td>har bir funksiya uchun «nimaga tayanadi?» ro‘yxati</td></tr>
+    <tr><td>Glossariysiz ishlash</td><td>bir atama turli ma’noda, hisobotlar mos kelmaydi</td><td>loyiha boshida atamalar lug‘atini tuzing</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: bog‘liqliklar xaritasidan SPOF topuvchi</h3>
+    <p>Birinchi qatorda funksional quyi tizimlar soni <code>n</code>. Keyingi <code>n</code> qatorning har birida: <code>Quyitizim: qism1, qism2, …</code> — u tayanadigan qismlar. Har bir qism nechta quyi tizimga kerakligini hisoblang va <code>qism: soni</code> ko‘rinishida chiqaring: avval soni bo‘yicha kamayish, teng bo‘lsa nom bo‘yicha alifbo tartibida. Oxirida <code>Eng kritik: qism</code>. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> <code>satr.split(":", 1)</code> qatorni ikki qismga ajratadi; lug‘at (<code>dict</code>) bilan sanang; <code>sorted(..., key=lambda x: (-x[1], x[0]))</code>.</p>
+    <div class="w-py" data-title="SPOF topuvchi" data-stdin="4\nOnlayn sotuv: baza, api, tolov\nKassa: baza, kassir\nQaytarish: baza, api, tolov\nSMS: api, sms" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+sanoq = {}
+# har bir qatorni o‘qib, qismlarni sanang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nOnlayn sotuv: baza, api, tolov\nKassa: baza, kassir\nQaytarish: baza, api, tolov\nSMS: api, sms","out":"api: 3\nbaza: 3\ntolov: 2\nkassir: 1\nsms: 1\nEng kritik: api"},{"in":"3\nYozilish: baza, api\nEslatma: sms, api\nHisobot: baza","out":"api: 2\nbaza: 2\nsms: 1\nEng kritik: api","nom":"klinika"},{"in":"2\nA: x, y\nB: y, x","out":"x: 2\ny: 2\nEng kritik: x","nom":"tartib boshqacha yozilgan"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+sanoq = {}
+for _ in range(n):
+    qism, royxat = input().split(":", 1)
+    for k in royxat.split(","):
+        k = k.strip()
+        if k:
+            sanoq[k] = sanoq.get(k, 0) + 1
+tartib = sorted(sanoq.items(), key=lambda x: (-x[1], x[0]))
+for k, c in tartib:
+    print(f"{k}: {c}")
+print("Eng kritik:", tartib[0][0])
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Tarkibni ikki o‘q bo‘yicha tavsiflashda o‘qlar qaysilar?","o":["Funksional va ta’minlovchi quyi tizimlar","Apparat va dastur","Kirish va chiqish","Server va mijoz"],"a":0,"e":"Funksiyalar (nima qiladi) × ta’minot qatlamlari (nima hisobiga)."},
+   {"q":"Imtiyozli yo‘lovchilar uchun 50% chegirma qoidasi va formulasi qaysi qatlamda?","o":["Matematik (formula) va tashkiliy/huquqiy (qoida asosi)","Faqat texnik","Faqat lingvistik","Hech qaysi"],"a":0,"e":"Formula — matematik; kim imtiyozli ekanini belgilovchi hujjat — huquqiy yoki tashkiliy asos."},
+   {"q":"SPOF ni bartaraf etishning umumiy usuli…","o":["Zaxira (replika, ikkinchi provayder, zaxira xodim)","Qismni olib tashlash","Hujjatga yozmaslik","Faqat kuchliroq uskuna olish"],"a":0,"e":"Yagona nuqtani ikkilantirish yoki muqobil yo‘l yaratish."},
+   {"q":"Glossariy qaysi ta’minot qatlamiga kiradi?","o":["Lingvistik","Texnik","Matematik","Huquqiy"],"a":0,"e":"Atamalar lug‘ati — lingvistik ta’minot."},
+   {"q":"Nega klassifikator xatosi ko‘p funksiyalarga ta’sir qiladi?","o":["U umumiy axborot ta’minoti — ko‘plab quyi tizimlar unga tayanadi","U faqat hisobotda ishlatiladi","U texnik qism","Ta’sir qilmaydi"],"a":0,"e":"Bekatlar yoki fanlar klassifikatori sotuv, jadval va hisobotlar uchun umumiy."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Funksional va ta’minlovchi quyi tizimlar farqi nima?</summary><p>Funksional quyi tizim biznes-funksiyani bajaradi (sotuv, qaytarish); ta’minlovchi quyi tizim barcha funksiyalar uchun umumiy asos bo‘ladi (MB, server, formulalar, qoidalar).</p></details>
+    <details class="qa"><summary>Ta’minlovchi quyi tizimlarni sanab, har biriga misol keltiring.</summary><p>Axborot (klassifikator), texnik (server), dasturiy (MBBT), matematik (narx formulasi), lingvistik (glossariy), huquqiy (shartnoma), tashkiliy (reglament).</p></details>
+    <details class="qa"><summary>Axborot ta’minotiga nimalar kiradi?</summary><p>Ma’lumotlar bazalari, klassifikatorlar va kodlash tizimlari, hujjat shakllari, ma’lumot oqimlarining tavsifi.</p></details>
+    <details class="qa"><summary>Matematik ta’minot va dasturiy ta’minot qanday bog‘langan?</summary><p>Matematik ta’minot — algoritm va formulalar; dasturiy ta’minot ularni kod sifatida amalga oshiradi. Parametrlar esa axborot ta’minotida saqlanishi maqsadga muvofiq.</p></details>
+    <details class="qa"><summary>SPOF nima? Avtovokzal tizimidan misol keltiring.</summary><p>Zaxirasiz, ishdan chiqsa ko‘p funksiyani to‘xtatadigan qism: yagona MB serveri, yagona internet kanali, yagona administrator.</p></details>
+    <details class="qa"><summary>Huquqiy ta’minot nosozligiga misol keltiring.</summary><p>To‘lov yoki SMS-provayder bilan shartnoma muddati tugashi, dasturiy ta’minot litsenziyasi muddati o‘tishi.</p></details>
+    <details class="qa"><summary>Funksional dekompozitsiyada nechta quyi tizim maqbul?</summary><p>Odatda 4–7 ta: juda mayda bo‘linish tahlilni murakkablashtiradi, juda yirik bo‘linish esa hech narsa bermaydi.</p></details>
+    <details class="qa"><summary>Nega glossariy loyiha boshida tuziladi?</summary><p>Bir atamaning turli ma’noda ishlatilishi talablar, MB va hisobotlarda nomuvofiqlikka olib keladi; erta tuzilgan glossariy buni oldini oladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlari tushunchasi, turlari va qo‘llanish sohalarini o‘rganish»</b> (10 soat). Bu amaliyotda «tushuncha» qismini chuqurlashtirasiz: variantingizdagi tizim uchun <b>tarkib matritsasi</b> (funksional × ta’minlovchi), bog‘liqliklar ro‘yxati, SPOF tahlili va glossariy tayyorlaysiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal chipta tizimi: onlayn va kassa sotuvi, qaytarish, xabarnoma.",
+   "Oilaviy poliklinika navbat tizimi: yozilish, eslatma, qabul tarixi, hisobotlar.",
+   "Universitet axborot tizimi: kontingent, o‘quv reja, baholar, transkript.",
+   "Marketpleys: katalog, buyurtma, ombor, yetkazish, sotuvchiga to‘lov.",
+   "Shahar jamoat transporti kartasi: to‘ldirish, validator, tariflar, monitoring.",
+   "Ovqat yetkazib berish: menyu, buyurtma, kuryer, to‘lov, reyting.",
+   "Bank mobil ilovasi: kartalar, o‘tkazmalar, kommunal to‘lovlar, xabarnoma.",
+   "Maktab elektron kundaligi: baho, davomat, uy vazifasi, ota-onalar bilan aloqa.",
+   "Dorixonalar tarmog‘i: ombor, savdo, retseptlar, yaroqlilik muddati nazorati.",
+   "Mehmonxona bron tizimi: xonalar, bron, to‘lov, xonalarni tozalash holati.",
+   "Kutubxona elektron katalogi: kitob fondi, berish va qaytarish, jarimalar.",
+   "Avtomaktab: guruhlar, nazariy darslar, amaliy haydash jadvali, imtihonlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Funksional dekompozitsiya asoslangan, 4–6 ta quyi tizim</td><td>1</td></tr>
+    <tr><td>Tarkib matritsasi: 7 ta ta’minot qatlami, aniq elementlar</td><td>2</td></tr>
+    <tr><td>Bog‘liqliklar va kamida 3 ta SPOF bilan zaxira chorasi</td><td>1</td></tr>
+    <tr><td>Glossariy (kamida 8 atama) va hujjat sifati</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ikki o‘q</b>Funksional quyi tizimlar × ta’minlovchi quyi tizimlar = tarkib matritsasi.</div>
+    <div><b>Yetti qatlam</b>Axborot, texnik, dasturiy, matematik, lingvistik, huquqiy, tashkiliy.</div>
+    <div><b>Formula ≠ kod</b>Model matematik, kod dasturiy, parametrlar axborot ta’minotida.</div>
+    <div><b>Bog‘liqliklar</b>Har bir funksiya qaysi qismlarga tayanishini yozing — SPOF lar shunda ko‘rinadi.</div>
+    <div><b>Zaxira</b>Ko‘p funksiyani to‘xtatadigan qism uchun replika, ikkinchi provayder yoki tashkiliy chora.</div>
+    <div><b>Odam va hujjat ham qism</b>Shartnoma tugashi yoki yagona administrator — real nosozlik sabablari.</div>
+    <div><b>Glossariy</b>Lingvistik ta’minot — talablar va hisobotlarning izchilligi kafolati.</div>
+  </div>
+</section>

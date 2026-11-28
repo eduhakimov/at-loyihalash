@@ -1,0 +1,674 @@
+<!--meta
+{
+  "lead": "Use Case diagrammasi «kim nima qiladi»ni, Activity — «qanday tartibda»ni, Sequence — «kim kimga qanday xabar yuboradi»ni ko‘rsatdi. Bugun tizimning <b>skeletini</b> chizamiz: qaysi klasslar bor, ularda qanday atributlar va operatsiyalar bor, ular bir-biri bilan qanday bog‘langan. HEMIS’ga o‘xshash universitet tizimi va Uzum buyurtmasi misolida klass diagrammasini qadamma-qadam quramiz, munosabat konstruktorida ko‘plikni sozlaymiz va diagrammani Python kodiga aylantiramiz.",
+  "goals": [
+    "predmet sohasi matnidan klass nomzodlari, atributlar va operatsiyalarni ajrata olasiz",
+    "klass belgisini UML qoidalari bo‘yicha (ko‘rinish belgilari, tiplar, ko‘plik) to‘g‘ri yoza olasiz",
+    "assotsiatsiya, agregatsiya, kompozitsiya, umumlashtirish va bog‘liqlikni farqlab, mos notatsiyada chiza olasiz",
+    "munosabat uchlaridagi ko‘plikni (1, 0..1, *, 1..*) biznes-qoidalardan kelib chiqib aniqlay olasiz",
+    "klass diagrammasini Sequence diagramma bilan izchilligini tekshirib, Python kodiga aylantira olasiz",
+    "o‘z loyihangiz uchun 7–10 klassdan iborat klass diagrammasi artefaktini tayyorlay olasiz"
+  ],
+  "z": "Tizimning skeleti — klasslar",
+  "pyto": "Klass diagrammasini chizishdan oldin predmet sohasi matnini o‘qib, <b>otlar</b>ning tagiga chizing — ular klass yoki atribut nomzodlari. <b>Fe’llar</b> — operatsiya yoki assotsiatsiya nomzodlari. Keyin har bir ot uchun so‘rang: «Uning o‘z identifikatori va hayot sikli bormi?» Bo‘lsa — klass, bo‘lmasa — boshqa klassning atributi."
+}
+-->
+<div class="hook"><b class="q">Nega HEMIS’da bitta talabani o‘chirib bo‘lmaydi, Uzum’da esa buyurtmani o‘chirsangiz, uning qatorlari ham yo‘qoladi?</b><p>Bu dasturchining injiqligi emas — bu <b>klass diagrammasida</b> qabul qilingan qaror. Talaba guruhga «biriktirilgan», lekin guruhsiz ham yashay oladi (akademik ta’tilga chiqsa, guruhdan chiqadi, lekin talaba sifatida qoladi). Buyurtma qatori esa buyurtmaning ajralmas bo‘lagi: buyurtma bo‘lmasa, «2 ta non, 8 000 so‘m» degan qator hech kimga kerak emas. Diagrammadagi bitta romb — bo‘sh yoki to‘ldirilgan — ma’lumotlar bazasidagi <code>ON DELETE CASCADE</code>, koddagi konstruktor va hatto foydalanuvchi interfeysidagi «O‘chirish» tugmasining xulq-atvorini belgilaydi. Bugun shu rombni to‘g‘ri chizishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bu amaliyotda ishlatiladigan 8 ta atama. Kartani bosishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Klass (class)","d":"Bir xil atributlar, operatsiyalar va munosabatlarga ega ob’ektlar to‘plamining tavsifi. UML’da uch bo‘limli to‘rtburchak: nom, atributlar, operatsiyalar."},
+   {"t":"Atribut (attribute)","d":"Klass ob’ektining xossasi: <code>- fio: String</code>. Ko‘rinish belgisi, nom, tip va ixtiyoriy boshlang‘ich qiymatdan iborat."},
+   {"t":"Operatsiya (operation)","d":"Klass bajaradigan xizmat: <code>+ ortachaBall(): Real</code>. Sequence diagrammadagi har bir xabar qabul qiluvchi klassda operatsiya bo‘lishi kerak."},
+   {"t":"Ko‘rinish (visibility)","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. Inkapsulyatsiya qoidasi: atributlar odatda <code>-</code>, operatsiyalar <code>+</code>."},
+   {"t":"Ko‘plik (multiplicity)","d":"Munosabat uchida bir ob’ektga nechta ob’ekt mos kelishi: <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
+   {"t":"Agregatsiya (aggregation)","d":"«Butun — qism» munosabati, qism butunsiz ham yashay oladi. Butun tomonida <b>bo‘sh romb</b>. Masalan, Guruh — Talaba."},
+   {"t":"Kompozitsiya (composition)","d":"Kuchli «butun — qism»: qism faqat bitta butunga tegishli va u bilan birga yo‘qoladi. Butun tomonida <b>to‘ldirilgan romb</b>. Buyurtma — BuyurtmaQatori."},
+   {"t":"Umumlashtirish (generalization)","d":"«is-a» munosabati — meros. Xususiy klassdan ota-klassga <b>bo‘sh uchburchakli</b> chiziq: Talaba → Foydalanuvchi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Klass diagrammasi</strong> (class diagram) — tizimning <b>statik tuzilishini</b> ko‘rsatuvchi UML strukturaviy diagrammasi: klasslar, ularning atributlari va operatsiyalari hamda klasslar orasidagi munosabatlar. 7-ma’ruzada ko‘rganingizdek, u UML’ning eng ko‘p ishlatiladigan diagrammasi: undan ma’lumotlar bazasi sxemasi (13–14-amaliyotlar), dastur kodi skeleti va API ob’ektlari kelib chiqadi.</p></div>
+
+  <p>Klass diagrammasi uch xil <b>nuqtai nazar</b>da chiziladi (M. Fowler, «UML Distilled»): <b>kontseptual</b> — predmet sohasi tushunchalari, tiplar va operatsiyalarsiz; <b>spetsifikatsiya</b> — interfeyslar va mas’uliyatlar; <b>realizatsiya</b> — aniq dasturlash tili klasslari. Bugun kontseptual modeldan boshlab spetsifikatsiya darajasigacha boramiz, oxirida esa Python kodiga o‘tamiz.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 360" role="img" aria-label="HEMIS-ga o‘xshash universitet tizimining klass diagrammasi">
+      <defs>
+        <pattern id="a12-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+      </defs>
+      <rect width="760" height="360" fill="#0B1B33"/><rect width="760" height="360" fill="url(#a12-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2">
+        <rect x="295" y="12" width="170" height="78" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="380" y="27" fill="#FDE68A" text-anchor="middle" font-size="10">«abstract»</text>
+        <text x="380" y="41" fill="#FDE68A" text-anchor="middle" font-weight="600" font-style="italic" font-size="12">Foydalanuvchi</text>
+        <path d="M295 47H465M295 72H465" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="302" y="62">- login: String</text>
+        <text x="302" y="85">+ kirish(): Boolean</text>
+
+        <rect x="120" y="140" width="170" height="88" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="205" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Talaba</text>
+        <path d="M120 164H290M120 202H290" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="127" y="179">- fio: String</text>
+        <text x="127" y="195">- kurs: Integer</text>
+        <text x="127" y="219">+ ortachaBall(): Real</text>
+
+        <rect x="470" y="140" width="170" height="78" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="555" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Oqituvchi</text>
+        <path d="M470 164H640M470 188H640" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="477" y="180">- lavozim: String</text>
+        <text x="477" y="207">+ bahoQoy(b: Baho)</text>
+
+        <rect x="20" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="95" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Guruh</text>
+        <path d="M20 304H170" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="27" y="320">- nomi: String</text>
+        <text x="27" y="335">- yil: Integer</text>
+
+        <rect x="300" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="375" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Baho</text>
+        <path d="M300 304H450" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="307" y="320">- ball: Integer</text>
+        <text x="307" y="335">- sana: Date</text>
+
+        <rect x="580" y="280" width="160" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="660" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Fan</text>
+        <path d="M580 304H740" stroke="#7DD3FC" stroke-opacity=".7"/>
+        <text x="587" y="320">- nomi: String</text>
+        <text x="587" y="335">- kredit: Integer</text>
+
+        <path d="M205 140V115H555V140M380 115V104" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <polygon points="380,91 371,104 389,104" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/>
+
+        <polygon points="95,280 89,270 95,260 101,270" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/>
+        <path d="M95 260V184H120" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <text x="103" y="257" fill="#34D399">1</text>
+        <text x="84" y="178" fill="#34D399">1..*</text>
+
+        <path d="M205 228V311H300" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <text x="212" y="244" fill="#34D399">1</text>
+        <text x="286" y="305" fill="#34D399">*</text>
+        <text x="215" y="300" fill="#7DD3FC" font-size="10">oladi ▸</text>
+
+        <path d="M450 311H580" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <text x="456" y="305" fill="#34D399">*</text>
+        <text x="568" y="305" fill="#34D399">1</text>
+        <text x="490" y="328" fill="#7DD3FC" font-size="10">qaysi fandan</text>
+
+        <path d="M610 218V280" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <text x="616" y="234" fill="#34D399">1..*</text>
+        <text x="616" y="274" fill="#34D399">*</text>
+        <text x="650" y="254" fill="#7DD3FC" font-size="10">◂ o‘qitadi</text>
+      </g>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Universitet tizimining soddalashtirilgan klass diagrammasi: umumlashtirish (uchburchak), agregatsiya (bo‘sh romb), assotsiatsiyalar va ko‘pliklar</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">12.1-jadval. Klasslar orasidagi beshta asosiy munosabat</div>
+  <table><thead><tr><th>Munosabat</th><th>Belgisi</th><th>Ma’nosi</th><th>Misol</th><th>Kodda</th></tr></thead><tbody>
+    <tr><td><b>Assotsiatsiya</b></td><td>uzluksiz chiziq (ixtiyoriy strelka)</td><td>ob’ektlar bir-birini «biladi», uzoq muddatli bog‘lanish</td><td>Talaba 1 — * Baho</td><td>atribut-havola yoki ro‘yxat</td></tr>
+    <tr><td><b>Agregatsiya</b></td><td>butun tomonida bo‘sh romb</td><td>«butun — qism», qism mustaqil yashaydi</td><td>Guruh ◇— Talaba</td><td>tashqaridan berilgan ob’ektlar ro‘yxati</td></tr>
+    <tr><td><b>Kompozitsiya</b></td><td>butun tomonida to‘ldirilgan romb</td><td>qism faqat bitta butunga tegishli, birga yo‘qoladi</td><td>Buyurtma ◆— BuyurtmaQatori</td><td>qismni butunning o‘zi yaratadi</td></tr>
+    <tr><td><b>Umumlashtirish</b></td><td>ota-klassga bo‘sh uchburchakli chiziq</td><td>«is-a», meros</td><td>Talaba —▷ Foydalanuvchi</td><td><code>class Talaba(Foydalanuvchi)</code></td></tr>
+    <tr><td><b>Bog‘liqlik</b></td><td>uzuq chiziq, ochiq strelka</td><td>vaqtincha foydalanish («use»)</td><td>HisobotGenerator - - &gt; Baho</td><td>metod parametri yoki lokal o‘zgaruvchi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Klass diagrammasi tizimning vaqt bo‘yicha xulq-atvorini ko‘rsatadi.","a":false,"e":"Yo‘q, u <b>statik</b> tuzilmani ko‘rsatadi. Vaqt va ketma-ketlik — Sequence va Activity diagrammalari vazifasi."},
+   {"s":"Kompozitsiyada qism bir vaqtning o‘zida faqat bitta butunga tegishli bo‘ladi.","a":true,"e":"Shuning uchun butun tomonidagi ko‘plik har doim <code>1</code> (yoki <code>0..1</code>)."},
+   {"s":"<code>*</code> ko‘pligi «kamida bitta» degani.","a":false,"e":"<code>*</code> — bu <code>0..*</code>, ya’ni nol yoki undan ko‘p. «Kamida bitta» — <code>1..*</code>."},
+   {"s":"Umumlashtirishda uchburchak ota-klass tomonida chiziladi.","a":true,"e":"Strelka xususiydan umumiyga qaraydi: Talaba —▷ Foydalanuvchi."}]
+  </script></div>
+</section>
+<section class="sec" data-toc="Class diagrammasi" data-sub="12-amaliy">
+  <h2>Class diagrammasini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — loyihangizning <b>klass diagrammasi</b> (7–10 klass). Avval HEMIS uchun kontseptual modelni matndan quramiz, keyin Uzum buyurtmasini a11-amaliyotdagi Sequence diagramma bilan solishtirib, spetsifikatsiya darajasiga olib chiqamiz. So‘ng konstruktorda munosabatlarni o‘zingiz sozlaysiz.</p>
+
+  <div class="table-wrap"><div class="cap">12.2-jadval. Klass belgisini yozish qoidalari</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Sintaksis</th><th>Misol</th><th>Eslatma</th></tr></thead><tbody>
+    <tr><td>Nom</td><td>birlikdagi ot, PascalCase</td><td><code>Talaba</code>, <code>BuyurtmaQatori</code></td><td>«Talabalar» emas — klass bitta ob’ekt turini tavsiflaydi</td></tr>
+    <tr><td>Atribut</td><td><code>ko‘rinish nom: Tip [ko‘plik] = qiymat</code></td><td><code>- telefon: String [0..1]</code></td><td>boshqa klassga havola atribut emas, assotsiatsiya bilan chiziladi</td></tr>
+    <tr><td>Hosila atribut</td><td><code>/nom</code></td><td><code>- /yosh: Integer</code></td><td>boshqa atributlardan hisoblanadi (tug‘ilgan sanadan)</td></tr>
+    <tr><td>Operatsiya</td><td><code>ko‘rinish nom(parametr: Tip): QaytuvchiTip</code></td><td><code>+ bahoQoy(talaba: Talaba, ball: Integer): Baho</code></td><td>getter/setter’larni diagrammaga yozmang — shovqin</td></tr>
+    <tr><td>Statik a’zo</td><td>tagiga chizilgan</td><td><u><code>+ maxBall: Integer = 100</code></u></td><td>ob’ektga emas, klassga tegishli</td></tr>
+    <tr><td>Abstrakt klass</td><td>nom kursivda yoki «abstract»</td><td><i>Foydalanuvchi</i></td><td>to‘g‘ridan-to‘g‘ri ob’ekt yaratilmaydi</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 1. HEMIS: matndan kontseptual modelgacha</h3>
+  <p><b>Shart (predmet sohasi tavsifi):</b> «Universitetda <u>talabalar</u> <u>guruhlarga</u> biriktiriladi; har bir guruhda bir necha talaba bor, talaba bir vaqtda bitta guruhda o‘qiydi. <u>O‘qituvchilar</u> <u>fanlardan</u> dars beradi: bitta fanni bir nechta o‘qituvchi o‘qitishi mumkin. O‘qituvchi talabaga fan bo‘yicha <u>baho</u> qo‘yadi; bahoning bali va sanasi saqlanadi. Talaba va o‘qituvchi tizimga <u>login</u> va <u>parol</u> bilan kiradi. Dekanat semestr yakunida <u>hisobot</u> chiqaradi.» Klass diagrammasini tuzing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Otlarni ajrating</div><p>Talaba, guruh, o‘qituvchi, fan, baho, ball, sana, login, parol, dekanat, hisobot. Bu — <b>nomzodlar ro‘yxati</b>, hali klasslar emas.</p></li>
+    <li><div class="st-title">Klass yoki atribut?</div><p>«Ball» va «sana» — o‘z identifikatori yo‘q, ular <code>Baho</code>ning atributlari. «Login», «parol» — foydalanuvchi atributlari. «Dekanat» — tizimdan tashqaridagi aktyor (a09-amaliyotdagi Use Case’da u aktyor edi), klass emas. «Hisobot» — saqlanmaydigan, vaqtincha hosil qilinadigan natija: uni yaratuvchi <code>HisobotGenerator</code> servis-klassi bo‘ladi.</p></li>
+    <li><div class="st-title">Umumiy qismni ajrating</div><p>Talaba ham, o‘qituvchi ham login bilan kiradi — umumiy ota-klass <i>Foydalanuvchi</i> (abstrakt) hosil bo‘ladi. Tekshiruv: «Talaba — bu Foydalanuvchi» gapi to‘g‘rimi? Ha → umumlashtirish.</p></li>
+    <li><div class="st-title">Munosabatlarni chizing</div><p>Guruh ◇— Talaba (agregatsiya: talaba guruhdan chiqsa ham yashaydi). Talaba — Baho, Baho — Fan (assotsiatsiyalar). Oqituvchi — Fan. «Kim baho qo‘ydi?» savoli uchun Baho — Oqituvchi assotsiatsiyasini ham qo‘shish mumkin.</p></li>
+    <li><div class="st-title">Ko‘plikni gapdan o‘qing</div><p>«Talaba bir vaqtda bitta guruhda» → Talaba tomonidan qaraganda Guruh uchida <code>1</code>. «Guruhda bir necha talaba» → Talaba uchida <code>1..*</code>. «Bitta fanni bir nechta o‘qituvchi» → Oqituvchi uchida <code>1..*</code>. Har bir ko‘plikni biznes-qoida bilan asoslang — bu keyin bazadagi <code>NOT NULL</code> va tashqi kalitlarga aylanadi.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>Ko‘plikni o‘qish qoidasi: chiziqning <b>B uchidagi</b> son «bitta A ob’ektiga nechta B to‘g‘ri keladi» degan savolga javob. 12.1-rasmda Talaba—Baho chizig‘ining Baho uchida <code>*</code>: «bitta talabaning nol yoki ko‘p bahosi bor». Talaba uchida <code>1</code>: «har bir baho aynan bitta talabaga tegishli».</p></div>
+
+  <h3>Namunaviy topshiriq 2. Uzum: Sequence’dan klasslarga</h3>
+  <p><b>Shart:</b> a11-amaliyotda «Buyurtmani rasmiylashtirish» Sequence diagrammasini chizgan edingiz: <code>Xaridor → Savatcha: rasmiylashtir()</code>, <code>Savatcha → BuyurtmaServis: yarat(qatorlar)</code>, <code>BuyurtmaServis → Ombor: bandQil(mahsulot, soni)</code>, <code>BuyurtmaServis → TolovShlyuz: tolov(summa)</code>. Shu diagramma bilan <b>izchil</b> klass diagrammasini tuzing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Hayot chiziqlaridan klasslar</div><p>Har bir hayot chizig‘i (lifeline) — klass yoki interfeys: <code>Savatcha</code>, <code>BuyurtmaServis</code>, <code>Ombor</code>, <code>TolovShlyuz</code>. Xabarlarda tilga olingan ma’lumot ob’ektlari ham klass: <code>Buyurtma</code>, <code>BuyurtmaQatori</code>, <code>Mahsulot</code>.</p></li>
+    <li><div class="st-title">Xabarlardan operatsiyalar</div><p>Qoida: <code>A → B: amal()</code> xabari bo‘lsa, <b>B</b> klassida <code>+ amal()</code> operatsiyasi bo‘lishi shart. Demak, <code>Ombor</code>da <code>+ bandQil(m: Mahsulot, soni: Integer): Boolean</code>, <code>TolovShlyuz</code>da <code>+ tolov(summa: Integer): TolovNatija</code>.</p></li>
+    <li><div class="st-title">Kompozitsiyani aniqlang</div><p>Buyurtma qatori boshqa buyurtmaga ko‘chmaydi va buyurtmasiz ma’nosiz → <code>Buyurtma ◆—1..* BuyurtmaQatori</code>. Qator esa mahsulotga oddiy assotsiatsiya bilan bog‘lanadi: mahsulot katalogda qatorlardan mustaqil yashaydi (<code>BuyurtmaQatori * — 1 Mahsulot</code>).</p></li>
+    <li><div class="st-title">Tashqi tizim — interfeys</div><p>To‘lov shlyuzi (Payme, Click) tashqi tizim. Unga <code>«interface» TolovShlyuz</code> deb yozib, <code>PaymeAdapter</code> va <code>ClickAdapter</code> uni <b>realizatsiya</b> qiladi (uzuq chiziq + bo‘sh uchburchak). Shunda yangi to‘lov tizimi qo‘shish BuyurtmaServis kodini o‘zgartirmaydi — 11-ma’ruzadagi bog‘liqlik inversiyasi tamoyili.</p></li>
+    <li><div class="st-title">Izchillikni tekshiring</div><p>Sequence’dagi har bir xabar → klassda operatsiya; har bir xabar yuboruvchidan qabul qiluvchiga yo‘l → klass diagrammasida assotsiatsiya yoki bog‘liqlik. Agar <code>Savatcha</code> <code>Ombor</code>ga to‘g‘ridan-to‘g‘ri murojaat qilsa-yu, diagrammada ular orasida chiziq bo‘lmasa — modellar ziddiyatda.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">Buyurtma ◆— BuyurtmaQatori: kompozitsiya kodda shunday ko‘rinadi</span><span class="tk">class</span> <span class="tb">Buyurtma</span>:
+    <span class="tk">def</span> <span class="tb">__init__</span>(self, raqam):
+        self.raqam = raqam
+        self.qatorlar = []                      <span class="tc"># qismlar faqat shu yerda yashaydi</span>
+
+    <span class="tk">def</span> <span class="tb">qator_qosh</span>(self, mahsulot, soni):
+        self.qatorlar.append(BuyurtmaQatori(mahsulot, soni))   <span class="tc"># qismni butunning O‘ZI yaratadi</span>
+
+<span class="tk">class</span> <span class="tb">Guruh</span>:
+    <span class="tk">def</span> <span class="tb">__init__</span>(self, nomi):
+        self.nomi = nomi
+        self.talabalar = []
+
+    <span class="tk">def</span> <span class="tb">qosh</span>(self, talaba):                 <span class="tc"># agregatsiya: talaba TASHQARIDA yaratilgan</span>
+        self.talabalar.append(talaba)</pre>
+
+  <h3>Konstruktor: munosabat va ko‘plikni sozlang</h3>
+  <p>Har bir klass juftligi uchun munosabat turini va ikki uchdagi ko‘plikni tanlang. Chizma tanlovingizga qarab darhol UML belgisi bilan qayta chiziladi: romb, uchburchak yoki uzuq strelka <b>chap klass</b> tomonida turadi. Umumlashtirish va bog‘liqlikda ko‘plik yozilmaydi — «—» ni tanlang. «Tekshirish» har bir qatorga izoh beradi.</p>
+  <div class="card" id="a12-rel">
+    <style>
+      #a12-rel .a12-row{padding:10px 12px;margin:0 0 10px;border:1.5px solid rgba(125,211,252,.35);border-radius:12px;background:rgba(125,211,252,.03)}
+      #a12-rel .a12-row.ok{border-color:var(--ok);background:rgba(52,211,153,.07)}
+      #a12-rel .a12-row.bad{border-color:var(--bad);background:rgba(251,113,133,.07)}
+      #a12-rel .a12-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}
+      #a12-rel select{background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:4px 6px;font:inherit}
+      #a12-rel .a12-q{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+      #a12-rel svg{width:100%;max-width:560px;height:auto;display:block;margin:6px 0}
+      #a12-rel .a12-e{font-size:.86rem;margin-top:6px}
+      #a12-rel .a12-e:empty{display:none}
+      #a12-rel .a12-sc{font-family:var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Munosabat konstruktori</h4>
+    <div class="a12-list"></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary a12-chk" type="button">Tekshirish</button><button class="btn sm a12-rst" type="button">↻ Qaytadan</button><span class="a12-sc"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-rel'); if(!w) return;
+    var TUR=[['','— tanlang —'],['assoc','Assotsiatsiya'],['agg','Agregatsiya (bo‘sh romb)'],['comp','Kompozitsiya (to‘la romb)'],['gen','Umumlashtirish (meros)'],['dep','Bog‘liqlik (use)']];
+    var KOP=['—','1','0..1','*','1..*'];
+    var P=[
+      {a:'Foydalanuvchi',b:'Talaba',q:'Talaba tizimga login bilan kiradigan foydalanuvchining xususiy turi.',t:'gen',ma:['—'],mb:['—'],e:'«Talaba — bu Foydalanuvchi» (is-a). Uchburchak ota-klass tomonida, ko‘plik yozilmaydi. Kodda: class Talaba(Foydalanuvchi).'},
+      {a:'Guruh',b:'Talaba',q:'Guruhda bir necha talaba bor; talaba bitta guruhda o‘qiydi, akademik ta’tilda guruhsiz ham qoladi.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'Butun — qism, lekin qism (talaba) butunsiz yashay oladi: bo‘sh romb Guruh tomonida. Guruh uchida 1 (ta’tilni hisobga olsak 0..1), Talaba uchida 1..* yoki *.'},
+      {a:'Buyurtma',b:'BuyurtmaQatori',q:'Qator faqat bitta buyurtmaga tegishli, buyurtma o‘chirilsa qatorlari ham o‘chadi; bo‘sh buyurtma rasmiylashtirilmaydi.',t:'comp',ma:['1'],mb:['1..*'],e:'Kuchli egalik: to‘ldirilgan romb Buyurtma tomonida, butun uchida har doim 1. Bo‘sh buyurtma bo‘lmagani uchun qator uchida 1..*. Bazada: ON DELETE CASCADE.'},
+      {a:'Talaba',b:'Baho',q:'Talabaning semestr davomida ko‘p bahosi bo‘ladi (yangi talabada hali yo‘q); har bir baho aniq bir talabaniki.',t:'assoc',ma:['1'],mb:['*'],e:'Oddiy assotsiatsiya: baho talabaning «qismi» emas, u talaba, fan va o‘qituvchini bog‘lovchi fakt. Talaba uchida 1, Baho uchida * (0..*), chunki yangi talabada baho yo‘q.'},
+      {a:'Fan',b:'Oqituvchi',q:'Bitta fanni kamida bitta o‘qituvchi o‘qitadi, bir o‘qituvchi bir nechta fan o‘qitishi yoki bu semestr dars bermasligi mumkin.',t:'assoc',ma:['*'],mb:['1..*'],e:'Ko‘pdan-ko‘pga assotsiatsiya. Oqituvchi uchida 1..* (fan o‘qituvchisiz bo‘lmaydi), Fan uchida * (o‘qituvchi bu semestr dars bermasligi mumkin). Bazada oraliq jadval bo‘ladi (a13–a15).'},
+      {a:'Baho',b:'HisobotGenerator',q:'Hisobot generatori baholar ro‘yxatini metod parametri sifatida oladi va saqlab qo‘ymaydi.',t:'dep',ma:['—'],mb:['—'],e:'Vaqtinchalik foydalanish — bog‘liqlik: uzuq chiziq, ochiq strelka Baho (yetkazib beruvchi) tomonga qaraydi. Atributda saqlanmagani uchun assotsiatsiya emas, ko‘plik yozilmaydi.'}
+    ];
+    var list=w.querySelector('.a12-list'), sc=w.querySelector('.a12-sc'), st=[];
+    function opts(arr,val){ return arr.map(function(o){ var v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return '<option value="'+v+'"'+(v===val?' selected':'')+'>'+l+'</option>'; }).join(''); }
+    function svg(p,s){
+      var x1=156,x2=364,y=37,ln='',dec='',dash='';
+      if(s.t==='gen'){ dec='<polygon points="156,37 172,28 172,46" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.6"/>'; x1=172; }
+      else if(s.t==='agg'){ dec='<polygon points="156,37 168,30 180,37 168,44" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.6"/>'; x1=180; }
+      else if(s.t==='comp'){ dec='<polygon points="156,37 168,30 180,37 168,44" fill="#FDE68A" stroke="#FDE68A" stroke-width="1.6"/>'; x1=180; }
+      else if(s.t==='dep'){ dec='<path d="M170 29L156 37L170 45" fill="none" stroke="#EAF4FF" stroke-width="1.6"/><text x="260" y="29" fill="#7DD3FC" text-anchor="middle" font-size="11">«use»</text>'; dash=' stroke-dasharray="6 4"'; }
+      var col=s.t?'#EAF4FF':'#5B7193'; if(!s.t) dash=' stroke-dasharray="2 4"';
+      ln='<path d="M'+x1+' '+y+'H'+x2+'" stroke="'+col+'" stroke-width="1.6"'+dash+'/>';
+      var m='';
+      if(s.ma&&s.ma!=='—') m+='<text x="186" y="58" fill="#34D399" font-size="12">'+s.ma+'</text>';
+      if(s.mb&&s.mb!=='—') m+='<text x="356" y="58" fill="#34D399" font-size="12" text-anchor="end">'+s.mb+'</text>';
+      return '<svg viewBox="0 0 520 74" role="img" aria-label="'+p.a+' va '+p.b+' munosabati"><rect width="520" height="74" rx="8" fill="#0B1B33"/>'+
+        '<g font-family="IBM Plex Mono, monospace"><rect x="6" y="20" width="150" height="34" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/><text x="81" y="41" fill="#FDE68A" text-anchor="middle" font-size="12">'+p.a+'</text>'+
+        '<rect x="364" y="20" width="150" height="34" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/><text x="439" y="41" fill="#FDE68A" text-anchor="middle" font-size="12">'+p.b+'</text>'+ln+dec+m+'</g></svg>';
+    }
+    function draw(i){ var r=list.children[i]; r.querySelector('.a12-pic').innerHTML=svg(P[i],st[i]); }
+    function build(){
+      list.innerHTML=''; st=P.map(function(){ return {t:'',ma:'—',mb:'—'}; }); sc.textContent='';
+      P.forEach(function(p,i){
+        var d=document.createElement('div'); d.className='a12-row';
+        d.innerHTML='<p class="a12-q"><b>'+(i+1)+'. '+p.a+' — '+p.b+'.</b> '+p.q+'</p><div class="a12-pic"></div>'+
+          '<div class="a12-ctl"><label>Munosabat: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
+          '<label>'+p.a+' uchi: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
+          '<label>'+p.b+' uchi: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
+        list.appendChild(d);
+        ['t','ma','mb'].forEach(function(k){ d.querySelector('.a12-'+k).addEventListener('change',function(){ st[i][k]=this.value; d.className='a12-row'; d.querySelector('.a12-e').textContent=''; draw(i); }); });
+        draw(i);
+      });
+    }
+    w.querySelector('.a12-chk').onclick=function(){
+      var ok=0;
+      P.forEach(function(p,i){
+        var s=st[i], r=list.children[i], e=r.querySelector('.a12-e'), xs=[];
+        if(s.t!==p.t) xs.push(s.t?'munosabat turi noto‘g‘ri':'munosabat tanlanmagan');
+        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' uchidagi ko‘plik noto‘g‘ri');
+        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' uchidagi ko‘plik noto‘g‘ri');
+        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: To‘g‘ri. '+p.e; }
+        else { r.className='a12-row bad'; e.innerHTML=':ik-xato: '+xs.join('; ')+'. <br>Izoh: '+p.e; }
+      });
+      sc.textContent=ok+' / '+P.length+(ok===P.length?'  — barcha munosabatlar to‘g‘ri!':'');
+    };
+    w.querySelector('.a12-rst').onclick=build;
+    build();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Diagrammani to‘g‘ri o‘qiysizmi?"><script type="application/json">
+  [{"t":"Klassmi yoki atributmi?","task":"<p>Klinika tizimi tavsifida: «Bemorning <b>manzili</b> (viloyat, tuman, ko‘cha, uy) saqlanadi».</p>","predict":{"q":"Manzilni qanday modellashtirish to‘g‘riroq?","o":["Faqat bitta satr atribut yoki alohida qiymat-klass — manzil qanday ishlatilishiga qarab","Har doim alohida klass, Bemor bilan kompozitsiya","Manzil — Bemorning ota-klassi","Manzil — aktyor"],"a":0},"result":"Ikkala yondashuv ham mumkin — <b>foydalanish</b> hal qiladi.","why":"Agar tizim tumanlar bo‘yicha hisobot chiqarsa yoki manzildan yetkazib berishda foydalansa, <code>Manzil</code> qiymat-klass (value object) bo‘ladi. Faqat ko‘rsatish uchun saqlansa — <code>- manzil: String</code> yetarli.","more":"Magistr darajasidagi savol: «Bu tushunchaning o‘z xulqi yoki qoidasi bormi?» Bo‘lsa — klass."},
+   {"t":"Romb qayerda?","task":"<p>Talaba diagrammada <code>Talaba ◆—— Guruh</code> deb chizdi: to‘ldirilgan romb <b>Talaba</b> tomonida.</p>","predict":{"q":"Bu chizma nimani anglatadi?","o":["Guruh Talabaning qismi va talaba o‘chsa, guruh ham o‘chadi","Talaba Guruhning qismi","Talaba Guruhdan meros oladi","Hech narsa — romb tomoni muhim emas"],"a":0},"result":"Romb <b>butun</b> tomonida turadi — demak, chizma «talaba guruhning egasi» deydi.","why":"Bu mantiqan noto‘g‘ri: to‘g‘risi <code>Guruh ◇—— Talaba</code> (bo‘sh romb, Guruh tomonida), chunki talaba guruhsiz ham mavjud.","more":"Romb tomonini adashtirish — eng ko‘p uchraydigan xato. Tekshiruv gapi: «[romb tomoni] [ikkinchi klass]lardan iborat»."},
+   {"t":"Sequence bilan ziddiyat","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"Nima qilish kerak?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","BuyurtmaServis klassiga bandQil qo‘shish","Hech narsa — diagrammalar mustaqil","Sequence diagrammani o‘chirish"],"a":0},"result":"Xabar qabul qiluvchi klassda operatsiya bo‘lishi shart.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"CASE vositalari (Visual Paradigm, Enterprise Architect) Sequence’da xabar yozganda klass operatsiyasini avtomatik tanlashni taklif qiladi — izchillik shunday saqlanadi."},
+   {"t":"Ko‘plikning oqibati","task":"<p>Klinika diagrammasida <code>Qabul * —— 1 Shifokor</code> o‘rniga <code>Qabul * —— 0..1 Shifokor</code> yozildi.</p>","predict":{"q":"Bu tizimda nimaga ruxsat beradi?","o":["Shifokori belgilanmagan qabulga","Bitta qabulga ikki shifokorga","Shifokorsiz klinikaga","Hech narsa o‘zgarmaydi"],"a":0},"result":"<code>0..1</code> — qabul shifokorsiz bo‘lishi mumkin.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"Har bir ko‘plik bitta savolga javob: «Bu yerda ob’ekt bo‘lmasligi mumkinmi?» Javob — buyurtmachidan, dasturchidan emas."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Otlar → klass/atribut nomzodlari; fe’llar → operatsiya/assotsiatsiya nomzodlari.</li>
+    <li>Klass — birlikdagi ot; boshqa klassga havola atribut emas, chiziq bilan chiziladi.</li>
+    <li>Romb va uchburchak har doim <b>butun / ota-klass</b> tomonida.</li>
+    <li>Bo‘sh romb — qism mustaqil; to‘la romb — qism butun bilan birga yo‘qoladi.</li>
+    <li>Ko‘plik = biznes-qoida; u bazada NOT NULL va tashqi kalitga aylanadi.</li>
+    <li>Sequence’dagi har bir xabar → qabul qiluvchi klassda operatsiya.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Talaba—Guruh agregatsiyasi tufayli talabani boshqa guruhga ko‘chirish uning baholarini yo‘qotmaydi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Buyurtma—Qator kompozitsiyasi buyurtma bekor qilinganda «yetim» qatorlar qolmasligini kafolatlaydi.</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Qabul—Shifokor ko‘pligi (1 yoki 0..1) «shifokorsiz navbat» mumkinmi degan qarorni belgilaydi.</div>
+  </div>
+</section>
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 10 ta topshiriq. 1–4 — diagrammani o‘qish, 5–9 — klass diagrammasini Python kodiga aylantirish (avtomatik testlar bilan, <code>input()</code> ni taklif matnisiz yozing), 10 — loyiha artefakti.</p>
+
+  <div class="w-match" data-title="1. Munosabat va uning misoli"><script type="application/json">
+  [["Kompozitsiya","Buyurtma va BuyurtmaQatori"],
+   ["Agregatsiya","Guruh va Talaba"],
+   ["Umumlashtirish","Foydalanuvchi va Oqituvchi"],
+   ["Assotsiatsiya","Talaba va Baho"],
+   ["Bog‘liqlik","HisobotGenerator va Baho (metod parametri)"],
+   ["Realizatsiya","«interface» TolovShlyuz va PaymeAdapter"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. Klass belgisi to‘g‘ri yozilganmi?"><script type="application/json">
+  [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> belgisi private degani. Public — <code>+</code>."},
+   {"s":"<code>Talabalar</code> — klass nomi uchun yaxshi tanlov.","a":false,"e":"Klass nomi birlikda: <code>Talaba</code>. To‘plam ko‘plik (<code>*</code>) bilan ifodalanadi."},
+   {"s":"<code>- guruh: Guruh</code> atributini yozib, yana Talaba—Guruh chizig‘ini chizish — takrorlash.","a":true,"e":"Boshqa klassga havolani bir marta ko‘rsating — odatda assotsiatsiya chizig‘i bilan."},
+   {"s":"<code>- /yosh: Integer</code> — hosila atribut.","a":true,"e":"<code>/</code> belgisi atribut boshqa ma’lumotdan (tug‘ilgan sanadan) hisoblanishini bildiradi."},
+   {"s":"Abstrakt klass nomi kursivda yoziladi va undan to‘g‘ridan-to‘g‘ri ob’ekt yaratilmaydi.","a":true,"e":"Masalan, <i>Foydalanuvchi</i>: tizimda faqat Talaba yoki Oqituvchi ob’ektlari bor."},
+   {"s":"Klass diagrammasida getter va setter’larni ham albatta yozish kerak.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Ko‘plikni o‘qing"><script type="application/json">
+  [{"q":"<code>Reys 1 —— * Chipta</code>. Qaysi gap to‘g‘ri?","o":["Bitta reysda nol yoki ko‘p chipta sotilgan bo‘lishi mumkin, har bir chipta bitta reysga tegishli","Har bir reysda kamida bitta chipta bor","Bitta chipta bir nechta reysga tegishli","Reys va chipta soni teng"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
+   {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> nimani anglatadi?","o":["Talabaning to‘lov-kontrakt shartnomasi bo‘lmasligi (grant) yoki bitta bo‘lishi mumkin","Talabada kamida bitta shartnoma bor","Shartnoma talabasiz bo‘lishi mumkin","Talabada istalgancha shartnoma bor"],"a":0,"e":"0..1 — ixtiyoriy, ko‘pi bilan bitta."},
+   {"q":"«Avtobusda 20 dan 50 gacha o‘rindiq bor» qoidasi qanday yoziladi?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Son Orindiq uchida turadi: «bitta avtobusga nechta o‘rindiq?»"},
+   {"q":"Klinikada bemor bir nechta shifokorga yoziladi, shifokorning ko‘p bemori bor. Bu munosabat bazada nimaga aylanadi?","o":["Oraliq jadval (masalan, qabul) va ikki tashqi kalit","Bitta tashqi kalit bemor jadvalida","Bitta umumiy jadval","Hech narsaga"],"a":0,"e":"Ko‘pdan-ko‘pga assotsiatsiya relyatsion bazada oraliq jadval bilan amalga oshiriladi — 15-amaliyot mavzusi."},
+   {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> kompozitsiyasida Buyurtma uchidagi ko‘plik qanday bo‘lishi mumkin?","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"Kompozitsiyada qism bir vaqtda faqat bitta butunga tegishli."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Klass diagrammasini tuzish tartibi"><script type="application/json">
+  ["Predmet sohasi matni va Use Case tavsiflarini yig‘ish",
+   "Otlarni ajratib, klass nomzodlari ro‘yxatini tuzish",
+   "Nomzodlarni saralash: klass, atribut, aktyor yoki keraksiz",
+   "Har bir klassga atributlarni (tip bilan) yozish",
+   "Munosabatlarni turini tanlab chizish (assotsiatsiya, agregatsiya, kompozitsiya, meros)",
+   "Ko‘pliklarni biznes-qoidalar asosida qo‘yish",
+   "Sequence diagrammalaridan operatsiyalarni qo‘shish va izchillikni tekshirish"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Klassdan kodga: Talaba" data-desc="Diagramma: Talaba { - fio: String; - guruh: String; + info(): String }. Klassni yozing: info() «fio (guruh)» satrini qaytarsin. Ikki satr kiritiladi: fio va guruh." data-stdin="Karimova Madina\nAT-21">
+  <script type="text/plain" class="kod">
+class Talaba:
+    def __init__(self, fio, guruh):
+        pass  # atributlarni saqlang
+
+    def info(self):
+        pass  # "fio (guruh)" qaytaring
+
+fio = input()
+guruh = input()
+t = Talaba(fio, guruh)
+print(t.info())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Karimova Madina\nAT-21","out":"Karimova Madina (AT-21)"},{"in":"Aliyev Sardor\nKI-22","out":"Aliyev Sardor (KI-22)"},{"in":"Tursunov Jasur\nDI-23","out":"Tursunov Jasur (DI-23)"}]</script>
+  <script type="text/plain" class="yechim">
+class Talaba:
+    def __init__(self, fio, guruh):
+        self.fio = fio
+        self.guruh = guruh
+
+    def info(self):
+        return f"{self.fio} ({self.guruh})"
+
+fio = input()
+guruh = input()
+t = Talaba(fio, guruh)
+print(t.info())
+  </script></div>
+
+  <div class="w-py" data-title="6. Umumlashtirish: Foydalanuvchi, Talaba, Oqituvchi" data-desc="Abstrakt Foydalanuvchi(login) klassida rol() «foydalanuvchi», salom() esa «login: rol» qaytaradi. Talaba(Foydalanuvchi) rol() ni «talaba», Oqituvchi(Foydalanuvchi) — «o‘qituvchi» deb qayta aniqlaydi. Login va tur (talaba / oqituvchi / boshqa) kiritiladi. Mos ob’ektni yarating, salom() natijasini va isinstance(obj, Foydalanuvchi) qiymatini chiqaring." data-stdin="sardor\ntalaba">
+  <script type="text/plain" class="kod">
+class Foydalanuvchi:
+    def __init__(self, login):
+        self.login = login
+
+    def rol(self):
+        return "foydalanuvchi"
+
+    def salom(self):
+        return f"{self.login}: {self.rol()}"
+
+# Talaba va Oqituvchi klasslarini meros bilan yozing
+
+login = input()
+tur = input()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"ota-klass ob’ekti"}]</script>
+  <script type="text/plain" class="yechim">
+class Foydalanuvchi:
+    def __init__(self, login):
+        self.login = login
+
+    def rol(self):
+        return "foydalanuvchi"
+
+    def salom(self):
+        return f"{self.login}: {self.rol()}"
+
+class Talaba(Foydalanuvchi):
+    def rol(self):
+        return "talaba"
+
+class Oqituvchi(Foydalanuvchi):
+    def rol(self):
+        return "o‘qituvchi"
+
+login = input()
+tur = input()
+if tur == "talaba":
+    obj = Talaba(login)
+elif tur == "oqituvchi":
+    obj = Oqituvchi(login)
+else:
+    obj = Foydalanuvchi(login)
+print(obj.salom())
+print(isinstance(obj, Foydalanuvchi))
+  </script></div>
+
+  <div class="w-py" data-title="7. Kompozitsiya: Buyurtma va BuyurtmaQatori" data-desc="Buyurtma ◆—1..* BuyurtmaQatori. BuyurtmaQatori(nom, narx, soni) da summa() = narx*soni. Buyurtma qatorlarni O‘ZI yaratadi: qator_qosh(nom, narx, soni); jami() barcha qatorlar summasi. Avval qatorlar soni n, keyin n ta «nom narx soni» satri kiritiladi. «Qatorlar: N» va «Jami: X» ni chiqaring." data-stdin="2\nNon 4000 3\nSut 12000 2">
+  <script type="text/plain" class="kod">
+class BuyurtmaQatori:
+    def __init__(self, nom, narx, soni):
+        pass
+
+class Buyurtma:
+    def __init__(self):
+        self.qatorlar = []
+
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\nNon 4000 3\nSut 12000 2","out":"Qatorlar: 2\nJami: 36000"},{"in":"1\nTelefon 2500000 1","out":"Qatorlar: 1\nJami: 2500000"},{"in":"3\nDaftar 3000 10\nRuchka 1500 4\nSumka 85000 1","out":"Qatorlar: 3\nJami: 121000"}]</script>
+  <script type="text/plain" class="yechim">
+class BuyurtmaQatori:
+    def __init__(self, nom, narx, soni):
+        self.nom = nom
+        self.narx = narx
+        self.soni = soni
+
+    def summa(self):
+        return self.narx * self.soni
+
+class Buyurtma:
+    def __init__(self):
+        self.qatorlar = []
+
+    def qator_qosh(self, nom, narx, soni):
+        self.qatorlar.append(BuyurtmaQatori(nom, narx, soni))
+
+    def jami(self):
+        return sum(q.summa() for q in self.qatorlar)
+
+b = Buyurtma()
+n = int(input())
+for _ in range(n):
+    nom, narx, soni = input().split()
+    b.qator_qosh(nom, int(narx), int(soni))
+print(f"Qatorlar: {len(b.qatorlar)}")
+print(f"Jami: {b.jami()}")
+  </script></div>
+
+  <div class="w-py" data-title="8. Ko‘plik cheklovi: Guruh sig‘imi" data-desc="Guruh 0..1 ◇— 0..sig‘im Talaba. Guruh(sigim) klassida qosh(ism) metodi: ism allaqachon bo‘lsa «allaqachon bor», joy qolmagan bo‘lsa «joy yo‘q», aks holda qo‘shib «qo‘shildi» qaytarsin. Kiritish: sig‘im, talabalar soni n, keyin n ta ism. Har biri uchun «ism: natija», oxirida «Guruhda: K»." data-stdin="2\n3\nAli\nVali\nSoli">
+  <script type="text/plain" class="kod">
+class Guruh:
+    def __init__(self, sigim):
+        self.sigim = sigim
+        self.talabalar = []
+
+    def qosh(self, ism):
+        pass
+
+sigim = int(input())
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"takroriy ism"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"to‘la guruhda takror"}]</script>
+  <script type="text/plain" class="yechim">
+class Guruh:
+    def __init__(self, sigim):
+        self.sigim = sigim
+        self.talabalar = []
+
+    def qosh(self, ism):
+        if ism in self.talabalar:
+            return "allaqachon bor"
+        if len(self.talabalar) >= self.sigim:
+            return "joy yo‘q"
+        self.talabalar.append(ism)
+        return "qo‘shildi"
+
+sigim = int(input())
+n = int(input())
+g = Guruh(sigim)
+for _ in range(n):
+    ism = input()
+    print(f"{ism}: {g.qosh(ism)}")
+print(f"Guruhda: {len(g.talabalar)}")
+  </script></div>
+
+  <div class="w-py" data-title="9. Assotsiatsiya: Talaba 1 — * Baho" data-desc="Talaba klassida baholar ro‘yxati; baho_qosh(fan, ball), ortacha() va qarzlar() (ball 55 dan past fanlar, kiritilish tartibida). Kiritish: n, keyin n ta «fan ball» satri (fan nomida bo‘sh joy bo‘lishi mumkin — oxirgi so‘z ball). «O‘rtacha: X.X» va «Qarzlar: A, B» yoki «Qarzlar: yo‘q» ni chiqaring." data-stdin="3\nMatematika 87\nFizika 48\nTarix 61">
+  <script type="text/plain" class="kod">
+class Baho:
+    def __init__(self, fan, ball):
+        self.fan = fan
+        self.ball = ball
+
+class Talaba:
+    def __init__(self):
+        self.baholar = []
+
+n = int(input())
+# maslahat: fan, ball = input().rsplit(maxsplit=1)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"fan nomida bo‘sh joy"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"chegara 55"}]</script>
+  <script type="text/plain" class="yechim">
+class Baho:
+    def __init__(self, fan, ball):
+        self.fan = fan
+        self.ball = ball
+
+class Talaba:
+    def __init__(self):
+        self.baholar = []
+
+    def baho_qosh(self, fan, ball):
+        self.baholar.append(Baho(fan, ball))
+
+    def ortacha(self):
+        return sum(b.ball for b in self.baholar) / len(self.baholar)
+
+    def qarzlar(self):
+        return [b.fan for b in self.baholar if b.ball < 55]
+
+t = Talaba()
+n = int(input())
+for _ in range(n):
+    fan, ball = input().rsplit(maxsplit=1)
+    t.baho_qosh(fan, int(ball))
+print(f"O‘rtacha: {t.ortacha():.1f}")
+q = t.qarzlar()
+print("Qarzlar: " + (", ".join(q) if q else "yo‘q"))
+  </script></div>
+
+  <h3>10. Loyiha artefakti: o‘z tizimingiz klass diagrammasi</h3>
+  <p>Variantingizdagi (pastdagi «Mustaqil ish» bo‘limi) tizim uchun klass diagrammasini draw.io, Visual Paradigm yoki PlantUML’da chizing. a09–a11-amaliyotlardagi Use Case, Activity va Sequence diagrammalaringiz bilan izchil bo‘lsin. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Predmet sohasi tavsifi (5–8 gap) va undan ajratilgan nomzodlar ro‘yxati</li>
+    <li data-pts="2">7–10 ta klass: nomlari birlikda, atributlar tip va ko‘rinish belgisi bilan</li>
+    <li data-pts="2">Kamida bitta umumlashtirish, bitta kompozitsiya yoki agregatsiya va bir nechta assotsiatsiya</li>
+    <li data-pts="2">Barcha assotsiatsiya uchlarida ko‘plik; har biri biznes-qoida bilan izohlangan</li>
+    <li data-pts="1">Sequence diagrammadagi har bir xabar mos klassda operatsiya sifatida bor</li>
+    <li data-pts="1">Tashqi tizim (to‘lov, SMS) interfeys sifatida ajratilgan</li>
+    <li data-pts="1">Bir-ikki asosiy klass Python’da skelet kod sifatida yozilgan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Romb yoki uchburchak noto‘g‘ri tomonda</td><td>ma’no teskari bo‘ladi: «talaba guruhning egasi»</td><td>belgi butun / ota-klass tomonida; «… dan iborat» gapi bilan tekshiring</td></tr>
+    <tr><td>Hamma joyda kompozitsiya</td><td>talabani o‘chirsangiz baholari, guruhni o‘chirsangiz talabalari yo‘qoladi</td><td>kompozitsiya faqat qism butunsiz ma’nosiz bo‘lsa</td></tr>
+    <tr><td>Aktyorni klass qilish («Dekanat», «Admin»)</td><td>aktyor tizimdan tashqarida; uning ma’lumotlari saqlansagina klass kerak</td><td>tizim saqlaydigan narsalarni modellashtiring (masalan, <code>Xodim</code> bilan <code>rol</code> atributi)</td></tr>
+    <tr><td>Ko‘pliklar qo‘yilmagan</td><td>bazada NULL/NOT NULL va oraliq jadvallar haqida qaror yo‘q</td><td>har bir assotsiatsiyaning ikki uchiga ko‘plik</td></tr>
+    <tr><td>Havola atribut va chiziq birga</td><td>bitta bog‘lanish ikki marta ko‘rsatilgan, o‘zgartirishda ziddiyat chiqadi</td><td>yo atribut, yo chiziq — odatda chiziq</td></tr>
+    <tr><td>Meros «has-a» uchun</td><td><code>Talaba(Guruh)</code> — talaba guruh emas</td><td>«is-a» gapi to‘g‘ri bo‘lsagina meros; aks holda assotsiatsiya</td></tr>
+    <tr><td>Sequence bilan ziddiyat</td><td>xabarga mos operatsiya yo‘q yoki noto‘g‘ri klassda</td><td>izchillik jadvali: xabar → qabul qiluvchi klass → operatsiya</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Klass diagrammasi — ma’lumotlar bazasi sxemasi emas. Unda <code>id</code>, <code>talaba_id</code> kabi texnik ustunlarni yozmang: ob’ektlar bir-birini havola orqali biladi. Kalitlar va tashqi kalitlar 13–14-amaliyotlarda klass diagrammasidan <b>xaritalash</b> (mapping) orqali paydo bo‘ladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtovokzal reysining klasslari</h3>
+    <p>a09-amaliyotdagi avtovokzal tizimi uchun klass diagrammasi: <code>Reys 1 ◆—— 0..sig‘im Chipta</code>, <code>Chipta</code>da <code>joy: Integer</code>. <code>Reys(sigim)</code> klassida <code>sot(joy)</code> va <code>qaytar(joy)</code> operatsiyalarini yozing; chiptalar lug‘atda (joy → Chipta) saqlansin. Kiritish: birinchi satr — sig‘im, keyin <code>tamom</code> so‘zigacha buyruqlar: <code>sot N</code> yoki <code>qayt N</code>. Javoblar: <code>N-joy sotildi</code>, <code>N-joy band</code>, <code>N-joy mavjud emas</code> (1..sig‘im oralig‘ida bo‘lmasa), <code>N-joy qaytarildi</code>, <code>N-joy sotilmagan</code>. Oxirida <code>Band: K/sig‘im</code>. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> avval joy oralig‘ini tekshiring (validatsiya), keyin bandlikni. Kompozitsiya ma’nosi: chiptani faqat reysning o‘zi yaratadi va qaytarilganda lug‘atdan o‘chiradi — reysdan tashqarida «osilib qolgan» chipta bo‘lmaydi.</p>
+    <div class="w-py" data-title="Reys va Chipta" data-stdin="4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom" data-rows="16">
+    <script type="text/plain" class="kod">
+class Chipta:
+    def __init__(self, joy):
+        self.joy = joy
+
+class Reys:
+    def __init__(self, sigim):
+        self.sigim = sigim
+        self.chiptalar = {}
+
+sigim = int(input())
+# buyruqlarni "tamom" gacha o‘qing
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0-joy (chegara)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"qaytarilgan joyni qayta sotish"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
+    <script type="text/plain" class="yechim">
+class Chipta:
+    def __init__(self, joy):
+        self.joy = joy
+
+class Reys:
+    def __init__(self, sigim):
+        self.sigim = sigim
+        self.chiptalar = {}
+
+    def sot(self, joy):
+        if not 1 <= joy <= self.sigim:
+            return f"{joy}-joy mavjud emas"
+        if joy in self.chiptalar:
+            return f"{joy}-joy band"
+        self.chiptalar[joy] = Chipta(joy)
+        return f"{joy}-joy sotildi"
+
+    def qaytar(self, joy):
+        if joy not in self.chiptalar:
+            return f"{joy}-joy sotilmagan"
+        del self.chiptalar[joy]
+        return f"{joy}-joy qaytarildi"
+
+sigim = int(input())
+r = Reys(sigim)
+while True:
+    s = input().split()
+    if s[0] == "tamom":
+        break
+    joy = int(s[1])
+    if s[0] == "sot":
+        print(r.sot(joy))
+    else:
+        print(r.qaytar(joy))
+print(f"Band: {len(r.chiptalar)}/{r.sigim}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Buyurtma o‘chirilsa, uning qatorlari ham o‘chadi» — bu qaysi munosabat?","o":["Kompozitsiya","Agregatsiya","Bog‘liqlik","Umumlashtirish"],"a":0,"e":"Qism butun bilan birga yo‘qoladi — to‘ldirilgan romb."},
+   {"q":"Sequence diagrammada <code>Kassir → ChiptaServis: sot(reys, joy)</code> xabari bor. <code>sot()</code> operatsiyasi qaysi klassda bo‘lishi kerak?","o":["ChiptaServis","Kassir","Reys","Chipta"],"a":0,"e":"Operatsiya xabarni qabul qiluvchida yashaydi."},
+   {"q":"Qaysi juftlik uchun meros (umumlashtirish) to‘g‘ri?","o":["Shifokor — Xodim","Bemor — Qabul","Guruh — Talaba","Buyurtma — Mahsulot"],"a":0,"e":"«Shifokor — bu Xodim» gapi to‘g‘ri (is-a). Qolganlari «has-a» yoki oddiy assotsiatsiya."},
+   {"q":"<code>Mahsulot * —— 1 Kategoriya</code> bazada nimaga aylanadi?","o":["mahsulot jadvalida NOT NULL kategoriya_id tashqi kaliti","kategoriya jadvalida mahsulot_id","oraliq jadval","hech narsaga"],"a":0,"e":"«Ko‘p» tomondagi jadval «bir» tomonga tashqi kalit saqlaydi; ko‘plik 1 bo‘lgani uchun NULL bo‘lmaydi."},
+   {"q":"Klass diagrammasining kontseptual darajasida nima yozilmaydi?","o":["Dasturlash tiliga xos tiplar va texnik metodlar","Klass nomlari","Assotsiatsiyalar","Ko‘pliklar"],"a":0,"e":"Kontseptual model predmet sohasi tushunchalari va ular orasidagi munosabatlarni ko‘rsatadi; realizatsiya tafsilotlari keyingi darajada qo‘shiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Klass diagrammasi qaysi turdagi UML diagrammasi va u nimani ko‘rsatadi?</summary><p>Strukturaviy (statik) diagramma: klasslar, ularning atributlari, operatsiyalari va klasslar orasidagi munosabatlar.</p></details>
+    <details class="qa"><summary>Predmet sohasi matnidan klasslarni qanday ajratib olasiz?</summary><p>Otlar — klass yoki atribut nomzodlari, fe’llar — operatsiya yoki assotsiatsiya nomzodlari. Keyin o‘z identifikatori va hayot sikli bor tushunchalar klass, oddiy qiymatlar atribut, tashqi ishtirokchilar aktyor sifatida ajratiladi.</p></details>
+    <details class="qa"><summary>Agregatsiya va kompozitsiyaning farqi nimada?</summary><p>Ikkalasi ham «butun — qism». Agregatsiyada qism mustaqil yashaydi va bir nechta butunga tegishli bo‘lishi mumkin (bo‘sh romb); kompozitsiyada qism faqat bitta butunga tegishli va u bilan birga yo‘qoladi (to‘ldirilgan romb).</p></details>
+    <details class="qa"><summary>Ko‘plikni qanday o‘qiysiz? <code>Talaba 1 —— * Baho</code> misolida tushuntiring.</summary><p>B uchidagi son «bitta A ga nechta B». Bitta talabaning nol yoki ko‘p bahosi bor; har bir baho aynan bitta talabaga tegishli.</p></details>
+    <details class="qa"><summary>Ko‘rinish belgilari (+, -, #, ~) nimani bildiradi?</summary><p>public, private, protected va package. Inkapsulyatsiya uchun atributlar odatda private, xizmat operatsiyalari public bo‘ladi.</p></details>
+    <details class="qa"><summary>Bog‘liqlik assotsiatsiyadan nimasi bilan farq qiladi?</summary><p>Bog‘liqlik — vaqtincha foydalanish (metod parametri, lokal o‘zgaruvchi), uzuq chiziq bilan chiziladi; assotsiatsiya — ob’ekt boshqasini atribut sifatida doimiy biladi.</p></details>
+    <details class="qa"><summary>Klass va Sequence diagrammalari izchilligi qanday tekshiriladi?</summary><p>Har bir hayot chizig‘i klassga mos keladi; har bir xabar qabul qiluvchi klassda operatsiya bo‘ladi; xabar yuborilgan har bir juftlik orasida assotsiatsiya yoki bog‘liqlik bor.</p></details>
+    <details class="qa"><summary>Nima uchun to‘lov shlyuzini interfeys sifatida modellashtirish foydali?</summary><p>Servis aniq to‘lov tizimiga emas, interfeysga bog‘lanadi; Payme yoki Click adapterlari uni realizatsiya qiladi. Yangi to‘lov tizimi qo‘shish asosiy kodni o‘zgartirmaydi (bog‘liqlik inversiyasi).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«UML diagrammalarining asosiy turlarini o‘rganish va amaliy misollar tayyorlash»</b> (10 soat). Bu amaliyotda uning klass diagrammasi qismini bajarasiz: variantingizdagi tizim uchun predmet sohasi tavsifi, nomzodlar jadvali, <b>7–10 klassli klass diagrammasi</b> (ko‘pliklar va munosabat turlari izohlari bilan), a11-amaliyotdagi Sequence diagramma bilan izchillik jadvali va ikki asosiy klassning Python skelet kodi.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal chipta tizimi: Reys, Yonalish, Avtobus, Orindiq, Chipta, Yolovchi, Kassir, Tolov.",
+   "Poliklinika navbat tizimi: Bemor, Shifokor, Mutaxassislik, IshJadvali, Qabul, Tashxis, Retsept.",
+   "Universitet kutubxonasi: Kitob, Nusxa, Muallif, Kitobxon, Ijara, Jarima, Kutubxonachi.",
+   "Marketpleys sotuvchi kabineti: Sotuvchi, Mahsulot, Kategoriya, Ombor, Qoldiq, Buyurtma, BuyurtmaQatori.",
+   "Ovqat yetkazib berish: Restoran, Menyu, Taom, Mijoz, Buyurtma, Kuryer, Yetkazish.",
+   "Mehmonxona bron tizimi: Mehmonxona, XonaTuri, Xona, Mehmon, Bron, Tolov, Xizmat.",
+   "Avtomaktab: Kursant, Instruktor, Avtomobil, Guruh, AmaliyMashgulot, Imtihon, Natija.",
+   "Fitnes-klub: Mijoz, Abonement, AbonementTuri, Murabbiy, Mashgulot, Tashrif, Tolov.",
+   "Maktab elektron kundaligi: Oquvchi, Sinf, Fan, Oqituvchi, Dars, Baho, OtaOna.",
+   "Dorixona tarmog‘i: Dorixona, Dori, Partiya, Yetkazuvchi, Sotuv, Chek, Xodim.",
+   "Kovorking bron tizimi: Kovorking, Zal, IshJoyi, Rezident, Bron, Tarif, Tolov.",
+   "Shahar velosiped ijarasi: Stansiya, Velosiped, Foydalanuvchi, Ijara, Tarif, Tolov, Nosozlik."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Predmet sohasi tavsifi va nomzodlar jadvali (klass / atribut / aktyor / chiqarildi — sababi bilan)</td><td>1</td></tr>
+    <tr><td>Klass belgilari to‘g‘ri: nomlar, atributlar tip va ko‘rinish bilan, biznes-ma’noli operatsiyalar</td><td>1</td></tr>
+    <tr><td>Munosabat turlari va barcha ko‘pliklar to‘g‘ri, har biri biznes-qoida bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Sequence diagramma bilan izchillik jadvali (xabar → klass → operatsiya)</td><td>1</td></tr>
+    <tr><td>Python skelet kodi diagrammaga mos (meros, kompozitsiya, assotsiatsiya ko‘rinadi)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Statik skelet</b>Klass diagrammasi tizimdagi tushunchalar va ular orasidagi doimiy bog‘lanishlarni ko‘rsatadi.</div>
+    <div><b>Matndan modelga</b>Otlar → klass/atribut, fe’llar → operatsiya/assotsiatsiya; nomzodlar saralanadi.</div>
+    <div><b>Beshta munosabat</b>Assotsiatsiya, agregatsiya, kompozitsiya, umumlashtirish, bog‘liqlik — har birining o‘z belgisi bor.</div>
+    <div><b>Belgi tomoni</b>Romb butun tomonida, uchburchak ota-klass tomonida, bog‘liqlik strelkasi yetkazib beruvchiga.</div>
+    <div><b>Ko‘plik = qoida</b>1, 0..1, *, 1..* — buyurtmachi qoidalari; bazada NOT NULL, tashqi kalit va oraliq jadvalga aylanadi.</div>
+    <div><b>Izchillik</b>Sequence’dagi har bir xabar qabul qiluvchi klassda operatsiya bo‘lishi shart.</div>
+    <div><b>Keyingi qadam</b>13-amaliyotda shu klass diagrammasidan ma’lumotlar bazasi tuzilishini loyihalaymiz.</div>
+  </div>
+</section>

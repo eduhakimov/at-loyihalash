@@ -1,0 +1,475 @@
+<!--meta
+{
+  "lead": "Talablar ro‘yxati tayyor, kontekst diagrammasi chizilgan — endi tizimni <b>foydalanuvchi ko‘zi</b> bilan chizamiz. Bugun avtovokzal chipta tizimi uchun to‘liq Use Case diagrammasini konstruktorda yig‘asiz, «include» va «extend»ni adashtirmaslikni o‘rganasiz va eng muhim pretsedent uchun <b>Use Case spetsifikatsiyasi</b>ni yozasiz. Bu — loyiha papkangizdagi uchinchi artefakt.",
+  "goals": [
+    "predmet sohasi tavsifidan aktyorlar (inson, rol, tashqi tizim) va pretsedentlarni ajrata olasiz",
+    "aktyor–pretsedent assotsiatsiyasi, «include», «extend» va umumlashtirish munosabatlarini to‘g‘ri yo‘nalishda chiza olasiz",
+    "pretsedentlarni «fe’l + ob’ekt» qoidasi bo‘yicha nomlab, tizim chegarasini aniq belgilay olasiz",
+    "asosiy pretsedent uchun oldingi shart, asosiy va muqobil oqimlar, keyingi shartdan iborat spetsifikatsiya yoza olasiz",
+    "funksional talablar (FR) va Use Case’lar o‘rtasida izchillik (traceability) jadvalini tuza olasiz",
+    "o‘z loyihangiz uchun Use Case diagrammasini draw.io yoki boshqa CASE vositasida chizib, himoya qila olasiz"
+  ],
+  "z": "Kim? Nima? Nega?",
+  "pyto": "Use Case diagrammasi — tizim <b>ichini emas</b>, tashqaridan ko‘rinadigan xizmatlarini ko‘rsatadi. Har bir ellips uchun o‘zingizdan so‘rang: «Aktyor shu ishni tugatgach, qo‘lida qanday <b>foydali natija</b> bo‘ladi?» Javob bo‘lmasa — bu pretsedent emas, balki qadam."
+}
+-->
+<div class="hook"><b class="q">Nega avtovokzal ilovasida «Chiptani qaytarish» tugmasi chiqarishdan keyin bir yil o‘tib paydo bo‘ldi?</b><p>Chunki loyihachilar faqat «sotish» haqida o‘ylashgan. Kassalarda esa har kuni o‘nlab yo‘lovchi reysi o‘zgargani uchun pulini qaytarib olmoqchi bo‘ladi. Talablar ro‘yxatida bu bitta qator edi va hech kimning ko‘ziga tashlanmadi. Use Case diagrammasida esa u yo‘lovchidan chiquvchi <b>alohida ellips</b> bo‘lib turadi — uni «ko‘rmaslik» qiyin. Bugun ana shunday ellipslarni chizamiz va har birining ortidagi ssenariyni yozamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bu atamalarni 7-ma’ruzada ko‘rgansiz. Bugun ularni ishlatamiz — kartani bosishdan oldin ta’rifni eslang.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Pretsedent (use case)","d":"Aktyor uchun <b>kuzatiladigan foydali natija</b> beruvchi tizim xizmati. Nomlanishi: fe’l + ob’ekt — «Chipta sotib olish»."},
+   {"t":"Aktyor (actor)","d":"Tizim bilan o‘zaro ta’sirga kirishuvchi <b>rol</b>: inson (yo‘lovchi, kassir) yoki tashqi tizim (Payme, SMS-shlyuz). Aniq shaxs emas, rol."},
+   {"t":"Tizim chegarasi (system boundary)","d":"Pretsedentlarni o‘rab turuvchi to‘rtburchak. Ichkarisi — biz quradigan tizim, tashqarisi — aktyorlar."},
+   {"t":"Assotsiatsiya","d":"Aktyor va pretsedent o‘rtasidagi oddiy chiziq: aktyor shu pretsedentda qatnashadi."},
+   {"t":"«include» (kiritish)","d":"Asosiy pretsedent har doim boshqa pretsedentni bajaradi. Strelka <b>asosiydan kiritiluvchiga</b>: Chipta sotib olish → To‘lovni amalga oshirish."},
+   {"t":"«extend» (kengaytirish)","d":"Shart bajarilganda asosiy oqimga qo‘shiladigan ixtiyoriy xulq. Strelka <b>kengaytiruvchidan asosiyga</b>: Chegirma qo‘llash → Chipta sotib olish."},
+   {"t":"Umumlashtirish (generalization)","d":"«Bu — o‘sha narsaning xususiy turi» munosabati. Bo‘sh uchburchak <b>ota</b> elementga qaraydi: Doimiy yo‘lovchi → Yo‘lovchi."},
+   {"t":"Use Case spetsifikatsiyasi","d":"Pretsedentning matnli tavsifi: aktyor, oldingi shart, asosiy oqim, muqobil oqimlar, keyingi shart. Diagramma — mundarija, spetsifikatsiya — mazmun."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Use Case diagrammasi</strong> (pretsedentlar diagrammasi) — UML’ning xulq-atvor diagrammasi bo‘lib, tizimning <b>funksional talablarini</b> foydalanuvchi nuqtai nazaridan ko‘rsatadi: kim (aktyor) tizimdan qanday xizmat (pretsedent) oladi va bu xizmatlar o‘zaro qanday bog‘langan. U «qanday ishlaydi?» savoliga emas, <b>«nima qiladi va kim uchun?»</b> savoliga javob beradi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 360" role="img" aria-label="Avtovokzal tizimining Use Case diagrammasi namunasi">
+      <defs>
+        <pattern id="a09-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#FDE68A" stroke-width="1.6"/></marker>
+        <marker id="a09-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L12 6L0 12z" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.3"/></marker>
+      </defs>
+      <rect width="720" height="360" fill="#0B1B33"/><rect width="720" height="360" fill="url(#a09-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="160" y="20" width="400" height="320" rx="4" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="172" y="40" fill="#7DD3FC" font-weight="600">Avtovokzal chipta tizimi</text>
+        <g fill="none" stroke="#EAF4FF" stroke-width="1.5">
+          <circle cx="70" cy="80" r="9"/><path d="M70 89v22M56 97h28M70 111l-11 16M70 111l11 16"/>
+          <circle cx="70" cy="240" r="9"/><path d="M70 249v22M56 257h28M70 271l-11 16M70 271l11 16"/>
+          <circle cx="650" cy="150" r="9"/><path d="M650 159v22M636 167h28M650 181l-11 16M650 181l11 16"/>
+        </g>
+        <text x="70" y="143" fill="#EAF4FF" text-anchor="middle">Yo‘lovchi</text>
+        <text x="70" y="303" fill="#EAF4FF" text-anchor="middle">Doimiy yo‘lovchi</text>
+        <text x="650" y="213" fill="#EAF4FF" text-anchor="middle">«system»</text>
+        <text x="650" y="228" fill="#EAF4FF" text-anchor="middle">To‘lov tizimi</text>
+        <g fill="rgba(125,211,252,.06)" stroke="#7DD3FC" stroke-width="1.4">
+          <ellipse cx="270" cy="85" rx="82" ry="24"/><ellipse cx="270" cy="185" rx="82" ry="24"/>
+          <ellipse cx="455" cy="110" rx="82" ry="24"/><ellipse cx="455" cy="200" rx="82" ry="24"/>
+          <ellipse cx="455" cy="290" rx="82" ry="24"/>
+        </g>
+        <g fill="#EAF4FF" text-anchor="middle">
+          <text x="270" y="89">Reys qidirish</text><text x="270" y="189">Chipta sotib olish</text>
+          <text x="455" y="114">Joy tanlash</text><text x="455" y="198">To‘lovni amalga</text><text x="455" y="212">oshirish</text>
+          <text x="455" y="294">Chegirma qo‘llash</text>
+        </g>
+        <path d="M88 95L190 85M88 105L192 180" stroke="#EAF4FF" stroke-width="1.4"/>
+        <path d="M70 230V146" stroke="#EAF4FF" stroke-width="1.4" marker-end="url(#a09-tri)"/>
+        <path d="M534 194L632 165" stroke="#EAF4FF" stroke-width="1.4"/>
+        <path d="M346 176L380 126" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a09-ar)"/>
+        <path d="M352 189L372 197" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a09-ar)"/>
+        <path d="M392 274L326 204" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a09-ar)"/>
+        <g fill="#FDE68A" font-size="11"><text x="300" y="146">«include»</text><text x="355" y="222">«include»</text><text x="318" y="258">«extend»</text></g>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> Use Case diagrammasining barcha asosiy belgilari bitta kichik misolda: chegara, aktyorlar, assotsiatsiya, «include», «extend» va aktyorlar umumlashtirilishi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">9.1-jadval. To‘rt munosabat: qachon va qaysi yo‘nalishda?</div>
+  <table><thead><tr><th>Munosabat</th><th>Belgi</th><th>Kim bilan kim</th><th>Strelka yo‘nalishi</th><th>Avtovokzal misoli</th></tr></thead><tbody>
+    <tr><td><b>Assotsiatsiya</b></td><td>oddiy chiziq</td><td>aktyor — pretsedent</td><td>yo‘nalishsiz (odatda)</td><td>Yo‘lovchi — Reys qidirish</td></tr>
+    <tr><td><b>«include»</b></td><td>punktir strelka</td><td>pretsedent → pretsedent</td><td>asosiydan → <b>majburiy qism</b>ga</td><td>Chipta sotib olish → To‘lovni amalga oshirish</td></tr>
+    <tr><td><b>«extend»</b></td><td>punktir strelka</td><td>pretsedent → pretsedent</td><td><b>ixtiyoriy qism</b>dan → asosiyga</td><td>Chegirma qo‘llash → Chipta sotib olish</td></tr>
+    <tr><td><b>Umumlashtirish</b></td><td>bo‘sh uchburchakli chiziq</td><td>aktyor → aktyor yoki pretsedent → pretsedent</td><td>bolasidan → otasiga</td><td>Doimiy yo‘lovchi → Yo‘lovchi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout tip"><span class="ct">Eslab qolish usuli</span><p>«include» — <b>«men usiz ishlay olmayman»</b> (strelka yordamchiga qaraydi). «extend» — <b>«men ba’zan qo‘shilaman»</b> (strelka men qo‘shiladigan joyga qaraydi). Ikkalasida ham strelka «bilgan» tomondan chiqadi: asosiy pretsedent kimni kiritishini biladi, kengaytiruvchi esa qayerga qo‘shilishini biladi.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Payme to‘lov tizimi Use Case diagrammasida aktyor bo‘lishi mumkin.","a":true,"e":"Tashqi tizimlar ham aktyor: ular bizning tizim chegarasidan tashqarida va u bilan o‘zaro ta’sirga kirishadi. Odatda «system» stereotipi bilan belgilanadi."},
+   {"s":"«Tugmani bosish» — yaxshi pretsedent nomi.","a":false,"e":"Bu interfeys qadami, foydali natija emas. Pretsedent — «Chipta sotib olish» kabi aktyor maqsadi."},
+   {"s":"«extend» strelkasi asosiy pretsedentdan kengaytiruvchiga qarab chiziladi.","a":false,"e":"Teskari: kengaytiruvchi (Chegirma qo‘llash) → asosiy (Chipta sotib olish)."},
+   {"s":"Use Case diagrammasida pretsedentlar bajarilish tartibi ko‘rsatilmaydi.","a":true,"e":"Tartib — Activity va Sequence diagrammalarining vazifasi (a10, a11). Use Case — faqat «nima» va «kim»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Use Case diagrammasi" data-sub="9-amaliy">
+  <h2>Use Case diagrammasini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>Use Case paketi</b>: diagramma + asosiy pretsedentlar spetsifikatsiyasi + talablar bilan izchillik jadvali. Avval avtovokzal tizimini birgalikda chizamiz, keyin klinika uchun spetsifikatsiya yozamiz, so‘ng konstruktorda o‘zingiz yig‘asiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Avtovokzal chipta tizimi diagrammasi</h3>
+  <p><b>Shart (buyurtmachi intervyusidan parcha):</b> «Yo‘lovchi saytda reys qidiradi, salondagi bo‘sh joyni tanlab, chipta sotib oladi. To‘lov Payme yoki Click orqali o‘tadi. Talaba va doimiy yo‘lovchilarga chegirma bor. Reys bekor bo‘lsa yoki yo‘lovchi aynisa, chiptani qaytarish mumkin. Kassada kassir ham xuddi shunday sotadi va qaytaradi. Administrator reyslar jadvalini yuritadi va kunlik savdo hisobotini oladi. Har bir sotuvdan keyin yo‘lovchiga SMS boradi.»</p>
+  <ol class="steps">
+    <li><div class="st-title">Ot va fe’llarni ajrating</div><p>Matndagi <b>rollar</b> (yo‘lovchi, kassir, administrator, Payme/Click, SMS) — aktyorga nomzod. <b>Fe’l + ob’ekt</b> birikmalari (reys qidirish, joy tanlash, chipta sotib olish, chiptani qaytarish, jadvalni yuritish, hisobot olish) — pretsedentga nomzod. «Sayt», «kassa» — aktyor emas, kanal.</p></li>
+    <li><div class="st-title">Tizim chegarasini chizing</div><p>Biz quradigan narsa — «Avtovokzal chipta tizimi». Payme va SMS-shlyuz chegaradan <b>tashqarida</b>: ularni biz yozmaymiz, faqat ular bilan integratsiya qilamiz. Bu a08-dagi kontekst diagrammasining tashqi ob’ektlari bilan aynan mos kelishi kerak.</p></li>
+    <li><div class="st-title">Asosiy assotsiatsiyalarni tortib chiqing</div><p>Yo‘lovchi: Reys qidirish, Chipta sotib olish, Chiptani qaytarish. Kassir: Chipta sotib olish, Chiptani qaytarish. Administrator: Reys jadvalini boshqarish, Hisobot olish. To‘lov tizimi: To‘lovni amalga oshirish. SMS-shlyuz: Xabar yuborish (yoki uni «include» qilingan pretsedentga bog‘lang).</p></li>
+    <li><div class="st-title">Takrorlanuvchi qismni «include» bilan ajrating</div><p>To‘lov ham onlayn sotuvda, ham kassada bor va har safar <b>majburiy</b> — demak «Chipta sotib olish» → «To‘lovni amalga oshirish» («include»). Joy tanlash ham har bir sotuvda majburiy → «include».</p></li>
+    <li><div class="st-title">Shartli qismni «extend» bilan qo‘shing</div><p>Chegirma faqat talaba yoki doimiy yo‘lovchida — <b>shartli</b>. «Chegirma qo‘llash» → «Chipta sotib olish» («extend»), kengaytirish nuqtasi: <i>«narx hisoblash»</i>.</p></li>
+    <li><div class="st-title">Umumlashtirishni tekshiring</div><p>Doimiy yo‘lovchi yo‘lovchi qila oladigan hamma narsani qiladi va qo‘shimcha imtiyozga ega → «Doimiy yo‘lovchi» → «Yo‘lovchi» (umumlashtirish). Shunda assotsiatsiyalarni takrorlab chizish shart emas.</p></li>
+    <li><div class="st-title">Talablar bilan solishtiring</div><p>a06-dagi har bir funksional talab (FR-01, FR-02…) kamida bitta pretsedentga tushishi kerak. Pretsedenti yo‘q talab — diagrammada «teshik», talabi yo‘q pretsedent — «uydirma» funksiya.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">9.2-jadval. Talablar va pretsedentlar izchilligi (bir qismi)</div>
+  <table><thead><tr><th>Talab</th><th>Mazmuni</th><th>Pretsedent</th><th>Aktyor</th></tr></thead><tbody>
+    <tr><td>FR-01</td><td>Tizim yo‘nalish va sana bo‘yicha reyslarni ko‘rsatadi</td><td>Reys qidirish</td><td>Yo‘lovchi</td></tr>
+    <tr><td>FR-02</td><td>Yo‘lovchi salon sxemasidan bo‘sh joyni tanlaydi</td><td>Joy tanlash («include»)</td><td>Yo‘lovchi, Kassir</td></tr>
+    <tr><td>FR-03</td><td>To‘lov Payme/Click orqali tasdiqlanadi</td><td>To‘lovni amalga oshirish</td><td>To‘lov tizimi</td></tr>
+    <tr><td>FR-05</td><td>Talabaga 20% chegirma beriladi (raqam shartli)</td><td>Chegirma qo‘llash («extend»)</td><td>Yo‘lovchi</td></tr>
+    <tr><td>FR-07</td><td>Jo‘nashdan 2 soat oldingacha chipta qaytariladi</td><td>Chiptani qaytarish</td><td>Yo‘lovchi, Kassir</td></tr>
+    <tr><td>FR-10</td><td>Administrator kunlik savdo hisobotini oladi</td><td>Hisobot olish</td><td>Administrator</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 2. Klinika: «Qabulga yozilish» spetsifikatsiyasi</h3>
+  <p><b>Shart:</b> klinika navbat tizimining eng muhim pretsedenti — «Qabulga yozilish» uchun to‘liq spetsifikatsiya yozing. Diagramma «kim nima qiladi»ni ko‘rsatadi, lekin dasturchi va testchiga <b>ssenariy</b> kerak.</p>
+  <ol class="steps">
+    <li><div class="st-title">Maqsad va aktyorlarni yozing</div><p>Asosiy aktyor — Bemor (yoki uning o‘rniga Registrator). Yordamchi aktyor — SMS-shlyuz. Maqsad: bemor tanlagan shifokorga bo‘sh vaqtga yozildi va tasdiq oldi.</p></li>
+    <li><div class="st-title">Oldingi va keyingi shartlarni aniqlang</div><p><b>Oldingi shart</b> — pretsedent boshlanishi uchun nima rost bo‘lishi kerak (bemor tizimga kirgan). <b>Keyingi shart</b> — muvaffaqiyatli tugaganda tizim holati qanday o‘zgaradi (qabul yozuvi yaratildi, vaqt band qilindi).</p></li>
+    <li><div class="st-title">Asosiy oqimni «aktyor — tizim» navbati bilan yozing</div><p>Har qadam bitta gap: «Bemor … tanlaydi», «Tizim … ko‘rsatadi». 5–9 qadam yetarli. Interfeys detallarini (rang, tugma joyi) yozmang.</p></li>
+    <li><div class="st-title">Muqobil va istisno oqimlarni raqam bilan bog‘lang</div><p>«4a. Tanlangan vaqtni boshqa bemor band qilib ulgurgan» — qaysi qadamda nima bo‘ladi va oqim qayerga qaytadi. Aynan shu qatorlar keyin test-keyslarga aylanadi (a20).</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">9.3-jadval. UC-03 «Qabulga yozilish» spetsifikatsiyasi</div>
+  <table><thead><tr><th style="width:24%">Band</th><th>Mazmuni</th></tr></thead><tbody>
+    <tr><td><b>Nomi</b></td><td>UC-03. Qabulga yozilish</td></tr>
+    <tr><td><b>Aktyor</b></td><td>Asosiy: Bemor. Yordamchi: SMS-shlyuz. (Registrator ham bemor nomidan bajarishi mumkin.)</td></tr>
+    <tr><td><b>Oldingi shart</b></td><td>Bemor telefon raqami orqali tizimga kirgan; shifokorning shu haftalik ish jadvali kiritilgan.</td></tr>
+    <tr><td><b>Asosiy oqim</b></td><td>1. Bemor mutaxassislikni tanlaydi. 2. Tizim shu mutaxassislikdagi shifokorlar ro‘yxatini ko‘rsatadi. 3. Bemor shifokor va sanani tanlaydi. 4. Tizim bo‘sh vaqtlarni ko‘rsatadi (<i>include: Bo‘sh vaqtni tanlash</i>). 5. Bemor vaqtni tanlab, tasdiqlaydi. 6. Tizim vaqtni band qiladi va qabul yozuvini yaratadi. 7. Tizim SMS-shlyuz orqali tasdiq xabarini yuboradi (<i>include: Eslatma yuborish</i>).</td></tr>
+    <tr><td><b>Muqobil oqim</b></td><td>3a. Tanlangan sanada bo‘sh vaqt yo‘q → tizim eng yaqin bo‘sh sanani taklif qiladi, oqim 4-qadamga qaytadi.<br>5a. Tasdiqlash vaqtida vaqtni boshqa bemor band qilib ulgurgan → tizim xabar beradi, oqim 4-qadamga qaytadi.<br>7a. SMS-shlyuz javob bermadi → qabul saqlanadi, xabar navbatga qo‘yiladi va 5 daqiqadan keyin qayta yuboriladi.</td></tr>
+    <tr><td><b>Keyingi shart</b></td><td>Qabul yozuvi «rejalashtirilgan» holatida saqlangan; shifokor jadvalidagi vaqt band; bemorga tasdiq yuborilgan yoki navbatga qo‘yilgan.</td></tr>
+    <tr><td><b>Bog‘liq talablar</b></td><td>FR-03, FR-04, NFR-02 (javob vaqti ≤ 2 s), NFR-05 (bir vaqtga ikki yozuv bo‘lmasligi)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Magistr uchun</span><p>Spetsifikatsiya yozishning amaliy standartlaridan biri — A. Kokbernning «to‘liq kiyingan» (fully dressed) shabloni. U yuqoridagidan tashqari manfaatdor tomonlar, kafolatlar, ishga tushiruvchi hodisa va chastota kabi bandlarni ham o‘z ichiga oladi. O‘quv loyihasi uchun 9.3-jadvaldagi yetti band yetarli; sanoat loyihasida jamoa kelishgan shablonni ishlating.</p></div>
+
+  <h3>Konstruktor: Use Case diagrammasini yig‘ing</h3>
+  <p>Tizimni tanlang. Yuqorida munosabat turini belgilang, so‘ng avval <b>manba</b> elementni, keyin <b>nishon</b>ni bosing. «include»da manba — asosiy pretsedent, «extend»da — kengaytiruvchi, umumlashtirishda — bola element. Chizilgan munosabatni o‘chirish uchun chiziqning o‘zini bosing. «Tekshirish» har bir munosabat bo‘yicha izoh beradi.</p>
+  <div class="card" id="a09-uc">
+    <style>
+      #a09-uc .a09-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+      #a09-uc .a09-bar button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a09-uc .a09-sep{width:1px;height:24px;background:var(--line-2);margin:0 4px}
+      #a09-uc svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line-2);user-select:none}
+      #a09-uc .a09-n{cursor:pointer}
+      #a09-uc .a09-n:hover ellipse,#a09-uc .a09-n:hover .a09-hit{stroke:#FDE68A}
+      #a09-uc .a09-n.sel ellipse,#a09-uc .a09-n.sel .a09-hit{stroke:#FDE68A;stroke-width:2.6}
+      #a09-uc .a09-e{cursor:pointer}
+      #a09-uc .a09-e:hover .a09-vis{stroke:#FB7185}
+      #a09-uc .a09-hint{font-size:.9rem;color:var(--muted);margin:6px 0}
+      #a09-uc .a09-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem;line-height:1.5}
+      #a09-uc .a09-fb:empty{display:none}
+      #a09-uc .a09-sc{font-family:var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Use Case konstruktori</h4>
+    <div class="a09-bar a09-sets"></div>
+    <div class="a09-bar a09-modes"></div>
+    <div class="a09-hint">Rejim: assotsiatsiya. Avval manbani bosing.</div>
+    <svg class="a09-svg" viewBox="0 0 760 470" role="img" aria-label="Use Case konstruktori maydoni"></svg>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a09-chk" type="button">Tekshirish</button><button class="btn sm a09-rst" type="button">↻ Tozalash</button><button class="btn sm a09-show" type="button">Namunani ko‘rsatish</button><span class="a09-sc"></span></div>
+    <div class="a09-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-uc'); if(!w) return;
+    var NS='http://www.w3.org/2000/svg';
+    var MODES=[['as','Assotsiatsiya'],['in','«include»'],['ex','«extend»'],['ge','Umumlashtirish']];
+    var TN={as:'assotsiatsiya',in:'«include»',ex:'«extend»',ge:'umumlashtirish'};
+    var SETS=[
+      {nom:'Avtovokzal',tizim:'Avtovokzal chipta tizimi',
+       n:{A1:['a','Yo‘lovchi',60,95],A2:['a','Doimiy yo‘lovchi',60,255],A3:['a','Kassir',60,405],A4:['a','To‘lov tizimi',700,175],A5:['a','Administrator',700,385],
+          U1:['u','Reys qidirish',270,70],U2:['u','Chipta sotib olish',270,175],U3:['u','Joy tanlash',485,80],U4:['u','To‘lovni amalga oshirish',485,185],U5:['u','Chegirma qo‘llash',485,285],U6:['u','Chiptani qaytarish',270,290],U7:['u','Reys jadvalini boshqarish',485,395],U8:['u','Hisobot olish',270,405]},
+       ref:[['as','A1','U1','Yo‘lovchi reyslarni qidiradi — FR-01.'],['as','A1','U2','Yo‘lovchining asosiy maqsadi — chipta sotib olish.'],['as','A1','U6','Yo‘lovchi chiptani o‘zi qaytara oladi (FR-07).'],['as','A3','U2','Kassir kassada chipta sotadi.'],['as','A3','U6','Kassir kassada chiptani qaytaradi.'],['as','A4','U4','To‘lov tizimi to‘lovni tasdiqlaydi — tashqi aktyor.'],['as','A5','U7','Administrator reyslar jadvalini yuritadi.'],['as','A5','U8','Administrator kunlik hisobotni oladi.'],
+            ['in','U2','U3','Joy tanlash har bir sotuvda majburiy — «include», strelka sotuvdan joy tanlashga.'],['in','U2','U4','To‘lovsiz sotuv bo‘lmaydi — «include», strelka sotuvdan to‘lovga.'],['ex','U5','U2','Chegirma faqat shart bajarilganda qo‘shiladi — «extend», strelka chegirmadan sotuvga.'],['ge','A2','A1','Doimiy yo‘lovchi — yo‘lovchining xususiy turi; uchburchak yo‘lovchiga qaraydi.']],
+       opt:[['as','A3','U1','Kassir ham reys qidirishi mumkin — qabul qilinadi, lekin majburiy emas.'],['in','U6','U4','Qaytarishda pulni qaytarish ham to‘lov tizimi orqali o‘tadi — asosli variant.']]},
+      {nom:'Klinika',tizim:'Klinika navbat tizimi',
+       n:{A1:['a','Bemor',60,95],A2:['a','Registrator',60,255],A3:['a','Shifokor',60,405],A4:['a','SMS-shlyuz',700,175],A5:['a','Bosh shifokor',700,385],
+          U1:['u','Jadvalni ko‘rish',270,70],U2:['u','Qabulga yozilish',270,175],U3:['u','Bo‘sh vaqtni tanlash',485,80],U4:['u','Eslatma yuborish',485,185],U5:['u','Navbatsiz yozish',485,285],U6:['u','Qabulni bekor qilish',270,290],U7:['u','Qabul natijasini kiritish',270,405],U8:['u','Hisobot olish',485,395]},
+       ref:[['as','A1','U1','Bemor shifokorlar jadvalini ko‘radi.'],['as','A1','U2','Bemorning asosiy maqsadi — qabulga yozilish.'],['as','A1','U6','Bemor qabulni bekor qila oladi.'],['as','A2','U2','Registrator telefon orqali murojaat qilganlarni yozadi.'],['as','A2','U6','Registrator bekor qilishni ham bajaradi.'],['as','A3','U7','Shifokor qabul natijasini (tashxis, tavsiya) kiritadi.'],['as','A4','U4','SMS-shlyuz — xabarni yetkazuvchi tashqi tizim.'],['as','A5','U8','Bosh shifokor hisobotlarni oladi.'],
+            ['in','U2','U3','Vaqt tanlamasdan yozilib bo‘lmaydi — «include».'],['in','U2','U4','Har yozilishdan keyin tasdiq SMS — «include».'],['ex','U5','U2','Navbatsiz yozish faqat shoshilinch holatda — «extend», strelka asosiy yozilishga.'],['ge','A5','A3','Bosh shifokor ham shifokor: u qabul natijasini kirita oladi va qo‘shimcha hisobot oladi.']],
+       opt:[['as','A3','U1','Shifokor o‘z jadvalini ko‘rishi mumkin — qabul qilinadi.'],['as','A2','U1','Registrator jadvalni ko‘radi — qabul qilinadi.'],['in','U6','U4','Bekor qilinganda ham xabar yuborish — asosli variant.']]}
+    ];
+    var cur=0, mode='as', sel=null, E=[], checked=false;
+    var svg=w.querySelector('.a09-svg'), hint=w.querySelector('.a09-hint'), fb=w.querySelector('.a09-fb'), sc=w.querySelector('.a09-sc');
+    function mk(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+    function key(r){ return r[0]+'|'+r[1]+'|'+r[2]; }
+    function nm(id){ return SETS[cur].n[id][1]; }
+    function trim(id,tx,ty){ var n=SETS[cur].n[id], x=n[2], y=n[3], dx=tx-x, dy=ty-y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      if(n[0]==='a'){ return [x+dx/d*34, y+dx*0+dy/d*40]; }
+      var t=1/Math.sqrt(Math.pow(dx/86,2)+Math.pow(dy/24,2)); return [x+dx*t, y+dy*t]; }
+    function bars(){
+      var s=w.querySelector('.a09-sets'); s.innerHTML='<b style="font-size:.88rem">Tizim:</b>';
+      SETS.forEach(function(st,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=st.nom; b.onclick=function(){ cur=k; E=[]; sel=null; checked=false; fb.textContent=''; sc.textContent=''; bars(); draw(); }; s.appendChild(b); });
+      var m=w.querySelector('.a09-modes'); m.innerHTML='<b style="font-size:.88rem">Munosabat:</b>';
+      MODES.forEach(function(md){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(md[0]===mode?' on':''); b.textContent=md[1]; b.onclick=function(){ mode=md[0]; sel=null; bars(); draw(); hint.textContent='Rejim: '+TN[mode]+'. Avval manbani bosing.'; }; m.appendChild(b); });
+    }
+    function status(r){
+      var S=SETS[cur], i;
+      for(i=0;i<S.ref.length;i++){ if(key(S.ref[i])===key(r)) return ['ok',S.ref[i][3]]; }
+      for(i=0;i<S.opt.length;i++){ if(key(S.opt[i])===key(r)) return ['opt',S.opt[i][3]]; }
+      for(i=0;i<S.ref.length;i++){ var q=S.ref[i];
+        if(q[0]===r[0] && q[1]===r[2] && q[2]===r[1]) return ['dir','Yo‘nalish teskari: '+q[3]];
+        if((q[1]===r[1]&&q[2]===r[2])||(q[1]===r[2]&&q[2]===r[1])) return ['typ','Bu juftlik bog‘langan, lekin munosabat turi '+TN[q[0]]+' bo‘lishi kerak. '+q[3]]; }
+      return ['bad','Bunday munosabat namunada yo‘q: aktyor bu xizmatda qatnashmaydi yoki bog‘liqlik asossiz.'];
+    }
+    function draw(){
+      var S=SETS[cur]; svg.innerHTML='';
+      var df=mk('defs',{},svg);
+      var m1=mk('marker',{id:'a09-m-ar',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'9',markerHeight:'9',orient:'auto'},df); mk('path',{d:'M0 0L10 5L0 10',fill:'none',stroke:'#FDE68A','stroke-width':'1.6'},m1);
+      var m2=mk('marker',{id:'a09-m-tri',viewBox:'0 0 12 12',refX:'11',refY:'6',markerWidth:'12',markerHeight:'12',orient:'auto'},df); mk('path',{d:'M0 0L12 6L0 12z',fill:'#0B1B33',stroke:'#EAF4FF','stroke-width':'1.3'},m2);
+      var pt=mk('pattern',{id:'a09-g2',width:'20',height:'20',patternUnits:'userSpaceOnUse'},df); mk('path',{d:'M20 0H0V20',fill:'none',stroke:'#7DD3FC','stroke-opacity':'.12'},pt);
+      mk('rect',{width:'760',height:'470',fill:'#0B1B33'},svg); mk('rect',{width:'760',height:'470',fill:'url(#a09-g2)'},svg);
+      mk('rect',{x:'160',y:'22',width:'440',height:'430',rx:'4',fill:'none',stroke:'#7DD3FC','stroke-width':'1.6'},svg);
+      var tt=mk('text',{x:'172',y:'40',fill:'#7DD3FC','font-family':'IBM Plex Mono, monospace','font-size':'12','font-weight':'600'},svg); tt.textContent=S.tizim;
+      var eg=mk('g',{},svg), ng=mk('g',{'font-family':'IBM Plex Mono, monospace','font-size':'12'},svg);
+      E.forEach(function(r,i){
+        var a=S.n[r[1]], b=S.n[r[2]], p1=trim(r[1],b[2],b[3]), p2=trim(r[2],a[2],a[3]);
+        var g=mk('g',{'class':'a09-e'},eg), col='#EAF4FF';
+        if(checked){ var st=status(r)[0]; col=st==='ok'?'#34D399':(st==='opt'?'#7DD3FC':'#FB7185'); }
+        var at={x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:(r[0]==='in'||r[0]==='ex')&&!checked?'#FDE68A':col,'stroke-width':'1.6','class':'a09-vis'};
+        if(r[0]==='in'||r[0]==='ex'){ at['stroke-dasharray']='6 4'; at['marker-end']='url(#a09-m-ar)'; }
+        if(r[0]==='ge'){ at['marker-end']='url(#a09-m-tri)'; }
+        mk('line',at,g); mk('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:'transparent','stroke-width':'12'},g);
+        if(r[0]==='in'||r[0]==='ex'){ var lb=mk('text',{x:(p1[0]+p2[0])/2+4,y:(p1[1]+p2[1])/2-4,fill:'#FDE68A','font-size':'11','font-family':'IBM Plex Mono, monospace'},g); lb.textContent=r[0]==='in'?'«include»':'«extend»'; }
+        g.addEventListener('click',function(ev){ ev.stopPropagation(); E.splice(i,1); checked=false; fb.textContent='Munosabat o‘chirildi.'; draw(); });
+      });
+      Object.keys(S.n).forEach(function(id){
+        var n=S.n[id], g=mk('g',{'class':'a09-n'+(sel===id?' sel':'')},ng);
+        if(n[0]==='a'){ var x=n[2], y=n[3];
+          mk('rect',{x:x-40,y:y-36,width:80,height:92,fill:'transparent',stroke:'transparent','class':'a09-hit',rx:'6'},g);
+          var f=mk('g',{fill:'none',stroke:'#EAF4FF','stroke-width':'1.5'},g);
+          mk('circle',{cx:x,cy:y-24,r:'8'},f); mk('path',{d:'M'+x+' '+(y-16)+'v20M'+(x-13)+' '+(y-8)+'h26M'+x+' '+(y+4)+'l-10 15M'+x+' '+(y+4)+'l10 15'},f);
+          var t=mk('text',{x:x,y:y+38,fill:'#EAF4FF','text-anchor':'middle'},g); t.textContent=n[1];
+        } else {
+          mk('ellipse',{cx:n[2],cy:n[3],rx:'86',ry:'24',fill:'rgba(125,211,252,.07)',stroke:'#7DD3FC','stroke-width':'1.4'},g);
+          var t2=mk('text',{x:n[2],y:n[3]+4,fill:'#EAF4FF','text-anchor':'middle','font-size':n[1].length>20?'11':'12'},g); t2.textContent=n[1];
+        }
+        g.addEventListener('click',function(ev){ ev.stopPropagation(); pick(id); });
+      });
+    }
+    function pick(id){
+      var S=SETS[cur];
+      if(sel===null){ sel=id; hint.textContent='Manba: «'+nm(id)+'». Endi nishonni bosing (bekor qilish — yana o‘zini bosing).'; draw(); return; }
+      if(sel===id){ sel=null; hint.textContent='Tanlov bekor qilindi. Rejim: '+TN[mode]+'.'; draw(); return; }
+      var a=S.n[sel][0], b=S.n[id][0], msg='';
+      if(mode==='as' && a===b) msg='Assotsiatsiya aktyor va pretsedent o‘rtasida chiziladi. Ikki '+(a==='a'?'aktyor':'pretsedent')+'ni bunday bog‘lab bo‘lmaydi.';
+      if((mode==='in'||mode==='ex') && (a!=='u'||b!=='u')) msg=TN[mode]+' faqat ikki pretsedent o‘rtasida bo‘ladi. Aktyorni pretsedentga assotsiatsiya bilan bog‘lang.';
+      if(mode==='ge' && a!==b) msg='Umumlashtirish faqat bir xil turdagi elementlar o‘rtasida: aktyor — aktyor yoki pretsedent — pretsedent.';
+      if(msg){ fb.textContent=msg; sel=null; draw(); return; }
+      var r=[mode, (mode==='as'&&a==='u')?id:sel, (mode==='as'&&a==='u')?sel:id];
+      var dup=E.some(function(q){ return (q[1]===r[1]&&q[2]===r[2])||(q[1]===r[2]&&q[2]===r[1]); });
+      if(dup){ fb.textContent='Bu ikki element allaqachon bog‘langan. Avval mavjud chiziqni bosib o‘chiring.'; sel=null; draw(); return; }
+      E.push(r); sel=null; checked=false; fb.textContent=''; hint.textContent='Qo‘shildi: '+TN[r[0]]+' «'+nm(r[1])+'» → «'+nm(r[2])+'». Keyingi manbani bosing.'; draw();
+    }
+    w.querySelector('.a09-chk').onclick=function(){
+      var S=SETS[cur], ok=0, out=[], have={};
+      E.forEach(function(r){ var s=status(r); have[key(r)]=1; if(s[0]==='ok') ok++;
+        var lab=TN[r[0]]+' «'+nm(r[1])+'» → «'+nm(r[2])+'»';
+        if(s[0]==='opt') out.push('• '+lab+': '+s[1]); else if(s[0]!=='ok') out.push('✗ '+lab+': '+s[1]); });
+      var miss=S.ref.filter(function(q){ return !have[key(q)]; });
+      var wrong=E.filter(function(r){ var s=status(r)[0]; return s!=='ok'&&s!=='opt'; }).length;
+      checked=true; draw();
+      sc.textContent='To‘g‘ri: '+ok+' / '+S.ref.length+(wrong?' · ortiqcha/xato: '+wrong:'');
+      if(ok===S.ref.length && !wrong){ fb.innerHTML=':ik-kubok: Ajoyib! «'+S.nom+'» diagrammasi namunaga to‘liq mos. '+(out.length?'<br>'+out.join('<br>'):'')+'<br>Endi boshqa tizimni tanlab ko‘ring.'; }
+      else { fb.innerHTML=(out.length?out.join('<br>')+'<br>':'')+(miss.length?'<b>Yetishmayapti: '+miss.length+' ta munosabat.</b> Maslahat: '+(function(){ var c={}; miss.forEach(function(q){ var k='«'+nm(q[1])+'» dan chiquvchi '+TN[q[0]]; c[k]=(c[k]||0)+1; }); return Object.keys(c).slice(0,3).map(function(k){ return k+' ('+c[k]+' ta)'; }).join('; '); })()+'.':''); }
+    };
+    w.querySelector('.a09-rst').onclick=function(){ E=[]; sel=null; checked=false; fb.textContent=''; sc.textContent=''; draw(); };
+    w.querySelector('.a09-show').onclick=function(){ if(!confirm('Namuna diagrammasi chiziladi va sizning munosabatlaringiz o‘chadi. Davom etasizmi?')) return; E=SETS[cur].ref.map(function(q){ return [q[0],q[1],q[2]]; }); sel=null; checked=false; fb.textContent='Namuna chizildi. Har bir chiziqning yo‘nalishiga e’tibor bering.'; sc.textContent=''; draw(); };
+    bars(); draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Loyihachi qarorlarini bashorat qiling"><script type="application/json">
+  [{"t":"Kirish (login) qayerda?","task":"<p>Talaba diagrammaga «Tizimga kirish» pretsedentini qo‘shib, uni Yo‘lovchidan chiquvchi barcha pretsedentlarga «include» bilan bog‘ladi.</p>","predict":{"q":"Bu yechimga loyihachi qanday baho beradi?","o":["Ortiqcha: login — oldingi shart, alohida maqsad emas","To‘g‘ri va zarur","Login faqat «extend» bo‘lishi kerak","Login aktyor bo‘lishi kerak"],"a":0},"result":"Odatda <b>ortiqcha</b> hisoblanadi.","why":"Yo‘lovchi tizimga «kirish uchun» kelmaydi — chipta olish uchun keladi. Autentifikatsiya spetsifikatsiyaning <b>oldingi sharti</b> bo‘lib yoziladi, diagrammani esa o‘nlab bir xil strelkalar bilan to‘ldirmaydi.","more":"Istisno: agar kirish jarayonining o‘zi murakkab talablarga ega bo‘lsa (OneID orqali kirish, ikki faktorli tasdiq), uni alohida pretsedent yoki alohida diagramma sifatida chizish mumkin."},
+   {"t":"Teskari strelka","task":"<p>Diagrammada punktir strelka «Chipta sotib olish»dan «Chegirma qo‘llash»ga qarab chizilgan va «extend» deb yozilgan.</p>","predict":{"q":"Bu chizma nimani anglatadi?","o":["Xato: chipta sotib olish chegirmaning kengaytmasi bo‘lib qoldi","To‘g‘ri chizilgan","«include» bilan bir xil ma’no","Yo‘nalishning ahamiyati yo‘q"],"a":0},"result":"<b>Xato</b> — ma’no teskari bo‘ldi.","why":"«extend» strelkasi kengaytiruvchidan asosiyga qaraydi. Hozirgi chizmada go‘yo chegirma asosiy jarayon, sotuv esa unga ba’zan qo‘shiladigan qism.","more":"Tekshirish savoli: «Qaysi pretsedent boshqasisiz mustaqil mazmunga ega?» — o‘sha asosiy, strelka unga qaraydi."},
+   {"t":"Kassir ham yo‘lovchimi?","task":"<p>Kassir va Yo‘lovchi ikkalasi ham «Chipta sotib olish» va «Chiptani qaytarish» bilan bog‘langan. Talaba «Kassir → Yo‘lovchi» umumlashtirishini chizdi.</p>","predict":{"q":"Bu umumlashtirish to‘g‘rimi?","o":["Yo‘q: kassir yo‘lovchining xususiy turi emas","Ha, chunki pretsedentlari bir xil","Ha, faqat uchburchak teskari bo‘lishi kerak","Farqi yo‘q"],"a":0},"result":"<b>Noto‘g‘ri</b> umumlashtirish.","why":"Umumlashtirish «bu — o‘shaning bir turi» degani. Kassir yo‘lovchi emas, u Hisobot olishi yoki smenani yopishi mumkin. Umumiy pretsedentlar umumlashtirish uchun yetarli asos emas.","more":"Agar umumiy qism juda katta bo‘lsa, abstrakt «Chipta sotuvchi» aktyorini kiritib, Kassir va «Onlayn kanal»ni undan meros qildirish mumkin — lekin bu ham real rollar mantiqiga mos bo‘lishi kerak."},
+   {"t":"Pretsedent hajmi","task":"<p>Diagrammada «Reys ma’lumotlarini kiritish», «Reys narxini o‘zgartirish», «Reysni o‘chirish», «Reys vaqtini tahrirlash» degan to‘rt ellips bor.</p>","predict":{"q":"Loyihachi nima taklif qiladi?","o":["Bitta «Reys jadvalini boshqarish» (CRUD) pretsedentiga birlashtirish","Har birini yana ikkiga bo‘lish","Hammasini «extend» bilan bog‘lash","Diagrammadan olib tashlash"],"a":0},"result":"<b>Birlashtirish</b> — bitta CRUD pretsedent.","why":"Bir aktyorning bir ob’ekt ustidagi oddiy yaratish-o‘qish-tahrirlash-o‘chirish amallari odatda bitta pretsedent bo‘ladi; farqlar spetsifikatsiyaning muqobil oqimlarida yoziladi.","more":"Diagramma 15–20 ellipsdan oshsa, uni paketlarga bo‘ling: «Sotuv», «Reyslar», «Hisobotlar»."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Aktyor — rol (inson yoki tashqi tizim), chegaradan tashqarida. Pretsedent — «fe’l + ob’ekt», foydali natija.</li>
+    <li>«include»: asosiy → majburiy qism. «extend»: ixtiyoriy qism → asosiy (kengaytirish nuqtasi bilan).</li>
+    <li>Umumlashtirish: bola → ota, bo‘sh uchburchak otaga qaraydi.</li>
+    <li>Diagramma — mundarija; spetsifikatsiya (oldingi shart, asosiy/muqobil oqim, keyingi shart) — mazmun.</li>
+    <li>Har bir FR kamida bitta pretsedentga, har bir pretsedent kamida bitta FR ga bog‘lanadi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>«Chiptani qaytarish» ellipsi chiziq qilib ko‘rsatilganda, buyurtmachi qaytarish muddati va jarimasini darhol aniqlashtirdi.</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>«Navbatsiz yozish» «extend»i shoshilinch bemorlar uchun alohida qoida borligini ko‘rsatdi — bu NFR va tartib-qoidaga ham ta’sir qiladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Uzum kabi tizimda sotuvchi, xaridor, kuryer va to‘lov shlyuzi — to‘rt xil aktyor; har biri uchun alohida diagramma paketi qulay.</div>
+  </div>
+</section>
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–7-topshiriqlar avtomatik tekshiriladi, 8-si — loyihangizning Use Case paketi.</p>
+
+  <div class="w-match" data-title="1. Belgi va uning ma’nosi"><script type="application/json">
+  [["Tizim chegarasi (to‘rtburchak)","biz quradigan tizim qamrovi: ichida pretsedentlar, tashqarida aktyorlar"],
+   ["Aktyor (odamcha belgisi)","tizim bilan ishlovchi rol yoki tashqi tizim"],
+   ["Ellips","aktyorga foydali natija beruvchi xizmat (pretsedent)"],
+   ["Oddiy chiziq","aktyor pretsedentda qatnashadi (assotsiatsiya)"],
+   ["Punktir strelka «include»","asosiy pretsedent har doim boshqa pretsedentni bajaradi"],
+   ["Punktir strelka «extend»","shart bajarilganda asosiy oqimga qo‘shiladigan xulq"],
+   ["Bo‘sh uchburchakli chiziq","bola element ota elementning xususiy turi"],
+   ["«system» stereotipi","aktyor inson emas, tashqi dasturiy tizim ekanini bildiradi"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. «include» yoki «extend»?"><script type="application/json">
+  [{"s":"«Chipta sotib olish» → «To‘lovni amalga oshirish» — «include», chunki to‘lovsiz sotuv yo‘q.","a":true,"e":"Majburiy qism — «include», strelka asosiydan."},
+   {"s":"«Bagaj uchun qo‘shimcha to‘lash» (faqat katta yuk bo‘lsa) «Chipta sotib olish»ni kengaytiradi.","a":true,"e":"Shartli xulq — «extend», strelka bagajdan sotuvga."},
+   {"s":"«extend» qilingan pretsedent asosiy pretsedent haqida hech narsa bilmaydi.","a":false,"e":"Aksincha: kengaytiruvchi qaysi pretsedentning qaysi kengaytirish nuqtasiga qo‘shilishini biladi; asosiy pretsedent esa u haqida bilmaydi."},
+   {"s":"Bitta pretsedent bir nechta asosiy pretsedentga «include» qilinishi mumkin.","a":true,"e":"Masalan, «To‘lovni amalga oshirish» onlayn sotuvda ham, bagaj to‘lovida ham kiritiladi — qayta foydalanishning asosiy sababi."},
+   {"s":"Agar «extend»ning sharti hech qachon bajarilmasa ham, uni diagrammada qoldirish kerak.","a":false,"e":"Hech qachon ishlamaydigan xulq — talab emas. Uni olib tashlang yoki buyurtmachi bilan aniqlashtiring."},
+   {"s":"«include»ni funksional dekompozitsiya uchun — har bir qadamni alohida ellips qilib bo‘lish — yaxshi amaliyot.","a":false,"e":"Bu Use Case diagrammasini blok-sxemaga aylantiradi. «include» faqat qayta ishlatiladigan yoki juda katta mustaqil qismlar uchun."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Klinika: aktyorni aniqlang"><script type="application/json">
+  [{"q":"«Bemorga qabuldan bir kun oldin SMS eslatma boradi.» Bu jumlada qaysi tashqi aktyor bor?","o":["SMS-shlyuz (tashqi tizim)","Telefon","Eslatma","Bir kun"],"a":0,"e":"Xabarni yetkazuvchi tashqi xizmat — aktyor. Telefon — qurilma, eslatma — ma’lumot."},
+   {"q":"«Bosh shifokor oylik hisobotni oladi va shifokor sifatida qabul ham o‘tkazadi.» Qaysi munosabat mos?","o":["Bosh shifokor → Shifokor umumlashtirishi","Shifokor → Bosh shifokor «include»","Ikkalasi bitta aktyor","Bosh shifokor — pretsedent"],"a":0,"e":"Bosh shifokor shifokorning xususiy turi: barcha shifokor pretsedentlarini meros oladi, qo‘shimcha — hisobot."},
+   {"q":"Klinika serveridagi cron-vazifa har kecha kelmagan qabullarni «kelmadi» holatiga o‘tkazadi. Uni diagrammada qanday ko‘rsatish mumkin?","o":["«Taymer (vaqt)» aktyori va «Kelmaganlarni belgilash» pretsedenti","Hech qanday — avtomatik ishlar ko‘rsatilmaydi","Bemor aktyoriga bog‘lash","«extend» bilan «Qabulga yozilish»ga"],"a":0,"e":"Vaqtga bog‘liq ishga tushirishlar ko‘pincha «Vaqt/Taymer» aktyori orqali ko‘rsatiladi — bu talab yo‘qolib qolmasligini ta’minlaydi."},
+   {"q":"Qaysi biri aktyor <b>emas</b>?","o":["Ma’lumotlar bazasi (tizimning o‘z qismi)","Registrator","DMED davlat tibbiy tizimi","To‘lov tizimi"],"a":0,"e":"Tizimning ichki komponentlari — chegaraning ichida, ular aktyor bo‘lmaydi."},
+   {"q":"Bemorning qarindoshi uning o‘rniga yozilmoqda. Yangi aktyor kerakmi?","o":["Odatda yo‘q: rol baribir «Bemor nomidan foydalanuvchi», mavjud aktyor yetadi","Ha, har bir shaxs uchun alohida aktyor","Ha, «Qarindosh» — tashqi tizim","Qarindosh — pretsedent"],"a":0,"e":"Aktyor — rol, shaxs emas. Faqat huquqlar yoki pretsedentlar farq qilsa, yangi aktyor kiritiladi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. «Chiptani qaytarish» asosiy oqimi"><script type="application/json">
+  ["Yo‘lovchi «Mening chiptalarim» bo‘limidan qaytariladigan chiptani tanlaydi",
+   "Tizim reys jo‘nashiga qolgan vaqt va qaytarish shartlarini tekshiradi",
+   "Tizim qaytariladigan summa va ushlab qolinadigan jarimani ko‘rsatadi",
+   "Yo‘lovchi qaytarishni tasdiqlaydi",
+   "Tizim To‘lov tizimiga pulni qaytarish so‘rovini yuboradi",
+   "To‘lov tizimi qaytarishni tasdiqlaydi",
+   "Tizim joyni bo‘shatadi va chipta holatini «qaytarilgan» qiladi",
+   "Tizim yo‘lovchiga SMS orqali tasdiq yuboradi"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Pretsedent nomi va hajmi"><script type="application/json">
+  [{"q":"Qaysi nom pretsedent uchun eng yaxshi?","o":["Chipta sotib olish","Chipta","«Sotib olish» tugmasi","ChiptaController.buy()"],"a":0,"e":"Fe’l + ob’ekt, aktyor tilida. Ot, interfeys elementi yoki kod nomi emas."},
+   {"q":"«Ma’lumotlarni saqlash» nega yomon pretsedent?","o":["Aktyor uchun foydali natija emas, ichki texnik amal","Juda uzun","Fe’l bilan boshlangani uchun","Unda ob’ekt yo‘q"],"a":0,"e":"Saqlash — har qanday pretsedentning ichki qadami; aktyor uni maqsad qilmaydi."},
+   {"q":"Bitta pretsedentning hajmini tekshirishning qulay mezoni qaysi?","o":["Aktyor uni bir o‘tirishda tugatib, natija bilan ketadi","Kamida 20 qadam bo‘lishi","Bitta tugmaga mos kelishi","Bitta SQL so‘roviga teng bo‘lishi"],"a":0,"e":"«Bir seansda, bir maqsad» (elementary business process) mezoni."},
+   {"q":"Diagrammada 35 ta ellips bor. Eng to‘g‘ri yo‘l?","o":["Ularni paketlarga (Sotuv, Reyslar, Hisobotlar) bo‘lib, bir nechta diagramma chizish","Hammasini bitta A3 varaqqa sig‘dirish","Yarmini o‘chirib tashlash","«include» bilan bitta pretsedentga yig‘ish"],"a":0,"e":"Katta tizim paketlar yoki quyi tizimlar bo‘yicha bir nechta diagrammaga bo‘linadi."},
+   {"q":"«Reys qo‘shish», «Reysni tahrirlash», «Reysni o‘chirish» — loyihachi nima qiladi?","o":["Bitta «Reys jadvalini boshqarish» pretsedenti, farqlar muqobil oqimlarda","Har birini alohida aktyor bilan","Uchalasini «extend» bilan bir-biriga bog‘lash","Diagrammaga kiritmaslik"],"a":0,"e":"CRUD amallari odatda bitta pretsedent sifatida modellashtiriladi."}]
+  </script></div>
+
+  <div class="w-match" data-title="6. Klinika: pretsedent va uning aktyori"><script type="application/json">
+  [["Qabulga yozilish","Bemor, Registrator"],
+   ["Qabul natijasini kiritish","Shifokor"],
+   ["Eslatma yuborish","SMS-shlyuz"],
+   ["Oylik yuklama hisobotini olish","Bosh shifokor"],
+   ["Shifokor ish jadvalini kiritish","Administrator"],
+   ["Tahlil natijalarini yuklash","Laboratoriya axborot tizimi"]]
+  </script></div>
+
+  <div class="w-tf" data-title="7. Spetsifikatsiyani tekshiring"><script type="application/json">
+  [{"s":"«Oldingi shart: bemor qabulga yozildi» — «Qabulga yozilish» pretsedenti uchun to‘g‘ri oldingi shart.","a":false,"e":"Bu — keyingi shart (natija). Oldingi shart boshlanishdan oldin rost bo‘ladi: «bemor tizimga kirgan»."},
+   {"s":"Asosiy oqimda «Bemor ko‘k tugmani ekranning o‘ng burchagida bosadi» deb yozish kerak.","a":false,"e":"Interfeys detallari spetsifikatsiyaga yozilmaydi — ular a16-da (UI loyihasi) hal qilinadi."},
+   {"s":"Muqobil oqim raqami asosiy oqimdagi qadamga bog‘lanadi: «5a» — 5-qadamdagi tarmoq.","a":true,"e":"Bu kelishuv qaysi qadamda nima sodir bo‘lishini aniq ko‘rsatadi."},
+   {"s":"Har bir muqobil oqim keyinchalik kamida bitta test-keysga aylanadi.","a":true,"e":"Spetsifikatsiya — test rejasining tayyor manbai (a20)."},
+   {"s":"Spetsifikatsiyada asosiy oqim faqat tizim qadamlaridan iborat bo‘ladi.","a":false,"e":"Asosiy oqim — aktyor va tizimning navbatma-navbat harakatlari (dialog)."}]
+  </script></div>
+
+  <h3>8. Loyiha artefakti: o‘z tizimingiz Use Case paketi</h3>
+  <p>a05–a07 da yozgan talablaringiz asosida (pastdagi «Mustaqil ish» varianti yoki o‘z loyihangiz) Use Case paketini tayyorlang. Diagrammani draw.io, Visual Paradigm yoki StarUML’da chizing. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Tizim chegarasi nomlangan, ichida faqat pretsedentlar, tashqarida aktyorlar</li>
+    <li data-pts="1">Kamida 4 ta aktyor, shu jumladan kamida bitta tashqi tizim («system»)</li>
+    <li data-pts="2">8–15 ta pretsedent, barchasi «fe’l + ob’ekt» ko‘rinishida</li>
+    <li data-pts="2">Kamida bitta «include», bitta «extend» (kengaytirish nuqtasi bilan) va bitta umumlashtirish — to‘g‘ri yo‘nalishda</li>
+    <li data-pts="2">Eng muhim ikki pretsedent uchun 9.3-jadval shaklidagi spetsifikatsiya (kamida 2 ta muqobil oqim bilan)</li>
+    <li data-pts="1">Talablar — pretsedentlar izchillik jadvali: har bir FR qamrab olingan</li>
+    <li data-pts="1">Diagramma a08 kontekst diagrammasidagi tashqi ob’ektlar bilan mos</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Pretsedentlarni strelkalar bilan ketma-ket ulash</td><td>Use Case diagrammasi jarayon tartibini ko‘rsatmaydi</td><td>tartibni Activity (a10) yoki Sequence (a11) diagrammasida ko‘rsating</td></tr>
+    <tr><td>«extend» strelkasini asosiy pretsedentdan chizish</td><td>ma’no teskari bo‘ladi</td><td>kengaytiruvchi → asosiy, kengaytirish nuqtasini yozing</td></tr>
+    <tr><td>Ma’lumotlar bazasi, server aktyor sifatida</td><td>bular tizimning ichki qismlari</td><td>faqat chegaradan tashqaridagi rollar va tizimlar aktyor</td></tr>
+    <tr><td>Aniq shaxslar: «Karimov A.», «2-kassa»</td><td>aktyor — rol, nusxa emas</td><td>«Kassir», «Registrator»</td></tr>
+    <tr><td>«Tugmani bosish», «Formani to‘ldirish» ellipslari</td><td>bu interfeys qadamlari, foydali natija emas</td><td>aktyor maqsadi: «Chiptani qaytarish»</td></tr>
+    <tr><td>Har bir pretsedentga «Tizimga kirish»ni «include» qilish</td><td>diagramma bir xil strelkalarga to‘lib ketadi</td><td>kirishni oldingi shart sifatida spetsifikatsiyada yozing</td></tr>
+    <tr><td>Spetsifikatsiyasiz diagramma</td><td>dasturchi va testchi ssenariyni bilmaydi</td><td>muhim pretsedentlar uchun to‘liq spetsifikatsiya</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Konstruktordagi «namuna» — yagona to‘g‘ri javob emas. Real loyihada diagramma buyurtmachi bilan kelishiladi: agar sizning variantingiz asoslangan bo‘lsa (masalan, kassir ham reys qidiradi), uni himoyada izohlab bering. Muhimi — belgilar va yo‘nalishlar UML standartiga mos bo‘lsin.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: klinika navbat tizimining Use Case paketi</h3>
+    <p>Klinika bosh shifokori talablarini yozib berdi: <i>«Bemor shifokorlar jadvalini ko‘radi va qabulga yoziladi; vaqtni tanlash va tasdiq SMS har doim bo‘ladi. Shoshilinch holatda registrator bemorni navbatsiz yozadi. Bemor ham, registrator ham qabulni bekor qila oladi. Shifokor qabul natijasini kiritadi. Men ham shifokorman, lekin oylik hisobotni ham olaman.»</i> <span class="xp">+50 XP</span></p>
+    <ol class="num-list">
+      <li>Yuqoridagi konstruktorda <b>«Klinika»</b> tizimini tanlang va diagrammani namunani ko‘rmasdan to‘liq yig‘ing: 8 ta assotsiatsiya, 2 ta «include», 1 ta «extend», 1 ta umumlashtirish. «Tekshirish» 12 / 12 va ortiqcha 0 ko‘rsatishi kerak.</li>
+      <li>«Navbatsiz yozish» uchun kengaytirish nuqtasini va shartini yozing (masalan, <i>«vaqtni tanlash» nuqtasida, sharti: holat shoshilinch</i>).</li>
+      <li>«Qabulni bekor qilish» uchun to‘liq spetsifikatsiya yozing: kamida 6 qadamli asosiy oqim, kamida 3 ta muqobil oqim (qabulga 2 soatdan kam qolgan; qabul allaqachon o‘tgan; SMS yuborilmadi).</li>
+      <li>Izchillik jadvalini tuzing: klinika talablaridan (a05–a07) kamida 6 ta FR ni pretsedentlarga bog‘lang.</li>
+    </ol>
+    <p><b>Maslahat:</b> avval aktyorlarning assotsiatsiyalarini tortib chiqing, keyin pretsedentlar orasidagi munosabatlarga o‘ting. Har bir punktir strelkadan oldin o‘zingizdan so‘rang: «Bu qism har doim bajariladimi yoki faqat shart bo‘lsa?»</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Chegirma qo‘llash» → «Chipta sotib olish» punktir strelkasi qaysi stereotip bilan belgilanadi?","o":["«extend»","«include»","«use»","umumlashtirish"],"a":0,"e":"Shartli, ixtiyoriy xulq asosiy pretsedentni kengaytiradi; strelka kengaytiruvchidan."},
+   {"q":"Use Case diagrammasi qaysi savolga javob bermaydi?","o":["Pretsedentlar qanday tartibda bajariladi?","Tizimdan kim foydalanadi?","Tizim qanday xizmatlar beradi?","Qaysi tashqi tizimlar ishtirok etadi?"],"a":0,"e":"Tartib va vaqt — Activity va Sequence diagrammalari vazifasi."},
+   {"q":"Payme to‘lov tizimi avtovokzal diagrammasida qayerda joylashadi?","o":["Chegaradan tashqarida, «system» aktyori sifatida","Chegara ichida pretsedent sifatida","Umuman ko‘rsatilmaydi","Ma’lumotlar bazasi ichida"],"a":0,"e":"Biz yozmaydigan, lekin o‘zaro ta’sir qiladigan tizim — tashqi aktyor."},
+   {"q":"Spetsifikatsiyaning «keyingi shart» bandi nimani ifodalaydi?","o":["Pretsedent muvaffaqiyatli tugagach tizim holatini","Keyingi bajariladigan pretsedentni","Muqobil oqimlar ro‘yxatini","Aktyor tizimga kirganini"],"a":0,"e":"Postcondition — natijaviy holat: yozuv yaratildi, joy band qilindi va h.k."},
+   {"q":"Doimiy yo‘lovchi va Yo‘lovchi o‘rtasidagi umumlashtirish uchburchagi qayerda chiziladi?","o":["Yo‘lovchi (ota) tomonida","Doimiy yo‘lovchi tomonida","Ikkala tomonda","Uchburchak kerak emas"],"a":0,"e":"Bo‘sh uchburchak umumiyroq (ota) elementga qaraydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Aktyor va foydalanuvchi o‘rtasida qanday farq bor?</summary><p>Aktyor — rol: bitta odam bir nechta rolda (kassir va administrator) bo‘lishi, bitta rolni ko‘p odam bajarishi mumkin. Aktyor tashqi tizim ham bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>«include» va «extend» farqini avtovokzal misolida tushuntiring.</summary><p>«Chipta sotib olish» har doim «To‘lovni amalga oshirish»ni bajaradi — «include», strelka sotuvdan to‘lovga. «Chegirma qo‘llash» faqat talaba yoki doimiy yo‘lovchida qo‘shiladi — «extend», strelka chegirmadan sotuvga.</p></details>
+    <details class="qa"><summary>Kengaytirish nuqtasi (extension point) nima?</summary><p>Asosiy pretsedent oqimidagi nomlangan joy, u yerda kengaytiruvchi xulq shart bajarilganda qo‘shiladi. Masalan, «narx hisoblash» nuqtasi.</p></details>
+    <details class="qa"><summary>Qachon aktyorlar umumlashtirilishi qo‘llanadi?</summary><p>Bir aktyor boshqasining barcha pretsedentlarida qatnashsa va qo‘shimcha huquqlarga ega bo‘lsa: Doimiy yo‘lovchi → Yo‘lovchi, Bosh shifokor → Shifokor.</p></details>
+    <details class="qa"><summary>Pretsedent nomlashning asosiy qoidalari qanday?</summary><p>Fe’l + ob’ekt, aktyor tilida, foydali natijani ifodalaydi; interfeys elementi, texnik amal yoki kod nomi emas.</p></details>
+    <details class="qa"><summary>Use Case spetsifikatsiyasi qanday bandlardan iborat?</summary><p>Nomi, aktyor(lar), oldingi shart, asosiy oqim, muqobil va istisno oqimlar, keyingi shart; qo‘shimcha ravishda bog‘liq talablar.</p></details>
+    <details class="qa"><summary>Use Case diagrammasi talablar bilan qanday bog‘lanadi?</summary><p>Har bir funksional talab kamida bitta pretsedentda amalga oshadi; bu izchillik jadvalida ko‘rsatiladi. Nofunksional talablar spetsifikatsiyada «bog‘liq talablar» bandida eslatiladi.</p></details>
+    <details class="qa"><summary>Use Case diagrammasidan keyin qaysi diagrammalar chiziladi va nima uchun?</summary><p>Activity — pretsedent ichidagi jarayon va tarmoqlanish (a10), Sequence — ob’ektlar o‘rtasidagi xabarlar tartibi (a11), Class — kerakli ob’ektlar tuzilmasi (a12). Use Case ularning hammasi uchun «mundarija».</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«UML diagrammalarining asosiy turlarini o‘rganish va amaliy misollar tayyorlash»</b> (10 soat). Bu amaliyotda uning birinchi qismini bajarasiz: variantingizdagi tizim uchun <b>Use Case paketi</b> — CASE vositasida chizilgan diagramma (kamida 4 aktyor, 8–15 pretsedent, «include», «extend», umumlashtirish), ikkita eng muhim pretsedent spetsifikatsiyasi va talablar bilan izchillik jadvali. Keyingi amaliyotlarda xuddi shu tizim uchun Activity, Sequence va Class diagrammalarini qo‘shib borasiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet axborot-resurs markazi: kitob qidirish, band qilish, berish, qaytarish, jarima; aktyorlar — talaba, kutubxonachi, HEMIS.",
+   "Ovqat yetkazib berish xizmati: menyu, buyurtma, to‘lov, kuryer tayinlash, baholash; aktyorlar — mijoz, restoran, kuryer, to‘lov tizimi.",
+   "Mehmonxona bron qilish tizimi: xona qidirish, bron, oldindan to‘lov, check-in/check-out, bekor qilish.",
+   "Avtomaktab tizimi: guruhga yozilish, amaliy haydash jadvali, instruktor tayinlash, ichki imtihon, YHXBB bilan ma’lumot almashish.",
+   "Dorixonalar tarmog‘i: dori qidirish, retsept bo‘yicha sotish, onlayn band qilish, ombor qoldig‘i, yetkazib beruvchi.",
+   "Fitnes-klub: abonement sotib olish, mashg‘ulotga yozilish, trener jadvali, kirish turniketi (tashqi tizim).",
+   "Sport zali ijarasi (futbol maydoni): bo‘sh vaqt qidirish, bron, oldindan to‘lov, jamoa a’zolarini taklif qilish.",
+   "Maktab elektron kundaligi: baho va davomat kiritish, uy vazifasi, ota-onaga xabar, o‘qituvchi hisobotlari.",
+   "Avtoservis: ta’mirga yozilish, diagnostika natijasi, ehtiyot qism buyurtmasi, to‘lov, kafolat.",
+   "Shahar velosiped ijarasi: QR orqali ochish, ijara vaqti hisobi, to‘lov, nosozlik haqida xabar berish.",
+   "Ichki korporativ IT-yordam (helpdesk): murojaat yaratish, tayinlash, eskalatsiya, yopish, SLA hisoboti.",
+   "Konsert chiptalari sotuvi: tadbir qidirish, zal sxemasidan joy tanlash, promo-kod, elektron chipta, kirishda QR tekshiruvi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Diagramma UML belgilariga mos: chegara, aktyorlar (shu jumladan tashqi tizim), «fe’l + ob’ekt» pretsedentlar</td><td>2</td></tr>
+    <tr><td>«include», «extend» (kengaytirish nuqtasi bilan) va umumlashtirish to‘g‘ri yo‘nalishda va asosli</td><td>1</td></tr>
+    <tr><td>Ikki pretsedent spetsifikatsiyasi: oldingi/keyingi shart, asosiy oqim, kamida 2 ta muqobil oqim</td><td>1</td></tr>
+    <tr><td>Talablar bilan izchillik jadvali va himoyadagi asoslash</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tashqaridan ko‘rinish</b>Use Case — tizim nima qilishini va kim uchun ekanini ko‘rsatadi, ichki tuzilmani emas.</div>
+    <div><b>Aktyor — rol</b>Inson yoki tashqi tizim, doim chegaradan tashqarida; aniq shaxs emas.</div>
+    <div><b>Fe’l + ob’ekt</b>Har bir pretsedent aktyorga foydali natija beradi; tugma va texnik amallar pretsedent emas.</div>
+    <div><b>Strelkalar yo‘nalishi</b>«include»: asosiy → majburiy qism. «extend»: ixtiyoriy qism → asosiy. Umumlashtirish: bola → ota.</div>
+    <div><b>Spetsifikatsiya</b>Diagramma — mundarija; oldingi shart, oqimlar va keyingi shart — mazmun va kelajakdagi test-keyslar.</div>
+    <div><b>Izchillik</b>Har bir FR pretsedentga bog‘lanadi — «teshik» va «uydirma» funksiyalar shunday topiladi.</div>
+    <div><b>Keyingi qadam</b>a10-da eng muhim pretsedent ichidagi jarayonni Activity diagrammasi bilan ochamiz.</div>
+  </div>
+</section>

@@ -1,0 +1,444 @@
+<!--meta
+{
+  "lead": "«Tizim qachon tayyor bo‘ladi?» — buyurtmachining birinchi savoli. Bunga «uch oyda» deb taxmin bilan emas, <b>bosqichlar rejasi, tarmoq grafigi va kritik yo‘l</b> bilan javob beriladi. Bugun avtovokzal chipta tizimi loyihasi uchun hayotiy sikl modelini tanlaysiz, bosqichlar va artefaktlarni tuzasiz, Gantt diagrammasida kritik yo‘lni topasiz va COCOMO modeli bilan mehnat sarfini taxminiy baholaysiz.",
+  "goals": [
+    "axborot tizimi hayotiy siklining bosqichlarini va har bir bosqich natijasini (artefaktini) ayta olasiz",
+    "GOST 34.601 bo‘yicha AT yaratish bosqichlarini umumiy SDLC bosqichlari bilan solishtira olasiz",
+    "loyiha xususiyatlariga qarab hayotiy sikl modelini (sharshara, V, spiral, iterativ, Agile) asoslab tanlay olasiz",
+    "ishlar ro‘yxati va bog‘liqliklardan tarmoq grafigi tuzib, kritik yo‘l va zaxira vaqtlarni hisoblay olasiz",
+    "asosiy COCOMO modeli bilan mehnat sarfi va muddatni taxminiy baholay olasiz",
+    "o‘z loyihangiz uchun bosqichlar rejasini artefakt sifatida rasmiylashtira olasiz"
+  ],
+  "z": "Reja — kritik yo‘ldan",
+  "pyto": "Bosqichlar ro‘yxati hamma darslikda bor. Magistrning ishi — <b>ularni real loyihaga moslash</b>: qaysi bosqich qisqartiriladi, qaysilari parallel ketadi va qaysi ish kechiksa, butun loyiha kechikadi. Bugungi hisob-kitoblar aynan shu savolga javob beradi."
+}
+-->
+<div class="hook"><b class="q">Nega 10 dasturchi qo‘shilgan loyiha yana ham kechikdi?</b><p>Avtovokzal tizimi bayramga ulgurmayapti. Rahbar «yana 5 ta dasturchi qo‘shamiz» dedi. Natija — kechikish oshdi: yangi odamlarni o‘qitish kerak, kelishuvlar ko‘paydi, eng muhimi — kechikkan ish <b>dasturlash emas</b>, balki to‘lov tizimi bilan shartnoma va integratsiya testlari edi. Dasturiy injiniringda bu holat Brooks qonuni nomi bilan mashhur: «kechikayotgan loyihaga odam qo‘shish uni yanada kechiktiradi». Qaysi ish haqiqatan muddatni belgilashini bilish uchun <b>kritik yo‘l</b> kerak. Bugun uni hisoblaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Hayotiy sikl (SDLC)","d":"Tizimning g‘oyadan to foydalanishdan chiqarilgunigacha bo‘lgan bosqichlari majmui va ularning ketma-ketligi."},
+   {"t":"Hayotiy sikl modeli","d":"Bosqichlar qanday tartibda, necha marta va qanday qayta aloqa bilan bajarilishini belgilovchi sxema: sharshara, V, spiral, iterativ, Agile."},
+   {"t":"Sharshara (waterfall)","d":"Bosqichlar qat’iy ketma-ket bajariladi; keyingisi oldingisi tugagach boshlanadi. Talablar barqaror bo‘lganda qulay."},
+   {"t":"V-model","d":"Sharsharaning kengaytmasi: har bir loyihalash bosqichiga mos testlash bosqichi rejalashtiriladi (talablar ↔ qabul testi)."},
+   {"t":"Spiral model","d":"Har bir aylanma: maqsad → xavf tahlili → ishlab chiqish → baholash. Yuqori noaniqlik va xavfli loyihalar uchun (B. Boehm)."},
+   {"t":"Agile / Scrum","d":"Qisqa iteratsiyalar (sprint, 1–4 hafta), har birida ishlaydigan qism, buyurtmachi bilan doimiy aloqa, o‘zgarishga tayyorlik."},
+   {"t":"WBS (Work Breakdown Structure)","d":"Loyiha ishlarini ierarxik ravishda bajariladigan, baholanadigan kichik ishlarga bo‘lish."},
+   {"t":"Kritik yo‘l (critical path)","d":"Tarmoq grafigidagi eng uzun bog‘liq ishlar zanjiri. Undagi har qanday kechikish butun loyihani kechiktiradi."},
+   {"t":"Zaxira vaqt (slack, float)","d":"Ish loyiha muddatini buzmasdan qancha kechikishi mumkinligi: LS − ES. Kritik ishlarda 0 ga teng."},
+   {"t":"COCOMO","d":"Constructive Cost Model (B. Boehm, 1981): dastur hajmi (KLOC) bo‘yicha mehnat sarfi va muddatni baholovchi empirik model."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Umumiy SDLC bosqichlari va ularning artefaktlari</div>
+  <table><thead><tr><th>Bosqich</th><th>Asosiy savol</th><th>Natija (artefakt)</th></tr></thead><tbody>
+    <tr><td>1. Rejalashtirish</td><td>Loyiha kerakmi, kimga, qancha turadi?</td><td>loyiha nizomi (charter), texnik-iqtisodiy asoslash</td></tr>
+    <tr><td>2. Tahlil</td><td>Tizim nima qilishi kerak?</td><td>talablar spetsifikatsiyasi (SRS), jarayonlar modeli</td></tr>
+    <tr><td>3. Loyihalash</td><td>Tizim qanday quriladi?</td><td>arxitektura hujjati, UML va ER-modellar, UI maketlari</td></tr>
+    <tr><td>4. Ishlab chiqish</td><td>Kod va MB yaratish</td><td>dastur kodi, MB sxemasi, birlik testlari</td></tr>
+    <tr><td>5. Testlash</td><td>Talablar bajarildimi?</td><td>test rejasi, test natijalari, nuqsonlar ro‘yxati</td></tr>
+    <tr><td>6. Joriy etish</td><td>Foydalanuvchilarga qanday o‘tkaziladi?</td><td>o‘rnatish, ma’lumot ko‘chirish, o‘qitish, qabul dalolatnomasi</td></tr>
+    <tr><td>7. Kuzatish (ekspluatatsiya)</td><td>Tizim to‘g‘ri ishlayaptimi, nimani yaxshilash kerak?</td><td>monitoring hisobotlari, o‘zgarish so‘rovlari, yangi versiyalar</td></tr>
+  </tbody></table></div>
+
+  <div class="table-wrap"><div class="cap">4.2-jadval. GOST 34.601 bo‘yicha avtomatlashtirilgan tizim yaratish bosqichlari</div>
+  <table><thead><tr><th>№</th><th>Bosqich</th><th>SDLC dagi muqobili</th></tr></thead><tbody>
+    <tr><td>1</td><td>AT ga talablarni shakllantirish</td><td>rejalashtirish, tahlil boshlanishi</td></tr>
+    <tr><td>2</td><td>AT konsepsiyasini ishlab chiqish</td><td>tahlil, variantlarni solishtirish</td></tr>
+    <tr><td>3</td><td>Texnik topshiriq (TT)</td><td>talablarni rasmiylashtirish</td></tr>
+    <tr><td>4</td><td>Eskiz loyiha</td><td>yuqori darajadagi loyihalash</td></tr>
+    <tr><td>5</td><td>Texnik loyiha</td><td>batafsil loyihalash</td></tr>
+    <tr><td>6</td><td>Ishchi hujjatlar</td><td>ishlab chiqish, dastur va hujjatlar</td></tr>
+    <tr><td>7</td><td>Ishga tushirish (joriy etish)</td><td>testlash, sinov ekspluatatsiyasi, qabul</td></tr>
+    <tr><td>8</td><td>AT ni kuzatib borish (kafolatli va kafolatdan keyingi xizmat)</td><td>ekspluatatsiya va qo‘llab-quvvatlash</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Izoh</span><p>Davlat buyurtmalarida va yirik tashkilotlarda hozir ham «texnik topshiriq» va GOST 34 terminologiyasi keng ishlatiladi; xalqaro amaliyotda esa ISO/IEC/IEEE 12207 (dasturiy ta’minot) va 15288 (tizimlar) hayotiy sikl jarayonlari standartlariga tayaniladi. Ikkalasini bilish magistr uchun foydali: biri «nima topshiriladi»ni, ikkinchisi «qanday jarayonlar bo‘ladi»ni tartibga soladi.</p></div>
+
+  <div class="table-wrap"><div class="cap">4.3-jadval. Hayotiy sikl modellari: qachon qaysi biri?</div>
+  <table><thead><tr><th>Model</th><th>Kuchli tomoni</th><th>Zaif tomoni</th><th>Qachon tanlanadi</th></tr></thead><tbody>
+    <tr><td>Sharshara</td><td>oddiy, hujjatlar aniq, byudjet oldindan ma’lum</td><td>o‘zgarishga qimmat, natija oxirida ko‘rinadi</td><td>talablar qat’iy, tender, shartnoma bo‘yicha</td></tr>
+    <tr><td>V-model</td><td>har bosqichga mos test; sifat nazorati kuchli</td><td>sharshara kabi qattiq</td><td>xavfsizlik-kritik, me’yoriy tekshiruvli tizimlar</td></tr>
+    <tr><td>Spiral</td><td>xavf erta aniqlanadi va kamaytiriladi</td><td>murakkab boshqaruv, qimmat</td><td>katta, yangi texnologiyali, noaniq loyihalar</td></tr>
+    <tr><td>Iterativ-inkremental</td><td>har iteratsiyada ishlaydigan qism</td><td>arxitektura erta o‘ylanmasa, «yamoq» ko‘payadi</td><td>katta tizim bosqichma-bosqich joriy etilganda</td></tr>
+    <tr><td>Agile (Scrum)</td><td>tez fikr-mulohaza, o‘zgarishga moslashuv</td><td>buyurtmachi doimiy ishtirokini talab qiladi</td><td>talablar o‘zgaruvchan, MVP tez kerak</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Sharshara modelida testlash faqat ishlab chiqishdan keyin boshlanadi.","a":true,"e":"Klassik sharsharada test — alohida keyingi bosqich. V-model aynan shu kamchilikni yumshatadi."},
+   {"s":"Agile hujjatlarsiz ishlash degani.","a":false,"e":"Agile Manifesti «keng qamrovli hujjatlardan ko‘ra ishlaydigan dasturni» afzal ko‘radi, lekin hujjatni rad etmaydi."},
+   {"s":"Kritik yo‘ldagi ishning zaxira vaqti 0 ga teng.","a":true,"e":"Uning kechikishi to‘g‘ridan-to‘g‘ri loyiha muddatini kechiktiradi."},
+   {"s":"Spiral modelning har bir aylanmasida xavf tahlili bajariladi.","a":true,"e":"Bu spiral modelning asosiy belgisi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bosqichlarni tuzish" data-sub="4-amaliy">
+  <h2>Axborot tizimini yaratish bosqichlarini tuzish</h2>
+  <p class="lead-p">Running case: viloyat avtovokzali uchun onlayn va kassa chipta tizimi. Uch qadam: modelni tanlash → bosqichlar va artefaktlar → ishlar tarmog‘i va kritik yo‘l.</p>
+
+  <h3>Namunaviy topshiriq 1. Bosqichlar va artefaktlar rejasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Loyiha kontekstini yozing</div><p>Buyurtmachi — viloyat avtotransport korxonasi; tizim tender asosida, belgilangan byudjet bilan buyurtma qilinadi; to‘lov tizimi bilan integratsiya majburiy; bayram mavsumidan oldin ishga tushishi kerak.</p></li>
+    <li><div class="st-title">Modelni tanlang va asoslang</div><p>Asosiy talablar (reyslar, sotuv, qaytarish) barqaror va shartnomada qayd etilgan → asos sharshara yoki V-model. Lekin to‘lov integratsiyasi noaniq → uni alohida <b>prototip</b> bilan erta sinash. Natija — gibrid: V-model + erta integratsiya prototipi.</p></li>
+    <li><div class="st-title">Bosqichlarni artefaktlarga bog‘lang</div><p>Tahlil → SRS va jarayonlar modeli; loyihalash → arxitektura, MB sxemasi, UI maketlari; ishlab chiqish → kod va birlik testlari; testlash → tizimli va qabul testlari; joriy etish → kassirlarni o‘qitish va tajriba ekspluatatsiyasi.</p></li>
+    <li><div class="st-title">Har bosqichga «tayyorlik mezoni» qo‘ying</div><p>Masalan, loyihalash tugadi degani — arxitektura hujjati buyurtmachi tomonidan imzolandi va MB sxemasi ko‘rib chiqildi. Mezonsiz bosqich «hech qachon tugamaydi».</p></li>
+  </ol>
+
+  <h3>Model tanlovchi</h3>
+  <p>Slayderlar bilan loyiha xususiyatlarini belgilang yoki tayyor keyslardan birini tanlang. Diagramma har bir model loyihaga qanchalik mos kelishini ko‘rsatadi. Bu — o‘quv evristikasi: real loyihada yakuniy qaror jamoa tajribasi va tashkilot qoidalariga ham bog‘liq.</p>
+  <div class="card" id="a04-mod">
+    <style>
+      #a04-mod .a04-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      #a04-mod .a04-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px}
+      #a04-mod .a04-sl label{display:block;font-size:.86rem;color:var(--text-2)}
+      #a04-mod .a04-sl label b{color:var(--accent-2);font-family:var(--f-mono)}
+      #a04-mod input[type=range]{width:100%;accent-color:#7DD3FC}
+      #a04-mod .a04-bars{margin-top:14px}
+      #a04-mod .a04-r{display:grid;grid-template-columns:130px 1fr 50px;gap:8px;align-items:center;margin:5px 0;font:600 .86rem var(--f-mono)}
+      #a04-mod .a04-b{height:16px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #a04-mod .a04-b i{display:block;height:100%;background:linear-gradient(90deg,#7DD3FC,#FDE68A);transition:width .25s}
+      #a04-mod .a04-r.top{color:var(--accent-2)}
+      #a04-mod .a04-why{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kompas: Hayotiy sikl modeli tanlovchisi</h4>
+    <div class="a04-pre"></div>
+    <div class="a04-sl"></div>
+    <div class="a04-bars"></div>
+    <div class="a04-why"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-mod'); if(!w) return;
+    var F=[['Talablar barqarorligi','1 — tez-tez o‘zgaradi, 5 — shartnomada qat’iy'],['Texnik xavf va noaniqlik','1 — tanish texnologiya, 5 — yangi, sinalmagan'],['Loyiha hajmi','1 — kichik modul, 5 — katta korporativ tizim'],['Buyurtmachi ishtiroki','1 — faqat boshida va oxirida, 5 — har hafta'],['Me’yoriy va xavfsizlik talablari','1 — past, 5 — qattiq tekshiruv, sertifikatlash'],['Tez natija (MVP) zarurati','1 — shart emas, 5 — bir oyda kerak']];
+    var P=[['Avtovokzal (tender)',[5,2,3,2,4,2]],['Klinika navbati (MVP)',[2,2,2,5,3,5]],['Bank to‘lov yadrosi',[4,3,4,2,5,2]],['Yangi texnologiyali yirik tizim',[3,5,5,3,4,2]],['Marketpleysga yangi funksiya',[2,3,3,4,2,4]]];
+    var M=['Sharshara','V-model','Spiral','Iterativ','Agile (Scrum)'];
+    var WHY=['Talablar barqaror, o‘zgarish kam, natija va byudjet oldindan aniq bo‘lishi kerak.','Qat’iy talablar va kuchli sifat nazorati: har bir loyihalash bosqichiga mos test rejalashtiriladi.','Noaniqlik va xavf yuqori, hajm katta: har aylanmada xavfni kamaytirish birinchi o‘rinda.','Katta tizim bosqichma-bosqich, har iteratsiyada ishlaydigan qism bilan joriy etiladi.','Talablar o‘zgaruvchan, buyurtmachi yaqin, tez MVP kerak: qisqa sprintlar va doimiy fikr-mulohaza.'];
+    var v=[3,3,3,3,3,3];
+    var pre=w.querySelector('.a04-pre'), sl=w.querySelector('.a04-sl'), bars=w.querySelector('.a04-bars'), why=w.querySelector('.a04-why');
+    P.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=p[0]; b.onclick=function(){ v=p[1].slice(); sync(); }; pre.appendChild(b); });
+    F.forEach(function(f,i){ var d=document.createElement('div'); d.innerHTML='<label>'+f[0]+': <b class="a04-v'+i+'">3</b><br><small>'+f[1]+'</small></label><input type="range" min="1" max="5" step="1" value="3" data-i="'+i+'" aria-label="'+f[0]+'">'; sl.appendChild(d); });
+    sl.addEventListener('input',function(e){ var i=+e.target.dataset.i; v[i]=+e.target.value; calc(); });
+    function sc(){ var a=v[0],b=v[1],c=v[2],d=v[3],e=v[4],f=v[5];
+      var s=[2*a+(6-b)+0.5*(6-d)+0.5*e+(6-f), 2*a+(6-b)+2*e+0.5*(6-f), 2*b+c+0.5*e+0.5*(6-a), 0.5*(6-a)+c+f+0.5*d+0.5*b, 2*(6-a)+2*d+1.5*f+0.5*(6-c)+0.5*(6-e)];
+      var mx=[25,27.5,20,17.5,32.5]; return s.map(function(x,i){ return Math.round(x/mx[i]*100); }); }
+    function sync(){ sl.querySelectorAll('input').forEach(function(x,i){ x.value=v[i]; }); calc(); }
+    function calc(){ v.forEach(function(x,i){ w.querySelector('.a04-v'+i).textContent=x; });
+      var s=sc(), top=0; s.forEach(function(x,i){ if(x>s[top]) top=i; });
+      bars.innerHTML=M.map(function(m,i){ return '<div class="a04-r'+(i===top?' top':'')+'"><span>'+m+'</span><div class="a04-b"><i style="width:'+s[i]+'%"></i></div><span>'+s[i]+'%</span></div>'; }).join('');
+      var srt=s.slice().sort(function(a,b){return b-a;});
+      why.innerHTML='<b>Tavsiya: '+M[top]+'.</b> '+WHY[top]+(srt[0]-srt[1]<=5?' <br>Diqqat: ikkinchi o‘rindagi model ham juda yaqin — gibrid yondashuvni ko‘rib chiqing.':'');
+    }
+    sync();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Ishlar tarmog‘i va kritik yo‘l</h3>
+  <p>Loyiha ishlari (WBS ning yuqori darajasi), ularning davomiyligi (ish kunlarida) va bog‘liqliklari:</p>
+  <div class="table-wrap"><div class="cap">4.4-jadval. Avtovokzal chipta tizimi loyihasi ishlari</div>
+  <table><thead><tr><th>Kod</th><th>Ish</th><th>Kun</th><th>Oldingi ishlar</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Zaxira</th></tr></thead><tbody>
+    <tr><td>A</td><td>Talablar tahlili va SRS</td><td>5</td><td>—</td><td>0</td><td>5</td><td>0</td><td>5</td><td><b>0</b></td></tr>
+    <tr><td>B</td><td>UI prototipi</td><td>10</td><td>A</td><td>5</td><td>15</td><td>22</td><td>32</td><td>17</td></tr>
+    <tr><td>C</td><td>Arxitektura va MB loyihasi</td><td>15</td><td>A</td><td>5</td><td>20</td><td>5</td><td>20</td><td><b>0</b></td></tr>
+    <tr><td>D</td><td>Frontend (sayt va kassa ekrani)</td><td>8</td><td>B</td><td>15</td><td>23</td><td>32</td><td>40</td><td>17</td></tr>
+    <tr><td>E</td><td>Backend va to‘lov integratsiyasi</td><td>20</td><td>C</td><td>20</td><td>40</td><td>20</td><td>40</td><td><b>0</b></td></tr>
+    <tr><td>F</td><td>Tizimli testlash</td><td>6</td><td>D, E</td><td>40</td><td>46</td><td>40</td><td>46</td><td><b>0</b></td></tr>
+    <tr><td>G</td><td>Tajriba ekspluatatsiyasi</td><td>10</td><td>F</td><td>46</td><td>56</td><td>46</td><td>56</td><td><b>0</b></td></tr>
+    <tr><td>H</td><td>Joriy etish va kassirlarni o‘qitish</td><td>4</td><td>G</td><td>56</td><td>60</td><td>56</td><td>60</td><td><b>0</b></td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">To‘g‘ri yurish (ES, EF)</div><p>Har bir ish uchun ES = oldingi ishlarning eng katta EF, EF = ES + davomiylik. F ikki ishga bog‘liq: max(23, 40) = 40.</p></li>
+    <li><div class="st-title">Teskari yurish (LF, LS)</div><p>Oxiridan boshlab: LF = keyingi ishlarning eng kichik LS, LS = LF − davomiylik. Loyiha muddati — 60 kun.</p></li>
+    <li><div class="st-title">Zaxira va kritik yo‘l</div><p>Zaxira = LS − ES. Zaxirasi 0 bo‘lgan ishlar: A → C → E → F → G → H — <b>kritik yo‘l</b>. UI prototipi va frontend 17 kun kechiksa ham muddat buzilmaydi.</p></li>
+    <li><div class="st-title">Boshqaruv xulosasi</div><p>Brooks qonunini eslang: frontendga odam qo‘shish foyda bermaydi. Kuchni E (backend va to‘lov integratsiyasi) ga qarating yoki uni xavfdan oldin prototip bilan sinang.</p></li>
+  </ol>
+
+  <h3>Gantt va kritik yo‘l kalkulyatori</h3>
+  <p>Davomiyliklarni o‘zgartiring — tarmoq qayta hisoblanadi. Kritik ishlar sariq, zaxira vaqt shtrixli chiziq bilan ko‘rsatiladi. Masalan, UI prototipini 28 kunga oshirib ko‘ring: kritik yo‘l qanday o‘zgaradi?</p>
+  <div class="card" id="a04-gnt">
+    <style>
+      #a04-gnt .a04-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 12px;margin-bottom:12px}
+      #a04-gnt .a04-in label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.84rem;color:var(--text-2)}
+      #a04-gnt .a04-in input{width:64px;padding:4px 6px;border-radius:6px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font-family:var(--f-mono)}
+      #a04-gnt svg{width:100%;height:auto;display:block;background:#0B1B33;border-radius:10px}
+      #a04-gnt .a04-res{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font:600 .9rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Gantt diagrammasi</h4>
+    <div class="a04-in"></div>
+    <div class="a04-svg"></div>
+    <div class="a04-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-gnt'); if(!w) return;
+    var T=[['A','Talablar tahlili',5,[]],['B','UI prototipi',10,['A']],['C','Arxitektura va MB',15,['A']],['D','Frontend',8,['B']],['E','Backend + to‘lov',20,['C']],['F','Tizimli testlash',6,['D','E']],['G','Tajriba ekspl.',10,['F']],['H','Joriy etish',4,['G']]];
+    var inp=w.querySelector('.a04-in'), box=w.querySelector('.a04-svg'), res=w.querySelector('.a04-res');
+    T.forEach(function(t,i){ var l=document.createElement('label'); l.innerHTML='<span><b>'+t[0]+'</b> '+t[1]+'</span><input type="number" min="1" max="60" value="'+t[2]+'" data-i="'+i+'">'; inp.appendChild(l); });
+    inp.addEventListener('input',function(e){ var i=+e.target.dataset.i, x=parseInt(e.target.value,10); if(x>0&&x<=60){ T[i][2]=x; calc(); } });
+    function calc(){
+      var ES={},EF={},LS={},LF={},D={};
+      T.forEach(function(t){ D[t[0]]=t[2]; ES[t[0]]=t[3].reduce(function(m,p){return Math.max(m,EF[p]);},0); EF[t[0]]=ES[t[0]]+t[2]; });
+      var end=0; T.forEach(function(t){ end=Math.max(end,EF[t[0]]); });
+      for(var i=T.length-1;i>=0;i--){ var k=T[i][0]; var nx=T.filter(function(t){return t[3].indexOf(k)>=0;}); LF[k]=nx.reduce(function(m,t){return Math.min(m,LS[t[0]]);},end); LS[k]=LF[k]-D[k]; }
+      var W=700, L=150, H=34, top=26, sc=(W-L-20)/end;
+      var s='<svg viewBox="0 0 '+W+' '+(top+T.length*H+20)+'" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" font-size="12">';
+      for(var x=0;x<=end;x+=5){ var px=L+x*sc; s+='<line x1="'+px+'" y1="18" x2="'+px+'" y2="'+(top+T.length*H)+'" stroke="#7DD3FC" stroke-opacity=".15"/><text x="'+px+'" y="14" fill="#7690B2" text-anchor="middle" font-size="10">'+x+'</text>'; }
+      var crit=[];
+      T.forEach(function(t,i){ var k=t[0], y=top+i*H, sl=LS[k]-ES[k], cr=sl===0; if(cr) crit.push(k);
+        s+='<text x="8" y="'+(y+20)+'" fill="'+(cr?'#FDE68A':'#EAF4FF')+'">'+k+' '+t[1]+'</text>';
+        s+='<rect x="'+(L+ES[k]*sc)+'" y="'+(y+6)+'" width="'+Math.max(2,t[2]*sc)+'" height="20" rx="4" fill="'+(cr?'rgba(253,230,138,.85)':'rgba(125,211,252,.55)')+'"/>';
+        s+='<text x="'+(L+ES[k]*sc+4)+'" y="'+(y+20)+'" fill="#0B1B33" font-size="11" font-weight="600">'+t[2]+'</text>';
+        if(sl>0){ s+='<line x1="'+(L+EF[k]*sc)+'" y1="'+(y+16)+'" x2="'+(L+LF[k]*sc)+'" y2="'+(y+16)+'" stroke="#7DD3FC" stroke-dasharray="4 3"/><text x="'+(L+LF[k]*sc+4)+'" y="'+(y+20)+'" fill="#7690B2" font-size="10">+'+sl+'</text>'; }
+      });
+      s+='</svg>'; box.innerHTML=s;
+      res.innerHTML='Loyiha davomiyligi: <span style="color:var(--accent-2)">'+end+' ish kuni</span> · Kritik yo‘l: <span style="color:var(--accent-2)">'+crit.join(' → ')+'</span>';
+    }
+    calc();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Reja haqida bashorat"><script type="application/json">
+  [{"t":"Frontend kechikdi","task":"<p>4.4-jadvaldagi loyihada D (frontend) 8 kun o‘rniga 20 kun davom etdi.</p>","predict":{"q":"Loyiha muddati qanday o‘zgaradi?","o":["O‘zgarmaydi — 60 kun","72 kun","64 kun","68 kun"],"a":0},"result":"<b>60 kun</b> — o‘zgarmaydi.","why":"D ning zaxirasi 17 kun; 12 kunlik kechikish zaxiradan oshmaydi.","more":"Agar kechikish 17 kundan oshsa (masalan, 26 kun), D-B zanjiri kritikka aylanadi va muddat ham cho‘ziladi."},
+   {"t":"Backend kechikdi","task":"<p>Endi E (backend va to‘lov integratsiyasi) 20 kun o‘rniga 25 kun davom etdi.</p>","predict":{"q":"Loyiha muddati?","o":["65 kun","60 kun","62 kun","70 kun"],"a":0},"result":"<b>65 kun</b>.","why":"E kritik yo‘lda — har bir kun kechikish to‘g‘ridan-to‘g‘ri muddatga qo‘shiladi.","more":"Shuning uchun xavfli ishlar (integratsiya) kritik yo‘lda bo‘lsa, ularni erta prototip bilan sinash muhim."},
+   {"t":"Tez-tez o‘zgaradigan talablar","task":"<p>Klinika rahbariyati har hafta yangi g‘oya aytadi va 1 oyda ishlaydigan versiyani ko‘rmoqchi.</p>","predict":{"q":"Qaysi model mosroq?","o":["Agile (Scrum)","Sharshara","V-model","Model muhim emas"],"a":0},"result":"<b>Agile (Scrum)</b>.","why":"O‘zgaruvchan talablar, faol buyurtmachi va tez MVP — Agile’ning klassik sharoiti.","more":"Lekin «hamma narsa o‘zgaradi» degani arxitektura va MB sxemasini o‘ylamaslik emas: ular birinchi sprintlarda ataylab loyihalanadi."},
+   {"t":"COCOMO intuitsiyasi","task":"<p>Asosiy COCOMO (organik rejim) bo‘yicha 10 KLOC dastur uchun mehnat taxminan 27 odam-oy.</p>","predict":{"q":"Hajm 2 baravar (20 KLOC) bo‘lsa, mehnat qanday o‘zgaradi?","o":["2 baravardan biroz ko‘proq oshadi","Aynan 2 baravar","2 baravardan kam","O‘zgarmaydi"],"a":0},"result":"Taxminan <b>2,07 baravar</b> (≈ 55,8 odam-oy).","why":"Formula E = 2,4·KLOC<sup>1,05</sup>: daraja 1 dan katta, ya’ni katta loyihada «miqyos noqulayligi» bor — muloqot va integratsiya xarajati oshadi.","more":"Yarim ajralgan (semi-detached) va o‘rnatilgan (embedded) rejimlarda daraja yanada katta: 1,12 va 1,20."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>SDLC: rejalashtirish → tahlil → loyihalash → ishlab chiqish → testlash → joriy etish → kuzatish; har birining artefakti bor.</li>
+    <li>Model loyihaga qarab tanlanadi: barqaror talablar — sharshara/V, xavf — spiral, o‘zgaruvchanlik — Agile.</li>
+    <li>Kritik yo‘l: ES/EF to‘g‘ri yurish, LS/LF teskari yurish, zaxira = LS − ES = 0.</li>
+    <li>COCOMO: E = a·KLOC<sup>b</sup>, T = c·E<sup>d</sup> — taxmin, va’da emas.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Davlat tenderi</b>Texnik topshiriq, bosqichlar va qabul dalolatnomalari — sharshara/V-model mantiqi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Yangi funksiyalar ikki haftalik sprintlarda, A/B testlar bilan chiqariladi — Agile.</div>
+    <div><span class="e">:ik-raketa:</span><b>Startap</b>MVP bir oyda, keyin foydalanuvchi fikriga qarab iteratsiyalar — iterativ-inkremental yondashuv.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tartiblash, moslashtirish, model tanlash, Python’da COCOMO va tarmoq hisob-kitobi, loyiha artefakti.</p>
+
+  <div class="w-order" data-title="1. Umumiy SDLC bosqichlari"><script type="application/json">
+  ["Rejalashtirish: loyiha nizomi va texnik-iqtisodiy asoslash",
+   "Tahlil: talablar spetsifikatsiyasi",
+   "Loyihalash: arxitektura, MB va UI modellari",
+   "Ishlab chiqish: kod va birlik testlari",
+   "Testlash: tizimli va qabul testlari",
+   "Joriy etish: o‘rnatish, ma’lumot ko‘chirish, o‘qitish",
+   "Kuzatish: monitoring va o‘zgarish so‘rovlari"]
+  </script></div>
+
+  <div class="w-order" data-title="2. GOST 34.601 bosqichlari"><script type="application/json">
+  ["AT ga talablarni shakllantirish",
+   "AT konsepsiyasini ishlab chiqish",
+   "Texnik topshiriq",
+   "Eskiz loyiha",
+   "Texnik loyiha",
+   "Ishchi hujjatlar",
+   "Ishga tushirish (joriy etish)",
+   "AT ni kuzatib borish"]
+  </script></div>
+
+  <div class="w-match" data-title="3. Bosqich va artefakt"><script type="application/json">
+  [["Rejalashtirish","Loyiha nizomi (charter)"],
+   ["Tahlil","Talablar spetsifikatsiyasi (SRS)"],
+   ["Loyihalash","Arxitektura hujjati va ER-model"],
+   ["Ishlab chiqish","Dastur kodi va birlik testlari"],
+   ["Testlash","Nuqsonlar ro‘yxati va test hisoboti"],
+   ["Joriy etish","Qabul dalolatnomasi va o‘qitish materiallari"],
+   ["Kuzatish","O‘zgarish so‘rovlari va monitoring hisobotlari"],
+   ["Texnik topshiriq","Buyurtmachi bilan kelishilgan talablar va qabul shartlari hujjati"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="4. Vaziyatga mos model"><script type="application/json">
+  [{"q":"Davlat idorasi tender o‘tkazdi: talablar TT da qat’iy, byudjet o‘zgarmaydi, qabul bosqichma-bosqich dalolatnoma bilan.","o":["Sharshara (yoki V-model)","Scrum","Spiral","Prototiplash"],"a":0,"e":"Barqaror talablar va qat’iy shartnoma — ketma-ket model."},
+   {"q":"Shifoxona uchun tibbiy asboblar bilan ishlaydigan tizim: har bir talab sinalgani hujjat bilan isbotlanishi kerak.","o":["V-model","Scrum","Kod-va-tuzat","Sharsharasiz model"],"a":0,"e":"Har bir talabga mos test — V-modelning kuchli tomoni."},
+   {"q":"Universitet butunlay yangi platformaga (yangi texnologiya, katta hajm) o‘tmoqchi, xavflar noma’lum.","o":["Spiral","Sharshara","Kod-va-tuzat","Faqat Kanban"],"a":0,"e":"Yuqori noaniqlik va hajm — xavfga yo‘naltirilgan spiral."},
+   {"q":"Startap ovqat yetkazish ilovasining MVP sini 5 haftada chiqarmoqchi, investor har hafta natija ko‘radi.","o":["Agile (Scrum)","Sharshara","V-model","GOST bo‘yicha to‘liq sikl"],"a":0,"e":"Tez MVP, faol buyurtmachi, o‘zgaruvchan talablar."},
+   {"q":"Viloyat bo‘yicha 14 ta poliklinikaga tizim ketma-ket — har chorakda 3–4 tadan — joriy etiladi.","o":["Iterativ-inkremental","Sharshara","Spiral","Model kerak emas"],"a":0,"e":"Har inkrementda tizimning ishlaydigan qismi va yangi foydalanuvchilar guruhi."},
+   {"q":"Gibrid yondashuv qachon o‘rinli?","o":["Asosiy talablar barqaror, lekin bir qism (integratsiya) noaniq bo‘lganda","Hech qachon","Faqat kichik loyihada","Faqat jamoa katta bo‘lsa"],"a":0,"e":"Masalan, V-model + noaniq qism uchun erta prototip."}]
+  </script></div>
+
+  <div class="w-tf" data-title="5. Kritik yo‘l haqida"><script type="application/json">
+  [{"s":"Kritik yo‘l — eng ko‘p ish soniga ega zanjir.","a":false,"e":"Ishlar soni emas, <b>umumiy davomiylik</b> bo‘yicha eng uzun zanjir."},
+   {"s":"Loyihada bir nechta kritik yo‘l bo‘lishi mumkin.","a":true,"e":"Ikki zanjir bir xil uzunlikda bo‘lsa, ikkalasi ham kritik."},
+   {"s":"Kritik bo‘lmagan ishni tezlashtirish loyiha muddatini qisqartiradi.","a":false,"e":"Faqat kritik yo‘ldagi ishlarni qisqartirish muddatga ta’sir qiladi."},
+   {"s":"Zaxira vaqti 5 kun bo‘lgan ish 3 kun kechiksa, loyiha muddati o‘zgarmaydi.","a":true,"e":"Kechikish zaxiradan kichik."},
+   {"s":"COCOMO natijasi aniq loyiha muddati sifatida shartnomaga yoziladi.","a":false,"e":"COCOMO — taxminiy model; natijani tajriba va boshqa usullar bilan solishtirish kerak."},
+   {"s":"Har bir bosqich uchun «tayyorlik mezoni» bo‘lishi reja nazoratini yengillashtiradi.","a":true,"e":"Mezon bosqich qachon tugaganini aniq belgilaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="6. COCOMO: organik rejim" data-desc="Dastur hajmi KLOC (ming qator kod) kiritiladi. Asosiy COCOMO organik rejim: E = 2.4 · KLOC^1.05 (odam-oy), T = 2.5 · E^0.38 (oy), jamoa P = E / T. Uchala qiymatni 1 xona kasr bilan namunadagidek chiqaring." data-stdin="10">
+  <script type="text/plain" class="kod">
+kloc = float(input())
+# E, T va P ni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"Mehnat: 26.9 odam-oy\nMuddat: 8.7 oy\nJamoa: 3.1 kishi"},{"in":"32","out":"Mehnat: 91.3 odam-oy\nMuddat: 13.9 oy\nJamoa: 6.6 kishi"},{"in":"50","out":"Mehnat: 145.9 odam-oy\nMuddat: 16.6 oy\nJamoa: 8.8 kishi"},{"in":"5","out":"Mehnat: 13.0 odam-oy\nMuddat: 6.6 oy\nJamoa: 2.0 kishi"}]</script>
+  <script type="text/plain" class="yechim">
+kloc = float(input())
+E = 2.4 * kloc ** 1.05
+T = 2.5 * E ** 0.38
+P = E / T
+print(f"Mehnat: {E:.1f} odam-oy")
+print(f"Muddat: {T:.1f} oy")
+print(f"Jamoa: {P:.1f} kishi")
+  </script></div>
+
+  <div class="w-py" data-title="7. Tarmoq grafigi: loyiha davomiyligi" data-desc="Birinchi qatorda ishlar soni n. Keyin har bir qatorda: kod davomiylik oldingilar (oldingilar vergul bilan, yo‘q bo‘lsa «-»). Ishlar bog‘liqlik tartibida berilgan. Har bir ish uchun EF = max(oldingilarning EF) + davomiylik. Chiqish: «Davomiylik: N»." data-stdin="4\nA 3 -\nB 2 -\nC 4 A,B\nD 1 C">
+  <script type="text/plain" class="kod">
+n = int(input())
+ef = {}
+for _ in range(n):
+    p = input().split()
+    # p[0] — kod, p[1] — davomiylik, p[2] — oldingilar
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 -\nC 4 A,B\nD 1 C","out":"Davomiylik: 8"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60","nom":"avtovokzal loyihasi"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58","nom":"klinika loyihasi"},{"in":"1\nX 7 -","out":"Davomiylik: 7","nom":"bitta ish"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ef = {}
+for _ in range(n):
+    p = input().split()
+    kod, d = p[0], int(p[1])
+    old = [] if p[2] == "-" else p[2].split(",")
+    es = max([ef[x] for x in old], default=0)
+    ef[kod] = es + d
+print("Davomiylik:", max(ef.values()))
+  </script></div>
+
+  <h3>8. Loyiha artefakti: bosqichlar rejasi</h3>
+  <p>Semestr loyihangiz (yoki variantingiz) uchun bosqichlar rejasini tuzing va Gantt diagrammasini chizing (yuqoridagi kalkulyator, Excel yoki draw.io).</p>
+  <ul class="checklist">
+    <li data-pts="1">Hayotiy sikl modeli tanlangan va kamida 3 ta dalil bilan asoslangan</li>
+    <li data-pts="2">Har bir bosqich: maqsad, artefakt, mas’ul rol, tayyorlik mezoni</li>
+    <li data-pts="2">Kamida 8 ta ish, davomiylik va bog‘liqliklar jadvali</li>
+    <li data-pts="2">ES/EF/LS/LF, zaxira va kritik yo‘l hisoblangan, Gantt diagrammasi</li>
+    <li data-pts="1">Kritik yo‘ldagi 2 ta eng xavfli ish va ularni kamaytirish chorasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Modelni «moda» bo‘yicha tanlash («hamma Agile qiladi»)</td><td>tender sharoitida buyurtmachi bilan kelishmovchilik</td><td>loyiha xususiyatlari va shartnoma turidan kelib chiqing</td></tr>
+    <tr><td>Bosqich nomi bor, artefakt yo‘q</td><td>bosqich tugaganini isbotlab bo‘lmaydi</td><td>har bosqichga artefakt va tayyorlik mezoni</td></tr>
+    <tr><td>Hamma ishlarni ketma-ket yozish</td><td>reja sun’iy uzayadi</td><td>parallel bajarsa bo‘ladigan ishlarni ajrating</td></tr>
+    <tr><td>Kritik yo‘lni ishlar soni bo‘yicha aniqlash</td><td>noto‘g‘ri ishga resurs sarflanadi</td><td>davomiylik bo‘yicha eng uzun zanjir</td></tr>
+    <tr><td>Joriy etish va o‘qitishni rejaga kiritmaslik</td><td>tizim tayyor, lekin foydalanuvchilar ishlata olmaydi</td><td>tajriba ekspluatatsiyasi va o‘qitish — alohida ishlar</td></tr>
+    <tr><td>COCOMO natijasini aniq son deb qabul qilish</td><td>noreal va’dalar</td><td>bir nechta usul bilan solishtirib, diapazon bering</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kritik yo‘l kalkulyatori</h3>
+    <p>7-topshiriqdagi kiritish formatida ishlar beriladi. To‘liq kritik yo‘l metodini dasturlang: to‘g‘ri yurish (ES, EF), teskari yurish (LF, LS), zaxira = LS − ES. Chiqish: <code>Davomiylik: N</code>, so‘ng berilish tartibida har bir ish uchun <code>kod: zaxira Z</code>, oxirida <code>Kritik yo‘l: A-C-E</code> (zaxirasi 0 bo‘lgan ishlar berilish tartibida, chiziqcha bilan). <span class="xp">+60 XP</span></p>
+    <p><b>Maslahat:</b> teskari yurishda ishlar ro‘yxatini oxiridan aylanib chiqing; ishning «keyingilari» — oldingilar ro‘yxatida shu ish bor bo‘lgan ishlar; keyingisi yo‘q ishning LF i loyiha davomiyligiga teng.</p>
+    <div class="w-py" data-title="CPM: kritik yo‘l" data-stdin="6\nA 4 -\nB 6 -\nC 3 A\nD 5 A,B\nE 7 C\nF 2 D,E" data-rows="20">
+    <script type="text/plain" class="kod">
+n = int(input())
+kod, dav, old = [], {}, {}
+for _ in range(n):
+    p = input().split()
+    kod.append(p[0])
+    dav[p[0]] = int(p[1])
+    old[p[0]] = [] if p[2] == "-" else p[2].split(",")
+# to‘g‘ri yurish, teskari yurish, zaxira va kritik yo‘l
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\nA 4 -\nB 6 -\nC 3 A\nD 5 A,B\nE 7 C\nF 2 D,E","out":"Davomiylik: 16\nA: zaxira 0\nB: zaxira 3\nC: zaxira 0\nD: zaxira 3\nE: zaxira 0\nF: zaxira 0\nKritik yo‘l: A-C-E-F"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60\nA: zaxira 0\nB: zaxira 17\nC: zaxira 0\nD: zaxira 17\nE: zaxira 0\nF: zaxira 0\nG: zaxira 0\nH: zaxira 0\nKritik yo‘l: A-C-E-F-G-H","nom":"avtovokzal loyihasi"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58\nT: zaxira 0\nL: zaxira 0\nM: zaxira 3\nD: zaxira 0\nS: zaxira 0\nKritik yo‘l: T-L-D-S","nom":"klinika loyihasi"},{"in":"3\nX 2 -\nY 9 -\nZ 1 X,Y","out":"Davomiylik: 10\nX: zaxira 7\nY: zaxira 0\nZ: zaxira 0\nKritik yo‘l: Y-Z","nom":"ikki boshlang‘ich ish"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+kod, dav, old = [], {}, {}
+for _ in range(n):
+    p = input().split()
+    kod.append(p[0])
+    dav[p[0]] = int(p[1])
+    old[p[0]] = [] if p[2] == "-" else p[2].split(",")
+es, ef = {}, {}
+for k in kod:
+    es[k] = max([ef[x] for x in old[k]], default=0)
+    ef[k] = es[k] + dav[k]
+T = max(ef.values())
+ls, lf = {}, {}
+for k in reversed(kod):
+    keyin = [m for m in kod if k in old[m]]
+    lf[k] = min([ls[m] for m in keyin], default=T)
+    ls[k] = lf[k] - dav[k]
+print("Davomiylik:", T)
+for k in kod:
+    print(f"{k}: zaxira {ls[k] - es[k]}")
+print("Kritik yo‘l:", "-".join(k for k in kod if ls[k] == es[k]))
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"V-modelda «talablarni tahlil qilish» bosqichiga qaysi test bosqichi mos keladi?","o":["Qabul testi","Birlik testi","Integratsiya testi","Regressiya testi"],"a":0,"e":"V ning chap yelkasidagi eng yuqori bosqich o‘ng yelkadagi eng yuqori bosqichga — qabul testiga mos."},
+   {"q":"Ish uchun ES = 12, LS = 18. Zaxira vaqti?","o":["6","12","18","30"],"a":0,"e":"Zaxira = LS − ES = 6."},
+   {"q":"Qaysi holatda spiral model eng o‘rinli?","o":["Katta, yangi texnologiyali, xavfi yuqori loyiha","Kichik, talablari aniq modul","Bir haftalik landing sahifa","Faqat hujjat tayyorlash"],"a":0,"e":"Spiral modelning markazida xavf tahlili turadi."},
+   {"q":"GOST 34.601 bo‘yicha «Texnik topshiriq» qaysi bosqichdan keyin keladi?","o":["AT konsepsiyasini ishlab chiqish","Eskiz loyiha","Ishchi hujjatlar","Ishga tushirish"],"a":0,"e":"Talablar → konsepsiya → TT → eskiz loyiha → texnik loyiha → ishchi hujjatlar → ishga tushirish → kuzatish."},
+   {"q":"COCOMO formulasidagi KLOC darajasi (1,05) 1 dan katta bo‘lishi nimani bildiradi?","o":["Katta loyihada mehnat hajmdan tezroq o‘sadi","Katta loyiha arzonroq","Hajm mehnatga ta’sir qilmaydi","Model faqat kichik loyihalar uchun"],"a":0,"e":"Miqyos noqulayligi: muloqot va integratsiya xarajati oshadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SDLC bosqichlarini sanang va har birining asosiy artefaktini ayting.</summary><p>Rejalashtirish (nizom), tahlil (SRS), loyihalash (arxitektura, modellar), ishlab chiqish (kod), testlash (test hisoboti), joriy etish (qabul dalolatnomasi), kuzatish (o‘zgarish so‘rovlari).</p></details>
+    <details class="qa"><summary>GOST 34.601 bo‘yicha AT yaratishning sakkiz bosqichi qaysilar?</summary><p>Talablarni shakllantirish, konsepsiya, texnik topshiriq, eskiz loyiha, texnik loyiha, ishchi hujjatlar, ishga tushirish, kuzatib borish.</p></details>
+    <details class="qa"><summary>Sharshara va V-model farqi nimada?</summary><p>V-modelda har bir loyihalash bosqichiga mos testlash bosqichi oldindan rejalashtiriladi; sharsharada test — oxirgi bosqichlardan biri.</p></details>
+    <details class="qa"><summary>Agile qachon mos kelmaydi?</summary><p>Buyurtmachi doimiy ishtirok eta olmasa, qat’iy belgilangan byudjet va hajmli shartnoma bo‘lsa, kuchli me’yoriy hujjatlashtirish talab qilinsa.</p></details>
+    <details class="qa"><summary>Kritik yo‘l qanday aniqlanadi?</summary><p>To‘g‘ri yurishda ES/EF, teskari yurishda LS/LF hisoblanadi; zaxirasi (LS − ES) nolga teng ishlar zanjiri — kritik yo‘l.</p></details>
+    <details class="qa"><summary>Brooks qonuni nima va u rejalashtirishga qanday ta’sir qiladi?</summary><p>Kechikayotgan loyihaga odam qo‘shish uni yanada kechiktiradi (o‘qitish va muloqot xarajati). Resursni kritik yo‘ldagi, bo‘linadigan ishlarga oqilona qo‘shish kerak.</p></details>
+    <details class="qa"><summary>Asosiy COCOMO formulalarini yozing.</summary><p>E = a·KLOC<sup>b</sup> (odam-oy), T = c·E<sup>d</sup> (oy). Organik rejim: a = 2,4; b = 1,05; c = 2,5; d = 0,38.</p></details>
+    <details class="qa"><summary>Nega har bir bosqichga «tayyorlik mezoni» kerak?</summary><p>U bosqich tugaganini obyektiv belgilaydi, keyingi bosqichga xatolar ko‘chishini kamaytiradi va reja nazoratini osonlashtiradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarini yaratish bosqichlarini tahlil qilish»</b> (10 soat). Variantingizdagi loyiha uchun: hayotiy sikl modelini tanlab asoslang, bosqichlar va artefaktlar jadvalini, kamida 10 ta ishdan iborat tarmoq grafigini, kritik yo‘l hisobini va Gantt diagrammasini tayyorlang; COCOMO bo‘yicha taxminiy baho bering va uni o‘z ekspert bahongiz bilan solishtiring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal onlayn chipta tizimi (tender, 4 oy, taxminan 25 KLOC).",
+   "Oilaviy poliklinika uchun navbat va eslatma tizimi (MVP 6 hafta, keyin rivojlantirish, 12 KLOC).",
+   "Universitet uchun yotoqxona joylarini taqsimlash moduli (8 KLOC, semestr boshigacha).",
+   "Marketpleys sotuvchilari uchun analitika paneli (Agile, 18 KLOC).",
+   "Viloyatdagi 14 ta maktab uchun elektron kundalik (inkremental joriy etish, 30 KLOC).",
+   "Bank uchun kredit arizalarini skoring qiluvchi modul (yuqori me’yoriy talablar, 20 KLOC).",
+   "Shahar transport kartasini to‘ldirish tizimi (to‘lov integratsiyasi, 22 KLOC).",
+   "Ovqat yetkazib berish startapi ilovasi (MVP 5 hafta, 15 KLOC).",
+   "Dorixonalar tarmog‘i ombor hisobi (12 filial, 28 KLOC).",
+   "Mehmonxonalar tarmog‘i bron tizimi (yangi texnologiya, yuqori noaniqlik, 40 KLOC).",
+   "Kutubxona elektron katalogi va RFID bilan kitob berish (10 KLOC).",
+   "Avtomaktab o‘quv jarayoni va imtihonlar tizimi (9 KLOC, tez joriy etish)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Model tanlovi kamida 3 ta dalil va muqobil model bilan solishtirish orqali asoslangan</td><td>1</td></tr>
+    <tr><td>Bosqichlar, artefaktlar va tayyorlik mezonlari jadvali</td><td>1</td></tr>
+    <tr><td>Tarmoq grafigi, kritik yo‘l hisobi va Gantt diagrammasi to‘g‘ri</td><td>2</td></tr>
+    <tr><td>COCOMO bahosi, ekspert baho bilan solishtirish va xavflar tahlili</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bosqich + artefakt</b>Har bir bosqich aniq hujjat yoki natija bilan tugaydi.</div>
+    <div><b>GOST va ISO</b>GOST 34.601 — nima topshiriladi; ISO/IEC/IEEE 12207 — qanday jarayonlar bo‘ladi.</div>
+    <div><b>Model — kontekstga qarab</b>Barqaror talablar — sharshara/V, xavf — spiral, o‘zgaruvchanlik — Agile, ko‘pincha gibrid.</div>
+    <div><b>Kritik yo‘l</b>Zaxirasiz ishlar zanjiri loyiha muddatini belgilaydi.</div>
+    <div><b>Resurs to‘g‘ri joyga</b>Kritik bo‘lmagan ishni tezlashtirish muddatni qisqartirmaydi; Brooks qonunini eslang.</div>
+    <div><b>COCOMO</b>Taxminiy baho; katta loyihada mehnat hajmdan tezroq o‘sadi.</div>
+    <div><b>Joriy etish ham ish</b>Tajriba ekspluatatsiyasi va o‘qitish rejaga alohida kiritiladi.</div>
+  </div>
+</section>

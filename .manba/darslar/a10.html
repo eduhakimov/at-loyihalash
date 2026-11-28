@@ -1,0 +1,630 @@
+<!--meta
+{
+  "lead": "Use Case «nima?» degan savolga javob berdi, endi navbat <b>«qanday?»</b> savolida. Bugun klinikaga onlayn yozilish va Uzum buyurtmasini yetkazish jarayonini <b>Activity diagrammasi</b>ga aylantirasiz: shart va qo‘riqchilar, parallel tarmoqlar (fork/join), mas’uliyat yo‘laklari (swimlane). Token simulyatorida diagrammangiz «ishlab ketadimi» yoki <b>deadlock</b>da qotib qoladimi — o‘z ko‘zingiz bilan ko‘rasiz.",
+  "goals": [
+    "Activity diagrammasining barcha asosiy elementlarini (boshlang‘ich, yakuniy, harakat, qaror, birlashtirish, fork/join, ob’ekt tuguni, signal) to‘g‘ri belgilay olasiz",
+    "Use Case ssenariysidagi asosiy va muqobil oqimlardan Activity diagrammasini keltirib chiqara olasiz",
+    "qaror tugunlarida bir-birini istisno etuvchi va to‘liq qo‘riqchi shartlar (guard) yoza olasiz",
+    "token semantikasi asosida fork/join va merge farqini tushuntirib, deadlock xatosini topa olasiz",
+    "jarayonni swimlane’lar bo‘yicha ishtirokchilarga taqsimlay olasiz",
+    "parallel tarmoqli jarayon davomiyligini hisoblab, kritik tarmoqni aniqlay olasiz",
+    "o‘z loyihangiz uchun to‘liq Activity diagrammasi artefaktini tayyorlay olasiz"
+  ],
+  "z": "Token yo‘ldan adashmasin",
+  "pyto": "Activity diagrammani chizib bo‘lgach, uni <b>barmog‘ingiz bilan «o‘ynatib»</b> ko‘ring: boshlang‘ich nuqtaga bitta token qo‘ying va har bir qarorda ikkala yo‘lni ham bosib o‘ting. Token biror joyda qotib qolsa yoki yakuniy tugunga yetmasa — diagrammada xato bor. Bu bir daqiqalik sinov keyin soatlab tuzatishdan qutqaradi."
+}
+-->
+<div class="hook"><b class="q">Nega buyurtma «to‘landi», lekin kuryer hech qachon kelmadi?</b><p>Tasavvur qiling: marketpleysda to‘lov tasdiqlanganda tizim ikki ishni <b>bir vaqtda</b> boshlaydi — omborga yig‘ish topshirig‘i va kuryer tayinlash. Dasturchi «ikkalasi tugagach — jo‘natish» deb yozgan. Ammo kuryer tayinlash moduli kechasi ishlamaydi va bu holat hech qayerda ko‘rsatilmagan. Natija: posilka qadoqlangan, javonda yotibdi, tizim esa «ikkinchi tarmoq»ni abadiy kutyapti. Bunday xato kodda emas, <b>jarayon chizmasida</b> tug‘iladi. Activity diagrammasi aynan shu chizma: unda har bir yo‘l, har bir shart va har bir «kutish» ko‘rinib turadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bugungi amaliyotning 8 ta kalit atamasi. Kartani ochishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Activity diagrammasi (faoliyat diagrammasi)","d":"UML’ning xulq-atvor diagrammasi: jarayon yoki algoritmni <b>harakatlar ketma-ketligi</b>, shartlar va parallel tarmoqlar orqali tasvirlaydi. Blok-sxemaning «katta akasi»."},
+   {"t":"Harakat (action)","d":"Jarayonning bo‘linmas qadami. Yumaloq burchakli to‘rtburchak, nomi fe’l bilan: «Vaqtni band qilish», «SMS yuborish»."},
+   {"t":"Token","d":"Diagramma bo‘ylab yuruvchi xayoliy «fishka». UML semantikasi: harakat kiruvchi token kelganda bajariladi, tugagach tokenni keyingi tugunga uzatadi."},
+   {"t":"Qaror (decision) va qo‘riqchi (guard)","d":"Romb: bitta kirish, bir nechta chiqish. Har bir chiqish kvadrat qavsdagi shart bilan: <code>[bo‘sh vaqt bor]</code>, <code>[aks holda]</code>. Token faqat <b>bitta</b> yo‘ldan ketadi."},
+   {"t":"Birlashtirish (merge)","d":"Romb: bir nechta kirish, bitta chiqish. Muqobil yo‘llarni qayta qo‘shadi va <b>kutmaydi</b> — birinchi kelgan token o‘tib ketadi."},
+   {"t":"Fork va join","d":"Qalin chiziq (bar). Fork bitta tokendan bir nechta parallel token yasaydi; join esa <b>barcha</b> kiruvchi tokenlar kelguncha kutadi va bittasini chiqaradi."},
+   {"t":"Swimlane (mas’uliyat yo‘lagi, partition)","d":"Diagrammani ustun yoki qatorlarga bo‘lish: har bir yo‘lak — ishtirokchi (rol, bo‘lim, tizim). Qaysi harakatni kim bajarishini ko‘rsatadi."},
+   {"t":"Deadlock (o‘lik qulf)","d":"Token(lar) hech qachon kelmaydigan hodisani kutib qotib qolishi. Activity diagrammada eng ko‘p sabab — qaror tarmoqlarini join bilan yopish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Activity diagrammasi</strong> — tizim yoki biznes-jarayondagi harakatlarning boshqaruv oqimi (control flow) va ob’ektlar oqimini (object flow) ko‘rsatuvchi UML xulq-atvor diagrammasi. U ikki darajada ishlatiladi: <b>biznes darajasi</b> (klinikada bemor qanday yo‘ldan o‘tadi) va <b>tizim darajasi</b> (bitta use case ichida dastur qanday qadamlar bajaradi). UML 2 da uning ma’nosi Petri to‘rlariga o‘xshash <b>token</b> semantikasi bilan aniqlangan.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Activity diagrammasi belgilari">
+      <defs>
+        <pattern id="a10-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a10-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a10-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2" text-anchor="middle">
+        <circle cx="60" cy="50" r="10" fill="#FDE68A"/>
+        <text x="60" y="85">boshlang‘ich</text><text x="60" y="99">tugun</text>
+        <circle cx="160" cy="50" r="12" fill="none" stroke="#FDE68A" stroke-width="1.8"/><circle cx="160" cy="50" r="7" fill="#FDE68A"/>
+        <text x="160" y="85">faoliyat</text><text x="160" y="99">yakuni</text>
+        <circle cx="260" cy="50" r="11" fill="none" stroke="#FDE68A" stroke-width="1.8"/><path d="M252 42l16 16M268 42l-16 16" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="260" y="85">oqim yakuni</text><text x="260" y="99">(flow final)</text>
+        <rect x="320" y="32" width="120" height="36" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="380" y="54" fill="#EAF4FF">Vaqtni band qilish</text>
+        <text x="380" y="85">harakat (action)</text>
+        <path d="M520 30l22 20-22 20-22-20z" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+        <path d="M520 70V100" stroke="#FDE68A" marker-end="url(#a10-ar)"/>
+        <text x="575" y="45" fill="#FDE68A">[bor]</text>
+        <text x="520" y="118">qaror / merge</text>
+        <rect x="600" y="47" width="100" height="6" fill="#EAF4FF"/>
+        <path d="M625 53V75M675 53V75" stroke="#EAF4FF" marker-end="url(#a10-ar)"/>
+        <text x="650" y="92">fork / join</text>
+        <rect x="40" y="160" width="110" height="34" fill="none" stroke="#34D399" stroke-width="1.6"/>
+        <text x="95" y="176" fill="#34D399">Buyurtma</text><text x="95" y="189" fill="#34D399">[to‘langan]</text>
+        <text x="95" y="215">ob’ekt tuguni</text>
+        <path d="M190 160h100l16 17-16 17H190z" fill="none" stroke="#FB923C" stroke-width="1.6"/>
+        <text x="245" y="182" fill="#FB923C">SMS yuborish</text>
+        <text x="245" y="215">signal yuborish</text>
+        <path d="M340 160h110v34H340l16-17z" fill="none" stroke="#FB923C" stroke-width="1.6"/>
+        <text x="400" y="182" fill="#FB923C">To‘lov keldi</text>
+        <text x="400" y="215">signal qabul qilish</text>
+        <path d="M505 160h30l-30 34h30z" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="520" y="215">vaqt hodisasi</text><text x="520" y="229">(«har 24 soatda»)</text>
+        <rect x="580" y="140" width="120" height="110" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/>
+        <path d="M640 140V250" stroke="#AFC6E2" stroke-dasharray="4 3"/>
+        <text x="610" y="156" fill="#EAF4FF">Bemor</text><text x="670" y="156" fill="#EAF4FF">Tizim</text>
+        <text x="640" y="268">swimlane’lar</text>
+        <text x="360" y="285" fill="#FDE68A">Chiziq (control flow) — tokenning yo‘li; strelka yo‘nalishi bajarilish tartibi</text>
+      </g>
+    </svg>
+    <figcaption><b>10.1-rasm.</b> Activity diagrammasining asosiy belgilari (UML 2.5 bo‘yicha soddalashtirilgan)</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">10.1-jadval. Elementlar va ularning token semantikasi</div>
+  <table><thead><tr><th>Element</th><th>Kirish / chiqish</th><th>Token bilan nima qiladi</th><th>Klinika misolida</th></tr></thead><tbody>
+    <tr><td><b>Boshlang‘ich tugun</b></td><td>0 / 1</td><td>faoliyat boshlanganda bitta token yaratadi</td><td>bemor ilovani ochdi</td></tr>
+    <tr><td><b>Harakat</b></td><td>1 / 1 (odatda)</td><td>token kelsa bajariladi, keyin tokenni uzatadi</td><td>«Shifokorni tanlash»</td></tr>
+    <tr><td><b>Qaror</b> (decision)</td><td>1 / ko‘p</td><td>tokenni qo‘riqchisi rost bo‘lgan <b>bitta</b> chiqishga yuboradi</td><td>[bo‘sh vaqt bor] / [aks holda]</td></tr>
+    <tr><td><b>Merge</b></td><td>ko‘p / 1</td><td>har bir kelgan tokenni darhol o‘tkazadi, kutmaydi</td><td>ikki yo‘l «Natijani ko‘rsatish»da uchrashadi</td></tr>
+    <tr><td><b>Fork</b></td><td>1 / ko‘p</td><td>tokenni nusxalaydi: har bir chiqishga bittadan</td><td>SMS yuborish ‖ jadvalni yangilash</td></tr>
+    <tr><td><b>Join</b></td><td>ko‘p / 1</td><td><b>barcha</b> kirishlardan token kelguncha kutadi, so‘ng bitta chiqaradi</td><td>ikkalasi tugagach — tasdiq</td></tr>
+    <tr><td><b>Faoliyat yakuni</b></td><td>ko‘p / 0</td><td>birinchi kelgan token <b>butun faoliyatni</b> to‘xtatadi (qolgan tokenlar yo‘qoladi)</td><td>yozilish yakunlandi</td></tr>
+    <tr><td><b>Oqim yakuni</b> (flow final)</td><td>1 / 0</td><td>faqat o‘sha tokenni yo‘q qiladi, boshqa tarmoqlar davom etadi</td><td>«reklama SMS» tarmog‘i tugadi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout tip"><span class="ct">Blok-sxemadan farqi</span><p>Blok-sxema (GOST 19.701 / ISO 5807) bitta bajaruvchini nazarda tutadi va parallellikni ko‘rsatishga qiynaladi. Activity diagrammasida <b>fork/join</b> bilan parallel ishlar, <b>swimlane</b> bilan ishtirokchilar va <b>ob’ekt tugunlari</b> bilan hujjat/ma’lumot oqimi tabiiy ko‘rinadi. Shuning uchun u biznes-jarayonlar uchun ham (BPMN’ning yengil muqobili), dastur algoritmi uchun ham ishlatiladi.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Qaror rombidan chiqqan ikki tarmoqni qayta qo‘shish uchun join (qalin chiziq) ishlatiladi.","a":false,"e":"Qaror tarmoqlari <b>merge</b> (romb) bilan qo‘shiladi. Join barcha tarmoqlardan token kutadi — qarordan esa token faqat bittasiga ketadi, natijada deadlock."},
+   {"s":"Fork’dan keyingi ikki harakat haqiqatan bir vaqtda bajarilishi shart emas — muhimi, ularning tartibi belgilanmagan.","a":true,"e":"Fork «bu ishlar bir-biriga bog‘liq emas, istalgan tartibda yoki parallel bajarilishi mumkin» degani."},
+   {"s":"Faoliyat yakuni (activity final) tuguniga token kelsa, boshqa parallel tarmoqlardagi tokenlar ham to‘xtaydi.","a":true,"e":"Activity final butun faoliyatni tugatadi. Faqat bitta tarmoqni yopish kerak bo‘lsa — flow final (doira ichida X)."},
+   {"s":"Harakat nomi ot bilan yozilishi kerak: «Ro‘yxatdan o‘tish jarayoni».","a":false,"e":"Harakat — bu ish, nomi <b>fe’l + ob’ekt</b>: «Bemorni ro‘yxatdan o‘tkazish», «To‘lovni tasdiqlash»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Activity diagramma" data-sub="10-amaliy">
+  <h2>Activity diagrammasini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>o‘z loyihangizning bitta use case’i uchun Activity diagrammasi</b> (draw.io yoki Visual Paradigm’da). Avval ikkita namunani birga quramiz: klinikaga yozilish (Use Case’dan diagramma) va Uzum buyurtmasini yetkazish (swimlane’lar va parallellik). So‘ng simulyatorda token semantikasini sinaymiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Use Case ssenariysidan diagrammagacha: «Qabulga yozilish»</h3>
+  <p><b>Shart:</b> 9-amaliyotda use case’lar uchun matnli ssenariy yozdingiz. Endi klinika tizimining «Qabulga yozilish» use case’ini olamiz va uni Activity diagrammasiga aylantiramiz.</p>
+  <div class="table-wrap"><div class="cap">10.2-jadval. «Qabulga yozilish» use case ssenariysi (qisqa)</div>
+  <table><thead><tr><th>№</th><th>Asosiy oqim</th><th>Muqobil / istisno oqim</th></tr></thead><tbody>
+    <tr><td>1</td><td>Bemor tizimga kiradi va mutaxassislikni tanlaydi</td><td>1a. Bemor ro‘yxatdan o‘tmagan → telefon raqami orqali ro‘yxatdan o‘tadi</td></tr>
+    <tr><td>2</td><td>Tizim shu mutaxassislik bo‘yicha shifokorlarni ko‘rsatadi</td><td></td></tr>
+    <tr><td>3</td><td>Bemor shifokor va sanani tanlaydi</td><td></td></tr>
+    <tr><td>4</td><td>Tizim bo‘sh vaqtlarni ko‘rsatadi, bemor vaqtni tanlaydi</td><td>4a. Bo‘sh vaqt yo‘q → tizim kutish ro‘yxatiga qo‘shishni taklif qiladi</td></tr>
+    <tr><td>5</td><td>Tizim vaqtni band qiladi</td><td>5a. Shu soniyada boshqa bemor band qildi → 4-qadamga qaytish</td></tr>
+    <tr><td>6</td><td>Tizim bemorga SMS yuboradi <b>va</b> shifokor jadvalini yangilaydi</td><td></td></tr>
+    <tr><td>7</td><td>Tizim tasdiq sahifasini ko‘rsatadi</td><td></td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">Chegaralarni belgilang</div><p>Boshlang‘ich tugun — use case’ning trigger hodisasi («bemor yozilmoqchi»). Yakuniy tugunlar — maqsadga erishilgan yoki voz kechilgan holatlar. Bir nechta yakuniy tugun bo‘lishi mumkin va bu normal.</p></li>
+    <li><div class="st-title">Asosiy oqimni harakatlarga aylantiring</div><p>Har bir qadam — bitta harakat, nomi fe’l bilan: «Mutaxassislikni tanlash», «Shifokorlarni ko‘rsatish», «Vaqtni band qilish». Hali shart va tarmoqlar yo‘q — faqat «baxtli yo‘l» (happy path), tepadan pastga.</p></li>
+    <li><div class="st-title">Muqobil oqimlarni qaror tugunlariga aylantiring</div><p>Har bir «1a, 4a, 5a» — bitta qaror rombi. 4a: <code>[bo‘sh vaqt bor]</code> → davom; <code>[aks holda]</code> → «Kutish ro‘yxatiga qo‘shish». 5a: <code>[band qilindi]</code> / <code>[ulgurmay qoldi]</code> → orqaga, 4-qadam oldidagi merge tuguniga (sikl).</p></li>
+    <li><div class="st-title">«Va» so‘zini qidiring</div><p>6-qadamdagi «SMS yuboradi <b>va</b> jadvalni yangilaydi» — bir-biriga bog‘liq bo‘lmagan ikki ish. Bu — <b>fork</b>, ikkalasi tugagach <b>join</b>. Agar bir ish ikkinchisining natijasini ishlatsa, ular ketma-ket bo‘lishi kerak, fork emas.</p></li>
+    <li><div class="st-title">Tarmoqlarni to‘g‘ri yoping</div><p>Qaror tarmoqlari — <b>merge</b> bilan, fork tarmoqlari — <b>join</b> bilan. Bu qoidani buzish eng qimmat xato: pastdagi simulyatorda uni o‘zingiz «sindirib» ko‘rasiz.</p></li>
+    <li><div class="st-title">Token bilan o‘ynatib tekshiring</div><p>Har bir qarorning har bir tarmog‘i bo‘yicha token yuring. Har bir yo‘l yakuniy tugunga yetishi va hech bir join «yetim» qolmasligi kerak.</p></li>
+  </ol>
+
+  <h3>Simulyator: token qayerda qotib qoladi?</h3>
+  <p>Quyida «Qabulga yozilish» diagrammasining soddalashtirilgan varianti. Qaror uchun qo‘riqchini tanlang va «Qadam»ni bosing: sariq token diagramma bo‘ylab yuradi, fork’da ikkiga bo‘linadi, join’da hamma tokenni kutadi. Keyin pastki tugunni «xato: join» rejimiga o‘tkazing — ko‘pchilik talabalar qiladigan xato — va nima bo‘lishini kuzating.</p>
+  <div class="card" id="a10-tok">
+    <style>
+      #a10-tok .a10-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;font-size:.9rem}
+      #a10-tok .a10-ctl label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+      #a10-tok .a10-ctl fieldset{border:1px solid var(--line-2);border-radius:10px;padding:6px 10px;margin:0}
+      #a10-tok .a10-ctl legend{font:600 .75rem var(--f-mono);color:var(--accent);padding:0 4px;text-transform:uppercase}
+      #a10-tok svg{width:100%;max-width:720px;display:block;margin:0 auto;border-radius:10px}
+      #a10-tok .a10-log{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-family:var(--f-mono);font-size:.86rem;max-height:190px;overflow:auto;white-space:pre-wrap}
+      #a10-tok .a10-st{font:600 .95rem var(--f-mono);margin-top:8px}
+      #a10-tok .a10-st.bad{color:var(--bad)} #a10-tok .a10-st.ok{color:var(--ok)}
+    </style>
+    <h4 style="margin-top:0">:ik-ijro: Token simulyatori</h4>
+    <div class="a10-ctl">
+      <fieldset><legend>Qo‘riqchi (guard)</legend>
+        <label><input type="radio" name="a10-g" value="bor" checked> [bo‘sh vaqt bor]</label>
+        <label><input type="radio" name="a10-g" value="yo‘q"> [aks holda]</label>
+      </fieldset>
+      <fieldset><legend>Pastki tugun X</legend>
+        <label><input type="radio" name="a10-m" value="merge" checked> merge (to‘g‘ri)</label>
+        <label><input type="radio" name="a10-m" value="join"> join (xato)</label>
+      </fieldset>
+    </div>
+    <div class="a10-svg"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-step" type="button">Qadam</button><button class="btn sm a10-auto" type="button">Avtomatik</button><button class="btn sm a10-rst" type="button">↻ Qaytadan</button></div>
+    <div class="a10-st"></div>
+    <div class="a10-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-tok'); if(!w) return;
+    var N={
+      S:{t:'start',x:360,y:24},
+      A1:{t:'act',x:360,y:72,l:'Shifokor va sanani tanlash'},
+      D1:{t:'dec',x:360,y:130},
+      A2:{t:'act',x:210,y:185,l:'Vaqtni band qilish'},
+      F:{t:'fork',x:210,y:235},
+      A4:{t:'act',x:120,y:285,l:'SMS yuborish'},
+      A5:{t:'act',x:300,y:285,l:'Jadvalni yangilash'},
+      J1:{t:'join',x:210,y:335},
+      A3:{t:'act',x:520,y:235,l:'Kutish ro‘yxatiga qo‘shish'},
+      X:{t:'merge',x:360,y:385},
+      A6:{t:'act',x:360,y:435,l:'Natijani ko‘rsatish'},
+      E:{t:'final',x:360,y:490}
+    };
+    var ED=[['S','A1'],['A1','D1'],['D1','A2','bor'],['D1','A3','yo‘q'],['A2','F'],['F','A4'],['F','A5'],['A4','J1'],['A5','J1'],['J1','X'],['A3','X'],['X','A6'],['A6','E']];
+    var tokens, ended, dead, hot, nstep, timer=null;
+    var box=w.querySelector('.a10-svg'), log=w.querySelector('.a10-log'), st=w.querySelector('.a10-st');
+    function guard(){ return w.querySelector('input[name="a10-g"]:checked').value; }
+    function bug(){ return w.querySelector('input[name="a10-m"]:checked').value==='join'; }
+    function typ(id){ return (id==='X'&&bug())?'join':N[id].t; }
+    function outs(id){ return ED.filter(function(e){return e[0]===id;}); }
+    function ins(id){ return ED.filter(function(e){return e[1]===id;}).map(function(e){return e[0];}); }
+    function name(id){ var n=N[id]; if(n.l) return '«'+n.l+'»'; return {start:'boshlang‘ich tugun',dec:'qaror',fork:'fork',join:'join',merge:'merge',final:'yakuniy tugun'}[typ(id)]+' '+id; }
+    function path(e){
+      var a=e[0], b=e[1], ey=380;
+      var P={'S>A1':'M360 33V57','A1>D1':'M360 87V112','D1>A2':'M338 130H210V170','D1>A3':'M382 130H520V220','A2>F':'M210 200V231',
+        'F>A4':'M120 238V270','F>A5':'M300 238V270','A4>J1':'M120 300V331','A5>J1':'M300 300V331',
+        'J1>X':'M210 338V355H345V'+ey,'A3>X':'M520 250V355H375V'+ey,'X>A6':'M360 '+(bug()?388:401)+'V420','A6>E':'M360 450V477'};
+      return P[a+'>'+b];
+    }
+    function draw(){
+      var s='<svg viewBox="0 0 720 515" role="img" aria-label="Qabulga yozilish activity diagrammasi"><defs><marker id="a10-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker><marker id="a10-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker></defs>'+
+        '<rect width="720" height="515" fill="#0B1B33"/><g font-family="IBM Plex Mono, monospace" font-size="12">';
+      ED.forEach(function(e){ var h=hot[e[0]+'>'+e[1]]; s+='<path d="'+path(e)+'" fill="none" stroke="'+(h?'#34D399':'#FDE68A')+'" stroke-width="'+(h?3:1.6)+'" marker-end="url(#'+(h?'a10-ar3':'a10-ar2')+')"/>'; });
+      s+='<text x="250" y="124" fill="#FDE68A">[bo‘sh vaqt bor]</text><text x="400" y="124" fill="#FDE68A">[aks holda]</text>';
+      Object.keys(N).forEach(function(id){
+        var n=N[id], t=typ(id), wt=dead&&t==='join'&&tokens.some(function(k){return k.at===id;});
+        var col=wt?'#FB7185':'#7DD3FC';
+        if(t==='start') s+='<circle cx="'+n.x+'" cy="'+n.y+'" r="9" fill="#FDE68A"/>';
+        else if(t==='final') s+='<circle cx="'+n.x+'" cy="'+n.y+'" r="12" fill="none" stroke="#FDE68A" stroke-width="1.8"/><circle cx="'+n.x+'" cy="'+n.y+'" r="7" fill="#FDE68A"/>';
+        else if(t==='act') s+='<rect x="'+(n.x-82)+'" y="'+(n.y-15)+'" width="164" height="30" rx="11" fill="#0F2747" stroke="'+col+'" stroke-width="1.6"/><text x="'+n.x+'" y="'+(n.y+4)+'" fill="#EAF4FF" text-anchor="middle" font-size="11">'+n.l+'</text>';
+        else if(t==='dec'||t==='merge') s+='<path d="M'+n.x+' '+(n.y-16)+'l22 16-22 16-22-16z" fill="#0F2747" stroke="#FDE68A" stroke-width="1.8"/><text x="'+(n.x+30)+'" y="'+(n.y+4)+'" fill="#AFC6E2" font-size="11">'+(id==='X'?'X (merge)':'')+'</text>';
+        else if(t==='fork'||t==='join'){ var hw=id==='X'?60:100; s+='<rect x="'+(n.x-hw)+'" y="'+(n.y-3)+'" width="'+(2*hw)+'" height="6" fill="'+(wt?'#FB7185':'#EAF4FF')+'"/><text x="'+(n.x+hw+8)+'" y="'+(n.y+4)+'" fill="'+(wt?'#FB7185':'#AFC6E2')+'" font-size="11">'+id+' ('+t+')</text>'; }
+      });
+      var cnt={};
+      tokens.forEach(function(k){ cnt[k.at]=(cnt[k.at]||0)+1; });
+      Object.keys(cnt).forEach(function(id){ var n=N[id], t=typ(id);
+        s+='<circle cx="'+(n.x-(t==='act'?95:0))+'" cy="'+n.y+'" r="8" fill="#FDE68A" stroke="#0B1B33" stroke-width="2"/>';
+        if(t==='join') s+='<text x="'+(n.x-30)+'" y="'+(n.y-9)+'" fill="#FDE68A" font-size="12" text-anchor="middle">'+cnt[id]+'/'+ins(id).length+'</text>';
+      });
+      s+='</g></svg>';
+      box.innerHTML=s;
+    }
+    function say(m){ log.textContent+=m+'\n'; log.scrollTop=log.scrollHeight; }
+    function reset(){ if(timer){clearInterval(timer);timer=null;} tokens=[{at:'S'}]; ended=false; dead=false; hot={}; nstep=0; log.textContent=''; st.className='a10-st'; st.textContent='Token boshlang‘ich tugunda. «Qadam»ni bosing.'; draw(); }
+    function step(){
+      if(ended||dead) return false;
+      nstep++; hot={}; var nt=[], moved=false, msg=[];
+      // 1) tayyor join'lar
+      ['J1','X'].forEach(function(j){
+        if(typ(j)!=='join') return;
+        var here=tokens.filter(function(k){return k.at===j;});
+        var need=ins(j), got=need.filter(function(src){ return here.some(function(k){return k.from===src;}); });
+        if(here.length && got.length===need.length){
+          tokens=tokens.filter(function(k){return k.at!==j;});
+          var o=outs(j)[0]; nt.push({at:o[1],from:j}); hot[j+'>'+o[1]]=1; moved=true;
+          msg.push('join '+j+': barcha '+need.length+' ta token keldi → bitta token '+name(o[1])+' ga o‘tdi');
+        }
+      });
+      // 2) qolgan tokenlar
+      tokens.forEach(function(k){
+        var t=typ(k.at);
+        if(t==='join'){ nt.push(k); return; }
+        var os=outs(k.at);
+        if(t==='dec'){ var g=guard(); var o=os.filter(function(e){return e[2]===g;})[0]; nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; moved=true; msg.push('qaror: qo‘riqchi ['+(g==='bor'?'bo‘sh vaqt bor':'aks holda')+'] → '+name(o[1])); return; }
+        if(t==='fork'){ os.forEach(function(o){ nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; }); moved=true; msg.push('fork: token '+os.length+' ga nusxalandi (parallel tarmoqlar)'); return; }
+        var o2=os[0]; nt.push({at:o2[1],from:k.at}); hot[k.at+'>'+o2[1]]=1; moved=true; msg.push(name(k.at)+' → '+name(o2[1]));
+      });
+      tokens=nt;
+      if(tokens.some(function(k){return N[k.at].t==='final';})){
+        ended=true; tokens=[];
+        msg.push('Token yakuniy tugunga yetdi — faoliyat tugadi.');
+        st.className='a10-st ok'; st.innerHTML=':ik-ok: Faoliyat '+nstep+' qadamda muvaffaqiyatli yakunlandi.';
+      }
+      tokens.forEach(function(k){ if(typ(k.at)==='join' && k.from){ var c=tokens.filter(function(z){return z.at===k.at;}).length; if(c<ins(k.at).length) msg.push('join '+k.at+': token kutmoqda ('+c+'/'+ins(k.at).length+')'); } });
+      if(!moved && !ended){
+        dead=true;
+        st.className='a10-st bad'; st.innerHTML=':ik-xato: DEADLOCK! Join X ikkinchi kirishdan token kutmoqda, lekin qaror tokenni faqat bitta tarmoqqa yuborgan. Bu token hech qachon kelmaydi.';
+        msg.push('Hech bir token harakatlana olmaydi — deadlock.');
+      } else if(!ended){ st.className='a10-st'; st.textContent='Qadam '+nstep+'. Faol tokenlar: '+tokens.length; }
+      say(nstep+') '+msg.filter(function(m,i,a){return a.indexOf(m)===i;}).join('; '));
+      draw();
+      return !(ended||dead);
+    }
+    w.querySelector('.a10-step').onclick=function(){ if(ended||dead){ reset(); } step(); };
+    w.querySelector('.a10-auto').onclick=function(){ reset(); timer=setInterval(function(){ if(!step()){ clearInterval(timer); timer=null; } },650); };
+    w.querySelector('.a10-rst').onclick=reset;
+    w.querySelectorAll('input[name="a10-m"]').forEach(function(r){ r.onchange=reset; });
+    reset();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Simulyatordan xulosa</span><p>«Xato: join» rejimida <b>ikkala</b> qo‘riqchi bilan ham deadlock bo‘ladi: [bo‘sh vaqt bor] tanlansa, J1 dan kelgan token X da A3 tokenini kutadi; [aks holda] tanlansa — aksincha. To‘g‘ri rejimda (merge) har ikki yo‘l ham yakuniy tugunga yetadi. Qoida: <b>qaror → merge, fork → join</b>. Real tizimda bu xato «osilib qolgan» buyurtma yoki hech qachon yopilmaydigan ariza bo‘lib ko‘rinadi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Uzum: buyurtmani yetkazish — swimlane’lar va parallellik</h3>
+  <p><b>Shart:</b> to‘lov tasdiqlangandan keyin buyurtma xaridorga yetguncha bo‘lgan jarayonni beshta ishtirokchi bo‘yicha chizing: <b>Xaridor</b>, <b>Uzum platformasi</b>, <b>To‘lov tizimi</b>, <b>Ombor</b>, <b>Kuryer</b>. Diqqat: bu biznes darajasidagi diagramma — u kod emas, balki kim nima qilishini ko‘rsatadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Yo‘laklarni belgilang</div><p>Har bir ishtirokchi — bitta ustun. Odam rollari (xaridor, kuryer) ham, tashqi tizimlar (to‘lov tizimi) ham yo‘lak bo‘lishi mumkin. Use Case’dagi aktyorlar ro‘yxati — yaxshi boshlang‘ich nuqta.</p></li>
+    <li><div class="st-title">Har bir harakatni egasining yo‘lagiga qo‘ying</div><p>«Summani band qilish» — to‘lov tizimi, «Mahsulotni javondan yig‘ish» — ombor. Agar harakatni ikki ishtirokchi birga bajarsa — u ikki harakatga bo‘linadi (masalan, kuryer «QR’ni skanerlaydi», xaridor «kodni ko‘rsatadi»).</p></li>
+    <li><div class="st-title">Ob’ekt tugunlarini qo‘shing</div><p>Yo‘laklar orasida nima uzatiladi? <code>Buyurtma [to‘langan]</code>, <code>Yig‘ish varag‘i</code>, <code>Posilka [qadoqlangan]</code>. Kvadrat qavsdagi so‘z — ob’ektning holati. Bu holatlar keyinchalik State diagrammaga aylanadi.</p></li>
+    <li><div class="st-title">Parallellikni toping</div><p>To‘lov tasdiqlangach, ombor yig‘ishni boshlaydi <b>va</b> platforma kuryer tayinlaydi — bu fork. «Posilkani kuryerga topshirish» uchun ikkalasi ham tayyor bo‘lishi kerak — join.</p></li>
+    <li><div class="st-title">Istisnolar va signallar</div><p>«To‘lov rad etildi» — qaror; «Xaridor uyda yo‘q» — kuryer yo‘lagida qaror, <code>[aks holda]</code> tarmoq «Topshirish punktiga qoldirish». «SMS: buyurtma yo‘lda» — signal yuborish belgisi.</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Uzum buyurtmasini yetkazish swimlane diagrammasi">
+      <defs>
+        <pattern id="a10-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a10-ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a10-grid2)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
+        <g stroke="#AFC6E2" stroke-dasharray="4 3" fill="none"><rect x="5" y="5" width="710" height="320"/><path d="M147 5V325M289 5V325M431 5V325M573 5V325M5 28H715"/></g>
+        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">Xaridor</text><text x="218" y="21">To‘lov tizimi</text><text x="360" y="21">Uzum platformasi</text><text x="502" y="21">Ombor</text><text x="644" y="21">Kuryer</text></g>
+        <circle cx="76" cy="46" r="7" fill="#FDE68A"/>
+        <g fill="#0F2747" stroke="#7DD3FC" stroke-width="1.3">
+          <rect x="16" y="62" width="120" height="26" rx="9"/><rect x="158" y="62" width="120" height="26" rx="9"/>
+          <rect x="300" y="128" width="120" height="26" rx="9"/><rect x="442" y="190" width="120" height="26" rx="9"/>
+          <rect x="584" y="190" width="120" height="26" rx="9"/><rect x="584" y="250" width="120" height="26" rx="9"/>
+          <rect x="16" y="250" width="120" height="26" rx="9"/>
+        </g>
+        <g fill="#EAF4FF"><text x="76" y="79">Buyurtmani tasdiqlash</text><text x="218" y="79">Summani band qilish</text><text x="360" y="145">Kuryer tayinlash</text><text x="502" y="207">Yig‘ish va qadoqlash</text><text x="644" y="207">Posilkani olish</text><text x="644" y="267">Manzilga yetkazish</text><text x="76" y="267">QR bilan qabul qilish</text></g>
+        <path d="M218 106l14 10-14 10-14-10z" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="258" y="121" fill="#FDE68A">[rad]→</text>
+        <rect x="300" y="166" width="262" height="5" fill="#EAF4FF"/><text x="360" y="186" fill="#AFC6E2">fork</text>
+        <rect x="442" y="232" width="262" height="5" fill="#EAF4FF"/><text x="530" y="250" fill="#AFC6E2">join</text>
+        <g stroke="#FDE68A" stroke-width="1.4" fill="none">
+          <path d="M76 53V61" marker-end="url(#a10-ar4)"/><path d="M137 75H157" marker-end="url(#a10-ar4)"/>
+          <path d="M218 88V105" marker-end="url(#a10-ar4)"/><path d="M218 126V160H360V165" marker-end="url(#a10-ar4)"/>
+          <path d="M330 171V178H502V189" marker-end="url(#a10-ar4)"/><path d="M400 171V154" marker-end="url(#a10-ar4)"/>
+          <path d="M420 141H600V231" marker-end="url(#a10-ar4)"/><path d="M502 216V231" marker-end="url(#a10-ar4)"/>
+          <path d="M644 237V249" marker-end="url(#a10-ar4)"/><path d="M584 263H137" marker-end="url(#a10-ar4)"/>
+          <path d="M76 276V298" marker-end="url(#a10-ar4)"/>
+        </g>
+        <circle cx="76" cy="308" r="9" fill="none" stroke="#FDE68A" stroke-width="1.6"/><circle cx="76" cy="308" r="5" fill="#FDE68A"/>
+        <text x="230" y="300" fill="#AFC6E2">Diagramma soddalashtirilgan: «posilkani olish» join’dan keyin turadi</text>
+      </g>
+    </svg>
+    <figcaption><b>10.2-rasm.</b> Uzum buyurtmasini yetkazish: beshta swimlane, qaror, fork va join</figcaption>
+  </figure>
+
+  <h3>Mashq: harakatlarni swimlane’larga taqsimlang</h3>
+  <p>Kartochkani bosing, keyin uni bajaradigan ishtirokchining yo‘lagini bosing. Joylangan kartochkani bosib qaytarib olish mumkin. «Tekshirish» har bir xato uchun izoh beradi.</p>
+  <div class="card" id="a10-sw">
+    <style>
+      #a10-sw .a10-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a10-sw .a10-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+      #a10-sw .a10-lane{min-height:150px;padding:8px;border:1.5px dashed rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a10-sw .a10-lane:hover{border-color:var(--accent-2)}
+      #a10-sw .a10-lane h5{margin:0 0 6px;font:600 .8rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+      #a10-sw .a10-c{display:inline-block;margin:3px 0;padding:5px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.83rem;text-align:left;cursor:pointer;line-height:1.3}
+      #a10-sw .a10-lane .a10-c{display:block;width:100%}
+      #a10-sw .a10-c.sel{outline:2px solid var(--accent-2);outline-offset:1px}
+      #a10-sw .a10-c.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a10-sw .a10-c.bad{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a10-sw .a10-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a10-sw .a10-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Swimlane konstruktori: Uzum buyurtmasi</h4>
+    <div class="a10-pool"></div>
+    <div class="a10-lanes"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-chk" type="button">Tekshirish</button><button class="btn sm a10-r2" type="button">↻ Qaytadan</button><span class="a10-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a10-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-sw'); if(!w) return;
+    var L=['Xaridor','To‘lov tizimi','Uzum platformasi','Ombor','Kuryer'];
+    var IT=[
+      ['Mahsulotni savatchaga qo‘shish',0,'Bu xaridorning o‘z harakati.'],
+      ['Buyurtmani tasdiqlash',0,'Xaridor «Buyurtma berish» tugmasini bosadi.'],
+      ['Karta egasini SMS-kod bilan tasdiqlash',1,'Kodni bank / to‘lov tizimi tekshiradi; xaridor faqat kodni kiritadi.'],
+      ['Summani band qilish (avtorizatsiya)',1,'Pul to‘lov tizimi orqali band qilinadi, platforma faqat natijani oladi.'],
+      ['Buyurtma raqamini yaratish',2,'Buyurtmani platforma ro‘yxatga oladi.'],
+      ['Qoldiqni kamaytirish',2,'Katalog va qoldiqlar platforma bazasida yuritiladi.'],
+      ['Kuryer tayinlash',2,'Logistika moduli platformaning bir qismi.'],
+      ['Mahsulotni javondan yig‘ish',3,'Jismoniy ish — ombor xodimi.'],
+      ['Posilkani qadoqlash va yorliq yopishtirish',3,'Ombor jarayoni.'],
+      ['Posilkani manzilga yetkazish',4,'Kuryer harakati.'],
+      ['Topshirishni QR orqali qayd etish',4,'Kuryer ilovasi skanerlaydi; xaridor faqat kodni ko‘rsatadi.'],
+      ['Band qilingan summani yechib olish',1,'Yetkazilgach, to‘lov tizimi summani yakuniy yechadi (capture).']
+    ];
+    var place={}, sel=null;
+    var pool=w.querySelector('.a10-pool'), lanes=w.querySelector('.a10-lanes'), fb=w.querySelector('.a10-fb'), sc=w.querySelector('.a10-sc');
+    function chip(i){ var b=document.createElement('button'); b.type='button'; b.className='a10-c'+(sel===i?' sel':''); b.textContent=IT[i][0]; b.dataset.i=i; return b; }
+    function render(){
+      pool.innerHTML=''; var left=0;
+      IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hamma harakat joylandi — «Tekshirish»ni bosing.</span>';
+      lanes.innerHTML='';
+      L.forEach(function(nm,li){ var d=document.createElement('div'); d.className='a10-lane'; d.innerHTML='<h5>'+nm+'</h5>';
+        IT.forEach(function(it,i){ if(place[i]===li){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval yuqoridagi harakatlardan birini tanlang.'; return; } place[sel]=li; sel=null; fb.textContent=''; render(); };
+        lanes.appendChild(d); });
+    }
+    w.querySelector('.a10-chk').onclick=function(){
+      var ok=0, n=0, msg=[];
+      IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+L[it[1]]+': '+it[2]); });
+      lanes.querySelectorAll('.a10-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+IT.length;
+      if(ok===IT.length) fb.innerHTML=':ik-kubok: A’lo! Har bir harakat o‘z egasida. Endi bu taqsimotni draw.io’da swimlane diagrammaga aylantiring.';
+      else fb.innerHTML=(n<IT.length?'Joylanmagan harakatlar: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+    };
+    w.querySelector('.a10-r2').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Parallellik qancha vaqt tejaydi?</h3>
+  <p>Fork faqat chiroyli belgi emas — u jarayon davomiyligini o‘zgartiradi. Ketma-ket bajarilsa vaqtlar <b>qo‘shiladi</b>, parallel bajarilsa join eng sekin tarmoqni kutadi, ya’ni vaqt <b>maksimum</b> bo‘yicha olinadi. Quyidagi kodda Uzum buyurtmasi uchun hisoblang: tarmoq davomiyliklarini o‘zgartirib ko‘ring.</p>
+  <div class="w-py" data-title="Fork/join: ketma-ket va parallel vaqt" data-desc="Tarmoqlar vaqtini o‘zgartirib, qaysi tarmoq kritik ekanini kuzating.">
+  <script type="text/plain" class="kod">
+oldin = 5            # to‘lovni tasdiqlash (daqiqa)
+tarmoqlar = {
+    "ombor: yig‘ish va qadoqlash": 40,
+    "platforma: kuryer tayinlash": 15,
+    "platforma: SMS va chek": 2,
+}
+keyin = 90           # yetkazish
+
+ketma_ket = oldin + sum(tarmoqlar.values()) + keyin
+parallel = oldin + max(tarmoqlar.values()) + keyin
+kritik = max(tarmoqlar, key=tarmoqlar.get)
+
+print("Ketma-ket:", ketma_ket, "daqiqa")
+print("Parallel (fork/join):", parallel, "daqiqa")
+print("Kritik tarmoq:", kritik)
+for nom, t in tarmoqlar.items():
+    print(f"  {nom}: join’da {max(tarmoqlar.values()) - t} daqiqa kutadi")
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Diagramma qanday ishlaydi?"><script type="application/json">
+  [{"t":"Join qarorni yopdi","task":"<p>Talaba «To‘lov muvaffaqiyatli?» qarorining ikki tarmog‘ini — <code>[ha]</code> «Chek yuborish» va <code>[yo‘q]</code> «Xato xabarini ko‘rsatish» — bitta <b>join</b> bilan birlashtirdi, keyin «Sahifani yopish».</p>","predict":{"q":"Token nima bo‘ladi?","o":["Join’da abadiy kutib qoladi (deadlock)","«Sahifani yopish»ga yetadi","Ikki token paydo bo‘ladi","Diagramma xatosiz"],"a":0},"result":"<b>Deadlock</b>: join ikkinchi tarmoqdan token kutadi, lekin qaror tokenni faqat bitta yo‘lga yuborgan.","why":"Qaror tokenni nusxalamaydi, yo‘naltiradi. Join esa barcha kirishlarni kutadi. Ular bir-biriga «mos kelmaydigan juftlik».","more":"Tuzatish: join o‘rniga <b>merge</b> (romb). Simulyatordagi «xato: join» rejimi aynan shu holat."},
+   {"t":"Activity final va parallel tarmoq","task":"<p>Fork’dan keyin ikki tarmoq: (1) «Chipta PDF’ini ko‘rsatish» → <b>faoliyat yakuni</b>; (2) «Buxgalteriyaga yozuv yuborish» (sekinroq).</p>","predict":{"q":"Buxgalteriya yozuvi bajariladimi?","o":["Yo‘q — birinchi tarmoq faoliyatni tugatib, ikkinchi tokenni yo‘q qiladi","Ha, har doim","Faqat join bo‘lsa","Ikkalasi navbat bilan bajariladi"],"a":0},"result":"Ikkinchi tarmoq <b>uzilib qolishi mumkin</b>.","why":"Activity final butun faoliyatni, shu jumladan boshqa tokenlarni ham to‘xtatadi.","more":"Yechim: birinchi tarmoqni <b>flow final</b> (X belgili doira) bilan yoping yoki ikkala tarmoqni join bilan birlashtirib, keyin yakuniy tugun qo‘ying."},
+   {"t":"Kesishuvchi qo‘riqchilar","task":"<p>Chegirma qarori: <code>[summa &gt; 100000]</code> → «10% chegirma», <code>[summa &gt; 50000]</code> → «5% chegirma», <code>[summa &lt; 50000]</code> → «Chegirmasiz».</p>","predict":{"q":"Bu qo‘riqchilarda nechta xato bor?","o":["Ikkita: 120 000 da ikki shart rost, 50 000 da hech biri","Bitta ham yo‘q","Faqat bitta: tartib noto‘g‘ri","Uchta"],"a":0},"result":"Qo‘riqchilar <b>bir-birini istisno etmaydi</b> va <b>to‘liq emas</b>.","why":"120 000 uchun birinchi ikkala shart rost — qaysi yo‘l? UML buni aniqlamaydi. 50 000 uchun hech bir shart rost emas — token qotadi.","more":"To‘g‘risi: <code>[summa &gt; 100000]</code>, <code>[50000 &lt;= summa &lt;= 100000]</code>, <code>[aks holda]</code>. «aks holda» (else) har doim to‘liqlikni kafolatlaydi."},
+   {"t":"Yo‘qolgan «va»","task":"<p>Klinika ssenariysi: «Tizim vaqtni band qiladi, <b>keyin</b> shu band qilingan vaqt bilan SMS matnini tuzadi va yuboradi». Talaba buni fork bilan ikki parallel tarmoq qilib chizdi: «Vaqtni band qilish» ‖ «SMS yuborish».</p>","predict":{"q":"Bu to‘g‘rimi?","o":["Yo‘q — SMS band qilish natijasiga bog‘liq, ular ketma-ket bo‘lishi kerak","Ha, fork har doim tezroq","Ha, chunki ikkalasi tizim harakati","Faqat swimlane qo‘shilsa"],"a":0},"result":"<b>Noto‘g‘ri</b>: ma’lumotga bog‘liqlik bor.","why":"Fork faqat mustaqil ishlar uchun. SMS’da vaqt ko‘rsatiladi — demak u band qilish tugagandan keyin.","more":"Tekshirish savoli: «B harakati A ning natijasini ishlatadimi?» Ha bo‘lsa — ketma-ket. Bu ob’ekt oqimi bilan ham ko‘rsatiladi: <code>Qabul [band]</code> → SMS."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Use Case ssenariysi → Activity: qadam = harakat, muqobil oqim = qaror, «va» = fork ehtimoli.</li>
+    <li>Qaror tarmoqlari <b>merge</b> bilan, fork tarmoqlari <b>join</b> bilan yopiladi — aralashtirsangiz deadlock.</li>
+    <li>Qo‘riqchilar bir-birini istisno etsin va to‘liq bo‘lsin: oxirgisi <code>[aks holda]</code>.</li>
+    <li>Activity final hamma tokenni o‘ldiradi; bitta tarmoqni yopish uchun — flow final.</li>
+    <li>Swimlane «kim?», ob’ekt tuguni «nima uzatiladi?», harakat «nima qilinadi?» savoliga javob.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Qabulga yozilish diagrammasi call-markaz operatori uchun yo‘riqnoma va dasturchi uchun algoritm bo‘lib xizmat qiladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Ombor va kuryer parallel ishlaganda yetkazish vaqti eng sekin tarmoq bilan belgilanadi — optimallashtirish shu tarmoqdan boshlanadi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>«Chipta sotib olish» ssenariysidagi «joy band qilindi, lekin to‘lov 10 daqiqada kelmadi» holati — vaqt hodisasi bilan chiziladi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–7-topshiriqlar avtomatik tekshiriladi, 8-si — loyihangizning Activity diagrammasi artefakti.</p>
+
+  <div class="w-match" data-title="1. Belgi va uning ma’nosi"><script type="application/json">
+  [["To‘ldirilgan qora doira","boshlang‘ich tugun: faoliyat shu yerdan boshlanadi"],
+   ["Halqa ichidagi to‘la doira","faoliyat yakuni: barcha tokenlar to‘xtaydi"],
+   ["Ichida X bo‘lgan doira","oqim yakuni: faqat shu tarmoq tugaydi"],
+   ["Bitta kirish, bir nechta chiqishli romb","qaror: token qo‘riqchi bo‘yicha bitta yo‘lga ketadi"],
+   ["Bir nechta kirish, bitta chiqishli romb","merge: muqobil yo‘llar kutmasdan qo‘shiladi"],
+   ["Bitta kirish, ko‘p chiqishli qalin chiziq","fork: parallel tarmoqlar boshlanadi"],
+   ["Ko‘p kirish, bitta chiqishli qalin chiziq","join: barcha tarmoqlar tugashini kutish"],
+   ["To‘g‘ri to‘rtburchak «Buyurtma [to‘langan]»","ob’ekt tuguni: holati ko‘rsatilgan ma’lumot"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. Qoidalarni tekshiring"><script type="application/json">
+  [{"s":"Bitta Activity diagrammada bir nechta faoliyat yakuni tuguni bo‘lishi mumkin.","a":true,"e":"Masalan, «yozilish muvaffaqiyatli» va «bemor voz kechdi» — ikki xil yakun. Birinchi yetib kelgan token faoliyatni tugatadi."},
+   {"s":"Qaror tugunidan chiqqan har bir chiziqda qo‘riqchi sharti bo‘lishi tavsiya etiladi.","a":true,"e":"Aks holda qaysi yo‘l qachon tanlanishi noma’lum. Oxirgisi odatda <code>[aks holda]</code>."},
+   {"s":"Join’ning kirishlaridan biriga token hech qachon kelmasa ham, join qolgan tokenlar bilan baribir ishga tushadi.","a":false,"e":"Join <b>barcha</b> kirishlardan token kutadi. Bitta kirishga token kelmasa — join abadiy kutadi (deadlock). Shuning uchun join’ga faqat albatta token keladigan tarmoqlarni (odatda fork tarmoqlarini) ulang."},
+   {"s":"Swimlane faqat odam rollari uchun; tashqi tizimlar (to‘lov shlyuzi) yo‘lak bo‘la olmaydi.","a":false,"e":"Yo‘lak — har qanday ishtirokchi: rol, bo‘lim yoki tizim. To‘lov tizimi — tipik yo‘lak."},
+   {"s":"Activity diagrammasi faqat biznes-jarayon uchun, dastur algoritmini tasvirlash uchun yaramaydi.","a":false,"e":"U ikkala darajada ishlatiladi: biznes jarayoni ham, bitta metodning algoritmi ham."},
+   {"s":"Merge tuguni barcha kiruvchi tokenlarni kutib, keyin bitta token chiqaradi.","a":false,"e":"Bu — join’ning xatti-harakati. Merge kutmaydi: har bir kelgan token darhol o‘tadi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. To‘g‘ri elementni tanlang"><script type="application/json">
+  [{"q":"Ssenariy: «Agar bemor 15 daqiqa ichida tasdiqlamasa, band qilingan vaqt bekor qilinadi». Bu qaysi element bilan ko‘rsatiladi?","o":["Vaqt hodisasi (qum soati belgisi) qabul qilish","Fork","Ob’ekt tuguni","Swimlane"],"a":0,"e":"Vaqt o‘tishi — hodisa. UML’da qum soati belgisi bilan «15 daqiqa o‘tdi» deb yoziladi."},
+   {"q":"«Tizim chek chiqaradi va bir vaqtning o‘zida omborga xabar beradi» — qaysi juftlik?","o":["Fork va join","Qaror va merge","Ikki yakuniy tugun","Signal va ob’ekt"],"a":0,"e":"Mustaqil, bir vaqtda bajarilishi mumkin bo‘lgan ishlar — fork; ikkalasi tugashi kerak bo‘lsa — join."},
+   {"q":"Avtovokzal: «Joy tanlangan bo‘lsa — to‘lovga o‘tish, aks holda — joy tanlash sahifasida qolish». Qaysi element?","o":["Qaror: [joy tanlangan] / [aks holda]","Fork","Join","Flow final"],"a":0,"e":"Ikki muqobil yo‘ldan biri — qaror tuguni qo‘riqchilar bilan."},
+   {"q":"Diagrammada «To‘lov tizimi» yo‘lagida «Summani band qilish», «Uzum» yo‘lagida «Buyurtma yaratish». Bu nimani ko‘rsatadi?","o":["Har bir harakat uchun mas’ul ishtirokchini","Harakatlarning davomiyligini","Ma’lumotlar bazasi jadvallarini","Klasslar merosini"],"a":0,"e":"Swimlane — mas’uliyat taqsimoti."},
+   {"q":"Diagrammaning bir tarmog‘i «Reklama xabarini yuborish» bilan tugaydi, boshqa tarmoqlar davom etishi kerak. Oxiriga nima qo‘yiladi?","o":["Flow final (X belgili doira)","Activity final","Join","Merge"],"a":0,"e":"Faqat bitta tokenni yo‘q qilish — flow final."},
+   {"q":"«Ariza [ko‘rib chiqilmoqda]» yozuvi qaysi element?","o":["Holati ko‘rsatilgan ob’ekt tuguni","Harakat","Qo‘riqchi","Swimlane nomi"],"a":0,"e":"To‘g‘ri to‘rtburchak, kvadrat qavsda ob’ekt holati."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Klinika: «Qabulga yozilish» harakatlari tartibi"><script type="application/json">
+  ["Mutaxassislikni tanlash",
+   "Shifokorlar ro‘yxatini ko‘rsatish",
+   "Shifokor va sanani tanlash",
+   "Bo‘sh vaqtlarni hisoblab ko‘rsatish",
+   "Qaror: [bo‘sh vaqt bor] → vaqtni tanlash",
+   "Vaqtni band qilish",
+   "Fork: SMS yuborish ‖ shifokor jadvalini yangilash",
+   "Join: ikkala ish tugagach tasdiq sahifasini ko‘rsatish"]
+  </script></div>
+
+  <div class="w-order" data-title="5. Avtovokzal: «Chipta sotib olish» (9-amaliyotdan)"><script type="application/json">
+  ["Yo‘nalish va sanani kiritish",
+   "Mos reyslarni ko‘rsatish",
+   "Reys va o‘rindiqni tanlash",
+   "O‘rindiqni 10 daqiqaga vaqtincha band qilish",
+   "Yo‘lovchi pasport ma’lumotlarini kiritish",
+   "To‘lov tizimida to‘lash",
+   "Qaror: [to‘lov tasdiqlandi] → chiptani rasmiylashtirish",
+   "QR-kodli elektron chiptani yuborish"]
+  </script></div>
+
+  <div class="w-match" data-title="6. Ssenariy iborasi → diagramma elementi"><script type="application/json">
+  [["«Agar … bo‘lsa, … aks holda …»","qaror tuguni va qo‘riqchilar"],
+   ["«… va bir vaqtning o‘zida …»","fork"],
+   ["«… ikkalasi tayyor bo‘lgach …»","join"],
+   ["«… 3-qadamga qaytadi»","merge orqali sikl (orqaga oqim)"],
+   ["«… 10 daqiqa ichida to‘lanmasa …»","vaqt hodisasi"],
+   ["«Kassir … , tizim … , bank …»","swimlane’lar"],
+   ["«… to‘langan buyurtma omborga uzatiladi»","holatli ob’ekt tuguni"],
+   ["«Foydalanuvchi bekor qilsa, jarayon tugaydi»","faoliyat yakuni"]]
+  </script></div>
+
+  <div class="w-py" data-title="7. Fork/join davomiyligi" data-desc="Ikki qator kiritiladi: 1-parallel tarmoq harakatlari davomiyligi va 2-parallel tarmoq harakatlari davomiyligi (daqiqa, bo‘sh joy bilan). Uchta qator chiqaring: «Ketma-ket: S», «Parallel: P», «Tejaldi: T», bu yerda S — barcha harakatlar yig‘indisi, P — tarmoq yig‘indilarining kattasi, T = S − P." data-stdin="10 20 5\n15 15">
+  <script type="text/plain" class="kod">
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10 20 5\n15 15","out":"Ketma-ket: 65\nParallel: 35\nTejaldi: 30"},{"in":"40\n5 5 5","out":"Ketma-ket: 55\nParallel: 40\nTejaldi: 15"},{"in":"3 3\n6","out":"Ketma-ket: 12\nParallel: 6\nTejaldi: 6","nom":"teng tarmoqlar"},{"in":"1 2 3 4\n100","out":"Ketma-ket: 110\nParallel: 100\nTejaldi: 10"}]</script>
+  <script type="text/plain" class="yechim">
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+s = sum(a) + sum(b)
+p = max(sum(a), sum(b))
+print("Ketma-ket:", s)
+print("Parallel:", p)
+print("Tejaldi:", s - p)
+  </script></div>
+
+  <h3>8. Loyiha artefakti: o‘z tizimingiz uchun Activity diagrammasi</h3>
+  <p>9-amaliyotda yozgan use case’laringizdan eng murakkabini tanlang (kamida bitta muqobil oqimi bo‘lsin) va draw.io (diagrams.net) yoki Visual Paradigm’da Activity diagrammasini chizing. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Bitta boshlang‘ich va kamida bitta yakuniy tugun; harakat nomlari fe’l + ob’ekt shaklida</li>
+    <li data-pts="2">Use case’ning asosiy oqimi to‘liq, har bir muqobil oqim qaror tuguni bilan ko‘rsatilgan</li>
+    <li data-pts="1">Barcha qo‘riqchilar bir-birini istisno etadi va to‘liq (<code>[aks holda]</code> bor)</li>
+    <li data-pts="2">Kamida bitta fork/join juftligi va u haqiqatan mustaqil ishlarni ajratadi</li>
+    <li data-pts="1">Kamida 3 ta swimlane (shu jumladan bitta tashqi tizim)</li>
+    <li data-pts="1">Kamida bitta holatli ob’ekt tuguni yoki signal/vaqt hodisasi</li>
+    <li data-pts="2">Token bilan har bir yo‘l tekshirildi: deadlock va «yetim» tarmoq yo‘q</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Qaror tarmoqlarini join bilan yopish</td><td>deadlock: join hech qachon kelmaydigan tokenni kutadi</td><td>qaror → merge, fork → join</td></tr>
+    <tr><td>Kesishuvchi yoki to‘liq bo‘lmagan qo‘riqchilar</td><td>noaniq yo‘l yoki token qotib qoladi</td><td>chegaralarni aniq yozing, oxirida <code>[aks holda]</code></td></tr>
+    <tr><td>Harakat nomi ot bilan («To‘lov», «Hisobot»)</td><td>nima qilinishi noaniq: to‘lov qabul qilinadimi, qaytariladimi?</td><td>fe’l + ob’ekt: «To‘lovni qabul qilish»</td></tr>
+    <tr><td>Bog‘liq ishlarni fork bilan parallel qilish</td><td>kodda poyga holati (race condition): SMS band qilinmagan vaqt bilan ketadi</td><td>natijani ishlatadigan harakat — ketma-ket</td></tr>
+    <tr><td>Bitta tarmoqni activity final bilan yopish</td><td>parallel tarmoqlar to‘satdan uzilib qoladi</td><td>flow final yoki join + yakuniy tugun</td></tr>
+    <tr><td>Bitta diagrammaga butun tizimni sig‘dirish</td><td>100 ta harakatli «o‘rgimchak to‘ri», hech kim o‘qimaydi</td><td>bitta use case — bitta diagramma; murakkab qismni alohida faoliyatga ajrating</td></tr>
+    <tr><td>Qaror rombi ichiga savol yozib, chiziqlarga qo‘riqchi yozmaslik</td><td>«Ha/Yo‘q» qaysi chiziq ekani chalkashadi</td><td>har bir chiqish chizig‘ida kvadrat qavsdagi qo‘riqchi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Activity diagrammani <b>Sequence diagramma</b> bilan adashtirmang. Activity «qaysi tartibda va qaysi shartda nima qilinadi?» savoliga javob beradi; Sequence esa «qaysi ob’ekt qaysi ob’ektga qanday xabar yuboradi?» deb so‘raydi. Keyingi amaliyotda Uzum’dagi to‘lov jarayonini aynan Sequence ko‘rinishida chizamiz.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: join’dagi kutishlar hisoboti</h3>
+    <p>Uzum logistika bo‘limi to‘lov tasdiqlangach boshlanadigan fork/join jarayonini tahlil qilmoqchi. Kiritish: 1-qatorda fork’gacha bo‘lgan vaqt (daqiqa), 2-qatorda tarmoqlar soni <code>k</code>, keyingi <code>k</code> qatorda har bir tarmoq: avval tarmoq nomi (bitta so‘z), keyin uning harakatlari davomiyligi (bo‘sh joy bilan). Oxirgi qatorda join’dan keyingi vaqt. <span class="xp">+50 XP</span></p>
+    <p>Chiqarish: <code>Jami: T</code> (oldin + eng uzun tarmoq + keyin), <code>Kritik: nom</code> (eng uzun tarmoq; teng bo‘lsa — birinchi kiritilgani), so‘ng har bir tarmoq uchun kiritish tartibida <code>nom kutadi: x</code> — tarmoq tugagach join’da necha daqiqa kutadi.</p>
+    <p><b>Maslahat:</b> kritik tarmoqning kutishi har doim 0. Aynan shu tarmoqni tezlashtirish butun jarayonni tezlashtiradi — boshqa tarmoqlarni tezlashtirish faqat kutishni oshiradi. Bu loyiha boshqaruvidagi kritik yo‘l (critical path) g‘oyasining kichik modeli.</p>
+    <div class="w-py" data-title="Join kutishlari" data-stdin="5\n3\nombor 25 15\nkuryer 10\nchek 2\n90" data-rows="14">
+    <script type="text/plain" class="kod">
+oldin = int(input())
+k = int(input())
+# tarmoqlarni o‘qing, hisoblang va chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\n3\nombor 25 15\nkuryer 10\nchek 2\n90","out":"Jami: 135\nKritik: ombor\nombor kutadi: 0\nkuryer kutadi: 30\nchek kutadi: 38"},{"in":"0\n2\nsms 1\njadval 3\n2","out":"Jami: 5\nKritik: jadval\nsms kutadi: 2\njadval kutadi: 0"},{"in":"10\n2\na 5 5\nb 10\n0","out":"Jami: 20\nKritik: a\na kutadi: 0\nb kutadi: 0","nom":"teng tarmoqlar"},{"in":"3\n1\nyagona 4 4 4\n7","out":"Jami: 22\nKritik: yagona\nyagona kutadi: 0","nom":"bitta tarmoq"}]</script>
+    <script type="text/plain" class="yechim">
+oldin = int(input())
+k = int(input())
+tarmoqlar = []
+for _ in range(k):
+    qism = input().split()
+    tarmoqlar.append((qism[0], sum(map(int, qism[1:]))))
+keyin = int(input())
+eng = max(t for _, t in tarmoqlar)
+kritik = [n for n, t in tarmoqlar if t == eng][0]
+print("Jami:", oldin + eng + keyin)
+print("Kritik:", kritik)
+for n, t in tarmoqlar:
+    print(n, "kutadi:", eng - t)
+    </script></div>
+    <p><b>Dizayn qismi:</b> shu jarayonni (to‘lov → fork: ombor, kuryer, chek → join → yetkazish) draw.io’da swimlane’lar bilan chizing va kritik tarmoqni boshqa rang bilan belgilang. Chizmani hisobotga qo‘shing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Merge va join o‘rtasidagi asosiy farq nima?","o":["Merge kutmaydi, join barcha kirish tokenlarini kutadi","Merge romb, join — doira","Join faqat qarordan keyin ishlatiladi","Farqi yo‘q, faqat ko‘rinishi boshqa"],"a":0,"e":"Token semantikasi: merge har bir tokenni o‘tkazadi, join sinxronlaydi."},
+   {"q":"Use Case ssenariysidagi «4a. Bo‘sh vaqt yo‘q» muqobil oqimi Activity diagrammada nimaga aylanadi?","o":["Qo‘riqchili qaror tuguniga","Fork’ga","Swimlane’ga","Yangi diagrammaga"],"a":0,"e":"Muqobil oqim — tarmoqlanish, ya’ni qaror: [bo‘sh vaqt bor] / [aks holda]."},
+   {"q":"Qaysi qo‘riqchilar to‘plami to‘g‘ri?","o":["[ball >= 55], [aks holda]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"Bir-birini istisno etadi va to‘liq. Ikkinchi variantda 55 hech qayerga tushmaydi, uchinchida kesishadi."},
+   {"q":"Fork’dan keyin ikki tarmoq: 30 va 50 daqiqa. Fork’gacha 10, join’dan keyin 20 daqiqa. Jarayon necha daqiqa davom etadi?","o":["80","110","60","100"],"a":0,"e":"10 + max(30, 50) + 20 = 80. Ketma-ket bo‘lganda 110 bo‘lardi."},
+   {"q":"Swimlane qaysi savolga javob beradi?","o":["Harakatni kim bajaradi?","Harakat qancha davom etadi?","Harakat qaysi klassda yoziladi?","Ma’lumot qaysi jadvalda saqlanadi?"],"a":0,"e":"Yo‘lak — mas’ul ishtirokchi (rol, bo‘lim yoki tizim)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Activity diagrammasi qanday maqsadlarda ishlatiladi?</summary><p>Biznes-jarayonlarni (kim, qaysi tartibda nima qiladi), bitta use case ichidagi tizim xatti-harakatini va murakkab algoritmlarni tasvirlash uchun. U boshqaruv oqimi, ob’ekt oqimi va parallellikni ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Token semantikasi nima va u nima uchun kerak?</summary><p>Diagramma bo‘ylab yuruvchi xayoliy tokenlar orqali elementlar ma’nosini aniqlash: harakat token kelganda bajariladi, fork tokenni nusxalaydi, join barchasini kutadi. Bu diagrammani «o‘ynatib» xatolarni (deadlock, yetim tarmoq) topishga imkon beradi.</p></details>
+    <details class="qa"><summary>Qaror tuguni bilan fork o‘rtasidagi farqni tushuntiring.</summary><p>Qaror tokenni qo‘riqchiga ko‘ra <b>bitta</b> yo‘lga yuboradi (yoki–yoki). Fork tokenni <b>barcha</b> chiqishlarga nusxalaydi (ham–ham).</p></details>
+    <details class="qa"><summary>Qo‘riqchi shartlariga qanday talablar qo‘yiladi?</summary><p>Bir-birini istisno etishi (bir vaqtda ikkitasi rost bo‘lmasligi) va to‘liq bo‘lishi (har qanday holatda bittasi rost bo‘lishi) kerak. To‘liqlik uchun <code>[aks holda]</code> ishlatiladi.</p></details>
+    <details class="qa"><summary>Activity final va flow final farqi nimada?</summary><p>Activity final butun faoliyatni va barcha tokenlarni to‘xtatadi. Flow final faqat o‘ziga kelgan tokenni yo‘q qiladi, boshqa tarmoqlar davom etadi.</p></details>
+    <details class="qa"><summary>Use Case ssenariysidan Activity diagrammasini qanday keltirib chiqarasiz?</summary><p>Trigger — boshlang‘ich tugun; asosiy oqim qadamlari — harakatlar; muqobil va istisno oqimlar — qaror tugunlari; «va bir vaqtda» — fork/join; «N-qadamga qaytish» — merge orqali sikl; maqsad yoki voz kechish — yakuniy tugunlar; aktyorlar — swimlane’lar.</p></details>
+    <details class="qa"><summary>Swimlane va ob’ekt tugunlari diagrammaga nima qo‘shadi?</summary><p>Swimlane mas’uliyatni (kim bajaradi), ob’ekt tugunlari esa ishtirokchilar orasida uzatiladigan ma’lumot va uning holatini (<code>Buyurtma [to‘langan]</code>) ko‘rsatadi. Holatlar keyinchalik State diagramma uchun asos bo‘ladi.</p></details>
+    <details class="qa"><summary>Parallel tarmoqli jarayon davomiyligi qanday hisoblanadi va kritik tarmoq nima?</summary><p>Davomiylik = fork’gacha vaqt + eng uzun tarmoq + join’dan keyingi vaqt. Eng uzun tarmoq — kritik; faqat uni qisqartirish jarayonni tezlashtiradi, boshqa tarmoqlar join’da kutadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«UML diagrammalarining asosiy turlarini o‘rganish va amaliy misollar tayyorlash»</b> (10 soat). Bu amaliyotda uning Activity diagrammasiga oid qismini bajarasiz: variantingizdagi jarayon uchun (1) matnli ssenariy (asosiy + kamida 2 ta muqobil oqim), (2) swimlane’li Activity diagrammasi (draw.io yoki Visual Paradigm), (3) token bilan tekshiruv jadvali — har bir qo‘riqchi kombinatsiyasi uchun token qaysi yakuniy tugunga yetishi.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: onlayn chipta sotib olish (o‘rindiqni vaqtincha band qilish, 10 daqiqalik to‘lov muddati, to‘lov rad etilishi).",
+   "Klinika: shifokor qabulini bekor qilish va boshqa vaqtga ko‘chirish (24 soatdan kam qolganda jarima qoidasi).",
+   "Uzum: mahsulotni qaytarish (ariza, kuryer olib ketishi, sifat tekshiruvi, pulni qaytarish yoki rad etish).",
+   "HEMIS: talabaning qayta topshirishga ariza berishi (to‘lov, dekanat tasdig‘i, jadvalga qo‘shish).",
+   "Bank ilovasi: kartadan kartaga o‘tkazma (limitni tekshirish, SMS-kod, firibgarlikka shubha).",
+   "Kutubxona: kitobni bron qilish va berish (kitob bandligi, navbat, muddati o‘tganda jarima).",
+   "Ovqat yetkazish: buyurtma (restoran tasdiqlashi, tayyorlash ‖ kuryer qidirish, yetkazish).",
+   "Mehmonxona: onlayn bron va check-in (oldindan to‘lov, pasport tekshiruvi, xona tayyorligi).",
+   "Davlat xizmatlari portali: ma’lumotnoma olish (identifikatsiya, idoralararo so‘rov, rad etish sababi).",
+   "Avtomaktab: amaliy haydash darsiga yozilish (instruktor va avtomobil bandligi parallel tekshiriladi).",
+   "Dorixona tarmog‘i: retsept bo‘yicha dori sotish (retseptni tekshirish, qoldiq, boshqa filialdan buyurtma).",
+   "Universitet yotoqxonasi: joy ajratish (ariza, imtiyozlar tekshiruvi, komissiya qarori, shartnoma)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ssenariy to‘liq, diagramma unga mos: har bir qadam va muqobil oqim aks etgan</td><td>2</td></tr>
+    <tr><td>UML belgilari to‘g‘ri: qaror/merge, fork/join, yakuniy tugunlar, qo‘riqchilar to‘liq va istisno etuvchi</td><td>1</td></tr>
+    <tr><td>Swimlane’lar va kamida bitta ob’ekt tuguni yoki signal/vaqt hodisasi</td><td>1</td></tr>
+    <tr><td>Token tekshiruv jadvali: deadlock va yetim tarmoq yo‘qligi isbotlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>«Qanday?» diagrammasi</b>Use Case «nima?»ni aytadi, Activity uni qadamlar, shartlar va parallel tarmoqlarga yoyadi.</div>
+    <div><b>Ssenariydan diagrammaga</b>Qadam → harakat, muqobil oqim → qaror, «va bir vaqtda» → fork/join, aktyor → swimlane.</div>
+    <div><b>Token semantikasi</b>Diagrammani token bilan o‘ynatib ko‘ring: har bir yo‘l yakunga yetishi kerak.</div>
+    <div><b>Juftliklar</b>Qaror → merge, fork → join. Aralashtirish — deadlock.</div>
+    <div><b>Qo‘riqchilar</b>Bir-birini istisno etadi va to‘liq: oxirgisi har doim [aks holda].</div>
+    <div><b>Ikki xil yakun</b>Activity final hammasini to‘xtatadi, flow final — faqat bitta tarmoqni.</div>
+    <div><b>Kritik tarmoq</b>Parallel jarayon eng uzun tarmoq bilan o‘lchanadi. Keyingi qadam — 11-amaliyotda xabarlar ketma-ketligi (Sequence).</div>
+  </div>
+</section>

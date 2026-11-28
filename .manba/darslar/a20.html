@@ -1,0 +1,596 @@
+<!--meta
+{
+  "lead": "Tizim loyihalandi — endi uni ataylab «sindirishga» urinish vaqti keldi. Bugun avtovokzal chipta narxi va klinika navbati misolida testlashni tizimli tashkil etasiz: ekvivalent sinflar va chegaraviy qiymatlar, qaror jadvali, test-keys va xato hisoboti shablonlari, sifat ko‘rsatkichlari. Testlaringiz qanchalik kuchli ekanini esa <b>mutatsion testlash</b> bilan o‘lchaysiz: dasturga ataylab xato kiritiladi va testlar uni ushlay oladimi — tekshiriladi.",
+  "goals": [
+    "test darajalari va turlarini farqlab, tizim uchun test strategiyasini tuza olasiz",
+    "ekvivalent sinflar va chegaraviy qiymatlar usuli bilan minimal, lekin kuchli test to‘plamini loyihalay olasiz",
+    "murakkab biznes-qoidalarni qaror jadvali orqali to‘liq testlay olasiz",
+    "test-keys va xato hisobotini standart shaklda yoza olasiz, jiddiylik va ustuvorlikni farqlay olasiz",
+    "mutatsion testlash orqali test to‘plami sifatini baholay olasiz",
+    "nuqson zichligi, DRE va o‘tish darajasi kabi sifat ko‘rsatkichlarini hisoblay olasiz"
+  ],
+  "z": "Testning vazifasi — xato topish",
+  "pyto": "Yaxshi testchi «dastur ishlaydimi?» deb emas, <b>«dastur qayerda sinadi?»</b> deb so‘raydi. Har bir talab, har bir chegara va har bir holat o‘tishi — potensial xato yashaydigan joy. Test to‘plamining sifati testlar soni bilan emas, ular <b>qancha xatoni ushlay olishi</b> bilan o‘lchanadi."
+}
+-->
+<div class="hook"><b class="q">Nega 6 yoshli bolaga chipta narxi chiqdi, 5 yoshliga esa yo‘q?</b><p>Avtovokzal yangi tarif qoidasini joriy qildi: «6 yoshgacha (6 ham) — bepul». Dasturchi <code>yosh &lt; 6</code> deb yozdi. Testchi 3, 10, 30 va 65 yoshli yo‘lovchilar bilan tekshirdi — hammasi «to‘g‘ri». Birinchi hafta kassaga 6 yoshli bolalarning ota-onalaridan shikoyatlar kela boshladi. To‘rt test o‘tdi, lekin bittasi ham <b>chegarada</b> emas edi. Testlar soni emas, ularning joylashuvi muhim — bugun xatolar yashaydigan joylarni tizimli topishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Testlash va xatolarni aniqlashda ishlatiladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Test-keys (test case)","d":"Bitta tekshiruvning tavsifi: ID, oldingi shart, qadamlar, kiruvchi ma’lumot, <b>kutilgan natija</b>. Kutilgan natijasiz test — test emas, sayohat."},
+   {"t":"Ekvivalent sinflar (equivalence partitioning)","d":"Kiruvchi qiymatlarni dastur bir xil ishlov beradigan guruhlarga bo‘lish va har guruhdan bitta vakil olish: yosh 7–15 → bitta test."},
+   {"t":"Chegaraviy qiymatlar tahlili (boundary value analysis)","d":"Sinflar chegarasida va uning ikki yonida test: 6 | 7, 15 | 16, 59 | 60. Xatolarning katta qismi aynan shu yerda."},
+   {"t":"Qaror jadvali (decision table)","d":"Shartlar kombinatsiyalari va har biriga mos harakatlar jadvali. Har bir ustun — bitta test-keys; unutilgan kombinatsiya darhol ko‘rinadi."},
+   {"t":"Jiddiylik va ustuvorlik (severity / priority)","d":"Jiddiylik — xatoning tizimga ta’siri (texnik); ustuvorlik — uni qanchalik tez tuzatish kerakligi (biznes qarori). Ular har doim mos kelmaydi."},
+   {"t":"Regressiya testi","d":"O‘zgarishdan keyin avval ishlagan funksiyalar buzilmaganini tekshirish. Odatda avtomatlashtiriladi."},
+   {"t":"Mutatsion testlash (mutation testing)","d":"Kodga ataylab kichik xatolar (mutantlar) kiritiladi: <code>&lt;=</code> → <code>&lt;</code>. Testlar mutantni «o‘ldirsa» (natija farq qilsa) — kuchli. Mutatsion ball = o‘ldirilganlar / jami."},
+   {"t":"DRE (Defect Removal Efficiency)","d":"Chiqarishdan oldin topilgan nuqsonlar ulushi: <code>oldin / (oldin + keyin) · 100%</code>. Testlash jarayonining samaradorlik ko‘rsatkichi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimini testlash</strong> — tizimni talablarga muvofiqligini tekshirish va nuqsonlarni aniqlash maqsadida uni boshqariladigan sharoitda ishlatish, natijalarni kutilgan natijalar bilan solishtirish va topilgan xatolarni hujjatlashtirish jarayoni. Test xatolar <b>bor</b>ligini ko‘rsata oladi, lekin ularning <b>yo‘q</b>ligini isbotlay olmaydi — shuning uchun test usullari «qayerda qidirish kerak»ni tizimli tanlashga xizmat qiladi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Test darajalari: V-model va test piramidasi">
+      <defs>
+        <pattern id="a20-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a20-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="270" fill="#0B1B33"/><rect width="720" height="270" fill="url(#a20-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+        <text x="210" y="22" fill="#FDE68A" font-weight="600">V-MODEL: har loyiha bosqichiga — o‘z test darajasi</text>
+        <g fill="none" stroke="#7DD3FC" stroke-width="1.5">
+          <rect x="20" y="36" width="150" height="30" rx="4"/><rect x="45" y="86" width="150" height="30" rx="4"/><rect x="70" y="136" width="150" height="30" rx="4"/><rect x="130" y="196" width="160" height="30" rx="4"/>
+          <rect x="250" y="136" width="150" height="30" rx="4"/><rect x="275" y="86" width="150" height="30" rx="4"/><rect x="300" y="36" width="150" height="30" rx="4"/>
+        </g>
+        <text x="95" y="56" fill="#EAF4FF">talablar</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">modul loyihasi</text><text x="210" y="216" fill="#FDE68A">kod</text>
+        <text x="325" y="156" fill="#34D399">modul (unit) testi</text><text x="350" y="106" fill="#34D399">integratsiya testi</text><text x="375" y="56" fill="#34D399">tizim + qabul testi</text>
+        <g stroke="#FDE68A" stroke-dasharray="4 3" fill="none"><path d="M172 51H297" marker-end="url(#a20-ar)"/><path d="M197 101H272" marker-end="url(#a20-ar)"/><path d="M222 151H247" marker-end="url(#a20-ar)"/></g>
+        <text x="590" y="22" fill="#FDE68A" font-weight="600">TEST PIRAMIDASI</text>
+        <path d="M590 40L520 110H660Z" fill="none" stroke="#FB7185"/><text x="590" y="96" fill="#FB7185" font-size="10">E2E / UI</text>
+        <path d="M520 110L485 170H695L660 110Z" fill="none" stroke="#FDE68A"/><text x="590" y="146" fill="#FDE68A" font-size="10">integratsiya (API)</text>
+        <path d="M485 170L450 240H730" fill="none" stroke="#34D399"/><path d="M485 170H695L720 240" fill="none" stroke="#34D399"/><text x="590" y="212" fill="#34D399" font-size="10">modul testlari — eng ko‘p, eng tez</text>
+        <text x="210" y="256" fill="#AFC6E2" font-size="10">Qabul testlari talablardan, integratsiya testlari arxitekturadan yoziladi — loyiha bilan birga</text>
+      </g>
+    </svg>
+    <figcaption><b>20.1-rasm.</b> V-model: test darajalari loyiha bosqichlariga mos; piramida: past darajadagi testlar ko‘p va arzon</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">20.1-jadval. Test darajalari va turlari (klinika tizimi misolida)</div>
+  <table><thead><tr><th>Daraja / tur</th><th>Nima tekshiriladi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Modul (unit)</td><td>alohida funksiya yoki klass</td><td><code>bosh_vaqtlar(jadval, band)</code> to‘g‘ri ro‘yxat qaytaradimi</td></tr>
+    <tr><td>Integratsiya</td><td>komponentlar va tashqi tizimlar aloqasi</td><td>API → baza; navbat → SMS adapteri</td></tr>
+    <tr><td>Tizim</td><td>butun tizim talablar bo‘yicha</td><td>bemor yozildi → SMS keldi → shifokor jadvalda ko‘rdi</td></tr>
+    <tr><td>Qabul (acceptance)</td><td>buyurtmachi mezonlari</td><td>bosh shifokor kelishilgan ssenariylarni o‘zi o‘tkazadi</td></tr>
+    <tr><td>Unumdorlik</td><td>yuklama ostida javob vaqti</td><td>500 bir vaqtdagi foydalanuvchida p95 &lt; 2 s</td></tr>
+    <tr><td>Xavfsizlik</td><td>19-amaliyotdagi tahdidlar</td><td>bemor boshqa karta id si bilan so‘rov yuboradi → 403/404</td></tr>
+    <tr><td>Foydalanish qulayligi</td><td>16-amaliyotdagi vazifalar</td><td>5 foydalanuvchi yozilishni yordamsiz bajaradi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Barcha testlar o‘tgan bo‘lsa, dasturda xato yo‘q.","a":false,"e":"Test xato bor ekanini ko‘rsata oladi, yo‘qligini isbotlay olmaydi. Testlar shunchaki kuchsiz bo‘lishi mumkin (hook’dagi misol)."},
+   {"s":"Chegaraviy qiymatlar usulida «yosh 7–15» sinfi uchun 6, 7, 15 va 16 qiymatlari tekshiriladi.","a":true,"e":"Chegaraning ikkala tomoni: sinfga kirmaydigan oxirgi va kiradigan birinchi qiymatlar."},
+   {"s":"Bosh sahifadagi logotipdagi imlo xatosi — past jiddiylik, lekin yuqori ustuvorlik bo‘lishi mumkin.","a":true,"e":"Tizim ishlashiga ta’siri yo‘q (past jiddiylik), lekin obro‘ uchun tezda tuzatiladi (yuqori ustuvorlik)."},
+   {"s":"Qabul testlarini faqat dastur yozib bo‘lingandan keyin rejalash kerak.","a":false,"e":"V-modelga ko‘ra qabul testlari talablar bilan bir vaqtda yoziladi — bu talablarning noaniqligini ham erta ochadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Testlash va xatolar" data-sub="20-amaliy">
+  <h2>Axborot tizimini testlash va xatolarni aniqlash</h2>
+  <p class="lead-p">Amaliyot obyekti — avtovokzalning <b>chipta narxi qoidasi</b> (4-amaliyotdagi talablar spetsifikatsiyasidan): masofa × 400 so‘m (shartli tarif); 0–6 yosh — bepul; 7–15 — 50% chegirma; 60 va undan katta — 30%; talabaga — 20% (chegirmalar qo‘shilmaydi, eng kattasi olinadi); pullik chipta kamida 10 000 so‘m; yosh 0–120 dan tashqari yoki masofa ≤ 0 — xato.</p>
+
+  <h3>Namunaviy topshiriq 1. Ekvivalent sinflar va chegaralar</h3>
+  <ol class="steps">
+    <li><div class="st-title">Har bir kirish uchun sinflarni ajrating</div><p>Yosh: [&lt;0] noto‘g‘ri, [0–6], [7–15], [16–59], [60–120], [&gt;120] noto‘g‘ri. Masofa: [≤0] noto‘g‘ri, [kichik — 10 000 chegarasidan past narx], [oddiy]. Talaba: ha / yo‘q.</p></li>
+    <li><div class="st-title">Har sinfdan bitta vakil</div><p>−1, 3, 10, 30, 65, 121 — yosh bo‘yicha 6 ta test. Bu minimal qamrov.</p></li>
+    <li><div class="st-title">Chegaralarni qo‘shing</div><p>6 | 7, 15 | 16, 59 | 60, 120 | 121, 0 | −1. Masofa: 0 | 1, minimal narx chegarasi: 25 km (aynan 10 000) va 24 km.</p></li>
+    <li><div class="st-title">Kombinatsiyalarni tanlang</div><p>Talaba + bola (50% &gt; 20% — 50% qoladi), talaba + pensioner (30%), talaba + kattalar (20%). Bu — qoidaning «eng katta chegirma» qismini tekshiradi.</p></li>
+    <li><div class="st-title">Kutilgan natijani oldindan yozing</div><p>Har bir qator uchun natija spetsifikatsiyadan qo‘lda hisoblanadi — dasturdan ko‘chirilmaydi! Aks holda test xatoni «tasdiqlab» qo‘yadi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">20.2-jadval. Test-keyslar (parcha)</div>
+  <table><thead><tr><th>ID</th><th>Usul</th><th>Yosh</th><th>Km</th><th>Talaba</th><th>Kutilgan</th></tr></thead><tbody>
+    <tr><td>TC-01</td><td>ekvivalent sinf</td><td>30</td><td>300</td><td>yo‘q</td><td>120 000</td></tr>
+    <tr><td>TC-02</td><td>chegara</td><td>6</td><td>300</td><td>yo‘q</td><td>0</td></tr>
+    <tr><td>TC-03</td><td>chegara</td><td>7</td><td>300</td><td>yo‘q</td><td>60 000</td></tr>
+    <tr><td>TC-04</td><td>chegara</td><td>60</td><td>300</td><td>yo‘q</td><td>84 000</td></tr>
+    <tr><td>TC-05</td><td>kombinatsiya</td><td>10</td><td>300</td><td>ha</td><td>60 000 (50% qoladi)</td></tr>
+    <tr><td>TC-06</td><td>minimal narx</td><td>30</td><td>20</td><td>yo‘q</td><td>10 000</td></tr>
+    <tr><td>TC-07</td><td>noto‘g‘ri sinf</td><td>30</td><td>0</td><td>yo‘q</td><td>XATO</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: mutant ovchisi</h3>
+  <p>Quyida chipta narxi funksiyasining 8 ta <b>mutanti</b> bor — har birida bitta kichik xato. Test qo‘shing (yosh, masofa, talaba). Mutant o‘ldiriladi, agar biror testda uning natijasi asl funksiyadan farq qilsa. Maqsad — eng kam testlar bilan eng ko‘p mutantni o‘ldirish. Bitta mutant bilan ehtiyot bo‘ling — u «o‘lmas» bo‘lishi mumkin.</p>
+  <div class="card" id="a20-mut">
+    <style>
+      #a20-mut .a20-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.88rem}
+      #a20-mut .a20-in input[type=number]{width:80px;padding:5px;border-radius:8px;background:var(--bg);color:var(--text);border:1px solid var(--line-2)}
+      #a20-mut table{width:100%;border-collapse:collapse;font:400 .82rem var(--f-mono);margin-top:10px}
+      #a20-mut th,#a20-mut td{border:1px solid var(--line-2);padding:4px 6px;text-align:center}
+      #a20-mut th{color:var(--accent)}
+      #a20-mut .a20-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+      #a20-mut .a20-m{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface-2);font-size:.8rem}
+      #a20-mut .a20-m b{font-family:var(--f-mono);display:block}
+      #a20-mut .a20-m.dead{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a20-mut .a20-m.alive{border-color:var(--bad)}
+      #a20-mut .a20-sc{margin-top:10px;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
+      #a20-mut .a20-fb{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
+      #a20-mut button.x{padding:0 6px;border-radius:6px;border:1px solid var(--bad);background:none;color:var(--bad);cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Mutant ovchisi</h4>
+    <div class="a20-in">
+      <label>Yosh <input type="number" class="a20-y" value="30" min="-5" max="130"></label>
+      <label>Masofa (km) <input type="number" class="a20-k" value="300" min="-5" max="2000"></label>
+      <label><input type="checkbox" class="a20-t"> talaba</label>
+      <button class="btn sm primary a20-add" type="button">+ Test qo‘shish</button>
+      <button class="btn sm a20-clr" type="button">↻ Tozalash</button>
+    </div>
+    <div class="table-wrap"><table class="a20-tb"></table></div>
+    <div class="a20-g"></div>
+    <div class="a20-sc"></div>
+    <div class="a20-fb">Kamida bitta test qo‘shing. Maslahat: 20.2-jadvaldagi chegaralardan boshlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a20-mut'); if(!w) return;
+    function mk(o){ return function(y,k,t){
+      if(y<0||y>120||(o.m6?k<0:k<=0)) return 'XATO';
+      if(o.m1?y<6:y<=6) return 0;
+      var ch=0;
+      if(o.m2?y<15:y<=15) ch=50; else if(o.m3?y>60:y>=60) ch=30;
+      if(o.m4){ if(t) ch+=20; } else if(o.m8){ if(t&&ch===0) ch=20; } else if(t&&ch<20) ch=20;
+      var s=Math.floor(k*(o.m7?450:400)*(100-ch)/100);
+      return o.m5?s:Math.max(s,10000);
+    }; }
+    var ASL=mk({});
+    var M=[
+      ['M1','yosh <= 6 → yosh < 6','6 yoshli bola uchun pul olinadi. O‘ldirish: yosh = 6.',mk({m1:1})],
+      ['M2','yosh <= 15 → yosh < 15','15 yoshli chegirmasiz. O‘ldirish: yosh = 15.',mk({m2:1})],
+      ['M3','yosh >= 60 → yosh > 60','60 yoshli chegirmasiz. O‘ldirish: yosh = 60.',mk({m3:1})],
+      ['M4','chegirmalar qo‘shiladi','talaba-bola 70% oladi. O‘ldirish: yosh 7–15 yoki 60+ va talaba.',mk({m4:1})],
+      ['M5','minimal narx yo‘q','qisqa masofada 10 000 dan arzon. O‘ldirish: masofa &lt; 25 km, katta yosh.',mk({m5:1})],
+      ['M6','masofa <= 0 → masofa < 0','0 km ga chipta sotiladi. O‘ldirish: masofa = 0.',mk({m6:1})],
+      ['M7','tarif 400 → 450','har qanday oddiy test o‘ldiradi.',mk({m7:1})],
+      ['M8','talaba && ch < 20 → talaba && ch === 0','EKVIVALENT mutant: ch faqat 0, 30 yoki 50 bo‘ladi, shuning uchun ikki shart har doim bir xil natija beradi. Uni hech bir test o‘ldira olmaydi — mutatsion ballni hisoblashda chiqarib tashlanadi.',mk({m8:1})]
+    ];
+    var T=[], tb=w.querySelector('.a20-tb'), g=w.querySelector('.a20-g'), sc=w.querySelector('.a20-sc'), fb=w.querySelector('.a20-fb');
+    function fmt(v){ return v==='XATO'?'XATO':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+    function draw(){
+      tb.innerHTML='<tr><th>#</th><th>yosh</th><th>km</th><th>talaba</th><th>kutilgan (asl)</th><th></th></tr>'+T.map(function(t,i){ return '<tr><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+(t[2]?'ha':'yo‘q')+'</td><td>'+fmt(ASL(t[0],t[1],t[2]))+'</td><td><button class="x" type="button" data-i="'+i+'">✕</button></td></tr>'; }).join('');
+      tb.querySelectorAll('button.x').forEach(function(b){ b.onclick=function(){ T.splice(+b.dataset.i,1); draw(); }; });
+      var dead=0;
+      g.innerHTML=M.map(function(m,i){
+        var killer=-1; for(var j=0;j<T.length;j++){ if(m[3](T[j][0],T[j][1],T[j][2])!==ASL(T[j][0],T[j][1],T[j][2])){ killer=j; break; } }
+        if(killer>=0&&i<7) dead++;
+        var st=killer>=0?'dead':(T.length?'alive':'');
+        return '<div class="a20-m '+st+'"><b>'+m[0]+(killer>=0?' — o‘ldirildi (test '+(killer+1)+')':(T.length?' — tirik':''))+'</b>'+m[1]+(killer>=0||(i===7&&dead===7)?'<br><small>'+m[2]+'</small>':'')+'</div>';
+      }).join('');
+      sc.textContent=T.length?('Mutatsion ball: '+dead+' / 7 (ekvivalent M8 hisobga olinmaydi) · testlar: '+T.length):'';
+      if(!T.length) fb.innerHTML='Kamida bitta test qo‘shing. Maslahat: 20.2-jadvaldagi chegaralardan boshlang.';
+      else if(dead===7) fb.innerHTML=':ik-kubok: Barcha o‘ldiriladigan mutantlar yo‘q qilindi'+(T.length<=6?' — atigi '+T.length+' ta test bilan, zo‘r!':'. Endi testlar sonini kamaytirib ko‘ring: 6 ta yetadi.')+' M8 ga qarang: u nega tirik?';
+      else fb.innerHTML='Tirik mutantlar bor. Ularning tavsifini o‘qing va aynan o‘sha xatoni «ko‘radigan» kirishni o‘ylang.';
+    }
+    w.querySelector('.a20-add').onclick=function(){ var y=parseInt(w.querySelector('.a20-y').value,10), k=parseInt(w.querySelector('.a20-k').value,10); if(isNaN(y)||isNaN(k)) return; T.push([y,k,w.querySelector('.a20-t').checked]); draw(); };
+    w.querySelector('.a20-clr').onclick=function(){ T=[]; draw(); };
+    draw();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Qaror jadvali: klinika to‘lovini qaytarish</h3>
+  <p>Qoida: «Klinika qabulni bekor qilsa — 100% qaytariladi. Bemor 24 soat va undan oldin bekor qilsa — 100%, 2–23 soat oldin — 50%, 2 soatdan kam qolganda — qaytarilmaydi. Pul to‘lov usuliga qarab kartaga yoki kassada qaytariladi.»</p>
+  <div class="table-wrap"><div class="cap">20.3-jadval. Qaror jadvali (har bir ustun — test-keys)</div>
+  <table><thead><tr><th>Shart / harakat</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead><tbody>
+    <tr><td>Kim bekor qildi</td><td>klinika</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
+    <tr><td>Qabulgacha qolgan soat</td><td>istalgan</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
+    <tr><td>To‘lov usuli</td><td>istalgan</td><td>karta</td><td>karta</td><td>naqd</td><td>istalgan</td></tr>
+    <tr><td><b>Qaytariladi</b></td><td>100%</td><td>100% (kartaga)</td><td>50% (kartaga)</td><td>50% (kassada)</td><td>yo‘q</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>Qaror jadvali talablarni ham tekshiradi: uni tuzayotganda «aynan 24 soat qolsa-chi?», «klinika 1 soat qolganda bekor qilsa-chi?» degan savollar paydo bo‘ladi. Agar spetsifikatsiya javob bermasa — bu <b>talablardagi nuqson</b>, kod yozilmasdan topilgan eng arzon xato.</p></div>
+
+  <h3>Namunaviy topshiriq 3. Xato hisoboti</h3>
+  <pre class="code"><span class="code-cap">BUG-0147</span><b>Sarlavha:</b>   6 yoshli yo‘lovchiga chipta pullik hisoblanmoqda
+<b>Muhit:</b>      kassa ilovasi v2.3.1, test serveri, 2026-03-12
+<b>Qadamlar:</b>   1) Yo‘nalish: Andijon — Toshkent (300 km)  2) Yosh: 6  3) Talaba: yo‘q  4) «Narxni hisoblash»
+<b>Kutilgan:</b>   0 so‘m (talab TR-07: «0–6 yosh — bepul»)
+<b>Haqiqiy:</b>    60 000 so‘m
+<b>Jiddiylik:</b>  Yuqori (noto‘g‘ri to‘lov olinadi)    <b>Ustuvorlik:</b> Shoshilinch (har kuni kassada)
+<b>Ilova:</b>      skrinshot, server jurnali parchasi
+<b>Taxminiy sabab:</b> yosh &lt; 6 sharti (yosh &lt;= 6 bo‘lishi kerak) — chegaraviy qiymat xatosi</pre>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Test to‘plami nimani ushlaydi?"><script type="application/json">
+  [{"t":"To‘rtta «yaxshi» test","task":"<p>Testlar: yosh 3, 10, 30, 65 (masofa 300, talaba yo‘q). Dasturda <code>yosh &gt; 60</code> xatosi bor (60 bo‘lishi kerak).</p>","predict":{"q":"Testlar xatoni topadimi?","o":["Yo‘q — 60 tekshirilmagan","Ha — 65 uni ushlaydi","Ha — 30 uni ushlaydi","Ma’lum emas"],"a":0},"result":"<b>Topmaydi.</b>","why":"65 ikkala shartda ham chegirma oladi. Faqat 60 (chegaraning o‘zi) farqni ko‘rsatadi.","more":"Har bir sinf uchun vakil + har bir chegara — minimal kuchli to‘plam."},
+   {"t":"Natijani dasturdan ko‘chirish","task":"<p>Testchi kutilgan natijalarni yozish uchun dasturni ishga tushirib, chiqqan qiymatlarni jadvalga ko‘chirdi. Dasturda talaba-bola uchun chegirmalar qo‘shilib ketgan (70%).</p>","predict":{"q":"Bu xato topiladimi?","o":["Yo‘q — test xatoni «kutilgan» deb qabul qildi","Ha, avtomatik","Ha, chunki test qizil bo‘ladi","Faqat unumdorlik testida"],"a":0},"result":"<b>Topilmaydi</b> — test dasturning hozirgi xatti-harakatini «muhrlab» qo‘ydi.","why":"Test orakuli (kutilgan natija manbai) — spetsifikatsiya bo‘lishi kerak, dastur emas.","more":"Kutilgan natija talabdan qo‘lda hisoblanadi va talab ID si bilan bog‘lanadi (iz kuzatuvchanlik)."},
+   {"t":"Jiddiylik va ustuvorlik","task":"<p>Avtovokzal saytida yilda bir marta ishlatiladigan «yillik hisobot» eksporti katta hajmda yiqiladi (jiddiy xato). Shu bilan birga, bosh sahifada «Chipta» so‘zi «Chpita» deb yozilgan.</p>","predict":{"q":"Qaysi birini birinchi tuzatish odatda to‘g‘ri?","o":["Imlo xatosini — tez, arzon va hamma ko‘radi; hisobot keyingi rejali relizga","Faqat hisobotni","Ikkalasini ham tuzatmaslik","Ma’lum emas, faqat jiddiylik muhim"],"a":0},"result":"Ustuvorlik biznes kontekstidan kelib chiqadi.","why":"Jiddiylik (texnik ta’sir) va ustuvorlik (biznes shoshilinchligi) — ikki xil o‘lchov.","more":"Xato hisobotida ikkalasi alohida maydon; ustuvorlikni mahsulot egasi belgilaydi."},
+   {"t":"100% qamrov","task":"<p>Narx funksiyasining barcha qatorlari testlar bilan bajarildi (satr qamrovi 100%). Lekin mutatsion ball 4/7.</p>","predict":{"q":"Bu nimani anglatadi?","o":["Kod bajarildi, lekin testlar natijani yetarlicha tekshirmayapti","Testlar mukammal","Mutatsion test noto‘g‘ri ishlagan","Dasturda xato yo‘q"],"a":0},"result":"Qamrov — zaruriy, lekin yetarli emas.","why":"Satr bajarilishi uning to‘g‘riligi tekshirilganini bildirmaydi: chegaralar va kombinatsiyalar o‘tkazib yuborilishi mumkin.","more":"Shuning uchun sifatni bir nechta ko‘rsatkich bilan baholaymiz: qamrov, mutatsion ball, DRE."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Test darajalari: modul → integratsiya → tizim → qabul; har biri o‘z loyiha bosqichidan.</li>
+    <li>Ekvivalent sinf — vakil; chegara — ikki tomoni bilan; kombinatsiyalar — qaror jadvali.</li>
+    <li>Kutilgan natija spetsifikatsiyadan, dasturdan emas.</li>
+    <li>Xato hisoboti: qadamlar, kutilgan, haqiqiy, muhit, jiddiylik ≠ ustuvorlik.</li>
+    <li>Test sifati: qamrov + mutatsion ball; jarayon sifati: DRE, nuqson zichligi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>Tarif o‘zgarganda regressiya to‘plami bir necha soniyada barcha chegaralarni qayta tekshiradi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baholash nizomidagi 55/71/86 chegaralari — har reliz oldidan majburiy test-keyslar.</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>To‘lovni qaytarish qoidasi qaror jadvali bilan yozilsa, bemor bilan nizolar kamayadi: qoida hamma uchun bir xil va sinalgan.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 4-topshiriqda siz kod emas, <b>testlar</b> yozasiz — tekshiruv ularning kuchini mutantlar bilan o‘lchaydi.</p>
+
+  <div class="w-match" data-title="1. Test darajasi va misol"><script type="application/json">
+  [["Modul (unit) testi","narx(6, 300, False) == 0 funksiyasi alohida tekshiriladi"],
+   ["Integratsiya testi","API chipta yaratganda baza va fiskal chek adapteri to‘g‘ri chaqiriladi"],
+   ["Tizim testi","yo‘lovchi saytdan chipta oladi, QR-kod keladi, kassada skanerlanadi"],
+   ["Qabul testi","avtovokzal rahbari kelishilgan 12 ta ssenariyni o‘zi o‘tkazadi"],
+   ["Unumdorlik testi","bayram oldidan 1000 ta bir vaqtdagi xaridda javob vaqti o‘lchanadi"],
+   ["Regressiya testi","tarif o‘zgarishidan keyin eski test to‘plami qayta ishga tushiriladi"],
+   ["Xavfsizlik testi","boshqa yo‘lovchining chipta id si bilan so‘rov 403 qaytarishi tekshiriladi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Test loyihalash usullari"><script type="application/json">
+  [{"q":"HEMIS: ball 0–100, o‘tish chegarasi 55. Chegaraviy qiymatlar usuli bo‘yicha minimal to‘plam?","o":["−1, 0, 54, 55, 100, 101","0, 50, 100","55","10, 20, 30, 40"],"a":0,"e":"Har bir chegaraning ikki tomoni: diapazon chetlari va o‘tish chegarasi."},
+   {"q":"3 ta mustaqil ha/yo‘q shartli qoida uchun to‘liq qaror jadvalida nechta ustun?","o":["8","3","6","9"],"a":0,"e":"2³ = 8 kombinatsiya; ba’zilari birlashtirilishi (qisqartirilishi) mumkin."},
+   {"q":"Buyurtma holatlari: yangi → tolandi → yuborildi → yetkazildi. «Yangi»dan «yetkazildi»ga to‘g‘ridan-to‘g‘ri o‘tish testi qaysi usulga kiradi?","o":["Holat o‘tishlari testi (noto‘g‘ri o‘tish)","Ekvivalent sinflar","Unumdorlik","Foydalanish qulayligi"],"a":0,"e":"State transition testing ruxsat etilgan va taqiqlangan o‘tishlarni tekshiradi."},
+   {"q":"Ekvivalent mutant nima?","o":["Kod o‘zgargan, lekin xatti-harakati asl bilan bir xil — hech bir test o‘ldira olmaydi","Barcha testlar o‘ldiradigan mutant","Ikki marta yaratilgan mutant","Kompilyatsiya bo‘lmaydigan mutant"],"a":0,"e":"Mutatsion ball hisoblanganda ekvivalent mutantlar chiqarib tashlanadi."},
+   {"q":"Test qachon «o‘tdi» deb hisoblanadi?","o":["Haqiqiy natija oldindan yozilgan kutilgan natijaga teng bo‘lsa","Dastur xatosiz tugasa","Testchi qoniqsa","Ekranda biror narsa chiqsa"],"a":0,"e":"Orakulsiz test — test emas."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Spetsifikatsiya bo‘yicha narx funksiyasi" data-desc="Yuqoridagi tarif qoidasini amalga oshiring. Kiritish: yosh, masofa (km), talaba (ha/yo‘q). Chiqish: narx (butun so‘m) yoki XATO. Hisob: masofa·400·(100 − chegirma) // 100, keyin kamida 10000 (bepuldan tashqari). Testlar barcha chegaralarni tekshiradi." data-stdin="60\n300\nyo‘q">
+  <script type="text/plain" class="kod">
+def narx(yosh, masofa, talaba):
+    return masofa * 400
+
+yosh = int(input())
+masofa = int(input())
+talaba = input().strip() == "ha"
+print(narx(yosh, masofa, talaba))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30\n300\nyo‘q","out":"120000"},{"in":"6\n300\nyo‘q","out":"0","nom":"chegara 6"},{"in":"7\n300\nyo‘q","out":"60000","nom":"chegara 7"},{"in":"15\n300\nyo‘q","out":"60000","nom":"chegara 15"},{"in":"16\n300\nyo‘q","out":"120000","nom":"chegara 16"},{"in":"59\n300\nyo‘q","out":"120000","nom":"chegara 59"},{"in":"60\n300\nyo‘q","out":"84000","nom":"chegara 60"},{"in":"20\n300\nha","out":"96000","nom":"talaba"},{"in":"65\n300\nha","out":"84000","nom":"talaba + pensioner — 30%"},{"in":"10\n300\nha","out":"60000","nom":"talaba + bola — 50%"},{"in":"30\n20\nyo‘q","out":"10000","nom":"minimal narx"},{"in":"-1\n100\nyo‘q","out":"XATO"},{"in":"30\n0\nyo‘q","out":"XATO","nom":"0 km"},{"in":"121\n50\nyo‘q","out":"XATO"},{"in":"120\n50\nyo‘q","out":"14000","nom":"chegara 120"}]</script>
+  <script type="text/plain" class="yechim">
+def narx(yosh, masofa, talaba):
+    if yosh < 0 or yosh > 120 or masofa <= 0:
+        return "XATO"
+    if yosh <= 6:
+        return 0
+    chegirma = 0
+    if yosh <= 15:
+        chegirma = 50
+    elif yosh >= 60:
+        chegirma = 30
+    if talaba and chegirma < 20:
+        chegirma = 20
+    summa = masofa * 400 * (100 - chegirma) // 100
+    return max(summa, 10000)
+
+yosh = int(input())
+masofa = int(input())
+talaba = input().strip() == "ha"
+print(narx(yosh, masofa, talaba))
+  </script></div>
+
+  <div class="w-py" data-title="4. Testlar yozing: 6 ta mutantni o‘ldiring" data-desc="Kodda asl funksiya va 6 ta mutant bor. Siz faqat testlar ro‘yxatini to‘ldirasiz: (yosh, masofa, talaba). Maqsad — «O‘ldirilgan mutantlar: 6/6». Mutantlar: M1 — 6 yosh chegarasi, M2 — 15, M3 — 60, M4 — chegirmalar qo‘shiladi, M5 — minimal narx yo‘q, M6 — masofa 0 qabul qilinadi. Pastdagi kodni o‘zgartirmang.">
+  <script type="text/plain" class="kod">
+# === SIZNING TESTLARINGIZ: (yosh, masofa_km, talaba) ===
+testlar = [
+    (30, 300, False),
+]
+
+# ---------- pastini o‘zgartirmang ----------
+def asl(yosh, masofa, talaba):
+    if yosh < 0 or yosh > 120 or masofa <= 0:
+        return "XATO"
+    if yosh <= 6:
+        return 0
+    ch = 0
+    if yosh <= 15:
+        ch = 50
+    elif yosh >= 60:
+        ch = 30
+    if talaba and ch < 20:
+        ch = 20
+    return max(masofa * 400 * (100 - ch) // 100, 10000)
+
+def mutant(nomer):
+    def f(yosh, masofa, talaba):
+        if yosh < 0 or yosh > 120 or (masofa < 0 if nomer == 6 else masofa <= 0):
+            return "XATO"
+        if (yosh < 6 if nomer == 1 else yosh <= 6):
+            return 0
+        ch = 0
+        if (yosh < 15 if nomer == 2 else yosh <= 15):
+            ch = 50
+        elif (yosh > 60 if nomer == 3 else yosh >= 60):
+            ch = 30
+        if nomer == 4:
+            if talaba:
+                ch += 20
+        elif talaba and ch < 20:
+            ch = 20
+        s = masofa * 400 * (100 - ch) // 100
+        return s if nomer == 5 else max(s, 10000)
+    return f
+
+tirik = []
+for m in range(1, 7):
+    f = mutant(m)
+    if all(f(*t) == asl(*t) for t in testlar):
+        tirik.append(m)
+print(f"O‘ldirilgan mutantlar: {6 - len(tirik)}/6")
+if tirik:
+    print("Tirik:", ", ".join(f"M{m}" for m in tirik))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"","out":"O‘ldirilgan mutantlar: 6/6","nom":"barcha mutantlar o‘ldirildi"}]</script>
+  <script type="text/plain" class="yechim">
+# === SIZNING TESTLARINGIZ: (yosh, masofa_km, talaba) ===
+testlar = [
+    (30, 300, False),
+    (6, 300, False),
+    (15, 300, False),
+    (60, 300, False),
+    (10, 300, True),
+    (30, 20, False),
+    (30, 0, False),
+]
+
+# ---------- pastini o‘zgartirmang ----------
+def asl(yosh, masofa, talaba):
+    if yosh < 0 or yosh > 120 or masofa <= 0:
+        return "XATO"
+    if yosh <= 6:
+        return 0
+    ch = 0
+    if yosh <= 15:
+        ch = 50
+    elif yosh >= 60:
+        ch = 30
+    if talaba and ch < 20:
+        ch = 20
+    return max(masofa * 400 * (100 - ch) // 100, 10000)
+
+def mutant(nomer):
+    def f(yosh, masofa, talaba):
+        if yosh < 0 or yosh > 120 or (masofa < 0 if nomer == 6 else masofa <= 0):
+            return "XATO"
+        if (yosh < 6 if nomer == 1 else yosh <= 6):
+            return 0
+        ch = 0
+        if (yosh < 15 if nomer == 2 else yosh <= 15):
+            ch = 50
+        elif (yosh > 60 if nomer == 3 else yosh >= 60):
+            ch = 30
+        if nomer == 4:
+            if talaba:
+                ch += 20
+        elif talaba and ch < 20:
+            ch = 20
+        s = masofa * 400 * (100 - ch) // 100
+        return s if nomer == 5 else max(s, 10000)
+    return f
+
+tirik = []
+for m in range(1, 7):
+    f = mutant(m)
+    if all(f(*t) == asl(*t) for t in testlar):
+        tirik.append(m)
+print(f"O‘ldirilgan mutantlar: {6 - len(tirik)}/6")
+if tirik:
+    print("Tirik:", ", ".join(f"M{m}" for m in tirik))
+  </script></div>
+
+  <div class="w-py" data-title="5. Qaror jadvalini kodga aylantiring" data-desc="20.3-jadval bo‘yicha. Kiritish: kim (bemor/klinika), qabulgacha qolgan soat (butun son), to‘lov usuli (karta/naqd). Chiqish: «Qaytariladi: 100% (kartaga)», «Qaytariladi: 50% (kassada)» yoki «Qaytarilmaydi»." data-stdin="bemor\n23\nkarta">
+  <script type="text/plain" class="kod">
+kim = input().strip()
+soat = int(input())
+usul = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"bemor\n48\nkarta","out":"Qaytariladi: 100% (kartaga)","nom":"R2"},{"in":"bemor\n24\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"chegara 24"},{"in":"bemor\n23\nkarta","out":"Qaytariladi: 50% (kartaga)","nom":"R3, chegara 23"},{"in":"bemor\n2\nnaqd","out":"Qaytariladi: 50% (kassada)","nom":"R4, chegara 2"},{"in":"bemor\n1\nkarta","out":"Qaytarilmaydi","nom":"R5"},{"in":"klinika\n0\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"R1"}]</script>
+  <script type="text/plain" class="yechim">
+kim = input().strip()
+soat = int(input())
+usul = input().strip()
+if kim == "klinika" or soat >= 24:
+    foiz = 100
+elif soat >= 2:
+    foiz = 50
+else:
+    foiz = 0
+if foiz == 0:
+    print("Qaytarilmaydi")
+else:
+    joy = "kartaga" if usul == "karta" else "kassada"
+    print(f"Qaytariladi: {foiz}% ({joy})")
+  </script></div>
+
+  <div class="w-py" data-title="6. Sifat ko‘rsatkichlari" data-desc="Kiritish: chiqarishdan oldin topilgan nuqsonlar, chiqarishdan keyin (foydalanuvchilar) topgan nuqsonlar, kod hajmi (KLOC, kasr), jami testlar, o‘tgan testlar. Chiqish: «Nuqson zichligi: X / KLOC» (2 xona), «DRE: Y%» (1 xona), «O‘tish darajasi: Z%» (1 xona)." data-stdin="45\n5\n12.5\n400\n372">
+  <script type="text/plain" class="kod">
+oldin = int(input())
+keyin = int(input())
+kloc = float(input())
+jami = int(input())
+otdi = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"45\n5\n12.5\n400\n372","out":"Nuqson zichligi: 4.00 / KLOC\nDRE: 90.0%\nO‘tish darajasi: 93.0%"},{"in":"18\n6\n4\n120\n120","out":"Nuqson zichligi: 6.00 / KLOC\nDRE: 75.0%\nO‘tish darajasi: 100.0%"},{"in":"9\n1\n2.5\n60\n45","out":"Nuqson zichligi: 4.00 / KLOC\nDRE: 90.0%\nO‘tish darajasi: 75.0%"}]</script>
+  <script type="text/plain" class="yechim">
+oldin = int(input())
+keyin = int(input())
+kloc = float(input())
+jami = int(input())
+otdi = int(input())
+print(f"Nuqson zichligi: {(oldin + keyin) / kloc:.2f} / KLOC")
+print(f"DRE: {100 * oldin / (oldin + keyin):.1f}%")
+print(f"O‘tish darajasi: {100 * otdi / jami:.1f}%")
+  </script></div>
+
+  <div class="w-match" data-title="7. Xato: jiddiylik va ustuvorlik"><script type="application/json">
+  [["To‘lovdan keyin pul yechiladi, chipta yaratilmaydi (har 10-xaridda)","Jiddiylik: kritik · Ustuvorlik: shoshilinch"],
+   ["Bosh sahifada «Chpita» imlo xatosi","Jiddiylik: past · Ustuvorlik: yuqori"],
+   ["Yillik arxiv eksporti 1 GB dan katta faylda yiqiladi (yilda bir marta)","Jiddiylik: yuqori · Ustuvorlik: o‘rta"],
+   ["Tungi rejimda bitta ikonka sal xira","Jiddiylik: past · Ustuvorlik: past"],
+   ["Boshqa yo‘lovchi chiptasini id bo‘yicha ochish mumkin","Jiddiylik: kritik (xavfsizlik) · Ustuvorlik: shoshilinch"]]
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Testlash» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="1">Test strategiyasi: darajalar, turlar, muhit, kirish/chiqish mezonlari</li>
+    <li data-pts="2">Asosiy biznes-qoida uchun ekvivalent sinflar va chegaralar jadvali</li>
+    <li data-pts="1">Kamida bitta qaror jadvali va holat o‘tishlari diagrammasi asosidagi testlar</li>
+    <li data-pts="2">Kamida 15 ta test-keys (ID, talab ID si, qadamlar, kutilgan natija)</li>
+    <li data-pts="1">Kamida 2 ta to‘liq xato hisoboti (jiddiylik va ustuvorlik bilan)</li>
+    <li data-pts="1">Sifat ko‘rsatkichlari va maqsadli qiymatlari (o‘tish darajasi, DRE, p95 javob vaqti)</li>
+    <li data-pts="1">Talab → test-keys kuzatuvchanlik matritsasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat «baxtli yo‘l» testlari</td><td>noto‘g‘ri kiritish va chegaralar sinalmaydi</td><td>har bir sinf, chegara va noto‘g‘ri sinf</td></tr>
+    <tr><td>Kutilgan natija dasturdan ko‘chirilgan</td><td>xato «kutilgan» deb muhrlanadi</td><td>natija spetsifikatsiyadan qo‘lda</td></tr>
+    <tr><td>Noaniq xato hisoboti («ishlamayapti»)</td><td>dasturchi takrorlay olmaydi, vaqt yo‘qoladi</td><td>qadamlar, muhit, kutilgan va haqiqiy natija</td></tr>
+    <tr><td>Jiddiylik = ustuvorlik deb hisoblash</td><td>noto‘g‘ri tuzatish navbati</td><td>ikkalasini alohida baholash</td></tr>
+    <tr><td>Testlar bir-biriga bog‘liq (tartibga qarab o‘tadi)</td><td>beqaror (flaky) natijalar</td><td>har test o‘z ma’lumotini tayyorlaydi va tozalaydi</td></tr>
+    <tr><td>Qamrov 100% = sifat 100% deb o‘ylash</td><td>kuchsiz tekshiruvlar sezilmaydi</td><td>mutatsion ball, chegaralar, qaror jadvallari</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt: bo‘sh vaqtlar funksiyasi" data-desc="Klinika: shifokor 09:00 dan 12:00 gacha ishlaydi, har qabul 30 daqiqa (09:00 … 11:30 — 6 ta slot). Birinchi qatorda band vaqtlar (bo‘sh joy bilan, bo‘sh bo‘lishi mumkin). Bo‘sh vaqtlarni bitta qatorda bo‘sh joy bilan chiqaring; hammasi band bo‘lsa — «Bo‘sh vaqt yo‘q». Kodda 3 ta xato bor — testlar ularni ushlaydi." data-stdin="09:30 11:00">
+  <script type="text/plain" class="kod">
+band = input().split()
+slotlar = []
+for daqiqa in range(9 * 60, 12 * 60 - 30, 30):
+    slotlar.append(f"{daqiqa // 60}:{daqiqa % 60:02d}")
+bosh = [s for s in slotlar if s not in band]
+print(" ".join(bosh))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"09:30 11:00","out":"09:00 10:00 10:30 11:30","nom":"oddiy holat"},{"in":"","out":"09:00 09:30 10:00 10:30 11:00 11:30","nom":"hech kim yozilmagan (11:30 ham bor!)"},{"in":"09:00 09:30 10:00 10:30 11:00 11:30","out":"Bo‘sh vaqt yo‘q","nom":"hammasi band"}]</script>
+  <script type="text/plain" class="yechim">
+band = input().split()
+slotlar = []
+for daqiqa in range(9 * 60, 12 * 60, 30):
+    slotlar.append(f"{daqiqa // 60:02d}:{daqiqa % 60:02d}")
+bosh = [s for s in slotlar if s not in band]
+print(" ".join(bosh) if bosh else "Bo‘sh vaqt yo‘q")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: test natijalari tahlilchisi</h3>
+    <p>CI tizimi tungi regressiya natijalarini jurnalga yozdi: n va n qator <code>test_id modul natija ms</code> (natija — pass yoki fail; bitta test bir necha marta ishga tushgan bo‘lishi mumkin). Hisobot chiqaring: <span class="xp">+80 XP</span></p>
+    <ol>
+      <li><code>O‘tish darajasi: X%</code> — barcha yozuvlar bo‘yicha, 1 xona;</li>
+      <li><code>Beqaror testlar: t2, t7</code> — ham pass, ham fail bo‘lgan testlar (alifbo bo‘yicha) yoki <code>yo‘q</code>;</li>
+      <li>yiqilishlari bor har bir modul: <code>modul: k ta yiqilish</code> — k kamayish tartibida, teng bo‘lsa nomi bo‘yicha;</li>
+      <li><code>Eng sekin: test_id (ms ms)</code> — eng katta ms, teng bo‘lsa birinchi uchragani.</li>
+    </ol>
+    <div class="w-py" data-title="Test natijalari tahlilchisi" data-rows="16" data-stdin="8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400">
+    <script type="text/plain" class="kod">
+n = int(input())
+yozuvlar = []
+for _ in range(n):
+    tid, modul, natija, ms = input().split()
+    yozuvlar.append((tid, modul, natija, int(ms)))
+# hisobotni chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400","out":"O‘tish darajasi: 50.0%\nBeqaror testlar: t2\nkatalog: 2 ta yiqilish\nbuyurtma: 1 ta yiqilish\ntolov: 1 ta yiqilish\nEng sekin: t5 (2400 ms)","nom":"marketpleys regressiyasi"},{"in":"3\na x pass 10\nb y pass 30\nc x pass 20","out":"O‘tish darajasi: 100.0%\nBeqaror testlar: yo‘q\nEng sekin: b (30 ms)","nom":"hammasi yashil"},{"in":"5\nq1 qabul fail 50\nq1 qabul fail 55\nq2 navbat fail 70\nq2 navbat pass 65\nq3 sms fail 900","out":"O‘tish darajasi: 20.0%\nBeqaror testlar: q2\nqabul: 2 ta yiqilish\nnavbat: 1 ta yiqilish\nsms: 1 ta yiqilish\nEng sekin: q3 (900 ms)","nom":"doim yiqiladigan ≠ beqaror"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+yozuvlar = []
+for _ in range(n):
+    tid, modul, natija, ms = input().split()
+    yozuvlar.append((tid, modul, natija, int(ms)))
+otdi = sum(1 for y in yozuvlar if y[2] == "pass")
+print(f"O‘tish darajasi: {100 * otdi / n:.1f}%")
+natijalar = {}
+for tid, modul, natija, ms in yozuvlar:
+    natijalar.setdefault(tid, set()).add(natija)
+beqaror = sorted(t for t, s in natijalar.items() if len(s) == 2)
+print("Beqaror testlar: " + (", ".join(beqaror) if beqaror else "yo‘q"))
+yiqilish = {}
+for tid, modul, natija, ms in yozuvlar:
+    if natija == "fail":
+        yiqilish[modul] = yiqilish.get(modul, 0) + 1
+for modul, k in sorted(yiqilish.items(), key=lambda x: (-x[1], x[0])):
+    print(f"{modul}: {k} ta yiqilish")
+eng = yozuvlar[0]
+for y in yozuvlar:
+    if y[3] > eng[3]:
+        eng = y
+print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Yosh 7–15 — 50% chegirma» qoidasi uchun chegaraviy qiymatlar?","o":["6, 7, 15, 16","7, 15","10","0, 100"],"a":0,"e":"Har ikki chegaraning ikki tomoni."},
+   {"q":"Mutant qachon «o‘ldirilgan» hisoblanadi?","o":["Kamida bitta testda natijasi asl dasturdan farq qilsa","Kompilyatsiya bo‘lsa","Barcha testlar o‘tsa","Kod qatorlari soni o‘zgarsa"],"a":0,"e":"Testlar xatoni sezdi — demak ular yetarlicha kuchli."},
+   {"q":"Chiqarishdan oldin 40, keyin 10 nuqson topildi. DRE = ?","o":["80%","20%","25%","40%"],"a":0,"e":"40 / (40 + 10) = 0,8."},
+   {"q":"Qabul testlari qaysi hujjat asosida yoziladi?","o":["Talablar spetsifikatsiyasi va qabul mezonlari","Manba kodi","Baza sxemasi","Server jurnallari"],"a":0,"e":"V-modelda qabul testlari talablar bosqichiga mos."},
+   {"q":"Xato hisobotining eng muhim qismi qaysi?","o":["Takrorlash qadamlari, kutilgan va haqiqiy natija","Testchining fikri","Xatoning rangi","Dasturchining ismi"],"a":0,"e":"Takrorlab bo‘lmaydigan xato tuzatilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Test darajalarini sanang va V-model bilan bog‘lang.</summary><p>Modul — modul loyihasi; integratsiya — arxitektura; tizim — tizim talablari; qabul — biznes talablari va qabul mezonlari.</p></details>
+    <details class="qa"><summary>Ekvivalent sinflar va chegaraviy qiymatlar usullari qanday birga ishlatiladi?</summary><p>Avval kirish sohasi sinflarga bo‘linadi (har biridan vakil), keyin har sinf chegarasi va uning qo‘shnilari qo‘shiladi. Natija — kichik, lekin kuchli to‘plam.</p></details>
+    <details class="qa"><summary>Qaror jadvali qachon foydali?</summary><p>Natija bir nechta shartlar kombinatsiyasiga bog‘liq bo‘lganda: har bir ustun — test-keys; tuzish jarayonida talablardagi bo‘shliqlar ham topiladi.</p></details>
+    <details class="qa"><summary>Test orakuli nima va nega u dastur bo‘lmasligi kerak?</summary><p>Kutilgan natija manbai. Dasturdan olinsa, mavjud xato «to‘g‘ri» deb qabul qilinadi; orakul — spetsifikatsiya.</p></details>
+    <details class="qa"><summary>Jiddiylik va ustuvorlik farqini misol bilan tushuntiring.</summary><p>Logotipdagi imlo xatosi: past jiddiylik, yuqori ustuvorlik. Yilda bir marta ishlatiladigan eksportning yiqilishi: yuqori jiddiylik, o‘rta ustuvorlik.</p></details>
+    <details class="qa"><summary>Mutatsion testlash nimani o‘lchaydi?</summary><p>Test to‘plamining xatolarni aniqlash qobiliyatini: kodga kiritilgan sun’iy xatolarning qancha qismi testlar tomonidan aniqlanadi (ekvivalent mutantlar bundan mustasno).</p></details>
+    <details class="qa"><summary>DRE va nuqson zichligi qanday hisoblanadi?</summary><p>DRE = chiqarishdan oldin topilgan / (oldin + keyin) · 100%. Nuqson zichligi = jami nuqsonlar / KLOC.</p></details>
+    <details class="qa"><summary>Beqaror (flaky) test nima va u nega xavfli?</summary><p>Kod o‘zgarmasa ham goh o‘tadigan, goh yiqiladigan test. Jamoa qizil natijalarga ishonmay qo‘yadi va haqiqiy xatolarni o‘tkazib yuboradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarida xavfsizlik, testlash va tizim sifatini baholash usullarini tahlil qilish»</b> (12 soat). Bu amaliyotda uning ikkinchi qismini — <b>testlash va sifatni baholash</b>ni bajarasiz (xavfsizlik — 19-amaliyotda). Variantingizdagi biznes-qoida uchun: ekvivalent sinflar va chegaralar, qaror jadvali, kamida 15 ta test-keys, ularni amalga oshiruvchi avtomatik testlar (Python), 2 ta xato hisoboti va sifat ko‘rsatkichlari hisobotini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: chiptani qaytarish — jarima jo‘nashgacha qolgan vaqtga qarab (24 s, 6 s, 1 s chegaralari).",
+   "Poliklinika: bo‘sh vaqtlarni hisoblash — ish jadvali, tanaffus, band slotlar, dam olish kunlari.",
+   "Marketpleys: yetkazish narxi — summa, og‘irlik, viloyat va promokod kombinatsiyalari.",
+   "HEMIS: yakuniy baho — joriy, oraliq va yakuniy nazorat ballari, 55/71/86 chegaralari, qayta topshirish.",
+   "Kutubxona: jarima — kechikkan kunlar, kitob turi, takroriy kechikish.",
+   "Mehmonxona: bron narxi — mavsum, kunlar soni, bolalar, erta bron chegirmasi.",
+   "Ovqat yetkazish: yetkazish vaqti va narxi — masofa, ob-havo, tun tarifi.",
+   "Avtomaktab: imtihonga ruxsat — nazariya bali, amaliy soatlar, to‘lov qarzdorligi.",
+   "Dorixona: retseptli dorini sotish — retsept muddati, miqdor, yosh cheklovi.",
+   "Fitnes-klub: abonementni muzlatish — qolgan kunlar, muzlatishlar soni, abonement turi.",
+   "Transport kartasi: yo‘l haqi — o‘tkazma (transfer) vaqti, imtiyozli toifa, kunlik limit.",
+   "Konferensiya: ishtirok to‘lovi — erta ro‘yxat, talaba, ma’ruzachi, guruh chegirmasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ekvivalent sinflar, chegaralar va qaror jadvali to‘liq</td><td>1</td></tr>
+    <tr><td>Kamida 15 test-keys talab ID si bilan; avtomatik testlar ishlaydi</td><td>2</td></tr>
+    <tr><td>Xato hisobotlari standart shaklda, jiddiylik va ustuvorlik asoslangan</td><td>1</td></tr>
+    <tr><td>Sifat ko‘rsatkichlari (o‘tish darajasi, DRE yoki mutatsion ball) va xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Xato qidiring</b>Test «ishlaydimi?» emas, «qayerda sinadi?» savoliga javob beradi.</div>
+    <div><b>V-model</b>Har loyiha bosqichi o‘z test darajasini tug‘diradi; qabul testlari talablar bilan birga yoziladi.</div>
+    <div><b>Sinf + chegara</b>Har sinfdan vakil, har chegaraning ikki tomoni — kichik, kuchli to‘plam.</div>
+    <div><b>Qaror jadvali</b>Kombinatsiyalarni to‘liq qamraydi va talablardagi bo‘shliqlarni ochadi.</div>
+    <div><b>Orakul — spetsifikatsiya</b>Kutilgan natija talabdan, dasturdan emas.</div>
+    <div><b>Yaxshi hisobot</b>Qadamlar, muhit, kutilgan/haqiqiy; jiddiylik ≠ ustuvorlik.</div>
+    <div><b>O‘lchang</b>Mutatsion ball — testlar kuchi; DRE va nuqson zichligi — jarayon sifati.</div>
+  </div>
+</section>

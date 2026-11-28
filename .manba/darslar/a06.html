@@ -1,0 +1,433 @@
+<!--meta
+{
+  "lead": "«Tizim baholarni ko‘rsatsin» — bu talab emas, istak. Dasturchi uni o‘ziga yoqqancha tushunadi, testchi esa tekshira olmaydi. Bugun funksional talablarni <b>EARS shablonlari</b> bilan aniq yozishni, foydalanuvchi hikoyalari va <b>Berilgan–Qachon–Unda</b> qabul mezonlarini tuzishni, use case matnli spetsifikatsiyasini yozishni va CRUD matritsasi bilan unutilgan funksiyalarni topishni o‘rganasiz.",
+  "goals": [
+    "funksional talabni bir ma’noli, tekshiriladigan va yagona ID bilan yoza olasiz",
+    "EARS ning besh shablonini (doimiy, hodisaga, holatga, istalmagan holatga, ixtiyoriy) qo‘llay olasiz",
+    "foydalanuvchi hikoyasini «Men … sifatida … istayman, toki …» shaklida yozib, unga Berilgan–Qachon–Unda qabul mezonlarini qo‘sha olasiz",
+    "use case ning asosiy va muqobil oqimlarini matnli spetsifikatsiya ko‘rinishida tuza olasiz",
+    "CRUD matritsasi va kuzatuvchanlik matritsasi yordamida talablar to‘liqligini tekshira olasiz",
+    "talab sifatini avtomatik tekshiruvchi oddiy dasturlar yoza olasiz"
+  ],
+  "z": "Har talab — bitta test",
+  "pyto": "Yaxshi funksional talabning oddiy testi bor: <b>uni o‘qib, testchi test ssenariysi yoza oladimi?</b> Agar «qanday tekshiraman?» degan savol tug‘ilsa — talab hali tayyor emas. Bugungi har bir shablon aynan shu savolga javob beradi."
+}
+-->
+<div class="hook"><b class="q">Nega bitta talab ikki xil dasturga aylandi?</b><p>Talablar hujjatida shunday yozilgan edi: «Tizim talabaga baholarini ko‘rsatishi kerak». Veb-dasturchi barcha semestrlar bo‘yicha jadval qildi. Mobil dasturchi esa faqat joriy semestrni, oxirgi bahodan boshlab. Testchi ikkalasini ham «to‘g‘ri» deb belgiladi — chunki talab ikkalasiga ham mos. Bir oydan keyin dekanat so‘radi: «Qayta topshirilgan fan qaysi bahosi bilan ko‘rinadi?» Talabda bu haqda bir so‘z ham yo‘q edi. Muammo dasturchilarda emas — <b>talab matnida</b>. Bugun shunday matnlarni qanday yozmaslikni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Funksional talab (FR)","d":"Tizim muayyan kirish yoki hodisaga javoban <b>nima qilishi</b> kerakligini belgilovchi bayonot: «Tizim … shart»."},
+   {"t":"EARS","d":"Easy Approach to Requirements Syntax — talablarni beshta sodda sintaktik shablon bilan yozish usuli (A. Mavin va hammualliflar, 2009)."},
+   {"t":"Foydalanuvchi hikoyasi (user story)","d":"Agile uslubidagi talab: «Men &lt;rol&gt; sifatida &lt;maqsad&gt;ni istayman, toki &lt;foyda&gt;»."},
+   {"t":"Qabul mezoni (acceptance criteria)","d":"Hikoya bajarilganini tekshiruvchi shartlar. Ko‘pincha Berilgan (Given) – Qachon (When) – Unda (Then) shaklida."},
+   {"t":"Use case spetsifikatsiyasi","d":"Aktyor va tizimning maqsadga erishish uchun o‘zaro harakatlari matni: oldingi shart, asosiy oqim, muqobil oqimlar, keyingi shart."},
+   {"t":"INVEST","d":"Yaxshi hikoya mezonlari: Independent (mustaqil), Negotiable (muhokama qilinadigan), Valuable (qimmatli), Estimable (baholanadigan), Small (kichik), Testable (tekshiriladigan)."},
+   {"t":"Tekshiriladiganlik (verifiability)","d":"Talab bajarilganini obyektiv test, ko‘rik yoki o‘lchov bilan aniqlash mumkinligi."},
+   {"t":"Atomarlik","d":"Bitta talab — bitta xatti-harakat. «va» bilan bog‘langan ikki funksiya ikki talabga ajratiladi."},
+   {"t":"CRUD matritsasi","d":"Obyektlar × amallar (Create, Read, Update, Delete) jadvali. Bo‘sh kataklar unutilgan funksiyalarni ko‘rsatadi."},
+   {"t":"Kuzatuvchanlik matritsasi (RTM)","d":"Talablarni manba, dizayn elementlari va test holatlari bilan bog‘lovchi jadval."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">6.1-jadval. EARS shablonlari (o‘zbekcha moslashtirilgan)</div>
+  <table><thead><tr><th>Shablon</th><th>Tuzilishi</th><th>Misol (universitet AT)</th></tr></thead><tbody>
+    <tr><td><b>Doimiy</b> (ubiquitous)</td><td>Tizim &lt;javob&gt; shart.</td><td>Tizim har bir bahoni kiritgan o‘qituvchi va vaqtini saqlashi shart.</td></tr>
+    <tr><td><b>Hodisaga</b> (event-driven)</td><td>Qachon &lt;hodisa&gt;, tizim &lt;javob&gt; shart.</td><td>Qachon o‘qituvchi qaydnomani yopsa, tizim undagi baholarni tahrirlashni bloklashi shart.</td></tr>
+    <tr><td><b>Holatga</b> (state-driven)</td><td>&lt;holat&gt; davomida tizim &lt;javob&gt; shart.</td><td>Imtihon sessiyasi davomida tizim qarzdor talabaga qayta topshirish arizasi tugmasini ko‘rsatishi shart.</td></tr>
+    <tr><td><b>Istalmagan holat</b> (unwanted)</td><td>Agar &lt;istalmagan holat&gt;, unda tizim &lt;javob&gt; shart.</td><td>Agar kiritilgan ball 0–100 oralig‘idan tashqarida bo‘lsa, unda tizim uni saqlamasdan xato xabarini ko‘rsatishi shart.</td></tr>
+    <tr><td><b>Ixtiyoriy</b> (optional)</td><td>&lt;xususiyat&gt; mavjud bo‘lsa, tizim &lt;javob&gt; shart.</td><td>Talabaning Telegram akkaunti ulangan bo‘lsa, tizim yangi baho haqida botga xabar yuborishi shart.</td></tr>
+  </tbody></table></div>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. Yaxshi talab xususiyatlari (ISO/IEC/IEEE 29148 asosida)</div>
+  <table><thead><tr><th>Xususiyat</th><th>Savol</th><th>Buzilish misoli</th></tr></thead><tbody>
+    <tr><td>Zarur</td><td>Olib tashlansa, biror narsa yo‘qotiladimi?</td><td>«Tizim fon rangini mavsumga qarab o‘zgartirsin»</td></tr>
+    <tr><td>Bir ma’noli</td><td>Ikki kishi bir xil tushunadimi?</td><td>«Baholar <i>qulay</i> ko‘rinishda chiqsin»</td></tr>
+    <tr><td>Tekshiriladigan</td><td>Qanday test bilan tekshiraman?</td><td>«Tizim <i>tez</i> ishlasin»</td></tr>
+    <tr><td>Atomar (yagona)</td><td>Bitta xatti-harakatmi?</td><td>«Baho qo‘yadi <i>va</i> SMS yuboradi <i>va</i> hisobot tuzadi»</td></tr>
+    <tr><td>Izchil</td><td>Boshqa talabga zid emasmi?</td><td>FR-04: «baho o‘zgartirilmaydi», FR-09: «dekan bahoni o‘zgartira oladi»</td></tr>
+    <tr><td>Amalga oshiriladigan</td><td>Byudjet va texnologiya imkon beradimi?</td><td>«Tizim hech qachon ishdan chiqmasin»</td></tr>
+    <tr><td>Kuzatiladigan</td><td>Manbasi va ID si bormi?</td><td>ID siz, kim aytgani noma’lum talab</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Tizim talabaga baholarini ko‘rsatishi kerak» — to‘liq tayyor funksional talab.","a":false,"e":"Qaysi baholar, qaysi davr, qaysi tartibda, qayta topshirishda qaysi baho? Tekshirib bo‘lmaydi."},
+   {"s":"«Agar … unda …» shabloni istalmagan holatlarni yozish uchun ishlatiladi.","a":true,"e":"EARS dagi «unwanted behaviour» shabloni."},
+   {"s":"Bir talabda «va» bilan uch funksiyani yozish hujjatni qisqartiradi va yaxshi amaliyot.","a":false,"e":"Atomarlik buziladi: bitta funksiya bajarilib, ikkinchisi bajarilmasa, talab «bajarildimi?» — noaniq."},
+   {"s":"Foydalanuvchi hikoyasi qabul mezonlarisiz to‘liq emas.","a":true,"e":"Mezonlar hikoyani tekshiriladigan qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Funksional talablar" data-sub="6-amaliy">
+  <h2>Funksional talablarni shakllantirish</h2>
+  <p class="lead-p">Ikki running case: universitet AT ning «Baholar» moduli va marketpleysning «Qaytarish» funksiyasi. Avval EARS bilan FR yozamiz, keyin hikoya + qabul mezonlari, use case matni va oxirida to‘liqlik tekshiruvi.</p>
+
+  <h3>Namunaviy topshiriq 1. Foydalanuvchi talabidan funksional talablarga</h3>
+  <p><b>Boshlang‘ich:</b> «O‘qituvchi talabalarning joriy baholarini qo‘yadi» (foydalanuvchi talabi).</p>
+  <ol class="steps">
+    <li><div class="st-title">Asosiy xatti-harakatni ajrating</div><p><b>FR-01</b> (hodisaga): Qachon o‘qituvchi guruh jurnalida talaba katagiga ball kiritib saqlasa, tizim ballni talaba, fan, mashg‘ulot sanasi va o‘qituvchi bilan birga saqlashi shart.</p></li>
+    <li><div class="st-title">Chegaralar va xatolarni yozing</div><p><b>FR-02</b> (istalmagan): Agar ball 0–100 oralig‘ida bo‘lmasa, unda tizim uni saqlamasdan «Ball 0 dan 100 gacha bo‘lishi kerak» xabarini ko‘rsatishi shart.</p></li>
+    <li><div class="st-title">Holatlarni hisobga oling</div><p><b>FR-03</b> (holatga): Qaydnoma yopilgan holatda tizim o‘qituvchiga ballni o‘zgartirish imkonini bermasligi shart. <b>FR-04</b> (hodisaga): Qachon dekan qaydnomani qayta ochsa, tizim ochgan shaxs va sababni jurnalga yozishi shart.</p></li>
+    <li><div class="st-title">Ixtiyoriy imkoniyat</div><p><b>FR-05</b> (ixtiyoriy): Talabaning Telegram akkaunti ulangan bo‘lsa, tizim yangi ball saqlangach 5 daqiqa ichida botga xabar yuborishi shart.</p></li>
+    <li><div class="st-title">O‘zingizni testchi o‘rniga qo‘ying</div><p>Har bir FR uchun bitta test ssenariysi yozing. Masalan, FR-02: «ball = 101 kiritiladi → saqlanmaydi, xabar chiqadi; ball = 100 → saqlanadi». Yozib bo‘lmasa — talabni qayta yozing.</p></li>
+  </ol>
+
+  <h3>EARS konstruktori va talab linteri</h3>
+  <p>Chapda shablon tanlab, maydonlarni to‘ldiring — tayyor talab hosil bo‘ladi. O‘ngda o‘zingiz yozgan talabni sifat linteri tekshiradi: noaniq so‘zlar, atomarlik, majburiylik so‘zi, o‘lchovsiz vaqt va boshqalar.</p>
+  <div class="card" id="a06-ears">
+    <style>
+      #a06-ears .a06-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:760px){#a06-ears .a06-g{grid-template-columns:1fr}}
+      #a06-ears label{display:block;font:600 .78rem var(--f-mono);color:var(--accent);margin:8px 0 3px}
+      #a06-ears select,#a06-ears input,#a06-ears textarea{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.9rem}
+      #a06-ears textarea{min-height:110px;resize:vertical}
+      #a06-ears .a06-out{margin-top:10px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(253,230,138,.6);background:rgba(253,230,138,.06);font-size:.93rem;min-height:44px}
+      #a06-ears .a06-lint{margin-top:8px;font-size:.88rem}
+      #a06-ears .a06-lint div{padding:4px 0}
+      #a06-ears .a06-sc{font:700 1.4rem var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-qalam: EARS konstruktori + linter</h4>
+    <div class="a06-g">
+      <div>
+        <label>Shablon</label>
+        <select class="a06-p"><option value="0">Doimiy</option><option value="1" selected>Hodisaga (Qachon …)</option><option value="2">Holatga (… davomida)</option><option value="3">Istalmagan holat (Agar … unda)</option><option value="4">Ixtiyoriy (… mavjud bo‘lsa)</option></select>
+        <label class="a06-cl">Hodisa / holat / shart</label>
+        <input class="a06-c" value="xaridor «Qaytarish» arizasini yuborsa">
+        <label>Tizim nima qilishi shart</label>
+        <input class="a06-r" value="sotuvchiga 1 daqiqa ichida bildirishnoma yuborishi">
+        <div class="a06-out"></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm a06-copy" type="button">Linterga o‘tkazish →</button></div>
+      </div>
+      <div>
+        <label>Talab matni (o‘zingiz yozing yoki o‘tkazing)</label>
+        <textarea class="a06-t">Tizim tez ishlashi va foydalanuvchiga qulay bo‘lishi kerak va hokazo.</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn sm primary a06-run" type="button">Tekshirish</button><span class="a06-sc"></span></div>
+        <div class="a06-lint"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-ears'); if(!w) return;
+    var p=w.querySelector('.a06-p'), c=w.querySelector('.a06-c'), r=w.querySelector('.a06-r'), out=w.querySelector('.a06-out'), cl=w.querySelector('.a06-cl'), t=w.querySelector('.a06-t'), lint=w.querySelector('.a06-lint'), sc=w.querySelector('.a06-sc');
+    var LBL=['(bu shablonda shart yo‘q)','Qachon … (hodisa)','… davomida (holat)','Agar … (istalmagan holat)','… mavjud bo‘lsa (xususiyat)'];
+    function gen(){ var k=+p.value, cv=c.value.trim(), rv=r.value.trim(); cl.textContent=LBL[k]; c.disabled=(k===0);
+      var s= k===0 ? 'Tizim '+rv+' shart.' : k===1 ? 'Qachon '+cv+', tizim '+rv+' shart.' : k===2 ? cv+' davomida tizim '+rv+' shart.' : k===3 ? 'Agar '+cv+', unda tizim '+rv+' shart.' : cv+' mavjud bo‘lsa, tizim '+rv+' shart.';
+      s=s.charAt(0).toUpperCase()+s.slice(1); out.textContent=s; return s; }
+    [p,c,r].forEach(function(x){ x.addEventListener('input',gen); x.addEventListener('change',gen); });
+    w.querySelector('.a06-copy').onclick=function(){ t.value=gen(); run(); };
+    var NOANIQ=['tez','qulay','oson','yaxshi','ko‘p','kam','zamonaviy','chiroyli','optimal','tushunarli','moslashuvchan','samarali','foydalanuvchiga do‘stona','imkon qadar','zarur bo‘lsa','odatda'];
+    function run(){ var s=t.value.trim(), lo=s.toLowerCase(), rs=[], ball=100;
+      function add(ok,txt,j){ rs.push('<div>'+(ok?'✓ ':'✗ ')+txt+'</div>'); if(!ok) ball-=j; }
+      var found=NOANIQ.filter(function(x){ return new RegExp('(^|[^a-z‘’])'+x.replace(/ /g,'\\s+')+'($|[^a-z‘’])').test(lo); });
+      add(!found.length, found.length?'Noaniq so‘zlar: «'+found.join('», «')+'» — ularni o‘lchanadigan qiymat bilan almashtiring.':'Noaniq so‘zlar yo‘q.',15*Math.min(found.length,3));
+      var vaCount=(lo.match(/(^|\s)va(\s|$)/g)||[]).length;
+      add(vaCount<2, vaCount>=2?'«va» '+vaCount+' marta — talab atomar emas, bo‘lib chiqing.':'Atomarlik: «va» ko‘p emas.',15);
+      add(/(shart|kerak|majbur)/.test(lo),'Majburiylik so‘zi ('+(/(shart|kerak|majbur)/.test(lo)?'bor':'yo‘q — «shart» yoki «kerak» qo‘shing')+').',10);
+      add(/(^|\s)tizim/.test(lo),'Subyekt «tizim» '+(/(^|\s)tizim/.test(lo)?'ko‘rsatilgan.':'ko‘rsatilmagan — kim bajaradi?'),10);
+      add(!/(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo), /(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo)?'Ochiq ro‘yxat («va hokazo», «kabi», «…») — to‘liq sanab chiqing.':'Ochiq ro‘yxat yo‘q.',15);
+      var vaqtSoz=/(darhol|tezda|vaqtida|kechikmasdan|tez)/.test(lo), raqam=/\d/.test(lo);
+      add(!(vaqtSoz&&!raqam), (vaqtSoz&&!raqam)?'Vaqt so‘zi bor, lekin raqam yo‘q — «5 soniya ichida» kabi o‘lchov qo‘ying.':'Vaqt ifodalari o‘lchovli yoki yo‘q.',10);
+      var soz=s.split(/\s+/).filter(Boolean).length;
+      add(soz>=6&&soz<=40, soz<6?'Juda qisqa ('+soz+' so‘z) — kontekst yetishmaydi.':soz>40?'Juda uzun ('+soz+' so‘z) — bo‘lib yozing.':'Uzunlik me’yorda ('+soz+' so‘z).',10);
+      add(!/(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo), /(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo)?'Istak shakli («bo‘lsin») — «tizim … shart» shakliga o‘tkazing.':'Istak shakli ishlatilmagan.',5);
+      ball=Math.max(0,ball); sc.textContent=ball+' / 100'; lint.innerHTML=rs.join('')+(ball>=85?'<div style="color:var(--ok);margin-top:6px"><b>Talab sifatli.</b> Endi unga test ssenariysi yozing.</div>':'');
+    }
+    w.querySelector('.a06-run').onclick=run;
+    gen(); run();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Foydalanuvchi hikoyasi va qabul mezonlari</h3>
+  <p><b>Kontekst:</b> marketpleysda xaridor sifatsiz mahsulotni qaytarmoqchi.</p>
+  <div class="callout def"><span class="ct">Hikoya</span><p><b>US-07.</b> Men <b>xaridor</b> sifatida <b>yetkazilgan buyurtmani 10 kun ichida ilova orqali qaytarishni</b> istayman, toki <b>topshirish punktiga borib navbatda turmay, pulimni qaytarib olay</b>.</p></div>
+  <div class="table-wrap"><div class="cap">6.3-jadval. US-07 uchun qabul mezonlari (Berilgan – Qachon – Unda)</div>
+  <table><thead><tr><th>№</th><th>Berilgan</th><th>Qachon</th><th>Unda</th></tr></thead><tbody>
+    <tr><td>1</td><td>buyurtma 3 kun oldin «yetkazildi» holatiga o‘tgan</td><td>xaridor «Qaytarish»ni bosib, sabab va rasm yuklasa</td><td>ariza «ko‘rib chiqilmoqda» holatida yaratiladi va sotuvchiga bildirishnoma ketadi</td></tr>
+    <tr><td>2</td><td>buyurtma 11 kun oldin yetkazilgan</td><td>xaridor buyurtmani ochsa</td><td>«Qaytarish» tugmasi ko‘rinmaydi, «Qaytarish muddati tugagan» yozuvi chiqadi</td></tr>
+    <tr><td>3</td><td>ariza «tasdiqlandi» holatida</td><td>mahsulot punktda qabul qilinsa</td><td>to‘lov usuliga pul qaytarish so‘rovi yaratiladi va xaridorga xabar yuboriladi</td></tr>
+    <tr><td>4</td><td>mahsulot «qaytarilmaydigan» toifada (masalan, gigiyena vositasi)</td><td>xaridor buyurtmani ochsa</td><td>«Qaytarish» tugmasi o‘rniga sabab izohi ko‘rinadi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>Har bir qabul mezoni — tayyor avtomatik test (masalan, BDD vositalarida). 2- va 4-mezonlar — chegaraviy va istisno holatlar: aynan ular keyinchalik eng ko‘p nuqson beradi.</p></div>
+
+  <h3>Use case matnli spetsifikatsiyasi (qisqa shakl)</h3>
+  <div class="table-wrap"><div class="cap">6.4-jadval. UC-05 «Chiptani qaytarish» (avtovokzal tizimi)</div>
+  <table><tbody>
+    <tr><th>Aktyor</th><td>Yo‘lovchi (asosiy), to‘lov tizimi (yordamchi)</td></tr>
+    <tr><th>Oldingi shart</th><td>Yo‘lovchi tizimga kirgan; chipta «sotilgan» holatida; jo‘nashgacha kamida 2 soat bor</td></tr>
+    <tr><th>Asosiy oqim</th><td>1) Yo‘lovchi chiptani ochadi. 2) «Qaytarish»ni tanlaydi. 3) Tizim ushlab qolinadigan summa va qaytariladigan summani ko‘rsatadi. 4) Yo‘lovchi tasdiqlaydi. 5) Tizim o‘rindiqni bo‘shatadi. 6) Tizim to‘lov tizimiga qaytarish so‘rovini yuboradi. 7) Tizim chipta holatini «qaytarilgan» qiladi va SMS yuboradi.</td></tr>
+    <tr><th>Muqobil oqim 3a</th><td>Jo‘nashga 2 soatdan kam qolgan: tizim «Onlayn qaytarish mumkin emas, kassaga murojaat qiling» xabarini ko‘rsatadi; use case tugaydi.</td></tr>
+    <tr><th>Muqobil oqim 6a</th><td>To‘lov tizimi javob bermadi: tizim so‘rovni navbatga qo‘yadi, har 10 daqiqada qayta urinadi; yo‘lovchiga «Qaytarish jarayonda» xabari ko‘rsatiladi.</td></tr>
+    <tr><th>Keyingi shart</th><td>O‘rindiq sotuvga ochiq; qaytarish so‘rovi qayd etilgan</td></tr>
+  </tbody></table></div>
+
+  <h3>CRUD matritsasi: qaysi funksiya unutildi?</h3>
+  <p>Quyida universitet AT «Baholar» moduli uchun 8 ta FR berilgan. Har bir FR qaysi obyekt ustida qaysi amalni bajarishini matritsada belgilang (katakni bosing). «Tekshirish» to‘g‘ri belgilanganini va <b>bo‘sh qolgan</b> muhim kataklarni ko‘rsatadi.</p>
+  <div class="card" id="a06-crud">
+    <style>
+      #a06-crud ol{margin:0 0 12px;padding-left:20px;font-size:.88rem;color:var(--text-2)}
+      #a06-crud table{border-collapse:collapse;width:100%;max-width:520px}
+      #a06-crud th,#a06-crud td{border:1px solid var(--line-2);padding:6px;text-align:center;font:600 .86rem var(--f-mono)}
+      #a06-crud td button{width:38px;height:30px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer;font:700 .9rem var(--f-mono)}
+      #a06-crud td button.on{background:rgba(125,211,252,.35);border-color:var(--accent)}
+      #a06-crud td button.ok{outline:2px solid var(--ok)} #a06-crud td button.bad{outline:2px solid var(--bad)}
+      #a06-crud .a06-cfb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a06-crud .a06-cfb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-royxat: CRUD tekshiruvchi</h4>
+    <ol>
+      <li>FR-01: Dekanat yangi talabani buyruq asosida ro‘yxatga qo‘shadi.</li>
+      <li>FR-02: Talaba o‘z profilini ko‘radi.</li>
+      <li>FR-03: O‘quv bo‘limi semestr uchun fan yaratadi.</li>
+      <li>FR-04: O‘qituvchi talabaga ball qo‘yadi.</li>
+      <li>FR-05: Talaba o‘z baholarini ko‘radi.</li>
+      <li>FR-06: O‘qituvchi qaydnoma yopilguncha ballni tuzatadi.</li>
+      <li>FR-07: Dekan qaydnomani yopadi (qaydnoma holati o‘zgaradi).</li>
+      <li>FR-08: Dekanat qaydnomani chop etish uchun ochadi.</li>
+    </ol>
+    <div class="a06-tb"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a06-cchk" type="button">Tekshirish</button><button class="btn sm a06-crst" type="button">↻ Tozalash</button></div>
+    <div class="a06-cfb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-crud'); if(!w) return;
+    var O=['Talaba','Fan','Baho','Qaydnoma'], A=['C','R','U','D'];
+    var KEY={'Talaba':'CR','Fan':'C','Baho':'CRU','Qaydnoma':'RU'};
+    var GAP={'Talaba-U':'Talaba familiyasi yoki guruhi o‘zgarsa-chi? (U yo‘q)','Talaba-D':'Talaba chetlashtirilsa — o‘chirish emas, holatini «chetlashtirilgan» qilish (U) kerak bo‘lishi mumkin.','Fan-R':'Fanlar ro‘yxatini hech kim ko‘ra olmaydi — o‘qituvchi o‘z fanini qanday topadi?','Fan-U':'Fan nomi yoki kreditida xato bo‘lsa, tuzatib bo‘lmaydi.','Qaydnoma-C':'Qaydnomani kim va qachon yaratadi? Avtomatikmi?','Baho-D':'Xato kiritilgan bahoni o‘chirish yoki bekor qilish qoidasi yo‘q.'};
+    var st={}, tb=w.querySelector('.a06-tb'), fb=w.querySelector('.a06-cfb');
+    function build(){ var h='<table><thead><tr><th>Obyekt</th>'+A.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr></thead><tbody>';
+      O.forEach(function(o){ h+='<tr><th>'+o+'</th>'+A.map(function(a){ return '<td><button type="button" data-k="'+o+'-'+a+'" class="'+(st[o+'-'+a]?'on':'')+'">'+(st[o+'-'+a]?a:'·')+'</button></td>'; }).join('')+'</tr>'; });
+      tb.innerHTML=h+'</tbody></table>';
+      tb.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var k=b.dataset.k; st[k]=!st[k]; fb.textContent=''; build(); }; }); }
+    w.querySelector('.a06-cchk').onclick=function(){ var ok=0, tot=0, gaps=[];
+      tb.querySelectorAll('button').forEach(function(b){ var k=b.dataset.k.split('-'), need=KEY[k[0]].indexOf(k[1])>=0; tot++; var good=(!!st[b.dataset.k])===need; if(good) ok++; b.classList.add(good?'ok':'bad'); });
+      Object.keys(GAP).forEach(function(k){ gaps.push('• <b>'+k+'</b>: '+GAP[k]); });
+      fb.innerHTML='<b>'+ok+' / '+tot+'</b> katak to‘g‘ri. '+(ok===tot?'Matritsa to‘g‘ri to‘ldirildi.':'Qizil kataklarni FR ro‘yxati bilan qayta solishtiring.')+'<br><br><b>Loyihachi uchun bo‘shliqlar (yangi talablar nomzodi):</b><br>'+gaps.join('<br>'); };
+    w.querySelector('.a06-crst').onclick=function(){ st={}; fb.textContent=''; build(); };
+    build();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Talab matnini «testlang»"><script type="application/json">
+  [{"t":"Noaniq vaqt","task":"<p>FR: «Tizim to‘lov tasdiqlangach xaridorga darhol chek yuborishi kerak».</p>","predict":{"q":"Testchi bu talabni tekshira oladimi?","o":["Yo‘q — «darhol» o‘lchanmaydi","Ha, bemalol","Faqat qo‘lda","Faqat yuklama testida"],"a":0},"result":"<b>Yo‘q.</b>","why":"1 soniya ham, 1 daqiqa ham «darhol» deb hisoblanishi mumkin.","more":"To‘g‘risi: «… tasdiqlangach 30 soniya ichida elektron chekni SMS va ilova orqali yuborishi shart»."},
+   {"t":"Uchta funksiya bitta qatorda","task":"<p>FR-12: «Tizim buyurtmani qabul qiladi va omborga yuboradi va kuryer tayinlaydi».</p>","predict":{"q":"Omborga yuborildi, kuryer tayinlanmadi. FR-12 bajarildimi?","o":["Aniqlab bo‘lmaydi — talab atomar emas","Bajarildi","Bajarilmadi, lekin 2/3 ball","Bu nofunksional talab"],"a":0},"result":"<b>Aniqlab bo‘lmaydi.</b>","why":"Bitta ID ostida uchta xatti-harakat — natija qisman. Kuzatuvchanlik ham buziladi.","more":"FR-12, FR-13, FR-14 ga ajrating; ular o‘rtasidagi bog‘liqlikni alohida yozing."},
+   {"t":"Hikoyaning yo‘qolgan qismi","task":"<p>«Men talaba sifatida baholarimni ko‘rishni istayman.»</p>","predict":{"q":"Hikoyaning qaysi qismi yetishmaydi?","o":["Foyda (toki …) — nega kerakligi","Rol","Maqsad","Hech narsa"],"a":0},"result":"<b>Foyda</b> qismi yo‘q.","why":"«Toki …» qismi ustuvorlik va yechim tanlovini belgilaydi: «qarzdorligimni o‘z vaqtida bilay» bo‘lsa, eslatma funksiyasi kerak bo‘lishi mumkin.","more":"Foydasiz hikoya ko‘pincha «yechim»ga aylanib qoladi va Valuable (INVEST) mezonini buzadi."},
+   {"t":"CRUD bo‘shlig‘i","task":"<p>Klinika tizimida «Qabul» obyekti uchun FR lar: yaratish, ko‘rish, ko‘chirish (vaqtini o‘zgartirish). O‘chirish yo‘q.</p>","predict":{"q":"Bu xatomi?","o":["Bo‘lishi mumkin: bekor qilish qoidasini manfaatdor tomondan so‘rash kerak","Albatta xato — D har doim kerak","Xato emas, hech qachon o‘chirilmaydi","Bu nofunksional masala"],"a":0},"result":"<b>Savol</b> — avtomatik xato emas.","why":"Tibbiyotda yozuv odatda o‘chirilmaydi, «bekor qilindi» holatiga o‘tadi (U). Bo‘sh katak — talab muallifiga savol beradigan joy.","more":"CRUD matritsasi javob emas, <b>savollar generatori</b>."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>FR: «[Shart], tizim [javob] shart» — EARS ning 5 shabloni.</li>
+    <li>Bir ma’noli, tekshiriladigan, atomar, izchil, zarur, kuzatiladigan (ID + manba).</li>
+    <li>Hikoya: «Men … sifatida … istayman, toki …» + Berilgan/Qachon/Unda mezonlari.</li>
+    <li>Use case: oldingi shart, asosiy oqim, muqobil oqimlar, keyingi shart.</li>
+    <li>CRUD va RTM — to‘liqlik tekshiruvi; bo‘sh katak = savol.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>«Qayta topshirilgan fan qaysi bahosi bilan ko‘rinadi?» — bitta aniq FR ko‘plab nizolarning oldini oladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Qaytarish muddati 10 kun — chegaraviy qabul mezoni (10-kun va 11-kun) albatta testlanadi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>To‘lov tizimi javob bermasa nima bo‘ladi — muqobil oqim bo‘lmasa, pul «osilib» qoladi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: shablonlar, sifat, use case oqimi, hikoya tahlilchisi, kuzatuvchanlik so‘rovi va artefakt.</p>
+
+  <div class="w-match" data-title="1. Shablon va misol"><script type="application/json">
+  [["Doimiy","Tizim har bir chipta sotuvini kassir ID si bilan qayd etishi shart."],
+   ["Hodisaga","Qachon yo‘lovchi to‘lovni tasdiqlasa, tizim 30 soniya ichida QR-chipta yuborishi shart."],
+   ["Holatga","Reys «jo‘nadi» holatida tizim unga chipta sotishni bloklashi shart."],
+   ["Istalmagan holat","Agar to‘lov tizimi 60 soniyada javob bermasa, unda tizim o‘rindiq bronini bekor qilishi shart."],
+   ["Ixtiyoriy","Yo‘lovchida imtiyozli karta mavjud bo‘lsa, tizim chegirmali narxni hisoblashi shart."],
+   ["Foydalanuvchi hikoyasi","Men kassir sifatida chipta raqami bo‘yicha qidirishni istayman, toki qaytarishni tez rasmiylashtiray."]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qaysi talab yaxshi yozilgan?"><script type="application/json">
+  [{"q":"Qaysi FR eng sifatli?","o":["Qachon talaba qayta topshirish arizasini yuborsa, tizim uni 1 ish kuni ichida dekanat navbatiga qo‘yishi shart.","Tizim arizalarni tez ko‘rib chiqsin.","Arizalar bilan ishlash qulay bo‘lishi kerak.","Tizim arizalarni qabul qiladi, tekshiradi va javob beradi va hokazo."],"a":0,"e":"Hodisa, javob, muddat va majburiylik aniq."},
+   {"q":"«Tizim foydalanuvchiga do‘stona bo‘lishi kerak» — asosiy kamchiligi?","o":["Tekshirib bo‘lmaydi (bir ma’noli emas)","Juda uzun","ID yo‘q","Atomar emas"],"a":0,"e":"«Do‘stona»ni o‘lchab bo‘lmaydi."},
+   {"q":"FR-04 «baho o‘zgartirilmaydi», FR-09 «dekan bahoni o‘zgartira oladi». Qaysi xususiyat buzilgan?","o":["Izchillik","Atomarlik","Zarurlik","Amalga oshiriladiganlik"],"a":0,"e":"Ikki talab bir-biriga zid; to‘g‘risi — FR-04 ga «qaydnoma yopilgandan keyin, dekan ruxsatisiz» shartini qo‘shish."},
+   {"q":"«Tizim hech qachon ishdan chiqmasligi shart» — qaysi xususiyat buzilgan?","o":["Amalga oshiriladiganlik","Kuzatiladiganlik","Atomarlik","Zarurlik"],"a":0,"e":"100% uzluksizlik amalda erishib bo‘lmaydi; bu nofunksional talab ham (7-amaliyot)."},
+   {"q":"Qabul mezonining to‘g‘ri tuzilishi qaysi?","o":["Berilgan: buyurtma 11 kun oldin yetkazilgan; Qachon: xaridor buyurtmani ochsa; Unda: «Qaytarish» tugmasi ko‘rinmaydi","Qaytarish tugmasi chiroyli bo‘lsin","Xaridor mamnun bo‘lishi kerak","Tizim qaytarishni qo‘llab-quvvatlaydi"],"a":0,"e":"Kontekst, harakat va kutilgan natija aniq."},
+   {"q":"Use case ning «muqobil oqimi» nima?","o":["Asosiy oqimdan chetlanish: xato, istisno yoki boshqa yo‘l va undan keyingi qadamlar","Boshqa aktyorning use case i","Tizimning ichki algoritmi","Ekran dizayni"],"a":0,"e":"Masalan, «to‘lov tizimi javob bermadi» holati."}]
+  </script></div>
+
+  <div class="w-tf" data-title="3. Hikoya va mezonlar"><script type="application/json">
+  [{"s":"INVEST dagi «Small» hikoya bitta sprintga sig‘ishi kerakligini bildiradi.","a":true,"e":"Katta hikoya (epic) kichiklarga bo‘linadi."},
+   {"s":"Foydalanuvchi hikoyasi texnik tafsilotlarni (jadval nomlari, API) o‘z ichiga olishi kerak.","a":false,"e":"Hikoya foydalanuvchi tilida yoziladi; texnik tafsilotlar — dizayn hujjatida."},
+   {"s":"Har bir qabul mezoni avtomatik testga aylantirilishi mumkin.","a":true,"e":"Berilgan–Qachon–Unda shakli BDD testlari uchun asos."},
+   {"s":"Bitta hikoyaga faqat bitta qabul mezoni yoziladi.","a":false,"e":"Odatda asosiy holat + chegaraviy va istisno holatlar uchun bir nechta mezon."},
+   {"s":"Funksional talabda «shart» so‘zi majburiylikni, «mumkin» esa ixtiyoriylikni bildiradi.","a":true,"e":"Majburiylik so‘zlarini hujjat boshida kelishib oling."},
+   {"s":"CRUD matritsasida bo‘sh katak har doim xato.","a":false,"e":"Bu savol: ba’zi obyektlar ataylab o‘chirilmaydi (masalan, tibbiy yozuvlar)."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. UC «Chiptani qaytarish» asosiy oqimi"><script type="application/json">
+  ["Yo‘lovchi chiptani ochadi",
+   "Yo‘lovchi «Qaytarish»ni tanlaydi",
+   "Tizim ushlab qolinadigan va qaytariladigan summani ko‘rsatadi",
+   "Yo‘lovchi qaytarishni tasdiqlaydi",
+   "Tizim o‘rindiqni bo‘shatadi",
+   "Tizim to‘lov tizimiga qaytarish so‘rovini yuboradi",
+   "Tizim chipta holatini «qaytarilgan» qiladi va SMS yuboradi"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Foydalanuvchi hikoyasi tahlilchisi" data-desc="Bitta hikoya kiritiladi. Agar u aynan «Men &lt;rol&gt; sifatida &lt;maqsad&gt; istayman, toki &lt;foyda&gt;» shaklida bo‘lsa (oxiridagi nuqta ixtiyoriy), uch qatorda «Rol: …», «Maqsad: …», «Foyda: …» chiqaring. Aks holda — «Format xato»." data-stdin="Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.">
+  <script type="text/plain" class="kod">
+import re
+s = input().strip()
+# re.match(r"^Men (.+?) sifatida (.+?) istayman, toki (.+?)\.?$", s)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.","out":"Rol: talaba\nMaqsad: baholarimni ko‘rishni\nFoyda: qarzdorligimni o‘z vaqtida bilay"},{"in":"Men xaridor sifatida tovarni qaytarishni istayman","out":"Format xato","nom":"foyda qismi yo‘q"},{"in":"Men sotuvchi sifatida qaytarish sababini ko‘rishni istayman, toki mahsulot tavsifini tuzatay","out":"Rol: sotuvchi\nMaqsad: qaytarish sababini ko‘rishni\nFoyda: mahsulot tavsifini tuzatay","nom":"nuqtasiz"},{"in":"men o‘qituvchi sifatida baho qo‘yishni istayman, toki vaqt tejay.","out":"Format xato","nom":"kichik harf bilan"}]</script>
+  <script type="text/plain" class="yechim">
+import re
+s = input().strip()
+m = re.match(r"^Men (.+?) sifatida (.+?) istayman, toki (.+?)\.?$", s)
+if m:
+    print("Rol:", m.group(1))
+    print("Maqsad:", m.group(2))
+    print("Foyda:", m.group(3))
+else:
+    print("Format xato")
+  </script></div>
+
+  <div class="w-sql" data-title="6. RTM: testsiz talablar" data-rows="7" data-desc="talab, test va ularni bog‘lovchi rtm jadvallari bor. Hech bir test holati bog‘lanmagan funksional talablarni (tur = 'FR') toping. Ustunlar: id, matn. id bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE talab (id TEXT PRIMARY KEY, tur TEXT, matn TEXT);
+CREATE TABLE test (id TEXT PRIMARY KEY, nom TEXT);
+CREATE TABLE rtm (talab_id TEXT, test_id TEXT);
+INSERT INTO talab VALUES ('FR-01','FR','Ballni saqlash'),('FR-02','FR','0–100 oralig‘ini tekshirish'),('FR-03','FR','Yopiq qaydnomani bloklash'),('FR-04','FR','Qayta ochishni jurnalga yozish'),('FR-05','FR','Telegram xabarnoma'),('NFR-01','NFR','Jadval 2 soniyada ochiladi');
+INSERT INTO test VALUES ('TC-01','Ball saqlanadi'),('TC-02','101 rad etiladi'),('TC-03','0 qabul qilinadi'),('TC-04','Yopiq qaydnomada tahrir yo‘q'),('TC-05','Yuklama testi');
+INSERT INTO rtm VALUES ('FR-01','TC-01'),('FR-02','TC-02'),('FR-02','TC-03'),('FR-03','TC-04'),('NFR-01','TC-05');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM rtm;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT t.id, t.matn
+FROM talab t LEFT JOIN rtm r ON r.talab_id = t.id
+WHERE t.tur = 'FR' AND r.test_id IS NULL
+ORDER BY t.id;
+  </script></div>
+
+  <h3>7. Loyiha artefakti: SRS ning «Funksional talablar» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Kamida 12 ta FR: ID, EARS shabloni, manba; har birida majburiylik so‘zi</li>
+    <li data-pts="1">Har bir FR linter tekshiruvidan o‘tgan (noaniq so‘z yo‘q, atomar)</li>
+    <li data-pts="2">3 ta foydalanuvchi hikoyasi, har biriga kamida 3 ta Berilgan/Qachon/Unda mezoni</li>
+    <li data-pts="2">1 ta use case matnli spetsifikatsiyasi (kamida 2 ta muqobil oqim bilan)</li>
+    <li data-pts="1">CRUD matritsasi va undan chiqqan savollar ro‘yxati</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Misol</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Istak shakli</td><td>«Baholar ko‘rsatilsin»</td><td>«Qachon talaba … ochsa, tizim … ko‘rsatishi shart»</td></tr>
+    <tr><td>Noaniq so‘zlar</td><td>«tez», «qulay», «samarali»</td><td>o‘lchov: «3 soniya ichida», «2 ta bosishda»</td></tr>
+    <tr><td>Bir talabda bir nechta funksiya</td><td>«qabul qiladi va tekshiradi va yuboradi»</td><td>har biri alohida ID bilan</td></tr>
+    <tr><td>Yechimni talab deb yozish</td><td>«Baholar React jadvalida chiqsin»</td><td>nima kerakligini yozing; texnologiya — dizaynda</td></tr>
+    <tr><td>Faqat «baxtli yo‘l»</td><td>xato va istisnolar yo‘q</td><td>«Agar … unda …» shabloni va muqobil oqimlar</td></tr>
+    <tr><td>Ochiq ro‘yxat</td><td>«hujjatlar (pasport, diplom va h.k.)»</td><td>ro‘yxatni to‘liq sanang yoki klassifikatorga havola bering</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: FR ro‘yxatidan CRUD matritsasi</h3>
+    <p>Birinchi qatorda obyektlar nomlari (bo‘sh joy bilan), ikkinchisida FR soni <code>n</code>, keyin har qatorda: <code>ID amal obyekt</code> (amal: C, R, U yoki D). Ro‘yxatda yo‘q obyektlarga oid FR larni e’tiborsiz qoldiring. Har bir obyekt uchun berilgan tartibda <code>Obyekt: CRUD</code> qatorini chiqaring — mavjud amal harfi, yo‘q bo‘lsa <code>-</code>. Oxirida <code>Bo‘shliqlar: Obyekt-Amal, …</code> (obyektlar tartibida, har biri ichida C, R, U, D tartibida) yoki <code>Bo‘shliqlar: yo‘q</code>. <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="CRUD quruvchi" data-stdin="Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho" data-rows="16">
+    <script type="text/plain" class="kod">
+obyektlar = input().split()
+n = int(input())
+bor = {o: set() for o in obyektlar}
+# FR larni o‘qing va matritsani chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho","out":"Talaba: CR--\nFan: ----\nBaho: CRU-\nBo‘shliqlar: Talaba-U, Talaba-D, Fan-C, Fan-R, Fan-U, Fan-D, Baho-D"},{"in":"Buyurtma\n4\nF1 C Buyurtma\nF2 R Buyurtma\nF3 U Buyurtma\nF4 D Buyurtma","out":"Buyurtma: CRUD\nBo‘shliqlar: yo‘q","nom":"to‘liq qamrov"},{"in":"Reys Chipta\n5\nA C Chipta\nB R Reys\nC R Chipta\nD D Chipta\nE U Avtobus","out":"Reys: -R--\nChipta: CR-D\nBo‘shliqlar: Reys-C, Reys-U, Reys-D, Chipta-U","nom":"ro‘yxatda yo‘q obyekt"}]</script>
+    <script type="text/plain" class="yechim">
+obyektlar = input().split()
+n = int(input())
+bor = {o: set() for o in obyektlar}
+for _ in range(n):
+    fid, amal, obj = input().split()
+    if obj in bor:
+        bor[obj].add(amal)
+yoq = []
+for o in obyektlar:
+    qator = "".join(a if a in bor[o] else "-" for a in "CRUD")
+    print(f"{o}: {qator}")
+    yoq += [f"{o}-{a}" for a in "CRUD" if a not in bor[o]]
+print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"EARS ning hodisaga yo‘naltirilgan shabloni qaysi?","o":["Qachon &lt;hodisa&gt;, tizim &lt;javob&gt; shart.","Agar &lt;xato&gt;, unda tizim &lt;javob&gt; shart.","Tizim &lt;javob&gt; shart.","&lt;holat&gt; davomida tizim &lt;javob&gt; shart."],"a":0,"e":"«Qachon» — trigger hodisa."},
+   {"q":"Talabning tekshiriladiganligini eng oddiy sinash usuli?","o":["Unga test ssenariysi yozib ko‘rish","Uni uzunroq qilish","Buyurtmachidan yoqdimi deb so‘rash","Dasturchiga ko‘rsatish"],"a":0,"e":"Test yozib bo‘lmasa — talab noaniq."},
+   {"q":"Foydalanuvchi hikoyasining uch qismi?","o":["Rol, maqsad, foyda","Aktyor, ekran, tugma","Kirish, jarayon, chiqish","ID, sana, muallif"],"a":0,"e":"«Men &lt;rol&gt; sifatida &lt;maqsad&gt; istayman, toki &lt;foyda&gt;»."},
+   {"q":"Kuzatuvchanlik matritsasi (RTM) nimani ko‘rsatadi?","o":["Talablarning manba, dizayn va testlar bilan bog‘lanishini","Faqat ekranlar ro‘yxatini","Faqat xodimlar ro‘yxatini","Server konfiguratsiyasini"],"a":0,"e":"Testsiz yoki manbasiz talablar RTM da darhol ko‘rinadi."},
+   {"q":"CRUD matritsasidagi bo‘sh katakka to‘g‘ri munosabat?","o":["Manfaatdor tomonga aniqlashtiruvchi savol berish","Darhol yangi FR qo‘shish","E’tiborsiz qoldirish","Obyektni o‘chirish"],"a":0,"e":"Bo‘sh katak — ehtimoliy unutilgan funksiya yoki ataylab qo‘yilgan cheklov."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Funksional talab nima va u qanday yoziladi?</summary><p>Tizim muayyan hodisa yoki kirishga javoban nima qilishini belgilovchi bayonot; odatda «[shart], tizim [javob] shart» ko‘rinishida, ID va manba bilan.</p></details>
+    <details class="qa"><summary>EARS ning beshta shablonini misollar bilan ayting.</summary><p>Doimiy («Tizim … shart»), hodisaga («Qachon …»), holatga («… davomida»), istalmagan holat («Agar … unda …»), ixtiyoriy («… mavjud bo‘lsa»).</p></details>
+    <details class="qa"><summary>Yaxshi talabning asosiy xususiyatlari qanday?</summary><p>Zarur, bir ma’noli, tekshiriladigan, atomar, izchil, amalga oshiriladigan, kuzatiladigan.</p></details>
+    <details class="qa"><summary>Foydalanuvchi hikoyasi va funksional talab farqi nimada?</summary><p>Hikoya foydalanuvchi nuqtai nazaridan ehtiyoj va foydani ifodalaydi, muhokamaga taklifnoma; FR tizim xatti-harakatini aniq va tekshiriladigan shaklda belgilaydi.</p></details>
+    <details class="qa"><summary>Berilgan–Qachon–Unda qabul mezoniga misol keltiring.</summary><p>Berilgan: buyurtma 11 kun oldin yetkazilgan; Qachon: xaridor buyurtmani ochsa; Unda: «Qaytarish» tugmasi ko‘rinmaydi.</p></details>
+    <details class="qa"><summary>Use case spetsifikatsiyasida qaysi bo‘limlar bo‘ladi?</summary><p>Nomi, aktyorlar, oldingi shart, asosiy oqim, muqobil oqimlar (istisnolar), keyingi shart.</p></details>
+    <details class="qa"><summary>INVEST mezonlarini ayting.</summary><p>Independent, Negotiable, Valuable, Estimable, Small, Testable.</p></details>
+    <details class="qa"><summary>CRUD matritsasi qanday yordam beradi?</summary><p>Obyektlar va amallar bo‘yicha qaysi funksiyalar talablarda yo‘qligini ko‘rsatadi va manfaatdor tomonlarga aniqlashtiruvchi savollar tug‘diradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlariga qo‘yiladigan funksional va nofunksional talablarni shakllantirish»</b> (10 soat). Bu amaliyotda uning funksional qismini bajarasiz: 5-amaliyotda yig‘ilgan talablar asosida variantingiz uchun SRS ning «Funksional talablar» bo‘limini (kamida 15 ta EARS FR), 3 ta foydalanuvchi hikoyasini qabul mezonlari bilan, 1 ta use case spetsifikatsiyasini, CRUD va kuzatuvchanlik matritsalarini tayyorlaysiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet AT: baholar va qaydnomalar moduli.",
+   "Marketpleys: buyurtmani qaytarish va pulni qaytarish.",
+   "Avtovokzal: chipta sotish, bron qilish va qaytarish.",
+   "Klinika: qabulga yozilish, ko‘chirish va bekor qilish.",
+   "Kutubxona: kitob berish, muddatni uzaytirish va jarima.",
+   "Yotoqxona: joy uchun ariza, taqsimlash va to‘lov.",
+   "Maktab elektron kundaligi: uy vazifasi berish va tekshirish.",
+   "Bank ilovasi: kartadan kartaga o‘tkazma va limitlar.",
+   "Ovqat yetkazish: buyurtma holatlari va kuryer tayinlash.",
+   "Mehmonxona: xona bron qilish, check-in va check-out.",
+   "Fitnes-klub: abonement sotish, muzlatish va tashriflar hisobi.",
+   "Avtomaktab: amaliy haydash darsiga yozilish va instruktor jadvali."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 15 ta FR: EARS shablonlari to‘g‘ri, atomar, tekshiriladigan, ID va manbali</td><td>2</td></tr>
+    <tr><td>Hikoyalar va Berilgan/Qachon/Unda mezonlari (chegaraviy holatlar bilan)</td><td>1</td></tr>
+    <tr><td>Use case spetsifikatsiyasi (asosiy va muqobil oqimlar)</td><td>1</td></tr>
+    <tr><td>CRUD va kuzatuvchanlik matritsalari, aniqlangan bo‘shliqlar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Talab ≠ istak</b>«Ko‘rsatilsin» emas, «Qachon …, tizim … shart».</div>
+    <div><b>EARS</b>Besh shablon — doimiy, hodisaga, holatga, istalmagan holat, ixtiyoriy.</div>
+    <div><b>Test bilan o‘lchang</b>Test ssenariysi yozib bo‘lmasa, talab tayyor emas.</div>
+    <div><b>Atomarlik</b>Bitta ID — bitta xatti-harakat.</div>
+    <div><b>Hikoya + mezon</b>«Men … sifatida … istayman, toki …» + Berilgan/Qachon/Unda.</div>
+    <div><b>Muqobil oqimlar</b>Xato va istisnolar «baxtli yo‘l» dan muhimroq.</div>
+    <div><b>To‘liqlik</b>CRUD va RTM bo‘shliqlari — yangi savollar va talablar manbai.</div>
+  </div>
+</section>

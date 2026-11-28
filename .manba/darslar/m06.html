@@ -1,0 +1,599 @@
+<!--meta
+{
+  "lead": "Toshkent metrosi xaritasida stansiyalar orasidagi masofa ham, tunnellarning burilishi ham haqiqiy emas — lekin aynan shuning uchun undan foydalanish oson. Axborot tizimining modeli ham shunday: keraksiz tafsilotni ataylab tashlab, aniq savolga javob beradigan qismini ko‘rsatadi. Bu darsda modellashtirish nima ekanini, modellarning asosiy turlarini va tizim modelini qadam-baqadam yaratishni <b>abstraksiya filtri</b>, <b>IDEF0 konstruktori</b> va navbat modeli kalkulyatori yordamida o‘rganasiz.",
+  "goals": [
+    "model, modellashtirish, abstraksiya, notatsiya va ko‘rinish (view) tushunchalarini aniq ta’riflab, model va diagrammani farqlay olasiz",
+    "modelning uch asosiy xossasini (tasvirlash, soddalashtirish, pragmatiklik) real misolda tushuntira olasiz",
+    "modellarni tabiati, nuqtai nazari, abstraksiya darajasi va shakli bo‘yicha tasniflab, savolga mos model turini tanlay olasiz",
+    "IDEF0 funksional modelida kirish, chiqish, boshqaruv va mexanizm o‘qlarini to‘g‘ri joylashtira olasiz",
+    "DFD elementlari va muvozanat (balancing) qoidasini qo‘llab, kontekst diagrammani dekompozitsiya qila olasiz",
+    "tizim modelini yaratish bosqichlarini (maqsaddan validatsiyagacha) AS-IS va TO-BE misolida bajara olasiz"
+  ],
+  "z": "Xarita hudud emas",
+  "pyto": "Model «to‘g‘ri» yoki «noto‘g‘ri» bo‘lishidan ko‘ra, <b>foydali</b> yoki <b>foydasiz</b> bo‘ladi. Statistik Jorj Boksning mashhur fikri shunday: «Barcha modellar noto‘g‘ri, lekin ba’zilari foydali». Har bir diagrammadan oldin o‘zingizga ikki savol bering: bu model qaysi savolga javob beradi va uni kim o‘qiydi?"
+}
+-->
+<div class="hook"><b class="q">Bitta klinika — to‘rtta har xil rasm. Qaysi biri to‘g‘ri?</b><p>«Shifo» klinikasi uchun navbat tizimi yaratilyapti. Bosh shifokor doskaga bemorning yo‘lini chizdi: registratura → navbat → shifokor → kassa. Dasturchi «Bemor», «Shifokor», «Qabul» to‘rtburchaklarini chiziqlar bilan bog‘ladi. Tizim administratori ikki server, ma’lumotlar bazasi va SMS-shlyuzni chizdi. Tahlilchi esa «Qabul» uchun holatlar zanjirini chizdi: yangi → tasdiqlangan → yakunlangan yoki bekor qilingan. Hammasi bitta tizim haqida, hammasi to‘g‘ri — chunki har biri <b>boshqa savolga</b> javob beradi. Bugun shu «ko‘p rasmli» dunyoni tartibga solamiz: model nima, qanday turlari bor va uni qanday qilib tartibli yaratish mumkin.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring. Bu atamalar UML, ma’lumotlar bazasi va arxitektura darslarida ham doimo ishlatiladi.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Model","d":"Real yoki loyihalanayotgan tizimning muayyan maqsad uchun soddalashtirilgan tasviri. Model original o‘rnida savollarga javob berish uchun ishlatiladi."},
+   {"t":"Modellashtirish (modeling)","d":"Tizimni o‘rganish yoki loyihalash maqsadida uning modelini qurish, tahlil qilish va o‘zgartirish jarayoni."},
+   {"t":"Abstraksiya (abstraction)","d":"Muhim xususiyatlarni ajratib, ayni maqsad uchun ahamiyatsiz tafsilotlarni ataylab tashlab yuborish."},
+   {"t":"Notatsiya (notation)","d":"Model elementlarini ifodalovchi belgilar va ularni birlashtirish qoidalari: UML, IDEF0, BPMN, Crow’s foot va hokazo."},
+   {"t":"Ko‘rinish (view)","d":"Tizimni bitta nuqtai nazardan ko‘rsatuvchi modellar to‘plami: mantiqiy, jarayon, joylashtirish ko‘rinishlari."},
+   {"t":"Funksional model","d":"Tizim NIMA qilishini — funksiyalar va ular orasidagi ma’lumot oqimlarini ko‘rsatadi: IDEF0, DFD, Use Case."},
+   {"t":"Axborot modeli","d":"Tizim qanday ma’lumotlarni saqlashini va ular orasidagi bog‘lanishlarni ko‘rsatadi: ER-diagramma, Class diagramma."},
+   {"t":"Xulq-atvor modeli (behavioral)","d":"Tizim vaqt o‘tishi bilan QANDAY ishlashini ko‘rsatadi: holatlar, hodisalar, ketma-ketlik. State, Activity, Sequence, BPMN."},
+   {"t":"AS-IS / TO-BE","d":"AS-IS — jarayonning hozirgi holati modeli; TO-BE — tizim joriy etilgandan keyingi kelajakdagi holat modeli."},
+   {"t":"Dekompozitsiya (decomposition)","d":"Murakkab funksiya yoki jarayonni kichikroq, alohida tushuniladigan qismlarga ketma-ket bo‘lish (A0 → A1, A2, A3)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Modellashtirish tushunchasi" data-sub="6.1-mavzu">
+  <h2>Axborot tizimlarini modellashtirish tushunchasi</h2>
+  <p class="lead-p">Uy qurishdan oldin arxitektor bir nechta chizma tayyorlaydi: fasad, qavatlar rejasi, elektr va suv tarmoqlari sxemasi. Hech bir chizma uyning o‘zi emas, lekin har biri qurilishning muayyan qismini xatosiz bajarishga yordam beradi. Axborot tizimlarida chizmalar o‘rnini <b>modellar</b> egallaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Model</strong> — o‘rganilayotgan yoki yaratilayotgan ob’ekt (original)ning muayyan maqsad uchun tuzilgan soddalashtirilgan tasviri bo‘lib, u originalning shu maqsad uchun muhim xususiyatlarini saqlaydi va original o‘rnida savollarga javob berish imkonini beradi.</p></div>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimini modellashtirish</strong> — predmet sohasi va kelajakdagi tizimning tuzilishi, funksiyalari, ma’lumotlari va xulq-atvorini rasmiy yoki yarim rasmiy notatsiyalarda (DFD, IDEF0, ER, UML, BPMN) tasvirlash, tahlil qilish va tekshirish jarayoni.</p></div>
+
+  <h3>Modelning uch xossasi</h3>
+  <p>Nemis olimi Gerbert Staxovyak (H. Stachowiak, 1973) har qanday modelga xos uchta xossani ajratgan. Ular «yaxshi model»ni «chiroyli rasm»dan farqlashga yordam beradi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Tasvirlash (mapping)</h4><p>Model doimo nimanidir tasvirlaydi: klinikaning real registraturasi yoki hali qurilmagan mobil ilova. Originalsiz model bo‘lmaydi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Soddalashtirish (reduction)</h4><p>Model originalning hamma xususiyatini emas, faqat maqsad uchun muhimlarini oladi. Registratura devorining rangi ER-modelga kirmaydi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Pragmatiklik (pragmatism)</h4><p>Model kim uchun, qachon va qaysi savol uchun qurilgani bilan belgilanadi. Bosh shifokor uchun jarayon modeli, DBA uchun fizik sxema.</p></div>
+  </div>
+
+  <h3>Nima uchun modellashtiramiz?</h3>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Modellashtirishning maqsadlari</div>
+  <table><thead><tr><th>Maqsad</th><th>Mazmuni</th><th>UniTizim (universitet AT) misoli</th></tr></thead><tbody>
+    <tr><td>Tushunish</td><td>Murakkab predmet sohasini qismlarga bo‘lib anglash</td><td>Dekanat, kafedra va registrator ofisi baho bilan qanday ishlashini bitta sxemada ko‘rish</td></tr>
+    <tr><td>Kommunikatsiya</td><td>Buyurtmachi, tahlilchi va dasturchi uchun umumiy til</td><td>Prorektor va dasturchi bitta jarayon diagrammasiga qarab kelishadi</td></tr>
+    <tr><td>Tahlil va tekshirish</td><td>Ziddiyat, bo‘shliq va «tiqilinch» joylarni kod yozmasdan topish</td><td>«Qayta topshirish bahosini kim tasdiqlaydi?» degan savolga modelda javob yo‘qligi aniqlanadi</td></tr>
+    <tr><td>Variantlarni solishtirish</td><td>Bir nechta yechimni arzon narxda sinash</td><td>Baholarni markaziy bazadami yoki fakultet bazalaridami saqlash variantlari</td></tr>
+    <tr><td>Hujjatlashtirish</td><td>Bilimni bir odam boshidan loyiha hujjatiga ko‘chirish</td><td>2 yildan keyin kelgan dasturchi tizimni modeldan o‘rganadi</td></tr>
+    <tr><td>Avtomatlashtirish</td><td>Modeldan kod, SQL DDL yoki testlarni generatsiya qilish</td><td>ER-modeldan CREATE TABLE skripti avtomatik hosil qilinadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Model, diagramma va ko‘rinish — bir narsa emas</h3>
+  <p>Amaliyotda bu uch so‘z ko‘pincha aralashtiriladi. Magistr darajasida ularni farqlash muhim, chunki CASE vositalari (Visual Paradigm, Enterprise Architect) aynan shu farqqa qurilgan.</p>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Model</h4><p style="margin:0">Elementlar va ularning bog‘lanishlari <b>to‘plami</b> (repozitoriy). «Bemor» klassi modelda bitta marta mavjud.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Diagramma</h4><p style="margin:0">Modelning bir qismiga ochilgan <b>oyna</b>. «Bemor» klassi o‘nta diagrammada ko‘rinishi mumkin, lekin model elementi bitta.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Ko‘rinish (view)</h4><p style="margin:0">Bitta <b>nuqtai nazar</b>ga (viewpoint) tegishli diagrammalar guruhi: masalan, joylashtirish ko‘rinishi DevOps uchun.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>draw.io’da chizilgan «rasm» model emas: unda «Bemor» to‘rtburchagi beshta varaqda besh xil yozilishi mumkin va hech kim farqni sezmaydi. CASE vositasida esa element nomini bir joyda o‘zgartirsangiz, u barcha diagrammalarda yangilanadi. Katta loyihada aynan shu <b>izchillik</b> (consistency) muhim.</p></div>
+
+  <h3>Bitta tizim — bir nechta ko‘rinish</h3>
+  <p>Arxitekturani tavsiflashning mashhur yondashuvlaridan biri — Filipp Kruxtenning (P. Kruchten, 1995) «4+1 ko‘rinish» modeli. Har bir manfaatdor tomon tizimga o‘z «derazasi»dan qaraydi, beshinchi ko‘rinish — ssenariylar — qolgan to‘rttasini birlashtiradi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="4+1 ko‘rinish modeli">
+      <defs>
+        <pattern id="m06-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m06-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#m06-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="40" y="30" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="150" y="55" fill="#7DD3FC" text-anchor="middle" font-weight="600">MANTIQIY</text>
+        <text x="150" y="76" fill="#EAF4FF" text-anchor="middle">Class, State diagrammalar</text>
+        <text x="150" y="96" fill="#AFC6E2" text-anchor="middle" font-size="11">foydalanuvchi, tahlilchi</text>
+        <rect x="460" y="30" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="570" y="55" fill="#7DD3FC" text-anchor="middle" font-weight="600">ISHLAB CHIQISH</text>
+        <text x="570" y="76" fill="#EAF4FF" text-anchor="middle">Component, Package</text>
+        <text x="570" y="96" fill="#AFC6E2" text-anchor="middle" font-size="11">dasturchilar</text>
+        <rect x="40" y="190" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="150" y="215" fill="#7DD3FC" text-anchor="middle" font-weight="600">JARAYON</text>
+        <text x="150" y="236" fill="#EAF4FF" text-anchor="middle">Activity, Sequence</text>
+        <text x="150" y="256" fill="#AFC6E2" text-anchor="middle" font-size="11">integratorlar, unumdorlik</text>
+        <rect x="460" y="190" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="570" y="215" fill="#7DD3FC" text-anchor="middle" font-weight="600">FIZIK</text>
+        <text x="570" y="236" fill="#EAF4FF" text-anchor="middle">Deployment diagramma</text>
+        <text x="570" y="256" fill="#AFC6E2" text-anchor="middle" font-size="11">DevOps, administrator</text>
+        <ellipse cx="360" cy="150" rx="95" ry="42" fill="#0B1B33" stroke="#FDE68A" stroke-width="2"/>
+        <text x="360" y="146" fill="#FDE68A" text-anchor="middle" font-weight="600">+1 SSENARIYLAR</text>
+        <text x="360" y="166" fill="#EAF4FF" text-anchor="middle" font-size="11">Use Case</text>
+        <path d="M268 95L285 107M452 95L435 107M268 205L285 193M452 205L435 193" stroke="#FDE68A" stroke-width="2"/>
+      </g>
+    </svg>
+    <figcaption><b>6.1-rasm.</b> Kruxtenning «4+1» ko‘rinish modeli: to‘rt nuqtai nazar va ularni bog‘lovchi foydalanish ssenariylari</figcaption>
+  </figure>
+
+  <h3>Abstraksiya filtri: modelga nima kiradi?</h3>
+  <p>Modelning eng qiyin qismi — nimani <b>chiqarib tashlash</b>ni hal qilish. Quyidagi simulyatorda «Shifo» klinikasi haqidagi 13 ta faktni ko‘rasiz. Uchta turli maqsad uchun model qurilyapti. Har bir maqsad uchun faqat kerakli faktlarni belgilang va tekshiring.</p>
+
+  <div class="card" id="m06-filtr">
+    <style>
+      #m06-filtr .m06-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m06-filtr .m06-tabs button{border:1.5px solid var(--accent);background:transparent;color:var(--text);border-radius:6px;padding:7px 12px;font:600 .82rem var(--f-mono);cursor:pointer}
+      #m06-filtr .m06-tabs button.on{background:var(--accent);color:var(--bg)}
+      #m06-filtr .m06-tabs button .s{font-size:.72rem;color:var(--accent-2);margin-left:6px}
+      #m06-filtr .m06-tabs button.on .s{color:var(--bg)}
+      #m06-filtr .m06-goal{font-size:.9rem;padding:8px 12px;border-left:3px solid var(--accent-2);background:var(--surface);margin-bottom:10px}
+      #m06-filtr .m06-f{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;cursor:pointer;background:var(--surface);font-size:.9rem}
+      #m06-filtr .m06-f input{margin-top:3px;accent-color:var(--accent)}
+      #m06-filtr .m06-f.ok{border-color:var(--ok)} #m06-filtr .m06-f.no{border-color:var(--bad)}
+      #m06-filtr .m06-f small{display:block;color:var(--text-2);margin-top:2px}
+      #m06-filtr .m06-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Simulyator: abstraksiya filtri</h4>
+    <div class="m06-tabs"></div>
+    <div class="m06-goal"></div>
+    <div class="m06-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m06-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m06-rs" type="button">:ik-takror: Tozalash</button></div>
+    <div class="m06-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-filtr'); if(!w) return;
+    var P=[
+      ['er','Axborot modeli (ER)','DBA uchun: klinika qanday ma’lumotlarni saqlaydi va ular qanday bog‘langan?'],
+      ['jr','Jarayon modeli (Activity)','Registratura uchun: bemor qabulga qanday ketma-ketlikda yoziladi?'],
+      ['dp','Joylashtirish modeli (Deployment)','Administrator uchun: tizim qaysi qurilma va serverlarda ishlaydi?']
+    ];
+    var F=[
+      ['Bemor: F.I.Sh., tug‘ilgan sana, telefon raqami',['er'],'Saqlanadigan ma’lumot — entity va atributlar.'],
+      ['Shifokorning mutaxassisligi (terapevt, LOR, kardiolog)',['er'],'Shifokor atributi yoki alohida «Mutaxassislik» jadvali.'],
+      ['Bitta bemorning ko‘p qabullari bo‘lishi mumkin',['er'],'Bu bog‘lanish kardinalligi — 1:N.'],
+      ['Registrator avval bo‘sh vaqtni tekshiradi, keyin talon beradi',['jr'],'Harakatlar ketma-ketligi — jarayon modeli.'],
+      ['Bo‘sh vaqt bo‘lmasa, bemorga boshqa kun taklif qilinadi',['jr'],'Tarmoqlanish (shart) — Activity diagrammadagi qaror tuguni.'],
+      ['Registrator «Talon chop etish» tugmasini bosadi',['jr'],'Jarayondagi qadam. Tugma dizayni esa interfeys modeliga tegishli.'],
+      ['Qabul holati: yangi, tasdiqlangan, bekor qilingan, yakunlangan',['er','jr'],'Holat maydoni ma’lumotlar modelida saqlanadi, holatlar almashinuvi esa jarayonga ta’sir qiladi.'],
+      ['Ilova serveri va PostgreSQL alohida serverlarda ishlaydi',['dp'],'Fizik joylashtirish.'],
+      ['SMS-provayderga HTTPS orqali ulaniladi',['dp'],'Tugunlar orasidagi aloqa kanali — joylashtirish ko‘rinishi.'],
+      ['Mobil ilova Android va iOS qurilmalarida ishlaydi',['dp'],'Bajarilish muhiti (execution environment).'],
+      ['Registratura devorlari ko‘k rangga bo‘yalgan',[],'Hech bir model uchun ahamiyatsiz — abstraksiya uni tashlab yuboradi.'],
+      ['Bosh shifokorning sevimli futbol jamoasi',[],'Tizimga aloqasi yo‘q.'],
+      ['Qabul davomiyligi — 20 daqiqa',['er','jr'],'Ma’lumot sifatida saqlanadi (slot uzunligi) va jarayonda bo‘sh vaqtni hisoblashda ishlatiladi.']
+    ];
+    var cur=0, sel={er:{},jr:{},dp:{}}, tabs=w.querySelector('.m06-tabs'), list=w.querySelector('.m06-list'), res=w.querySelector('.m06-res'), done={};
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.innerHTML=p[1]+'<span class="s"></span>'; b.addEventListener('click',function(){cur=i; draw();}); tabs.appendChild(b); });
+    function draw(){
+      var k=P[cur][0];
+      tabs.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===cur); b.querySelector('.s').textContent=done[P[i][0]]!==undefined?done[P[i][0]]+'/13':''; });
+      w.querySelector('.m06-goal').innerHTML='<b>Maqsad:</b> '+P[cur][2];
+      list.innerHTML=''; res.textContent='';
+      F.forEach(function(f,i){
+        var d=document.createElement('label'); d.className='m06-f';
+        d.innerHTML='<input type="checkbox"'+(sel[k][i]?' checked':'')+'><span>'+f[0]+'</span>';
+        d.querySelector('input').addEventListener('change',function(e){ sel[k][i]=e.target.checked; d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); });
+        list.appendChild(d);
+      });
+    }
+    w.querySelector('.m06-chk').addEventListener('click',function(){
+      var k=P[cur][0], ok=0, miss=0, extra=0, rows=list.querySelectorAll('.m06-f');
+      F.forEach(function(f,i){
+        var need=f[1].indexOf(k)>=0, has=!!sel[k][i], d=rows[i], g=(need===has);
+        if(g) ok++; else if(need) miss++; else extra++;
+        d.classList.toggle('ok',g); d.classList.toggle('no',!g);
+        var s=d.querySelector('small'); if(s) s.remove();
+        if(!g || need){ var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':(need?':ik-xato: Kerak edi. ':':ik-xato: Ortiqcha. '))+f[2]; d.querySelector('span').appendChild(m); }
+      });
+      done[k]=ok;
+      tabs.querySelectorAll('button')[cur].querySelector('.s').textContent=ok+'/13';
+      res.innerHTML='Natija: <b>'+ok+' / 13</b>. Tushib qolgan: '+miss+', ortiqcha: '+extra+'. '+(ok===13?'Zo‘r! Siz abstraksiyani to‘g‘ri qo‘lladingiz. Boshqa maqsadni ham sinab ko‘ring.':'Eslatma: bitta fakt bir nechta modelga kirishi mumkin, ba’zilari esa hech biriga kirmaydi.');
+    });
+    w.querySelector('.m06-rs').addEventListener('click',function(){ sel[P[cur][0]]={}; draw(); });
+    draw();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"Yaxshi model originalning barcha xususiyatlarini imkon qadar to‘liq aks ettirishi kerak.","a":false,"e":"Aksincha: modelning kuchi soddalashtirishda. Hammasini aks ettirgan model original kabi murakkab bo‘lib qoladi."},
+   {"s":"Bitta model elementi (masalan, «Bemor» klassi) bir nechta diagrammada ko‘rinishi mumkin.","a":true,"e":"Diagramma — modelga ochilgan oyna; element modelda bitta, ko‘rinishlari esa ko‘p."},
+   {"s":"Kruxtenning «4+1» modelidagi «+1» — bu foydalanish ssenariylari.","a":true,"e":"Ssenariylar (Use Case) qolgan to‘rt ko‘rinishni birlashtiradi va tekshiradi."},
+   {"s":"Model faqat tizim qurilgandan keyin hujjatlashtirish uchun yaratiladi.","a":false,"e":"Asosiy qiymati — qurishdan OLDIN tushunish, kelishish va variantlarni arzon tekshirish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Modellar turlari" data-sub="6.2-mavzu">
+  <h2>Modellarning asosiy turlari</h2>
+  <p class="lead-p">Geografiyada siyosiy, fizik va iqlim xaritalari bor — hududi bitta, savoli har xil. Axborot tizimlari modellari ham bir necha mezon bo‘yicha tasniflanadi. To‘g‘ri tasnifni bilish «qaysi diagrammani chizay?» degan savolga tez javob beradi.</p>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. Modellarni tasniflash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Turlari</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td><b>Tabiati</b></td><td>Statik (strukturaviy) — nima bor? <br>Dinamik (xulq-atvor) — vaqt o‘tishi bilan nima bo‘ladi?</td><td>Class, ER, Component <br>State, Activity, Sequence, BPMN</td></tr>
+    <tr><td><b>Nuqtai nazari</b></td><td>Funksional, axborot, xulq-atvor (hodisaviy), tashkiliy</td><td>IDEF0, DFD; ER; State; tashkiliy tuzilma sxemasi</td></tr>
+    <tr><td><b>Abstraksiya darajasi</b></td><td>Konseptual → mantiqiy → fizik; MDA’da CIM → PIM → PSM</td><td>Konseptual ER → normallashgan sxema → PostgreSQL DDL</td></tr>
+    <tr><td><b>Vaqtga munosabati</b></td><td>AS-IS (hozirgi holat), TO-BE (kelajakdagi holat)</td><td>Qog‘oz jurnal bilan navbat → onlayn navbat</td></tr>
+    <tr><td><b>Shakli</b></td><td>Grafik, matnli, jadvalli, matematik, imitatsion, prototip</td><td>Diagramma; user story; CRUD-matritsa; navbat formulasi; Figma prototipi</td></tr>
+    <tr><td><b>Rasmiylik darajasi</b></td><td>Norasmiy eskiz, yarim rasmiy (UML, BPMN), rasmiy (Petri to‘rlari, Z, TLA+)</td><td>Doskadagi rasm; Activity diagramma; Petri to‘ri</td></tr>
+  </tbody></table></div>
+
+  <h3>Uch asosiy nuqtai nazar</h3>
+  <p>Klassik tizim tahlilida har bir axborot tizimi kamida uch o‘lchovda tasvirlanadi. Bu uch o‘lchov bir-birini to‘ldiradi: faqat bittasi bilan cheklangan loyiha doimo «ko‘r nuqta»ga ega bo‘ladi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-sozlama:</div><h4>Funksional: NIMA qiladi?</h4><p>Funksiyalar, ularning kirish va chiqishlari, ma’lumot oqimlari. <b>IDEF0, DFD, Use Case.</b></p></div>
+    <div class="feature"><div class="ic">:ik-baza:</div><h4>Axborot: NIMANI saqlaydi?</h4><p>Ob’ektlar (entity), atributlar, bog‘lanishlar, cheklovlar. <b>ER-diagramma, Class diagramma.</b></p></div>
+    <div class="feature"><div class="ic">:ik-vaqt:</div><h4>Xulq-atvor: QACHON va QANDAY?</h4><p>Hodisalar, holatlar, ketma-ketlik, parallellik. <b>State, Activity, Sequence, BPMN.</b></p></div>
+  </div>
+
+  <h3>Strukturaviy va ob’ektga yo‘naltirilgan yondashuv</h3>
+  <p>Modellash metodologiyalari tarixan ikki oilaga bo‘linadi. Ular raqobatchi emas: ko‘plab real loyihalarda biznes jarayonlari strukturaviy usulda, dasturiy ta’minot esa UML bilan modellashtiriladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Strukturaviy (funksiyaga yo‘naltirilgan)</h4><ul>
+      <li>Tizim — <b>funksiyalar ierarxiyasi</b>, ma’lumotlar alohida modellashtiriladi.</li>
+      <li>SADT va IDEF0 (D. Ross, 1970-yillar; AQSh harbiy-havo kuchlari ICAM dasturi), DFD (Yourdon–DeMarco, Gane–Sarson), ER (P. Chen, 1976).</li>
+      <li>Kuchli tomoni: biznes jarayonlari va tashkilot faoliyatini tushunarli tasvirlaydi.</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Ob’ektga yo‘naltirilgan</h4><ul>
+      <li>Tizim — <b>o‘zaro xabar almashuvchi ob’ektlar</b>; ma’lumot va xulq-atvor birga (klass).</li>
+      <li>UML (OMG standarti, 1997-yildan), keyingi darsda batafsil.</li>
+      <li>Kuchli tomoni: dasturiy kodga yaqin, qayta foydalanish va o‘zgartirish oson.</li></ul></div>
+  </div>
+
+  <h3>Funksional model: IDEF0</h3>
+  <p><b>IDEF0</b> (Integration Definition for Function Modeling) — funksiyalarni «quti va o‘qlar» bilan tasvirlovchi standart (AQSh FIPS 183, 1993; keyinchalik IEEE 1320.1). Har bir funksiya to‘rtburchak bilan ko‘rsatiladi va uning to‘rt tomoniga faqat ma’lum turdagi o‘qlar ulanadi. Bu qoidani inglizcha bosh harflar bo‘yicha <b>ICOM</b> deb eslab qolish oson.</p>
+  <div class="table-wrap"><div class="cap">6.3-jadval. IDEF0 o‘qlari (ICOM)</div>
+  <table><thead><tr><th>O‘q</th><th>Tomoni</th><th>Ma’nosi</th><th>Tekshiruvchi savol</th></tr></thead><tbody>
+    <tr><td><b>Kirish</b> (Input)</td><td>chapdan</td><td>Funksiya tomonidan <b>o‘zgartiriladigan</b> yoki iste’mol qilinadigan narsa</td><td>Funksiya buni qayta ishlab, boshqa narsaga aylantiradimi?</td></tr>
+    <tr><td><b>Boshqaruv</b> (Control)</td><td>yuqoridan</td><td>Funksiyani <b>boshqaruvchi</b> qoida, reglament, reja, standart; o‘zi o‘zgarmaydi</td><td>Bu «qanday bajarish kerak»ni belgilaydimi?</td></tr>
+    <tr><td><b>Chiqish</b> (Output)</td><td>o‘ngga</td><td>Funksiya <b>natijasi</b>: mahsulot, hujjat, ma’lumot</td><td>Bu funksiya bajarilgani uchun paydo bo‘ldimi?</td></tr>
+    <tr><td><b>Mexanizm</b> (Mechanism)</td><td>pastdan</td><td>Funksiyani <b>bajaruvchi</b> resurs: odam, dastur, uskuna</td><td>Kim yoki nima bu ishni bajaradi?</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">IDEF0 qoidalari</span><p>Funksiya nomi — <b>fe’lli ibora</b> («Bemorni qabulga yozish», «Baho qo‘yish»), o‘q nomi — <b>ot</b> («Qabul so‘rovi»). Har bir funksiyada kamida bitta boshqaruv va bitta chiqish bo‘lishi shart. Dekompozitsiya diagrammasida odatda <b>3–6 ta</b> funksiya bo‘ladi: kamroq bo‘lsa — dekompozitsiya ma’nosiz, ko‘proq bo‘lsa — o‘qib bo‘lmaydi. Eng yuqori diagramma <b>A-0</b> (kontekst) deyiladi, uning dekompozitsiyasi — <b>A0</b>, keyingilari — A1, A2, A21 va hokazo.</p></div>
+
+  <p>Endi o‘zingiz quring. «Shifo» klinikasining A-0 kontekst diagrammasi uchun 12 ta element berilgan. Har birini qutining to‘g‘ri tomoniga joylashtiring: chizma darhol yangilanadi. Hammasini joylashtirgach, <b>Tekshirish</b>ni bosing.</p>
+
+  <div class="card" id="m06-idef">
+    <style>
+      #m06-idef svg{width:100%;height:auto;display:block;border-radius:8px}
+      #m06-idef .m06-it{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;background:var(--surface);font-size:.88rem;flex-wrap:wrap}
+      #m06-idef .m06-it .n{font:700 .78rem var(--f-mono);color:var(--bg);background:var(--accent-2);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+      #m06-idef .m06-it .tx{flex:1 1 220px}
+      #m06-idef .m06-it .tx small{display:block;color:var(--text-2);margin-top:2px}
+      #m06-idef .m06-bt{display:flex;gap:3px;flex-wrap:wrap}
+      #m06-idef .m06-bt button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:4px 8px;font:600 .74rem var(--f-mono);cursor:pointer}
+      #m06-idef .m06-bt button.on{background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+      #m06-idef .m06-it.ok{border-color:var(--ok)} #m06-idef .m06-it.no{border-color:var(--bad)}
+      #m06-idef .m06-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: IDEF0 konstruktori: «Bemorni qabulga yozish»</h4>
+    <svg class="m06-svg" viewBox="0 0 640 300" role="img" aria-label="IDEF0 funksiya qutisi"></svg>
+    <div class="m06-items" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m06-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m06-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m06-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-idef'); if(!w) return;
+    var S=[
+      ['Qabul so‘rovi (shikoyat, xohlagan kun)','I','Funksiya aynan shu so‘rovni qayta ishlab, tasdiqlangan qabulga aylantiradi.'],
+      ['Bemorning shaxsiy ma’lumotlari','I','Funksiya ularni oladi va qabul yozuviga kiritadi — o‘zgartiriladigan kirish.'],
+      ['Shifokorlarning ish jadvali','C','Jadval qachon yozish mumkinligini belgilaydi, lekin funksiya uni o‘zgartirmaydi.'],
+      ['Klinikaning qabul qoidalari va narxlari','C','Reglament — klassik boshqaruv o‘qi.'],
+      ['Shaxsga doir ma’lumotlar to‘g‘risidagi qonun','C','Tashqi normativ talab funksiyani cheklaydi.'],
+      ['Tasdiqlangan qabul talonchasi','O','Funksiyaning asosiy natijasi.'],
+      ['Bemorga SMS-eslatma','O','Funksiya bajarilgani uchun paydo bo‘ladigan natija.'],
+      ['Rad javobi (bo‘sh vaqt yo‘q)','O','Salbiy natija ham chiqish hisoblanadi.'],
+      ['Registrator','M','Ishni bajaruvchi inson resursi.'],
+      ['Navbat axborot tizimi','M','Ishni bajaruvchi dasturiy vosita.'],
+      ['Kompyuter va printer','M','Texnik resurs.'],
+      ['Qabullar hisoboti (oylik)','O','Funksiya faoliyati natijasida yig‘iladigan ma’lumot — chiqish.']
+    ];
+    var NM={I:'Kirish',C:'Boshqaruv',O:'Chiqish',M:'Mexanizm'}, ch={}, checked=false;
+    var box=w.querySelector('.m06-items'), svg=w.querySelector('.m06-svg'), res=w.querySelector('.m06-res');
+    function col(i){ if(!checked) return '#FDE68A'; return ch[i]===S[i][1]?'#4ADE80':'#F87171'; }
+    function draw(){
+      var g={I:[],C:[],O:[],M:[]};
+      Object.keys(ch).forEach(function(i){ g[ch[i]].push(+i); });
+      var h='<defs><pattern id="m06-g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>';
+      h+='<rect width="640" height="300" fill="#0B1B33"/><rect width="640" height="300" fill="url(#m06-g2)"/>';
+      h+='<rect x="230" y="105" width="180" height="90" fill="#0B1B33" stroke="#7DD3FC" stroke-width="2"/>';
+      h+='<text x="320" y="143" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Bemorni qabulga</text><text x="320" y="161" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">yozish</text><text x="400" y="188" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="end">A0</text>';
+      function badge(x,y,i){ return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+col(i)+'"/><text x="'+x+'" y="'+(y+4)+'" fill="#0B1B33" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">'+(i+1)+'</text>'; }
+      function arr(x1,y1,x2,y2,c){ var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L, px=-uy, py=ux;
+        return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="2"/><path d="M'+x2+' '+y2+'L'+(x2-9*ux+5*px)+' '+(y2-9*uy+5*py)+'L'+(x2-9*ux-5*px)+' '+(y2-9*uy-5*py)+'z" fill="'+c+'"/>'; }
+      g.I.forEach(function(i,k){ var y=118+k*(70/Math.max(1,g.I.length-1||1)); if(g.I.length===1) y=150; h+=arr(40,y,230,y,col(i))+badge(70,y,i); });
+      g.O.forEach(function(i,k){ var y=118+k*(64/Math.max(1,g.O.length-1||1)); if(g.O.length===1) y=150; h+=arr(410,y,600,y,col(i))+badge(570,y,i); });
+      g.C.forEach(function(i,k){ var x=250+k*(140/Math.max(1,g.C.length-1||1)); if(g.C.length===1) x=320; h+=arr(x,20,x,105,col(i))+badge(x,42,i); });
+      g.M.forEach(function(i,k){ var x=250+k*(140/Math.max(1,g.M.length-1||1)); if(g.M.length===1) x=320; h+=arr(x,280,x,195,col(i))+badge(x,258,i); });
+      h+='<g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2"><text x="40" y="100">KIRISH</text><text x="600" y="100" text-anchor="end">CHIQISH</text><text x="430" y="30">BOSHQARUV</text><text x="430" y="285">MEXANIZM</text></g>';
+      svg.innerHTML=h;
+    }
+    function build(){
+      box.innerHTML=''; ch={}; checked=false; res.textContent='';
+      S.forEach(function(s,i){
+        var d=document.createElement('div'); d.className='m06-it';
+        d.innerHTML='<span class="n">'+(i+1)+'</span><span class="tx">'+s[0]+'</span><span class="m06-bt"></span>';
+        var bt=d.querySelector('.m06-bt');
+        ['I','C','O','M'].forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.textContent=NM[k]; b.addEventListener('click',function(){
+          bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=k; checked=false; d.classList.remove('ok','no'); var sm=d.querySelector('small'); if(sm) sm.remove(); draw(); }); bt.appendChild(b); });
+        box.appendChild(d);
+      });
+      draw();
+    }
+    w.querySelector('.m06-chk').addEventListener('click',function(){
+      var n=Object.keys(ch).length; if(n<S.length){ res.innerHTML='Hali '+(S.length-n)+' ta element joylashtirilmagan.'; return; }
+      checked=true; var ok=0, rows=box.querySelectorAll('.m06-it'), hasC=false, hasO=false;
+      S.forEach(function(s,i){ var g=ch[i]===s[1]; if(g) ok++; if(ch[i]==='C') hasC=true; if(ch[i]==='O') hasO=true; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g);
+        var sm=rows[i].querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+NM[s[1]]+'. ')+s[2]; rows[i].querySelector('.tx').appendChild(m); });
+      draw();
+      res.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok===S.length?'Ajoyib! Bu A-0 diagrammani endi A1–A4 funksiyalarga dekompozitsiya qilish mumkin.':'Eng ko‘p uchraydigan chalkashlik — kirish va boshqaruv: funksiya kirishni <b>o‘zgartiradi</b>, boshqaruvni esa faqat <b>hisobga oladi</b>.')+(!hasC||!hasO?' Diqqat: IDEF0 qoidasiga ko‘ra kamida bitta boshqaruv va bitta chiqish bo‘lishi shart.':'');
+    });
+    w.querySelector('.m06-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <h3>Funksional model: DFD</h3>
+  <p><b>DFD</b> (Data Flow Diagram — ma’lumotlar oqimi diagrammasi) IDEF0’dan farqli ravishda boshqaruv va mexanizmni emas, balki <b>ma’lumot qayerdan kelib, qayerga ketishi va qayerda saqlanishini</b> ko‘rsatadi. Unda faqat to‘rtta element bor.</p>
+  <div class="table-wrap"><div class="cap">6.4-jadval. DFD elementlari (Gane–Sarson va Yourdon–DeMarco notatsiyalari)</div>
+  <table><thead><tr><th>Element</th><th>Gane–Sarson</th><th>Yourdon–DeMarco</th><th>Misol (AvtoBilet)</th></tr></thead><tbody>
+    <tr><td>Tashqi ob’ekt (external entity)</td><td>to‘rtburchak</td><td>to‘rtburchak</td><td>Yo‘lovchi, Tashuvchi kompaniya, To‘lov tizimi</td></tr>
+    <tr><td>Jarayon (process)</td><td>burchaklari yumaloq to‘rtburchak, raqam bilan</td><td>doira</td><td>2.0 Chipta sotish</td></tr>
+    <tr><td>Ma’lumotlar ombori (data store)</td><td>bir tomoni ochiq to‘rtburchak (D1)</td><td>ikki parallel chiziq</td><td>D1 Reyslar, D2 Chiptalar</td></tr>
+    <tr><td>Ma’lumot oqimi (data flow)</td><td colspan="2">nomlangan strelka</td><td>«To‘lov tasdig‘i», «Bo‘sh o‘rinlar ro‘yxati»</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">DFD’ning temir qoidalari</span><p>Ma’lumot hech qachon <b>jarayonsiz</b> harakatlanmaydi: tashqi ob’ekt → tashqi ob’ekt, tashqi ob’ekt → ombor va ombor → ombor oqimlari taqiqlanadi. Har bir jarayonda kamida bitta kirish va bitta chiqish oqimi bo‘ladi (faqat kirishi bor jarayon — «qora tuynuk», faqat chiqishi bor — «mo‘jiza»).</p></div>
+
+  <h3>Axborot va xulq-atvor modellari</h3>
+  <p>Axborot modeli (ER-diagramma) 8–9-ma’ruzalarda, xulq-atvor modellari esa UML doirasida 7-ma’ruzada batafsil o‘rganiladi. Hozir ularning qanday savolga javob berishini ajratib olish yetarli:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-baza: ER-model</h4><p style="margin:0">«Klinikada qanday ob’ektlar bor va ular qanday bog‘langan?» Bemor 1 — N Qabul N — 1 Shifokor. Vaqt o‘lchovi yo‘q — bu <b>statik</b> model.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Holatlar modeli</h4><p style="margin:0">«Qabul qanday holatlardan o‘tadi?» Yangi → Tasdiqlangan → Yakunlangan; Tasdiqlangan → Bekor qilingan. Hodisalar holatni o‘zgartiradi — bu <b>dinamik</b> model.</p></div>
+  </div>
+
+  <h3>Matematik va imitatsion modellar</h3>
+  <p>Ba’zi savollarga diagramma javob bera olmaydi: «Registraturada nechta registrator kerak?», «Bemor o‘rtacha necha daqiqa kutadi?». Bunday savollar uchun <b>matematik model</b> quriladi. Eng sodda navbat modeli — M/M/1 (bitta xizmat ko‘rsatuvchi, tasodifiy kelish va xizmat vaqti):</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">λ</div><h4>Kelish intensivligi</h4><p>Bir soatda o‘rtacha nechta bemor keladi.</p></div>
+    <div class="feature"><div class="ic">μ</div><h4>Xizmat intensivligi</h4><p>Registrator bir soatda o‘rtacha nechta bemorni ro‘yxatdan o‘tkaza oladi.</p></div>
+    <div class="feature"><div class="ic">ρ</div><h4>Bandlik</h4><p>ρ = λ / μ. Agar ρ ≥ 1 bo‘lsa, navbat cheksiz o‘sadi.</p></div>
+  </div>
+  <p>Navbatda o‘rtacha kutish vaqti: <code>Wq = λ / (μ · (μ − λ))</code> (soatda). Quyidagi modelda λ ni o‘zgartirib ko‘ring: bandlik 0,9 dan oshganda kutish vaqti qanday «portlashini» kuzating.</p>
+  <div class="w-py" data-title="Registratura navbati: M/M/1 modeli" data-desc="lam qiymatini 6, 9, 11, 11.5 qilib ishga tushiring. Bandlik birga yaqinlashganda kutish vaqti chiziqli emas, keskin o‘sadi.">
+  <script type="text/plain" class="kod">
+mu = 12      # registrator soatiga 12 bemorni ro‘yxatdan o‘tkazadi
+for lam in [3, 6, 9, 10, 11, 11.5]:
+    rho = lam / mu
+    wq = lam / (mu * (mu - lam)) * 60   # daqiqada
+    chiziq = "#" * int(wq // 2)
+    print(f"lambda={lam:>4}  bandlik={rho:.2f}  kutish={wq:6.1f} daq  {chiziq}")
+  </script></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Bu chiziqsiz bog‘lanish real loyihalarda juda muhim: server yoki xodim 70% band bo‘lganda hammasi yaxshi ko‘rinadi, 95% da esa navbat bir necha barobar uzayadi. Shuning uchun arxitektorlar quvvatni hech qachon «100% ga» hisoblamaydi. Murakkabroq hollarda imitatsion (simulation) modellar — masalan, AnyLogic yoki Python’dagi SimPy — ishlatiladi.</p></div>
+
+  <div class="w-py" data-title="Mini-topshiriq: navbat kalkulyatori" data-desc="Birinchi qatorda lambda, ikkinchisida mu (butun yoki kasr son) kiritiladi. Agar lambda >= mu bo‘lsa, «Navbat cheksiz o‘sadi» deb chiqaring. Aks holda ikki qator: «Bandlik: 0.75» (2 xona) va «Kutish: 15.0 daqiqa» (1 xona)." data-stdin="9\n12">
+  <script type="text/plain" class="kod">
+lam = float(input())
+mu = float(input())
+# shu yerdan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"9\n12","out":"Bandlik: 0.75\nKutish: 15.0 daqiqa","nom":"lambda=9, mu=12"},{"in":"10\n12","out":"Bandlik: 0.83\nKutish: 25.0 daqiqa","nom":"lambda=10, mu=12"},{"in":"12\n12","out":"Navbat cheksiz o‘sadi","nom":"lambda=mu"},{"in":"4\n10","out":"Bandlik: 0.40\nKutish: 4.0 daqiqa","nom":"lambda=4, mu=10"}]</script>
+  <script type="text/plain" class="yechim">
+lam = float(input())
+mu = float(input())
+if lam >= mu:
+    print("Navbat cheksiz o‘sadi")
+else:
+    rho = lam / mu
+    wq = lam / (mu * (mu - lam)) * 60
+    print(f"Bandlik: {rho:.2f}")
+    print(f"Kutish: {wq:.1f} daqiqa")
+  </script></div>
+
+  <h3>Abstraksiya darajasi: MDA yondashuvi</h3>
+  <p>OMG konsorsiumining <b>MDA</b> (Model Driven Architecture) yondashuvi modellarni texnologiyaga bog‘liqligi bo‘yicha uch qatlamga ajratadi. Bu 1-ma’ruzadagi konseptual–mantiqiy–fizik darajalarning dasturiy injiniringdagi ko‘rinishi.</p>
+  <div class="table-wrap"><div class="cap">6.5-jadval. MDA modellari</div>
+  <table><thead><tr><th>Model</th><th>Nimani tasvirlaydi</th><th>UniTizim misoli</th></tr></thead><tbody>
+    <tr><td><b>CIM</b> — hisoblashdan mustaqil</td><td>Biznes muhiti va talablar; kompyuter haqida hech narsa yo‘q</td><td>«Talaba imtihon topshiradi, o‘qituvchi baho qo‘yadi, dekanat vedomostni tasdiqlaydi»</td></tr>
+    <tr><td><b>PIM</b> — platformadan mustaqil</td><td>Tizim tuzilishi va xulq-atvori, lekin aniq texnologiyasiz</td><td>Class diagramma: Talaba, Fan, Baho; «bahoQoy()» operatsiyasi</td></tr>
+    <tr><td><b>PSM</b> — platformaga xos</td><td>Aniq texnologiya: tillar, freymvorklar, DBMS</td><td>Django modellari, PostgreSQL jadvallari, REST endpointlar</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 6.2-mavzu"><script type="application/json">
+  [{"q":"IDEF0 da «Fan dasturi» funksiya «Dars jadvalini tuzish» uchun qaysi o‘q bo‘ladi?","o":["Boshqaruv","Kirish","Chiqish","Mexanizm"],"a":0,"e":"Fan dasturi qanday jadval tuzish kerakligini belgilaydi, lekin jadval tuzilganda u o‘zgarmaydi — boshqaruv."},
+   {"q":"DFD’da qaysi oqim taqiqlangan?","o":["Tashqi ob’ekt → ma’lumotlar ombori","Tashqi ob’ekt → jarayon","Jarayon → ma’lumotlar ombori","Ma’lumotlar ombori → jarayon"],"a":0,"e":"Ma’lumot omborga faqat jarayon orqali yoziladi."},
+   {"q":"«Buyurtma qanday holatlardan o‘tadi?» degan savolga qaysi model javob beradi?","o":["Holatlar (State) modeli","ER-model","Deployment modeli","Component modeli"],"a":0,"e":"Holatlar va o‘tishlar — dinamik xulq-atvor modeli."},
+   {"q":"MDA’da Django modellari va PostgreSQL jadvallari qaysi modelga tegishli?","o":["PSM","CIM","PIM","Hech qaysiga"],"a":0,"e":"Aniq platforma tafsilotlari — platformaga xos model (PSM)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Model yaratish bosqichlari" data-sub="6.3-mavzu">
+  <h2>Tizim modelini yaratish bosqichlari</h2>
+  <p class="lead-p">Model bir urinishda «chizib tashlanmaydi». U haykal kabi qatlam-qatlam shakllanadi: avval umumiy kontur, keyin tafsilotlar, oxirida esa buyurtmachi bilan birga tekshirish. Bu bosqichlarni Andijon avtovokzali uchun <b>AvtoBilet</b> — avtobus chiptalarini sotish tizimi misolida ko‘rib chiqamiz.</p>
+
+  <ol class="steps">
+    <li><div class="st-title">Maqsad va savolni aniqlash</div><p>Model kim uchun va qaysi savolga javob berishi kerak? AvtoBilet uchun: «Chipta sotishda ma’lumot qayerdan keladi va qayerda saqlanadi?» — demak, funksional model (DFD) kerak.</p></li>
+    <li><div class="st-title">Chegara va kontekstni belgilash</div><p>Nima tizim ichida, nima tashqarida? Yo‘lovchi, kassir, tashuvchi kompaniya va to‘lov tizimi (Payme/Click) — tashqi ob’ektlar. Natija — <b>kontekst diagramma</b> (DFD 0-daraja yoki IDEF0 A-0).</p></li>
+    <li><div class="st-title">Nuqtai nazar va notatsiyani tanlash</div><p>Kim o‘qiydi? Vokzal rahbariyati uchun — BPMN yoki DFD, dasturchilar uchun — UML. Bitta loyihada notatsiyalar aralashtirilmaydi: DFD diagrammasiga UML belgilari chizilmaydi.</p></li>
+    <li><div class="st-title">Elementlarni aniqlash va lug‘at tuzish</div><p>Intervyu va hujjatlardan ot va fe’llar ajratiladi: «reys», «o‘rindiq», «chipta», «chipta sotish», «qaytarish». Atamalar lug‘ati (glossary) bir xil tushunishni ta’minlaydi: «reys» — ma’lum sanadagi qatnov, «yo‘nalish» — Andijon–Toshkent kabi doimiy marshrut.</p></li>
+    <li><div class="st-title">Bog‘lanishlar va oqimlarni chizish</div><p>Elementlar orasidagi ma’lumot oqimlari, boshqaruv, assotsiatsiyalar nomlanadi. Nomsiz strelka — model emas, bezak.</p></li>
+    <li><div class="st-title">Dekompozitsiya</div><p>Kontekstdagi yagona jarayon 3–6 ta kichik jarayonga bo‘linadi (1.0 Reyslarni yuritish, 2.0 Chipta sotish, 3.0 To‘lovni qabul qilish, 4.0 Hisobot). Har bir qadamda <b>muvozanat</b> tekshiriladi.</p></li>
+    <li><div class="st-title">Validatsiya</div><p>Model manfaatdor tomonlar bilan «yurib chiqiladi» (walkthrough): kassir bilan birga bitta chipta sotish ssenariysini model bo‘yicha kuzatish. Modellar o‘zaro solishtiriladi (CRUD-matritsa).</p></li>
+    <li><div class="st-title">AS-IS → TO-BE va versiyalash</div><p>Hozirgi holat modelidan kelajakdagi holat modeli quriladi, farqlar talablarga aylanadi. Model hujjat sifatida versiyalanadi va o‘zgarishlar tarixda saqlanadi.</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="AvtoBilet kontekst diagrammasi">
+      <defs>
+        <pattern id="m06-grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m06-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#m06-grid3)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="270" y="120" width="180" height="90" rx="16" fill="#0B1B33" stroke="#FDE68A" stroke-width="2"/>
+        <text x="360" y="150" fill="#FDE68A" text-anchor="middle" font-weight="600">0</text>
+        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle">AvtoBilet</text>
+        <text x="360" y="190" fill="#EAF4FF" text-anchor="middle">tizimi</text>
+        <rect x="30" y="40" width="140" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="100" y="67" fill="#7DD3FC" text-anchor="middle">Yo‘lovchi</text>
+        <rect x="30" y="246" width="140" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="100" y="273" fill="#7DD3FC" text-anchor="middle">Kassir</text>
+        <rect x="550" y="40" width="150" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="625" y="67" fill="#7DD3FC" text-anchor="middle">Tashuvchi</text>
+        <rect x="550" y="246" width="150" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="625" y="273" fill="#7DD3FC" text-anchor="middle">To‘lov tizimi</text>
+        <path d="M170 60L290 120" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="186" y="104" fill="#EAF4FF" font-size="11">chipta so‘rovi</text>
+        <path d="M282 132L166 78" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="150" y="40" fill="#EAF4FF" font-size="11">elektron chipta</text>
+        <path d="M170 262L280 205" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="160" y="230" fill="#EAF4FF" font-size="11">kassa savdosi</text>
+        <path d="M550 66L452 128" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="470" y="100" fill="#EAF4FF" font-size="11">reys jadvali</text>
+        <path d="M452 150L558 86" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="520" y="132" fill="#EAF4FF" font-size="11">yo‘lovchilar ro‘yxati</text>
+        <path d="M452 195L552 252" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="440" y="240" fill="#EAF4FF" font-size="11">to‘lov so‘rovi</text>
+        <path d="M560 290L440 212" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m06-ar3)"/><text x="500" y="312" fill="#EAF4FF" font-size="11">to‘lov tasdig‘i</text>
+      </g>
+    </svg>
+    <figcaption><b>6.2-rasm.</b> AvtoBilet tizimining kontekst diagrammasi (DFD, 0-daraja): bitta jarayon, to‘rtta tashqi ob’ekt, yettita oqim</figcaption>
+  </figure>
+
+  <h3>Dekompozitsiya va muvozanat qoidasi</h3>
+  <p>Kontekst diagrammadagi «0» jarayon keyingi darajada to‘rtta jarayonga bo‘linadi va ma’lumotlar omborlari paydo bo‘ladi. <b>Muvozanat (balancing)</b> qoidasi: yuqori darajadagi jarayonning barcha kirish va chiqish oqimlari uning dekompozitsiyasida ham aynan bo‘lishi shart — yangi tashqi oqim «paydo bo‘lmaydi» va mavjudi «yo‘qolmaydi».</p>
+  <div class="table-wrap"><div class="cap">6.6-jadval. AvtoBilet: 1-daraja DFD jarayonlari</div>
+  <table><thead><tr><th>Jarayon</th><th>Kiruvchi oqimlar</th><th>Chiquvchi oqimlar</th><th>Omborlar</th></tr></thead><tbody>
+    <tr><td>1.0 Reyslarni yuritish</td><td>reys jadvali (Tashuvchi)</td><td>yo‘lovchilar ro‘yxati (Tashuvchiga)</td><td>D1 Reyslar (yozadi), D2 Chiptalar (o‘qiydi)</td></tr>
+    <tr><td>2.0 Chipta sotish</td><td>chipta so‘rovi (Yo‘lovchi), kassa savdosi (Kassir), to‘lov natijasi (3.0 dan)</td><td>elektron chipta (Yo‘lovchiga), to‘lov topshirig‘i (3.0 ga)</td><td>D1 Reyslar (o‘qiydi), D2 Chiptalar (yozadi)</td></tr>
+    <tr><td>3.0 To‘lovni qabul qilish</td><td>to‘lov topshirig‘i (2.0 dan), to‘lov tasdig‘i (To‘lov tizimi)</td><td>to‘lov so‘rovi (To‘lov tizimiga), to‘lov natijasi (2.0 ga)</td><td>D3 To‘lovlar (yozadi)</td></tr>
+    <tr><td>4.0 Hisobot tayyorlash</td><td>—</td><td>kunlik hisobot (Vokzal rahbariyatiga)</td><td>D2, D3 (o‘qiydi)</td></tr>
+  </tbody></table></div>
+  <div class="w-trials" data-title="Muvozanatni tekshiring: bashorat qiling"><script type="application/json">
+  [{"t":"Yangi oqim paydo bo‘ldi","task":"<p>Yuqoridagi 6.6-jadvalda 4.0 jarayon «kunlik hisobot»ni <b>Vokzal rahbariyati</b>ga yuboradi. Lekin 6.2-rasmdagi kontekst diagrammada bunday tashqi ob’ekt ham, oqim ham yo‘q.</p>","predict":{"q":"Bu holat haqida nima deyish mumkin?","o":["Muvozanat buzilgan: kontekst diagrammaga Rahbariyat va «kunlik hisobot» oqimini qo‘shish kerak","Hammasi joyida: pastki daraja har doim ko‘proq oqimga ega bo‘ladi","4.0 jarayonni o‘chirish kerak","Hisobotni ma’lumotlar omboriga aylantirish kerak"],"a":0},"result":"Muvozanat buzilgan.","why":"Pastki darajada <b>ichki</b> oqimlar (2.0 → 3.0) ko‘payishi normal, lekin <b>tashqi</b> oqimlar ikki darajada bir xil bo‘lishi shart. Dekompozitsiya paytida unutilgan talab topildi — modellashtirishning asosiy foydasi aynan shu."},
+   {"t":"Ichki oqim","task":"<p>2.0 «Chipta sotish» jarayoni 3.0 «To‘lovni qabul qilish» ga «to‘lov topshirig‘i» oqimini yuboradi. Bu oqim kontekst diagrammada yo‘q.</p>","predict":{"q":"Muvozanat buzilganmi?","o":["Yo‘q, bu ichki oqim — u kontekstda ko‘rinmasligi kerak","Ha, kontekstga qo‘shish kerak","Ha, uni o‘chirish kerak","Faqat Gane–Sarson notatsiyasida buziladi"],"a":0},"result":"Buzilmagan.","why":"Kontekst diagrammada butun tizim bitta «qora quti». Uning ichidagi jarayonlar orasidagi oqimlar faqat dekompozitsiyada ko‘rinadi."},
+   {"t":"Omborsiz yozish","task":"<p>Talaba chizgan diagrammada «Yo‘lovchi» to‘rtburchagidan to‘g‘ridan-to‘g‘ri «D2 Chiptalar» omboriga strelka chizilgan.</p>","predict":{"q":"Qanday xato?","o":["Tashqi ob’ekt omborga jarayonsiz yoza olmaydi","Xato yo‘q","Strelka yo‘nalishi teskari bo‘lishi kerak","Ombor nomi raqamsiz"],"a":0},"result":"DFD qoidasi buzilgan.","why":"Ma’lumotni omborga faqat jarayon yozadi. To‘g‘risi: Yo‘lovchi → 2.0 Chipta sotish → D2 Chiptalar."}]
+  </script></div>
+
+  <h3>Validatsiya: CRUD-matritsa</h3>
+  <p>Funksional va axborot modellari bir-biriga mos kelishi kerak. Buni tekshirishning oddiy, lekin kuchli usuli — <b>CRUD-matritsa</b>: satrlarda jarayonlar, ustunlarda ma’lumot ob’ektlari, kataklarda esa C (Create — yaratadi), R (Read — o‘qiydi), U (Update — o‘zgartiradi), D (Delete — o‘chiradi).</p>
+  <div class="table-wrap"><div class="cap">6.7-jadval. AvtoBilet uchun CRUD-matritsa</div>
+  <table><thead><tr><th>Jarayon \ Ob’ekt</th><th>Reys</th><th>O‘rindiq</th><th>Chipta</th><th>To‘lov</th><th>Yo‘lovchi</th></tr></thead><tbody>
+    <tr><td>1.0 Reyslarni yuritish</td><td>C R U D</td><td>C</td><td>R</td><td>—</td><td>—</td></tr>
+    <tr><td>2.0 Chipta sotish</td><td>R</td><td>R U</td><td>C</td><td>—</td><td>C R</td></tr>
+    <tr><td>3.0 To‘lovni qabul qilish</td><td>—</td><td>—</td><td>U</td><td>C U</td><td>—</td></tr>
+    <tr><td>4.0 Hisobot tayyorlash</td><td>R</td><td>R</td><td>R</td><td>R</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Matritsa nimani ko‘rsatadi?</span><p>Har bir ob’ekt kamida bitta jarayonda <b>yaratilishi</b> (C) kerak, aks holda u qayerdan paydo bo‘lishi noma’lum. Hech kim o‘qimaydigan (R yo‘q) ob’ekt — keraksiz bo‘lishi mumkin. Jadvalda <b>chiptani qaytarish</b> jarayoni yo‘qligi ko‘rinib turibdi: chipta hech qachon bekor qilinmaydi — bu yangi talab. «Yo‘lovchi» ob’ektini esa faqat sotish ishlatadi; uni o‘zgartirish (U) va o‘chirish (D) jarayonlari yo‘q — shaxsga doir ma’lumotlar talablari nuqtai nazaridan bu ham savol tug‘diradi.</p></div>
+
+  <h3>AS-IS va TO-BE</h3>
+  <div class="table-wrap"><div class="cap">6.8-jadval. «Shifo» klinikasi: navbatga yozish jarayoni</div>
+  <table><thead><tr><th>Qadam</th><th>AS-IS (hozir)</th><th>TO-BE (tizimdan keyin)</th><th>Hosil bo‘lgan talab</th></tr></thead><tbody>
+    <tr><td>Murojaat</td><td>Bemor telefon qiladi yoki navbatda turadi</td><td>Bemor mobil ilova yoki Telegram-bot orqali yoziladi</td><td>FR: onlayn yozilish; NFR: 24/7 mavjudlik</td></tr>
+    <tr><td>Bo‘sh vaqtni topish</td><td>Registrator qog‘oz jurnalni varaqlaydi</td><td>Tizim bo‘sh slotlarni avtomatik ko‘rsatadi</td><td>FR: slotlarni hisoblash; NFR: 2 s dan tez javob</td></tr>
+    <tr><td>Eslatma</td><td>Yo‘q — bemorlarning bir qismi kelmaydi</td><td>Qabuldan 24 soat oldin SMS</td><td>FR: SMS-integratsiya</td></tr>
+    <tr><td>Hisobot</td><td>Oy oxirida qo‘lda sanaladi</td><td>Hisobot real vaqtda</td><td>FR: hisobotlar moduli</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Model yaratish bosqichlarini tartiblang" data-desc="Bosqichlarni to‘g‘ri ketma-ketlikka keltiring (sudrang yoki ↑ ↓ tugmalarini bosing)."><script type="application/json">
+  ["Model maqsadi va javob beriladigan savolni aniqlash","Tizim chegarasi va kontekst diagrammani chizish","Nuqtai nazar va notatsiyani tanlash","Elementlarni aniqlash va atamalar lug‘atini tuzish","Bog‘lanish va oqimlarni nomlab chizish","Dekompozitsiya va muvozanatni tekshirish","Manfaatdor tomonlar bilan validatsiya (walkthrough, CRUD)","TO-BE modeliga o‘tish va versiyalash"]
+  </script></div>
+
+  <h3>Model sifatini tekshirish ro‘yxati</h3>
+  <p>Modelingizni topshirishdan oldin quyidagi ro‘yxat bo‘yicha o‘zingizni tekshiring. Har bir bajarilgan band uchun belgi qo‘ying.</p>
+  <ul class="checklist">
+    <li data-pts="1">Model maqsadi va o‘quvchisi diagramma sarlavhasida yoki izohda yozilgan</li>
+    <li data-pts="1">Tizim chegarasi aniq: nima ichida, nima tashqarida</li>
+    <li data-pts="1">Barcha elementlar va oqimlar nomlangan, atamalar lug‘atga mos</li>
+    <li data-pts="1">Bitta diagrammada bitta notatsiya ishlatilgan</li>
+    <li data-pts="1">Dekompozitsiya darajalari muvozanatda</li>
+    <li data-pts="1">Bitta diagrammada 3–9 ta asosiy element (o‘qiluvchanlik)</li>
+    <li data-pts="1">Funksional va axborot modellari CRUD-matritsa bilan solishtirilgan</li>
+    <li data-pts="1">Model kamida bitta manfaatdor tomon bilan ko‘rib chiqilgan</li>
+  </ul>
+  <div class="pyto"><p>Kognitiv psixologiyada «7 ± 2» haqidagi mashhur kuzatuv (Jorj Miller, 1956) bor. Uni qat’iy qoida deb bilmang, lekin diagrammada 25 ta quti bo‘lsa, buyurtmachi uni o‘qimaydi — dekompozitsiya qiling.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <p class="lead-p">Quyidagi xatolar magistrlik dissertatsiyalari va real loyiha hujjatlarida ham tez-tez uchraydi.</p>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun yomon</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Bitta diagrammaga «hammasini» chizish</td><td>O‘qib bo‘lmaydi, hech qaysi savolga aniq javob bermaydi</td><td>Har bir diagramma — bitta maqsad, bitta nuqtai nazar</td></tr>
+    <tr><td>Notatsiyalarni aralashtirish (DFD ichida UML aktyori)</td><td>Belgilar ma’nosi noaniq bo‘ladi</td><td>Bitta notatsiyani tanlab, qoidalariga amal qilish</td></tr>
+    <tr><td>IDEF0’da kirish va boshqaruvni chalkashtirish</td><td>Qaysi narsa o‘zgarishi va qaysi biri qoida ekanligi noaniq</td><td>Savol: «funksiya buni o‘zgartiradimi?» Ha — kirish, yo‘q — boshqaruv</td></tr>
+    <tr><td>Nomsiz strelkalar</td><td>Nima uzatilayotgani noma’lum — model emas, rasm</td><td>Har bir oqim ot bilan nomlanadi</td></tr>
+    <tr><td>Faqat AS-IS yoki faqat TO-BE</td><td>Faqat AS-IS — yechim yo‘q; faqat TO-BE — o‘zgarish asoslanmagan</td><td>Ikkalasi va ular orasidagi farqlar (gap analysis)</td></tr>
+    <tr><td>Modelni bir marta chizib, yangilamaslik</td><td>Kod va model ajralib ketadi, hujjat yolg‘on gapira boshlaydi</td><td>Modelni versiyalash, «diagram as code» (PlantUML, Mermaid)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Model = tasvirlash + soddalashtirish + pragmatiklik. Model ≠ diagramma ≠ ko‘rinish.</li>
+    <li>Uch nuqtai nazar: funksional (nima qiladi?), axborot (nimani saqlaydi?), xulq-atvor (qachon, qanday?).</li>
+    <li>Statik modellar — tuzilma, dinamik modellar — vaqt bo‘yicha o‘zgarish.</li>
+    <li>IDEF0: kirish chapdan, boshqaruv yuqoridan, chiqish o‘ngga, mexanizm pastdan (ICOM).</li>
+    <li>DFD: tashqi ob’ekt, jarayon, ombor, oqim; ma’lumot jarayonsiz harakatlanmaydi; darajalar muvozanatda.</li>
+    <li>Bosqichlar: maqsad → kontekst → notatsiya → elementlar → bog‘lanishlar → dekompozitsiya → validatsiya → TO-BE.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baho qo‘yish jarayonining IDEF0 modelida «Baholash nizomi» — boshqaruv, «Elektron vedomost» — chiqish, «O‘qituvchi» — mexanizm.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Uzum kabi bozorda «Buyurtma» holatlari modeli kuryer, ombor va mijoz ilovasi uchun yagona haqiqat manbai bo‘ladi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>CRUD-matritsa chipta qaytarish jarayoni unutilganini kod yozilishidan oldin ko‘rsatadi.</div>
+  </div>
+  <div class="w-match" data-title="Savol va model turi"><script type="application/json">
+  [["Bemor qabulga qaysi ketma-ketlikda yoziladi?","Activity / BPMN (xulq-atvor)"],["Klinika qaysi ma’lumotlarni saqlaydi?","ER-diagramma (axborot)"],["Funksiyani qaysi qoidalar boshqaradi va kim bajaradi?","IDEF0 (funksional)"],["Ma’lumot qaysi omborga yoziladi va qayerdan o‘qiladi?","DFD (funksional)"],["Buyurtma qanday holatlardan o‘tadi?","State diagramma (dinamik)"],["Registraturada nechta xodim kerak?","Matematik navbat modeli"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"IDEF0 diagrammasidagi har bir funksiyada kamida bitta boshqaruv va bitta chiqish bo‘lishi kerak.","a":true,"e":"Bu IDEF0 standartining talabi: boshqaruvsiz funksiya nazoratsiz, chiqishsiz funksiya foydasiz."},
+   {"s":"DFD’da ikki tashqi ob’ekt bir-biriga to‘g‘ridan-to‘g‘ri ma’lumot uzatishi mumkin.","a":false,"e":"Tizim tashqarisidagi aloqalar DFD’da ko‘rsatilmaydi: oqim doimo jarayon orqali o‘tadi."},
+   {"s":"PIM modeli aniq dasturlash tili va DBMS’ni ko‘rsatadi.","a":false,"e":"PIM platformadan mustaqil; aniq texnologiya PSM’da."},
+   {"s":"Bandlik 0,95 bo‘lgan navbatda kutish vaqti bandlik 0,5 dagiga qaraganda ko‘p marta ortiq bo‘ladi.","a":true,"e":"M/M/1 modelida kutish vaqti ρ/(1−ρ) ga proporsional: 0,5 da 1, 0,95 da 19 — chiziqsiz o‘sish."},
+   {"s":"CRUD-matritsada hech bir jarayon yaratmaydigan ob’ekt bo‘lsa, bu modelda bo‘shliq borligini bildiradi.","a":true,"e":"Ob’ekt qayerdan paydo bo‘lishi noma’lum — yo jarayon tushib qolgan, yo ob’ekt ortiqcha."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Modelning «soddalashtirish» (reduction) xossasi nimani anglatadi?","o":["Model originalning faqat maqsad uchun muhim xususiyatlarini oladi","Model originaldan kichik o‘lchamda chiziladi","Model faqat matn ko‘rinishida bo‘ladi","Model har doim matematik formula bo‘ladi"],"a":0,"e":"Soddalashtirish — ahamiyatsiz tafsilotlarni ataylab tashlab yuborish."},
+   {"q":"Model va diagramma o‘rtasidagi to‘g‘ri munosabat qaysi?","o":["Diagramma — modelning bir qismiga ochilgan ko‘rinish","Model — bitta diagramma","Diagramma modeldan katta","Ular sinonim"],"a":0,"e":"Model elementlar repozitoriysi, diagramma esa uning bir qismini ko‘rsatadi."},
+   {"q":"Quyidagilardan qaysi biri dinamik (xulq-atvor) model?","o":["Holatlar diagrammasi","ER-diagramma","Class diagramma","Component diagramma"],"a":0,"e":"Holatlar va o‘tishlar vaqt bo‘yicha o‘zgarishni tasvirlaydi."},
+   {"q":"IDEF0’da «Registrator» qaysi o‘q bilan ko‘rsatiladi?","o":["Mexanizm (pastdan)","Kirish (chapdan)","Boshqaruv (yuqoridan)","Chiqish (o‘ngga)"],"a":0,"e":"Funksiyani bajaruvchi resurs — mexanizm."},
+   {"q":"IDEF0 dekompozitsiya diagrammasida tavsiya etilgan funksiyalar soni?","o":["3–6","1–2","10–15","Cheklanmagan"],"a":0,"e":"Kam bo‘lsa — ma’nosiz, ko‘p bo‘lsa — o‘qib bo‘lmaydi."},
+   {"q":"DFD’da qaysi element yo‘q?","o":["Boshqaruv o‘qi","Tashqi ob’ekt","Ma’lumotlar ombori","Jarayon"],"a":0,"e":"Boshqaruv — IDEF0 tushunchasi; DFD faqat ma’lumot oqimlarini ko‘rsatadi."},
+   {"q":"DFD darajalari orasidagi muvozanat qoidasi nimani talab qiladi?","o":["Yuqori darajadagi tashqi oqimlar pastki darajada ham aynan bo‘lishi","Har darajada jarayonlar soni teng bo‘lishi","Omborlar faqat kontekstda bo‘lishi","Pastki darajada oqim bo‘lmasligi"],"a":0,"e":"Tashqi kirish va chiqishlar saqlanadi; ichki oqimlar qo‘shilishi mumkin."},
+   {"q":"MDA’dagi CIM modeli nimani tasvirlaydi?","o":["Kompyuterga bog‘liq bo‘lmagan biznes muhitini va talablarni","Dastur kodini","Server konfiguratsiyasini","Ma’lumotlar bazasi indekslarini"],"a":0,"e":"Computation Independent Model — hisoblashdan mustaqil."},
+   {"q":"M/M/1 modelida λ = 10, μ = 12 (soatiga). Bandlik qancha?","o":["≈ 0,83","1,2","0,12","2"],"a":0,"e":"ρ = λ/μ = 10/12 ≈ 0,83."},
+   {"q":"CRUD-matritsa nimani tekshirish uchun ishlatiladi?","o":["Funksional va axborot modellarining o‘zaro mosligini","Interfeys ranglarini","Server yuklamasini","Dastur kodining uslubini"],"a":0,"e":"Jarayonlar × ob’ektlar jadvali bo‘shliq va ortiqchaliklarni ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Model nima? Modellashtirish deganda nima tushuniladi?</summary><p>Model — originalning muayyan maqsad uchun soddalashtirilgan tasviri. Modellashtirish — tizimni o‘rganish yoki loyihalash uchun uning modellarini qurish, tahlil qilish va tekshirish jarayoni.</p></details>
+    <details class="qa"><summary>Staxovyak bo‘yicha modelning uch xossasini tushuntiring.</summary><p>Tasvirlash (doimo nimanidir tasvirlaydi), soddalashtirish (faqat muhim xususiyatlar), pragmatiklik (kim uchun, qachon, qaysi maqsadda).</p></details>
+    <details class="qa"><summary>Model, diagramma va ko‘rinishning farqi nimada?</summary><p>Model — elementlar repozitoriysi; diagramma — uning bir qismini ko‘rsatuvchi oyna; ko‘rinish — bitta nuqtai nazarga tegishli diagrammalar guruhi.</p></details>
+    <details class="qa"><summary>Kruxtenning «4+1» modelidagi ko‘rinishlarni sanang.</summary><p>Mantiqiy, jarayon, ishlab chiqish, fizik va ularni birlashtiruvchi ssenariylar (Use Case).</p></details>
+    <details class="qa"><summary>Modellar qanday mezonlar bo‘yicha tasniflanadi?</summary><p>Tabiati (statik/dinamik), nuqtai nazari (funksional, axborot, xulq-atvor), abstraksiya darajasi (konseptual, mantiqiy, fizik; CIM, PIM, PSM), vaqtga munosabati (AS-IS, TO-BE), shakli, rasmiylik darajasi.</p></details>
+    <details class="qa"><summary>Strukturaviy va ob’ektga yo‘naltirilgan yondashuvlar qanday farqlanadi?</summary><p>Strukturaviy yondashuvda tizim funksiyalar ierarxiyasi, ma’lumot alohida (IDEF0, DFD, ER); ob’ektga yo‘naltirilganda ma’lumot va xulq-atvor ob’ektlarda birlashgan (UML).</p></details>
+    <details class="qa"><summary>IDEF0’dagi ICOM o‘qlarini misol bilan tushuntiring.</summary><p>«Baho qo‘yish»: kirish — imtihon javoblari, boshqaruv — baholash nizomi, chiqish — vedomost, mexanizm — o‘qituvchi va HEMIS.</p></details>
+    <details class="qa"><summary>DFD elementlari va asosiy qoidalarini ayting.</summary><p>Tashqi ob’ekt, jarayon, ma’lumotlar ombori, oqim. Ma’lumot jarayonsiz harakatlanmaydi; har jarayonda kirish va chiqish bor; darajalar muvozanatda.</p></details>
+    <details class="qa"><summary>Tizim modelini yaratish bosqichlarini sanab bering.</summary><p>Maqsad va savol, chegara va kontekst, notatsiya, elementlar va lug‘at, bog‘lanishlar, dekompozitsiya, validatsiya, TO-BE va versiyalash.</p></details>
+    <details class="qa"><summary>AS-IS va TO-BE modellari nima uchun kerak?</summary><p>AS-IS hozirgi muammolarni ko‘rsatadi, TO-BE kelajakdagi holatni; ular orasidagi farqlar tizimga qo‘yiladigan talablarga aylanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarini tahlil qilish va modellashtirish usullarini o‘rganish»</b> (10 soat). 5-ma’ruzada tahlil usullarini ko‘rgan edingiz, ushbu darsda esa mavzuning modellashtirish qismi bo‘yicha ishlaysiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun <b>IDEF0 A-0</b> kontekst diagrammasini chizing (kamida 2 ta kirish, 2 ta boshqaruv, 2 ta chiqish, 2 ta mexanizm) va uni 3–5 funksiyaga dekompozitsiya qiling (A0).</li>
+    <li>Shu tizim uchun <b>DFD</b> kontekst diagrammasi va 1-daraja diagrammasini chizing; muvozanatni jadval bilan isbotlang.</li>
+    <li>Kamida 4 jarayon va 5 ob’ektdan iborat <b>CRUD-matritsa</b> tuzib, undan kamida 2 ta xulosa (tushib qolgan jarayon yoki ortiqcha ob’ekt) chiqaring.</li>
+    <li>Asosiy jarayon uchun AS-IS va TO-BE jadvalini (6.8-jadval kabi) tuzing va farqlardan 3 ta talab shakllantiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: modellashtiriladigan tizim"><script type="application/json">
+  ["Universitet kutubxonasida kitob berish va qaytarish tizimi","Talabalar turar joyiga joylashtirish tizimi","Shahar poliklinikasida laboratoriya tahlillari tizimi","Onlayn oziq-ovqat yetkazib berish xizmati","Avtovokzalda chipta sotish va qaytarish tizimi","Mehmonxonada xona bron qilish tizimi","Universitetda magistratura qabul komissiyasi tizimi","Avtoservisda ta’mirlash buyurtmalari tizimi","Dorixona tarmog‘ida retsept bo‘yicha dori berish tizimi","Fitnes-klubda abonement va mashg‘ulotlar tizimi","Kinoteatrda chipta sotish tizimi","Kommunal xizmatlar uchun murojaatlarni qabul qilish tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>IDEF0 A-0 va A0 diagrammalari qoidalarga mos (ICOM to‘g‘ri, 3–6 funksiya, nomlar fe’l/ot)</td><td>1,5</td></tr>
+    <tr><td>DFD kontekst va 1-daraja diagrammalari to‘g‘ri, muvozanat isbotlangan</td><td>1,5</td></tr>
+    <tr><td>CRUD-matritsa to‘liq va undan asosli xulosalar chiqarilgan</td><td>1</td></tr>
+    <tr><td>AS-IS / TO-BE jadvali va talablar mantiqan bog‘langan</td><td>0,5</td></tr>
+    <tr><td>Rasmiylashtirish (CASE vosita yoki draw.io/PlantUML), atamalar lug‘ati</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Model — maqsadli soddalashtirish</b>Tasvirlaydi, soddalashtiradi, aniq o‘quvchi va savolga xizmat qiladi.</div>
+    <div><b>Model ≠ diagramma</b>Model — repozitoriy, diagramma — oyna, ko‘rinish — nuqtai nazar.</div>
+    <div><b>Uch nuqtai nazar</b>Funksional, axborot va xulq-atvor modellari bir-birini to‘ldiradi.</div>
+    <div><b>Statik va dinamik</b>Tuzilma (ER, Class) va vaqt bo‘yicha o‘zgarish (State, Activity, BPMN).</div>
+    <div><b>IDEF0 va DFD</b>ICOM o‘qlari; ma’lumot jarayonsiz harakatlanmaydi; darajalar muvozanatda.</div>
+    <div><b>Matematik modellar</b>Navbat modeli quvvat va kutish vaqtini diagrammasiz baholaydi.</div>
+    <div><b>Bosqichlar</b>Maqsad → kontekst → notatsiya → elementlar → bog‘lanishlar → dekompozitsiya → validatsiya.</div>
+    <div><b>Validatsiya</b>Walkthrough, muvozanat va CRUD-matritsa modeldagi bo‘shliqlarni koddan oldin topadi.</div>
+  </div>
+</section>

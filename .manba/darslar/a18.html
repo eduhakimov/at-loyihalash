@@ -1,0 +1,576 @@
+<!--meta
+{
+  "lead": "Axborot tizimi hech qachon yolg‘iz yashamaydi: Uzum to‘lov tizimi, logistika va SMS-shlyuz bilan, klinika — SMS va davlat servislari bilan, universitet — bank bilan ma’lumot almashadi. Bugun almashinuvni loyihalaysiz: integratsiya usulini tanlash, REST API shartnomasi, JSON validatsiyasi, format o‘zgartirish, sinxron va asinxron (navbat orqali) aloqa, qayta urinish, idempotentlik va imzolangan webhook.",
+  "goals": [
+    "vaziyatga qarab integratsiya usulini (fayl, umumiy baza, API, xabar navbati) asoslab tanlay olasiz",
+    "resurslarga yo‘naltirilgan REST API ni metodlar, URL va holat kodlari bilan loyihalay olasiz",
+    "kiruvchi JSON xabarni shartnoma (sxema) bo‘yicha validatsiya qila olasiz",
+    "bir tizim formatini boshqasiga o‘zgartiruvchi xaritalashni (mapping) yoza olasiz",
+    "sinxron va asinxron aloqaning foydalanuvchi kutish vaqti va ishonchlilikka ta’sirini taqqoslay olasiz",
+    "qayta urinish (backoff), idempotentlik va webhook imzosini tekshirishni amalga oshira olasiz"
+  ],
+  "z": "Shartnoma — integratsiya qonuni",
+  "pyto": "Integratsiyada eng muhim qoida: <b>tarmoq ishonchsiz</b>. Har bir tashqi chaqiruv sekinlashishi, javobsiz qolishi yoki ikki marta yetib kelishi mumkin. Loyihada har bir almashinuv uchun uch savolga javob yozing: «Javob kelmasa nima qilamiz? Ikki marta kelsa-chi? Format o‘zgarsa-chi?»"
+}
+-->
+<div class="hook"><b class="q">Nega bitta SMS-shlyuz butun marketpleysni «yiqitdi»?</b><p>Kechki aksiya. Xaridorlar «Buyurtma berish»ni bosmoqda. Buyurtma, to‘lov va ombor bir zumda ishlaydi, lekin oxirida tizim SMS-shlyuzga «Buyurtmangiz qabul qilindi» deb yozadi — u esa yuklamadan javob bermay qoldi. Har bir so‘rov 30 soniya kutib, xato bilan tugayapti, pul esa yechilgan. Bir necha daqiqada serverning barcha ulanishlari band bo‘ldi va sayt to‘xtadi. Sabab — SMS emas, <b>ma’lumotlar almashinuvining noto‘g‘ri loyihasi</b>: ikkinchi darajali xabar asosiy jarayonni sinxron kutib turgan. Bugun bunday zanjirlarni to‘g‘ri chizishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Ma’lumotlar almashinuvini loyihalashda kerak bo‘ladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"API (Application Programming Interface)","d":"Tizim boshqa dasturlarga taqdim etadigan rasmiy kirish nuqtasi: operatsiyalar, ma’lumot formatlari va qoidalar to‘plami."},
+   {"t":"REST","d":"HTTP ustidagi arxitektura uslubi: <b>resurslar</b> (<code>/qabullar/15</code>) va standart <b>metodlar</b> (GET, POST, PUT, PATCH, DELETE), holatsiz so‘rovlar, standart holat kodlari."},
+   {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
+   {"t":"Shartnoma (API contract, OpenAPI)","d":"Endpointlar, so‘rov va javob sxemalari, xato kodlari yozilgan rasmiy hujjat. Ikki jamoa unga tayanib parallel ishlaydi."},
+   {"t":"Sinxron va asinxron aloqa","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
+   {"t":"Xabar navbati (message queue / broker)","d":"Xabarlarni vaqtincha saqlab, qabul qiluvchiga yetkazuvchi oraliq tizim (RabbitMQ, Kafka va h.k.). Ishlab chiqaruvchi va iste’molchini vaqt bo‘yicha ajratadi."},
+   {"t":"Idempotentlik (idempotency)","d":"Bir xil so‘rovni bir necha marta yuborish natijani bir martalikdan o‘zgartirmasligi. To‘lovda <b>idempotentlik kaliti</b> ikki marta pul yechilishining oldini oladi."},
+   {"t":"Webhook","d":"Tashqi tizim hodisa ro‘y berganda sizning URL’ingizga o‘zi HTTP so‘rov yuboradi: «101-buyurtma to‘landi». Haqiqiyligi odatda imzo (HMAC) bilan tekshiriladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar almashinuvini tashkil etish</strong> — tizim qismlari va tashqi tizimlar o‘rtasida qaysi ma’lumot, qaysi formatda, qaysi kanal va protokol orqali, qanday tezlik va kafolat bilan uzatilishini belgilash hamda xatolar, takrorlar va o‘zgarishlarga chidamli mexanizmlarni loyihalash. Natija — <b>integratsiya xaritasi</b> va har bir aloqa uchun <b>shartnoma</b>.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="To‘rt asosiy integratsiya usuli">
+      <defs>
+        <pattern id="a18-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a18-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a18-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+        <text x="90" y="26" fill="#FDE68A" font-weight="600">1. FAYL ALMASHISH</text>
+        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">A</text>
+        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B</text>
+        <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">CSV kechasi</text>
+        <text x="90" y="116" fill="#AFC6E2" font-size="10">sodda, lekin kechikadi</text>
+
+        <text x="270" y="26" fill="#FDE68A" font-weight="600">2. UMUMIY BAZA</text>
+        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">A</text>
+        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B</text>
+        <path d="M245 90h50v28h-50z" fill="none" stroke="#FB7185"/><text x="270" y="108" fill="#FB7185">DB</text>
+        <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">tez, lekin qattiq bog‘lanish</text>
+
+        <text x="450" y="26" fill="#FDE68A" font-weight="600">3. API (RPC/REST)</text>
+        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">A</text>
+        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B</text>
+        <path d="M432 52H467" stroke="#FDE68A" marker-end="url(#a18-ar)"/><path d="M467 64H435" stroke="#34D399" marker-end="url(#a18-ar)"/>
+        <text x="450" y="96" fill="#AFC6E2" font-size="10">so‘rov → javob</text><text x="450" y="116" fill="#AFC6E2" font-size="10">aniq, lekin B ishlashi shart</text>
+
+        <text x="630" y="26" fill="#FDE68A" font-weight="600">4. XABAR NAVBATI</text>
+        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">A</text>
+        <rect x="610" y="44" width="40" height="26" rx="4" fill="none" stroke="#34D399"/><path d="M618 50v14M626 50v14M634 50v14" stroke="#34D399"/>
+        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B</text>
+        <path d="M600 57h8M650 57h8" stroke="#FDE68A"/>
+        <text x="630" y="96" fill="#AFC6E2" font-size="10">A kutmaydi, B keyin oladi</text><text x="630" y="116" fill="#AFC6E2" font-size="10">chidamli, lekin murakkab</text>
+
+        <path d="M20 160H700" stroke="#7DD3FC" stroke-opacity=".5"/>
+        <text x="20" y="182" fill="#EAF4FF" text-anchor="start">Qaror mezonlari:</text>
+        <text x="20" y="202" fill="#AFC6E2" text-anchor="start">• ma’lumot qanchalik tez kerak (real vaqt / kun oxirida)   • B ishlamay qolsa A to‘xtashi mumkinmi</text>
+        <text x="20" y="222" fill="#AFC6E2" text-anchor="start">• kim kimga moslashadi (format egasi)   • yo‘qolishi va takrorlanishiga chidamlilik   • xavfsizlik chegarasi</text>
+      </g>
+    </svg>
+    <figcaption><b>18.1-rasm.</b> To‘rt asosiy integratsiya usuli va ularni tanlash mezonlari</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">18.1-jadval. REST: metodlar va holat kodlari (eng ko‘p ishlatiladiganlari)</div>
+  <table><thead><tr><th>Metod</th><th>Ma’nosi</th><th>Idempotentmi?</th><th>Muvaffaqiyat kodi</th></tr></thead><tbody>
+    <tr><td><code>GET /qabullar/15</code></td><td>resursni o‘qish</td><td>ha (va xavfsiz)</td><td>200 OK</td></tr>
+    <tr><td><code>POST /qabullar</code></td><td>yangi resurs yaratish</td><td>yo‘q (kalit bilan qilinadi)</td><td>201 Created</td></tr>
+    <tr><td><code>PUT /qabullar/15</code></td><td>resursni to‘liq almashtirish</td><td>ha</td><td>200 yoki 204</td></tr>
+    <tr><td><code>PATCH /qabullar/15</code></td><td>qisman o‘zgartirish</td><td>umuman olganda kafolatlanmaydi</td><td>200 OK</td></tr>
+    <tr><td><code>DELETE /qabullar/15</code></td><td>resursni o‘chirish (bekor qilish)</td><td>ha</td><td>204 No Content</td></tr>
+  </tbody></table></div>
+  <p>Xato kodlari: <b>400</b> — so‘rov noto‘g‘ri (validatsiya), <b>401</b> — autentifikatsiya yo‘q, <b>403</b> — huquq yo‘q, <b>404</b> — resurs topilmadi, <b>409</b> — ziddiyat (vaqt band bo‘lib qoldi), <b>429</b> — so‘rovlar juda ko‘p, <b>5xx</b> — server tomonidagi xato (qayta urinish mumkin).</p>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ikki tizimni bitta umumiy bazaga ulash — eng sodda va shuning uchun eng yaxshi integratsiya usuli.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
+   {"s":"GET so‘rovi resurs holatini o‘zgartirmasligi kerak.","a":true,"e":"GET — xavfsiz metod: uni brauzer, kesh yoki qidiruv roboti istalgancha takrorlashi mumkin."},
+   {"s":"Yangi qabul muvaffaqiyatli yaratilganda eng mos javob kodi — 201 Created.","a":true,"e":"201 va yangi resurs manzili (Location) yoki uning tasviri qaytariladi."},
+   {"s":"Asinxron aloqada xabar yo‘qolmasligini xabar navbati kafolatlaydi, shuning uchun qabul qiluvchida takrorni tekshirish shart emas.","a":false,"e":"Ko‘p navbatlar «kamida bir marta» (at-least-once) yetkazadi — xabar ikki marta kelishi mumkin. Qabul qiluvchi idempotent bo‘lishi shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ma’lumotlar almashinuvi" data-sub="18-amaliy">
+  <h2>Axborot tizimida ma’lumotlar almashinuvini tashkil etish</h2>
+  <p class="lead-p">Ish rejasi: <b>1)</b> integratsiya xaritasi — kim kim bilan nima almashadi; <b>2)</b> har bir aloqa uchun usul tanlash; <b>3)</b> API shartnomasini yozish; <b>4)</b> ishonchlilik mexanizmlari: validatsiya, timeout, qayta urinish, idempotentlik, imzo.</p>
+
+  <h3>Namunaviy topshiriq 1. Integratsiya xaritasi (marketpleys)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Barcha tashqi aloqalarni sanang</div><p>17-amaliyotdagi C4 konteyner diagrammasidan: to‘lov tizimi, SMS-shlyuz, logistika API, soliq (fiskal chek), sotuvchi kabineti (ichki), mobil ilova (ichki).</p></li>
+    <li><div class="st-title">Har biri uchun 4 savol</div><p>Qanday ma’lumot? Qaysi yo‘nalish? Qanchalik tez kerak? U ishlamasa asosiy jarayon to‘xtashi kerakmi?</p></li>
+    <li><div class="st-title">Usulni tanlang</div><p>To‘lov — natija <b>darhol</b> kerak: sinxron API + webhook tasdig‘i. SMS va logistika — ikkinchi darajali: <b>asinxron</b>, navbat orqali. Sotuvchilarga kunlik hisobot — fayl (CSV) yetarli.</p></li>
+    <li><div class="st-title">Jadvalga yozing</div><p>Quyidagi jadval — loyiha hujjatining «Integratsiyalar» bo‘limi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">18.2-jadval. Integratsiya xaritasi (namuna)</div>
+  <table><thead><tr><th>Aloqa</th><th>Ma’lumot</th><th>Usul</th><th>Format</th><th>Xatoda</th></tr></thead><tbody>
+    <tr><td>Buyurtma → To‘lov tizimi</td><td>summa, buyurtma_id</td><td>sinxron REST, timeout 10 s</td><td>JSON</td><td>«To‘lov amalga oshmadi», buyurtma «to‘lov kutilmoqda»da qoladi</td></tr>
+    <tr><td>To‘lov tizimi → Buyurtma</td><td>to‘lov holati</td><td>webhook (imzoli)</td><td>JSON + HMAC</td><td>200 qaytmasa provayder qayta yuboradi — idempotent qabul</td></tr>
+    <tr><td>Buyurtma → SMS</td><td>telefon, matn</td><td>asinxron navbat</td><td>JSON hodisa</td><td>navbatda qoladi, backoff bilan qayta urinish</td></tr>
+    <tr><td>Buyurtma → Logistika</td><td>manzil, posilka</td><td>asinxron navbat</td><td>JSON hodisa</td><td>qayta urinish, 1 soatdan keyin operatorga ogohlantirish</td></tr>
+    <tr><td>Hisobot → Sotuvchilar</td><td>kunlik savdo</td><td>fayl (CSV), kechasi</td><td>CSV, UTF-8</td><td>ertasi kuni qayta yaratiladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: sinxron va asinxron zanjir simulyatori</h3>
+  <p>Buyurtma berish jarayoni 5 ta qadamdan iborat. Rejimni tanlang, nosozlik qo‘shing va «Buyurtma berish»ni bosing. Grafik har bir qadam qachon bajarilganini va <b>foydalanuvchi qancha kutganini</b> ko‘rsatadi.</p>
+  <div class="card" id="a18-sim">
+    <style>
+      #a18-sim .a18-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.88rem;margin-bottom:10px}
+      #a18-sim svg{width:100%;height:auto;border-radius:10px;display:block}
+      #a18-sim .a18-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+      #a18-sim .a18-k{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.84rem}
+      #a18-sim .a18-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
+      #a18-sim .a18-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarmoq: Zanjir simulyatori</h4>
+    <div class="a18-ctl">
+      <label><input type="radio" name="a18-m" value="s" checked> Hammasi sinxron</label>
+      <label><input type="radio" name="a18-m" value="a"> Asosiy qism sinxron + SMS/logistika navbatda</label>
+      <label><input type="checkbox" class="a18-sms"> SMS-shlyuz javob bermayapti</label>
+      <label><input type="checkbox" class="a18-log"> Logistika API sekin (3 s)</label>
+      <button class="btn sm primary a18-go" type="button">Buyurtma berish</button>
+    </div>
+    <svg class="a18-svg" viewBox="0 0 720 230" role="img" aria-label="Qadamlar vaqt jadvali"></svg>
+    <div class="a18-res"></div>
+    <div class="a18-msg">Rejimni tanlang va «Buyurtma berish»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-sim'); if(!w) return;
+    var svg=w.querySelector('.a18-svg'), res=w.querySelector('.a18-res'), msg=w.querySelector('.a18-msg');
+    function run(){
+      var asin=w.querySelector('input[name=a18-m]:checked').value==='a', smsOff=w.querySelector('.a18-sms').checked, logSlow=w.querySelector('.a18-log').checked;
+      var TIMEOUT=5000;
+      var S=[['Buyurtma yaratish',120,1],['To‘lov (provayder)',450,1],['Ombor: qoldiqni band qilish',100,1],['SMS yuborish',smsOff?TIMEOUT:200,0,smsOff],['Logistikaga topshirish',logSlow?3000:300,0,false]];
+      var t=0, bars=[], userWait=0, ok=true, note=[];
+      if(!asin){
+        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('SMS-shlyuz '+TIMEOUT/1000+' s timeout bilan xato berdi — butun so‘rov 500 xato bilan tugadi. Pul yechilgan, buyurtma holati noaniq: kompensatsiya kerak.'); break; } }
+        userWait=t;
+        if(ok&&logSlow) note.push('Logistika sekinligi to‘g‘ridan-to‘g‘ri foydalanuvchining kutish vaqtiga qo‘shildi.');
+      } else {
+        for(var j=0;j<3;j++){ var c=S[j]; bars.push([c[0],t,c[1],'#7DD3FC']); t+=c[1]; }
+        userWait=t+30; bars.push(['Hodisani navbatga qo‘yish',t,30,'#FDE68A']); var q=t+30;
+        if(smsOff){ bars.push(['SMS: 1-urinish (xato)',q,TIMEOUT,'#FB7185']); bars.push(['SMS: navbatda, qayta urinish',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('SMS-shlyuz ishlamadi, lekin xabar navbatda saqlandi va backoff bilan qayta yuborildi. Xaridor buni sezmadi.'); }
+        else bars.push(['SMS yuborish',q,200,'#34D399']);
+        bars.push(['Logistikaga topshirish',q,logSlow?3000:300,'#34D399']);
+        if(logSlow) note.push('Logistika sekin, ammo bu fon jarayoni — foydalanuvchi kutmaydi.');
+      }
+      var maxT=Math.max.apply(null,bars.map(function(b){return b[1]+b[2];}))||1, sc=520/maxT;
+      var h='<rect width="720" height="230" fill="#0B1B33"/>';
+      for(var g=0;g<=5;g++){ var x=180+g*104; h+='<path d="M'+x+' 10V200" stroke="#7DD3FC" stroke-opacity=".12"/><text x="'+x+'" y="218" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+Math.round(maxT*g/5)+' ms</text>'; }
+      var rh=Math.min(24,180/bars.length);
+      bars.forEach(function(b,k){ var y=12+k*(rh+4); h+='<text x="174" y="'+(y+rh*0.7)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">'+b[0]+'</text><rect x="180" y="'+y+'" width="0" height="'+rh+'" rx="3" fill="'+b[3]+'" fill-opacity=".8"><animate attributeName="x" from="180" to="'+(180+b[1]*sc)+'" dur=".6s" fill="freeze"/><animate attributeName="width" from="0" to="'+Math.max(2,b[2]*sc)+'" dur=".6s" fill="freeze"/></rect>'; });
+      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">foydalanuvchi javob oldi</text>';
+      svg.innerHTML=h;
+      res.innerHTML='<div class="a18-k">Foydalanuvchi kutdi<b>'+userWait+' ms</b></div><div class="a18-k">Buyurtma natijasi<b>'+(ok?'qabul qilindi':'xato (500)')+'</b></div><div class="a18-k">Hamma ish tugadi<b>'+maxT+' ms</b></div>';
+      msg.innerHTML=(asin?'<b>Asinxron:</b> ':'<b>Sinxron:</b> ')+(note.length?note.join(' '):'Nosozlik yo‘q — farq faqat kutish vaqtida. Endi SMS-shlyuzni «o‘chirib» ko‘ring.');
+    }
+    w.querySelector('.a18-go').onclick=run;
+    run();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Klinika API shartnomasi</h3>
+  <p>REST API da URL — <b>ot</b> (resurs), harakat — <b>HTTP metodi</b>. <code>/getQabullar</code> yoki <code>/qabulYaratish</code> — fe’lli URL, REST uslubiga mos emas.</p>
+  <pre class="code"><span class="code-cap">shartnoma parchasi (OpenAPI g‘oyasi, soddalashtirilgan)</span>POST /api/v1/qabullar
+  Sarlavhalar: Authorization: Bearer &lt;token&gt;
+               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># takroriy yuborishdan himoya</span>
+  So‘rov:  { "bemor_id": 42, "shifokor_id": 7, "vaqt": "2026-03-14T09:30:00+05:00" }
+  Javoblar:
+    201  { "id": 1501, "holat": "tasdiqlangan", "vaqt": "2026-03-14T09:30:00+05:00" }
+    400  { "xato": "VALIDATSIYA", "maydon": "vaqt", "xabar": "O‘tgan vaqtga yozilib bo‘lmaydi" }
+    409  { "xato": "VAQT_BAND", "xabar": "Bu vaqt hozirgina band qilindi" }
+GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
+    200  [ "09:00", "10:30", "11:00" ]</pre>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>API <b>versiyasi</b> (<code>/v1/</code>) — shartnomaning bir qismi. Maydonni qo‘shish odatda moslikni buzmaydi, o‘chirish yoki nomini o‘zgartirish — buzadi va yangi versiya talab qiladi. Xato javoblari ham bir xil tuzilishda (kod, maydon, inson tilidagi xabar) bo‘lsin — 16-amaliyotdagi xato matnlari aynan shu yerdan keladi.</p></div>
+
+  <h3>Laboratoriya: REST loyihachisi</h3>
+  <p>Har bir operatsiya uchun HTTP metodi, URL va muvaffaqiyatli (yoki kutilgan) javob kodini tanlang.</p>
+  <div class="card" id="a18-rest">
+    <style>
+      #a18-rest .a18-r{display:grid;grid-template-columns:1.5fr 90px 1.4fr 90px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:6px;background:var(--surface-2);font-size:.86rem}
+      #a18-rest .a18-r.ok{border-color:var(--ok)} #a18-rest .a18-r.bad{border-color:var(--bad)}
+      #a18-rest select{width:100%;padding:4px;border-radius:8px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:400 .8rem var(--f-mono)}
+      #a18-rest .a18-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a18-rest .a18-fb:empty{display:none}
+      @media (max-width:700px){#a18-rest .a18-r{grid-template-columns:1fr 1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-kod: REST loyihachisi — klinika API</h4>
+    <div class="a18-rows"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">Tekshirish</button><span class="a18-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a18-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-rest'); if(!w) return;
+    var M=['—','GET','POST','PUT','PATCH','DELETE'];
+    var U=['—','/qabullar','/qabullar/{id}','/shifokorlar/{id}/bosh-vaqtlar','/bemorlar/{id}/qabullar','/getQabullar','/qabullar/yaratish','/qabullar/{id}/ochirish'];
+    var C=['—','200','201','204','400','404','409','500'];
+    var T=[
+      ['Shifokorning 14-martdagi bo‘sh vaqtlarini olish','GET','/shifokorlar/{id}/bosh-vaqtlar','200','O‘qish — GET, ichki resurs shifokor ostida; ?sana=… so‘rov parametri.'],
+      ['Yangi qabul yaratish','POST','/qabullar','201','Yaratish — kolleksiyaga POST, javob 201 Created.'],
+      ['Qabulning faqat vaqtini o‘zgartirish','PATCH','/qabullar/{id}','200','Qisman o‘zgartirish — PATCH (PUT butun resursni almashtiradi).'],
+      ['Qabulni bekor qilish','DELETE','/qabullar/{id}','204','DELETE + 204 No Content. Bazada bu «yumshoq o‘chirish» (holat = bekor) bo‘lishi mumkin — API buni yashiradi.'],
+      ['Bemorning barcha qabullari ro‘yxati','GET','/bemorlar/{id}/qabullar','200','Bemorga tegishli kolleksiya — ichma-ich resurs.'],
+      ['Boshqa bemor hozirgina band qilgan vaqtga yozilishga urinish','POST','/qabullar','409','Resurs holati bilan ziddiyat — 409 Conflict (400 emas: so‘rov formati to‘g‘ri).'],
+      ['Mavjud bo‘lmagan qabulni (id = 999999) o‘qish','GET','/qabullar/{id}','404','Resurs topilmadi — 404.']
+    ];
+    var ans=[], rows=w.querySelector('.a18-rows');
+    function mk(list,k,f){ var s=document.createElement('select'); list.forEach(function(x){ var o=document.createElement('option'); o.textContent=x; s.appendChild(o); }); s.onchange=function(){ ans[k]=ans[k]||{}; ans[k][f]=s.value; }; return s; }
+    T.forEach(function(t,k){ var r=document.createElement('div'); r.className='a18-r'; var p=document.createElement('span'); p.textContent=(k+1)+'. '+t[0]; r.appendChild(p); r.appendChild(mk(M,k,'m')); r.appendChild(mk(U,k,'u')); r.appendChild(mk(C,k,'c')); rows.appendChild(r); });
+    w.querySelector('.a18-chk').onclick=function(){
+      var ok=0, m=[], rs=rows.querySelectorAll('.a18-r');
+      T.forEach(function(t,k){ var a=ans[k]||{}; var g=a.m===t[1]&&a.u===t[2]&&a.c===t[3]; rs[k].classList.remove('ok','bad'); rs[k].classList.add(g?'ok':'bad'); if(g) ok++; else m.push('✗ '+(k+1)+': '+t[1]+' '+t[2]+' → '+t[3]+'. '+t[4]); });
+      w.querySelector('.a18-sc').textContent=ok+' / '+T.length;
+      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: Shartnoma toza! Endi uni OpenAPI faylga aylantirish mumkin.' : m.join('<br>');
+    };
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Ishonchlilik mexanizmlari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Timeout</div><p>Har bir tashqi chaqiruvda kutish chegarasi: to‘lov uchun 10 s, ichki xizmat uchun 1–2 s. Chegarasiz kutish — hook’dagi «yiqilgan sayt»ning sababi.</p></li>
+    <li><div class="st-title">Qayta urinish va eksponensial backoff</div><p>5xx yoki timeout bo‘lsa — kutish vaqtini har safar ikki baravar oshirib qayta urinish (500 → 1000 → 2000 ms …), yuqori chegara bilan. Bir vaqtda minglab mijoz qayta urinib, serverni «bosib» qolmasligi uchun ko‘pincha tasodifiy siljish (jitter) qo‘shiladi.</p></li>
+    <li><div class="st-title">Idempotentlik kaliti</div><p>Mijoz har bir mantiqiy operatsiya uchun noyob kalit yaratadi va qayta urinishda <b>o‘sha kalitni</b> yuboradi. Server kalitni ko‘rgan bo‘lsa — operatsiyani takrorlamaydi, avvalgi natijani qaytaradi.</p></li>
+    <li><div class="st-title">Webhook imzosi</div><p>Provayder xabar matnidan maxfiy kalit bilan HMAC imzo hisoblaydi. Siz ham xuddi shunday hisoblab solishtirasiz: mos kelmasa — xabar soxta.</p></li>
+  </ol>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Tarmoq ishonchsiz — nima bo‘ladi?"><script type="application/json">
+  [{"t":"Javob yo‘qoldi","task":"<p>Mobil ilova <code>POST /tolovlar</code> yubordi. Server to‘lovni bajardi, lekin javob yo‘lda yo‘qoldi (metro, signal uzildi). Ilova 10 s dan keyin xuddi shu so‘rovni qayta yubordi, idempotentlik kaliti yo‘q.</p>","predict":{"q":"Natija?","o":["Ikki marta to‘lov","Bitta to‘lov","Ikkala so‘rov ham rad etiladi","Server xato beradi"],"a":0},"result":"<b>Ikki marta to‘lov.</b>","why":"Server ikkinchi so‘rovni yangi operatsiya deb qabul qildi — POST idempotent emas.","more":"Yechim: <code>Idempotency-Key</code> sarlavhasi va serverda kalitlar jadvali (bugungi 6-topshiriq)."},
+   {"t":"Hamma bir vaqtda qayta uradi","task":"<p>Logistika API 1 daqiqaga ishlamay qoldi. 20 000 ta mijoz har biri aniq 1 soniyadan keyin qayta urinadi.</p>","predict":{"q":"API qayta ishga tushgach nima bo‘ladi?","o":["Bir zumda 20 000 so‘rov kelib, u yana yiqiladi","Yuklama tekis taqsimlanadi","Hech narsa","So‘rovlar avtomatik bekor bo‘ladi"],"a":0},"result":"«Gurkirab kelish» (thundering herd) — servis yana to‘xtaydi.","why":"Bir xil intervalli qayta urinishlar sinxronlashib qoladi.","more":"Eksponensial backoff + tasodifiy jitter + urinishlar soniga chegara."},
+   {"t":"Format o‘zgardi","task":"<p>HEMIS eksportida <code>fio</code> maydoni <code>familiya</code> va <code>ism</code> ga ajratildi. Bank tizimi eski format bo‘yicha xaritalashni (mapping) ishlatmoqda va validatsiya qilmaydi.</p>","predict":{"q":"Eng xavfli oqibat?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","Bank tizimi darhol aniq xato beradi","Hech narsa","Faqat tezlik pasayadi"],"a":0},"result":"Jim buzilish: noto‘g‘ri ma’lumot keyingi tizimga o‘tib ketadi.","why":"Validatsiyasiz qabul qiluvchi shartnoma o‘zgarganini sezmaydi.","more":"Kirishda sxema bo‘yicha validatsiya (3-topshiriq) + API versiyalash: buzuvchi o‘zgarish — yangi versiya."},
+   {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Buyurtma to‘lanmagan holda «to‘landi» bo‘lib, mahsulot jo‘natiladi","Hech narsa — URL maxfiy","Provayder buni bloklaydi","Server avtomatik rad etadi"],"a":0},"result":"Firibgarlik: tovar pulsiz jo‘natiladi.","why":"URL maxfiyligi xavfsizlik emas. Xabar manbasini faqat imzo (HMAC) yoki boshqa kriptografik mexanizm tasdiqlaydi.","more":"Boss level — aynan shu himoyani yozasiz. 19-amaliyotda xavfsizlik mavzusida davom etamiz."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Integratsiya xaritasi: kim, nima, qanday usul, qanday format, xatoda nima.</li>
+    <li>Asosiy natija darhol kerak — sinxron; ikkinchi darajali — navbat orqali asinxron.</li>
+    <li>REST: URL — resurs (ot), metod — harakat; to‘g‘ri holat kodi.</li>
+    <li>Kirishda validatsiya, chiqishda timeout; qayta urinishda backoff + jitter.</li>
+    <li>Takror keladi deb hisoblang: idempotentlik kaliti; webhook — imzo bilan.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-pul:</span><b>To‘lov tizimlari</b>To‘lov provayderlari odatda to‘lov holatini callback/webhook orqali xabar qiladi va javob olmasa qayta yuboradi — qabul qiluvchi idempotent bo‘lishi shart.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Stipendiya ro‘yxati bankka fayl yoki API orqali ketadi: format xaritalash va validatsiya — xatolarning birinchi to‘sig‘i.</div>
+    <div><span class="e">:ik-telefon:</span><b>Klinika</b>SMS eslatma navbatda: shlyuz bir soat ishlamasa ham eslatmalar keyin yetkaziladi, navbat tizimi to‘xtamaydi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 3–6-topshiriqlar integratsiya kodining eng ko‘p uchraydigan «g‘ishtlari»: validatsiya, xaritalash, backoff va idempotentlik.</p>
+
+  <div class="w-match" data-title="1. Vaziyat va integratsiya usuli"><script type="application/json">
+  [["Xaridor to‘lov natijasini shu zahoti ko‘rishi kerak","Sinxron API chaqiruvi (timeout bilan)"],
+   ["Buyurtma haqida SMS — kechiksa ham mayli, lekin yo‘qolmasin","Xabar navbati orqali asinxron"],
+   ["Sotuvchilarga kunlik savdo hisoboti","Fayl almashish (CSV, kechasi)"],
+   ["To‘lov provayderi to‘lov holati o‘zgarganini xabar qiladi","Webhook (imzoli)"],
+   ["Ikki eski ichki tizim bir xil jadvalni o‘qiydi (vaqtinchalik yechim)","Umumiy ma’lumotlar bazasi"],
+   ["Bir hodisa (buyurtma yaratildi) ko‘p qabul qiluvchiga kerak: SMS, logistika, analitika","Nashr/obuna (publish/subscribe)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. HTTP holat kodlari"><script type="application/json">
+  [{"q":"So‘rovdagi telefon raqami formati noto‘g‘ri. Qaysi kod?","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"Mijoz yuborgan ma’lumot validatsiyadan o‘tmadi."},
+   {"q":"Token yo‘q yoki muddati o‘tgan.","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — kimligingiz aniqlanmadi; 403 — aniqlandi, lekin huquq yo‘q."},
+   {"q":"Talaba boshqa talabaning baholarini so‘radi (token to‘g‘ri).","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"Shaxs ma’lum, lekin bu resursga huquqi yo‘q. Ba’zan mavjudlikni yashirish uchun 404 ham qaytariladi."},
+   {"q":"Mijoz bir daqiqada 1000 ta so‘rov yubordi, chegara 100.","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"Tezlik chegarasi (rate limit); javobda Retry-After berilishi mumkin."},
+   {"q":"Qaysi xatolarda avtomatik qayta urinish odatda ma’noli?","o":["503 va timeout (vaqtinchalik nosozlik)","400 (noto‘g‘ri so‘rov)","401 (token yo‘q)","404 (resurs yo‘q)"],"a":0,"e":"4xx — mijoz xatosi: qayta yuborish natijani o‘zgartirmaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Kiruvchi JSON validatsiyasi" data-desc="Bir qatorda buyurtma JSON’i keladi. Qoidalar (shu tartibda tekshiring): buyurtma_id — musbat butun son; mijoz_tel — 12 ta raqamli satr, «998» bilan boshlanadi; summa — musbat butun son; qatorlar — bo‘sh bo‘lmagan ro‘yxat. Har bir buzilish uchun alohida qator chiqaring (namunadagi matnlar bilan), hammasi to‘g‘ri bo‘lsa «OK». JSON o‘qilmasa — «XATO: JSON buzilgan». Eslatma: Python’da True ham int hisoblanadi — bool’ni alohida rad eting." data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
+  <script type="text/plain" class="kod">
+import json
+matn = input()
+# XATO: buyurtma_id musbat butun son bo‘lishi kerak
+# XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak
+# XATO: summa musbat butun son bo‘lishi kerak
+# XATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak
+  </script>
+  <script type="application/json" class="testlar">[
+   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"to‘g‘ri xabar"},
+   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"satr id, + belgisi, bo‘sh qatorlar"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"maydonlar yo‘q"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": 10","out":"XATO: JSON buzilgan"},
+   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true — son emas"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+import json
+matn = input()
+try:
+    d = json.loads(matn)
+except ValueError:
+    print("XATO: JSON buzilgan")
+else:
+    xato = []
+    b = d.get("buyurtma_id")
+    if not isinstance(b, int) or isinstance(b, bool) or b <= 0:
+        xato.append("buyurtma_id musbat butun son bo‘lishi kerak")
+    t = d.get("mijoz_tel")
+    if not (isinstance(t, str) and len(t) == 12 and t.isdigit() and t.startswith("998")):
+        xato.append("mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak")
+    s = d.get("summa")
+    if not isinstance(s, int) or isinstance(s, bool) or s <= 0:
+        xato.append("summa musbat butun son bo‘lishi kerak")
+    q = d.get("qatorlar")
+    if not isinstance(q, list) or not q:
+        xato.append("qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak")
+    if xato:
+        for x in xato:
+            print("XATO:", x)
+    else:
+        print("OK")
+  </script></div>
+
+  <div class="w-py" data-title="4. Format xaritalash: HEMIS → bank" data-desc="Bir qatorda talabalar JSON ro‘yxati keladi (fio, jshshir, guruh, stipendiya, gpa). Bank faqat stipendiya = true bo‘lganlarni CSV ko‘rinishida qabul qiladi: sarlavha «JSHSHIR;F.I.SH.;SUMMA», F.I.Sh. katta harflarda, summa: gpa ≥ 4.5 bo‘lsa 1200000, aks holda 900000 (shartli raqamlar). F.I.Sh. bo‘yicha alifbo tartibida." data-stdin="[{&quot;fio&quot;: &quot;Karimova Madina&quot;, &quot;jshshir&quot;: &quot;41203990010022&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.8}, {&quot;fio&quot;: &quot;Aliyev Sardor&quot;, &quot;jshshir&quot;: &quot;31505990020011&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.1}]">
+  <script type="text/plain" class="kod">
+import json
+talabalar = json.loads(input())
+print("JSHSHIR;F.I.SH.;SUMMA")
+  </script>
+  <script type="application/json" class="testlar">[
+   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"aralash ro‘yxat"},
+   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"bo‘sh ro‘yxat"},
+   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"chegara 4.5"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+import json
+talabalar = json.loads(input())
+print("JSHSHIR;F.I.SH.;SUMMA")
+for t in sorted(talabalar, key=lambda x: x["fio"]):
+    if not t["stipendiya"]:
+        continue
+    summa = 1200000 if t["gpa"] >= 4.5 else 900000
+    print(f'{t["jshshir"]};{t["fio"].upper()};{summa}')
+  </script></div>
+
+  <div class="w-py" data-title="5. Eksponensial backoff jadvali" data-desc="Uch son kiritiladi: asos (ms), urinishlar soni n, yuqori chegara (ms). k-urinishdan oldingi kutish = min(asos · 2^(k−1), chegara). Har bir urinish uchun «k-urinish: T ms» va oxirida «Jami kutish: S ms» chiqaring." data-stdin="500\n5\n5000">
+  <script type="text/plain" class="kod">
+asos = int(input())
+n = int(input())
+chek = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"chegaraga yetadi"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"chegarada to‘xtaydi"}]</script>
+  <script type="text/plain" class="yechim">
+asos = int(input())
+n = int(input())
+chek = int(input())
+jami = 0
+for k in range(1, n + 1):
+    t = min(asos * 2 ** (k - 1), chek)
+    jami += t
+    print(f"{k}-urinish: {t} ms")
+print(f"Jami kutish: {jami} ms")
+  </script></div>
+
+  <div class="w-py" data-title="6. Idempotent to‘lov qabul qiluvchi" data-desc="n va n qator «kalit summa» keladi — tarmoq sababli ba’zi so‘rovlar takrorlangan. Bir xil kalitli so‘rov faqat bir marta hisobga olinadi. «Qabul qilindi: K, takror: T, balans: B» chiqaring." data-stdin="4\nk1 50000\nk2 30000\nk1 50000\nk3 20000">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"uch marta qayta urinish"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+korilgan = set()
+qabul = takror = balans = 0
+for _ in range(n):
+    kalit, summa = input().split()
+    if kalit in korilgan:
+        takror += 1
+        continue
+    korilgan.add(kalit)
+    qabul += 1
+    balans += int(summa)
+print(f"Qabul qilindi: {qabul}, takror: {takror}, balans: {balans}")
+  </script></div>
+
+  <div class="w-sql" data-title="7. Idempotentlik — baza darajasida" data-rows="6" data-tekshir="SELECT kalit, summa FROM tolov ORDER BY kalit" data-desc="tolov jadvalida kalit ustuni UNIQUE. Uchta so‘rov keldi: (k1, 50000), (k2, 30000) va yana (k1, 50000). Takroriy kalit xato bermasdan e’tiborsiz qoldirilsin — SQLite’da INSERT OR IGNORE yoki ON CONFLICT DO NOTHING bilan yozing.">
+  <script type="text/plain" class="baza">
+CREATE TABLE tolov (id INTEGER PRIMARY KEY, kalit TEXT NOT NULL UNIQUE, summa INTEGER NOT NULL);
+  </script>
+  <script type="text/plain" class="kod">
+INSERT INTO tolov (kalit, summa) VALUES ('k1', 50000);
+INSERT INTO tolov (kalit, summa) VALUES ('k2', 30000);
+INSERT INTO tolov (kalit, summa) VALUES ('k1', 50000);
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k2', 30000);
+INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Ma’lumotlar almashinuvi» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Integratsiya xaritasi (18.2-jadval shaklida): barcha ichki va tashqi aloqalar</li>
+    <li data-pts="1">Har bir aloqa uchun usul tanlovining asosi (sinxron / asinxron / fayl / webhook)</li>
+    <li data-pts="2">Kamida 5 endpointli REST shartnoma: metod, URL, so‘rov/javob JSON namunasi, xato kodlari</li>
+    <li data-pts="1">Bitta asosiy jarayonning sequence diagrammasi (sinxron va asinxron qismlar ajratilgan)</li>
+    <li data-pts="1">Ishonchlilik: timeout, qayta urinish siyosati, idempotentlik, imzo</li>
+    <li data-pts="1">Format xaritalash jadvali: tashqi tizim maydoni ↔ sizning maydoningiz</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Ikkinchi darajali xizmatni (SMS) asosiy jarayonda sinxron chaqirish</td><td>uning nosozligi butun tizimni to‘xtatadi</td><td>navbat orqali asinxron</td></tr>
+    <tr><td>Timeout yo‘q</td><td>ulanishlar tugaydi, server «osilib» qoladi</td><td>har bir tashqi chaqiruvga chegara</td></tr>
+    <tr><td>Fe’lli URL (<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>API izchil emas, kesh va vositalar noto‘g‘ri ishlaydi</td><td>resurs + HTTP metodi</td></tr>
+    <tr><td>Har qanday xatoga 200 va <code>{"ok": false}</code></td><td>mijoz va monitoring xatoni ko‘rmaydi</td><td>to‘g‘ri holat kodi + tuzilgan xato tanasi</td></tr>
+    <tr><td>Doimiy intervalli cheksiz qayta urinish</td><td>servis tiklanganda yana yiqiladi</td><td>eksponensial backoff + jitter + urinishlar chegarasi</td></tr>
+    <tr><td>Webhook imzosini tekshirmaslik</td><td>soxta «to‘landi» xabarlari</td><td>HMAC imzo + idempotent qayta ishlash</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt: qayta urinish funksiyasi" data-desc="Funksiya so‘rovni ko‘pi bilan n marta yuborishi, faqat «503» yoki «timeout» bo‘lsa qayta urinishi, «200» kelsa to‘xtashi va «400» (mijoz xatosi) bo‘lsa darhol to‘xtashi kerak. Kiritish: n, so‘ng javoblar ketma-ketligi bitta qatorda (bo‘sh joy bilan). Chiqish: «Natija: KOD, urinishlar: K». Javoblar tugasa, oxirgisi qaytariladi. Kodda 3 ta xato bor." data-stdin="5\n503 timeout 200">
+  <script type="text/plain" class="kod">
+n = int(input())
+javoblar = input().split()
+urinish = 0
+natija = None
+while urinish <= n:
+    natija = javoblar[urinish]
+    urinish += 1
+    if natija == "503":
+        break
+print(f"Natija: {natija}, urinishlar: {urinish}")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400 — qayta urinilmaydi"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"chegara n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"javoblar tugadi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+javoblar = input().split()
+urinish = 0
+natija = None
+while urinish < n and urinish < len(javoblar):
+    natija = javoblar[urinish]
+    urinish += 1
+    if natija not in ("503", "timeout"):
+        break
+print(f"Natija: {natija}, urinishlar: {urinish}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: imzolangan webhook qabul qiluvchi</h3>
+    <p>To‘lov provayderi buyurtma holati haqida webhook yuboradi. Birinchi qatorda maxfiy kalit, ikkinchisida n, keyin n qator: <code>JSON|imzo</code>. Imzo = <code>HMAC-SHA256(kalit, JSON matni)</code> ning hex ko‘rinishidagi birinchi 16 belgisi. Har bir xabar uchun: <span class="xp">+80 XP</span></p>
+    <ol>
+      <li>imzo mos kelmasa — <code>RAD: imzo</code>;</li>
+      <li>xabar <code>id</code>si avval <b>qabul qilingan</b> bo‘lsa — <code>TAKROR</code>;</li>
+      <li>holat o‘tishi noto‘g‘ri bo‘lsa — <code>RAD: holat</code>. Ruxsat etilgan o‘tishlar: yangi → tolandi | bekor; tolandi → yuborildi | bekor; yuborildi → yetkazildi. Har bir buyurtma «yangi» holatdan boshlanadi;</li>
+      <li>aks holda holatni yangilab — <code>QABUL</code>.</li>
+    </ol>
+    <p>Oxirida: <code>Yakuniy: 101=yuborildi, 102=bekor</code> (buyurtma raqami bo‘yicha o‘sish tartibida, faqat holati o‘zgarganlar); hech biri o‘zgarmagan bo‘lsa — <code>Yakuniy: yo‘q</code>. <b>Maslahat:</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>, solishtirish — <code>hmac.compare_digest</code>.</p>
+    <div class="w-py" data-title="Webhook qabul qiluvchi" data-rows="18" data-stdin="maxfiy123\n6\n{&quot;id&quot;:&quot;e1&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;tolandi&quot;}|08ed41fde08295b4\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e3&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;yetkazildi&quot;}|5fa1b45889c54169\n{&quot;id&quot;:&quot;e4&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;bekor&quot;}|5993080ae4da385a\n{&quot;id&quot;:&quot;e5&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;bekor&quot;}|deadbeefdeadbeef">
+    <script type="text/plain" class="kod">
+import json, hmac, hashlib
+kalit = input().strip()
+n = int(input())
+OTISH = {"yangi": {"tolandi", "bekor"}, "tolandi": {"yuborildi", "bekor"}, "yuborildi": {"yetkazildi"}}
+for _ in range(n):
+    matn, imzo = input().rsplit("|", 1)
+    # 1) imzo  2) takror  3) holat o‘tishi  4) qabul
+    </script>
+    <script type="application/json" class="testlar">[
+     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"aralash oqim"},
+     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"yangi id, lekin takroriy holat"},
+     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"noto‘g‘ri kalit"}
+    ]</script>
+    <script type="text/plain" class="yechim">
+import json, hmac, hashlib
+kalit = input().strip()
+n = int(input())
+OTISH = {"yangi": {"tolandi", "bekor"}, "tolandi": {"yuborildi", "bekor"}, "yuborildi": {"yetkazildi"}}
+holat = {}
+qabul_qilingan = set()
+for _ in range(n):
+    matn, imzo = input().rsplit("|", 1)
+    kutilgan = hmac.new(kalit.encode(), matn.encode(), hashlib.sha256).hexdigest()[:16]
+    if not hmac.compare_digest(kutilgan, imzo.strip()):
+        print("RAD: imzo")
+        continue
+    h = json.loads(matn)
+    if h["id"] in qabul_qilingan:
+        print("TAKROR")
+        continue
+    joriy = holat.get(h["buyurtma"], "yangi")
+    if h["holat"] not in OTISH.get(joriy, set()):
+        print("RAD: holat")
+        continue
+    qabul_qilingan.add(h["id"])
+    holat[h["buyurtma"]] = h["holat"]
+    print("QABUL")
+if holat:
+    print("Yakuniy: " + ", ".join(f"{b}={holat[b]}" for b in sorted(holat)))
+else:
+    print("Yakuniy: yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Marketpleysda SMS bildirishnomani qanday yuborish to‘g‘ri?","o":["Navbatga hodisa qo‘yib, asinxron","Buyurtma so‘rovi ichida sinxron, timeout’siz","Umumiy baza orqali","Kunlik CSV fayl bilan"],"a":0,"e":"Ikkinchi darajali, kechikishi mumkin, lekin yo‘qolmasligi kerak — navbat."},
+   {"q":"REST uslubiga mos URL qaysi?","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /qabullar/15/ochirish","GET /qabullar/ochir/15"],"a":0,"e":"Resurs — URL, harakat — metod."},
+   {"q":"Idempotentlik kalitining vazifasi nima?","o":["Qayta yuborilgan so‘rov operatsiyani ikkinchi marta bajarmasligini ta’minlash","So‘rovni shifrlash","Foydalanuvchini autentifikatsiya qilish","Javobni tezlashtirish"],"a":0,"e":"Server kalitni eslab qoladi va takrorda avvalgi natijani qaytaradi."},
+   {"q":"Eksponensial backoff’da 3-urinishdan oldingi kutish (asos 400 ms, chegara yo‘q)?","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
+   {"q":"Webhook xabarining haqiqiyligini nima tasdiqlaydi?","o":["Maxfiy kalit bilan hisoblangan imzo (HMAC) mosligi","URL’ning maxfiyligi","JSON formatining to‘g‘riligi","Xabar kelgan vaqt"],"a":0,"e":"Kalitni bilmagan odam to‘g‘ri imzo yasay olmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>To‘rt asosiy integratsiya usulini sanang va har biriga misol keltiring.</summary><p>Fayl almashish (bankka CSV), umumiy baza (eski tizimlar), API chaqiruvi (to‘lov), xabar navbati (SMS, logistika hodisalari).</p></details>
+    <details class="qa"><summary>Sinxron va asinxron aloqani qaysi mezonlar bo‘yicha tanlaysiz?</summary><p>Natija darhol kerakmi; qabul qiluvchi ishlamasa asosiy jarayon to‘xtashi joizmi; yuklama cho‘qqilari; tartib va yetkazish kafolati talablari.</p></details>
+    <details class="qa"><summary>REST API ni loyihalashning asosiy qoidalari qanday?</summary><p>URL — resurs (ot, ko‘plik), harakat — HTTP metodi; holatsiz so‘rovlar; to‘g‘ri holat kodlari; bir xil xato tuzilishi; versiyalash.</p></details>
+    <details class="qa"><summary>400, 401, 403, 404, 409 kodlarining farqi nimada?</summary><p>400 — noto‘g‘ri so‘rov; 401 — autentifikatsiya yo‘q; 403 — huquq yo‘q; 404 — resurs yo‘q; 409 — resurs holati bilan ziddiyat.</p></details>
+    <details class="qa"><summary>Idempotentlik nima va qaysi metodlar tabiatan idempotent?</summary><p>Takroriy so‘rov natijani o‘zgartirmasligi. GET, PUT, DELETE — idempotent; POST — yo‘q, uni kalit bilan idempotent qilinadi.</p></details>
+    <details class="qa"><summary>Nega qayta urinishda eksponensial backoff va jitter ishlatiladi?</summary><p>Tiklanayotgan servisni bir vaqtdagi ommaviy so‘rovlar bilan qayta yiqitmaslik uchun: kutish oshib boradi va tasodifiy siljish urinishlarni vaqt bo‘yicha tarqatadi.</p></details>
+    <details class="qa"><summary>Kiruvchi ma’lumotni validatsiya qilish nega integratsiyada majburiy?</summary><p>Shartnoma o‘zgarishi yoki xato xabar jimgina keyingi tizimlarga o‘tib ketmasligi uchun; xato chegarada, aniq xabar bilan ushlanadi.</p></details>
+    <details class="qa"><summary>Webhook imzosi qanday tekshiriladi?</summary><p>Qabul qiluvchi xabar matnidan umumiy maxfiy kalit bilan HMAC hisoblaydi va kelgan imzo bilan doimiy vaqtli funksiya (compare_digest) orqali solishtiradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining dasturiy tuzilishi va ma’lumotlar almashinuvini tashkil etishni o‘rganish»</b> (12 soat). Bu amaliyotda uning ikkinchi qismini — <b>ma’lumotlar almashinuvi</b>ni bajarasiz (birinchi qismi — 17-amaliyotda). Variantingiz uchun: integratsiya xaritasi, REST shartnomasi (kamida 5 endpoint), asosiy jarayonning sequence diagrammasi (sinxron va asinxron qismlar bilan), format xaritalash jadvali va ishonchlilik siyosatini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: onlayn chipta — to‘lov provayderi, fiskal chek, SMS, haydovchi planshetiga yo‘lovchilar ro‘yxati.",
+   "Poliklinika: navbat — SMS eslatma, davlat tibbiyot reyestri (shartli), laboratoriya natijalari.",
+   "Marketpleys: buyurtma — to‘lov webhook’i, logistika, sotuvchi kabineti, kunlik hisobot fayli.",
+   "HEMIS’ga o‘xshash tizim: stipendiya ro‘yxati bankka, kutubxona tizimi, Telegram-bot bildirishnomalari.",
+   "Kutubxona: elektron katalog, universitet talabalar bazasi bilan sinxronlash, eslatma xabarlari.",
+   "Mehmonxona: bron agregatorlari, to‘lov, mehmonlarni ro‘yxatga olish xizmati (shartli).",
+   "Ovqat yetkazish: restoran paneli, kuryer ilovasi, to‘lov, xarita servisi.",
+   "Avtomaktab: imtihon natijalari, to‘lovlar, SMS, instruktorlar jadvali.",
+   "Dorixonalar tarmog‘i: yetkazib beruvchi narxlar fayli, ombor qoldig‘i sinxronlash, elektron retsept (shartli).",
+   "Fitnes-klub: turniket kirish hodisalari, to‘lov, mobil ilova, murabbiylar jadvali.",
+   "Transport kartasi: validator hodisalari (offlayn bufer bilan), to‘ldirish, tarif serveri.",
+   "Konferensiya: ro‘yxatdan o‘tish, to‘lov, sertifikat generatsiyasi, e-mail jo‘natma."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Integratsiya xaritasi to‘liq, usullar asoslangan</td><td>1</td></tr>
+    <tr><td>REST shartnoma: resurslar, metodlar, JSON namunalar, holat kodlari, versiya</td><td>2</td></tr>
+    <tr><td>Sequence diagramma: sinxron/asinxron qismlar, xato yo‘llari</td><td>1</td></tr>
+    <tr><td>Ishonchlilik: timeout, backoff, idempotentlik, validatsiya, imzo</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tarmoq ishonchsiz</b>Javob kelmasligi, kechikishi va ikki marta kelishi — me’yor; loyiha buni hisobga oladi.</div>
+    <div><b>Xarita</b>Kim, nima, qanday usul, format va xatoda nima — integratsiya xaritasining besh ustuni.</div>
+    <div><b>Sinxron yoki navbat</b>Asosiy natija — sinxron (timeout bilan), ikkinchi darajali — asinxron.</div>
+    <div><b>REST shartnoma</b>Resurs + metod + holat kodi + bir xil xato tuzilishi + versiya.</div>
+    <div><b>Chegarada validatsiya</b>Kiruvchi ma’lumot shartnoma bo‘yicha tekshiriladi; format xaritalash alohida qatlam.</div>
+    <div><b>Takror xavfsiz</b>Idempotentlik kaliti va backoff + jitter qayta urinishni xavfsiz qiladi.</div>
+    <div><b>Imzo</b>Webhook manbasini faqat kriptografik imzo tasdiqlaydi.</div>
+  </div>
+</section>

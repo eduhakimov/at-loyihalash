@@ -1,0 +1,555 @@
+<!--meta
+{
+  "lead": "Xavfsizlikni tayyor tizimga «keyin qo‘shib qo‘yish» mumkin emas — xuddi binoga qurib bo‘lingandan keyin poydevor qo‘yib bo‘lmagani kabi. Bu darsda axborot xavfsizligining asosiy tushunchalarini (maxfiylik, yaxlitlik, foydalanish imkoniyati), axborot tizimlariga tahdidlarni (STRIDE, OWASP Top 10, ijtimoiy muhandislik) va ma’lumotlarni himoyalash usullarini — autentifikatsiya, rollarga asoslangan kirish, shifrlash, xeshlash, zaxira nusxa — risk matritsasi, RBAC konstruktori va SQL in’eksiya laboratoriyasi yordamida loyihachi nigohi bilan o‘rganamiz.",
+  "goals": [
+    "maxfiylik, yaxlitlik, foydalanish imkoniyati (CIA) va autentifikatsiya, avtorizatsiya, hisobdorlik tushunchalarini aniq misollarda ajrata olasiz",
+    "aktiv, zaiflik, tahdid, risk va himoya chorasi o‘rtasidagi bog‘liqlikni tushuntira olasiz",
+    "STRIDE modeli va OWASP Top 10 ro‘yxati asosida axborot tizimiga tahdidlarni aniqlay olasiz",
+    "riskni ehtimollik va ta’sir bo‘yicha baholab, risklar reyestrini tuza olasiz",
+    "autentifikatsiya usullari, parollarni xavfsiz saqlash (tuz + sekin xesh) va ko‘p faktorli autentifikatsiyani loyihaga kirita olasiz",
+    "RBAC asosida eng kam imtiyoz va vazifalarni ajratish tamoyillariga mos kirish huquqlari matritsasini loyihalay olasiz",
+    "shifrlash, parametrlangan so‘rovlar, audit jurnali va zaxira nusxa (3-2-1, RPO/RTO) choralarini to‘g‘ri tanlay olasiz"
+  ],
+  "z": "Himoya loyihadan boshlanadi",
+  "pyto": "Xavfsizlikda eng ko‘p takrorlanadigan xato — «bizni kim ham buzardi?» degan fikr. Buzg‘unchilar ko‘pincha aniq sizni emas, <b>zaif tizimlarni</b> avtomatik skanerlar bilan qidiradi. Loyihalayotganda o‘zingizni bir daqiqaga buzg‘unchi o‘rniga qo‘ying: «men bu tizimdan nimani va qanday o‘g‘irlagan bo‘lardim?»"
+}
+-->
+<div class="hook"><b class="q">Klinikaning 40 000 bemori ma’lumotlari qanday qilib internetga chiqib ketdi?</b><p>«Shifo» klinikasining onlayn yozilish sayti bor edi. Qidiruv maydoniga kimdir bemor ismi o‘rniga <code>' OR 1=1 --</code> deb yozdi — va sayt butun bemorlar ro‘yxatini, telefonlari va tashxislari bilan chiqarib berdi. Tekshiruv yana ikki narsani ko‘rsatdi: administrator paroli <code>admin123</code> edi va oxirgi zaxira nusxa olti oy oldin olingan. Bularning hech biri murakkab xakerlik emas — barchasi <b>loyiha bosqichida</b> hal qilinishi mumkin bo‘lgan oddiy qarorlar edi: parametrlangan so‘rov, parol siyosati, eng kam imtiyoz, zaxira rejasi. Bugun shu qarorlarni qanday qabul qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Axborot xavfsizligi (information security)","d":"Axborotning maxfiyligi, yaxlitligi va foydalanish imkoniyatini ruxsatsiz kirish, o‘zgartirish, yo‘q qilish va boshqa tahdidlardan himoyalangan holati hamda uni ta’minlash choralari."},
+   {"t":"Maxfiylik (confidentiality)","d":"Ma’lumotdan faqat ruxsat berilgan shaxslar foydalana olishi. Buzilishi: bemorlar tashxisi oshkor bo‘lishi."},
+   {"t":"Yaxlitlik (integrity)","d":"Ma’lumot ruxsatsiz yoki tasodifan o‘zgartirilmaganligi. Buzilishi: talaba bahosini kimdir yashirincha o‘zgartirishi."},
+   {"t":"Foydalanish imkoniyati (availability)","d":"Ruxsat berilgan foydalanuvchilar kerakli vaqtda ma’lumot va xizmatdan foydalana olishi. Buzilishi: DDoS sababli sayt ishlamasligi."},
+   {"t":"Autentifikatsiya (authentication)","d":"Foydalanuvchi o‘zi da’vo qilgan shaxs ekanini tekshirish: parol, SMS-kod, barmoq izi, ERI kaliti."},
+   {"t":"Avtorizatsiya (authorization)","d":"Autentifikatsiyadan o‘tgan foydalanuvchiga qaysi amallar ruxsat etilganini aniqlash va nazorat qilish."},
+   {"t":"Tahdid (threat)","d":"Aktivga zarar yetkazishi mumkin bo‘lgan potensial hodisa yoki harakat: buzg‘unchi, xodim xatosi, yong‘in, disk nosozligi."},
+   {"t":"Zaiflik (vulnerability)","d":"Tahdid amalga oshishiga imkon beradigan kamchilik: tekshirilmaydigan kiritish, eskirgan kutubxona, zaif parol."},
+   {"t":"Risk","d":"Tahdid zaiflikdan foydalanib zarar yetkazish ehtimolligi va bu zarar hajmining birikmasi: risk ≈ ehtimollik × ta’sir."},
+   {"t":"RBAC (Role-Based Access Control)","d":"Huquqlar foydalanuvchilarga to‘g‘ridan-to‘g‘ri emas, rollarga beriladi; foydalanuvchi rolga biriktiriladi (talaba, o‘qituvchi, dekanat)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Asosiy tushunchalar" data-sub="13.1-mavzu">
+  <h2>Axborot xavfsizligining asosiy tushunchalari</h2>
+  <p class="lead-p">Xavfsizlik — bu «antivirus o‘rnatish» emas. Bu tizimdagi har bir ma’lumot va funksiya uchun «kim, nimani, qachon, qanday sharoitda qila oladi va bu buzilsa nima bo‘ladi?» degan savollarga loyihada aniq javob berish.</p>
+
+  <h3>CIA uchligi va uning kengaytmalari</h3>
+  <p>Axborot xavfsizligining klassik modeli uchta xususiyatga tayanadi. Inglizcha bosh harflari bo‘yicha u <b>CIA triadasi</b> deb ataladi (Confidentiality, Integrity, Availability). ISO/IEC 27000 seriyasidagi standartlar ham axborot xavfsizligini aynan shu uch xususiyatni saqlash sifatida ta’riflaydi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="CIA triadasi">
+      <defs><pattern id="m13-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#m13-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <path d="M360 40L540 250H180Z" fill="none" stroke="#7DD3FC" stroke-width="2"/>
+        <text x="360" y="160" fill="#FDE68A" text-anchor="middle" font-size="14" font-weight="600">MA’LUMOT</text>
+        <text x="360" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">bemor kartasi, baholar,</text><text x="360" y="192" fill="#AFC6E2" text-anchor="middle" font-size="11">to‘lov ma’lumotlari</text>
+        <circle cx="360" cy="40" r="8" fill="#FDE68A"/><text x="360" y="22" fill="#FDE68A" text-anchor="middle" font-weight="600">MAXFIYLIK (C)</text>
+        <text x="420" y="50" fill="#EAF4FF" font-size="11">kim o‘qiy oladi?</text><text x="420" y="64" fill="#AFC6E2" font-size="10">shifrlash, kirish nazorati</text>
+        <circle cx="180" cy="250" r="8" fill="#FDE68A"/><text x="160" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">YAXLITLIK (I)</text>
+        <text x="20" y="215" fill="#EAF4FF" font-size="11">kim o‘zgartira oladi?</text><text x="20" y="229" fill="#AFC6E2" font-size="10">xesh, imzo, audit jurnal</text>
+        <circle cx="540" cy="250" r="8" fill="#FDE68A"/><text x="560" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">FOYDALANISH (A)</text>
+        <text x="560" y="215" fill="#EAF4FF" font-size="11">kerak vaqtda ishlaydimi?</text><text x="560" y="229" fill="#AFC6E2" font-size="10">zaxira, rezerv, DDoS himoya</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> CIA triadasi: har bir ma’lumot aktivi uchun uch savol</figcaption>
+  </figure>
+  <p>Amaliyotda yana bir nechta xususiyat qo‘shiladi:</p>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Xavfsizlik xususiyatlari va UniTizim’dagi talablar</div>
+  <table><thead><tr><th>Xususiyat</th><th>Savol</th><th>UniTizim’dagi talab (misol)</th></tr></thead><tbody>
+    <tr><td>Maxfiylik</td><td>Kim ko‘ra oladi?</td><td>Talaba faqat o‘z baholarini ko‘radi</td></tr>
+    <tr><td>Yaxlitlik</td><td>Ma’lumot to‘g‘ri va o‘zgartirilmaganmi?</td><td>Qaydnoma yopilgandan keyin baho faqat dekanat buyrug‘i bilan o‘zgaradi</td></tr>
+    <tr><td>Foydalanish imkoniyati</td><td>Kerak vaqtda ishlaydimi?</td><td>Sessiya davrida tizim 99,9% vaqt ishlashi</td></tr>
+    <tr><td>Autentifikatsiya</td><td>Bu haqiqatan u odammi?</td><td>Xodimlar uchun parol + bir martalik kod (2FA)</td></tr>
+    <tr><td>Avtorizatsiya</td><td>Unga bu amal ruxsat etilganmi?</td><td>O‘qituvchi faqat o‘z fanlari guruhlariga baho qo‘yadi</td></tr>
+    <tr><td>Hisobdorlik (accountability)</td><td>Kim, qachon, nima qildi?</td><td>Har bir baho o‘zgarishi kim tomonidan va qachon qilingani jurnalga yoziladi</td></tr>
+    <tr><td>Rad etib bo‘lmaslik (non-repudiation)</td><td>Amalni keyin inkor qilib bo‘lmaydimi?</td><td>Buyruqlar elektron raqamli imzo (ERI) bilan tasdiqlanadi</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Hodisa va buzilgan xususiyatni juftlang"><script type="application/json">
+  [["Registrator bemorlar ro‘yxatini shaxsiy Telegram kanaliga yubordi","Maxfiylik"],["Talaba o‘qituvchi parolini bilib olib, o‘z bahosini 55 dan 85 ga o‘zgartirdi","Yaxlitlik"],["Qabul kampaniyasi kuni sayt DDoS hujumi sababli 6 soat ochilmadi","Foydalanish imkoniyati"],["Xodim «men bu yozuvni o‘chirmaganman» deydi, lekin jurnalda hech narsa yo‘q","Hisobdorlik"],["Bir parol bilan kirgan buzg‘unchi o‘zini dekan deb ko‘rsatdi","Autentifikatsiya"],["O‘qituvchi boshqa kafedra fani guruhiga baho qo‘ya oldi","Avtorizatsiya"]]
+  </script></div>
+
+  <h3>Aktiv, zaiflik, tahdid, risk</h3>
+  <p>Xavfsizlikni loyihalash «nimani himoya qilyapmiz?» degan savoldan boshlanadi. Asosiy tushunchalar quyidagicha bog‘langan:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Aktiv</h4><p>Qimmatli narsa: bemorlar MB, to‘lov ma’lumotlari, server, obro‘, xodimlar bilimi.</p></div>
+    <div class="feature"><div class="ic">:ik-ogoh:</div><h4>Zaiflik</h4><p>Teshik: kiritish tekshirilmaydi, parol <code>admin123</code>, eskirgan kutubxona, zaxira yo‘q.</p></div>
+    <div class="feature"><div class="ic">:ik-bosh-suyak:</div><h4>Tahdid</h4><p>Zaiflikdan foydalanishi mumkin bo‘lgan manba: buzg‘unchi, beparvo xodim, disk nosozligi, suv bosishi.</p></div>
+    <div class="feature"><div class="ic">:ik-tarozi:</div><h4>Risk</h4><p>Tahdid zaiflikdan foydalanib aktivga zarar yetkazishi ehtimolligi va zarar hajmi.</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Himoya chorasi</h4><p>Riskni kamaytiruvchi tadbir: parametrlangan so‘rov, 2FA, shifrlash, zaxira nusxa, o‘qitish.</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Qoldiq risk</h4><p>Choralardan keyin ham qolgan risk. U nolga teng bo‘lmaydi — rahbariyat uni ongli ravishda qabul qiladi.</p></div>
+  </div>
+
+  <h3>Xavfsiz loyihalash tamoyillari</h3>
+  <p>J. Saltzer va M. Schroeder 1975-yilda ta’riflagan tamoyillar bugungi «security by design» (loyihadan boshlangan xavfsizlik) yondashuvining asosidir:</p>
+  <div class="table-wrap"><div class="cap">13.2-jadval. Xavfsiz loyihalash tamoyillari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Loyihadagi ifodasi</th></tr></thead><tbody>
+    <tr><td><b>Eng kam imtiyoz</b> (least privilege)</td><td>Har kimga faqat ishi uchun zarur huquq</td><td>Hisobot moduli MB ga faqat o‘qish huquqi bilan ulanadi</td></tr>
+    <tr><td><b>Xavfsiz sukut</b> (fail-safe defaults)</td><td>Sukut bo‘yicha — taqiq, ruxsat aniq beriladi</td><td>Yangi API endpoint avtorizatsiyasiz ishlamaydi</td></tr>
+    <tr><td><b>Ko‘p qatlamli himoya</b> (defense in depth)</td><td>Bitta chora buzilsa, keyingisi ushlab qoladi</td><td>WAF + kiritish validatsiyasi + parametrlangan so‘rov + MB huquqlari</td></tr>
+    <tr><td><b>Vazifalarni ajratish</b> (separation of duties)</td><td>Muhim amal bir kishi qo‘lida to‘planmaydi</td><td>Rollarni beruvchi administrator audit jurnalini o‘chira olmaydi</td></tr>
+    <tr><td><b>To‘liq vositachilik</b> (complete mediation)</td><td>Har bir murojaat har safar tekshiriladi</td><td>Ruxsat faqat menyuni yashirish bilan emas, serverda tekshiriladi</td></tr>
+    <tr><td><b>Ochiq loyiha</b> (open design)</td><td>Himoya algoritmning sirligiga tayanmaydi</td><td>O‘zimiz o‘ylab topgan «shifr» emas, AES va TLS</td></tr>
+    <tr><td><b>Hujum yuzasini kamaytirish</b></td><td>Kerakmas port, funksiya, hisobni o‘chirish</td><td>Admin panel faqat ichki tarmoqdan ochiladi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Normativ asos</span><p>Xalqaro amaliyotda axborot xavfsizligini boshqarish tizimi <b>ISO/IEC 27001</b> (talablar) va <b>ISO/IEC 27002</b> (himoya choralari bo‘yicha qo‘llanma) standartlariga tayanadi. O‘zbekistonda «Shaxsga doir ma’lumotlar to‘g‘risida»gi (2019) va «Kiberxavfsizlik to‘g‘risida»gi (2022) qonunlar amal qiladi: ular shaxsga doir ma’lumotlarni qayta ishlash shartlari, ularni himoyalash majburiyati va muhim axborot infratuzilmasi ob’ektlari xavfsizligiga talablar qo‘yadi. Loyihada qaysi ma’lumotlar shaxsga doir ekanini aniqlash — xavfsizlik talablarining birinchi qadami.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 13.1-mavzu"><script type="application/json">
+  [{"s":"Autentifikatsiya «unga nima ruxsat etilgan?», avtorizatsiya esa «bu kim?» degan savolga javob beradi.","a":false,"e":"Aksincha: autentifikatsiya — kimligini tekshirish, avtorizatsiya — ruxsatlarni aniqlash."},
+   {"s":"DDoS hujumi asosan foydalanish imkoniyati (availability) xususiyatini buzadi.","a":true,"e":"Tizim ishlaydi, ma’lumot o‘zgarmaydi, lekin foydalanuvchilar unga kira olmaydi."},
+   {"s":"Menyuda tugmani yashirish avtorizatsiya uchun yetarli.","a":false,"e":"To‘liq vositachilik tamoyili: so‘rov to‘g‘ridan-to‘g‘ri API’ga yuborilishi mumkin, shuning uchun ruxsat serverda tekshiriladi."},
+   {"s":"To‘g‘ri choralar ko‘rilsa, risk nolga tushadi.","a":false,"e":"Har doim qoldiq risk bo‘ladi; uni rahbariyat ongli ravishda qabul qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavf va tahdidlar" data-sub="13.2-mavzu">
+  <h2>Axborot tizimlaridagi xavf va tahdidlar</h2>
+  <p class="lead-p">Himoyani loyihalashdan oldin dushmanni tanish kerak. Tahdidlar faqat «qora qalpoqli xakerlar» emas: statistikada xodimlar xatosi, noto‘g‘ri sozlamalar va zaxirasiz disk nosozliklari ham doim yetakchi o‘rinlarda turadi.</p>
+
+  <h3>Tahdidlar tasnifi</h3>
+  <div class="table-wrap"><div class="cap">13.3-jadval. Tahdidlarni tasniflash</div>
+  <table><thead><tr><th>Belgi</th><th>Turlari</th><th>Misollar (Bozor marketpleysi)</th></tr></thead><tbody>
+    <tr><td>Manbasi</td><td>Tashqi / ichki</td><td>Tashqi buzg‘unchi; norozi sobiq xodim, beparvo operator</td></tr>
+    <tr><td>Niyati</td><td>Qasddan / tasodifiy</td><td>Ma’lumot o‘g‘irlash; noto‘g‘ri jadvalni o‘chirib yuborish</td></tr>
+    <tr><td>Tabiati</td><td>Antropogen / texnogen / tabiiy</td><td>Fishing; disk yoki elektr nosozligi; yong‘in, suv toshqini</td></tr>
+    <tr><td>Ob’ekti</td><td>Ma’lumot / dastur / infratuzilma / odamlar</td><td>MB, mobil ilova, server, call-markaz xodimi</td></tr>
+    <tr><td>Buziladigan xususiyat</td><td>Maxfiylik / yaxlitlik / foydalanish</td><td>Karta ma’lumotlari sizishi; narxlarni o‘zgartirish; DDoS</td></tr>
+  </tbody></table></div>
+
+  <h3>STRIDE: tahdidlarni tizimli qidirish</h3>
+  <p>Microsoft’da ishlab chiqilgan <b>STRIDE</b> modeli loyihaning har bir komponenti va ma’lumot oqimi uchun olti turdagi tahdidni ketma-ket «so‘rab chiqish»ga yordam beradi. Har bir harf buziladigan xavfsizlik xususiyatiga mos keladi:</p>
+  <div class="table-wrap"><div class="cap">13.4-jadval. STRIDE va Yo‘lChipta tizimi</div>
+  <table><thead><tr><th>Tahdid</th><th>Buziladigan xususiyat</th><th>Misol</th><th>Tipik chora</th></tr></thead><tbody>
+    <tr><td><b>S</b>poofing — o‘zini boshqa qilib ko‘rsatish</td><td>Autentifikatsiya</td><td>O‘g‘irlangan parol bilan kassir sifatida kirish</td><td>2FA, kuchli parollar, sessiya boshqaruvi</td></tr>
+    <tr><td><b>T</b>ampering — soxtalashtirish</td><td>Yaxlitlik</td><td>So‘rovdagi chipta narxini 250 000 dan 1 000 ga o‘zgartirish</td><td>Narxni serverda hisoblash, imzo, validatsiya</td></tr>
+    <tr><td><b>R</b>epudiation — inkor qilish</td><td>Hisobdorlik</td><td>Kassir «men bu chiptani qaytarmaganman» deydi</td><td>O‘zgarmas audit jurnali</td></tr>
+    <tr><td><b>I</b>nformation disclosure — oshkor qilish</td><td>Maxfiylik</td><td>Xato sahifasida SQL so‘rov va server yo‘li ko‘rinadi</td><td>Shifrlash, xato xabarlarini umumlashtirish</td></tr>
+    <tr><td><b>D</b>enial of service — xizmatdan mahrum qilish</td><td>Foydalanish imkoniyati</td><td>Bayram oldidan bron so‘rovlari bilan «bo‘g‘ish»</td><td>Rate limiting, CDN, masshtablash</td></tr>
+    <tr><td><b>E</b>levation of privilege — imtiyozni oshirish</td><td>Avtorizatsiya</td><td>Yo‘lovchi URL’ni o‘zgartirib admin panelga kiradi</td><td>Serverda har so‘rovda ruxsat tekshiruvi</td></tr>
+  </tbody></table></div>
+
+  <h3>OWASP Top 10: veb-ilovalarning eng keng tarqalgan zaifliklari</h3>
+  <p>OWASP (Open Worldwide Application Security Project) jamoasi real hodisalar ma’lumotlari asosida veb-ilovalardagi eng xavfli zaifliklar ro‘yxatini vaqti-vaqti bilan yangilab boradi. 2021-yilgi nashri:</p>
+  <div class="table-wrap"><div class="cap">13.5-jadval. OWASP Top 10 (2021) va loyihadagi oldini olish</div>
+  <table><thead><tr><th>№</th><th>Zaiflik</th><th>Loyihada qanday oldi olinadi</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Buzilgan kirish nazorati (Broken Access Control)</td><td>Har so‘rovda serverda ruxsat tekshiruvi, «sukut bo‘yicha taqiq», ob’ekt egasini tekshirish</td></tr>
+    <tr><td>A02</td><td>Kriptografik nosozliklar</td><td>TLS hamma joyda, maxfiy ma’lumotni shifrlash, parollarni sekin xesh bilan saqlash</td></tr>
+    <tr><td>A03</td><td>In’eksiyalar (SQL, buyruq va h.k.)</td><td>Parametrlangan so‘rovlar, ORM, kiritishni validatsiya qilish</td></tr>
+    <tr><td>A04</td><td>Xavfsiz bo‘lmagan loyiha (Insecure Design)</td><td>Tahdidlarni modellashtirish (STRIDE), xavfsizlik talablari, xavfsiz andozalar</td></tr>
+    <tr><td>A05</td><td>Xavfsizlik sozlamalaridagi xatolar</td><td>Sukut parollarini o‘zgartirish, keraksiz xizmatlarni o‘chirish, sozlamalarni avtomatlashtirish</td></tr>
+    <tr><td>A06</td><td>Zaif va eskirgan komponentlar</td><td>Kutubxonalar ro‘yxati (SBOM), muntazam yangilash, zaiflik skanerlari</td></tr>
+    <tr><td>A07</td><td>Identifikatsiya va autentifikatsiya nosozliklari</td><td>2FA, urinishlar cheklovi, xavfsiz sessiyalar, parol siyosati</td></tr>
+    <tr><td>A08</td><td>Dastur va ma’lumotlar yaxlitligi nosozliklari</td><td>Yangilanishlar va paketlar imzosini tekshirish, xavfsiz CI/CD</td></tr>
+    <tr><td>A09</td><td>Jurnal va monitoring kamchiliklari</td><td>Xavfsizlik hodisalarini jurnalga yozish, ogohlantirishlar</td></tr>
+    <tr><td>A10</td><td>Server tomonidan so‘rovlarni soxtalashtirish (SSRF)</td><td>Server chaqiradigan tashqi URL’larni ruxsat ro‘yxati bilan cheklash</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: SQL in’eksiya qanday ishlaydi</h3>
+  <p>Hook’dagi klinika hodisasini o‘zimiz takrorlaymiz. Quyidagi kod xotiradagi SQLite bazasida ikki xil qidiruvni bajaradi: biri foydalanuvchi kiritgan matnni SQL so‘rovga <b>ulaydi</b> (zaif), ikkinchisi <b>parametr</b> sifatida uzatadi (xavfsiz). <code>qidiruv</code> qiymatini o‘zgartirib ko‘ring: avval <code>Karimov</code>, keyin <code>' OR 1=1 --</code>.</p>
+  <div class="w-py" data-title="SQL in’eksiya: zaif va xavfsiz so‘rov" data-desc="Faqat o‘quv bazasi — real tizimlarda bunday sinovlar faqat egasining yozma ruxsati bilan o‘tkaziladi.">
+  <script type="text/plain" class="kod">
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE bemor(id INTEGER PRIMARY KEY, fio TEXT, telefon TEXT, tashxis TEXT);
+INSERT INTO bemor(fio, telefon, tashxis) VALUES
+ ('Karimov Aziz',   '+998901112233', 'Gripp'),
+ ('Saidova Malika', '+998935556677', 'Allergiya'),
+ ('Rahimov Botir',  '+998977778899', 'Gipertoniya');
+""")
+
+qidiruv = "' OR 1=1 --"      # avval 'Karimov' deb sinang
+
+# ZAIF: matn SQL ichiga ulanadi
+sql = f"SELECT fio, telefon FROM bemor WHERE fio LIKE '{qidiruv}%'"
+print("Bajarilgan SQL:", sql)
+print("Zaif natija   :", db.execute(sql).fetchall())
+
+# XAVFSIZ: qiymat alohida parametr sifatida uzatiladi
+xavfsiz = db.execute("SELECT fio, telefon FROM bemor WHERE fio LIKE ? || '%'", (qidiruv,)).fetchall()
+print("Xavfsiz natija:", xavfsiz)
+  </script></div>
+  <div class="callout warn"><span class="ct">Nima bo‘ldi?</span><p>Zaif variantda kiritilgan qo‘shtirnoq SQL so‘rovning matnini «yorib chiqdi» va <code>OR 1=1</code> sharti har doim rost, <code>--</code> esa so‘rovning qolgan qismini izohga aylantirgani uchun hamma yozuv qaytdi. Parametrlangan so‘rovda MBBT kiritilgan matnni <b>faqat qiymat</b> deb qabul qiladi — u hech qachon buyruq bo‘lib qolmaydi. Shuning uchun loyiha standartiga «SQL so‘rovlarida satrlarni ulash taqiqlanadi» qoidasi yoziladi.</p></div>
+
+  <h3>Inson omili: ijtimoiy muhandislik</h3>
+  <p>Eng kuchli shifrlash ham parolini telefonda «bank xodimi»ga aytib qo‘ygan foydalanuvchini himoya qila olmaydi. <b>Ijtimoiy muhandislik</b> — odamlarni aldab, ma’lumot yoki kirish huquqini olish: fishing xatlari va soxta saytlar, «SMS-kodni ayting» qo‘ng‘iroqlari, Telegram’dagi soxta «yutuq» havolalari. Loyihachi buni ham hisobga oladi: muhim amallar uchun qo‘shimcha tasdiq, kodlar mazmunida «hech kimga aytmang» ogohlantirishi, xodimlarni muntazam o‘qitish.</p>
+
+  <h3>Riskni baholash: ehtimollik × ta’sir</h3>
+  <p>Barcha tahdidlarga bir xil kuch sarflash imkonsiz. Shuning uchun har bir tahdid uchun <b>ehtimollik</b> (1 — juda kam, 5 — deyarli muqarrar) va <b>ta’sir</b> (1 — sezilmas, 5 — halokatli) baholanadi, ko‘paytmasi esa risk darajasini beradi. Natija <b>risklar reyestri</b>ga yoziladi va har bir risk uchun qaror qabul qilinadi: <b>kamaytirish</b> (chora ko‘rish), <b>o‘tkazish</b> (sug‘urta, autsorsing), <b>oldini olish</b> (funksiyadan voz kechish) yoki <b>qabul qilish</b>.</p>
+  <div class="card" id="m13-risk">
+    <style>
+      #m13-risk .m13-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}
+      #m13-risk .m13-row{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px;gap:6px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;background:var(--surface);font-size:.84rem}
+      #m13-risk select{background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:3px;font:600 .8rem var(--f-mono)}
+      #m13-risk .m13-hd{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px;gap:6px;font:600 .74rem var(--f-mono);color:var(--text-2);padding:0 8px 4px}
+      #m13-risk .m13-mx{display:grid;grid-template-columns:24px repeat(5,minmax(0,1fr));gap:3px;font:600 .72rem var(--f-mono)}
+      #m13-risk .m13-g>*{min-width:0}
+      #m13-risk .m13-c{min-width:0}
+      #m13-risk .m13-c{aspect-ratio:1/1;border-radius:4px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:2px}
+      #m13-risk .m13-c i{font-style:normal;background:#0B1B33;color:#EAF4FF;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:.66rem}
+      #m13-risk .m13-ax{display:flex;align-items:center;justify-content:center;color:var(--text-2)}
+      #m13-risk .m13-reg{margin-top:12px;font-size:.84rem}
+      #m13-risk .m13-reg td,#m13-risk .m13-reg th{padding:4px 6px}
+      #m13-risk .lv{font:700 .74rem var(--f-mono);padding:2px 6px;border-radius:4px;color:#0B1B33}
+      @media(max-width:760px){#m13-risk .m13-g{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Risk matritsasi: Shifo klinikasi</h4>
+    <p style="margin-top:0;font-size:.9rem">Har bir tahdid uchun ehtimollik (E) va ta’sir (T) ni 1–5 shkalada baholang. Matritsa va reyestr darhol yangilanadi. Keyin <b>Ekspert bahosi bilan solishtirish</b>ni bosing.</p>
+    <div class="m13-g">
+      <div><div class="m13-hd"><span>Tahdid</span><span>E</span><span>T</span></div><div class="m13-list"></div></div>
+      <div><div class="m13-mx"></div><div style="text-align:center;font:600 .72rem var(--f-mono);color:var(--text-2);margin-top:4px">ta’sir (T) →</div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m13-ex" type="button">:ik-tekshir: Ekspert bahosi bilan solishtirish</button></div>
+    <div class="m13-reg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-risk'); if(!w) return;
+    // [tahdid, ekspert E, ekspert T, tavsiya etilgan chora]
+    var R=[
+      ['Fishing orqali registrator parolini o‘g‘irlash',4,4,'Kamaytirish: 2FA, xodimlarni o‘qitish, urinishlar cheklovi'],
+      ['Onlayn yozilish formasidan SQL in’eksiya',3,5,'Kamaytirish: parametrlangan so‘rovlar, kod tahlili, WAF'],
+      ['Server diski ishdan chiqishi, zaxira nusxa eskirgan',3,5,'Kamaytirish: avtomatik kunlik zaxira (3-2-1), tiklash mashqi'],
+      ['Shifrlovchi zararli dastur (ransomware)',3,5,'Kamaytirish: oflayn zaxira, yangilanishlar, segmentatsiya'],
+      ['Xodim qiziqib tanish bemor kartasini ochishi',4,3,'Kamaytirish: RBAC, kirishlar audit jurnali, intizomiy reglament'],
+      ['Ro‘yxatdan o‘tish sahifasiga DDoS',2,3,'O‘tkazish/kamaytirish: CDN va DDoS-himoya xizmati, rate limiting'],
+      ['SMS-provayder bir necha soat ishlamasligi',3,2,'Qabul qilish yoki zaxira kanal (Telegram-bot, e-pochta)'],
+      ['Elektr o‘chishi (UPS yo‘q)',2,2,'Qabul qilish yoki UPS o‘rnatish']
+    ];
+    var v=R.map(function(){return [3,3];}), list=w.querySelector('.m13-list');
+    function lvl(s){ return s>=15?['Kritik','#F87171']:s>=10?['Yuqori','#FB923C']:s>=5?['O‘rta','#FDE68A']:['Past','#86EFAC']; }
+    function sel(i,k){ var h='<select data-i="'+i+'" data-k="'+k+'">'; for(var x=1;x<=5;x++) h+='<option'+(x===v[i][k]?' selected':'')+'>'+x+'</option>'; return h+'</select>'; }
+    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m13-row'; d.innerHTML='<span>'+(i+1)+'. '+r[0]+'</span>'+sel(i,0)+sel(i,1); list.appendChild(d); });
+    list.addEventListener('change',function(e){ var s=e.target; if(s.tagName!=='SELECT') return; v[+s.getAttribute('data-i')][+s.getAttribute('data-k')]=+s.value; draw(false); });
+    function draw(ex){
+      var mx=w.querySelector('.m13-mx'), h='';
+      for(var e=5;e>=1;e--){ h+='<div class="m13-ax">'+e+'</div>';
+        for(var t=1;t<=5;t++){ var c=lvl(e*t)[1], dots=''; v.forEach(function(p,i){ if(p[0]===e&&p[1]===t) dots+='<i>'+(i+1)+'</i>'; });
+          h+='<div class="m13-c" style="background:'+c+'33;border:1px solid '+c+'88">'+dots+'</div>'; } }
+      h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="m13-ax">'+t2+'</div>';
+      mx.innerHTML=h;
+      var idx=R.map(function(r,i){return i;}).sort(function(a,b){ return v[b][0]*v[b][1]-v[a][0]*v[a][1]; });
+      var tb='<div class="table-wrap"><table><thead><tr><th>№</th><th>Tahdid</th><th>E×T</th><th>Daraja</th>'+(ex?'<th>Ekspert</th><th>Tavsiya</th>':'')+'</tr></thead><tbody>', far=0;
+      idx.forEach(function(i){ var s=v[i][0]*v[i][1], L=lvl(s), es=R[i][1]*R[i][2], EL=lvl(es); if(ex&&L[0]!==EL[0]) far++;
+        tb+='<tr><td>'+(i+1)+'</td><td>'+R[i][0]+'</td><td>'+s+'</td><td><span class="lv" style="background:'+L[1]+'">'+L[0]+'</span></td>'+(ex?'<td><span class="lv" style="background:'+EL[1]+'">'+es+' '+EL[0]+'</span></td><td>'+R[i][3]+'</td>':'')+'</tr>'; });
+      tb+='</tbody></table></div>';
+      if(ex) tb+='<p>'+(far===0?':ik-ok: Barcha darajalar ekspert bahosi bilan mos keldi!':':ik-info: '+far+' ta tahdid darajasi ekspert bahosidan farq qiladi. Bu normal: risk baholash subyektiv, shuning uchun u jamoa bo‘lib, mezonlar oldindan yozilgan holda o‘tkaziladi. Farqlarni muhokama qiling: qaysi dalil sizni boshqacha baholashga undadi?')+'</p>';
+      w.querySelector('.m13-reg').innerHTML=tb;
+    }
+    w.querySelector('.m13-ex').addEventListener('click',function(){ draw(true); });
+    draw(false);
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 13.2-mavzu"><script type="application/json">
+  [{"q":"Yo‘lovchi brauzerda so‘rovni o‘zgartirib, chipta narxini 1 000 so‘mga tushirdi. STRIDE bo‘yicha bu qaysi tahdid?","o":["Tampering (soxtalashtirish)","Spoofing","Repudiation","Denial of service"],"a":0,"e":"Ma’lumot yaxlitligi buzildi. Chora — narxni faqat serverda hisoblash."},
+   {"q":"OWASP Top 10 (2021) ro‘yxatida birinchi o‘rindagi zaiflik qaysi?","o":["Buzilgan kirish nazorati (Broken Access Control)","SQL in’eksiya","XSS","Kriptografik nosozliklar"],"a":0,"e":"2021-yilgi nashrda A01 — Broken Access Control; in’eksiyalar A03 ga tushgan."},
+   {"q":"Ehtimollik 4, ta’sir 4 bo‘lgan risk 5×5 matritsada qaysi darajaga tushadi (bu darsdagi shkala bo‘yicha)?","o":["Kritik (16)","Past (8)","O‘rta (8)","Risk emas"],"a":0,"e":"4 × 4 = 16 ≥ 15 — kritik."},
+   {"q":"Risk uchun sug‘urta polisini sotib olish qaysi qaror turiga kiradi?","o":["Riskni o‘tkazish","Riskni qabul qilish","Riskning oldini olish","Riskni kamaytirish"],"a":0,"e":"Moliyaviy oqibat uchinchi tomonga o‘tkaziladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Himoyalash usullari" data-sub="13.3-mavzu">
+  <h2>Ma’lumotlarni himoyalash usullari</h2>
+  <p class="lead-p">Himoya choralari uch guruhga bo‘linadi: <b>texnik</b> (shifrlash, kirish nazorati, zaxira), <b>tashkiliy</b> (reglamentlar, o‘qitish, rollar) va <b>jismoniy</b> (server xonasi, kirish kartalari). Loyihachi asosan texnik choralarni loyihalaydi, lekin tashkiliylarini ham talab sifatida yozadi.</p>
+
+  <h3>1. Identifikatsiya va autentifikatsiya</h3>
+  <p>Autentifikatsiya omillari uch turga bo‘linadi: <b>bilgan narsangiz</b> (parol, PIN), <b>egalik qilgan narsangiz</b> (telefon, token, ERI kaliti) va <b>o‘zingiz</b> (barmoq izi, yuz). Turli turdagi ikki omilni birlashtirish — <b>ikki/ko‘p faktorli autentifikatsiya</b> (2FA/MFA) — parol o‘g‘irlanishi xavfini keskin kamaytiradi. Davlat xizmatlarida yagona identifikatsiya tizimi (OneID) va ERI orqali kirish ham shu g‘oyaga asoslangan.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kalit: Parollarni qanday saqlash kerak?</h4><ul style="margin:0">
+      <li><b>Hech qachon</b> ochiq matnda yoki qaytariladigan shifrda emas.</li>
+      <li>Oddiy tezkor xesh (MD5, SHA-1, hatto toza SHA-256) ham yetarli emas — ular sekundiga milliardlab tekshiriladi.</li>
+      <li>Har foydalanuvchi uchun tasodifiy <b>tuz</b> (salt) + ataylab <b>sekin</b> xesh: bcrypt, scrypt, Argon2, PBKDF2.</li>
+      <li>Kirish urinishlari soni cheklanadi, shubhali kirishlar haqida xabar beriladi.</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Sessiyalar va tokenlar</h4><ul style="margin:0">
+      <li>Sessiya identifikatori yoki JWT faqat HTTPS orqali, <code>HttpOnly</code>, <code>Secure</code> cookie’da.</li>
+      <li>Tokenlarning amal qilish muddati qisqa, yangilash (refresh) mexanizmi bilan.</li>
+      <li>Chiqish (logout) va parol o‘zgarganda barcha sessiyalar bekor qilinadi.</li>
+      <li>Bir nechta tizim uchun yagona kirish (SSO): OAuth 2.0 / OpenID Connect.</li></ul></div>
+  </div>
+  <div class="w-py" data-title="Parolni tuz bilan sekin xeshlash (PBKDF2)" data-desc="Bir xil parol ikki foydalanuvchida turli xesh beradi (tuz tufayli). Tekshirish funksiyasi kiritilgan parolni qayta xeshlab solishtiradi.">
+  <script type="text/plain" class="kod">
+import hashlib, os, hmac, time
+
+def xeshla(parol, tuz=None, n=100_000):
+    tuz = tuz or os.urandom(16)
+    h = hashlib.pbkdf2_hmac("sha256", parol.encode(), tuz, n)
+    return tuz.hex() + "$" + h.hex()
+
+def tekshir(parol, saqlangan, n=100_000):
+    tuz_hex, h_hex = saqlangan.split("$")
+    h = hashlib.pbkdf2_hmac("sha256", parol.encode(), bytes.fromhex(tuz_hex), n)
+    return hmac.compare_digest(h.hex(), h_hex)
+
+a = xeshla("Andijon2026!")
+b = xeshla("Andijon2026!")
+print("Aziz :", a[:50], "...")
+print("Lola :", b[:50], "...")
+print("Xeshlar bir xilmi?", a == b)
+print("To'g'ri parol :", tekshir("Andijon2026!", a))
+print("Noto'g'ri parol:", tekshir("andijon2026!", a))
+
+t = time.time(); xeshla("test"); dt = time.time() - t
+print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta yadroda)")
+  </script></div>
+
+  <div class="card" id="m13-parol">
+    <style>
+      #m13-parol input[type=text]{width:100%;box-sizing:border-box;background:#0B1B33;color:#EAF4FF;border:1px solid var(--line-2);border-radius:8px;padding:9px 12px;font:600 1rem var(--f-mono)}
+      #m13-parol .m13-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+      #m13-parol .m13-k div{border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px}
+      #m13-parol .m13-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
+      #m13-parol .m13-k span{font-size:.76rem;color:var(--text-2)}
+      #m13-parol .m13-bar{height:8px;border-radius:4px;background:var(--surface-2);margin-top:10px;overflow:hidden}
+      #m13-parol .m13-bar div{height:100%;transition:width .3s,background .3s}
+      #m13-parol .m13-o{margin-top:8px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Parol entropiyasi va «bruteforce» vaqti</h4>
+    <p style="margin-top:0;font-size:.88rem">Namuna parol yozing (<b>haqiqiy parolingizni yozmang!</b> Hisob faqat brauzeringizda bajariladi). Kalkulyator belgilar to‘plami N va uzunlik L bo‘yicha entropiyani <code>H = L · log2(N)</code> hisoblaydi va ikki ssenariyda to‘liq tanlash vaqtini baholaydi (namunaviy tezliklar).</p>
+    <input type="text" class="m13-in" value="admin123" autocomplete="off" spellcheck="false">
+    <div class="m13-bar"><div></div></div>
+    <div class="m13-k">
+      <div><b class="m13-n">0</b><span>belgilar to‘plami N</span></div>
+      <div><b class="m13-h">0</b><span>entropiya, bit</span></div>
+      <div><b class="m13-f">0</b><span>tez xesh (10<sup>10</sup> urinish/s)</span></div>
+      <div><b class="m13-s">0</b><span>sekin xesh (10<sup>4</sup> urinish/s)</span></div>
+    </div>
+    <div class="m13-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-parol'); if(!w) return;
+    var LUG=['admin','password','parol','qwerty','123456','111111','andijon','toshkent','salom','iloveyou','letmein','user'];
+    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31557600*1e9,'mlrd yil'],[31557600*1e6,'mln yil'],[31557600,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++) if(s>=u[i][0]){ var x=s/u[i][0]; return (x>=1000?'> 1000':x.toFixed(x<10?1:0))+' '+u[i][1]; } return 'bir zumda'; }
+    function hisob(){
+      var p=w.querySelector('.m13-in').value, N=0;
+      if(/[a-z]/.test(p)) N+=26; if(/[A-Z]/.test(p)) N+=26; if(/[0-9]/.test(p)) N+=10; if(/[^a-zA-Z0-9]/.test(p)) N+=33;
+      var H=p.length&&N?p.length*Math.log(N)/Math.LN2:0, low=p.toLowerCase(), lug=LUG.filter(function(x){return low.indexOf(x)>=0;});
+      var Hf=lug.length?Math.min(H,20+4*(p.length-lug[0].length)):H;
+      var kombo=Math.pow(2,Hf)/2;
+      w.querySelector('.m13-n').textContent=N; w.querySelector('.m13-h').textContent=Hf.toFixed(1)+(lug.length?' *':'');
+      w.querySelector('.m13-f').textContent=vaqt(kombo/1e10); w.querySelector('.m13-s').textContent=vaqt(kombo/1e4);
+      var pc=Math.min(100,Hf/80*100), col=Hf<40?'#F87171':Hf<60?'#FDE68A':'#86EFAC'; var b=w.querySelector('.m13-bar div'); b.style.width=pc+'%'; b.style.background=col;
+      var o=lug.length?':ik-ogoh: Parolda lug‘atdagi so‘z bor («'+lug[0]+'»). Hujumchilar avval lug‘at va mashhur parollar ro‘yxatini sinaydi, shuning uchun haqiqiy entropiya ancha past (* — tuzatilgan baho).':(Hf<40?':ik-xato: Juda zaif: avval uzunlikni oshiring.':(Hf<60?':ik-info: O‘rtacha. Uzunlikni 14+ belgiga yetkazing yoki 4–5 tasodifiy so‘zdan iborat «parol-ibora» ishlating.':':ik-ok: Kuchli. Endi uni boshqa saytlarda takrorlamang va 2FA yoqing.'));
+      w.querySelector('.m13-o').innerHTML=o+' <span style="color:var(--text-2)">Xulosa loyihachi uchun: sekin xesh (bcrypt/Argon2) bir xil parolni ham millionlab marta qiyinroq buzadigan qiladi.</span>';
+    }
+    w.querySelector('.m13-in').addEventListener('input',hisob); hisob();
+  })();
+  </script>
+
+  <h3>2. Kirish nazorati (avtorizatsiya) modellari</h3>
+  <div class="table-wrap"><div class="cap">13.6-jadval. Kirish nazorati modellari</div>
+  <table><thead><tr><th>Model</th><th>Mazmuni</th><th>Qayerda qo‘llaniladi</th></tr></thead><tbody>
+    <tr><td><b>DAC</b> (ixtiyoriy)</td><td>Resurs egasi kimga ruxsat berishni o‘zi hal qiladi</td><td>Fayl tizimlari, Google Drive’da hujjat ulashish</td></tr>
+    <tr><td><b>MAC</b> (majburiy)</td><td>Ruxsat maxfiylik darajalari va markaziy siyosat bilan belgilanadi</td><td>Harbiy va davlat sirlari tizimlari</td></tr>
+    <tr><td><b>RBAC</b> (rolga asoslangan)</td><td>Huquqlar rollarga, rollar foydalanuvchilarga beriladi</td><td>Aksariyat biznes AT: HEMIS, bank, ERP</td></tr>
+    <tr><td><b>ABAC</b> (atributga asoslangan)</td><td>Qaror atributlar asosida: foydalanuvchi, resurs, vaqt, joy</td><td>«O‘qituvchi faqat o‘z fani guruhiga, faqat semestr davomida baho qo‘yadi»</td></tr>
+  </tbody></table></div>
+  <p>Amalda RBAC va ABAC birga ishlatiladi: rol umumiy huquqni beradi («o‘qituvchi baho qo‘ya oladi»), atribut sharti esa uni toraytiradi («faqat o‘z guruhiga»). Quyidagi konstruktorda UniTizim uchun rollar va huquqlar matritsasini talablar asosida to‘ldiring.</p>
+
+  <div class="card" id="m13-rbac">
+    <style>
+      #m13-rbac .m13-req{font-size:.86rem;margin:0 0 10px;padding-left:18px}
+      #m13-rbac table{border-collapse:collapse;width:100%;font-size:.82rem}
+      #m13-rbac th,#m13-rbac td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+      #m13-rbac th:first-child,#m13-rbac td:first-child{text-align:left}
+      #m13-rbac td.c{cursor:pointer;user-select:none;font:700 .9rem var(--f-mono)}
+      #m13-rbac td.c.on{background:rgba(var(--accent-rgb),.25);color:var(--accent-2)}
+      #m13-rbac td.c.miss{outline:2px solid var(--bad);outline-offset:-2px}
+      #m13-rbac td.c.extra{outline:2px dashed #FB923C;outline-offset:-2px}
+      #m13-rbac .m13-r{margin-top:10px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: RBAC konstruktori: UniTizim rollari</h4>
+    <p style="margin:0 0 6px;font-size:.88rem"><b>Talablar (xavfsizlik siyosatidan):</b></p>
+    <ol class="m13-req">
+      <li>Talaba faqat o‘z baholarini ko‘radi.</li>
+      <li>O‘qituvchi o‘z guruhlari baholarini ko‘radi va baho qo‘yadi; yopilgan qaydnomani o‘zgartira olmaydi.</li>
+      <li>Dekanat xodimi guruh baholarini ko‘radi, talaba shaxsiy ma’lumotlarini tahrirlaydi va yopilgan qaydnomadagi bahoni buyruq asosida o‘zgartiradi.</li>
+      <li>Tizim administratori faqat foydalanuvchilar va rollarni boshqaradi — o‘quv ma’lumotlariga kirmaydi.</li>
+      <li>Xavfsizlik auditori faqat audit jurnalini ko‘radi; boshqa hech narsani o‘zgartirmaydi (vazifalarni ajratish).</li>
+    </ol>
+    <div class="table-wrap"><table class="m13-tb"></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m13-rchk" type="button">:ik-tekshir: Siyosatga muvofiqlikni tekshirish</button><button class="btn sm m13-rrs" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="m13-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-rbac'); if(!w) return;
+    var RL=['Talaba','O‘qituvchi','Dekanat','Administrator','Auditor'];
+    var PR=['O‘z baholarini ko‘rish','Guruh baholarini ko‘rish','Baho qo‘yish','Yopilgan qaydnomani o‘zgartirish','Talaba ma’lumotini tahrirlash','Foydalanuvchi va rollarni boshqarish','Audit jurnalini ko‘rish'];
+    var TO=[[1,0,0,0,0,0,0],[0,1,1,0,0,0,0],[0,1,0,1,1,0,0],[0,0,0,0,0,1,0],[0,0,0,0,0,0,1]];
+    var BOSH=[[1,1,0,0,0,0,0],[0,1,1,1,0,0,0],[0,1,0,1,1,0,0],[1,1,1,1,1,1,1],[0,0,0,0,0,0,1]];
+    var M;
+    function reset(){ M=BOSH.map(function(r){return r.slice();}); draw(); w.querySelector('.m13-r').innerHTML='Katakchani bosib huquqni bering yoki oling (✓ — ruxsat bor).'; }
+    function draw(mark){
+      var h='<thead><tr><th>Huquq \\ Rol</th>'+RL.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>';
+      PR.forEach(function(p,j){ h+='<tr><td>'+p+'</td>'; RL.forEach(function(r,i){ var on=M[i][j], cl='c'+(on?' on':'');
+        if(mark){ if(TO[i][j]&&!on) cl+=' miss'; if(!TO[i][j]&&on) cl+=' extra'; }
+        h+='<td class="'+cl+'" data-i="'+i+'" data-j="'+j+'">'+(on?'✓':'·')+'</td>'; }); h+='</tr>'; });
+      w.querySelector('.m13-tb').innerHTML=h+'</tbody>';
+    }
+    w.querySelector('.m13-tb').addEventListener('click',function(e){ var td=e.target.closest('td.c'); if(!td) return; var i=+td.getAttribute('data-i'), j=+td.getAttribute('data-j'); M[i][j]=M[i][j]?0:1; draw(); });
+    w.querySelector('.m13-rchk').addEventListener('click',function(){
+      var miss=[], extra=[];
+      RL.forEach(function(r,i){ PR.forEach(function(p,j){ if(TO[i][j]&&!M[i][j]) miss.push(r+': '+p); if(!TO[i][j]&&M[i][j]) extra.push(r+': '+p); }); });
+      draw(true);
+      var h='';
+      if(!miss.length&&!extra.length) h=':ik-ok: <b>Matritsa siyosatga to‘liq mos!</b> Eng kam imtiyoz va vazifalarni ajratish tamoyillari bajarilgan: administrator baholarni o‘zgartira olmaydi, auditor esa faqat kuzatadi. Esda tuting: «faqat o‘z guruhi» sharti RBAC bilan emas, atribut (ABAC) tekshiruvi bilan serverda amalga oshiriladi.';
+      else { if(miss.length) h+='<p>:ik-xato: <b>Yetishmayotgan huquqlar</b> (qizil ramka — funksiya ishlamaydi): '+miss.join('; ')+'.</p>';
+             if(extra.length) h+='<p>:ik-ogoh: <b>Ortiqcha huquqlar</b> (to‘q sariq ramka — eng kam imtiyoz buzilgan): '+extra.join('; ')+'.</p>'; }
+      w.querySelector('.m13-r').innerHTML=h;
+    });
+    w.querySelector('.m13-rrs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <h3>3. Kriptografik himoya</h3>
+  <div class="table-wrap"><div class="cap">13.7-jadval. Kriptografik vositalar va ularning vazifasi</div>
+  <table><thead><tr><th>Vosita</th><th>Qanday ishlaydi</th><th>Nimani ta’minlaydi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Simmetrik shifrlash</td><td>Bitta kalit bilan shifrlanadi va ochiladi; tez</td><td>Maxfiylik</td><td>AES-256: MB fayllari, zaxira nusxalarni shifrlash</td></tr>
+    <tr><td>Asimmetrik shifrlash</td><td>Ochiq kalit bilan shifrlanadi, yopiq kalit bilan ochiladi</td><td>Kalit almashish, maxfiylik</td><td>RSA, ECC: TLS ulanishini o‘rnatish</td></tr>
+    <tr><td>Xesh funksiya</td><td>Ixtiyoriy ma’lumotdan qaytarib bo‘lmaydigan qisqa «barmoq izi»</td><td>Yaxlitlik</td><td>SHA-256: fayl o‘zgarmaganini tekshirish</td></tr>
+    <tr><td>Elektron raqamli imzo</td><td>Xesh yopiq kalit bilan imzolanadi, ochiq kalit bilan tekshiriladi</td><td>Yaxlitlik, mualliflik, rad etib bo‘lmaslik</td><td>Buyruqlar, shartnomalar, davlat xizmatlari arizalari</td></tr>
+    <tr><td>TLS (HTTPS)</td><td>Asimmetrik kalit almashish + simmetrik shifrlash + sertifikat</td><td>Uzatishdagi maxfiylik va yaxlitlik</td><td>Brauzer ↔ server, xizmat ↔ xizmat</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Uzatishda (in transit)</h4><p style="margin:0;font-size:.92rem">Barcha tashqi va ichki aloqalar TLS orqali; eski protokollar (SSL, TLS 1.0/1.1) o‘chiriladi; sertifikatlar muddati avtomatik kuzatiladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">Saqlashda (at rest)</h4><p style="margin:0;font-size:.92rem">Disklar va zaxira nusxalar shifrlanadi; o‘ta maxfiy maydonlar (tashxis, pasport) alohida shifrlanadi; kalitlar ma’lumotdan alohida, maxsus kalit omborida saqlanadi.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Ma’lumotlarni minimallashtirish</span><p>Eng yaxshi himoyalangan ma’lumot — <b>umuman saqlanmagan</b> ma’lumot. Karta raqamini o‘zingiz saqlamang — to‘lov provayderi tokenidan foydalaning. Hisobotlar va test muhitlari uchun shaxsiy ma’lumotlarni <b>niqoblang</b> (<code>+998 90 *** ** 33</code>) yoki psevdonimlashtiring.</p></div>
+
+  <h3>4. Ilova darajasidagi choralar</h3>
+  <ul>
+    <li><b>Kiritishni tekshirish</b> serverda, «oq ro‘yxat» tamoyili bo‘yicha (ruxsat etilgan formatlar), chiqishni kontekstga mos ekranlash (XSS’ga qarshi).</li>
+    <li><b>Parametrlangan so‘rovlar</b> yoki ORM — SQL in’eksiyaga qarshi.</li>
+    <li><b>Ob’ekt darajasida avtorizatsiya</b>: <code>GET /grades/77</code> so‘rovida 77-baho shu foydalanuvchiga tegishlimi — tekshiriladi.</li>
+    <li><b>Xato xabarlari</b> foydalanuvchiga umumiy, batafsil ma’lumot esa faqat jurnalga.</li>
+    <li><b>Bog‘liqliklarni boshqarish</b>: kutubxonalar ro‘yxati, zaiflik skanerlari, muntazam yangilash.</li>
+  </ul>
+
+  <h3>5. Hisobdorlik va tiklanish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-royxat: Audit jurnali</h4><p style="margin:0;font-size:.92rem">Kim, qachon, qaysi IP’dan, qaysi ob’ektga, qanday amal (eski → yangi qiymat). Jurnal faqat qo‘shiladigan (append-only), administrator uni o‘chira olmaydi, alohida joyda saqlanadi va shubhali hodisalar haqida ogohlantirish beradi (SIEM).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-saqlash: Zaxira nusxa: 3-2-1 qoidasi</h4><p style="margin:0;font-size:.92rem">Kamida <b>3</b> nusxa, <b>2</b> xil turdagi tashuvchida, <b>1</b> tasi boshqa joyda (va iloji bo‘lsa oflayn — ransomware’ga qarshi). Zaxiradan tiklash muntazam sinab ko‘riladi: tekshirilmagan zaxira — zaxira emas.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">13.8-jadval. Tiklanish ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ma’nosi</th><th>Misol (Shifo)</th><th>Loyihaga ta’siri</th></tr></thead><tbody>
+    <tr><td><b>RPO</b> (Recovery Point Objective)</td><td>Qancha vaqtlik ma’lumot yo‘qotishga rozimiz?</td><td>15 daqiqa</td><td>Kunlik zaxira yetmaydi — tranzaksiyalar jurnalini uzluksiz nusxalash kerak</td></tr>
+    <tr><td><b>RTO</b> (Recovery Time Objective)</td><td>Tizim qancha vaqtda tiklanishi kerak?</td><td>2 soat</td><td>Zaxira server, avtomatlashtirilgan tiklash skriptlari, mashqlar</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Xavfsizlikni loyihalash bosqichlarini tartiblang" data-desc="Loyiha boshidan oxirigacha mantiqiy ketma-ketlikni tiklang."><script type="application/json">
+  ["Aktivlarni va shaxsga doir ma’lumotlarni aniqlash","Tahdidlarni modellashtirish (STRIDE) va risklarni baholash","Xavfsizlik talablarini SRS ga yozish (2FA, RBAC, shifrlash, RPO/RTO)","Arxitekturada choralarni loyihalash (TLS, kalit ombori, audit jurnali)","Xavfsiz kodlash va kod tahlili","Xavfsizlik testlari (zaiflik skaneri, penetratsion test)","Ekspluatatsiyada monitoring, yangilash va hodisalarga javob"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Ruxsatni faqat UI’da (tugmani yashirib) tekshirish</td><td>API orqali to‘g‘ridan-to‘g‘ri so‘rov bilan har kim hamma narsani qiladi</td><td>Har so‘rovda serverda avtorizatsiya</td></tr>
+    <tr><td>Parollarni MD5/SHA-1 bilan tuzsiz saqlash</td><td>MB sizsa, parollar tezda tiklanadi</td><td>bcrypt/Argon2 + tuz</td></tr>
+    <tr><td>Administrator hamma narsaga kiradi va jurnalni o‘chira oladi</td><td>Ichki suiiste’mol izsiz qoladi</td><td>Vazifalarni ajratish, o‘zgarmas audit jurnali</td></tr>
+    <tr><td>Zaxira nusxa bor, lekin hech qachon tiklab ko‘rilmagan</td><td>Hodisa kuni zaxira buzuq yoki eskirgan bo‘lib chiqadi</td><td>Muntazam tiklash mashqi, RPO/RTO o‘lchash</td></tr>
+    <tr><td>Test muhitida real shaxsiy ma’lumotlar</td><td>Himoyasi zaif muhitdan ma’lumot sizishi</td><td>Niqoblangan yoki sintetik ma’lumot</td></tr>
+    <tr><td>«Xavfsizlikni oxirida qo‘shamiz»</td><td>Arxitekturani qayta qurish kerak bo‘ladi</td><td>Xavfsizlik talablari va tahdid modeli loyiha boshidan</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>CIA: maxfiylik, yaxlitlik, foydalanish imkoniyati + autentifikatsiya, avtorizatsiya, hisobdorlik.</li>
+    <li>Risk ≈ ehtimollik × ta’sir; qarorlar: kamaytirish, o‘tkazish, oldini olish, qabul qilish.</li>
+    <li>STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.</li>
+    <li>Parollar: tuz + sekin xesh; 2FA; RBAC + ABAC; eng kam imtiyoz va vazifalarni ajratish.</li>
+    <li>TLS uzatishda, AES saqlashda; parametrlangan so‘rovlar; audit jurnal; 3-2-1 zaxira, RPO/RTO.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Mobil bank</b>Parol + SMS-kod yoki biometriya (2FA); har bir o‘tkazma jurnalga yoziladi.</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Shifokor faqat o‘z bemorlari kartasini ochadi, har ochilish auditda; tashxislar shifrlangan.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Yopilgan qaydnomadagi bahoni faqat dekanat buyruq bilan o‘zgartiradi, eski va yangi qiymat jurnalda.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Tuz (salt) bir xil parollar uchun turli xeshlar hosil bo‘lishini ta’minlaydi.","a":true,"e":"Shu tufayli tayyor «kamalak jadvallari» va bir vaqtda ko‘p hisobni buzish samarasiz bo‘ladi."},
+   {"s":"Xeshlash — qaytariladigan shifrlash turi.","a":false,"e":"Xesh bir tomonlama: undan asl ma’lumotni tiklab bo‘lmaydi. Shifrlangan ma’lumot esa kalit bilan ochiladi."},
+   {"s":"RPO = 0 talabi kunlik zaxira nusxa bilan bajariladi.","a":false,"e":"Kunlik zaxirada bir kunlik ma’lumot yo‘qolishi mumkin. RPO ≈ 0 uchun sinxron replikatsiya kerak."},
+   {"s":"Parametrlangan so‘rovda kiritilgan matn SQL buyruq qismi bo‘lib bajarilmaydi.","a":true,"e":"MBBT uni faqat qiymat sifatida qabul qiladi."},
+   {"s":"Vazifalarni ajratish tamoyiliga ko‘ra rollarni boshqaruvchi administrator audit jurnalini o‘chira olishi kerak.","a":false,"e":"Aksincha: o‘z izini o‘chira oladigan administrator nazoratsiz qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="13-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Talaba o‘qituvchi parolini bilib olib, o‘z bahosini o‘zgartirdi. Asosan qaysi xususiyat buzildi?","o":["Yaxlitlik","Foydalanish imkoniyati","Faqat maxfiylik","Hech biri"],"a":0,"e":"Ma’lumot ruxsatsiz o‘zgartirildi (autentifikatsiya ham buzilgan)."},
+   {"q":"Autentifikatsiya nima?","o":["Foydalanuvchi o‘zi da’vo qilgan shaxs ekanini tekshirish","Foydalanuvchiga ruxsatlarni berish","Ma’lumotni shifrlash","Zaxira nusxa olish"],"a":0,"e":"«Bu kim?» — autentifikatsiya; «nimaga ruxsat?» — avtorizatsiya."},
+   {"q":"STRIDE’dagi «R» (Repudiation) tahdidiga qarshi asosiy chora qaysi?","o":["O‘zgarmas audit jurnali va raqamli imzo","Rate limiting","AES shifrlash","CDN"],"a":0,"e":"Amalni inkor qilib bo‘lmasligi uchun dalil — jurnal va imzo kerak."},
+   {"q":"Quyidagilardan qaysi biri parolni saqlash uchun tavsiya etiladi?","o":["Argon2 yoki bcrypt + tuz","MD5","Ochiq matn","Base64"],"a":0,"e":"Sekin, tuzli xesh funksiyalari bruteforce’ni qimmat qiladi. Base64 — shifrlash ham emas."},
+   {"q":"Parol va telefonga kelgan bir martalik kod birgalikda qanday autentifikatsiya?","o":["Ikki faktorli (bilgan + egalik qilgan narsa)","Bir faktorli","Biometrik","Anonim"],"a":0,"e":"Ikki xil turdagi omil — 2FA."},
+   {"q":"«Huquqlar rollarga, rollar foydalanuvchilarga beriladi» — bu qaysi model?","o":["RBAC","DAC","MAC","ABAC"],"a":0,"e":"Role-Based Access Control."},
+   {"q":"SQL in’eksiyaning oldini olishning asosiy usuli qaysi?","o":["Parametrlangan so‘rovlar","Parolni uzun qilish","HTTPS","Zaxira nusxa"],"a":0,"e":"Kiritilgan qiymat buyruq emas, parametr sifatida uzatiladi."},
+   {"q":"3-2-1 qoidasida «1» nimani bildiradi?","o":["Kamida bitta nusxa boshqa joyda (iloji bo‘lsa oflayn) saqlanadi","Bitta server yetarli","Kuniga bir marta zaxira","Bitta administrator"],"a":0,"e":"3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda."},
+   {"q":"RTO nimani bildiradi?","o":["Tizim tiklanishi kerak bo‘lgan maksimal vaqtni","Yo‘qotishga rozi bo‘lingan ma’lumot hajmini","Parol uzunligini","Shifrlash kalitining uzunligini"],"a":0,"e":"Recovery Time Objective; RPO esa ma’lumot yo‘qotish chegarasi."},
+   {"q":"Saltzer–Schroeder tamoyillaridan «xavfsiz sukut» (fail-safe defaults) nimani anglatadi?","o":["Sukut bo‘yicha kirish taqiqlangan, ruxsat aniq beriladi","Sukut bo‘yicha hammaga ruxsat","Xatolarni yashirish","Parolni sukut bo‘yicha saqlash"],"a":0,"e":"Yangi funksiya yoki foydalanuvchi aniq ruxsat berilmaguncha hech narsaga kira olmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>CIA triadasini misollar bilan tushuntiring.</summary><p>Maxfiylik — tashxisni faqat shifokor ko‘radi; yaxlitlik — bahoni ruxsatsiz o‘zgartirib bo‘lmaydi; foydalanish imkoniyati — sessiya kunlari tizim ishlaydi.</p></details>
+    <details class="qa"><summary>Autentifikatsiya, avtorizatsiya va hisobdorlikning farqi nimada?</summary><p>Autentifikatsiya — kimligini tekshirish; avtorizatsiya — ruxsatlarni nazorat qilish; hisobdorlik — kim nima qilganini jurnalda qayd etish.</p></details>
+    <details class="qa"><summary>Aktiv, zaiflik, tahdid va risk qanday bog‘langan?</summary><p>Tahdid aktivdagi zaiflikdan foydalanib zarar yetkazishi mumkin; bu ehtimollik va zarar hajmining birikmasi — risk; himoya choralari riskni kamaytiradi, qoldiq risk qabul qilinadi.</p></details>
+    <details class="qa"><summary>STRIDE modelining har bir harfini izohlang.</summary><p>Spoofing — soxta shaxs; Tampering — soxtalashtirish; Repudiation — inkor; Information disclosure — oshkor qilish; Denial of service — xizmatdan mahrum qilish; Elevation of privilege — imtiyozni oshirish.</p></details>
+    <details class="qa"><summary>OWASP Top 10 dan kamida beshta zaiflikni ayting.</summary><p>Buzilgan kirish nazorati, kriptografik nosozliklar, in’eksiyalar, xavfsiz bo‘lmagan loyiha, sozlama xatolari, eskirgan komponentlar, autentifikatsiya nosozliklari, yaxlitlik nosozliklari, jurnal kamchiliklari, SSRF.</p></details>
+    <details class="qa"><summary>Risk qanday baholanadi va unga nisbatan qanday qarorlar qabul qilinadi?</summary><p>Ehtimollik va ta’sir shkalada baholanib ko‘paytiriladi; qarorlar — kamaytirish, o‘tkazish, oldini olish yoki qabul qilish; natija risklar reyestriga yoziladi.</p></details>
+    <details class="qa"><summary>Parollar qanday xavfsiz saqlanadi?</summary><p>Har foydalanuvchi uchun tasodifiy tuz va sekin xesh (bcrypt, scrypt, Argon2, PBKDF2); ochiq matn, MD5 va SHA-1 taqiqlanadi; urinishlar cheklanadi.</p></details>
+    <details class="qa"><summary>DAC, MAC, RBAC va ABAC modellarini taqqoslang.</summary><p>DAC — egasi hal qiladi; MAC — markaziy maxfiylik siyosati; RBAC — rollar orqali; ABAC — atributlar (foydalanuvchi, resurs, vaqt, joy) bo‘yicha qaror.</p></details>
+    <details class="qa"><summary>Simmetrik va asimmetrik shifrlashning farqi va qo‘llanilishi?</summary><p>Simmetrik — bitta kalit, tez (AES: ma’lumot va zaxirani shifrlash); asimmetrik — ochiq/yopiq kalit juftligi (RSA, ECC: kalit almashish, raqamli imzo). TLS ikkalasini birlashtiradi.</p></details>
+    <details class="qa"><summary>RPO va RTO nima va ular loyihaga qanday ta’sir qiladi?</summary><p>RPO — maksimal ma’lumot yo‘qotish vaqti (zaxira chastotasi, replikatsiyani belgilaydi); RTO — maksimal tiklanish vaqti (zaxira infratuzilma, avtomatlashtirishni belgilaydi).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarida xavfsizlik, testlash va tizim sifatini baholash usullarini tahlil qilish»</b> (12 soat). Ushbu darsda mavzuning xavfsizlik qismi bo‘yicha ishlaysiz; testlash va sifatni baholash 14-ma’ruzada davom etadi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizimning aktivlarini (kamida 6 ta) aniqlang va har biri uchun maxfiylik, yaxlitlik va foydalanish imkoniyati talablarini (past/o‘rta/yuqori) baholang; shaxsga doir ma’lumotlarni alohida belgilang.</li>
+    <li>Asosiy ma’lumot oqimi uchun STRIDE jadvalini to‘ldiring (har harf bo‘yicha kamida bitta tahdid va chora).</li>
+    <li>Kamida 8 ta tahdiddan iborat risklar reyestrini tuzing (E, T, daraja, qaror, chora, mas’ul).</li>
+    <li>Rollar va huquqlar matritsasini (RBAC) tuzing; eng kam imtiyoz va vazifalarni ajratish qanday ta’minlanganini izohlang.</li>
+    <li>Parol siyosati, shifrlash (uzatishda/saqlashda), audit jurnali va zaxira (3-2-1, RPO/RTO) bo‘yicha xavfsizlik talablarini SRS uslubida yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: xavfsizlik loyihasi uchun tizim"><script type="application/json">
+  ["Universitet kutubxonasining elektron kitob berish tizimi","Talabalar turar joyi (yotoqxona) joylashtirish va to‘lov tizimi","Fitnes-klub abonementlari va mashg‘ulotlar jadvali tizimi","Dorixonalar tarmog‘ining retsept va dori qoldig‘i tizimi","Shahar taksi xizmatining buyurtma va dispetcherlik tizimi","Mehmonxona xonalarini bron qilish tizimi","Maktab elektron kundaligi va ota-onalar bilan aloqa tizimi","Kinoteatr chiptalarini onlayn sotish tizimi","Qurilish materiallari do‘koni ombor va savdo tizimi","Kommunal to‘lovlar va hisoblagich ko‘rsatkichlarini qabul qilish tizimi","Ishga yollash portali (vakansiya va rezyume) tizimi","Avtoservis ta’mirlash buyurtmalari va ehtiyot qismlar tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Aktivlar va CIA talablari to‘g‘ri aniqlangan, shaxsga doir ma’lumotlar belgilangan</td><td>1</td></tr>
+    <tr><td>STRIDE tahlili va risklar reyestri asoslangan, qarorlar mantiqiy</td><td>1,5</td></tr>
+    <tr><td>RBAC matritsasi eng kam imtiyoz va vazifalarni ajratishga mos</td><td>1</td></tr>
+    <tr><td>Xavfsizlik talablari aniq, tekshiriladigan (parol, shifrlash, audit, RPO/RTO)</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, til savodxonligi, standart va qonunlarga havola</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>CIA</b>Maxfiylik, yaxlitlik, foydalanish imkoniyati — har bir aktiv uchun uch savol.</div>
+    <div><b>AAA</b>Autentifikatsiya, avtorizatsiya, hisobdorlik; qo‘shimcha — rad etib bo‘lmaslik.</div>
+    <div><b>Risk</b>Aktiv + zaiflik + tahdid; risk ≈ E × T; reyestr va qarorlar; qoldiq risk.</div>
+    <div><b>Tahdidlar</b>STRIDE bilan tizimli qidiriladi, OWASP Top 10 — veb-ilovalar uchun nazorat ro‘yxati.</div>
+    <div><b>Tamoyillar</b>Eng kam imtiyoz, xavfsiz sukut, ko‘p qatlamli himoya, vazifalarni ajratish, to‘liq vositachilik.</div>
+    <div><b>Autentifikatsiya</b>Tuzli sekin xesh, 2FA, xavfsiz sessiyalar, SSO.</div>
+    <div><b>Kirish nazorati</b>RBAC + ABAC, har so‘rovda serverda tekshiruv.</div>
+    <div><b>Himoya va tiklanish</b>TLS, AES, ERI, parametrlangan so‘rovlar, audit jurnali, 3-2-1, RPO/RTO.</div>
+  </div>
+</section>

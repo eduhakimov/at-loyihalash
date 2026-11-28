@@ -1,0 +1,621 @@
+<!--meta
+{
+  "lead": "Talablar, diagrammalar, baza sxemasi va ekranlar tayyor. Endi savol: kod qanday <b>qismlarga</b> bo‘linadi va ular bir-biriga qanday bog‘lanadi? Bugun marketpleys buyurtma tizimi va klinika misolida dasturiy tuzilishni ishlab chiqasiz: C4 modeli, qatlamlar, komponentlar va interfeyslar, bog‘liqlik qoidasi, bog‘lanish (coupling) metrikalari va arxitektura qarori yozuvi (ADR).",
+  "goals": [
+    "tizimni C4 modelining kontekst, konteyner va komponent darajalarida tasvirlay olasiz",
+    "komponentlarni qatlamlarga (taqdimot, biznes-mantiq, ma’lumotlarga kirish, integratsiya) to‘g‘ri taqsimlay olasiz",
+    "bog‘liqlik qoidasi buzilishlarini va modullar orasidagi sikllarni topa olasiz",
+    "afferent/efferent bog‘lanish va beqarorlik (I = Ce/(Ca+Ce)) metrikalarini hisoblay olasiz",
+    "vaziyatga qarab qatlamli monolit, modulli monolit yoki mikroservislar arxitekturasini asoslab tanlay olasiz",
+    "loyihangiz uchun komponent diagrammasi va ADR hujjatini tayyorlay olasiz"
+  ],
+  "z": "Avval chegaralar, keyin kod",
+  "pyto": "Arxitektor sifatida esda tuting: yaxshi tuzilishning belgisi — <b>o‘zgarish bitta joyda qoladi</b>. Payme o‘rniga Click qo‘shilsa, faqat to‘lov adapteri o‘zgarishi kerak; buyurtma mantiqi, ekranlar va baza buni sezmasligi lozim. Har bir komponentni shu savol bilan tekshiring: «Bu o‘zgarsa, yana nimalar sinadi?»"
+}
+-->
+<div class="hook"><b class="q">Nega «Click’ni ham qo‘shamiz» degan topshiriq uch hafta davom etdi?</b><p>Kichik internet-do‘kon kodida Payme bilan ishlash 40 ta faylga sochilib ketgan edi: savatcha sahifasida, buyurtma hisobida, hatto SMS yuboruvchi funksiyada ham <code>payme_</code> bilan boshlanadigan chaqiruvlar bor. Yangi to‘lov tizimini qo‘shish uchun hammasini qayta yozishga to‘g‘ri keldi va eski to‘lovlar ham buzildi. Muammo dasturchilarda emas — <b>dasturiy tuzilish</b> loyihalanmagan edi. Bugun tizimni shunday bo‘lamizki, har bir o‘zgarish o‘z «xonasida» qolsin.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Dasturiy tuzilishni hujjatlashtirishda ishlatiladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Komponent (component)","d":"Aniq vazifaga ega, interfeys orqali xizmat ko‘rsatadigan va almashtirilishi mumkin bo‘lgan dastur qismi: <b>BuyurtmaXizmati</b>, <b>TolovAdapteri</b>."},
+   {"t":"Interfeys (shartnoma)","d":"Komponent tashqariga beradigan operatsiyalar to‘plami: <code>tolov_yarat(summa, buyurtma_id)</code>. Ichki tuzilish yashiriladi (inkapsulyatsiya)."},
+   {"t":"Qatlamli arxitektura (layered)","d":"Kod mas’uliyat bo‘yicha qatlamlarga bo‘linadi: taqdimot → biznes-mantiq → ma’lumotlarga kirish. Bog‘liqlik faqat yuqoridan pastga yo‘naladi."},
+   {"t":"Bog‘liqlik qoidasi (dependency rule)","d":"Quyi qatlam yuqori qatlam haqida bilmaydi. Ombor (repository) kontrollerni chaqirsa — qoida buzilgan."},
+   {"t":"Bog‘lanish va bog‘liqlik (coupling / cohesion)","d":"Coupling — modullar orasidagi bog‘liqlik darajasi (kam bo‘lishi kerak); cohesion — modul ichidagi vazifalarning bir-biriga yaqinligi (yuqori bo‘lishi kerak)."},
+   {"t":"Beqarorlik metrikasi (instability)","d":"<code>I = Ce / (Ca + Ce)</code>: Ce — modul bog‘liq bo‘lgan tashqi modullar, Ca — unga bog‘liq modullar. I = 0 — barqaror (ko‘pchilik unga tayanadi), I = 1 — beqaror."},
+   {"t":"C4 modeli","d":"Arxitekturani 4 darajada tasvirlash: Context (tizim va tashqi dunyo), Container (ilovalar, bazalar), Component (konteyner ichidagi qismlar), Code (klasslar)."},
+   {"t":"ADR (Architecture Decision Record)","d":"Arxitektura qarorining qisqa yozuvi: kontekst, qaror, ko‘rib chiqilgan muqobillar, oqibatlar. «Nega shunday qilganmiz?» savoliga javob."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimining dasturiy tuzilishi</strong> (software architecture) — tizimning tarkibiy qismlari (modullar, komponentlar, konteynerlar), ularning mas’uliyati, interfeyslari va o‘zaro bog‘lanishlari, shuningdek bu tuzilishni tanlashga asos bo‘lgan qarorlar majmui. U nofunksional talablarni (unumdorlik, masshtablanuvchanlik, xavfsizlik, o‘zgartirish qulayligi) <b>amalga oshirishning asosiy vositasi</b>dir.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 320" role="img" aria-label="Marketpleys buyurtma tizimining konteyner darajasidagi C4 diagrammasi">
+      <defs>
+        <pattern id="a17-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a17-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="320" fill="#0B1B33"/><rect width="720" height="320" fill="url(#a17-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+        <circle cx="70" cy="50" r="16" fill="none" stroke="#EAF4FF" stroke-width="1.5"/><path d="M45 100Q70 70 95 100" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
+        <text x="70" y="120" fill="#EAF4FF">Xaridor</text>
+        <rect x="18" y="200" width="110" height="44" rx="5" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/><text x="73" y="220" fill="#AFC6E2">Sotuvchi</text><text x="73" y="235" fill="#AFC6E2" font-size="9">(kabinet orqali)</text>
+        <path d="M150 30H560V290H150Z" fill="none" stroke="#7DD3FC" stroke-dasharray="7 4"/>
+        <text x="355" y="22" fill="#7DD3FC" font-size="11">Marketpleys tizimi (chegara)</text>
+        <rect x="175" y="48" width="150" height="54" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="250" y="70" fill="#7DD3FC" font-weight="600">Mobil ilova</text><text x="250" y="88" fill="#AFC6E2" font-size="9">Kotlin / Swift</text>
+        <rect x="385" y="48" width="150" height="54" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="460" y="70" fill="#7DD3FC" font-weight="600">Veb-ilova</text><text x="460" y="88" fill="#AFC6E2" font-size="9">SPA (brauzer)</text>
+        <rect x="270" y="140" width="180" height="60" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.9"/><text x="360" y="164" fill="#FDE68A" font-weight="600">API ilova (backend)</text><text x="360" y="182" fill="#AFC6E2" font-size="9">buyurtma, katalog, to‘lov modullari</text>
+        <path d="M200 232h80v42h-80z" fill="none" stroke="#EAF4FF"/><ellipse cx="240" cy="232" rx="40" ry="7" fill="#0B1B33" stroke="#EAF4FF"/><text x="240" y="258" fill="#EAF4FF">PostgreSQL</text>
+        <rect x="420" y="232" width="120" height="42" rx="6" fill="none" stroke="#AFC6E2"/><text x="480" y="252" fill="#AFC6E2">Xabar navbati</text><text x="480" y="266" fill="#AFC6E2" font-size="9">(asinxron hodisalar)</text>
+        <rect x="590" y="60" width="115" height="44" rx="5" fill="none" stroke="#34D399" stroke-dasharray="4 3"/><text x="647" y="80" fill="#34D399">To‘lov tizimi</text><text x="647" y="94" fill="#34D399" font-size="9">Payme / Click</text>
+        <rect x="590" y="150" width="115" height="44" rx="5" fill="none" stroke="#34D399" stroke-dasharray="4 3"/><text x="647" y="176" fill="#34D399">SMS-shlyuz</text>
+        <rect x="590" y="232" width="115" height="44" rx="5" fill="none" stroke="#34D399" stroke-dasharray="4 3"/><text x="647" y="258" fill="#34D399">Logistika API</text>
+        <g stroke="#FDE68A" stroke-width="1.4" fill="none">
+          <path d="M90 70H172" marker-end="url(#a17-ar)"/>
+          <path d="M250 104L320 138" marker-end="url(#a17-ar)"/><path d="M460 104L400 138" marker-end="url(#a17-ar)"/>
+          <path d="M320 202L255 228" marker-end="url(#a17-ar)"/><path d="M405 202L460 228" marker-end="url(#a17-ar)"/>
+          <path d="M452 160L587 90" marker-end="url(#a17-ar)"/><path d="M452 172H587" marker-end="url(#a17-ar)"/><path d="M542 253H587" marker-end="url(#a17-ar)"/>
+          <path d="M130 222L268 185" marker-end="url(#a17-ar)"/>
+        </g>
+        <text x="300" y="304" fill="#AFC6E2" font-size="10">Yashil punktir — tashqi tizimlar; sariq — asosiy konteyner, bugun uni komponentlarga bo‘lamiz</text>
+      </g>
+    </svg>
+    <figcaption><b>17.1-rasm.</b> C4 modelining konteyner darajasi: marketpleys buyurtma tizimi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">17.1-jadval. Uchta asosiy arxitektura uslubi — qisqa taqqoslash</div>
+  <table><thead><tr><th>Uslub</th><th>Qachon mos</th><th>Kuchli tomoni</th><th>Narxi</th></tr></thead><tbody>
+    <tr><td><b>Qatlamli monolit</b></td><td>kichik jamoa, oddiy soha, tez ishga tushirish</td><td>sodda joylashtirish, bitta tranzaksiya, oson debug</td><td>o‘sgan sari modullar chalkashadi</td></tr>
+    <tr><td><b>Modulli monolit</b></td><td>o‘rta jamoa, soha murakkab, yuklama bir tekis</td><td>aniq modul chegaralari, bitta joylashtirish birligi</td><td>chegaralar intizomi kerak (linter, kod tekshiruvi)</td></tr>
+    <tr><td><b>Mikroservislar</b></td><td>ko‘p mustaqil jamoa, qismlarning yuklamasi juda turlicha</td><td>mustaqil joylashtirish va masshtablash</td><td>tarmoq, taqsimlangan tranzaksiya, monitoring — operatsion murakkablik</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">MVC qayerda?</span><p>MVC (Model–View–Controller) — <b>taqdimot qatlami ichidagi</b> naqsh: u foydalanuvchi interfeysini ma’lumot modelidan ajratadi. Qatlamli arxitektura esa butun tizimni bo‘ladi. Ko‘p veb-freymvorklarda (Django, Laravel, Spring MVC) «Controller» taqdimot qatlamida, «Model» esa biznes va ma’lumot qatlamlariga tutashadi.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Mikroservislar har doim monolitdan yaxshiroq arxitektura.","a":false,"e":"Mikroservislar operatsion murakkablikni oshiradi. Kichik jamoa va oddiy soha uchun yaxshi tuzilgan monolit ko‘pincha to‘g‘riroq tanlov."},
+   {"s":"Qatlamli arxitekturada ma’lumotlarga kirish qatlami taqdimot qatlamidagi klassni chaqirmasligi kerak.","a":true,"e":"Bu bog‘liqlik qoidasining buzilishi: quyi qatlam yuqoridagini bilmaydi."},
+   {"s":"Beqarorlik I = 1 bo‘lgan modul — yomon modul.","a":false,"e":"I = 1 — modul boshqalarga tayanadi, unga hech kim tayanmaydi (masalan, UI). Bu tabiiy. Muammo — ko‘pchilik tayanadigan modulning beqaror bo‘lishi."},
+   {"s":"ADR da faqat tanlangan variant yoziladi, rad etilganlari yozilmaydi.","a":false,"e":"Muqobillar va ularning rad etilish sababi — ADR ning eng qimmatli qismi: bir yildan keyin «nega mikroservis qilmadik?» savoliga javob shu yerda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dasturiy tuzilish" data-sub="17-amaliy">
+  <h2>Axborot tizimining dasturiy tuzilishini ishlab chiqish</h2>
+  <p class="lead-p">Ish rejasi: <b>1)</b> konteynerlarni ajratish (C4-2), <b>2)</b> asosiy konteynerni komponentlarga bo‘lish va qatlamlarga joylash (C4-3), <b>3)</b> interfeyslarni belgilash, <b>4)</b> bog‘liqliklarni tekshirish va metrikalarni hisoblash, <b>5)</b> qarorni ADR ga yozish.</p>
+
+  <h3>Namunaviy topshiriq 1. Buyurtma modulini komponentlarga bo‘lish</h3>
+  <p><b>Shart:</b> marketpleysning «Buyurtma berish» Use Case’i (9-amaliyot) va uning Sequence diagrammasi (11-amaliyot) asosida API ilova ichidagi komponentlarni aniqlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Sequence diagrammadagi «hayot chiziqlari»dan boshlang</div><p>Xaridor → BuyurtmaKontrolleri → BuyurtmaXizmati → OmborXizmati, TolovXizmati → BuyurtmaOmbori (repository). Har bir hayot chizig‘i — komponent nomzodi.</p></li>
+    <li><div class="st-title">Mas’uliyatni bitta gap bilan yozing</div><p>«BuyurtmaXizmati — buyurtma qoidalarini (minimal summa, qoldiq, chegirma) qo‘llaydi va buyurtmani yaratadi». Gapda «va» ko‘p bo‘lsa — komponent bo‘linishi kerak (past cohesion).</p></li>
+    <li><div class="st-title">Tashqi tizimlarni adapter ortiga yashiring</div><p>Payme, Click, SMS-shlyuz — har biri o‘z adapterida. Biznes-mantiq faqat <code>TolovPorti</code> interfeysini biladi: <code>yarat(summa, buyurtma_id) → tolov_id</code>.</p></li>
+    <li><div class="st-title">Qatlamga joylang</div><p>Kontroller — taqdimot; xizmatlar va domen ob’ektlari — biznes-mantiq; ombor (repository) — ma’lumotlarga kirish; adapterlar — integratsiya (infratuzilma).</p></li>
+    <li><div class="st-title">Papka tuzilishiga aylantiring</div><p>Arxitektura kodda ko‘rinishi kerak: papka va paket nomlari komponentlarni takrorlaydi.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">modulli monolit: papka tuzilishi (namuna)</span>marketpleys/
+  buyurtma/                 <span class="tc"># modul = biznes imkoniyat</span>
+    api/        kontroller.py       <span class="tc"># taqdimot: HTTP so‘rov → DTO</span>
+    xizmat/     buyurtma_xizmati.py <span class="tc"># biznes-mantiq, qoidalar</span>
+    domen/      buyurtma.py         <span class="tc"># mohiyat va qiymat ob’ektlari</span>
+    ombor/      buyurtma_ombori.py  <span class="tc"># ma’lumotlarga kirish (SQL)</span>
+  tolov/
+    portlar.py                      <span class="tc"># TolovPorti interfeysi</span>
+    adapterlar/ payme.py  click.py  <span class="tc"># integratsiya: har bir provayder alohida</span>
+  katalog/ …   ombor_hisobi/ …   bildirishnoma/ …
+  umumiy/      konfiguratsiya, log, xatolar     <span class="tc"># hamma tayanadigan barqaror qism</span></pre>
+
+  <h3>Namunaviy topshiriq 2. Interfeys — komponentlar shartnomasi</h3>
+  <p>Komponentlar bir-birining ichiga «kirmaydi», faqat interfeys orqali gaplashadi. Quyida Python’da yozilgan shartnoma: biznes-mantiq qaysi provayder ishlatilayotganini bilmaydi.</p>
+  <div class="w-py" data-title="Port va adapterlar: Click’ni qo‘shish" data-desc="Kodni ishga tushiring. So‘ng ClickAdapter klassini yozib, xizmatga uzating — BuyurtmaXizmati kodi o‘zgarmasligi kerak.">
+  <script type="text/plain" class="kod">
+from abc import ABC, abstractmethod
+
+class TolovPorti(ABC):                 # interfeys (shartnoma)
+    @abstractmethod
+    def yarat(self, summa, buyurtma_id): ...
+
+class PaymeAdapter(TolovPorti):        # integratsiya qatlami
+    def yarat(self, summa, buyurtma_id):
+        return f"payme-{buyurtma_id}-{summa}"
+
+class BuyurtmaXizmati:                 # biznes-mantiq: faqat portni biladi
+    def __init__(self, tolov: TolovPorti):
+        self.tolov = tolov
+    def rasmiylashtir(self, buyurtma_id, summa):
+        if summa < 10000:
+            return "Rad: minimal summa 10 000 so‘m"
+        return "To‘lov yaratildi: " + self.tolov.yarat(summa, buyurtma_id)
+
+xizmat = BuyurtmaXizmati(PaymeAdapter())
+print(xizmat.rasmiylashtir(101, 185000))
+print(xizmat.rasmiylashtir(102, 5000))
+# Vazifa: ClickAdapter yozing va BuyurtmaXizmati(ClickAdapter()) bilan sinang
+  </script></div>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>Bu — <b>bog‘liqlikni teskari aylantirish</b> tamoyili (Dependency Inversion, SOLID’ning «D» harfi): yuqori darajadagi modul past darajadagi modulga emas, <b>abstraksiyaga</b> tayanadi. «Portlar va adapterlar» (geksagonal arxitektura) shu g‘oyani butun tizimga yoyadi.</p></div>
+
+  <h3>Laboratoriya: qatlamlar konstruktori</h3>
+  <p>Keysni tanlang, komponent kartochkasini bosing va keyin mos qatlamni bosing. «Tekshirish» joylashuvni baholaydi va diagrammadagi <b>bog‘liqliklar</b>ni chizadi: yuqoriga qaragan (qoidani buzuvchi) bog‘liqliklar qizil bilan ko‘rsatiladi.</p>
+  <div class="card" id="a17-lay">
+    <style>
+      #a17-lay .a17-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a17-lay .a17-tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a17-lay .a17-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a17-lay .a17-L{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;padding:8px 10px;margin-bottom:6px;border:1.5px solid rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a17-lay .a17-L:hover{border-color:var(--accent-2)}
+      #a17-lay .a17-L h5{width:100%;margin:0 0 2px;font:600 .78rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+      #a17-lay .a17-c{padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .82rem var(--f-mono);cursor:pointer}
+      #a17-lay .a17-c.sel{outline:2px solid var(--accent-2)}
+      #a17-lay .a17-c.ok{border-color:var(--ok)}
+      #a17-lay .a17-c.bad{border-color:var(--bad)}
+      #a17-lay svg{width:100%;height:auto;margin-top:10px;border-radius:10px}
+      #a17-lay .a17-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a17-lay .a17-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Qatlamlar konstruktori</h4>
+    <div class="a17-tabs"></div>
+    <div class="a17-pool"></div>
+    <div class="a17-layers"></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary a17-chk" type="button">Tekshirish</button><button class="btn sm a17-rst" type="button">↻ Qaytadan</button><span class="a17-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a17-fb"></div>
+    <svg class="a17-svg" viewBox="0 0 720 300" role="img" aria-label="Komponentlar va bog‘liqliklar"></svg>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-lay'); if(!w) return;
+    var LAY=['Taqdimot','Biznes-mantiq','Ma’lumotlarga kirish','Integratsiya (adapterlar)'];
+    var CASES=[
+      {nom:'Marketpleys',c:[['BuyurtmaKontrolleri',0],['SavatchaSahifasi',0],['BuyurtmaXizmati',1],['ChegirmaQoidalari',1],['BuyurtmaOmbori',2],['MahsulotOmbori',2],['PaymeAdapter',3],['SmsAdapter',3]],
+       d:[[0,2],[1,0],[2,3],[2,4],[2,5],[2,6],[4,0],[5,1],[2,7]]},
+      {nom:'Klinika',c:[['QabulKontrolleri',0],['ShifokorJadvaliSahifasi',0],['NavbatXizmati',1],['EslatmaXizmati',1],['QabulOmbori',2],['BemorOmbori',2],['SmsAdapter',3],['MyGovAdapter',3]],
+       d:[[1,0],[0,2],[2,4],[2,5],[2,3],[3,6],[2,7],[5,2],[3,0]]},
+      {nom:'Avtovokzal',c:[['ChiptaKontrolleri',0],['OrindiqSxemasi',0],['ChiptaXizmati',1],['TarifHisobi',1],['ReysOmbori',2],['ChiptaOmbori',2],['ClickAdapter',3],['FiskalChekAdapter',3]],
+       d:[[1,0],[0,2],[2,3],[2,4],[2,5],[2,6],[2,7],[4,2],[7,0]]}
+    ];
+    var cur=0, place={}, sel=null, checked=false;
+    var tabs=w.querySelector('.a17-tabs'), pool=w.querySelector('.a17-pool'), lays=w.querySelector('.a17-layers'), fb=w.querySelector('.a17-fb'), sc=w.querySelector('.a17-sc'), svg=w.querySelector('.a17-svg');
+    function chip(i){ var b=document.createElement('button'); b.type='button'; b.className='a17-c'+(sel===i?' sel':''); b.textContent=CASES[cur].c[i][0]; b.dataset.i=i; return b; }
+    function draw(){
+      var C=CASES[cur], h='<rect width="720" height="300" fill="#0B1B33"/>', pos={}, cnt=[0,0,0,0];
+      LAY.forEach(function(l,k){ h+='<rect x="8" y="'+(8+k*72)+'" width="704" height="64" rx="6" fill="none" stroke="#7DD3FC" stroke-opacity=".35"/><text x="16" y="'+(22+k*72)+'" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="10">'+l.toUpperCase()+'</text>'; });
+      C.c.forEach(function(c,i){ var k=place[i]; if(k==null) return; var x=150+cnt[k]*190; cnt[k]++; pos[i]=[x,8+k*72+40]; });
+      if(checked) C.d.forEach(function(e){ var a=pos[e[0]], b=pos[e[1]]; if(!a||!b) return; var up=place[e[1]]<place[e[0]]; h+='<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'" stroke="'+(up?'#FB7185':'#FDE68A')+'" stroke-width="'+(up?2.4:1.3)+'" stroke-dasharray="'+(up?'6 4':'0')+'" marker-end="url(#a17-m'+(up?'r':'y')+')"/>'; });
+      h+='<defs><marker id="a17-my" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker><marker id="a17-mr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FB7185"/></marker></defs>';
+      C.c.forEach(function(c,i){ var p=pos[i]; if(!p) return; h+='<rect x="'+(p[0]-80)+'" y="'+(p[1]-13)+'" width="160" height="24" rx="5" fill="#0E2444" stroke="#7DD3FC"/><text x="'+p[0]+'" y="'+(p[1]+3)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+c[0]+'</text>'; });
+      svg.innerHTML=h;
+    }
+    function render(){
+      tabs.innerHTML=''; CASES.forEach(function(c,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=c.nom; b.onclick=function(){ cur=k; place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
+      pool.innerHTML=''; var left=0;
+      CASES[cur].c.forEach(function(c,i){ if(place[i]==null){ left++; var b=chip(i); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b); } });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hamma komponent joylandi — «Tekshirish»ni bosing.</span>';
+      lays.innerHTML='';
+      LAY.forEach(function(l,k){ var d=document.createElement('div'); d.className='a17-L'; d.innerHTML='<h5>'+l+'</h5>';
+        CASES[cur].c.forEach(function(c,i){ if(place[i]===k){ var b=chip(i); b.onclick=function(e){ e.stopPropagation(); delete place[i]; checked=false; render(); }; d.appendChild(b); } });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval yuqoridagi komponentlardan birini tanlang.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
+        lays.appendChild(d); });
+      draw();
+    }
+    w.querySelector('.a17-chk').onclick=function(){
+      var C=CASES[cur], ok=0, msg=[];
+      C.c.forEach(function(c,i){ if(place[i]===c[1]) ok++; else msg.push('✗ '+c[0]+' → '+LAY[c[1]]); });
+      w.querySelectorAll('.a17-L .a17-c').forEach(function(b){ var i=+b.dataset.i; b.classList.add(place[i]===C.c[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+C.c.length;
+      if(ok<C.c.length){ checked=false; fb.innerHTML=msg.join('<br>'); draw(); return; }
+      checked=true; draw();
+      var v=C.d.filter(function(e){ return C.c[e[1]][1]<C.c[e[0]][1]; }).map(function(e){ return C.c[e[0]][0]+' → '+C.c[e[1]][0]; });
+      fb.innerHTML=':ik-ok: Joylashuv to‘g‘ri! Endi diagrammaga qarang: '+v.length+' ta bog‘liqlik yuqoriga qaragan (qizil):<br>'+v.join('<br>')+'<br><b>Tuzatish g‘oyasi:</b> quyi qatlam yuqoridagini to‘g‘ridan-to‘g‘ri chaqirmaydi — interfeys (port) yoki hodisa (event) orqali xabar beradi.';
+    };
+    w.querySelector('.a17-rst').onclick=function(){ place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Laboratoriya: arxitektura uslubini tanlash maslahatchisi</h3>
+  <p>Loyihangiz parametrlarini slayderlar bilan belgilang. Maslahatchi uchta uslubni soddalashtirilgan ball tizimi bilan baholaydi va <b>nega</b> shunday ekanini tushuntiradi. Bu — qaror qabul qilish modeli, yakuniy hukm emas: natijani ADR da o‘z so‘zlaringiz bilan asoslang.</p>
+  <div class="card" id="a17-adv">
+    <style>
+      #a17-adv .a17-s{display:grid;grid-template-columns:1fr 60px;gap:4px 10px;align-items:center;font-size:.88rem;margin-bottom:6px}
+      #a17-adv input[type=range]{width:100%;accent-color:#7DD3FC}
+      #a17-adv .a17-v{font:600 .9rem var(--f-mono);color:var(--accent-2);text-align:right}
+      #a17-adv .a17-bar{display:grid;grid-template-columns:170px 1fr 50px;gap:8px;align-items:center;margin:6px 0;font:400 .85rem var(--f-mono)}
+      #a17-adv .a17-b{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+      #a17-adv .a17-b i{display:block;height:100%;background:#7DD3FC;transition:width .3s}
+      #a17-adv .a17-bar.top .a17-b i{background:#FDE68A}
+      #a17-adv .a17-why{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Arxitektura maslahatchisi</h4>
+    <div class="a17-sl"></div>
+    <div class="a17-res"></div>
+    <div class="a17-why"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-adv'); if(!w) return;
+    var P=[['jamoa','Dasturchilar soni (jamoa)',2,60,6,''],['jamoalar','Mustaqil jamoalar soni',1,10,1,''],['murakkab','Soha murakkabligi (modullar soni)',1,30,6,''],['farq','Qismlar yuklamasining farqi (1 — bir tekis, 5 — juda turlicha)',1,5,2,''],['muddat','Birinchi versiyagacha muddat (oy)',1,24,4,''],['devops','DevOps tajribasi (1 — yo‘q, 5 — kuchli)',1,5,2,'']];
+    var v={}; var sl=w.querySelector('.a17-sl');
+    P.forEach(function(p){ v[p[0]]=p[4]; var d=document.createElement('div'); d.className='a17-s'; d.innerHTML='<label>'+p[1]+'<input type="range" min="'+p[2]+'" max="'+p[3]+'" value="'+p[4]+'"></label><span class="a17-v">'+p[4]+'</span>'; var r=d.querySelector('input'); r.oninput=function(){ v[p[0]]=+r.value; d.querySelector('.a17-v').textContent=r.value; upd(); }; sl.appendChild(d); });
+    function cl(x){ return Math.max(0,Math.min(100,Math.round(x))); }
+    function upd(){
+      var s={
+        'Qatlamli monolit': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
+        'Modulli monolit': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
+        'Mikroservislar': 10 + (v.jamoalar-1)*9 + (v.farq-1)*9 + (v.devops-1)*7 + Math.max(0,v.jamoa-20)*0.6 - Math.max(0,6-v.muddat)*5
+      };
+      var keys=Object.keys(s), best=keys.reduce(function(a,b){ return s[a]>=s[b]?a:b; });
+      w.querySelector('.a17-res').innerHTML=keys.map(function(k){ return '<div class="a17-bar'+(k===best?' top':'')+'"><span>'+k+'</span><div class="a17-b"><i style="width:'+cl(s[k])+'%"></i></div><span>'+cl(s[k])+'</span></div>'; }).join('');
+      var why=[];
+      if(v.jamoalar>=4) why.push('mustaqil jamoalar ko‘p — mustaqil joylashtirish foydali');
+      if(v.farq>=4) why.push('qismlar yuklamasi juda turlicha — alohida masshtablash kerak bo‘lishi mumkin');
+      if(v.devops<=2) why.push('DevOps tajribasi kam — taqsimlangan tizimni yuritish qimmatga tushadi');
+      if(v.muddat<=4) why.push('muddat qisqa — sodda joylashtirish birligi afzal');
+      if(v.murakkab>=10) why.push('soha murakkab — modul chegaralarini qat’iy belgilash kerak');
+      if(!why.length) why.push('parametrlar o‘rtacha — modulli monolitdan boshlab, kerak bo‘lsa modullarni keyin ajratish mumkin');
+      w.querySelector('.a17-why').innerHTML='<b>Tavsiya: '+best+'.</b> Asoslar: '+why.join('; ')+'.';
+    }
+    upd();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Qarorni ADR ga yozish</h3>
+  <pre class="code"><span class="code-cap">ADR-003: Buyurtma tizimi arxitekturasi</span><b>Holat:</b>     Qabul qilingan (2026-03-10)
+<b>Kontekst:</b>  5 dasturchi, 1 jamoa; birinchi versiya 4 oyda; aksiya kunlari
+           yuklama 10 baravar oshadi (asosan katalog va to‘lov); DevOps tajribasi o‘rtacha.
+<b>Qaror:</b>     Modulli monolit: buyurtma, katalog, to‘lov, ombor_hisobi, bildirishnoma
+           modullari; modullar faqat ochiq interfeyslar orqali gaplashadi;
+           SMS va logistika bilan aloqa — xabar navbati orqali (asinxron).
+<b>Muqobillar:</b>
+  1) Mikroservislar — rad etildi: 1 jamoa uchun operatsion yuk katta, muddat qisqa.
+  2) Oddiy qatlamli monolit — rad etildi: 5 ta biznes-modul chegarasi yo‘qoladi.
+<b>Oqibatlar:</b>
+  + bitta joylashtirish, bitta baza tranzaksiyasi, oson debug;
+  + katalogni keyinchalik alohida xizmatga ajratish yo‘li ochiq (chegara tayyor);
+  − butun ilova birga masshtablanadi; − modul chegarasini linter bilan nazorat qilish shart.</pre>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Arxitektura oqibatlarini oldindan ko‘ring"><script type="application/json">
+  [{"t":"Sikl","task":"<p>buyurtma moduli ombor_hisobi’ni chaqiradi (qoldiqni kamaytirish uchun), ombor_hisobi esa buyurtma’ni chaqiradi (qoldiq tugaganda buyurtmani to‘xtatish uchun).</p>","predict":{"q":"Asosiy oqibati nima?","o":["Ikki modul amalda bitta modulga aylanadi: alohida o‘zgartirib, sinab va ajratib bo‘lmaydi","Hech qanday muammo yo‘q","Tizim tezroq ishlaydi","Faqat kompilyatsiya sekinlashadi"],"a":0},"result":"Siklik bog‘liqlik — ikki modul «bir-biriga yopishgan».","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"Yechim: ombor_hisobi «Qoldiq tugadi» hodisasini e’lon qiladi, buyurtma unga obuna bo‘ladi (bog‘liqlik bir tomonga)."},
+   {"t":"SQL kontrollerda","task":"<p>Kontroller ichida to‘g‘ridan-to‘g‘ri <code>SELECT … FROM buyurtma</code> yozilgan. Endi xuddi shu ma’lumot mobil ilova uchun boshqa API da ham kerak bo‘ldi.</p>","predict":{"q":"Nima bo‘ladi?","o":["SQL va biznes-qoidalar ikkinchi kontrollerga ko‘chiriladi — takror va nomuvofiqlik","Hech narsa — kontroller qayta ishlatiladi","Baza avtomatik keshlaydi","Mobil ilova ishlamaydi"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"Taqdimot qatlami ma’lumotlarga kirish va biznes-mantiq vazifasini ham bajargan (past cohesion, qatlam chegarasi yo‘q).","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
+   {"t":"Mikroservis va tranzaksiya","task":"<p>Buyurtma va to‘lov alohida mikroservislar, har birining o‘z bazasi bor. To‘lov muvaffaqiyatli, lekin buyurtma xizmati shu payt ishdan chiqdi.</p>","predict":{"q":"Ma’lumotlar holati qanday?","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","Ikkalasi avtomatik bekor bo‘ladi","Baza tranzaksiyasi hammasini qaytaradi","Muammo bo‘lishi mumkin emas"],"a":0},"result":"Taqsimlangan nomuvofiqlik: bitta tranzaksiya ikki bazani qamramaydi.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"Bu mikroservislarning «yashirin narxi» — ADR da albatta yoziladi. 18-amaliyotda xabar navbati bilan davom etamiz."},
+   {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["Barqaror modul beqaror tashqi kutubxonaga bog‘landi — Payme o‘zgarsa 12 modul xavf ostida","Hech narsa","Faqat umumiy moduli sekinlashadi","Payme tezlashadi"],"a":0},"result":"Ce 0 dan 1 ga oshdi, eng ko‘p tayaniladigan modul tashqi provayderga qaram bo‘ldi.","why":"Barqaror bog‘liqliklar tamoyili: modul faqat o‘zidan barqarorroq modullarga tayanishi kerak.","more":"Payme faqat tolov/adapterlar ichida qolishi kerak."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>C4: kontekst → konteyner → komponent → kod. Har darajaga o‘z auditoriyasi.</li>
+    <li>Qatlamlar: taqdimot → biznes-mantiq → ma’lumotlarga kirish; bog‘liqlik faqat pastga.</li>
+    <li>Tashqi tizim — adapter ortida; biznes-mantiq faqat interfeysni (port) biladi.</li>
+    <li>Sikl yo‘q, coupling past, cohesion yuqori; I = Ce/(Ca+Ce).</li>
+    <li>Uslub — kontekstdan: jamoa, muddat, yuklama, DevOps. Qaror ADR ga yoziladi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>To‘lov adapterlari ajratilgani uchun yangi provayder qo‘shish — bitta yangi fayl va sozlama.</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>my.gov.uz yoki boshqa davlat servisi bilan integratsiya adapter ortida: servis API si o‘zgarsa, navbat mantiqi tegilmaydi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baholash nizomi «qoidalar» komponentida: nizom o‘zgarsa, kontrollerlar va baza sxemasi o‘zgarmaydi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 3–5-topshiriqlar — arxitektura tahlilining kichik «linter»lari: ular real loyihalarda avtomatik tekshiruv sifatida ishlatiladi.</p>
+
+  <div class="w-match" data-title="1. Arxitektura tushunchasi va misol"><script type="application/json">
+  [["Taqdimot qatlami","BuyurtmaKontrolleri: HTTP so‘rovni qabul qilib, javob qaytaradi"],
+   ["Biznes-mantiq qatlami","ChegirmaQoidalari: 500 000 so‘mdan oshsa bepul yetkazish"],
+   ["Ma’lumotlarga kirish qatlami","BuyurtmaOmbori: buyurtmani bazaga yozadi va o‘qiydi"],
+   ["Integratsiya adapteri","PaymeAdapter: provayder API si bilan gaplashadi"],
+   ["Port (interfeys)","TolovPorti: yarat(summa, buyurtma_id)"],
+   ["ADR","«Nega mikroservis emas, modulli monolit?» savoliga javob beruvchi hujjat"],
+   ["C4 konteyner diagrammasi","mobil ilova, API ilova, baza, xabar navbati va ular orasidagi aloqa"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Dasturiy tuzilishni ishlab chiqish tartibi"><script type="application/json">
+  ["Tizim chegarasi va tashqi aktyorlarni aniqlash (C4 kontekst)",
+   "Joylashtirish birliklarini — konteynerlarni ajratish (ilovalar, bazalar, navbatlar)",
+   "Asosiy konteynerni komponentlarga bo‘lish va mas’uliyatlarini yozish",
+   "Komponentlarni qatlamlarga joylash va interfeyslarni belgilash",
+   "Bog‘liqliklarni tekshirish: sikllar, yuqoriga qaragan bog‘liqliklar, metrikalar",
+   "Qarorlar va muqobillarni ADR ga yozish"]
+  </script></div>
+
+  <div class="w-py" data-title="3. Bog‘lanish metrikalari: Ca, Ce, I" data-desc="Birinchi qatorda n — bog‘liqliklar soni, keyin n qator «A B» (A modul B ga bog‘liq, ya’ni uni chaqiradi). Har bir modul uchun (nomi bo‘yicha alifbo tartibida) «modul: Ca=… Ce=… I=…» chiqaring; I — 2 xona aniqlikda, Ca + Ce = 0 bo‘lsa I = 0." data-stdin="5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth">
+  <script type="text/plain" class="kod">
+n = int(input())
+for _ in range(n):
+    a, b = input().split()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"api: Ca=1 Ce=2 I=0.67\nauth: Ca=2 Ce=0 I=0.00\nombor: Ca=1 Ce=0 I=0.00\nweb: Ca=0 Ce=1 I=1.00\nxizmat: Ca=1 Ce=2 I=0.67"},{"in":"3\nui core\ndb core\ncore util","out":"core: Ca=2 Ce=1 I=0.33\ndb: Ca=0 Ce=1 I=1.00\nui: Ca=0 Ce=1 I=1.00\nutil: Ca=1 Ce=0 I=0.00"},{"in":"1\nbuyurtma tolov","out":"buyurtma: Ca=0 Ce=1 I=1.00\ntolov: Ca=1 Ce=0 I=0.00"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ca, ce, modullar = {}, {}, set()
+for _ in range(n):
+    a, b = input().split()
+    modullar.update([a, b])
+    ce[a] = ce.get(a, 0) + 1
+    ca[b] = ca.get(b, 0) + 1
+for m in sorted(modullar):
+    x, y = ca.get(m, 0), ce.get(m, 0)
+    i = y / (x + y) if x + y else 0
+    print(f"{m}: Ca={x} Ce={y} I={i:.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="4. Yig‘ish tartibi yoki sikl" data-desc="Bog‘liqliklar (n va «A B» qatorlari, A — B ga bog‘liq) beriladi. Modul o‘zi bog‘liq modullardan keyin yig‘iladi. Bir nechta modul tayyor bo‘lsa — alifbo bo‘yicha kichigi birinchi. «Yig‘ish tartibi: x, y, z» chiqaring; sikl bo‘lsa — «Sikl bor». Takroriy qatorlar bo‘lishi mumkin." data-stdin="5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth">
+  <script type="text/plain" class="kod">
+import heapq
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"uchburchak sikl"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"takroriy qator"}]</script>
+  <script type="text/plain" class="yechim">
+import heapq
+n = int(input())
+keyingi = {}
+kirish = {}
+for _ in range(n):
+    a, b = input().split()
+    keyingi.setdefault(a, set()); keyingi.setdefault(b, set())
+    kirish.setdefault(a, 0); kirish.setdefault(b, 0)
+    if a not in keyingi[b]:
+        keyingi[b].add(a)
+        kirish[a] += 1
+navbat = [m for m in kirish if kirish[m] == 0]
+heapq.heapify(navbat)
+tartib = []
+while navbat:
+    m = heapq.heappop(navbat)
+    tartib.append(m)
+    for k in keyingi[m]:
+        kirish[k] -= 1
+        if kirish[k] == 0:
+            heapq.heappush(navbat, k)
+if len(tartib) < len(kirish):
+    print("Sikl bor")
+else:
+    print("Yig‘ish tartibi: " + ", ".join(tartib))
+  </script></div>
+
+  <div class="w-py" data-title="5. Qatlam qoidasi linteri" data-desc="Avval k — modullar soni va k qator «modul qatlam» (1 — taqdimot, 2 — biznes-mantiq, 3 — ma’lumot/integratsiya). So‘ng m va m qator «A B» (A — B ga bog‘liq). Quyi qatlamdan yuqoriga qaragan har bir bog‘liqlik uchun (kiritilgan tartibda) «A -> B (qatlam x -> y)» chiqaring, oxirida «Buzilishlar: N»." data-stdin="4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI">
+  <script type="text/plain" class="kod">
+k = int(input())
+qatlam = {}
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"toza arxitektura"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"bir qatlam ichida — qatlam qoidasi buzilmaydi (lekin sikl!)"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+qatlam = {}
+for _ in range(k):
+    m, q = input().split()
+    qatlam[m] = int(q)
+n = int(input())
+soni = 0
+for _ in range(n):
+    a, b = input().split()
+    if qatlam[b] < qatlam[a]:
+        print(f"{a} -> {b} (qatlam {qatlam[a]} -> {qatlam[b]})")
+        soni += 1
+print("Buzilishlar:", soni)
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Vaziyat — arxitektura qarori"><script type="application/json">
+  [{"q":"Viloyat poliklinikasi: 3 dasturchi, 3 oyda ishga tushishi kerak, yuklama kichik va bir tekis. Eng mos uslub?","o":["Qatlamli (yoki modulli) monolit","20 ta mikroservis","Har bir ekran uchun alohida server","Serverless funksiyalar va 5 xil baza"],"a":0,"e":"Kichik jamoa, qisqa muddat, bir tekis yuklama — monolit soddaligi ustun."},
+   {"q":"Marketpleysda katalog qidiruvi aksiya kunlari 20 baravar yuklanadi, buyurtma moduli esa deyarli o‘zgarmaydi. 6 ta jamoa bor. Qanday qaror asosli?","o":["Katalog qidiruvini alohida masshtablanadigan xizmatga ajratish","Butun tizimni bitta kuchliroq serverga ko‘chirish","Qidiruvni o‘chirib qo‘yish","Hech narsa qilmaslik"],"a":0,"e":"Yuklamasi turlicha qism va mustaqil jamoalar — ajratish uchun asos."},
+   {"q":"HEMIS’da baholash nizomi har yili o‘zgaradi. Qoidalar qayerda bo‘lishi kerak?","o":["Biznes-mantiq qatlamidagi alohida «baholash qoidalari» komponentida (sozlanadigan)","Har bir kontrollerda","Ma’lumotlar bazasi triggerlarida tarqoq","Frontend JavaScript kodida"],"a":0,"e":"O‘zgaradigan narsa bitta joyda bo‘lsa, o‘zgarish arzon."},
+   {"q":"Avtovokzalda fiskal chek tizimi API si tez-tez o‘zgaradi. Qanday himoyalanasiz?","o":["Adapter (port + adapter) ortiga yashirish","Uning klasslarini butun kodda bevosita ishlatish","API ni nusxalab o‘z kodingizga qo‘shish","Chekdan voz kechish"],"a":0,"e":"Tashqi o‘zgaruvchanlik — adapter ichida; biznes-mantiq barqaror qoladi."},
+   {"q":"Modulli monolitda modul chegaralarini qanday nazorat qilish mumkin?","o":["Arxitektura testlari / linter: taqiqlangan importlarni avtomatik tekshirish","Faqat og‘zaki kelishuv","Hamma modulni bitta faylga yozish","Kod tekshiruvini bekor qilish"],"a":0,"e":"Bugungi 3–5-topshiriqlar — aynan shunday linterlarning sodda versiyasi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="7. Bog‘liqlik qoidasini tekshiring"><script type="application/json">
+  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"Taqdimot → biznes-mantiq: pastga, qoidaga mos."},
+   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"Ma’lumotlarga kirish → taqdimot: yuqoriga, qoida buzilgan."},
+   {"s":"NavbatXizmati → SmsPorti (interfeys), SmsAdapter → SmsPorti","a":true,"e":"Ikkalasi abstraksiyaga tayanadi — Dependency Inversion."},
+   {"s":"EslatmaXizmati → ShifokorJadvaliSahifasi (sahifaning metodini chaqiradi)","a":false,"e":"Biznes-mantiq UI ni bilmasligi kerak; xabar hodisa yoki javob orqali qaytadi."},
+   {"s":"Kontroller → Ombor (xizmatni chetlab, to‘g‘ridan-to‘g‘ri)","a":false,"e":"Qat’iy qatlamli modelda qatlamni «sakrab o‘tish» taqiqlanadi: qoidalar chetlab o‘tiladi. Ba’zi loyihalar faqat o‘qish so‘rovlari uchun buni ADR bilan ruxsat etadi."}]
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Dasturiy tuzilish» bo‘limi</h3>
+  <p>O‘z loyihangiz uchun arxitektura hujjatini tayyorlang. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">C4 kontekst diagrammasi: tizim, aktyorlar, tashqi tizimlar</li>
+    <li data-pts="2">C4 konteyner diagrammasi: texnologiyalar va aloqa protokollari bilan</li>
+    <li data-pts="2">Asosiy konteynerning komponent diagrammasi (UML yoki C4): kamida 8 komponent, qatlamlar bo‘yicha</li>
+    <li data-pts="1">Har bir komponent uchun bir gaplik mas’uliyat va asosiy interfeys operatsiyalari</li>
+    <li data-pts="1">Bog‘liqliklar jadvali, Ca/Ce/I metrikalari va sikllar yo‘qligi tekshiruvi</li>
+    <li data-pts="2">ADR: arxitektura uslubi tanlovi (kamida 2 muqobil bilan)</li>
+    <li data-pts="1">Papka/paket tuzilishi komponentlar bilan mos</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Komponentlar texnik qatlam bo‘yicha emas, faqat «fayl turi» bo‘yicha (controllers/, models/)</td><td>bitta biznes-imkoniyat o‘zgarishi o‘nlab papkaga tarqaladi</td><td>avval biznes-modul (buyurtma, to‘lov), ichida qatlamlar</td></tr>
+    <tr><td>«Xudo-klass» (BuyurtmaManager — 3000 qator)</td><td>past cohesion, hamma unga bog‘liq</td><td>mas’uliyatni bir gapda yozing; «va» ko‘p bo‘lsa — bo‘ling</td></tr>
+    <tr><td>Tashqi API chaqiruvlari biznes-mantiq ichida</td><td>provayder almashsa, mantiq qayta yoziladi</td><td>port + adapter</td></tr>
+    <tr><td>Modullar sikli</td><td>alohida sinab, o‘zgartirib, ajratib bo‘lmaydi</td><td>hodisa (event) yoki umumiy interfeys bilan siklni uzing</td></tr>
+    <tr><td>Mikroservisni «moda uchun» tanlash</td><td>taqsimlangan tranzaksiya, monitoring, tarmoq xatolari</td><td>kontekst asosida qaror va ADR</td></tr>
+    <tr><td>Diagramma kod bilan mos emas</td><td>hujjat yolg‘on gapiradi, hech kim ishonmaydi</td><td>papka tuzilishi = komponentlar; arxitektura testlari</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt: BuyurtmaXizmati ichida Payme" data-desc="Bu xizmat to‘lov provayderiga «yopishib» qolgan. Uni shunday qayta tuzingki: BuyurtmaXizmati konstruktor orqali har qanday to‘lov adapterini qabul qilsin va adapterning yarat(summa, buyurtma_id) metodini chaqirsin. Kiritish: provayder nomi (payme yoki click), buyurtma id, summa. Chiqish: «payme:101:185000» yoki «click:101:185000». Noma’lum provayder — «Provayder topilmadi»." data-stdin="click\n101\n185000">
+  <script type="text/plain" class="kod">
+class BuyurtmaXizmati:
+    def rasmiylashtir(self, buyurtma_id, summa):
+        # to‘g‘ridan-to‘g‘ri Payme mantiqi biznes-xizmat ichida!
+        return "payme:" + str(buyurtma_id) + ":" + str(summa)
+
+provayder = input().strip()
+bid = int(input())
+summa = int(input())
+print(BuyurtmaXizmati().rasmiylashtir(bid, summa))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"click\n101\n185000","out":"click:101:185000"},{"in":"payme\n7\n50000","out":"payme:7:50000"},{"in":"uzcard\n7\n50000","out":"Provayder topilmadi"}]</script>
+  <script type="text/plain" class="yechim">
+class PaymeAdapter:
+    def yarat(self, summa, buyurtma_id):
+        return f"payme:{buyurtma_id}:{summa}"
+
+class ClickAdapter:
+    def yarat(self, summa, buyurtma_id):
+        return f"click:{buyurtma_id}:{summa}"
+
+class BuyurtmaXizmati:
+    def __init__(self, tolov):
+        self.tolov = tolov
+    def rasmiylashtir(self, buyurtma_id, summa):
+        return self.tolov.yarat(summa, buyurtma_id)
+
+ADAPTERLAR = {"payme": PaymeAdapter, "click": ClickAdapter}
+provayder = input().strip()
+bid = int(input())
+summa = int(input())
+if provayder not in ADAPTERLAR:
+    print("Provayder topilmadi")
+else:
+    print(BuyurtmaXizmati(ADAPTERLAR[provayder]()).rasmiylashtir(bid, summa))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: arxitektura linteri</h3>
+    <p>3–5-topshiriqlarni bitta vositaga birlashtiring. Kiritish: k va k qator «modul qatlam», so‘ng m va m qator «A B». Chiqish tartibi: <span class="xp">+70 XP</span></p>
+    <ol>
+      <li>kiritilgan tartibda har bir yuqoriga qaragan bog‘liqlik: <code>BUZILISH: A -&gt; B</code>;</li>
+      <li><code>Buzilishlar: N</code>;</li>
+      <li><code>Sikl: bor</code> yoki <code>Sikl: yo‘q</code> (barcha modullar bo‘yicha);</li>
+      <li><code>Eng beqaror: X (I=0.00)</code> — I eng katta modul (teng bo‘lsa alifbo bo‘yicha birinchisi);</li>
+      <li><code>Eng barqaror: Y (I=0.00)</code> — I eng kichik modul (teng bo‘lsa alifbo bo‘yicha birinchisi). Bog‘liqligi yo‘q modul uchun I = 0.</li>
+    </ol>
+    <div class="w-py" data-title="Arxitektura linteri" data-rows="18" data-stdin="5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov">
+    <script type="text/plain" class="kod">
+k = int(input())
+qatlam = {}
+for _ in range(k):
+    m, q = input().split()
+    qatlam[m] = int(q)
+n = int(input())
+qirralar = [tuple(input().split()) for _ in range(n)]
+# 1) buzilishlar  2) sikl  3) metrikalar
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"marketpleys"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"toza, teng I da alifbo"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"bir qatlamdagi sikl"}]</script>
+    <script type="text/plain" class="yechim">
+k = int(input())
+qatlam = {}
+for _ in range(k):
+    m, q = input().split()
+    qatlam[m] = int(q)
+n = int(input())
+qirralar = [tuple(input().split()) for _ in range(n)]
+buz = 0
+for a, b in qirralar:
+    if qatlam[b] < qatlam[a]:
+        print(f"BUZILISH: {a} -> {b}")
+        buz += 1
+print("Buzilishlar:", buz)
+qoshni = {m: [] for m in qatlam}
+for a, b in qirralar:
+    qoshni[a].append(b)
+rang = {m: 0 for m in qatlam}
+sikl = False
+def dfs(u):
+    global sikl
+    rang[u] = 1
+    for v in qoshni[u]:
+        if rang[v] == 1:
+            sikl = True
+        elif rang[v] == 0:
+            dfs(v)
+    rang[u] = 2
+for m in sorted(qatlam):
+    if rang[m] == 0:
+        dfs(m)
+print("Sikl:", "bor" if sikl else "yo‘q")
+ca = {m: 0 for m in qatlam}
+ce = {m: 0 for m in qatlam}
+for a, b in qirralar:
+    ce[a] += 1
+    ca[b] += 1
+def beq(m):
+    s = ca[m] + ce[m]
+    return ce[m] / s if s else 0
+modullar = sorted(qatlam)
+eng_beq = modullar[0]
+eng_bar = modullar[0]
+for m in modullar:
+    if beq(m) > beq(eng_beq):
+        eng_beq = m
+    if beq(m) < beq(eng_bar):
+        eng_bar = m
+print(f"Eng beqaror: {eng_beq} (I={beq(eng_beq):.2f})")
+print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qatlamli arxitekturada bog‘liqlik qaysi yo‘nalishda bo‘lishi kerak?","o":["Yuqori qatlamdan quyi qatlamga","Quyidan yuqoriga","Istalgan yo‘nalishda","Faqat bir qatlam ichida"],"a":0,"e":"Quyi qatlam yuqoridagini bilmaydi."},
+   {"q":"Modul uchun Ca = 3, Ce = 1. Beqarorlik I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
+   {"q":"Payme bilan ishlash kodini qayerga joylash to‘g‘ri?","o":["Integratsiya qatlamidagi adapterga, biznes-mantiq esa port interfeysini ishlatadi","Kontrollerga","Ma’lumotlar bazasi triggeriga","Har bir xizmatga nusxa qilib"],"a":0,"e":"Port + adapter: provayder almashsa, faqat adapter o‘zgaradi."},
+   {"q":"C4 modelining ikkinchi darajasi nimani ko‘rsatadi?","o":["Konteynerlar: ilovalar, bazalar, navbatlar va ular orasidagi aloqa","Klasslar va metodlar","Faqat foydalanuvchilarni","Server xonasining rejasi"],"a":0,"e":"Context → Container → Component → Code."},
+   {"q":"ADR ning eng qimmatli qismlaridan biri nima?","o":["Ko‘rib chiqilgan muqobillar va ularning rad etilish sabablari","Muallifning ismi","Shrift va rang","Kod satrlari soni"],"a":0,"e":"Kelajakda qarorni qayta ko‘rib chiqishda kontekst shu yerda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Dasturiy tuzilish (arxitektura) nima va u qaysi talablarni amalga oshiradi?</summary><p>Tizim qismlari, ularning mas’uliyati, interfeyslari va bog‘lanishlari hamda tanlov qarorlari majmui. U asosan nofunksional talablarni — o‘zgartirish qulayligi, masshtablanuvchanlik, ishonchlilik, xavfsizlikni amalga oshiradi.</p></details>
+    <details class="qa"><summary>C4 modelining to‘rt darajasini tushuntiring.</summary><p>Context — tizim va tashqi dunyo; Container — joylashtiriladigan birliklar (ilova, baza); Component — konteyner ichidagi qismlar; Code — klasslar (odatda avtomatik generatsiya qilinadi).</p></details>
+    <details class="qa"><summary>Qatlamli arxitekturaning qatlamlari va bog‘liqlik qoidasi qanday?</summary><p>Taqdimot, biznes-mantiq, ma’lumotlarga kirish (va integratsiya). Bog‘liqlik faqat yuqoridan pastga; quyi qatlam yuqoridagi haqida bilmaydi.</p></details>
+    <details class="qa"><summary>Coupling va cohesion farqi nimada?</summary><p>Coupling — modullar orasidagi bog‘liqlik (kam bo‘lishi kerak); cohesion — modul ichidagi elementlarning bitta maqsadga xizmat qilish darajasi (yuqori bo‘lishi kerak).</p></details>
+    <details class="qa"><summary>Beqarorlik metrikasi qanday hisoblanadi va qanday talqin qilinadi?</summary><p>I = Ce/(Ca+Ce). I ≈ 0 — ko‘pchilik tayanadigan barqaror modul (kam o‘zgarishi kerak); I ≈ 1 — boshqalarga tayanadigan, oson o‘zgaradigan modul. Bog‘liqlik barqarorlik tomon yo‘nalishi kerak.</p></details>
+    <details class="qa"><summary>Port va adapter naqshining afzalligi nimada?</summary><p>Biznes-mantiq tashqi tizimlardan ajratiladi; provayderni almashtirish yoki testda soxta (mock) adapter ishlatish oson bo‘ladi.</p></details>
+    <details class="qa"><summary>Qachon mikroservislar o‘rinli, qachon monolit afzal?</summary><p>Mikroservislar — ko‘p mustaqil jamoa, qismlarning yuklamasi va o‘zgarish tezligi turlicha, kuchli DevOps. Monolit (ayniqsa modulli) — kichik/o‘rta jamoa, qisqa muddat, bir tekis yuklama.</p></details>
+    <details class="qa"><summary>ADR qanday bo‘limlardan iborat?</summary><p>Sarlavha va holat, kontekst, qaror, ko‘rib chiqilgan muqobillar, oqibatlar (ijobiy va salbiy).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining dasturiy tuzilishi va ma’lumotlar almashinuvini tashkil etishni o‘rganish»</b> (12 soat). Bu amaliyotda uning birinchi qismini — <b>dasturiy tuzilish</b>ni bajarasiz (ikkinchi qismi — 18-amaliyotda). Variantingiz uchun: C4 kontekst va konteyner diagrammalari, asosiy konteynerning komponent diagrammasi, komponentlar mas’uliyati jadvali, bog‘liqliklar tahlili (Ca/Ce/I) va bitta ADR tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal chipta tizimi: kassa, onlayn sotuv, to‘lov, fiskal chek, haydovchi ilovasi.",
+   "Poliklinika navbat tizimi: yozilish, shifokor jadvali, SMS eslatma, tibbiy karta.",
+   "Marketpleys: katalog, savatcha, buyurtma, to‘lov, logistika, sotuvchi kabineti.",
+   "HEMIS’ga o‘xshash tizim: kontingent, o‘quv reja, baholash, dars jadvali, hisobotlar.",
+   "Kutubxona tizimi: katalog, berish/qaytarish, jarima, elektron resurslar.",
+   "Mehmonxona bron tizimi: xonalar, bron, to‘lov, check-in, tozalash xizmati.",
+   "Ovqat yetkazish: restoran paneli, mijoz ilovasi, kuryer ilovasi, to‘lov.",
+   "Avtomaktab: guruhlar, amaliy darslar jadvali, imtihonlar, to‘lovlar.",
+   "Dorixonalar tarmog‘i: ombor, sotuv, retsept tekshiruvi, yetkazib beruvchilar.",
+   "Fitnes-klub: abonementlar, mashg‘ulotlar jadvali, kirish turniketi, to‘lov.",
+   "Shahar transport kartasi: to‘ldirish, validatorlar, tarif hisobi, hisobotlar.",
+   "Konferensiya tizimi: ro‘yxatdan o‘tish, ma’ruzalar taqrizi, dastur, sertifikatlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>C4 kontekst va konteyner diagrammalari to‘g‘ri, texnologiya va protokollar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Komponent diagrammasi: qatlamlar, interfeyslar, adapterlar; mas’uliyat jadvali</td><td>2</td></tr>
+    <tr><td>Bog‘liqliklar tahlili: buzilishlar va sikllar yo‘q (yoki asoslangan), metrikalar hisoblangan</td><td>1</td></tr>
+    <tr><td>ADR: kontekst, qaror, kamida 2 muqobil va oqibatlar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>O‘zgarish bir joyda</b>Yaxshi tuzilishning sinovi: yangi talab nechta komponentni o‘zgartiradi?</div>
+    <div><b>C4</b>Kontekst → konteyner → komponent: har daraja o‘z savoliga javob beradi.</div>
+    <div><b>Qatlamlar</b>Taqdimot → biznes-mantiq → ma’lumot; bog‘liqlik faqat pastga.</div>
+    <div><b>Port + adapter</b>Tashqi tizimlar adapter ortida, mantiq faqat interfeysni biladi.</div>
+    <div><b>Metrikalar</b>Ca, Ce, I = Ce/(Ca+Ce); sikllar — birinchi tuzatiladigan muammo.</div>
+    <div><b>Kontekstdan qaror</b>Monolit yoki mikroservis — jamoa, muddat, yuklama va DevOps’dan kelib chiqadi.</div>
+    <div><b>ADR</b>Qaror va muqobillar yozilmasa, bir yildan keyin hech kim «nega»ni bilmaydi.</div>
+  </div>
+</section>

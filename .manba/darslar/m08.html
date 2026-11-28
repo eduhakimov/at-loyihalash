@@ -1,0 +1,505 @@
+<!--meta
+{
+  "lead": "Do‘kon hisobini bitta Excel varag‘ida yuritish mumkin — mahsulotlar 300 taga, buyurtmalar kuniga mingtaga yetguncha. Keyin bitta mahsulot nomi uch xil yozilgan, o‘chirilgan buyurtma bilan birga mijoz ham «yo‘qolgan», ikki kassir bitta oxirgi mahsulotni sotib yuborgan bo‘ladi. Bu darsda ma’lumotlar bazasi bunday muammolarni qanday hal qilishini, uning tuzilishi qanday shakllanishini va bazani talablardan tortib fizik sxemagacha qanday bosqichlarda loyihalashni tranzaksiya simulyatori, ER-konstruktor va normallashtirish pazli bilan o‘rganasiz.",
+  "goals": [
+    "ma’lumotlar bazasi va MBBT tushunchalarini farqlab, MBBTning asosiy vazifalarini sanab bera olasiz",
+    "ACID xossalarini tushuntirib, tranzaksiya nima uchun kerakligini misolda ko‘rsata olasiz",
+    "relyatsion, hujjatli, kalit-qiymat va graf modellarini solishtirib, vazifaga mosini tanlay olasiz",
+    "ANSI/SPARC uch darajali arxitekturasi va ma’lumotlar mustaqilligini tushuntira olasiz",
+    "ER-modelning elementlari (mohiyat, atribut, bog‘lanish, kardinallik) bilan predmet sohasini tasvirlay olasiz",
+    "ma’lumotlar bazasini loyihalash bosqichlarini bajarib, jadvalni 3NF gacha normallashtira olasiz"
+  ],
+  "z": "Bir fakt — bir joyda",
+  "pyto": "Ma’lumotlar bazasi loyihasi — axborot tizimidagi eng «uzoq yashaydigan» qaror. Interfeys har 2–3 yilda yangilanadi, kod qayta yoziladi, lekin ma’lumotlar va ularning tuzilishi o‘n yillab qoladi. Shuning uchun bu yerda shoshilgandan ko‘ra bir soat ko‘proq o‘ylagan afzal."
+}
+-->
+<div class="hook"><b class="q">Nega yo‘lovchi to‘lov qildi-yu, chipta olmadi?</b><p>Avtovokzal tizimida yo‘lovchi Andijon–Toshkent reysiga chipta sotib olmoqda. Tizim o‘rindiqni band qildi, to‘lov tizimidan pul yechildi — va shu lahzada server elektr uzilishi tufayli o‘chdi. Qayta yonganda: pul yechilgan, o‘rindiq «band», lekin chipta yozuvi yo‘q. Yo‘lovchi vokzalda janjal qilyapti, kassir esa ekranda hech narsa ko‘rmayapti. Bu dasturchining «baxtsiz kuni» emas — bu <b>ma’lumotlar bazasi loyihasidagi xato</b>: amallar bitta tranzaksiyaga birlashtirilmagan. Bugun shunday xatolarning oldini oluvchi tamoyillarni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumotlar bazasi (database, MB)","d":"Muayyan predmet sohasiga oid, o‘zaro bog‘langan va tartibli saqlanadigan ma’lumotlar majmui."},
+   {"t":"MBBT (DBMS)","d":"Ma’lumotlar bazasini boshqarish tizimi — MB yaratish, saqlash, o‘zgartirish, himoyalash va so‘rov qilish dasturi: PostgreSQL, MySQL, Oracle, SQLite, MongoDB."},
+   {"t":"Sxema (schema)","d":"MB tuzilishining tavsifi: jadvallar, ustunlar, turlar, kalitlar va cheklovlar. Ma’lumotning o‘zi emas, uning «qolipi»."},
+   {"t":"Tranzaksiya (transaction)","d":"Bitta mantiqiy ish sifatida bajariladigan amallar ketma-ketligi: yo hammasi bajariladi (COMMIT), yo hech biri (ROLLBACK)."},
+   {"t":"ACID","d":"Tranzaksiya xossalari: Atomarlik, Izchillik (consistency), Izolyatsiya, Mustahkamlik (durability)."},
+   {"t":"ER-model","d":"Entity-Relationship — predmet sohasini mohiyatlar, ularning atributlari va bog‘lanishlari orqali tasvirlovchi konseptual model (P. Chen, 1976)."},
+   {"t":"Mohiyat (entity)","d":"Ma’lumot saqlanadigan, boshqalaridan ajralib turadigan ob’ekt turi: Talaba, Reys, Chipta."},
+   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir mohiyatning nechta nusxasi ikkinchisining nechta nusxasiga mos kelishi: 1:1, 1:N, M:N."},
+   {"t":"Funksional bog‘liqlik","d":"A → B: A ning qiymati B ning qiymatini yagona aniqlaydi. Masalan, fan_kodi → fan_nomi."},
+   {"t":"Normallashtirish (normalization)","d":"Jadvallarni takrorlanish va anomaliyalardan xalos qilish uchun funksional bog‘liqliklar asosida bo‘lish jarayoni: 1NF, 2NF, 3NF, BCNF."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="MB va uning vazifalari" data-sub="8.1-mavzu">
+  <h2>Ma’lumotlar bazasi va uning vazifalari</h2>
+  <p class="lead-p">HEMIS’da talabalar, Uzum’da mahsulotlar va buyurtmalar, Payme’da hisoblar va o‘tkazmalar — har bir axborot tizimining «yuragi» ma’lumotlar bazasi. Kod, interfeys va serverlar o‘zgarishi mumkin, lekin ma’lumot tashkilotning eng qimmat aktivi bo‘lib qoladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar bazasi (MB)</strong> — muayyan predmet sohasiga oid, ma’lum qoidalar asosida tuzilgan, o‘zaro bog‘langan va ko‘p foydalanuvchi tomonidan birgalikda ishlatiladigan ma’lumotlar majmui. <strong>MBBT</strong> (ma’lumotlar bazasini boshqarish tizimi, DBMS) — MB bilan ishlashni ta’minlovchi dasturiy vositalar majmui.</p></div>
+
+  <h3>Fayllardan bazaga: nima yutamiz?</h3>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Fayl (Excel) va MBBT yondashuvlari</div>
+  <table><thead><tr><th>Muammo</th><th>Fayllar / jadval dasturi</th><th>MBBT</th></tr></thead><tbody>
+    <tr><td>Takrorlanish</td><td>Mijoz manzili har bir buyurtma qatorida qayta yoziladi</td><td>Manzil bir joyda, buyurtmalar unga havola qiladi</td></tr>
+    <tr><td>Ziddiyat</td><td>Bir qatorda manzil o‘zgartirilib, boshqasida eski qoladi</td><td>Kalit va cheklovlar ziddiyatga yo‘l qo‘ymaydi</td></tr>
+    <tr><td>Bir vaqtda ishlash</td><td>Ikki kishi faylni saqlasa, birining o‘zgarishi yo‘qoladi</td><td>Bloklash va izolyatsiya mexanizmlari</td></tr>
+    <tr><td>Uzilishlar</td><td>Yarim yozilgan fayl buziladi</td><td>Tranzaksiyalar va jurnal (WAL) orqali tiklash</td></tr>
+    <tr><td>Kirish huquqi</td><td>Faylni ochgan hamma narsani ko‘radi</td><td>Rollar, jadval va hatto ustun darajasida huquqlar</td></tr>
+    <tr><td>Qidiruv</td><td>Million qatorda filtr sekin ishlaydi</td><td>Indekslar va so‘rov optimizatori</td></tr>
+  </tbody></table></div>
+
+  <h3>MBBTning asosiy vazifalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-baza:</div><h4>Saqlash va kirish</h4><p>Ma’lumotni diskda samarali joylashtirish, SQL so‘rovlari orqali tez topish (indekslar, optimizator).</p></div>
+    <div class="feature"><div class="ic">:ik-ok:</div><h4>Yaxlitlikni ta’minlash</h4><p>Turlar, kalitlar, CHECK va tashqi kalit cheklovlari noto‘g‘ri ma’lumotni rad etadi.</p></div>
+    <div class="feature"><div class="ic">:ik-odamlar:</div><h4>Parallel ishlash</h4><p>Minglab foydalanuvchi bir vaqtda o‘qiydi va yozadi, bir-biriga xalaqit bermaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Xavfsizlik</h4><p>Autentifikatsiya, rollar va huquqlar (GRANT/REVOKE), shifrlash, audit.</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Tiklash</h4><p>Jurnal, zaxira nusxalar va replikatsiya orqali nosozlikdan keyin ma’lumotni qayta tiklash.</p></div>
+    <div class="feature"><div class="ic">:ik-royxat:</div><h4>Lug‘at (katalog)</h4><p>Sxema haqidagi metama’lumotlarni saqlash: qanday jadvallar, ustunlar, indekslar bor.</p></div>
+  </div>
+
+  <h3>Tranzaksiyalar va ACID</h3>
+  <p>Hook’dagi muammoni hal qiluvchi tushuncha — <b>tranzaksiya</b>. Uning to‘rt xossasi bosh harflari bilan ACID deb ataladi:</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. ACID xossalari</div>
+  <table><thead><tr><th>Xossa</th><th>Ma’nosi</th><th>AvtoBilet misoli</th></tr></thead><tbody>
+    <tr><td><b>A</b>tomicity — atomarlik</td><td>Hammasi yoki hech narsa</td><td>O‘rindiq band qilish, to‘lov va chipta yozuvi — bitta butun</td></tr>
+    <tr><td><b>C</b>onsistency — izchillik</td><td>Tranzaksiya bazani bir to‘g‘ri holatdan boshqa to‘g‘ri holatga o‘tkazadi</td><td>Sotilgan chiptalar soni avtobus o‘rindiqlaridan oshmaydi</td></tr>
+    <tr><td><b>I</b>solation — izolyatsiya</td><td>Parallel tranzaksiyalar bir-birining oraliq holatini ko‘rmaydi</td><td>Ikki kassir bitta 14-o‘rindiqni bir vaqtda sota olmaydi</td></tr>
+    <tr><td><b>D</b>urability — mustahkamlik</td><td>COMMIT qilingan natija elektr uzilsa ham saqlanadi</td><td>Sotilgan chipta qayta yoqilgandan keyin ham bazada</td></tr>
+  </tbody></table></div>
+
+  <p>Quyidagi simulyatorda chipta sotish jarayonini ishga tushiring va uzilish qaysi qadamda sodir bo‘lishini tanlang. Tranzaksiyasiz va tranzaksiya bilan natijalarni solishtiring.</p>
+  <div class="card" id="m08-tx">
+    <style>
+      #m08-tx .m08-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;font-size:.9rem}
+      #m08-tx select{background:var(--surface);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px;font:500 .85rem var(--f-body)}
+      #m08-tx .m08-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+      #m08-tx .m08-s{border:1.5px solid var(--line-2);border-radius:6px;padding:8px 10px;font:500 .8rem var(--f-mono);min-height:60px;transition:all .3s}
+      #m08-tx .m08-s.run{border-color:var(--accent-2);background:rgba(var(--accent-rgb),.12)}
+      #m08-tx .m08-s.done{border-color:var(--ok)} #m08-tx .m08-s.crash{border-color:var(--bad);background:rgba(248,113,113,.12)} #m08-tx .m08-s.undo{border-style:dashed;opacity:.6}
+      #m08-tx table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem}
+      #m08-tx td,#m08-tx th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+      #m08-tx .m08-v{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Simulyator: tranzaksiya va uzilish</h4>
+    <div class="m08-ctl">
+      <label>Rejim: <select class="m08-mode"><option value="0">Tranzaksiyasiz (har amal alohida)</option><option value="1">BEGIN … COMMIT tranzaksiyasi</option></select></label>
+      <label>Uzilish: <select class="m08-cr"><option value="9">Uzilishsiz</option><option value="1">1-qadamdan keyin</option><option value="2">2-qadamdan keyin</option><option value="3">3-qadamdan keyin</option></select></label>
+      <button class="btn sm primary m08-go" type="button">:ik-ijro: Ishga tushirish</button>
+    </div>
+    <div class="m08-steps"></div>
+    <div class="table-wrap"><table><thead><tr><th>Ma’lumot</th><th>Boshlang‘ich</th><th>Natija</th></tr></thead><tbody class="m08-tb"></tbody></table></div>
+    <div class="m08-v">Rejim va uzilish nuqtasini tanlab, ishga tushiring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-tx'); if(!w) return;
+    var ST=['1. UPDATE o‘rindiq 14 → «band»','2. UPDATE hisob: −120 000 so‘m','3. INSERT chipta №5521','4. COMMIT / SMS yuborish'];
+    var box=w.querySelector('.m08-steps'), tb=w.querySelector('.m08-tb'), v=w.querySelector('.m08-v'), busy=false;
+    ST.forEach(function(s){ var d=document.createElement('div'); d.className='m08-s'; d.textContent=s; box.appendChild(d); });
+    function show(st){ var r=[['14-o‘rindiq holati','bo‘sh',st.seat],['Yo‘lovchi hisobi','350 000',st.bal],['Chipta №5521','yo‘q',st.tic]]; tb.innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><b>'+x[2]+'</b></td></tr>';}).join(''); }
+    show({seat:'bo‘sh',bal:'350 000',tic:'yo‘q'});
+    w.querySelector('.m08-go').addEventListener('click',function(){
+      if(busy) return; busy=true;
+      var tx=w.querySelector('.m08-mode').value==='1', cr=+w.querySelector('.m08-cr').value, el=box.querySelectorAll('.m08-s');
+      el.forEach(function(e){ e.className='m08-s'; });
+      var st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st); v.innerHTML='Bajarilmoqda...';
+      var i=0;
+      function step(){
+        if(i>0) el[i-1].classList.remove('run');
+        if(i>=cr && cr<4){
+          el[i-1].classList.add('crash');
+          if(tx){ for(var j=0;j<i;j++) el[j].classList.add('undo'); st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st);
+            v.innerHTML=':ik-ok: <b>Uzilish!</b> Qayta ishga tushganda MBBT jurnal bo‘yicha yakunlanmagan tranzaksiyani <b>ROLLBACK</b> qildi. Baza boshlang‘ich izchil holatda: pul ham, o‘rindiq ham joyida. Yo‘lovchi qaytadan sotib olishi mumkin.'; }
+          else { v.innerHTML=':ik-xato: <b>Uzilish!</b> Bajarilgan amallar bazada qoldi, qolganlari bajarilmadi. Baza <b>izchil emas</b>: '+(cr===1?'o‘rindiq band, lekin pul ham, chipta ham yo‘q — o‘rindiq «osilib» qoldi.':cr===2?'pul yechilgan, o‘rindiq band, lekin chipta yo‘q — hook’dagi holat.':'chipta yozilgan, lekin tasdiq va SMS yo‘q — yo‘lovchi chipta borligini bilmaydi.'); }
+          busy=false; return; }
+        if(i>=4){ v.innerHTML=':ik-ok: Barcha amallar bajarildi'+(tx?' va COMMIT qilindi':'')+'. Baza izchil holatda. Endi uzilish nuqtasini tanlab, farqni ko‘ring.'; busy=false; return; }
+        el[i].classList.add('run');
+        setTimeout(function(){ el[i].classList.add('done');
+          if(i===0) st.seat='band'; if(i===1) st.bal='230 000'; if(i===2) st.tic='yozildi';
+          show(st); i++; step(); },550);
+      }
+      step();
+    });
+  })();
+  </script>
+
+  <h3>Ma’lumotlar modellari: faqat jadvallar emas</h3>
+  <p>Relyatsion model (E. Kodd, 1970) hamon korporativ tizimlar asosi. Lekin zamonaviy arxitekturalarda vazifaga qarab boshqa modellar ham ishlatiladi — bu yondashuv «poliglot saqlash» (polyglot persistence) deb ataladi.</p>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Asosiy ma’lumotlar modellari</div>
+  <table><thead><tr><th>Model</th><th>Tuzilma</th><th>Kuchli tomoni</th><th>MBBT misollari</th><th>Qachon</th></tr></thead><tbody>
+    <tr><td><b>Relyatsion</b></td><td>Jadvallar, kalitlar, SQL</td><td>ACID, murakkab so‘rovlar, yaxlitlik</td><td>PostgreSQL, MySQL, Oracle, MS SQL</td><td>Baholar, buyurtmalar, to‘lovlar, buxgalteriya</td></tr>
+    <tr><td>Hujjatli</td><td>JSON hujjatlar</td><td>Moslashuvchan sxema, ierarxik ma’lumot</td><td>MongoDB, Couchbase</td><td>Mahsulot kartochkalari (har xil xususiyatlar), kontent</td></tr>
+    <tr><td>Kalit-qiymat</td><td>kalit → qiymat</td><td>Juda tez o‘qish/yozish</td><td>Redis, etcd</td><td>Kesh, sessiyalar, savatcha</td></tr>
+    <tr><td>Graf</td><td>Tugunlar va qirralar</td><td>Bog‘lanishlar bo‘ylab tez yurish</td><td>Neo4j</td><td>Tavsiyalar, ijtimoiy tarmoq, firibgarlikni aniqlash</td></tr>
+    <tr><td>Ustunli / vaqt qatorlari</td><td>Ustunlar bo‘yicha saqlash</td><td>Katta tahliliy so‘rovlar</td><td>ClickHouse, TimescaleDB</td><td>Analitika, monitoring, loglar</td></tr>
+  </tbody></table></div>
+  <div class="w-quiz" data-title="Tez tekshiruv: 8.1-mavzu"><script type="application/json">
+  [{"q":"Uzum Market’da foydalanuvchi sessiyasi va savatchani millisekundlarda o‘qish kerak. Qaysi model mos?","o":["Kalit-qiymat (Redis)","Graf","Relyatsion jadval bilan JOIN","Ustunli tahliliy baza"],"a":0,"e":"Kalit bo‘yicha juda tez kirish — kalit-qiymat ombori."},
+   {"q":"Ikki kassir bir vaqtda bitta o‘rindiqni sota olmasligini qaysi ACID xossasi ta’minlaydi?","o":["Izolyatsiya","Mustahkamlik","Atomarlik","Hech qaysi"],"a":0,"e":"Parallel tranzaksiyalar bir-birining oraliq holatini ko‘rmaydi va to‘qnashuv aniqlanadi."},
+   {"q":"COMMIT qilingan chipta elektr uzilgandan keyin ham bazada qolishi qaysi xossa?","o":["Mustahkamlik (durability)","Izchillik","Izolyatsiya","Normallashtirish"],"a":0,"e":"Durability — jurnal (WAL) diskka yozilgani uchun natija yo‘qolmaydi."},
+   {"q":"Baholar, kreditlar va stipendiya hisob-kitobi uchun eng mos model?","o":["Relyatsion","Hujjatli","Graf","Kalit-qiymat"],"a":0,"e":"Qat’iy tuzilma, yaxlitlik va ACID muhim — relyatsion model."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="MB tuzilishi" data-sub="8.2-mavzu">
+  <h2>Ma’lumotlar bazasining tuzilishini shakllantirish</h2>
+  <p class="lead-p">MB tuzilishi ikki savolga javob beradi: <b>kim bazani qanday ko‘radi?</b> (arxitektura darajalari) va <b>predmet sohasida qanday ob’ektlar va bog‘lanishlar bor?</b> (ER-model).</p>
+
+  <h3>ANSI/SPARC uch darajali arxitekturasi</h3>
+  <p>1970-yillarda ANSI/SPARC qo‘mitasi taklif qilgan arxitektura MB tuzilishini uch darajaga ajratadi. Uning asosiy g‘oyasi — bir darajadagi o‘zgarish boshqasini buzmasligi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 290" role="img" aria-label="ANSI/SPARC uch darajali arxitekturasi">
+      <defs><pattern id="m08-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="290" fill="#0B1B33"/><rect width="720" height="290" fill="url(#m08-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <text x="20" y="40" fill="#7DD3FC" font-weight="600">TASHQI</text><text x="20" y="58" fill="#AFC6E2" font-size="10.5">foydalanuvchi</text><text x="20" y="72" fill="#AFC6E2" font-size="10.5">ko‘rinishlari</text>
+        <rect x="150" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="230" y="44" fill="#EAF4FF" text-anchor="middle">Talaba: o‘z</text><text x="230" y="62" fill="#EAF4FF" text-anchor="middle">baholari</text>
+        <rect x="330" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="44" fill="#EAF4FF" text-anchor="middle">Dekanat: guruh</text><text x="410" y="62" fill="#EAF4FF" text-anchor="middle">vedomostlari</text>
+        <rect x="510" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="590" y="44" fill="#EAF4FF" text-anchor="middle">Buxgalteriya:</text><text x="590" y="62" fill="#EAF4FF" text-anchor="middle">stipendiya</text>
+        <path d="M230 72L360 120M410 72V120M590 72L460 120" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="20" y="145" fill="#7DD3FC" font-weight="600">KONSEPTUAL</text><text x="20" y="163" fill="#AFC6E2" font-size="10.5">butun tashkilot</text>
+        <rect x="200" y="120" width="420" height="50" fill="none" stroke="#FDE68A" stroke-width="2"/><text x="410" y="142" fill="#FDE68A" text-anchor="middle">Talaba, Guruh, Fan, Baho, Stipendiya</text><text x="410" y="160" fill="#AFC6E2" text-anchor="middle" font-size="11">mohiyatlar, bog‘lanishlar, cheklovlar</text>
+        <path d="M410 170V218" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="20" y="240" fill="#7DD3FC" font-weight="600">ICHKI</text><text x="20" y="258" fill="#AFC6E2" font-size="10.5">fizik saqlash</text>
+        <rect x="200" y="218" width="420" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="240" fill="#EAF4FF" text-anchor="middle">fayllar, sahifalar, B-tree indekslar,</text><text x="410" y="258" fill="#EAF4FF" text-anchor="middle">bo‘limlash (partition), siqish</text>
+        <text x="660" y="104" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mantiqiy</text><text x="660" y="118" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
+        <text x="660" y="200" fill="#AFC6E2" font-size="10.5" text-anchor="middle">fizik</text><text x="660" y="214" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> ANSI/SPARC arxitekturasi: tashqi ko‘rinishlar (VIEW), yagona konseptual sxema va ichki (fizik) sxema</figcaption>
+  </figure>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Mantiqiy mustaqillik</h4><p style="margin:0">Konseptual sxemaga yangi ustun yoki jadval qo‘shilsa, tashqi ko‘rinishlar (va ulardan foydalanuvchi ilovalar) o‘zgarmaydi. SQL’da bu VIEW’lar orqali amalga oshadi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Fizik mustaqillik</h4><p style="margin:0">Indeks qo‘shish, jadvalni bo‘limlash yoki boshqa diskka ko‘chirish konseptual sxemani va so‘rovlarni o‘zgartirmaydi.</p></div>
+  </div>
+
+  <h3>ER-model elementlari</h3>
+  <p>Konseptual sxemani loyihalashning eng keng tarqalgan vositasi — <b>ER-model</b>. Uni Piter Chen 1976-yilda taklif qilgan; amaliyotda ko‘proq «qarg‘a oyog‘i» (Crow’s foot, IE) notatsiyasi ishlatiladi.</p>
+  <div class="table-wrap"><div class="cap">8.4-jadval. ER-model tushunchalari</div>
+  <table><thead><tr><th>Tushuncha</th><th>Ma’nosi</th><th>AvtoBilet misoli</th></tr></thead><tbody>
+    <tr><td>Mohiyat (entity)</td><td>Ma’lumot saqlanadigan ob’ekt turi</td><td>Reys, Avtobus, Yo‘lovchi, Chipta</td></tr>
+    <tr><td>Kuchsiz mohiyat (weak entity)</td><td>O‘z kaliti yo‘q, egasi orqali aniqlanadi</td><td>O‘rindiq (avtobus raqami + o‘rindiq raqami)</td></tr>
+    <tr><td>Oddiy atribut</td><td>Bo‘linmaydigan qiymat</td><td>davlat_raqami</td></tr>
+    <tr><td>Tarkibli atribut</td><td>Qismlarga bo‘linadi</td><td>F.I.Sh. = familiya + ism + otasining ismi</td></tr>
+    <tr><td>Ko‘p qiymatli atribut</td><td>Bir nechta qiymatga ega</td><td>yo‘lovchining telefonlari → alohida jadval</td></tr>
+    <tr><td>Hosila atribut</td><td>Boshqalaridan hisoblanadi, saqlanmasligi mumkin</td><td>bo‘sh o‘rinlar soni = sig‘im − sotilgan</td></tr>
+    <tr><td>Bog‘lanish (relationship)</td><td>Mohiyatlar orasidagi aloqa, fe’l bilan</td><td>Yo‘lovchi <i>sotib oladi</i> Chipta</td></tr>
+    <tr><td>Kardinallik va majburiylik</td><td>1:1, 1:N, M:N; majburiy (|) yoki ixtiyoriy (o)</td><td>Reys kamida 0 ta chiptaga ega; chipta aynan 1 reysga tegishli</td></tr>
+  </tbody></table></div>
+
+  <p>ER-konstruktorda AvtoBilet’ning oltita bog‘lanishi berilgan. Har biri uchun kardinallikni tanlang — diagramma qarg‘a oyog‘i belgilari bilan chiziladi. So‘ng tekshiring.</p>
+  <div class="card" id="m08-er">
+    <style>
+      #m08-er .m08-r{display:grid;grid-template-columns:minmax(200px,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--surface)}
+      #m08-er .m08-r svg{width:100%;height:auto;max-height:70px}
+      #m08-er .m08-r .q{font-size:.85rem;grid-column:1/-1;color:var(--text-2)}
+      #m08-er .m08-r .bt{display:flex;gap:4px}
+      #m08-er .m08-r button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:4px 9px;font:600 .78rem var(--f-mono);cursor:pointer}
+      #m08-er .m08-r button.on{background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+      #m08-er .m08-r.ok{border-color:var(--ok)} #m08-er .m08-r.no{border-color:var(--bad)}
+      #m08-er .m08-r small{grid-column:1/-1;font-size:.82rem}
+      #m08-er .m08-res{margin-top:10px;font-size:.92rem}
+      @media(max-width:560px){#m08-er .m08-r{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: ER-konstruktor: AvtoBilet bog‘lanishlari</h4>
+    <div class="m08-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m08-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m08-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m08-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-er'); if(!w) return;
+    var R=[
+      ['Yo‘nalish','Reys','Andijon–Toshkent yo‘nalishi bo‘yicha har kuni bir nechta reys bor; har bir reys bitta yo‘nalishda.','1N','Bitta yo‘nalish — ko‘p reys: 1:N. Reys jadvaliga yo‘nalish_id tashqi kaliti qo‘shiladi.'],
+      ['Avtobus','Reys','Bitta avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi.','1N','1:N — reys jadvalida avtobus_id.'],
+      ['Reys','Chipta','Har bir reysga ko‘p chipta sotiladi; chipta aniq bitta reys uchun.','1N','1:N — chiptada reys_id.'],
+      ['Yo‘lovchi','Chipta','Yo‘lovchi yil davomida ko‘p chipta oladi; chipta bitta yo‘lovchiga rasmiylashtiriladi.','1N','1:N — chiptada yolovchi_id.'],
+      ['Haydovchi','Reys','Uzoq reyslarda 2 ta haydovchi navbatma-navbat boshqaradi; haydovchi ko‘p reysga chiqadi.','MN','M:N — oraliq jadval reys_haydovchi(reys_id, haydovchi_id) kerak.'],
+      ['Chipta','To‘lov','Har bir chipta uchun bitta to‘lov tranzaksiyasi; har bir to‘lov bitta chipta uchun.','11','1:1 — ko‘pincha bitta jadvalga birlashtiriladi yoki to‘lovda UNIQUE chipta_id.']
+    ];
+    var ch={}, list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res');
+    function end(x,y,many,dir){ var s=''; if(many){ var c=x-14*dir; s+='<path d="M'+c+' '+y+'L'+x+' '+(y-9)+'M'+c+' '+y+'L'+x+' '+(y+9)+'M'+c+' '+y+'L'+x+' '+y+'" stroke="#FDE68A" stroke-width="2" fill="none"/>'; } else { s+='<path d="M'+(x-10*dir)+' '+(y-9)+'V'+(y+9)+'M'+(x-16*dir)+' '+(y-9)+'V'+(y+9)+'" stroke="#FDE68A" stroke-width="2"/>'; } return s; }
+    function svg(r,k){ var h='<svg viewBox="0 0 420 60"><rect width="420" height="60" fill="#0B1B33" rx="6"/><rect x="10" y="14" width="120" height="32" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="70" y="35" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">'+r[0]+'</text><rect x="290" y="14" width="120" height="32" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="350" y="35" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">'+r[1]+'</text>';
+      if(k){ h+='<path d="M130 30H290" stroke="#FDE68A" stroke-width="2"/>'+end(130,30,k==='MN',-1)+end(290,30,k!=='11',1)+'<text x="210" y="24" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">'+(k==='11'?'1 : 1':k==='1N'?'1 : N':'M : N')+'</text>'; }
+      else h+='<path d="M130 30H290" stroke="#AFC6E2" stroke-width="1.5" stroke-dasharray="5 5"/><text x="210" y="24" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">?</text>';
+      return h+'</svg>'; }
+    function build(){ list.innerHTML=''; ch={}; res.textContent='';
+      R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m08-r';
+        d.innerHTML='<span class="q">'+(i+1)+'. '+r[2]+'</span><span class="pic">'+svg(r,null)+'</span><span class="bt"></span>';
+        var bt=d.querySelector('.bt');
+        [['11','1:1'],['1N','1:N'],['MN','M:N']].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.addEventListener('click',function(){ bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=o[0]; d.querySelector('.pic').innerHTML=svg(r,o[0]); d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); }); bt.appendChild(b); });
+        list.appendChild(d); }); }
+    w.querySelector('.m08-chk').addEventListener('click',function(){
+      var n=Object.keys(ch).length; if(n<R.length){ res.innerHTML='Hali '+(R.length-n)+' ta bog‘lanish belgilanmagan.'; return; }
+      var ok=0, rows=list.querySelectorAll('.m08-r');
+      R.forEach(function(r,i){ var g=ch[i]===r[3]; if(g) ok++; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g); var s=rows[i].querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: ')+r[4]; rows[i].appendChild(m); });
+      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'Zo‘r! Endi bu model 7 ta jadval va 1 ta oraliq jadvalga aylanadi (to‘lov chipta bilan birlashtirilsa — 6 ta).':'Maslahat: har bog‘lanishni ikki tomondan o‘qing — «bitta A nechta B ga?» va «bitta B nechta A ga?».');
+    });
+    w.querySelector('.m08-rs').addEventListener('click',build); build();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Qarg‘a oyog‘ini o‘qish</span><p>Chiziq uchidagi uch tarmoqli «panja» — <b>ko‘p</b>, vertikal chiziq — <b>bitta</b>. To‘liq notatsiyada ikkinchi belgi majburiylikni bildiradi: aylana (o) — ixtiyoriy (0), chiziq (|) — majburiy (1). Masalan, Reys tomonidan Chipta uchida «o&lt;» — reysda nol yoki ko‘p chipta bo‘lishi mumkin.</p></div>
+</section>
+
+<section class="sec" data-toc="Loyihalash bosqichlari" data-sub="8.3-mavzu">
+  <h2>Ma’lumotlar bazasini loyihalash bosqichlari</h2>
+  <p class="lead-p">MB loyihasi 1-ma’ruzadagi konseptual → mantiqiy → fizik zinapoyasidan tushadi. Har bir bosqichning o‘z natijasi bor va keyingi bosqich faqat oldingisi kelishilgandan keyin boshlanadi — aks holda xato jadvallarga, keyin esa millionlab qatorlarga «quyiladi».</p>
+  <ol class="steps">
+    <li><div class="st-title">Talablarni tahlil qilish</div><p>Qanday ma’lumotlar saqlanadi, kim nima so‘raydi, hajm va o‘sish sur’ati, saqlash muddati, maxfiylik. Natija: ma’lumot talablari, so‘rovlar ro‘yxati, atamalar lug‘ati. UniTizim: «20 000 talaba, semestrda ~200 000 baho, 5 yil arxivda».</p></li>
+    <li><div class="st-title">Konseptual loyihalash</div><p>MBBTdan mustaqil ER-model: mohiyatlar, atributlar, bog‘lanishlar, kardinallik. Buyurtmachi bilan kelishiladi.</p></li>
+    <li><div class="st-title">Mantiqiy loyihalash</div><p>ER-modelni tanlangan ma’lumot modeliga (relyatsion) o‘girish: jadvallar, birlamchi va tashqi kalitlar; <b>normallashtirish</b> va cheklovlar.</p></li>
+    <li><div class="st-title">Fizik loyihalash</div><p>Aniq MBBT (PostgreSQL, MySQL): ma’lumot turlari, indekslar, bo‘limlash, saqlash parametrlari, kerak bo‘lsa ongli denormallashtirish.</p></li>
+    <li><div class="st-title">Amalga oshirish</div><p>SQL DDL skriptlari, migratsiyalar (Flyway, Liquibase, Alembic), sinov ma’lumotlari, ruxsatlar.</p></li>
+    <li><div class="st-title">Ekspluatatsiya va sozlash</div><p>Sekin so‘rovlarni kuzatish, indekslarni qo‘shish yoki olib tashlash, zaxira nusxa va tiklash rejasi, sxemani versiyalab o‘zgartirish.</p></li>
+  </ol>
+
+  <h3>ER-modeldan jadvallarga: o‘girish qoidalari</h3>
+  <div class="table-wrap"><div class="cap">8.5-jadval. ER elementlarini relyatsion sxemaga o‘girish</div>
+  <table><thead><tr><th>ER elementi</th><th>Relyatsion sxemada</th><th>AvtoBilet misoli</th></tr></thead><tbody>
+    <tr><td>Kuchli mohiyat</td><td>Alohida jadval, birlamchi kalit bilan</td><td><code>reys(id PK, ...)</code></td></tr>
+    <tr><td>1:N bog‘lanish</td><td>«N» tomondagi jadvalga tashqi kalit</td><td><code>chipta.reys_id → reys.id</code></td></tr>
+    <tr><td>M:N bog‘lanish</td><td>Oraliq jadval, ikki tashqi kalit, tarkibli kalit</td><td><code>reys_haydovchi(reys_id, haydovchi_id)</code></td></tr>
+    <tr><td>1:1 bog‘lanish</td><td>Tashqi kalit + UNIQUE yoki jadvallarni birlashtirish</td><td><code>tolov.chipta_id UNIQUE</code></td></tr>
+    <tr><td>Ko‘p qiymatli atribut</td><td>Alohida jadval</td><td><code>yolovchi_telefon(yolovchi_id, telefon)</code></td></tr>
+    <tr><td>Tarkibli atribut</td><td>Bir nechta ustun</td><td><code>familiya, ism, otasining_ismi</code></td></tr>
+    <tr><td>Kuchsiz mohiyat</td><td>Egasining kaliti + o‘z qismiy kaliti = tarkibli PK</td><td><code>orindiq(avtobus_id, raqam)</code></td></tr>
+    <tr><td>Hosila atribut</td><td>Odatda saqlanmaydi, so‘rov yoki VIEW’da hisoblanadi</td><td>bo‘sh o‘rinlar soni</td></tr>
+  </tbody></table></div>
+
+  <h3>Normallashtirish: nima uchun «bitta katta jadval» yomon?</h3>
+  <p>Dekanatdagi Excel vedomostni to‘g‘ridan-to‘g‘ri bazaga ko‘chirdik deylik: har bir qatorda talaba, uning guruhi va kuratori, fan nomi va krediti, ball. Bunday jadvalda uch turdagi <b>anomaliya</b> yuzaga keladi:</p>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Yangilash anomaliyasi</h4><p style="margin:0">Fan nomi o‘zgarsa, uni yuzlab qatorda o‘zgartirish kerak. Bittasi qolib ketsa — bitta kod ikki nom bilan yashaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Qo‘shish anomaliyasi</h4><p style="margin:0">Yangi fanni hali hech kim olmagan bo‘lsa, uni qo‘shib bo‘lmaydi — qatorda talaba va ball bo‘lishi shart.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">O‘chirish anomaliyasi</h4><p style="margin:0">Fanni olgan yagona talaba chetlashtirilsa, uning qatori bilan birga fan haqidagi ma’lumot ham yo‘qoladi.</p></div>
+  </div>
+  <p>Quyidagi bazada dekanat xodimi Malikaning bitta qatorida fan nomini qisqartirib yozgan. Shunday ziddiyatli fanlarni topuvchi so‘rov yozing: har bir <code>fan_kodi</code> uchun turli nomlar soni 1 dan ko‘p bo‘lganlarini chiqaring.</p>
+  <div class="w-sql" data-title="Yangilash anomaliyasini topish" data-desc="Natija ikki ustunli bo‘lsin: fan_kodi va turli nomlar soni (nomlar). Maslahat: GROUP BY va HAVING COUNT(DISTINCT ...).">
+  <script type="text/plain" class="baza">
+CREATE TABLE vedomost(talaba_id INTEGER, talaba_fish TEXT, guruh TEXT, kurator TEXT, fan_kodi TEXT, fan_nomi TEXT, kredit INTEGER, semestr INTEGER, ball INTEGER);
+INSERT INTO vedomost VALUES
+ (1,'Aziz Valiyev','KT-21','Karimov A.','ATL1106','Axborot tizimlarini loyihalash',6,1,86),
+ (1,'Aziz Valiyev','KT-21','Karimov A.','MB1204','Ma’lumotlar bazasi',5,1,74),
+ (2,'Malika Karimova','KT-21','Karimov A.','ATL1106','Axborot tizimlarini loyihalash',6,1,92),
+ (2,'Malika Karimova','KT-21','Karimov A.','TAR1302','Kompyuter tarmoqlari',4,1,68),
+ (3,'Jasur Toshmatov','KT-22','Saidova N.','ATL1106','Axborot tizimlarini loyihalash',6,1,55),
+ (3,'Jasur Toshmatov','KT-22','Saidova N.','MB1204','Ma’lumotlar bazasi',5,1,81);
+UPDATE vedomost SET fan_nomi = 'AT loyihalash' WHERE talaba_id = 2 AND fan_kodi = 'ATL1106';
+  </script>
+  <script type="text/plain" class="kod">
+SELECT fan_kodi, fan_nomi FROM vedomost;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT fan_kodi, COUNT(DISTINCT fan_nomi) AS nomlar
+FROM vedomost
+GROUP BY fan_kodi
+HAVING COUNT(DISTINCT fan_nomi) > 1;
+  </script></div>
+
+  <h3>Normal shakllar</h3>
+  <div class="table-wrap"><div class="cap">8.6-jadval. Normal shakllar va ular yo‘qotadigan muammolar</div>
+  <table><thead><tr><th>Shakl</th><th>Talab</th><th>Vedomost misolida buzilish</th></tr></thead><tbody>
+    <tr><td><b>1NF</b></td><td>Har bir katakda atomar (bo‘linmaydigan) qiymat, takrorlanuvchi guruhlar yo‘q, kalit mavjud</td><td>«fanlar» ustunida «ATL1106, MB1204» kabi ro‘yxat</td></tr>
+    <tr><td><b>2NF</b></td><td>1NF + kalit bo‘lmagan atribut tarkibli kalitning <b>bir qismiga</b> bog‘liq emas</td><td>Kalit (talaba_id, fan_kodi, semestr), lekin fan_nomi faqat fan_kodi ga bog‘liq</td></tr>
+    <tr><td><b>3NF</b></td><td>2NF + kalit bo‘lmagan atributlar orasida <b>tranzitiv</b> bog‘liqlik yo‘q</td><td>talaba_id → guruh → kurator</td></tr>
+    <tr><td><b>BCNF</b></td><td>Har bir aniqlovchi (determinant) — kalit nomzodi</td><td>Kamdan-kam uchraydigan holatlar, 3NF ning qat’iyroq varianti</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Esda saqlash uchun</span><p>Kodd an’anasidagi mashhur ibora: kalit bo‘lmagan har bir atribut «kalitga, butun kalitga va kalitdan boshqa hech narsaga» bog‘liq bo‘lsin. «Kalitga» — 1NF, «butun kalitga» — 2NF, «boshqa hech narsaga» — 3NF.</p></div>
+
+  <p>Endi vedomostni 3NF ga o‘zingiz bo‘ling. Funksional bog‘liqliklar: <code>talaba_id → talaba_fish, guruh</code>; <code>guruh → kurator</code>; <code>fan_kodi → fan_nomi, kredit</code>; <code>(talaba_id, fan_kodi, semestr) → ball</code>. Har bir atributni u tegishli bo‘lgan jadvalga joylashtiring.</p>
+  <div class="card" id="m08-norm">
+    <style>
+      #m08-norm .m08-tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+      #m08-norm .m08-t{border:1.5px solid var(--accent);border-radius:6px;padding:8px;min-height:110px;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(var(--accent-rgb),.06) 13px 14px)}
+      #m08-norm .m08-t h5{margin:0 0 6px;font:700 .9rem var(--f-mono);color:var(--accent-2)}
+      #m08-norm .m08-t .k{font:600 .78rem var(--f-mono);color:var(--accent);display:block}
+      #m08-norm .m08-t .a{font:500 .78rem var(--f-mono);display:block;padding:2px 4px;border-radius:4px;margin-top:2px}
+      #m08-norm .m08-t .a.ok{background:rgba(74,222,128,.18)} #m08-norm .m08-t .a.no{background:rgba(248,113,113,.2)}
+      #m08-norm .m08-attrs{display:flex;flex-direction:column;gap:5px}
+      #m08-norm .m08-at{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+      #m08-norm .m08-at code{min-width:110px}
+      #m08-norm .m08-at button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:3px 8px;font:600 .74rem var(--f-mono);cursor:pointer}
+      #m08-norm .m08-at button.on{background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+      #m08-norm .m08-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Normallashtirish pazli: vedomost → 3NF</h4>
+    <div class="m08-attrs"></div>
+    <div class="m08-tbls"></div>
+    <div class="row"><button class="btn sm primary m08-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m08-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m08-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-norm'); if(!w) return;
+    var T=[['talaba','talaba_id PK'],['guruh','guruh PK'],['fan','fan_kodi PK'],['baho','talaba_id, fan_kodi, semestr PK']];
+    var A=[['talaba_fish','talaba','talaba_id → talaba_fish: faqat talabaga bog‘liq (baho jadvalida qolsa — 2NF buziladi).'],['guruh','talaba','talaba_id → guruh: talaba jadvalida tashqi kalit sifatida.'],['kurator','guruh','guruh → kurator: tranzitiv bog‘liqlik, shuning uchun alohida guruh jadvali (3NF).'],['fan_nomi','fan','fan_kodi → fan_nomi: kalitning bir qismiga bog‘liq — fan jadvaliga (2NF).'],['kredit','fan','fan_kodi → kredit.'],['ball','baho','Ball butun kalitga bog‘liq: qaysi talaba, qaysi fan, qaysi semestr.']];
+    var ch={}, chk=false, at=w.querySelector('.m08-attrs'), tb=w.querySelector('.m08-tbls'), res=w.querySelector('.m08-res');
+    function drawT(){ tb.innerHTML=''; T.forEach(function(t){ var d=document.createElement('div'); d.className='m08-t'; var h='<h5>'+t[0]+'</h5><span class="k">'+t[1]+'</span>';
+      A.forEach(function(a,i){ if(ch[i]===t[0]) h+='<span class="a'+(chk?(a[1]===t[0]?' ok':' no'):'')+'">'+a[0]+'</span>'; }); d.innerHTML=h; tb.appendChild(d); }); }
+    function build(){ at.innerHTML=''; ch={}; chk=false; res.textContent='';
+      A.forEach(function(a,i){ var d=document.createElement('div'); d.className='m08-at'; d.innerHTML='<code>'+a[0]+'</code>';
+        T.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t[0]; b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=t[0]; chk=false; drawT(); }); d.appendChild(b); });
+        at.appendChild(d); }); drawT(); }
+    w.querySelector('.m08-chk').addEventListener('click',function(){
+      var n=Object.keys(ch).length; if(n<A.length){ res.innerHTML='Hali '+(A.length-n)+' ta atribut joylashtirilmagan.'; return; }
+      chk=true; drawT(); var ok=0, msg=[];
+      A.forEach(function(a,i){ if(ch[i]===a[1]) ok++; else msg.push(':ik-xato: <code>'+a[0]+'</code> — '+a[2]); });
+      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'A’lo! Endi har bir fakt bitta joyda saqlanadi: fan nomini o‘zgartirish — bitta UPDATE.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+    });
+    w.querySelector('.m08-rs').addEventListener('click',build); build();
+  })();
+  </script>
+
+  <p>Dekompozitsiyaning birinchi qadamini SQL’da bajaring: vedomostdan takrorlanmaydigan fanlar ro‘yxatini alohida jadvalga ajrating.</p>
+  <div class="w-sql" data-title="Fanlar jadvalini ajratish (DDL + INSERT)" data-desc="fanlar jadvalini yarating: fan_kodi TEXT PRIMARY KEY, fan_nomi TEXT NOT NULL, kredit INTEGER NOT NULL CHECK(kredit BETWEEN 1 AND 10). So‘ng INSERT INTO ... SELECT DISTINCT bilan vedomostdagi fanlarni ko‘chiring. Tekshiruv fanlar ro‘yxatini va birlamchi kalitni solishtiradi." data-rows="9" data-tekshir="SELECT fan_kodi, fan_nomi, kredit, (SELECT COUNT(*) FROM pragma_table_info('fanlar') WHERE pk = 1) FROM fanlar ORDER BY fan_kodi">
+  <script type="text/plain" class="baza">
+CREATE TABLE vedomost(talaba_id INTEGER, talaba_fish TEXT, guruh TEXT, kurator TEXT, fan_kodi TEXT, fan_nomi TEXT, kredit INTEGER, semestr INTEGER, ball INTEGER);
+INSERT INTO vedomost VALUES
+ (1,'Aziz Valiyev','KT-21','Karimov A.','ATL1106','Axborot tizimlarini loyihalash',6,1,86),
+ (1,'Aziz Valiyev','KT-21','Karimov A.','MB1204','Ma’lumotlar bazasi',5,1,74),
+ (2,'Malika Karimova','KT-21','Karimov A.','ATL1106','Axborot tizimlarini loyihalash',6,1,92),
+ (2,'Malika Karimova','KT-21','Karimov A.','TAR1302','Kompyuter tarmoqlari',4,1,68),
+ (3,'Jasur Toshmatov','KT-22','Saidova N.','ATL1106','Axborot tizimlarini loyihalash',6,1,55),
+ (3,'Jasur Toshmatov','KT-22','Saidova N.','MB1204','Ma’lumotlar bazasi',5,1,81);
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE fanlar (
+  fan_kodi TEXT PRIMARY KEY
+  -- qolgan ustunlar
+);
+-- INSERT INTO fanlar ...
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE fanlar (
+  fan_kodi TEXT PRIMARY KEY,
+  fan_nomi TEXT NOT NULL,
+  kredit INTEGER NOT NULL CHECK(kredit BETWEEN 1 AND 10)
+);
+INSERT INTO fanlar (fan_kodi, fan_nomi, kredit)
+SELECT DISTINCT fan_kodi, fan_nomi, kredit FROM vedomost;
+SELECT * FROM fanlar;
+  </script></div>
+
+  <h3>Fizik loyihalash va ongli denormallashtirish</h3>
+  <p>Normallashgan sxema yaxlitlik uchun ideal, lekin har bir hisobot 5–6 jadvalni birlashtirsa (JOIN), yuklama ostida sekinlashishi mumkin. Fizik bosqichda arxitektor o‘lchovlarga tayanib qaror qiladi:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Indekslar</h4><p style="margin:0">Ko‘p qidiriladigan ustunlarga: <code>CREATE INDEX ix_baho_talaba ON baho(talaba_id);</code> O‘qishni tezlashtiradi, lekin har bir yozuvni biroz sekinlashtiradi va joy egallaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-grafik: Denormallashtirish</h4><p style="margin:0">Hisobot uchun hosila ma’lumotni ataylab saqlash (masalan, reysdagi sotilgan chiptalar soni). Faqat o‘lchangan muammo bo‘lsa va yaxlitlik trigger yoki tranzaksiya bilan ta’minlansa.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-papka: Bo‘limlash</h4><p style="margin:0">Katta jadvalni semestr yoki oy bo‘yicha bo‘laklarga ajratish: eski bo‘limlar arxivga, so‘rovlar faqat kerakli bo‘limni o‘qiydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kalit: Ma’lumot turlari</h4><p style="margin:0">Pul uchun <code>NUMERIC(12,2)</code>, float emas; vaqt uchun <code>TIMESTAMPTZ</code>; telefon uchun matn, son emas (boshidagi «+» va nollar).</p></div>
+  </div>
+
+  <div class="w-order" data-title="MB loyihalash bosqichlarini tartiblang"><script type="application/json">
+  ["Ma’lumot talablarini va so‘rovlarni yig‘ish","Konseptual ER-modelni qurish va kelishish","ER-modelni jadvallarga o‘girish","Jadvallarni 3NF gacha normallashtirish","MBBT turlari, indekslar va bo‘limlashni tanlash","DDL skriptlari va migratsiyalarni yozish","Ekspluatatsiyada so‘rovlarni kuzatish va sozlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Excel jadvalini «bir-biriga» bazaga ko‘chirish</td><td>Yangilash, qo‘shish va o‘chirish anomaliyalari</td><td>Avval ER-model, keyin 3NF sxema</td></tr>
+    <tr><td>Bir-biriga bog‘liq amallarni tranzaksiyasiz bajarish</td><td>Uzilishda «yarim» holat: pul bor, chipta yo‘q</td><td>BEGIN … COMMIT, xatoda ROLLBACK</td></tr>
+    <tr><td>M:N bog‘lanishni bitta ustunda vergul bilan saqlash</td><td>1NF buziladi, qidirish va yaxlitlik imkonsiz</td><td>Oraliq jadval</td></tr>
+    <tr><td>Hosila qiymatni (yosh, bo‘sh o‘rinlar) tekshiruvsiz saqlash</td><td>Vaqt o‘tib noto‘g‘ri qiymat</td><td>Hisoblash (VIEW) yoki trigger bilan sinxronlash</td></tr>
+    <tr><td>Pulni FLOAT turida saqlash</td><td>Yaxlitlash xatolari (0,1 + 0,2 ≠ 0,3)</td><td>NUMERIC/DECIMAL yoki tiyinlarda INTEGER</td></tr>
+    <tr><td>«Har ehtimolga qarshi» har bir ustunga indeks</td><td>Yozish sekinlashadi, disk to‘ladi</td><td>Indeksni haqiqiy so‘rovlar va EXPLAIN asosida qo‘shish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>MB — ma’lumotlar, MBBT — ularni boshqaruvchi dastur; vazifalari: saqlash, yaxlitlik, parallellik, xavfsizlik, tiklash.</li>
+    <li>ACID: atomarlik, izchillik, izolyatsiya, mustahkamlik.</li>
+    <li>ANSI/SPARC: tashqi, konseptual, ichki darajalar → mantiqiy va fizik mustaqillik.</li>
+    <li>ER: mohiyat, atribut, bog‘lanish, kardinallik (1:1, 1:N, M:N); M:N → oraliq jadval.</li>
+    <li>Bosqichlar: talablar → konseptual → mantiqiy (3NF) → fizik → amalga oshirish → sozlash.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Fan nomi o‘zgarsa, normallashgan bazada bitta qator yangilanadi — barcha vedomostlarda avtomatik to‘g‘ri nom.</div>
+    <div><span class="e">:ik-pul:</span><b>To‘lov ilovalari</b>Pul o‘tkazmasida hisobdan yechish va boshqa hisobga qo‘shish — bitta tranzaksiya.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Buyurtmalar relyatsion bazada, savatcha Redis’da, tavsiyalar graf bazada — poliglot saqlash.</div>
+  </div>
+  <div class="w-match" data-title="Tushuncha va misol"><script type="application/json">
+  [["Atomarlik","Chipta sotishning barcha qadamlari yo bajariladi, yo bekor qilinadi"],["Mantiqiy mustaqillik","Yangi ustun qo‘shilsa ham VIEW’dan foydalanuvchi ilova ishlayveradi"],["Kuchsiz mohiyat","O‘rindiq (avtobus + raqam)"],["Ko‘p qiymatli atribut","Yo‘lovchining bir nechta telefoni"],["Tranzitiv bog‘liqlik","talaba_id → guruh → kurator"],["Qisman bog‘liqlik","(talaba_id, fan_kodi) kalitida fan_kodi → fan_nomi"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"M:N bog‘lanish relyatsion sxemada oraliq jadval bilan ifodalanadi.","a":true,"e":"Oraliq jadvalda ikkala mohiyatga tashqi kalitlar bo‘ladi."},
+   {"s":"1:N bog‘lanishda tashqi kalit «1» tomondagi jadvalga qo‘yiladi.","a":false,"e":"Tashqi kalit «N» tomonda: har bir chipta o‘z reysini ko‘rsatadi."},
+   {"s":"Konseptual ER-model aniq MBBT turlarini (VARCHAR(100)) ko‘rsatishi kerak.","a":false,"e":"Konseptual model MBBTdan mustaqil; turlar fizik bosqichda."},
+   {"s":"Denormallashtirish har doim xato hisoblanadi.","a":false,"e":"O‘lchangan unumdorlik muammosi uchun ongli denormallashtirish fizik loyihalashning qonuniy usuli."},
+   {"s":"Tranzaksiya ROLLBACK qilinsa, uning ichidagi barcha o‘zgarishlar bekor qilinadi.","a":true,"e":"Atomarlik: baza tranzaksiyadan oldingi holatga qaytadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"MBBT nima?","o":["Ma’lumotlar bazasini yaratish, boshqarish va unga kirishni ta’minlovchi dasturiy tizim","Ma’lumotlarning o‘zi","Jadval dasturi","Server uskunasi"],"a":0,"e":"PostgreSQL, MySQL, Oracle, SQLite — MBBT misollari."},
+   {"q":"ACID’dagi «I» harfi nimani bildiradi?","o":["Izolyatsiya","Indeks","Integratsiya","Interfeys"],"a":0,"e":"Isolation — parallel tranzaksiyalarning bir-biridan ajratilishi."},
+   {"q":"Chipta sotishda pul yechilib, chipta yozilmasdan uzilish bo‘ldi. Qaysi xossa buzilgan bo‘lardi?","o":["Atomarlik","Mustahkamlik","Normallashtirish","Fizik mustaqillik"],"a":0,"e":"Amallar «hammasi yoki hech narsa» tamoyiliga bo‘ysunmagan."},
+   {"q":"ANSI/SPARC arxitekturasida foydalanuvchi ko‘rinishlari qaysi darajada?","o":["Tashqi","Ichki","Konseptual","Fizik"],"a":0,"e":"Tashqi daraja — har bir foydalanuvchi guruhining ko‘rinishi (VIEW)."},
+   {"q":"Indeks qo‘shilganda so‘rovlar o‘zgarmasligi qaysi mustaqillik?","o":["Fizik mustaqillik","Mantiqiy mustaqillik","Tashqi mustaqillik","Tranzaksion mustaqillik"],"a":0,"e":"Fizik saqlash o‘zgarishi konseptual sxemaga ta’sir qilmaydi."},
+   {"q":"Haydovchi va Reys o‘rtasidagi M:N bog‘lanish qanday amalga oshiriladi?","o":["Oraliq jadval reys_haydovchi orqali","Reys jadvalida haydovchilar ro‘yxati ustuni","Haydovchi jadvalida reys_id","Ikki jadvalni birlashtirib"],"a":0,"e":"M:N — har doim oraliq jadval."},
+   {"q":"Yo‘lovchining bir nechta telefoni qanday atribut?","o":["Ko‘p qiymatli","Hosila","Tarkibli","Kalit"],"a":0,"e":"Ko‘p qiymatli atribut alohida jadvalga chiqariladi."},
+   {"q":"(talaba_id, fan_kodi) kalitli jadvalda fan_nomi faqat fan_kodi ga bog‘liq. Qaysi normal shakl buzilgan?","o":["2NF","1NF","3NF","Hech qaysi"],"a":0,"e":"Kalitning bir qismiga bog‘liqlik — qisman bog‘liqlik, 2NF buziladi."},
+   {"q":"talaba_id → guruh → kurator bog‘liqligi qaysi normal shaklni buzadi?","o":["3NF","1NF","2NF","Hech qaysini"],"a":0,"e":"Tranzitiv bog‘liqlik 3NF da yo‘qotiladi."},
+   {"q":"MB loyihalashda normallashtirish asosan qaysi bosqichda bajariladi?","o":["Mantiqiy loyihalash","Talablar tahlili","Fizik loyihalash","Ekspluatatsiya"],"a":0,"e":"ER-model jadvallarga o‘girilgach, ular normallashtiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumotlar bazasi va MBBT tushunchalarini ta’riflang.</summary><p>MB — predmet sohasiga oid tartibli, bog‘langan ma’lumotlar majmui; MBBT — MB ni yaratish, saqlash, o‘zgartirish, himoyalash va so‘rovlarni bajarish dasturi.</p></details>
+    <details class="qa"><summary>MBBTning asosiy vazifalarini sanang.</summary><p>Saqlash va tezkor kirish, yaxlitlikni ta’minlash, parallel ishlash, xavfsizlik, nosozlikdan tiklash, metama’lumotlar katalogi.</p></details>
+    <details class="qa"><summary>ACID xossalarini misol bilan tushuntiring.</summary><p>Chipta sotish: barcha qadamlar birga (A), o‘rinlardan ko‘p chipta sotilmaydi (C), ikki kassir bir o‘rinni sota olmaydi (I), sotilgan chipta uzilishdan keyin ham saqlanadi (D).</p></details>
+    <details class="qa"><summary>Qanday ma’lumotlar modellarini bilasiz va ular qachon ishlatiladi?</summary><p>Relyatsion (tranzaksion tizimlar), hujjatli (moslashuvchan tuzilma), kalit-qiymat (kesh, sessiya), graf (bog‘lanishlar tahlili), ustunli (analitika).</p></details>
+    <details class="qa"><summary>ANSI/SPARC arxitekturasi va ma’lumotlar mustaqilligi nima?</summary><p>Tashqi, konseptual va ichki darajalar. Mantiqiy mustaqillik — konseptual sxema o‘zgarishi tashqi ko‘rinishlarga ta’sir qilmasligi; fizik mustaqillik — saqlash o‘zgarishi konseptual sxemaga ta’sir qilmasligi.</p></details>
+    <details class="qa"><summary>ER-modelning asosiy elementlari qaysilar?</summary><p>Mohiyatlar (kuchli, kuchsiz), atributlar (oddiy, tarkibli, ko‘p qiymatli, hosila), bog‘lanishlar va ularning kardinalligi hamda majburiyligi.</p></details>
+    <details class="qa"><summary>ER-modeldagi 1:N va M:N bog‘lanishlar jadvallarga qanday o‘giriladi?</summary><p>1:N — «N» tomonga tashqi kalit; M:N — ikki tashqi kalitli oraliq jadval.</p></details>
+    <details class="qa"><summary>Qanday anomaliyalar normallashtirish bilan yo‘qotiladi?</summary><p>Yangilash (bir fakt ko‘p joyda), qo‘shish (bog‘liq ma’lumotsiz qo‘shib bo‘lmaydi), o‘chirish (bir yozuv bilan boshqa fakt ham yo‘qoladi).</p></details>
+    <details class="qa"><summary>1NF, 2NF va 3NF ni ta’riflang.</summary><p>1NF — atomar qiymatlar; 2NF — kalitning bir qismiga bog‘liqlik yo‘q; 3NF — kalit bo‘lmagan atributlar orasida tranzitiv bog‘liqlik yo‘q.</p></details>
+    <details class="qa"><summary>MB loyihalash bosqichlarini va har birining natijasini ayting.</summary><p>Talablar (ma’lumot talablari), konseptual (ER-model), mantiqiy (normallashgan sxema), fizik (turlar, indekslar), amalga oshirish (DDL, migratsiyalar), ekspluatatsiya (sozlash, zaxira).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlar bazasini loyihalash, jadvallar va ular o‘rtasidagi bog‘lanishlarni yaratish»</b> (10 soat). Ushbu darsda mavzuning loyihalash (konseptual va mantiqiy) qismini bajarasiz; jadvallar va bog‘lanishlarni SQL’da yaratish 9-ma’ruzada davom etadi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi predmet soha uchun ma’lumot talablarini yozing: 8–10 ta asosiy so‘rov (kim nimani qidiradi), taxminiy hajm va saqlash muddati.</li>
+    <li>Konseptual <b>ER-model</b> chizing (Crow’s foot): kamida 6 ta mohiyat, bitta M:N bog‘lanish, bitta kuchsiz mohiyat yoki ko‘p qiymatli atribut.</li>
+    <li>ER-modelni 8.5-jadval qoidalari bo‘yicha relyatsion sxemaga o‘giring va har bir jadval uchun funksional bog‘liqliklarni yozib, 3NF ekanini asoslang.</li>
+    <li>Asosiy biznes amali uchun (masalan, «bron qilish») qaysi amallar bitta tranzaksiyaga kirishini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: MB loyihalanadigan predmet soha"><script type="application/json">
+  ["Universitet kutubxonasi: kitoblar, nusxalar, o‘quvchilar, ijara, jarimalar","Talabalar turar joyi: binolar, xonalar, joylar, talabalar, to‘lovlar","Poliklinika: shifokorlar, bemorlar, qabullar, tashxislar, retseptlar","Onlayn do‘kon: mahsulotlar, kategoriyalar, sotuvchilar, buyurtmalar, yetkazish","Avtovokzal: yo‘nalishlar, reyslar, avtobuslar, haydovchilar, chiptalar","Mehmonxona: xonalar, toifalar, mehmonlar, bronlar, xizmatlar","Fitnes-klub: abonementlar, a’zolar, murabbiylar, mashg‘ulotlar, tashriflar","Avtoservis: mijozlar, avtomobillar, buyurtmalar, ishlar, ehtiyot qismlar","Kinoteatr: zallar, o‘rindiqlar, filmlar, seanslar, chiptalar","Maktab elektron kundaligi: o‘quvchilar, sinflar, fanlar, baholar, davomat","Dorixona tarmog‘i: dorilar, filiallar, qoldiqlar, retseptlar, sotuvlar","Konferensiya tizimi: ishtirokchilar, maqolalar, taqrizchilar, seksiyalar, ma’ruzalar"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumot talablari va so‘rovlar aniq, o‘lchanadigan</td><td>0,5</td></tr>
+    <tr><td>ER-model to‘liq: mohiyatlar, atributlar, kardinallik va majburiylik to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>Relyatsion sxemaga o‘girish qoidalari to‘g‘ri qo‘llangan (PK, FK, oraliq jadval)</td><td>1,5</td></tr>
+    <tr><td>Funksional bog‘liqliklar va 3NF asoslangan</td><td>1</td></tr>
+    <tr><td>Tranzaksiya chegaralari mantiqan to‘g‘ri, rasmiylashtirish sifatli</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>MB va MBBT</b>Ma’lumotlar — tashkilot aktivi; MBBT ularni saqlaydi, himoyalaydi va tiklaydi.</div>
+    <div><b>ACID</b>Tranzaksiya «hammasi yoki hech narsa» — pul bor-u chipta yo‘q holatining davosi.</div>
+    <div><b>Modelni vazifaga qarab</b>Relyatsion, hujjatli, kalit-qiymat, graf — poliglot saqlash.</div>
+    <div><b>Uch daraja</b>Tashqi, konseptual, ichki: mantiqiy va fizik mustaqillik.</div>
+    <div><b>ER-model</b>Mohiyat, atribut, bog‘lanish, kardinallik; qarg‘a oyog‘i notatsiyasi.</div>
+    <div><b>O‘girish qoidalari</b>1:N → FK «N» tomonda, M:N → oraliq jadval.</div>
+    <div><b>Normallashtirish</b>Kalitga, butun kalitga, kalitdan boshqa hech narsaga: 1NF → 2NF → 3NF.</div>
+    <div><b>Fizik bosqich</b>Turlar, indekslar, bo‘limlash va faqat o‘lchovga asoslangan denormallashtirish.</div>
+  </div>
+</section>

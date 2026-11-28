@@ -1,0 +1,541 @@
+<!--meta
+{
+  "lead": "Yakuniy amaliyot: semestr davomida yig‘ilgan artefaktlar — AT pasporti, talablar, UML diagrammalar, baza sxemasi, interfeys, arxitektura, integratsiya, xavfsizlik va testlar — <b>bitta loyiha hujjati</b>ga birlashadi. Bugun loyihani rejalaysiz (kritik yo‘l), hajmi va mehnatini baholaysiz (funksional nuqtalar, COCOMO), izchilligini tekshirasiz (kuzatuvchanlik matritsasi) va 10 daqiqalik himoyaga tayyorlanasiz.",
+  "goals": [
+    "oldingi amaliyotlardagi artefaktlarni yagona loyiha hujjati tuzilmasiga birlashtira olasiz",
+    "ishlar ro‘yxati va bog‘liqliklardan kritik yo‘lni hisoblab, loyiha muddatini asoslay olasiz",
+    "funksional nuqtalar va COCOMO modeli bilan mehnat va muddatni taxminiy baholay olasiz",
+    "talablar → loyiha → test kuzatuvchanlik matritsasini tuzib, bo‘shliqlarni SQL bilan topa olasiz",
+    "minimal ishlaydigan mahsulot (MVP) sxemasini cheklovlar va hisobot ko‘rinishi bilan yarata olasiz",
+    "loyihani 10 daqiqada taqdim etib, komissiya savollariga asoslangan javob bera olasiz"
+  ],
+  "z": "Chizmadan himoyagacha",
+  "pyto": "Himoyada komissiyani diagrammalar soni emas, <b>izchillik</b> ishontiradi: har bir talab qayerda loyihalangani, qaysi jadvalda saqlangani va qaysi test bilan tekshirilgani bir ip bilan bog‘langan bo‘lsa — loyiha «tirik». Bugungi ishning yarmi aynan shu ipni tortib ko‘rish."
+}
+-->
+<div class="hook"><b class="q">Nega 60 sahifalik loyiha 3-savolda «yiqildi»?</b><p>Magistrant chiroyli hujjat taqdim etdi: 14 ta diagramma, 22 ta jadval, rangli prototip. Komissiya a’zosi so‘radi: «Bemor qabulni bekor qilsa, pul qaytarish talabi qaysi jadvalda aks etgan va uni qaysi test tekshiradi?» Javob yo‘q edi: talab bor, lekin bazada bunga ustun yo‘q, test ro‘yxatida esa umuman tilga olinmagan. Hujjat — bir-biriga bog‘lanmagan alohida rasmlar to‘plami bo‘lib chiqdi. Bugun loyihangizni shunday yig‘amizki, istalgan talabdan boshlab uning butun «hayot yo‘li»ni ko‘rsata olasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Loyihani yakunlash va taqdim etishda kerak bo‘ladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"MVP (Minimum Viable Product)","d":"Asosiy qiymatni beradigan, foydalanuvchida sinab ko‘rish mumkin bo‘lgan eng kichik ishlaydigan versiya. Klinika uchun: yozilish + shifokor jadvali + eslatma."},
+   {"t":"WBS (Work Breakdown Structure)","d":"Loyiha ishlarining ierarxik bo‘linishi: loyiha → bosqichlar → ish paketlari. Rejalashtirish va baholashning asosi."},
+   {"t":"Kritik yo‘l (critical path)","d":"Bog‘liq ishlar zanjirlaridan eng uzuni. Undagi har bir kechikish butun loyihani kechiktiradi; boshqa ishlarda zaxira (slack) bor."},
+   {"t":"Gant diagrammasi (Gantt chart)","d":"Ishlarni vaqt o‘qida chiziqlar bilan ko‘rsatuvchi reja. Bog‘liqliklar va kritik yo‘l ustiga chiziladi."},
+   {"t":"Funksional nuqtalar (function points)","d":"Tizim hajmini foydalanuvchi ko‘radigan funksiyalar bo‘yicha o‘lchash: kirishlar, chiqishlar, so‘rovlar, ichki va tashqi fayllar. Dasturlash tiliga bog‘liq emas."},
+   {"t":"COCOMO","d":"Kod hajmidan (KLOC) mehnat, muddat va jamoa hajmini empirik formulalar bilan baholash modeli (B. Boehm). Asosiy versiyada loyiha turi koeffitsiyentlari bilan."},
+   {"t":"Kuzatuvchanlik matritsasi (traceability matrix)","d":"Har bir talabni uni amalga oshiruvchi loyiha elementlari (Use Case, jadval, ekran) va uni tekshiruvchi testlar bilan bog‘lovchi jadval."},
+   {"t":"Loyiha himoyasi (defense)","d":"Loyiha muammo, yechim, asoslangan qarorlar, isbot (demo, test natijalari) va cheklovlar tartibida qisqa taqdim etiladi, so‘ng savollarga javob beriladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimi loyihasi</strong> — tizimning maqsadi, talablari, modellari, ma’lumotlar tuzilmasi, interfeysi, dasturiy tuzilishi, integratsiyalari, xavfsizlik va sifatni ta’minlash choralari hamda uni ishlab chiqish va joriy etish rejasini o‘z ichiga olgan, o‘zaro <b>izchil</b> hujjatlar majmui. Uning taqdimoti — qabul qilingan qarorlarning asoslanishi va loyihaning amalga oshirilishi mumkinligini isbotlash.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Semestr artefaktlaridan yagona loyiha hujjatiga">
+      <defs>
+        <pattern id="a21-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a21-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a21-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="10.5">
+        <g fill="none" stroke="#7DD3FC" stroke-width="1.3">
+          <rect x="14" y="14" width="200" height="24" rx="4"/><rect x="14" y="44" width="200" height="24" rx="4"/><rect x="14" y="74" width="200" height="24" rx="4"/><rect x="14" y="104" width="200" height="24" rx="4"/><rect x="14" y="134" width="200" height="24" rx="4"/><rect x="14" y="164" width="200" height="24" rx="4"/><rect x="14" y="194" width="200" height="24" rx="4"/><rect x="14" y="224" width="200" height="24" rx="4"/><rect x="14" y="254" width="200" height="24" rx="4"/>
+        </g>
+        <g fill="#EAF4FF">
+          <text x="22" y="30">1–3: AT pasporti, qismlar</text><text x="22" y="60">4: hayotiy sikl bosqichlari</text><text x="22" y="90">5–7: talablar (SRS)</text><text x="22" y="120">8–12: model va UML</text><text x="22" y="150">13–15: ER va SQL sxema</text><text x="22" y="180">16: interfeys</text><text x="22" y="210">17–18: arxitektura, API</text><text x="22" y="240">19: xavfsizlik</text><text x="22" y="270">20: testlash</text>
+        </g>
+        <path d="M216 146C300 146 300 150 380 150" stroke="#FDE68A" stroke-width="2" fill="none" marker-end="url(#a21-ar)"/>
+        <path d="M216 26C300 26 320 120 380 132M216 270C300 270 320 180 380 168" stroke="#FDE68A" stroke-opacity=".5" fill="none"/>
+        <rect x="384" y="40" width="320" height="220" rx="8" fill="#FDE68A" fill-opacity=".06" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="544" y="64" fill="#FDE68A" text-anchor="middle" font-size="13" font-weight="600">LOYIHA HUJJATI</text>
+        <g fill="#AFC6E2"><text x="400" y="90">1. Kirish: muammo, maqsad, chegara</text><text x="400" y="110">2. Talablar + ustuvorlik (MoSCoW)</text><text x="400" y="130">3. Modellar (UML, DFD)</text><text x="400" y="150">4. Ma’lumotlar modeli</text><text x="400" y="170">5. Interfeys  6. Arxitektura</text><text x="400" y="190">7. Integratsiya  8. Xavfsizlik</text><text x="400" y="210">9. Testlash va sifat</text><text x="400" y="230">10. Reja, baholash, xavflar</text></g>
+        <text x="544" y="252" fill="#34D399" text-anchor="middle">+ kuzatuvchanlik matritsasi (ip)</text>
+      </g>
+    </svg>
+    <figcaption><b>21.1-rasm.</b> Semestr davomidagi amaliyot artefaktlari yagona loyiha hujjatiga yig‘iladi</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kritik yo‘ldagi ishning kechikishi butun loyiha muddatini kechiktiradi.","a":true,"e":"Kritik yo‘lda zaxira (slack) nolga teng."},
+   {"s":"Funksional nuqtalar soni dasturlash tilini tanlashga qarab o‘zgaradi.","a":false,"e":"FP foydalanuvchi nuqtai nazaridagi funksiyalarni o‘lchaydi — tildan mustaqil. Til faqat FP dan kod hajmiga o‘tishda ta’sir qiladi."},
+   {"s":"COCOMO natijasi aniq muddat va’dasi sifatida buyurtmachiga beriladi.","a":false,"e":"Bu taxminiy model; natija oraliq va farazlar bilan, boshqa usullar (ekspert baho, analogiya) bilan solishtirib beriladi."},
+   {"s":"MVP — sifati past, «xom» versiya degani.","a":false,"e":"MVP — funksiyalari kam, lekin ishlaydigan va sifatli versiya. U qiymat gipotezasini tekshirish uchun."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyiha va taqdimot" data-sub="21-amaliy">
+  <h2>Kichik axborot tizimi loyihasini ishlab chiqish va taqdim etish</h2>
+  <p class="lead-p">Ish to‘rt bosqichda: <b>1)</b> hujjatni yig‘ish va MVP chegarasini belgilash, <b>2)</b> reja va baholash, <b>3)</b> izchillikni tekshirish, <b>4)</b> himoyaga tayyorlanish. Namunaviy loyiha — <b>«Klinika onlayn navbat» MVP</b>.</p>
+
+  <h3>Namunaviy topshiriq 1. MVP chegarasini belgilash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muammoni bir gapda yozing</div><p>«Bemorlar registraturaga qo‘ng‘iroq qilib 10–15 daqiqa kutadi, shifokorlar vaqtining bir qismi kelmagan bemorlar sabab bekor ketadi.»</p></li>
+    <li><div class="st-title">Muvaffaqiyat o‘lchovini qo‘ying</div><p>«3 oyda onlayn yozilishlar ulushi kamida 40%, kelmaganlar ulushi kamida 30% ga kamaysin.» O‘lchovsiz loyihani himoyada «muvaffaqiyatli» deb isbotlab bo‘lmaydi.</p></li>
+    <li><div class="st-title">MoSCoW bo‘yicha MVP ni ajrating</div><p><b>Must:</b> yozilish, shifokor jadvali, SMS eslatma, bekor qilish. <b>Should:</b> navbat kutish ro‘yxati. <b>Could:</b> onlayn to‘lov. <b>Won’t (hozircha):</b> tibbiy karta integratsiyasi.</p></li>
+    <li><div class="st-title">Chegarani hujjatlang</div><p>«MVP ga kirmaydi» ro‘yxati himoyada eng ko‘p savolni yopadi: komissiya bu narsalarni siz <b>ongli</b> ravishda keyinga qoldirganingizni ko‘radi.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: kritik yo‘l va Gant diagrammasi</h3>
+  <p>Klinika MVP loyihasining 10 ta ishi va bog‘liqliklari berilgan. Davomiyliklarni (kun) o‘zgartiring — kritik yo‘l (sariq), zaxiralar (shtrixli) va loyiha muddati darhol qayta hisoblanadi. Savol: qaysi ishni tezlashtirish loyihani qisqartiradi, qaysi biri esa — yo‘q?</p>
+  <div class="card" id="a21-cpm">
+    <style>
+      #a21-cpm .a21-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 12px;font-size:.84rem}
+      #a21-cpm .a21-g label{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2)}
+      #a21-cpm .a21-g label.kr{border-color:#FDE68A}
+      #a21-cpm input[type=number]{width:56px;padding:3px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--line-2)}
+      #a21-cpm svg{width:100%;height:auto;margin-top:10px;border-radius:10px}
+      #a21-cpm .a21-res{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Kritik yo‘l kalkulyatori</h4>
+    <div class="a21-g"></div>
+    <svg class="a21-svg" viewBox="0 0 720 330" role="img" aria-label="Gant diagrammasi"></svg>
+    <div class="a21-res"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a21-rst" type="button">↻ Asl qiymatlar</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a21-cpm'); if(!w) return;
+    var T0=[['T1','Talablar (SRS)',5,[]],['T2','Use Case, Activity',3,['T1']],['T3','Class, Sequence',4,['T2']],['T4','Baza sxemasi',3,['T3']],['T5','UI wireframe',4,['T2']],['T6','Arxitektura, API',2,['T3']],['T7','Backend',8,['T4','T6']],['T8','Frontend',6,['T5','T6']],['T9','Test',4,['T7','T8']],['T10','Taqdimot',2,['T9']]];
+    var T, g=w.querySelector('.a21-g'), svg=w.querySelector('.a21-svg'), res=w.querySelector('.a21-res');
+    function init(){ T=T0.map(function(t){ return [t[0],t[1],t[2],t[3].slice()]; }); build(); calc(); }
+    function build(){
+      g.innerHTML='';
+      T.forEach(function(t,i){ var l=document.createElement('label'); l.innerHTML='<span><b>'+t[0]+'</b> '+t[1]+'</span>'; var inp=document.createElement('input'); inp.type='number'; inp.min=1; inp.max=30; inp.value=t[2]; inp.setAttribute('aria-label',t[1]+' davomiyligi'); inp.oninput=function(){ var v=parseInt(inp.value,10); if(v>=1&&v<=30){ T[i][2]=v; calc(); } }; l.appendChild(inp); g.appendChild(l); });
+    }
+    function calc(){
+      var idx={}; T.forEach(function(t,i){ idx[t[0]]=i; });
+      var ES=[],EF=[],LS=[],LF=[];
+      T.forEach(function(t,i){ ES[i]=t[3].reduce(function(m,p){ return Math.max(m,EF[idx[p]]); },0); EF[i]=ES[i]+t[2]; });
+      var D=Math.max.apply(null,EF);
+      for(var i=T.length-1;i>=0;i--){ var nx=[]; T.forEach(function(u,j){ if(u[3].indexOf(T[i][0])>=0) nx.push(j); }); LF[i]=nx.length?Math.min.apply(null,nx.map(function(j){ return LS[j]; })):D; LS[i]=LF[i]-T[i][2]; }
+      var kr=T.map(function(t,i){ return LS[i]===ES[i]; });
+      g.querySelectorAll('label').forEach(function(l,i){ l.classList.toggle('kr',kr[i]); });
+      var sc=560/Math.max(D,1), h='<rect width="720" height="330" fill="#0B1B33"/>';
+      for(var d=0; d<=D; d+=Math.max(1,Math.ceil(D/12))){ var x=150+d*sc; h+='<path d="M'+x+' 8V300" stroke="#7DD3FC" stroke-opacity=".12"/><text x="'+x+'" y="318" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+d+'</text>'; }
+      T.forEach(function(t,i){ var y=12+i*29;
+        h+='<text x="144" y="'+(y+15)+'" fill="'+(kr[i]?'#FDE68A':'#EAF4FF')+'" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">'+t[0]+' '+t[1]+'</text>';
+        h+='<rect x="'+(150+ES[i]*sc)+'" y="'+y+'" width="'+(t[2]*sc)+'" height="20" rx="3" fill="'+(kr[i]?'#FDE68A':'#7DD3FC')+'" fill-opacity="'+(kr[i]?'.85':'.55')+'"/>';
+        if(!kr[i]) h+='<rect x="'+(150+EF[i]*sc)+'" y="'+(y+6)+'" width="'+((LS[i]-ES[i])*sc)+'" height="8" fill="none" stroke="#AFC6E2" stroke-dasharray="3 2"/>';
+      });
+      svg.innerHTML=h;
+      var path=T.filter(function(t,i){ return kr[i]; }).map(function(t){ return t[0]; });
+      var sl=T.map(function(t,i){ return LS[i]>ES[i]?t[0]+': '+(LS[i]-ES[i])+' kun':null; }).filter(Boolean);
+      res.innerHTML='<b>Loyiha muddati: '+D+' kun.</b> Kritik yo‘l: '+path.join(' → ')+'.<br>Zaxirali ishlar: '+(sl.length?sl.join(', '):'yo‘q')+'.<br><small>Tajriba: Frontend’ni 6 dan 3 kunga qisqartiring — muddat o‘zgaradimi? Backend’ni-chi?</small>';
+    }
+    w.querySelector('.a21-rst').onclick=init;
+    init();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Hajm va mehnatni baholash</h3>
+  <p>Ikki mustaqil usul bilan baholab, natijalarni solishtiring. Quyidagi raqamlar — <b>o‘quv misoli uchun shartli</b>; real loyihada koeffitsiyentlar tashkilotning o‘z tarixiy ma’lumotlaridan olinadi.</p>
+  <div class="table-wrap"><div class="cap">21.1-jadval. Funksional nuqtalar (o‘rtacha murakkablik vaznlari bilan)</div>
+  <table><thead><tr><th>Element</th><th>Klinika MVP da</th><th>Soni</th><th>Vazn</th><th>Jami</th></tr></thead><tbody>
+    <tr><td>EI — tashqi kirish</td><td>yozilish, bekor qilish, jadval kiritish, bemor ro‘yxatdan o‘tishi…</td><td>12</td><td>4</td><td>48</td></tr>
+    <tr><td>EO — tashqi chiqish</td><td>SMS eslatma, kelmaganlar hisoboti, kunlik jadval…</td><td>8</td><td>5</td><td>40</td></tr>
+    <tr><td>EQ — tashqi so‘rov</td><td>bo‘sh vaqtlar, mening qabullarim, shifokor qidiruvi…</td><td>6</td><td>4</td><td>24</td></tr>
+    <tr><td>ILF — ichki mantiqiy fayl</td><td>bemor, shifokor, qabul, jadval, foydalanuvchi, audit, sozlama</td><td>7</td><td>10</td><td>70</td></tr>
+    <tr><td>EIF — tashqi interfeys fayli</td><td>SMS-shlyuz, to‘lov tizimi</td><td>2</td><td>7</td><td>14</td></tr>
+    <tr><td colspan="4"><b>UFP</b> (tuzatilmagan funksional nuqtalar)</td><td><b>196</b></td></tr>
+  </tbody></table></div>
+  <p>Tuzatish: 14 ta umumiy tizim xarakteristikasi (0–5 ball) yig‘indisi S bo‘lsa, <code>VAF = 0,65 + 0,01·S</code>, <code>FP = UFP · VAF</code>. Mehnat = FP × (bir FP uchun soat). COCOMO (asosiy, «organik» loyiha): <code>E = 2,4·KLOC^1,05</code> kishi-oy, <code>D = 2,5·E^0,38</code> oy, jamoa = E / D.</p>
+
+  <h3>Namunaviy topshiriq 3. Kuzatuvchanlik matritsasi</h3>
+  <div class="table-wrap"><div class="cap">21.2-jadval. Talab → loyiha → test (parcha)</div>
+  <table><thead><tr><th>Talab</th><th>Use Case</th><th>Jadval / ustun</th><th>Ekran</th><th>API</th><th>Test</th></tr></thead><tbody>
+    <tr><td>TR-03 Bemor bo‘sh vaqtga yoziladi (Must)</td><td>UC-02</td><td>qabul, UNIQUE(shifokor_id, vaqt)</td><td>E-03 «Vaqtni tanlash»</td><td>POST /qabullar</td><td>TC-11, TC-12 (409)</td></tr>
+    <tr><td>TR-05 Qabul 24 soat oldin SMS bilan eslatiladi (Must)</td><td>UC-04</td><td>qabul.eslatma_yuborildi</td><td>—</td><td>navbat: qabul.eslatma</td><td>TC-17</td></tr>
+    <tr><td>TR-08 Bekor qilinganda to‘lov qaytariladi (Should)</td><td>UC-05</td><td><b>?</b></td><td>E-06</td><td>DELETE /qabullar/{id}</td><td><b>?</b></td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Bo‘shliq topildi</span><p>TR-08 qatoridagi «?» — aynan hook’dagi savol. Matritsa bo‘shliqlarni himoyadan <b>oldin</b> ko‘rsatadi. Bugungi 3-topshiriqda bunday bo‘shliqlarni SQL so‘rov bilan avtomatik topasiz.</p></div>
+
+  <h3>Laboratoriya: himoya simulyatori</h3>
+  <p>Komissiya savoli tasodifiy tanlanadi. 60 soniya ichida javobingizni ovoz chiqarib ayting (yoki yozing), so‘ng «Javob rejasi»ni ochib, o‘zingizni baholang. 5 ta savoldan keyin natija chiqadi.</p>
+  <div class="card" id="a21-him">
+    <style>
+      #a21-him .a21-q{font-size:1.05rem;font-weight:600;margin:6px 0 10px;min-height:48px}
+      #a21-him .a21-t{font:700 1.6rem var(--f-mono);color:var(--accent-2)}
+      #a21-him .a21-plan{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a21-him .a21-plan.on{display:block}
+      #a21-him .a21-sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a21-him .a21-out{margin-top:10px;font:600 .95rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-mikrofon: Himoya simulyatori</h4>
+    <div class="row"><span class="a21-t">60</span><button class="btn sm primary a21-next" type="button">Savol olish</button><button class="btn sm a21-show" type="button">Javob rejasi</button></div>
+    <div class="a21-q">«Savol olish»ni bosing.</div>
+    <div class="a21-plan"></div>
+    <div class="a21-sb"></div>
+    <div class="a21-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a21-him'); if(!w) return;
+    var Q=[
+      ['Nega aynan shu arxitektura uslubini tanladingiz?','ADR ga tayaning: kontekst (jamoa, muddat, yuklama) → ko‘rilgan 2 muqobil → tanlov sababi → salbiy oqibati va uni qanday kamaytirasiz.'],
+      ['Eng muhim talabingiz qaysi va u qanday tekshiriladi?','Must talab ID si → Use Case → jadval/ekran → test-keys ID si (kuzatuvchanlik matritsasidan). Natija: test o‘tdi/o‘tmadi.'],
+      ['Tizimingizdagi eng katta xavfsizlik tahdidi nima?','STRIDE reyestridagi eng yuqori E×T tahdid → chora (masalan, serverda egalik tekshiruvi) → uni tekshiruvchi test.'],
+      ['Baza sxemangizda qaysi ON DELETE siyosatlari bor va nega?','Bog‘lanishlar matritsasidan 2 misol: kompozitsiya → CASCADE, pul/tarix → RESTRICT; biznes-qoidaga havola.'],
+      ['Loyiha muddatini qanday baholadingiz?','Kritik yo‘l (Gant) + FP yoki COCOMO bilan mehnat; ikki usul natijasini solishtirish; farazlar va xavf zaxirasi.'],
+      ['MVP ga nimalar kirmadi va nega?','MoSCoW: Won’t ro‘yxati, qiymat/xarajat asosi, keyingi versiya rejasi.'],
+      ['Tashqi tizim (SMS, to‘lov) ishlamay qolsa nima bo‘ladi?','Integratsiya xaritasi: asinxron navbat, timeout, backoff, idempotentlik; foydalanuvchi nimani ko‘radi.'],
+      ['Foydalanuvchi interfeysingiz qulayligini qanday isbotlaysiz?','User flow qadamlari (as-is → to-be), evristik audit natijalari, usability-test (5 foydalanuvchi, vazifa bajarilishi va vaqt).'],
+      ['Loyihaning muvaffaqiyatini qanday o‘lchaysiz?','Maqsad ko‘rsatkichlari (masalan, onlayn yozilish ulushi, kelmaganlar kamayishi), o‘lchash usuli va muddati.'],
+      ['Tizimni kim va qanday joriy etadi?','Joriy etish rejasi: pilot (bitta bo‘lim), o‘qitish, ma’lumot ko‘chirish, parallel ishlash, qo‘llab-quvvatlash.']
+    ];
+    var order=[], k=-1, timer=null, left=60, score=0, done=0;
+    var qEl=w.querySelector('.a21-q'), tEl=w.querySelector('.a21-t'), pl=w.querySelector('.a21-plan'), sb=w.querySelector('.a21-sb'), out=w.querySelector('.a21-out');
+    function shuffle(){ order=Q.map(function(_,i){ return i; }); for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=order[i]; order[i]=order[j]; order[j]=x; } }
+    function tick(){ left--; tEl.textContent=left; if(left<=0){ clearInterval(timer); timer=null; tEl.textContent='0'; show(); } }
+    function show(){ if(k<0) return; pl.innerHTML='<b>Javob rejasi:</b> '+Q[order[k]][1]; pl.classList.add('on'); if(timer){ clearInterval(timer); timer=null; }
+      sb.innerHTML=''; [['To‘liq javob berdim',2],['Qisman',1],['Javob bera olmadim',0]].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=o[0]; b.onclick=function(){ score+=o[1]; done++; sb.innerHTML=''; out.textContent='Ball: '+score+' / '+(done*2)+' ('+done+' / 5 savol)'; if(done>=5){ out.textContent+=score>=8?' — himoyaga tayyorsiz!':score>=5?' — yaxshi, «qisman» savollarni mashq qiling.':' — kuzatuvchanlik matritsasi va ADR ni qayta ko‘rib chiqing.'; done=0; score=0; } }; sb.appendChild(b); }); }
+    w.querySelector('.a21-next').onclick=function(){ if(!order.length||k>=order.length-1){ shuffle(); k=-1; } k++; qEl.textContent=(k+1)+'. '+Q[order[k]][0]; pl.classList.remove('on'); sb.innerHTML=''; left=60; tEl.textContent=left; if(timer) clearInterval(timer); timer=setInterval(tick,1000); };
+    w.querySelector('.a21-show').onclick=show;
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 4. 10 daqiqalik taqdimot tuzilmasi</h3>
+  <div class="table-wrap"><div class="cap">21.3-jadval. Taqdimot rejasi (10–12 slayd)</div>
+  <table><thead><tr><th>Daqiqa</th><th>Qism</th><th>Nimani ko‘rsatasiz</th></tr></thead><tbody>
+    <tr><td>0–1</td><td>Muammo</td><td>bitta real vaziyat va raqam (kutish vaqti, kelmaganlar ulushi)</td></tr>
+    <tr><td>1–2</td><td>Maqsad va o‘lchov</td><td>muvaffaqiyat ko‘rsatkichlari, foydalanuvchilar, MVP chegarasi</td></tr>
+    <tr><td>2–4</td><td>Talablar va modellar</td><td>Use Case diagrammasi, 3 ta Must talab, bitta Sequence</td></tr>
+    <tr><td>4–6</td><td>Ma’lumotlar va arxitektura</td><td>ER-diagramma, C4 konteyner, bitta ADR</td></tr>
+    <tr><td>6–8</td><td>Demo</td><td>prototipda asosiy ssenariy (oldindan yozib olingan zaxira video bilan)</td></tr>
+    <tr><td>8–9</td><td>Sifat va xavfsizlik</td><td>test natijalari, eng muhim tahdid va chora</td></tr>
+    <tr><td>9–10</td><td>Reja va xulosa</td><td>Gant, baholash, xavflar, keyingi qadam</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Loyiha boshqaruvi qarorlari"><script type="application/json">
+  [{"t":"Zaxirali ishni tezlashtirish","task":"<p>Klinika MVP rejasida UI wireframe ishining zaxirasi 3 kun. Rahbar dizaynerga qo‘shimcha haq to‘lab, uni 2 kunga tezlashtirdi.</p>","predict":{"q":"Loyiha muddati qanday o‘zgaradi?","o":["O‘zgarmaydi — ish kritik yo‘lda emas","2 kunga qisqaradi","3 kunga qisqaradi","Uzayadi"],"a":0},"result":"<b>O‘zgarmaydi.</b>","why":"Zaxirali ishni qisqartirish faqat zaxirani oshiradi; muddatni kritik yo‘l belgilaydi.","more":"Resursni kritik yo‘ldagi ishlarga yo‘naltiring (laboratoriyada Backend bilan sinab ko‘ring)."},
+   {"t":"Kechikkan jamoaga odam qo‘shish","task":"<p>Loyiha kechikmoqda. Oxirgi oyda jamoaga 4 ta yangi dasturchi qo‘shildi.</p>","predict":{"q":"Odatda nima bo‘ladi?","o":["Qisqa muddatda ish sekinlashadi: o‘rgatish va muloqot xarajatlari oshadi","Muddat 2 baravar qisqaradi","Hech narsa o‘zgarmaydi","Sifat avtomatik oshadi"],"a":0},"result":"Ko‘pincha yanada kechikadi (Bruks qonuni).","why":"Yangi odamlarni o‘rgatish va muloqot kanallari soni n(n−1)/2 ga o‘sishi mavjud jamoani sekinlashtiradi.","more":"Muqobillar: MVP doirasini qisqartirish (Could talablarni chiqarish), kritik yo‘lni qayta rejalash."},
+   {"t":"Ikki baho farq qildi","task":"<p>FP bo‘yicha mehnat 1600 soat, COCOMO bo‘yicha esa ≈ 27 kishi-oy (≈ 4300 soat) chiqdi.</p>","predict":{"q":"To‘g‘ri harakat qaysi?","o":["Farq sababini tahlil qilish: KLOC taxmini, koeffitsiyentlar, kiritilmagan ishlar","Kichigini tanlab, buyurtmachiga aytish","O‘rtachasini olish va to‘xtash","Ikkalasini ham tashlab yuborish"],"a":0},"result":"Farq — farazlarni qayta ko‘rish uchun signal.","why":"Ikki usul turli narsani o‘lchaydi; katta farq odatda noto‘g‘ri KLOC taxmini yoki baholanmagan ishlar (test, hujjat, joriy etish) borligini ko‘rsatadi.","more":"Himoyada oraliq (masalan, 1600–2400 soat) va farazlar bilan ko‘rsating."},
+   {"t":"Demo vaqtida Wi-Fi uzildi","task":"<p>Himoyada jonli demo boshlandi, lekin auditoriyada internet ishlamay qoldi.</p>","predict":{"q":"Qaysi tayyorgarlik vaziyatni qutqaradi?","o":["Oldindan yozib olingan demo video va lokal ishlaydigan versiya","Komissiyadan kutishni so‘rash","Demoni o‘tkazib yuborish","Telefon internetini qidirish"],"a":0},"result":"Zaxira reja.","why":"Integratsiya darsidagi qoida taqdimotga ham tegishli: tarmoq ishonchsiz.","more":"Demo ssenariysini qadamlar bo‘yicha yozing va 2 marta mashq qiling."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Loyiha = izchil hujjatlar majmui; ularni kuzatuvchanlik matritsasi bog‘laydi.</li>
+    <li>MVP: Must talablar + aniq «kirmaydi» ro‘yxati + muvaffaqiyat o‘lchovi.</li>
+    <li>Muddatni kritik yo‘l belgilaydi; zaxirali ishni tezlashtirish muddatni qisqartirmaydi.</li>
+    <li>Baholash — kamida ikki usul (FP, COCOMO), oraliq va farazlar bilan.</li>
+    <li>Himoya: muammo → yechim → asoslangan qarorlar → isbot → reja; demo zaxirasi bilan.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>MVP bitta bo‘limda pilot qilinadi; 3 oydagi ko‘rsatkichlar keyingi bosqich qarorini beradi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Kuzatuvchanlik matritsasi bilan baholash nizomi o‘zgarganda qaysi jadval, ekran va test o‘zgarishi darhol ko‘rinadi.</div>
+    <div><span class="e">:ik-raketa:</span><b>Startap</b>Investor taqdimoti ham shu tuzilmada: muammo, o‘lchov, MVP, reja — faqat diagrammalar kamroq.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 3–6-topshiriqlar loyiha hujjatingizning «Reja va baholash» hamda «Izchillik» qismlarini avtomatlashtiradi.</p>
+
+  <div class="w-order" data-title="1. Loyiha hujjati bo‘limlarining tartibi"><script type="application/json">
+  ["Kirish: muammo, maqsad, muvaffaqiyat o‘lchovi va tizim chegarasi",
+   "Talablar: funksional va nofunksional, MoSCoW ustuvorligi",
+   "Modellar: Use Case, Activity, Sequence, Class diagrammalari",
+   "Ma’lumotlar modeli: ER-diagramma va SQL sxema",
+   "Foydalanuvchi interfeysi: oqim, wireframe, spetsifikatsiya",
+   "Dasturiy tuzilish va integratsiya: C4, komponentlar, API, ADR",
+   "Xavfsizlik va testlash: tahdidlar, RBAC, test strategiyasi",
+   "Reja va baholash: Gant, kritik yo‘l, mehnat, xavflar, joriy etish"]
+  </script></div>
+
+  <div class="w-match" data-title="2. Artefakt va u tayyorlangan amaliyot"><script type="application/json">
+  [["AT pasporti va IPO sxemasi","1–3-amaliyotlar"],
+   ["Funksional va nofunksional talablar (SRS)","5–7-amaliyotlar"],
+   ["Use Case, Activity, Sequence, Class diagrammalari","9–12-amaliyotlar"],
+   ["ER-diagramma, CREATE TABLE va bog‘lanishlar","13–15-amaliyotlar"],
+   ["Wireframe va HTML prototip","16-amaliyot"],
+   ["C4, komponentlar, ADR, REST shartnoma","17–18-amaliyotlar"],
+   ["STRIDE reyestri, RBAC, test-keyslar","19–20-amaliyotlar"]]
+  </script></div>
+
+  <div class="w-sql" data-title="3. Kuzatuvchanlik: testsiz talablar" data-rows="7" data-desc="Testi yo‘q talablarni toping: kod va ustuvorlik ustunlari, talab kodi bo‘yicha tartiblang. (Maslahat: LEFT JOIN … WHERE … IS NULL.)">
+  <script type="text/plain" class="baza">
+CREATE TABLE talab (id INTEGER PRIMARY KEY, kod TEXT NOT NULL UNIQUE, matn TEXT NOT NULL, ustuvorlik TEXT NOT NULL);
+CREATE TABLE test_keys (id INTEGER PRIMARY KEY, kod TEXT NOT NULL, talab_id INTEGER REFERENCES talab(id));
+INSERT INTO talab VALUES (1,'TR-01','Bemor telefon raqami bilan ro‘yxatdan o‘tadi','Must'),(2,'TR-02','Bemor shifokorni mutaxassislik bo‘yicha qidiradi','Must'),(3,'TR-03','Bemor bo‘sh vaqtga yoziladi','Must'),(4,'TR-04','Bir vaqtga ikki bemor yozilmaydi','Must'),(5,'TR-05','Qabuldan 24 soat oldin SMS eslatma','Must'),(6,'TR-06','Bemor qabulni bekor qiladi','Must'),(7,'TR-07','Navbat kutish ro‘yxati','Should'),(8,'TR-08','Bekor qilinganda to‘lov qaytariladi','Should'),(9,'TR-09','Onlayn to‘lov','Could');
+INSERT INTO test_keys VALUES (1,'TC-01',1),(2,'TC-02',1),(3,'TC-05',2),(4,'TC-11',3),(5,'TC-12',4),(6,'TC-17',5),(7,'TC-20',7),(8,'TC-21',7);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM talab;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT t.kod, t.ustuvorlik
+FROM talab t
+LEFT JOIN test_keys k ON k.talab_id = t.id
+WHERE k.id IS NULL
+ORDER BY t.kod;
+  </script></div>
+
+  <div class="w-py" data-title="4. Funksional nuqtalar" data-desc="1-qator: EI EO EQ ILF EIF soni (vaznlar: 4, 5, 4, 10, 7). 2-qator: 14 ta umumiy tizim xarakteristikasi bali (0–5). 3-qator: bir FP uchun soat. Chiqish: «UFP: N», «VAF: x.xx», «FP: y.y», «Mehnat: Z soat» (butun songa yaxlitlang)." data-stdin="12 8 6 7 2\n3 2 4 3 3 2 4 3 2 1 3 2 3 4\n8">
+  <script type="text/plain" class="kod">
+ei, eo, eq, ilf, eif = map(int, input().split())
+gsc = sum(map(int, input().split()))
+soat = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"12 8 6 7 2\n3 2 4 3 3 2 4 3 2 1 3 2 3 4\n8","out":"UFP: 196\nVAF: 1.04\nFP: 203.8\nMehnat: 1631 soat","nom":"klinika MVP"},{"in":"5 3 4 3 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0\n10","out":"UFP: 88\nVAF: 0.65\nFP: 57.2\nMehnat: 572 soat","nom":"minimal VAF"},{"in":"20 15 10 12 4\n5 5 5 5 5 5 5 5 5 5 5 5 5 5\n6.5","out":"UFP: 343\nVAF: 1.35\nFP: 463.1\nMehnat: 3010 soat","nom":"maksimal VAF"}]</script>
+  <script type="text/plain" class="yechim">
+ei, eo, eq, ilf, eif = map(int, input().split())
+gsc = sum(map(int, input().split()))
+soat = float(input())
+ufp = ei * 4 + eo * 5 + eq * 4 + ilf * 10 + eif * 7
+vaf = 0.65 + 0.01 * gsc
+fp = ufp * vaf
+print("UFP:", ufp)
+print(f"VAF: {vaf:.2f}")
+print(f"FP: {fp:.1f}")
+print(f"Mehnat: {fp * soat:.0f} soat")
+  </script></div>
+
+  <div class="w-py" data-title="5. COCOMO (asosiy, organik)" data-desc="KLOC kiritiladi. E = 2.4·KLOC^1.05 (kishi-oy), D = 2.5·E^0.38 (oy), jamoa P = E/D. «Mehnat: … kishi-oy», «Muddat: … oy», «Jamoa: … kishi» — har biri 1 xona aniqlikda." data-stdin="10">
+  <script type="text/plain" class="kod">
+kloc = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"Mehnat: 26.9 kishi-oy\nMuddat: 8.7 oy\nJamoa: 3.1 kishi"},{"in":"32","out":"Mehnat: 91.3 kishi-oy\nMuddat: 13.9 oy\nJamoa: 6.6 kishi"},{"in":"2.5","out":"Mehnat: 6.3 kishi-oy\nMuddat: 5.0 oy\nJamoa: 1.2 kishi","nom":"kichik loyiha"}]</script>
+  <script type="text/plain" class="yechim">
+kloc = float(input())
+e = 2.4 * kloc ** 1.05
+d = 2.5 * e ** 0.38
+p = e / d
+print(f"Mehnat: {e:.1f} kishi-oy")
+print(f"Muddat: {d:.1f} oy")
+print(f"Jamoa: {p:.1f} kishi")
+  </script></div>
+
+  <div class="w-py" data-title="6. Kritik yo‘l" data-desc="n va n qator «nom davomiylik [oldingi1,oldingi2]» (ishlar bog‘liqlik tartibida berilgan; oldingisi bo‘lmasa uchinchi qism yo‘q). Chiqish: «Loyiha muddati: D kun», «Kritik yo‘l: A -> B -> …» (zaxirasi 0 bo‘lgan ishlar, kiritilgan tartibda), so‘ng zaxirasi bor har bir ish uchun «nom: zaxira k kun»." data-stdin="6\nTalablar 5\nUML 4 Talablar\nBaza 3 UML\nUI 4 UML\nKod 8 Baza,UI\nTest 3 Kod">
+  <script type="text/plain" class="kod">
+n = int(input())
+ish = {}
+tartib = []
+for _ in range(n):
+    qism = input().split()
+    nom, dav = qism[0], int(qism[1])
+    oldingi = qism[2].split(",") if len(qism) > 2 else []
+    ish[nom] = (dav, oldingi)
+    tartib.append(nom)
+# 1) erta boshlanish/tugash (oldinga)  2) kech boshlanish/tugash (orqaga)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\nTalablar 5\nUML 4 Talablar\nBaza 3 UML\nUI 4 UML\nKod 8 Baza,UI\nTest 3 Kod","out":"Loyiha muddati: 24 kun\nKritik yo‘l: Talablar -> UML -> UI -> Kod -> Test\nBaza: zaxira 1 kun"},{"in":"4\nA 2\nB 3\nC 4 A,B\nD 1 A","out":"Loyiha muddati: 7 kun\nKritik yo‘l: B -> C\nA: zaxira 1 kun\nD: zaxira 4 kun","nom":"ikki boshlang‘ich ish"},{"in":"3\nX 2\nY 2 X\nZ 2 Y","out":"Loyiha muddati: 6 kun\nKritik yo‘l: X -> Y -> Z","nom":"zanjir"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ish = {}
+tartib = []
+for _ in range(n):
+    qism = input().split()
+    nom, dav = qism[0], int(qism[1])
+    oldingi = qism[2].split(",") if len(qism) > 2 else []
+    ish[nom] = (dav, oldingi)
+    tartib.append(nom)
+es, ef = {}, {}
+for nom in tartib:
+    dav, old = ish[nom]
+    es[nom] = max((ef[o] for o in old), default=0)
+    ef[nom] = es[nom] + dav
+jami = max(ef.values())
+lf, ls = {}, {}
+for nom in reversed(tartib):
+    dav, old = ish[nom]
+    keyingilar = [k for k in tartib if nom in ish[k][1]]
+    lf[nom] = min((ls[k] for k in keyingilar), default=jami)
+    ls[nom] = lf[nom] - dav
+print("Loyiha muddati:", jami, "kun")
+print("Kritik yo‘l:", " -> ".join(t for t in tartib if ls[t] == es[t]))
+for t in tartib:
+    if ls[t] > es[t]:
+        print(f"{t}: zaxira {ls[t] - es[t]} kun")
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Taqdimot va himoya"><script type="application/json">
+  [{"q":"Taqdimotni nimadan boshlash eng samarali?","o":["Real muammo va uning o‘lchovidan","Texnologiyalar ro‘yxatidan","Jamoa a’zolari tarjimai holidan","ER-diagrammadan"],"a":0,"e":"Komissiya avval «nega bu kerak?»ni tushunishi kerak."},
+   {"q":"Komissiya siz bilmagan savol berdi. To‘g‘ri yo‘l?","o":["Halol aytib, qanday aniqlashingizni yoki qaysi faraz bilan ishlaganingizni tushuntirish","Ishonch bilan to‘qib javob berish","Savolni e’tiborsiz qoldirish","Mavzuni o‘zgartirish"],"a":0,"e":"Magistr darajasida «bilmayman, lekin buni shunday tekshirgan bo‘lardim» — kuchli javob."},
+   {"q":"10 daqiqalik himoyada nechta diagramma ko‘rsatish maqbul?","o":["3–5 ta asosiy, qolganlari ilovada","Hammasi (15+)","Bitta ham yo‘q","Faqat kod skrinshotlari"],"a":0,"e":"Har bir slayd bitta fikrni isbotlasin; tafsilotlar — hujjatda."},
+   {"q":"Demo uchun eng yaxshi tayyorgarlik?","o":["Yozilgan ssenariy, test ma’lumotlari, zaxira video","Improvizatsiya","Faqat jonli internet orqali","Demosiz"],"a":0,"e":"Demo — isbot, uning muvaffaqiyatsizligi butun taqdimotga soya soladi."},
+   {"q":"«Loyiha muvaffaqiyatli bo‘ldi» degan xulosani nima asoslaydi?","o":["Oldindan belgilangan o‘lchovlar va ularga erishish yoki erishish rejasi","Ko‘p sahifali hujjat","Chiroyli dizayn","Ko‘p texnologiya"],"a":0,"e":"Maqsad o‘lchovi loyihaning boshida qo‘yiladi va oxirida tekshiriladi."}]
+  </script></div>
+
+  <h3>8. Yakuniy artefakt: loyiha hujjati va taqdimot</h3>
+  <ul class="checklist">
+    <li data-pts="1">Kirish: muammo, maqsad, muvaffaqiyat o‘lchovi, MVP chegarasi (Must / Won’t)</li>
+    <li data-pts="2">Barcha bo‘limlar (21.1-rasm) to‘ldirilgan va bir-biriga havola qilingan</li>
+    <li data-pts="2">Kuzatuvchanlik matritsasi: har bir Must talab loyiha elementi va testga bog‘langan</li>
+    <li data-pts="1">WBS, Gant diagrammasi va kritik yo‘l</li>
+    <li data-pts="1">Mehnat bahosi ikki usulda (FP va COCOMO yoki ekspert baho) va xavflar ro‘yxati</li>
+    <li data-pts="1">Joriy etish rejasi: pilot, o‘qitish, ma’lumot ko‘chirish, qo‘llab-quvvatlash</li>
+    <li data-pts="1">Ishlaydigan MVP fragmenti (SQL sxema + prototip) va demo ssenariysi</li>
+    <li data-pts="1">10 daqiqalik taqdimot (10–12 slayd) va himoya simulyatorida mashq</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Hujjat — bog‘lanmagan diagrammalar to‘plami</td><td>komissiyaning birinchi «ip» savolida yiqiladi</td><td>kuzatuvchanlik matritsasi va o‘zaro havolalar (TR-03 → UC-02 → TC-11)</td></tr>
+    <tr><td>MVP chegarasi yo‘q («hammasini qilamiz»)</td><td>muddat va sifat yo‘qoladi</td><td>MoSCoW va aniq «kirmaydi» ro‘yxati</td></tr>
+    <tr><td>Muddat «his bilan» aytilgan</td><td>asoslab bo‘lmaydi</td><td>WBS + kritik yo‘l + ikki usulda baholash</td></tr>
+    <tr><td>Taqdimot texnologiyadan boshlanadi</td><td>tinglovchi «nega?»ni tushunmaydi</td><td>muammo → o‘lchov → yechim → isbot</td></tr>
+    <tr><td>Zaxirasiz jonli demo</td><td>bitta nosozlik — butun himoya</td><td>yozilgan ssenariy, lokal versiya, video</td></tr>
+    <tr><td>Cheklovlar yashiriladi</td><td>savollarda ishonch yo‘qoladi</td><td>cheklovlar va keyingi qadamlarni o‘zingiz ayting</td></tr>
+  </tbody></table></div>
+  <div class="w-sql" data-bug data-title="Bug hunt: hisobot so‘rovi" data-rows="9" data-desc="Bosh shifokor uchun hisobot: har bir shifokorning fio, jami (bekor qilinmagan qabullar soni) va kelmagan (holati «kelmadi») qabullari. Qabuli bo‘lmagan shifokor ham 0 bilan chiqishi kerak. fio bo‘yicha tartiblang. So‘rovda 3 ta xato bor.">
+  <script type="text/plain" class="baza">
+CREATE TABLE shifokor (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+CREATE TABLE qabul (id INTEGER PRIMARY KEY, shifokor_id INTEGER REFERENCES shifokor(id), holat TEXT NOT NULL);
+INSERT INTO shifokor VALUES (1,'Karimova Gulnora'),(2,'Yusupova Lola'),(3,'Rahimov Anvar');
+INSERT INTO qabul VALUES (1,1,'keldi'),(2,1,'kelmadi'),(3,1,'bekor'),(4,2,'keldi'),(5,2,'keldi'),(6,2,'kelmadi'),(7,2,'kelmadi');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT s.fio,
+       COUNT(*) AS jami,
+       SUM(q.holat = 'kelmadi') AS kelmagan
+FROM shifokor s JOIN qabul q ON q.shifokor_id = s.id
+GROUP BY s.id
+ORDER BY s.fio;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT s.fio,
+       COUNT(q.id) AS jami,
+       COALESCE(SUM(q.holat = 'kelmadi'), 0) AS kelmagan
+FROM shifokor s
+LEFT JOIN qabul q ON q.shifokor_id = s.id AND q.holat <> 'bekor'
+GROUP BY s.id, s.fio
+ORDER BY s.fio;
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Klinika onlayn navbat» MVP sxemasi</h3>
+    <p>Semestr bo‘yi o‘rganganlaringizni bitta ishlaydigan sxemaga yig‘ing. Ustun nomlarini aynan shunday yozing: <span class="xp">+100 XP</span></p>
+    <ul>
+      <li><code>shifokor(id, fio, mutaxassislik)</code>, <code>bemor(id, fio, telefon)</code> — telefon yagona va majburiy;</li>
+      <li><code>qabul(id, shifokor_id, bemor_id, vaqt, holat)</code> — ikkala FK majburiy va <b>RESTRICT</b> (tibbiy tarix saqlanadi); <code>holat</code> faqat 'rejada', 'keldi', 'kelmadi', 'bekor' (CHECK), standart qiymati 'rejada'; bir shifokorga bir vaqtda faqat bitta qabul (UNIQUE);</li>
+      <li>bosh shifokor uchun <code>VIEW shifokor_yuklama(fio, jami, kelmagan)</code> — jami: bekor qilinmagan qabullar, kelmagan: holati 'kelmadi'.</li>
+    </ul>
+    <p>Sinov ma’lumotlari (INSERT lar) kodda tayyor — siz faqat jadvallar va ko‘rinishni yozasiz. <b>Maslahat:</b> 15-amaliyot (bog‘lanishlar), 14-amaliyot (yaxlitlik) va bugungi bug hunt’ni eslang.</p>
+    <div class="w-sql" data-title="Klinika MVP sxemasi" data-rows="20" data-tekshir="SELECT 'fk' AS t, [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'uniq', COUNT(*), NULL, NULL FROM pragma_index_list('qabul') WHERE [unique] = 1 UNION ALL SELECT 'uniq_b', COUNT(*), NULL, NULL FROM pragma_index_list('bemor') WHERE [unique] = 1 UNION ALL SELECT 'check', instr(lower(sql), 'check') &gt; 0, instr(lower(sql), 'default') &gt; 0, NULL FROM sqlite_master WHERE name = 'qabul' UNION ALL SELECT 'v', fio, jami, kelmagan FROM shifokor_yuklama ORDER BY 1, 2, 3">
+    <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+    </script>
+    <script type="text/plain" class="kod">
+-- 1) shifokor
+-- 2) bemor
+-- 3) qabul
+-- 4) VIEW shifokor_yuklama
+
+INSERT INTO shifokor VALUES (1, 'Karimova Gulnora', 'terapevt'), (2, 'Yusupova Lola', 'pediatr');
+INSERT INTO bemor VALUES (1, 'Aliyev S.', '998901112233'), (2, 'Rahimova N.', '998907778899'), (3, 'Tursunov J.', '998935556677');
+INSERT INTO qabul (shifokor_id, bemor_id, vaqt, holat) VALUES
+  (1, 1, '2026-03-14 09:00', 'keldi'), (1, 2, '2026-03-14 09:30', 'kelmadi'),
+  (1, 3, '2026-03-14 10:00', 'bekor'), (2, 1, '2026-03-14 09:00', 'keldi'),
+  (2, 3, '2026-03-14 09:30', 'rejada');
+    </script>
+    <script type="text/plain" class="yechim">
+CREATE TABLE shifokor (
+  id INTEGER PRIMARY KEY,
+  fio TEXT NOT NULL,
+  mutaxassislik TEXT NOT NULL
+);
+CREATE TABLE bemor (
+  id INTEGER PRIMARY KEY,
+  fio TEXT NOT NULL,
+  telefon TEXT NOT NULL UNIQUE
+);
+CREATE TABLE qabul (
+  id INTEGER PRIMARY KEY,
+  shifokor_id INTEGER NOT NULL REFERENCES shifokor(id) ON DELETE RESTRICT,
+  bemor_id INTEGER NOT NULL REFERENCES bemor(id) ON DELETE RESTRICT,
+  vaqt TEXT NOT NULL,
+  holat TEXT NOT NULL DEFAULT 'rejada' CHECK (holat IN ('rejada', 'keldi', 'kelmadi', 'bekor')),
+  UNIQUE (shifokor_id, vaqt)
+);
+CREATE VIEW shifokor_yuklama AS
+SELECT s.fio,
+       COUNT(q.id) AS jami,
+       COALESCE(SUM(q.holat = 'kelmadi'), 0) AS kelmagan
+FROM shifokor s
+LEFT JOIN qabul q ON q.shifokor_id = s.id AND q.holat <> 'bekor'
+GROUP BY s.id, s.fio;
+
+INSERT INTO shifokor VALUES (1, 'Karimova Gulnora', 'terapevt'), (2, 'Yusupova Lola', 'pediatr');
+INSERT INTO bemor VALUES (1, 'Aliyev S.', '998901112233'), (2, 'Rahimova N.', '998907778899'), (3, 'Tursunov J.', '998935556677');
+INSERT INTO qabul (shifokor_id, bemor_id, vaqt, holat) VALUES
+  (1, 1, '2026-03-14 09:00', 'keldi'), (1, 2, '2026-03-14 09:30', 'kelmadi'),
+  (1, 3, '2026-03-14 10:00', 'bekor'), (2, 1, '2026-03-14 09:00', 'keldi'),
+  (2, 3, '2026-03-14 09:30', 'rejada');
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kuzatuvchanlik matritsasi nimani ko‘rsatadi?","o":["Har bir talab qaysi loyiha elementlarida amalga oshirilgani va qaysi testlar bilan tekshirilishini","Jamoa a’zolarining ish vaqtini","Server yuklamasini","Faqat diagrammalar ro‘yxatini"],"a":0,"e":"Talab → loyiha → test zanjiri; bo‘shliqlarni ochadi."},
+   {"q":"Ishlar: A(3), B(5, A dan keyin), C(2, A dan keyin), D(1, B va C dan keyin). Loyiha muddati?","o":["9 kun","11 kun","6 kun","8 kun"],"a":0,"e":"A → B → D = 3 + 5 + 1 = 9; C ning zaxirasi 3 kun."},
+   {"q":"UFP = 100, umumiy xarakteristikalar yig‘indisi 35. FP = ?","o":["100","135","65","35"],"a":0,"e":"VAF = 0,65 + 0,35 = 1,00 → FP = 100."},
+   {"q":"MVP ni belgilashda qaysi usul qo‘l keladi?","o":["MoSCoW ustuvorligi","Faqat Gant diagrammasi","Normalizatsiya","STRIDE"],"a":0,"e":"Must — MVP yadrosi, Won’t — ongli ravishda qoldirilgan."},
+   {"q":"Himoyada «Loyihangizning cheklovlari qanday?» savoliga eng yaxshi javob?","o":["Aniq cheklovlar, ularning sababi va keyingi bosqichdagi yechim rejasi","«Cheklov yo‘q»","Savolni boshqa mavzuga burish","Faqat texnologiya cheklovlari"],"a":0,"e":"Cheklovlarni bilish — loyihani tushunishning belgisi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimi loyiha hujjatining asosiy bo‘limlarini sanang.</summary><p>Kirish (muammo, maqsad, chegara), talablar, modellar, ma’lumotlar modeli, interfeys, dasturiy tuzilish va integratsiya, xavfsizlik, testlash, reja va baholash, joriy etish.</p></details>
+    <details class="qa"><summary>MVP nima va uning chegarasi qanday belgilanadi?</summary><p>Asosiy qiymatni beruvchi eng kichik ishlaydigan versiya; MoSCoW bo‘yicha Must talablar va aniq «kirmaydi» ro‘yxati bilan.</p></details>
+    <details class="qa"><summary>Kritik yo‘l qanday hisoblanadi?</summary><p>Oldinga o‘tishda erta boshlanish/tugash (ES/EF), orqaga o‘tishda kech boshlanish/tugash (LS/LF) hisoblanadi; zaxirasi (LS − ES) nolga teng ishlar zanjiri — kritik yo‘l.</p></details>
+    <details class="qa"><summary>Funksional nuqtalar usulining afzalligi nimada?</summary><p>Tizim hajmini foydalanuvchi nuqtai nazaridan, dasturlash tilidan mustaqil va loyihaning erta bosqichida (talablardan) baholash mumkin.</p></details>
+    <details class="qa"><summary>COCOMO asosiy modelining formulalarini yozing.</summary><p>Organik loyiha: E = 2,4·KLOC^1,05 kishi-oy, D = 2,5·E^0,38 oy, jamoa = E/D. Koeffitsiyentlar loyiha turiga qarab farq qiladi.</p></details>
+    <details class="qa"><summary>Kuzatuvchanlik matritsasi himoyada qanday yordam beradi?</summary><p>Istalgan talab bo‘yicha uning loyihadagi aksi va tekshiruvini darhol ko‘rsatish mumkin; bo‘shliqlar oldindan topiladi.</p></details>
+    <details class="qa"><summary>10 daqiqalik taqdimot tuzilmasi qanday?</summary><p>Muammo → maqsad va o‘lchov → talablar va modellar → ma’lumotlar va arxitektura → demo → sifat va xavfsizlik → reja va xulosa.</p></details>
+    <details class="qa"><summary>Joriy etish rejasida nimalar bo‘ladi?</summary><p>Pilot bo‘lim, foydalanuvchilarni o‘qitish, eski ma’lumotlarni ko‘chirish, parallel ishlash davri, qo‘llab-quvvatlash va natijalarni o‘lchash (15-ma’ruza mavzusi bilan bog‘liq).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kichik axborot tizimi loyihasini ishlab chiqish, joriy etish va takomillashtirish bo‘yicha loyiha tayyorlash»</b> (14 soat). Variantingizdagi tizim uchun to‘liq loyiha hujjatini (21.1-rasmdagi 10 bo‘lim), kuzatuvchanlik matritsasini, Gant diagrammasi va mehnat bahosini, joriy etish va takomillashtirish rejasini hamda 10–12 slaydli taqdimotni tayyorlang va himoya qiling.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal onlayn chipta tizimi (MVP: qidiruv, o‘rindiq tanlash, to‘lov, QR-chipta).",
+   "Oilaviy poliklinika onlayn navbat tizimi (MVP: yozilish, jadval, SMS eslatma, bekor qilish).",
+   "Kichik marketpleys sotuvchi kabineti (MVP: mahsulot, qoldiq, buyurtmalar, hisobot).",
+   "Kafedra uchun HEMIS’ga o‘xshash modul (MVP: guruhlar, fanlar, baholar, qarzdorlar hisoboti).",
+   "Universitet kutubxonasi tizimi (MVP: katalog, bron, berish/qaytarish, eslatma).",
+   "Kichik mehmonxona bron tizimi (MVP: xonalar, sanalar, bron, to‘lov holati).",
+   "Oshxona/kafe uchun buyurtma va yetkazish tizimi (MVP: menyu, savatcha, kuryer, holat).",
+   "Avtomaktab o‘quv jarayoni tizimi (MVP: guruhlar, amaliy darslar jadvali, imtihon natijalari).",
+   "Dorixona ombor va savdo tizimi (MVP: qoldiq, partiyalar, sotuv, muddati o‘tayotganlar).",
+   "Fitnes-klub a’zolik tizimi (MVP: abonementlar, mashg‘ulotlar jadvali, kirish nazorati).",
+   "Shahar transport kartasi hisob tizimi (MVP: karta, to‘ldirish, safarlar, tarif).",
+   "Ilmiy konferensiya tizimi (MVP: ro‘yxatdan o‘tish, maqola yuborish, taqriz, dastur)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (yakuniy loyiha)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Loyiha hujjati to‘liq va izchil; kuzatuvchanlik matritsasi bo‘shliqsiz</td><td>2</td></tr>
+    <tr><td>Reja: WBS, Gant, kritik yo‘l; ikki usulda mehnat bahosi va xavflar</td><td>1</td></tr>
+    <tr><td>Ishlaydigan MVP fragmenti (SQL sxema + prototip) va demo</td><td>1</td></tr>
+    <tr><td>Taqdimot va savollarga asoslangan javoblar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bitta ip</b>Talab → model → jadval → ekran → API → test: kuzatuvchanlik matritsasi loyihani tirik qiladi.</div>
+    <div><b>MVP</b>Must talablar, «kirmaydi» ro‘yxati va muvaffaqiyat o‘lchovi bilan.</div>
+    <div><b>Kritik yo‘l</b>Muddatni eng uzun bog‘liq zanjir belgilaydi; resurs shu yerga.</div>
+    <div><b>Ikki baho</b>FP va COCOMO — oraliq va farazlar bilan; farq — tahlil uchun signal.</div>
+    <div><b>MVP sxemasi</b>FK, CHECK, UNIQUE va hisobot VIEW — semestr bilimlarining bitta skriptdagi isboti.</div>
+    <div><b>Himoya</b>Muammo → o‘lchov → yechim → isbot → reja; demo zaxirasi bilan.</div>
+    <div><b>Davomi</b>Joriy etish va takomillashtirish — 15-ma’ruza: loyiha topshirilgandan keyin hayot boshlanadi.</div>
+  </div>
+</section>

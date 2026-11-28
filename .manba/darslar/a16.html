@@ -1,0 +1,644 @@
+<!--meta
+{
+  "lead": "Bazasi zo‘r, arxitekturasi chiroyli tizimni ham foydalanuvchi faqat <b>ekran</b> orqali ko‘radi. Bugun klinikaga onlayn yozilish va HEMIS misolida interfeysni loyihalashning to‘liq siklini bosib o‘tasiz: persona → foydalanuvchi oqimi (user flow) → wireframe → evristik audit → kirish imkoniyati (accessibility) tekshiruvi → ishlaydigan HTML prototip.",
+  "goals": [
+    "foydalanuvchi vazifasidan kelib chiqib, qadamlar soni minimal bo‘lgan foydalanuvchi oqimini tuza olasiz",
+    "ekran uchun wireframe va komponentlar ro‘yxatini (inventory) loyihalay olasiz",
+    "Nielsenning 10 ta evristikasi bo‘yicha mavjud interfeysni audit qilib, buzilishlarni tasniflay olasiz",
+    "WCAG kontrast talabini hisoblab, ranglar juftini AA/AAA bo‘yicha baholay olasiz",
+    "Fitts qonuni yordamida tugma o‘lchami va joylashuvini asoslay olasiz",
+    "label, xato xabarlari va klaviatura bilan ishlashni hisobga olgan holda HTML forma prototipini yarata olasiz"
+  ],
+  "z": "Ekran — tizimning yuzi",
+  "pyto": "Interfeys loyihachisi uchun eng xavfli gap: «Men tushundim — demak, hamma tushunadi». Siz tizimni ichidan bilasiz, bemor esa uni birinchi marta, qo‘lida bola, navbatda turib ochadi. Har bir ekranni <b>shu odam ko‘zi bilan</b> tekshiring."
+}
+-->
+<div class="hook"><b class="q">Nega buvingiz shifokorga yozilish uchun baribir qo‘ng‘iroq qiladi?</b><p>Klinikaning onlayn navbat tizimi bor: server tez, baza to‘g‘ri, SMS ham ketadi. Lekin yozilish uchun 9 ta ekrandan o‘tish, shifokorning «kod»ini bilish va sanani <code>DD.MM.YYYY</code> formatida qo‘lda yozish kerak. Xato qilsangiz — «Xato 0x80041». Natijada bemorlarning ko‘pi baribir registraturaga qo‘ng‘iroq qiladi va tizimning foydasi yo‘qqa chiqadi. Interfeys — bu bezak emas, <b>talablarning eng ko‘zga ko‘rinadigan qismi</b>. Bugun uni loyiha sifatida chizamiz va tekshiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Interfeys loyihalashda ishlatiladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Persona","d":"Maqsadli foydalanuvchining umumlashtirilgan obrazi: yoshi, qurilmasi, maqsadi, muammolari. «Gulnora opa, 58 yosh, Android, katta shrift, nevarasi uchun yoziladi»."},
+   {"t":"Foydalanuvchi oqimi (user flow)","d":"Foydalanuvchi maqsadga erishguncha o‘tadigan ekranlar va qarorlar ketma-ketligi. Qadamlar soni — sifat ko‘rsatkichi."},
+   {"t":"Wireframe (sxematik maket)","d":"Ranglarsiz, rasmlarsiz ekran skeleti: qaysi blok qayerda, nima muhimroq. Arzon, tez o‘zgartiriladi — loyihaning «qalamdagi chizmasi»."},
+   {"t":"Prototip","d":"Bosiladigan, sinab ko‘riladigan maket (Figma yoki HTML). Usability-testda foydalanuvchiga beriladi."},
+   {"t":"Evristik audit (heuristic evaluation)","d":"Ekspert interfeysni tayyor qoidalar ro‘yxati (ko‘pincha Nielsenning 10 evristikasi) bo‘yicha tekshirib, buzilishlarni topishi."},
+   {"t":"Kirish imkoniyati (accessibility, a11y)","d":"Interfeysdan ko‘rish, eshitish, harakat cheklovi bor odamlar ham foydalana olishi. Xalqaro standart — WCAG (AA darajasi: matn kontrasti kamida 4,5:1)."},
+   {"t":"Fitts qonuni","d":"Nishonga borish vaqti masofa ortishi va nishon kichrayishi bilan oshadi: <code>T = a + b·log₂(D/W + 1)</code>. Muhim tugmalar katta va qo‘l yetadigan joyda bo‘ladi."},
+   {"t":"Dizayn tizimi (design system)","d":"Qayta ishlatiladigan komponentlar, ranglar, shriftlar va qoidalar to‘plami. Izchillikni ta’minlaydi: «Saqlash» tugmasi hamma ekranda bir xil."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Foydalanuvchi interfeysini loyihalash</strong> — foydalanuvchi vazifalari, kontekst va cheklovlarni tahlil qilib, ekranlar tuzilmasi, navigatsiya, elementlar va ularning xatti-harakatini shunday belgilashki, maqsadga <b>minimal qadam, minimal xato va minimal o‘ylash</b> bilan erishilsin. Natija — wireframe, prototip va interfeys spetsifikatsiyasi (ekranlar ro‘yxati, holatlar, xato matnlari).</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 200" role="img" aria-label="Interfeys loyihalash sikli">
+      <defs>
+        <pattern id="a16-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a16-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="200" fill="#0B1B33"/><rect width="720" height="200" fill="url(#a16-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
+        <rect x="15" y="60" width="110" height="54" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="70" y="84" fill="#7DD3FC" font-weight="600">PERSONA</text><text x="70" y="102" fill="#AFC6E2" font-size="10">kim, nima uchun</text>
+        <rect x="155" y="60" width="110" height="54" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="210" y="84" fill="#7DD3FC" font-weight="600">USER FLOW</text><text x="210" y="102" fill="#AFC6E2" font-size="10">qadamlar</text>
+        <rect x="295" y="60" width="110" height="54" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/><text x="350" y="84" fill="#FDE68A" font-weight="600">WIREFRAME</text><text x="350" y="102" fill="#AFC6E2" font-size="10">skelet</text>
+        <rect x="435" y="60" width="110" height="54" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="490" y="84" fill="#7DD3FC" font-weight="600">PROTOTIP</text><text x="490" y="102" fill="#AFC6E2" font-size="10">bosiladigan</text>
+        <rect x="575" y="60" width="130" height="54" rx="6" fill="none" stroke="#34D399" stroke-width="1.6"/><text x="640" y="84" fill="#34D399" font-weight="600">TEST</text><text x="640" y="102" fill="#AFC6E2" font-size="10">audit + 5 foydalanuvchi</text>
+        <path d="M127 87H152M267 87H292M407 87H432M547 87H572" stroke="#FDE68A" stroke-width="1.8" marker-end="url(#a16-ar)"/>
+        <path d="M640 116V160H350V118" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a16-ar)"/>
+        <text x="495" y="178" fill="#34D399" font-size="11">topilgan muammolar → wireframe qayta chiziladi (iteratsiya)</text>
+        <text x="360" y="34" fill="#EAF4FF" font-size="12">arzon o‘zgarish ← chap tomonda | o‘ng tomonda → qimmat o‘zgarish</text>
+      </g>
+    </svg>
+    <figcaption><b>16.1-rasm.</b> Interfeys loyihalash sikli: xatoni wireframe’da tuzatish koddagidan o‘nlab marta arzon</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">16.1-jadval. Nielsenning 10 ta evristikasi (qisqa)</div>
+  <table><thead><tr><th>№</th><th>Evristika</th><th>Klinika ilovasida savol</th></tr></thead><tbody>
+    <tr><td>1</td><td>Tizim holatining ko‘rinishi</td><td>«Yuborish»dan keyin nima bo‘layotganini bemor ko‘ryaptimi?</td></tr>
+    <tr><td>2</td><td>Tizim va real dunyo mosligi</td><td>«ID_SPEC» o‘rniga «Mutaxassislik» deyilganmi?</td></tr>
+    <tr><td>3</td><td>Foydalanuvchi nazorati va erkinligi</td><td>Yozilishni bekor qilish yoki orqaga qaytish mumkinmi?</td></tr>
+    <tr><td>4</td><td>Izchillik va standartlar</td><td>Bir narsa hamma joyda bir xil nomlanganmi («Qabul» yoki «Navbat»)?</td></tr>
+    <tr><td>5</td><td>Xatolarning oldini olish</td><td>O‘tgan sanani tanlash umuman mumkin emasmi?</td></tr>
+    <tr><td>6</td><td>Eslab qolish o‘rniga tanib olish</td><td>Shifokor ro‘yxatdan tanlanadimi yoki kodini eslash kerakmi?</td></tr>
+    <tr><td>7</td><td>Moslashuvchanlik va samaradorlik</td><td>Doimiy bemor uchun «oxirgi shifokorga qayta yozilish» bormi?</td></tr>
+    <tr><td>8</td><td>Estetik va minimalistik dizayn</td><td>Ekranda vazifaga keraksiz banner va matnlar yo‘qmi?</td></tr>
+    <tr><td>9</td><td>Xatolarni tanib olish va tuzatishga yordam</td><td>Xato xabari oddiy tilda va yechim bilanmi?</td></tr>
+    <tr><td>10</td><td>Yordam va hujjatlar</td><td>Qiyin joyda qisqa maslahat yoki «Savol-javob» bormi?</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Wireframe’da ranglar va logotip aniq bo‘lishi shart.","a":false,"e":"Wireframe — skelet: joylashuv va ustuvorlik. Ranglar keyingi bosqichda (mockup) qo‘shiladi, aks holda muhokama «rang yoqmadi»ga o‘tib ketadi."},
+   {"s":"Xato xabari «Xato 0x80041» Nielsenning 9-evristikasini buzadi.","a":true,"e":"Xabar oddiy tilda bo‘lishi, muammoni aniq aytishi va yechim taklif qilishi kerak."},
+   {"s":"Kulrang (#777777) matn oq fonda WCAG AA talabini qondiradi.","a":false,"e":"Kontrast taxminan 4,48:1 — 4,5:1 dan sal kam. Oddiy matn uchun AA dan o‘tmaydi, buni bugun o‘zingiz hisoblaysiz."},
+   {"s":"Usability-test uchun odatda 5 ta foydalanuvchi asosiy muammolarning katta qismini topishga yetadi.","a":true,"e":"Nielsen va Landauer kuzatuvi: kichik guruh bilan tez-tez iteratsiya qilish bitta katta testdan samaraliroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Interfeysni loyihalash" data-sub="16-amaliy">
+  <h2>Foydalanuvchi interfeysini loyihalash</h2>
+  <p class="lead-p">Amaliyot keysi — <b>klinikaga onlayn yozilish</b> mobil ekrani. Avval oqim, keyin wireframe, so‘ng audit va kirish imkoniyati, oxirida HTML prototip. Har bir bosqich loyiha hujjatining «Interfeys» bo‘limiga bitta sahifa beradi.</p>
+
+  <h3>Namunaviy topshiriq 1. Persona va foydalanuvchi oqimi</h3>
+  <p><b>Shart:</b> «Gulnora opa (58 yosh, Android, o‘rtacha savodxonlik) nevarasini pediatr qabuliga yozmoqchi.» Maqsad: yozilish <b>4 ta ekrandan oshmasin</b>.</p>
+  <ol class="steps">
+    <li><div class="st-title">Maqsadni fe’l bilan yozing</div><p>«Pediatrga eng yaqin bo‘sh vaqtga yozilish». Maqsad — <b>natija</b>, «ilovani ochish» emas.</p></li>
+    <li><div class="st-title">Hozirgi oqimni sanang (as-is)</div><p>Kirish → profil → bo‘limlar → shifokor kodi → sana (qo‘lda) → vaqt → tasdiqlash → SMS kod → natija: 9 qadam, 2 ta «eslab qolish» joyi.</p></li>
+    <li><div class="st-title">Keraksiz qadamlarni olib tashlang (to-be)</div><p>Telefon raqam bilan kirish saqlanadi; mutaxassislik → shifokor (ro‘yxat, rasm bilan) → bo‘sh vaqtlar (kalendarda faqat bo‘shlari) → tasdiqlash. Natija: <b>4 ekran</b>.</p></li>
+    <li><div class="st-title">Muqobil yo‘llarni belgilang</div><p>«Bo‘sh vaqt yo‘q» → «Navbatga yozilish, bo‘shasa SMS». «Internet uzildi» → kiritilgan ma’lumot saqlanib qoladi. Bular ham oqimning qismi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Wireframe va komponentlar ro‘yxati</h3>
+  <p>Wireframe — ekranning chizmasi. Har bir blok yonida <b>nima uchun</b> u yerda ekanini yozing: bu keyinroq dizayner va dasturchiga topshiriq bo‘ladi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 360" role="img" aria-label="Bo‘sh vaqtni tanlash ekranining wireframe’i">
+      <defs><pattern id="a16-g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="360" fill="#0B1B33"/><rect width="720" height="360" fill="url(#a16-g2)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11">
+        <rect x="40" y="16" width="220" height="330" rx="18" fill="none" stroke="#7DD3FC" stroke-width="1.8"/>
+        <rect x="56" y="34" width="188" height="28" rx="4" fill="none" stroke="#AFC6E2"/><text x="66" y="52" fill="#AFC6E2">← Pediatr: Yusupova L.</text>
+        <rect x="56" y="72" width="188" height="70" rx="4" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/><text x="150" y="100" fill="#AFC6E2" text-anchor="middle">Kalendar (hafta)</text><text x="150" y="118" fill="#AFC6E2" text-anchor="middle">bo‘sh kunlar ajratilgan</text>
+        <g fill="none" stroke="#FDE68A"><rect x="56" y="154" width="56" height="30" rx="4"/><rect x="122" y="154" width="56" height="30" rx="4"/><rect x="188" y="154" width="56" height="30" rx="4"/><rect x="56" y="192" width="56" height="30" rx="4"/><rect x="122" y="192" width="56" height="30" rx="4"/></g>
+        <text x="84" y="173" fill="#FDE68A" text-anchor="middle">09:00</text><text x="150" y="173" fill="#FDE68A" text-anchor="middle">09:30</text><text x="216" y="173" fill="#FDE68A" text-anchor="middle">10:30</text><text x="84" y="211" fill="#FDE68A" text-anchor="middle">11:00</text><text x="150" y="211" fill="#FDE68A" text-anchor="middle">14:00</text>
+        <rect x="56" y="236" width="188" height="40" rx="4" fill="none" stroke="#AFC6E2"/><text x="66" y="260" fill="#AFC6E2">Kim uchun: [Nevaram ▾]</text>
+        <rect x="56" y="292" width="188" height="40" rx="8" fill="#34D399" fill-opacity=".15" stroke="#34D399" stroke-width="1.6"/><text x="150" y="317" fill="#34D399" text-anchor="middle" font-weight="600">Davom etish</text>
+        <path d="M262 48H330M262 106H330M262 188H330M262 256H330M262 312H330" stroke="#EAF4FF" stroke-dasharray="3 3"/>
+        <text x="338" y="52" fill="#EAF4FF">Sarlavha + «orqaga»: kontekst va nazorat (3-evr.)</text>
+        <text x="338" y="110" fill="#EAF4FF">Faqat bo‘sh kunlar faol: xatoning oldini olish (5)</text>
+        <text x="338" y="184" fill="#EAF4FF">Vaqt «chip»lari ≥ 44 px: Fitts qonuni, barmoq uchun</text>
+        <text x="338" y="200" fill="#EAF4FF">Band vaqtlar umuman ko‘rsatilmaydi (8)</text>
+        <text x="338" y="260" fill="#EAF4FF">Oldindan to‘ldirilgan tanlov: tanib olish (6)</text>
+        <text x="338" y="316" fill="#EAF4FF">Asosiy amal pastda, bosh barmoq zonasida, bitta</text>
+      </g>
+    </svg>
+    <figcaption><b>16.2-rasm.</b> «Vaqtni tanlash» ekrani wireframe’i: har bir qaror evristika yoki qonun bilan asoslangan</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">16.2-jadval. Ekran spetsifikatsiyasi (komponentlar va holatlar)</div>
+  <table><thead><tr><th>Komponent</th><th>Ma’lumot manbai</th><th>Holatlar</th><th>Xato / bo‘sh holat matni</th></tr></thead><tbody>
+    <tr><td>Kalendar</td><td><code>GET /shifokor/{id}/bosh-kunlar</code></td><td>yuklanmoqda, faol, bo‘sh kun yo‘q</td><td>«Bu haftada bo‘sh kun yo‘q. Keyingi haftani ko‘ring yoki navbatga yoziling»</td></tr>
+    <tr><td>Vaqt chiplari</td><td><code>GET /bosh-vaqtlar?sana=…</code></td><td>tanlanmagan, tanlangan, endi band</td><td>«Afsuski, 09:30 hozirgina band qilindi. Boshqa vaqtni tanlang»</td></tr>
+    <tr><td>«Kim uchun»</td><td>profildagi oila a’zolari</td><td>o‘zim, oila a’zosi, yangi qo‘shish</td><td>—</td></tr>
+    <tr><td>«Davom etish»</td><td>—</td><td>nofaol (vaqt tanlanmagan), faol, yuborilmoqda</td><td>«Internet aloqasi yo‘q. Tanlovingiz saqlandi, qayta urinib ko‘ring»</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>Spetsifikatsiyadagi «ma’lumot manbai» ustuni interfeysni <b>arxitektura</b> (17-amaliyot) va <b>API</b> (18-amaliyot) bilan bog‘laydi. Har bir ekran holati — bu test-keys (20-amaliyot): «yuklanmoqda», «bo‘sh», «xato» holatlarini loyihada yozmagan jamoa ularni ishlab chiqarishda birinchi marta ko‘radi.</p></div>
+
+  <h3>Laboratoriya: evristik audit</h3>
+  <p>Quyida klinika ilovasining <b>eski versiyasi</b>. Unda 8 ta muammo (A–H) belgilangan. Har bir muammo qaysi Nielsen evristikasini buzishini tanlang va «Tekshirish»ni bosing. Muammoli blokni bosganda u jadvalda ajratiladi.</p>
+  <div class="card" id="a16-aud">
+    <style>
+      #a16-aud .a16-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+      @media (max-width:760px){#a16-aud .a16-wrap{grid-template-columns:1fr}}
+      #a16-aud .a16-ph{border:2px solid var(--line-2);border-radius:22px;padding:14px 12px;background:#F4F6F8;color:#222;font:400 12px/1.35 system-ui,sans-serif}
+      #a16-aud .a16-r{position:relative;margin:6px 0;padding:7px 8px;border:1px dashed #9AA5B1;border-radius:6px;cursor:pointer}
+      #a16-aud .a16-r.on{outline:3px solid #F59E0B}
+      #a16-aud .a16-r b.tg{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#E11D48;color:#fff;font:700 11px/20px system-ui;text-align:center}
+      #a16-aud .a16-ad{background:#FDE68A;color:#7C2D12;font-weight:700;text-align:center;padding:4px;margin:2px 0;border-radius:4px}
+      #a16-aud .a16-btn{display:inline-block;padding:3px 10px;border-radius:4px;background:#16A34A;color:#fff;margin-right:4px}
+      #a16-aud .a16-btn2{display:inline-block;padding:3px 10px;border-radius:4px;background:#2563EB;color:#fff}
+      #a16-aud .a16-tb{display:grid;gap:6px}
+      #a16-aud .a16-row{display:grid;grid-template-columns:28px 1fr 1fr;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);font-size:.86rem}
+      #a16-aud .a16-row.on{border-color:var(--accent-2)}
+      #a16-aud .a16-row.ok{border-color:var(--ok)}
+      #a16-aud .a16-row.bad{border-color:var(--bad)}
+      #a16-aud .a16-row b{font-family:var(--f-mono);color:var(--accent)}
+      #a16-aud select{width:100%;padding:4px;border-radius:8px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font-size:.82rem}
+      #a16-aud .a16-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a16-aud .a16-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Evristik audit trenajori</h4>
+    <div class="a16-wrap">
+      <div class="a16-ph">
+        <div class="a16-r" data-i="0"><b class="tg">A</b><b>Модуль записи v2.3</b><br>ID_SPEC: <u>4</u> &nbsp; SLOT_TYPE: PRIMARY</div>
+        <div class="a16-r" data-i="6"><b class="tg">G</b><div class="a16-ad">CHEGIRMA! Massaj -20%</div><div class="a16-ad">Ilovamizni baholang!</div><div class="a16-ad">Yangi filial ochildi</div><small>Foydalanish shartlari: 1.1. Mazkur ommaviy oferta... (yana 40 qator)</small></div>
+        <div class="a16-r" data-i="4"><b class="tg">E</b>Shifokor kodi: <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u><br><small>(kodni registraturadan so‘rang)</small></div>
+        <div class="a16-r" data-i="2"><b class="tg">C</b>Sana (DD.MM.YYYY): <u>01.01.2020</u><br><small>istalgan sana qabul qilinadi</small></div>
+        <div class="a16-r" data-i="7"><b class="tg">H</b>Menyu: «Navbatlarim» | «Qabullar» | «Yozilishlar» — uchalasi bir xil ro‘yxatni ochadi</div>
+        <div class="a16-r" data-i="1"><b class="tg">B</b><span class="a16-btn">Yuborish</span><br><small>bosilgandan keyin 10 soniya hech narsa o‘zgarmaydi</small></div>
+        <div class="a16-r" data-i="3"><b class="tg">D</b><span style="color:#B91C1C">Xato 0x80041. So‘rov bajarilmadi.</span></div>
+        <div class="a16-r" data-i="5"><b class="tg">F</b>Tasdiqlangan qabul: 14.03, 09:30 <span class="a16-btn2">OK</span><br><small>bekor qilish yoki vaqtni o‘zgartirish tugmasi yo‘q</small></div>
+      </div>
+      <div class="a16-tb"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a16-chk" type="button">Tekshirish</button><button class="btn sm a16-rst" type="button">↻ Qaytadan</button><span class="a16-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a16-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-aud'); if(!w) return;
+    var H=['— tanlang —','1. Tizim holatining ko‘rinishi','2. Tizim va real dunyo mosligi','3. Foydalanuvchi nazorati va erkinligi','4. Izchillik va standartlar','5. Xatolarning oldini olish','6. Eslab qolish o‘rniga tanib olish','7. Moslashuvchanlik va samaradorlik','8. Estetik va minimalistik dizayn','9. Xatolarni tanib olish va tuzatishga yordam','10. Yordam va hujjatlar'];
+    var D=[
+      ['A','Sarlavha va maydonlarda texnik jargon',2,'Foydalanuvchi tilida emas: «ID_SPEC» o‘rniga «Mutaxassislik: Pediatr».'],
+      ['B','Yuborishdan keyin hech qanday javob yo‘q',1,'Jarayon ko‘rsatkichi (spinner, «Yuborilmoqda…») bo‘lmasa, bemor tugmani qayta-qayta bosadi va ikki marta yoziladi.'],
+      ['C','Sana qo‘lda, o‘tgan sana ham qabul qilinadi',5,'Kalendar faqat bo‘sh kelajak kunlarni ko‘rsatsa, xato umuman sodir bo‘lmaydi.'],
+      ['D','Xato kodi tushunarsiz',9,'«Tanlangan vaqt band bo‘lib qoldi. Boshqa vaqtni tanlang» kabi oddiy til va yechim kerak.'],
+      ['E','Shifokor kodini eslash kerak',6,'Ro‘yxatdan (ism, rasm, mutaxassislik bilan) tanlash — tanib olish xotiradan osonroq.'],
+      ['F','Qabulni bekor qilib yoki o‘zgartirib bo‘lmaydi',3,'«Bekor qilish» va «Vaqtni o‘zgartirish» — foydalanuvchiga nazoratni qaytaradi va kelmaganlar sonini kamaytiradi.'],
+      ['G','Reklama va uzun oferta matni vazifani to‘sadi',8,'Ekranda faqat vazifaga kerakli narsa qolsin; oferta — havola orqali.'],
+      ['H','Bir narsa uch xil nomlangan',4,'Butun ilovada bitta atama: «Qabullarim».']
+    ];
+    var ans=[], tb=w.querySelector('.a16-tb'), fb=w.querySelector('.a16-fb'), sc=w.querySelector('.a16-sc');
+    function sel(i){ w.querySelectorAll('.a16-r').forEach(function(r){ r.classList.toggle('on', +r.dataset.i===i); }); w.querySelectorAll('.a16-row').forEach(function(r,k){ r.classList.toggle('on', k===i); }); }
+    function render(){
+      tb.innerHTML='';
+      D.forEach(function(d,i){
+        var r=document.createElement('div'); r.className='a16-row';
+        var s=document.createElement('select'); s.setAttribute('aria-label','Evristika '+d[0]);
+        H.forEach(function(h,k){ var o=document.createElement('option'); o.value=k; o.textContent=h; if((ans[i]||0)===k) o.selected=true; s.appendChild(o); });
+        s.onchange=function(){ ans[i]=+s.value; }; s.onfocus=function(){ sel(i); };
+        var b=document.createElement('b'); b.textContent=d[0]; var p=document.createElement('span'); p.textContent=d[1];
+        r.appendChild(b); r.appendChild(p); r.appendChild(s); tb.appendChild(r);
+      });
+    }
+    w.querySelectorAll('.a16-r').forEach(function(r){ r.onclick=function(){ var i=+r.dataset.i; sel(i); tb.querySelectorAll('select')[i].focus(); }; });
+    w.querySelector('.a16-chk').onclick=function(){
+      var ok=0, m=[], rows=tb.querySelectorAll('.a16-row');
+      D.forEach(function(d,i){ var g=(ans[i]||0)===d[2]; rows[i].classList.remove('ok','bad'); rows[i].classList.add(g?'ok':'bad'); if(g) ok++; else m.push('✗ '+d[0]+': to‘g‘risi — '+H[d[2]]+'. '+d[3]); });
+      sc.textContent=ok+' / '+D.length;
+      fb.innerHTML= ok===D.length ? ':ik-kubok: Auditor darajasi! Endi har bir muammo uchun «og‘irlik» (0–4 shkala) qo‘yib, tuzatish navbatini tuzing — bu loyiha hujjatiga kiradi.' : m.join('<br>');
+    };
+    w.querySelector('.a16-rst').onclick=function(){ ans=[]; fb.textContent=''; sc.textContent=''; sel(-1); render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Laboratoriya: kontrast o‘lchagich (WCAG)</h3>
+  <p>Matn va fon rangini tanlang. Kontrast nisbati WCAG formulasi bo‘yicha hisoblanadi: <code>(L1 + 0,05) / (L2 + 0,05)</code>, bu yerda L — rangning nisbiy yorqinligi. Oddiy matn uchun AA — kamida <b>4,5:1</b>, AAA — <b>7:1</b>; yirik matn (18 pt yoki 14 pt qalin) uchun AA — <b>3:1</b>.</p>
+  <div class="card" id="a16-kon">
+    <style>
+      #a16-kon .a16-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.9rem}
+      #a16-kon input[type=color]{width:46px;height:32px;border:none;background:none;cursor:pointer}
+      #a16-kon .a16-pr{margin-top:10px;padding:18px;border-radius:12px;border:1px solid var(--line-2)}
+      #a16-kon .a16-pr p{margin:0 0 6px}
+      #a16-kon .a16-big{font-size:1.4rem;font-weight:700}
+      #a16-kon .a16-res{margin-top:10px;font:600 1rem var(--f-mono)}
+      #a16-kon .a16-bd{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:999px;font:600 .8rem var(--f-mono);border:1px solid}
+      #a16-kon .a16-bd.y{color:var(--ok);border-color:var(--ok)}
+      #a16-kon .a16-bd.n{color:var(--bad);border-color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-koz: Kontrast o‘lchagich</h4>
+    <div class="a16-in">
+      <label>Matn <input type="color" class="a16-fg" value="#777777"></label>
+      <label>Fon <input type="color" class="a16-bg" value="#ffffff"></label>
+      <button class="btn sm a16-p" type="button" data-f="#7DD3FC" data-b="#0B1B33">Blueprint: cyan</button>
+      <button class="btn sm a16-p" type="button" data-f="#FDE68A" data-b="#FFFFFF">Sariq oq fonda</button>
+      <button class="btn sm a16-p" type="button" data-f="#767676" data-b="#FFFFFF">#767676</button>
+    </div>
+    <div class="a16-pr"><p class="a16-big">Qabulga yozilish</p><p>Pediatr: Yusupova Lola. Bo‘sh vaqt: 14-mart, 09:30.</p></div>
+    <div class="a16-res"></div>
+    <div class="a16-bds"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-kon'); if(!w) return;
+    var fg=w.querySelector('.a16-fg'), bg=w.querySelector('.a16-bg');
+    function L(h){ h=h.replace('#',''); var c=[0,2,4].map(function(i){ var v=parseInt(h.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+    function upd(){
+      var a=L(fg.value), b=L(bg.value), k=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+      var pr=w.querySelector('.a16-pr'); pr.style.color=fg.value; pr.style.background=bg.value;
+      w.querySelector('.a16-res').textContent='Kontrast: '+k.toFixed(2)+':1';
+      var t=[['AA oddiy matn (4,5)',k>=4.5],['AAA oddiy matn (7)',k>=7],['AA yirik matn (3)',k>=3]];
+      w.querySelector('.a16-bds').innerHTML=t.map(function(x){ return '<span class="a16-bd '+(x[1]?'y':'n')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'; }).join('');
+    }
+    fg.oninput=upd; bg.oninput=upd;
+    w.querySelectorAll('.a16-p').forEach(function(b){ b.onclick=function(){ fg.value=b.dataset.f.toLowerCase(); bg.value=b.dataset.b.toLowerCase(); upd(); }; });
+    upd();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Forma: label, xato va klaviatura</h3>
+  <ol class="steps">
+    <li><div class="st-title">Har bir maydonga ko‘rinadigan label</div><p><code>&lt;label for="tel"&gt;</code> — placeholder label emas: u yozishni boshlaganda yo‘qoladi va ekran o‘quvchi (screen reader) uni ishonchli o‘qimaydi.</p></li>
+    <li><div class="st-title">To‘g‘ri kiritish turi</div><p><code>type="tel"</code> — mobil telefonda raqamli klaviatura; <code>type="date"</code> — tizim kalendari; <code>autocomplete="tel"</code> — avtomatik to‘ldirish.</p></li>
+    <li><div class="st-title">Xatoni maydon yonida, oddiy tilda</div><p>«Telefon raqami 9 ta raqamdan iborat bo‘lishi kerak, masalan 90 123 45 67». Xato xabari <code>aria-live="polite"</code> hududida bo‘lsa, ekran o‘quvchi uni o‘qib beradi.</p></li>
+    <li><div class="st-title">Bitta asosiy tugma</div><p>Asosiy amal ajralib turadi va aniq fe’l bilan nomlanadi: «Yozilish», «OK» emas. Ikkilamchi amal («Bekor qilish») — kamroq ko‘zga tashlanadigan uslubda.</p></li>
+  </ol>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Foydalanuvchi nima qiladi?"><script type="application/json">
+  [{"t":"Javobsiz tugma","task":"<p>«To‘lash» bosilgandan keyin server 6 soniya javob beradi, ekranda hech narsa o‘zgarmaydi.</p>","predict":{"q":"Foydalanuvchilarning ko‘pi nima qiladi?","o":["Tugmani yana bosadi","Sabr bilan kutadi","Ilovani o‘chirib qayta yuklaydi va hech qachon qaytmaydi","Qo‘llab-quvvatlash xizmatiga yozadi"],"a":0},"result":"Ko‘pchilik <b>qayta bosadi</b> — ikki marta to‘lov xavfi.","why":"1-evristika buzilgan: tizim holati ko‘rinmayapti. Foydalanuvchi «bosilmadi» deb o‘ylaydi.","more":"Yechim interfeysda (tugmani nofaol qilish, «To‘lanmoqda…») va serverda (idempotentlik kaliti — 18-amaliyot)."},
+   {"t":"Placeholder label o‘rnida","task":"<p>Formada label yo‘q, faqat placeholder: «Familiya», «Ism», «Telefon». Foydalanuvchi uchinchi maydonga yozishni boshladi, so‘ng chalg‘idi.</p>","predict":{"q":"Qaytib kelganda nima muammo bo‘ladi?","o":["Qaysi maydonga nima yozganini eslay olmaydi","Hech qanday muammo yo‘q","Forma o‘zi tozalanadi","Brauzer xato beradi"],"a":0},"result":"Placeholder yozuv paytida yo‘qoladi — kontekst ham yo‘qoladi.","why":"6-evristika (tanib olish) va kirish imkoniyati buziladi: ekran o‘quvchi uchun ham label kerak.","more":"Doim ko‘rinadigan <code>&lt;label&gt;</code> ishlating; placeholder faqat format namunasi uchun: «90 123 45 67»."},
+   {"t":"Kichik tugma burchakda","task":"<p>«Yozilish» tugmasi 24×24 px, ekranning yuqori chap burchagida. Ilovadan asosan bir qo‘lda, bosh barmoq bilan foydalaniladi.</p>","predict":{"q":"Fitts qonuni bo‘yicha nima bo‘ladi?","o":["Bosish vaqti va xatolar ko‘payadi","Hech narsa — o‘lcham ahamiyatsiz","Tugma tezroq bosiladi","Faqat dizayn chiroyliroq bo‘ladi"],"a":0},"result":"Vaqt va noto‘g‘ri bosishlar ortadi.","why":"Masofa (D) katta, nishon kengligi (W) kichik — <code>log₂(D/W + 1)</code> o‘sadi.","more":"Mobil ko‘rsatmalar sensorli nishon uchun taxminan 44–48 px ni tavsiya qiladi; asosiy amal — pastki qismda."},
+   {"t":"Rang yagona belgi","task":"<p>Vaqt chiplarida band vaqtlar qizil, bo‘shlari yashil — boshqa hech qanday farq yo‘q.</p>","predict":{"q":"Kim uchun bu interfeys ishlamaydi?","o":["Rang ajratishda qiynaladigan (daltonik) foydalanuvchilar uchun","Hamma uchun yaxshi ishlaydi","Faqat planshetda","Faqat tungi rejimda"],"a":0},"result":"Rangni yaxshi ajratmaydigan foydalanuvchilar uchun.","why":"WCAG: rang ma’lumotni yetkazishning <b>yagona</b> usuli bo‘lmasligi kerak.","more":"Band vaqtni chizib qo‘ying, nofaol qiling yoki umuman ko‘rsatmang — shakl va matn bilan ham farqlang."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Sikl: persona → oqim → wireframe → prototip → test → yana wireframe.</li>
+    <li>Har bir blokning «nega shu yerda» degan asosi bo‘lsin: evristika, qonun yoki talab.</li>
+    <li>Nielsenning 10 evristikasi — tez audit uchun tayyor nazorat ro‘yxati.</li>
+    <li>Kontrast: oddiy matn ≥ 4,5:1 (AA); rang yagona belgi bo‘lmasin.</li>
+    <li>Ekran holatlari (yuklanmoqda, bo‘sh, xato) ham loyihalanadi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Shifokor kodini eslash o‘rniga rasmli ro‘yxat — yoshi kattalar uchun onlayn yozilishni haqiqatan ishlaydigan qiladi.</div>
+    <div><span class="e">:ik-talaba:</span><b>HEMIS</b>Talaba uchun eng ko‘p ishlatiladigan ekranlar — baholar va jadval: ular birinchi ekranda, bir bosishda bo‘lishi kerak.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>O‘rindiq sxemasi — eslab qolish emas, tanib olish: bo‘sh joylar ko‘rinib turadi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–7-topshiriqlar avtomatik tekshiriladi; veb topshiriqlarda «Tekshirish» prototipingizni talablar ro‘yxati bo‘yicha sinaydi.</p>
+
+  <div class="w-match" data-title="1. Muammo va evristika"><script type="application/json">
+  [["Fayl yuklanayotganda foiz ko‘rsatkichi yo‘q","Tizim holatining ko‘rinishi"],
+   ["«Bekor qilish» faqat 3 ta ekran orqaga qaytgandan keyin","Foydalanuvchi nazorati va erkinligi"],
+   ["Bir ekranda «Saqlash», boshqasida «Yozish», uchinchisida «Qabul qilish» — bir amal","Izchillik va standartlar"],
+   ["Avtobus sxemasida band o‘rindiqni ham tanlash mumkin, xato keyin chiqadi","Xatolarning oldini olish"],
+   ["Mahsulot artikulini qo‘lda kiritish kerak","Eslab qolish o‘rniga tanib olish"],
+   ["Tajribali kassir uchun klaviatura tezkor tugmalari yo‘q","Moslashuvchanlik va samaradorlik"],
+   ["«Invalid input» — qaysi maydonda ekani aytilmagan","Xatolarni tanib olish va tuzatishga yordam"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Avtobus chiptasi: optimal foydalanuvchi oqimi"><script type="application/json">
+  ["Qayerdan — qayerga va sanani tanlash (oxirgi qidiruv avtomatik taklif qilinadi)",
+   "Reyslar ro‘yxati: vaqt, narx, bo‘sh o‘rinlar soni",
+   "Avtobus sxemasida bo‘sh o‘rindiqni tanlash",
+   "Yo‘lovchi ma’lumotlari (profildan oldindan to‘ldirilgan)",
+   "To‘lov usulini tanlash va to‘lash",
+   "QR-kodli elektron chipta va «Kalendarga qo‘shish»"]
+  </script></div>
+
+  <div class="w-py" data-title="3. WCAG kontrast kalkulyatori" data-desc="Ikki rang (#RRGGBB) kiritiladi: matn va fon. Kontrastni «Kontrast: 4.54:1» ko‘rinishida (2 xona) chiqaring, keyingi qatorda daraja: ≥ 7 — «AAA», ≥ 4.5 — «AA», ≥ 3 — «Faqat yirik matn», aks holda — «Yaroqsiz». Kanal: c = v/12.92 (v ≤ 0.03928 bo‘lsa), aks holda ((v + 0.055)/1.055)^2.4; L = 0.2126R + 0.7152G + 0.0722B." data-stdin="#767676\n#FFFFFF">
+  <script type="text/plain" class="kod">
+def yorqinlik(h):
+    h = h.strip().lstrip("#")
+    # R, G, B ni 0..1 oralig‘iga o‘tkazing va formulani qo‘llang
+    return 0
+
+a = yorqinlik(input())
+b = yorqinlik(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"#767676\n#FFFFFF","out":"Kontrast: 4.54:1\nAA","nom":"AA chegarasi"},{"in":"#777777\n#FFFFFF","out":"Kontrast: 4.48:1\nFaqat yirik matn","nom":"AA dan sal kam"},{"in":"#FFFFFF\n#0B1B33","out":"Kontrast: 17.23:1\nAAA","nom":"blueprint foni"},{"in":"#FDE68A\n#FFFFFF","out":"Kontrast: 1.25:1\nYaroqsiz"},{"in":"#595959\n#ffffff","out":"Kontrast: 7.00:1\nAAA","nom":"aynan 7"}]</script>
+  <script type="text/plain" class="yechim">
+def yorqinlik(h):
+    h = h.strip().lstrip("#")
+    r, g, b = (int(h[i:i+2], 16) / 255 for i in (0, 2, 4))
+    def kanal(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * kanal(r) + 0.7152 * kanal(g) + 0.0722 * kanal(b)
+
+a = yorqinlik(input())
+b = yorqinlik(input())
+k = (max(a, b) + 0.05) / (min(a, b) + 0.05)
+print(f"Kontrast: {k:.2f}:1")
+if k >= 7:
+    print("AAA")
+elif k >= 4.5:
+    print("AA")
+elif k >= 3:
+    print("Faqat yirik matn")
+else:
+    print("Yaroqsiz")
+  </script></div>
+
+  <div class="w-py" data-title="4. Fitts qonuni: tugmaga yetish vaqti" data-desc="To‘rt son kiritiladi: a (ms), b (ms), D — nishongacha masofa (px), W — nishon kengligi (px). T = a + b·log₂(D/W + 1) ni hisoblab, butun ms gacha yaxlitlab (round) chiqaring." data-stdin="50\n150\n300\n44">
+  <script type="text/plain" class="kod">
+import math
+a = float(input())
+b = float(input())
+d = float(input())
+w = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"50\n150\n300\n44","out":"495","nom":"44 px tugma"},{"in":"50\n150\n300\n20","out":"650","nom":"20 px tugma — sekinroq"},{"in":"0\n100\n7\n1","out":"300"},{"in":"100\n120\n800\n60","out":"561"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+a = float(input())
+b = float(input())
+d = float(input())
+w = float(input())
+t = a + b * math.log2(d / w + 1)
+print(round(t))
+  </script></div>
+
+  <div class="w-web" data-title="5. Klinika: kirish imkoniyati bor forma" data-height="300">
+  <script type="text/plain" class="html">
+<h2>Qabulga yozilish</h2>
+<form>
+  <input placeholder="F.I.Sh.">
+  <input placeholder="Telefon">
+  <select>
+    <option>Terapevt</option>
+    <option>Pediatr</option>
+  </select>
+  <div>OK</div>
+</form>
+  </script>
+  <script type="text/plain" class="css">
+form{display:grid;gap:10px;max-width:320px}
+input,select{padding:8px;font-size:16px}
+  </script>
+  <script type="application/json" class="talablar">[
+   {"js":"var i=document.querySelectorAll('input,select'); return i.length>=3 && [].every.call(i,function(x){return x.id && document.querySelector('label[for=\"'+x.id+'\"]');});","nom":"Har bir maydon (input, select) uchun label for=… bor"},
+   {"sel":"input[type=tel]","nom":"Telefon maydoni type=\"tel\""},
+   {"sel":"input[autocomplete=tel]","nom":"Telefon maydonida autocomplete=\"tel\""},
+   {"sel":"input[required]","min":2,"nom":"Ism va telefon majburiy (required)"},
+   {"js":"var b=document.querySelector('form button[type=submit]'); return !!b && b.textContent.trim().length>2 && !/^ok$/i.test(b.textContent.trim());","nom":"Asosiy amal — type=\"submit\" tugma, aniq fe’l bilan (OK emas)"},
+   {"sel":"[aria-live]","nom":"Xato xabarlari uchun aria-live hudud"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+<h2>Qabulga yozilish</h2>
+<form>
+  <label for="fio">F.I.Sh.</label>
+  <input id="fio" required autocomplete="name">
+  <label for="tel">Telefon raqami</label>
+  <input id="tel" type="tel" required autocomplete="tel" placeholder="90 123 45 67">
+  <label for="mut">Mutaxassislik</label>
+  <select id="mut">
+    <option>Terapevt</option>
+    <option>Pediatr</option>
+  </select>
+  <p id="xato" aria-live="polite"></p>
+  <button type="submit">Yozilish</button>
+</form>
+<style>
+form{display:grid;gap:10px;max-width:320px}
+input,select{padding:8px;font-size:16px}
+</style>
+  </script></div>
+
+  <div class="w-web" data-title="6. Mobil pastki navigatsiya" data-height="220">
+  <script type="text/plain" class="html">
+<nav class="pastki">
+  <a href="#">[uy]</a>
+  <a href="#">[kal]</a>
+  <a href="#">[qo‘ng‘]</a>
+</nav>
+  </script>
+  <script type="text/plain" class="css">
+.pastki{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0B1B33}
+.pastki a{color:#AFC6E2;font-size:10px;padding:4px}
+  </script>
+  <script type="application/json" class="talablar">[
+   {"sel":"nav[aria-label]","nom":"nav elementida aria-label (masalan, «Asosiy menyu»)"},
+   {"sel":"nav a","min":4,"nom":"Kamida 4 ta bo‘lim: Asosiy, Qabullarim, Shifokorlar, Profil"},
+   {"js":"var a=document.querySelectorAll('nav a'); return a.length>=4 && [].every.call(a,function(x){return /[a-zA-Zа-яё‘’]{3,}/.test(x.textContent.replace(/\\[.*?\\]/g,''));});","nom":"Har bir bo‘limda matnli nom (faqat belgi emas)"},
+   {"sel":"nav a[aria-current=page]","nom":"Joriy bo‘lim aria-current=\"page\" bilan belgilangan"},
+   {"js":"var a=document.querySelectorAll('nav a'); return a.length>0 && [].every.call(a,function(x){var r=x.getBoundingClientRect(); return r.height>=44;});","nom":"Har bir bo‘lim balandligi kamida 44 px (Fitts)"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+<nav class="pastki" aria-label="Asosiy menyu">
+  <a href="#" aria-current="page">Asosiy</a>
+  <a href="#">Qabullarim</a>
+  <a href="#">Shifokorlar</a>
+  <a href="#">Profil</a>
+</nav>
+<style>
+.pastki{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0B1B33}
+.pastki a{flex:1;color:#AFC6E2;font-size:13px;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pastki a[aria-current=page]{color:#FDE68A;font-weight:700}
+</style>
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Qaysi interfeys yechimi to‘g‘ri?"><script type="application/json">
+  [{"q":"Klinika: bemor 30 ta shifokordan birini tanlashi kerak. Eng yaxshi element?","o":["Mutaxassislik bo‘yicha guruhlangan, qidiruvli ro‘yxat (rasm va ism bilan)","Shifokor kodini kiritish maydoni","30 ta radio-tugma bir ustunda","Erkin matn maydoni"],"a":0,"e":"Tanib olish + qidiruv; guruhlash tanlov vaqtini qisqartiradi (Hick qonuni)."},
+   {"q":"Avtovokzal: tug‘ilgan sanani kiritish uchun mobilda eng qulay usul?","o":["Kun, oy, yil uchun raqamli maydonlar yoki type=\"date\"","Uzun aylantiriladigan kalendar 1940-yildan","Erkin matn, format ko‘rsatilmagan","Uchta ochiladigan ro‘yxat, har biri 100 ta qiymat"],"a":0,"e":"Raqamli klaviatura + aniq format; kalendar tug‘ilgan sana uchun noqulay."},
+   {"q":"HEMIS: o‘qituvchi 30 talabaga baho qo‘yadi. Qaysi yechim samaraliroq?","o":["Jadval ko‘rinishi, Tab bilan keyingi katakka o‘tish, avtomatik saqlash","Har bir talaba uchun alohida sahifa va «Saqlash»","Har bahodan keyin tasdiqlash oynasi","Baholarni Excel’da yozib, keyin yuklash majburiy"],"a":0,"e":"Tajribali foydalanuvchi uchun moslashuvchanlik va samaradorlik (7-evristika)."},
+   {"q":"Uzum: «Buyurtmani bekor qilish» xavfli amal. Qanday loyihalanadi?","o":["Sababni so‘rab tasdiqlash va oqibatini aytish («Pul 1–3 kunda qaytadi»)","Hech qanday tasdiqlashsiz bir bosishda","Faqat qo‘llab-quvvatlash xizmati orqali","Tugmani yashirish"],"a":0,"e":"Xatolarning oldini olish + tizim holati: oqibat oldindan ko‘rinadi."},
+   {"q":"Ekranda ma’lumot yuklanmoqda. Qaysi holat eng yaxshi?","o":["Kontent shaklidagi «skelet» bloklar (skeleton) va matn yuklanayotgani haqida","Bo‘sh oq ekran","Faqat «Iltimos, kuting» oynasi barcha narsani to‘sib","Hech narsa ko‘rsatmaslik"],"a":0,"e":"Skeleton holati tizim ishlayotganini ko‘rsatadi va sahifa «sakrashini» kamaytiradi."}]
+  </script></div>
+
+  <h3>8. Loyiha artefakti: interfeys bo‘limi</h3>
+  <p>O‘z loyihangiz (yoki variant) uchun interfeys hujjatini tayyorlang. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">1–2 ta persona (maqsad, qurilma, cheklovlar)</li>
+    <li data-pts="2">Asosiy vazifa uchun user flow: as-is va to-be, qadamlar soni bilan</li>
+    <li data-pts="2">Kamida 4 ta ekran wireframe’i (draw.io, Figma yoki qog‘oz), har bir blok asoslangan</li>
+    <li data-pts="1">Ekran spetsifikatsiyasi: komponent, ma’lumot manbai, holatlar, xato matnlari (16.2-jadval)</li>
+    <li data-pts="1">Mavjud o‘xshash tizimning evristik auditi: kamida 5 ta muammo, og‘irligi bilan</li>
+    <li data-pts="1">Ranglar palitrasi kontrast bo‘yicha tekshirilgan (AA)</li>
+    <li data-pts="2">Bitta asosiy ekranning HTML prototipi (forma, label, xato xabari)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Interfeysni ma’lumotlar bazasi jadvallaridan «ko‘chirish»</td><td>ekran = jadval: foydalanuvchi vazifasi emas, ustunlar ko‘rinadi</td><td>ekranni vazifadan loyihalang, keyin ma’lumot manbaini bog‘lang</td></tr>
+    <tr><td>Faqat «baxtli yo‘l» chizilgan</td><td>xato, bo‘sh va yuklanish holatlari dasturchining improvizatsiyasi</td><td>har ekran uchun holatlar jadvali</td></tr>
+    <tr><td>Placeholder label o‘rnida</td><td>kontekst yo‘qoladi, ekran o‘quvchi uchun maydon nomsiz</td><td>ko‘rinadigan <code>&lt;label for&gt;</code></td></tr>
+    <tr><td>Rang — yagona belgi</td><td>daltonik foydalanuvchi uchun ma’lumot yo‘qoladi</td><td>rang + matn/shakl</td></tr>
+    <tr><td>«OK», «Yuborish», «Ha» kabi noaniq tugmalar</td><td>foydalanuvchi nima bo‘lishini bilmaydi</td><td>fe’l + obyekt: «Qabulga yozilish», «Chiptani qaytarish»</td></tr>
+    <tr><td>Kichik sensorli nishonlar</td><td>noto‘g‘ri bosish, ayniqsa yoshi kattalarda</td><td>≈ 44–48 px nishon, orasida bo‘sh joy</td></tr>
+  </tbody></table></div>
+  <div class="w-web" data-title="Bug hunt: avtovokzal qidiruv formasi" data-height="240">
+  <script type="text/plain" class="html">
+<form class="qidir">
+  <input placeholder="Qayerdan">
+  <input placeholder="Qayerga">
+  <input placeholder="Sana DD.MM.YYYY">
+  <span class="btn">OK</span>
+</form>
+  </script>
+  <script type="text/plain" class="css">
+.qidir{display:grid;gap:8px;max-width:300px}
+input{padding:8px}
+.btn{background:#FDE68A;color:#FFFFFF;padding:2px 6px;font-size:11px}
+  </script>
+  <script type="application/json" class="talablar">[
+   {"js":"var i=document.querySelectorAll('input'); return i.length>=3 && [].every.call(i,function(x){return x.id && document.querySelector('label[for=\"'+x.id+'\"]');});","nom":"Uchala maydonda label bor"},
+   {"sel":"input[type=date]","nom":"Sana — type=\"date\" (qo‘lda format yozdirmaslik)"},
+   {"js":"var b=document.querySelector('form button'); return !!b && /qidir|reys/i.test(b.textContent);","nom":"Haqiqiy button, matni «Reyslarni qidirish» kabi aniq"},
+   {"js":"var b=document.querySelector('form button'); if(!b) return false; function L(c){var m=c.match(/\\d+/g).map(Number).slice(0,3).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}); return 0.2126*m[0]+0.7152*m[1]+0.0722*m[2];} var s=getComputedStyle(b); var a=L(s.color), c=L(s.backgroundColor); return (Math.max(a,c)+0.05)/(Math.min(a,c)+0.05)>=4.5;","nom":"Tugma matni va foni kontrasti ≥ 4,5:1"},
+   {"js":"var b=document.querySelector('form button'); return !!b && b.getBoundingClientRect().height>=44;","nom":"Tugma balandligi ≥ 44 px"}
+  ]</script>
+  <script type="text/plain" class="yechim">
+<form class="qidir">
+  <label for="dan">Qayerdan</label>
+  <input id="dan" list="shahar">
+  <label for="ga">Qayerga</label>
+  <input id="ga" list="shahar">
+  <label for="sana">Sana</label>
+  <input id="sana" type="date">
+  <button type="submit">Reyslarni qidirish</button>
+</form>
+<style>
+.qidir{display:grid;gap:8px;max-width:300px}
+input{padding:8px}
+button{background:#0B1B33;color:#FDE68A;min-height:48px;font-size:16px;border:none;border-radius:8px}
+</style>
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Vaqtni tanlash» ekranining ishlaydigan prototipi</h3>
+    <p>16.2-rasmdagi wireframe asosida HTML/CSS/JS prototip yarating. Talablar: <span class="xp">+70 XP</span></p>
+    <ul>
+      <li>vaqt chiplari — <code>fieldset</code> ichidagi <code>legend</code> va kamida 4 ta <code>input type="radio" name="vaqt"</code>, har biri label bilan;</li>
+      <li>band vaqt — <code>disabled</code> radio (faqat rang bilan emas!);</li>
+      <li>forma <code>id="yozilish"</code>, tugma <code>type="submit"</code>, xato hududi <code>id="xato"</code> va <code>aria-live</code>;</li>
+      <li>JS: vaqt tanlanmasdan yuborilsa — forma yuborilmaydi (<code>preventDefault</code>) va <code>#xato</code> ga tushunarli matn yoziladi; tanlangan bo‘lsa — <code>#xato</code> bo‘sh, <code>#natija</code> ga «… ga yozildingiz» chiqadi.</li>
+    </ul>
+    <div class="w-web" data-title="Vaqtni tanlash prototipi" data-height="360">
+    <script type="text/plain" class="html">
+<h2>Pediatr: Yusupova L. — 14-mart</h2>
+<form id="yozilish">
+  <!-- vaqt chiplari shu yerda -->
+  <p id="xato"></p>
+  <button>Davom etish</button>
+</form>
+<p id="natija"></p>
+    </script>
+    <script type="text/plain" class="css">
+fieldset{border:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    </script>
+    <script type="text/plain" class="js">
+// forma yuborilganda tekshiruvni yozing
+    </script>
+    <script type="application/json" class="talablar">[
+     {"sel":"form#yozilish fieldset legend","nom":"fieldset + legend bor"},
+     {"sel":"fieldset input[type=radio][name=vaqt]","min":4,"nom":"Kamida 4 ta vaqt radio-tugmasi (name=vaqt)"},
+     {"js":"var r=document.querySelectorAll('input[name=vaqt]'); return r.length>=4 && [].every.call(r,function(x){return x.id && document.querySelector('label[for=\"'+x.id+'\"]');});","nom":"Har bir vaqtning label’i bor"},
+     {"sel":"input[name=vaqt][disabled]","nom":"Kamida bitta band vaqt disabled"},
+     {"sel":"#xato[aria-live]","nom":"#xato hududida aria-live"},
+     {"js":"var f=document.getElementById('yozilish'); var b=f&&f.querySelector('button[type=submit]'); if(!b) return false; [].forEach.call(document.querySelectorAll('input[name=vaqt]'),function(x){x.checked=false;}); b.click(); return document.getElementById('xato').textContent.trim().length>5;","nom":"Vaqt tanlanmasa — #xato da xabar"},
+     {"js":"var f=document.getElementById('yozilish'); var b=f&&f.querySelector('button[type=submit]'); var r=document.querySelector('input[name=vaqt]:not([disabled])'); if(!b||!r) return false; r.checked=true; b.click(); var n=document.getElementById('natija'); return document.getElementById('xato').textContent.trim()==='' && !!n && n.textContent.trim().length>5;","nom":"Vaqt tanlansa — #xato bo‘sh, #natija da tasdiq"}
+    ]</script>
+    <script type="text/plain" class="yechim-html">
+<h2>Pediatr: Yusupova L. — 14-mart</h2>
+<form id="yozilish">
+  <fieldset>
+    <legend>Bo‘sh vaqtni tanlang</legend>
+    <input type="radio" name="vaqt" id="v1" value="09:00"><label for="v1">09:00</label>
+    <input type="radio" name="vaqt" id="v2" value="09:30" disabled><label for="v2">09:30 (band)</label>
+    <input type="radio" name="vaqt" id="v3" value="10:30"><label for="v3">10:30</label>
+    <input type="radio" name="vaqt" id="v4" value="11:00"><label for="v4">11:00</label>
+  </fieldset>
+  <p id="xato" aria-live="polite"></p>
+  <button type="submit">Davom etish</button>
+</form>
+<p id="natija"></p>
+    </script>
+    <script type="text/plain" class="yechim-css">
+fieldset{border:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border:1px solid #0B1B33;border-radius:8px}
+input:disabled + label{text-decoration:line-through;opacity:.5}
+button{min-height:48px;margin-top:10px}
+    </script>
+    <script type="text/plain" class="yechim-js">
+document.getElementById('yozilish').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var tanlangan = document.querySelector('input[name=vaqt]:checked');
+  var xato = document.getElementById('xato');
+  var natija = document.getElementById('natija');
+  if (!tanlangan) {
+    xato.textContent = 'Iltimos, bo‘sh vaqtlardan birini tanlang.';
+    natija.textContent = '';
+    return;
+  }
+  xato.textContent = '';
+  natija.textContent = 'Siz 14-mart, ' + tanlangan.value + ' ga yozildingiz.';
+});
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Wireframe’ning asosiy vazifasi nima?","o":["Joylashuv, ustuvorlik va oqimni arzon usulda kelishib olish","Yakuniy ranglarni tanlash","Kodni avtomatik yaratish","Logotip chizish"],"a":0,"e":"Wireframe — skelet; tez va arzon o‘zgartiriladi."},
+   {"q":"«Xato 0x80041» xabari qaysi evristikani buzadi?","o":["Xatolarni tanib olish va tuzatishga yordam","Estetik dizayn","Moslashuvchanlik","Yordam va hujjatlar"],"a":0,"e":"Xabar oddiy tilda bo‘lishi va yechim taklif qilishi kerak."},
+   {"q":"WCAG AA bo‘yicha oddiy matnning minimal kontrasti?","o":["4,5:1","3:1","7:1","2:1"],"a":0,"e":"3:1 — yirik matn uchun, 7:1 — AAA."},
+   {"q":"Fitts qonuniga ko‘ra tugmaga yetish vaqtini qanday kamaytirish mumkin?","o":["Tugmani kattalashtirish va qo‘l yetadigan joyga yaqinlashtirish","Tugmani kichraytirish","Tugma rangini o‘zgartirish","Tugma matnini uzaytirish"],"a":0,"e":"T = a + b·log₂(D/W + 1): D kamaysa yoki W oshsa, T kamayadi."},
+   {"q":"Nega ekran spetsifikatsiyasida «bo‘sh holat» va «xato holati» yoziladi?","o":["Ular ham foydalanuvchi ko‘radigan ekran; loyihalanmasa, tasodifiy yechim paydo bo‘ladi","Faqat test uchun","Dizayner uchun bezak","Ular kerak emas"],"a":0,"e":"Holatlar — interfeys talablarining qismi va test-keyslarning manbai."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Interfeys loyihalash siklining bosqichlarini sanang.</summary><p>Persona va vazifalar tahlili → foydalanuvchi oqimi → wireframe → prototip → usability-test va audit → natijalar bo‘yicha qayta loyihalash (iteratsiya).</p></details>
+    <details class="qa"><summary>Wireframe, mockup va prototip farqi nimada?</summary><p>Wireframe — ranglarsiz skelet; mockup — yakuniy vizual ko‘rinish (rang, shrift); prototip — bosiladigan, sinab ko‘riladigan model.</p></details>
+    <details class="qa"><summary>Nielsenning kamida 5 ta evristikasini misol bilan ayting.</summary><p>Tizim holati (yuklanish ko‘rsatkichi), real dunyo mosligi (jargon yo‘q), nazorat (bekor qilish), izchillik (bir atama), xatolarning oldini olish (faqat bo‘sh sanalar), tanib olish (ro‘yxatdan tanlash) va boshqalar.</p></details>
+    <details class="qa"><summary>WCAG kontrast nisbati qanday hisoblanadi?</summary><p>Har bir rangning nisbiy yorqinligi L hisoblanadi (gamma tuzatish bilan), so‘ng <code>(Lyorug‘ + 0,05) / (Lqorong‘i + 0,05)</code>. AA: oddiy matn 4,5:1, yirik matn 3:1.</p></details>
+    <details class="qa"><summary>Fitts qonuni interfeysda qanday qo‘llaniladi?</summary><p>Ko‘p ishlatiladigan va muhim tugmalar katta qilinadi va qo‘l/kursor yetadigan joyga (mobilda — pastga) qo‘yiladi; ekran chetlari «cheksiz katta» nishon sifatida ishlatiladi.</p></details>
+    <details class="qa"><summary>Nega placeholder label o‘rnini bosa olmaydi?</summary><p>U yozish paytida yo‘qoladi, kontrasti odatda past, ekran o‘quvchilar uni ishonchli o‘qimaydi; foydalanuvchi maydon nima uchunligini unutadi.</p></details>
+    <details class="qa"><summary>Ekran spetsifikatsiyasida qanday ustunlar bo‘ladi va u nima uchun kerak?</summary><p>Komponent, ma’lumot manbai (API), holatlar, xato/bo‘sh holat matnlari. U dizayner, dasturchi va testchini bitta hujjat atrofida birlashtiradi.</p></details>
+    <details class="qa"><summary>Evristik audit va usability-test farqi nimada?</summary><p>Audit — ekspert qoidalar bo‘yicha tekshiradi (tez, arzon); usability-test — real foydalanuvchilar vazifani bajaradi (ekspert ko‘rmagan muammolarni topadi). Ikkalasi bir-birini to‘ldiradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining foydalanuvchi interfeysini loyihalash bo‘yicha amaliy topshiriq bajarish»</b> (10 soat). Variantingizdagi tizim uchun: persona, asosiy vazifaning user flow’i (as-is / to-be), kamida 4 ta ekran wireframe’i, ekran spetsifikatsiyasi, mavjud o‘xshash ilovaning evristik auditi va bitta ekranning HTML prototipini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: chipta xaridi mobil ilovasi (qidiruv, o‘rindiq tanlash, to‘lov, QR-chipta).",
+   "Poliklinika: shifokorga onlayn yozilish (mutaxassislik, shifokor, vaqt, eslatma).",
+   "Marketpleys: sotuvchi kabinetida yangi mahsulot qo‘shish formasi.",
+   "HEMIS: o‘qituvchining baho kiritish jadvali (30 talaba, avtomatik saqlash).",
+   "Kutubxona: kitob qidirish va bron qilish (mobil).",
+   "Mehmonxona: xona bron qilish (sanalar, mehmonlar soni, to‘lov).",
+   "Ovqat yetkazish: savatcha va buyurtmani rasmiylashtirish.",
+   "Avtomaktab: amaliy haydash darsiga yozilish (instruktor, avtomobil, vaqt).",
+   "Dorixona: dori qidirish va eng yaqin dorixonadagi qoldiqni ko‘rish.",
+   "Fitnes-klub: mashg‘ulotga yozilish va abonementni uzaytirish.",
+   "Transport kartasi: balansni to‘ldirish va safarlar tarixi.",
+   "Konferensiya: ishtirokchi sifatida ro‘yxatdan o‘tish va dastur tuzish (seksiyalarni tanlash)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Persona va user flow (as-is / to-be), qadamlar soni qisqargani asoslangan</td><td>1</td></tr>
+    <tr><td>Wireframe’lar va ekran spetsifikatsiyasi (holatlar, xato matnlari bilan)</td><td>2</td></tr>
+    <tr><td>Evristik audit: kamida 5 ta muammo, evristika va og‘irligi bilan</td><td>1</td></tr>
+    <tr><td>HTML prototip: label, kontrast, xato xabari, klaviatura bilan ishlaydi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ekran — talab</b>Interfeys — talablarning eng ko‘rinadigan qismi; u ham loyihalanadi va tekshiriladi.</div>
+    <div><b>Oqimdan boshlang</b>Persona → user flow → wireframe: avval qadamlarni qisqartiring, keyin chizing.</div>
+    <div><b>Asoslangan blok</b>Har bir element yonida «nega»: evristika, qonun yoki biznes-talab.</div>
+    <div><b>10 evristika</b>Tez audit uchun tayyor ro‘yxat; topilganlarni og‘irligi bo‘yicha saralang.</div>
+    <div><b>Hamma uchun</b>Kontrast ≥ 4,5:1, label, rang yagona belgi emas, nishon ≈ 44 px.</div>
+    <div><b>Holatlar</b>Yuklanmoqda, bo‘sh, xato — ular ham ekran va test-keys.</div>
+    <div><b>Prototip</b>Ishlaydigan HTML prototip munozarani «menimcha»dan «sinab ko‘rdik»ka o‘tkazadi.</div>
+  </div>
+</section>

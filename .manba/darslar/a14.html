@@ -1,0 +1,595 @@
+<!--meta
+{
+  "lead": "O‘tgan amaliyotda klinika navbat tizimining ma’lumotlar modelini chizdik. Bugun uni <b>haqiqiy jadvallarga</b> aylantiramiz: har bir atributga tur tanlaymiz, biznes-qoidalarni PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT va FOREIGN KEY cheklovlari bilan ma’lumotlar bazasining o‘ziga «o‘rnatamiz». Natija — loyihangizning <b>DDL skripti</b>, uni brauzerda shu yerning o‘zida ishga tushirib tekshirasiz.",
+  "goals": [
+    "mantiqiy modeldagi har bir atribut uchun mos ma’lumot turini tanlay olasiz",
+    "CREATE TABLE operatorini PRIMARY KEY, NOT NULL, UNIQUE, CHECK va DEFAULT cheklovlari bilan yoza olasiz",
+    "biznes-qoidalarni (narx musbat, holat ro‘yxatdan, ikki marta band qilish mumkin emas) cheklovlarga aylantira olasiz",
+    "FOREIGN KEY bilan jadvallarni bog‘lab, havola yaxlitligini sinab ko‘ra olasiz",
+    "ALTER TABLE va DROP TABLE yordamida sxemani o‘zgartira olasiz",
+    "o‘z loyihangiz uchun to‘liq DDL skriptini tuzib, test ma’lumotlari bilan tekshira olasiz"
+  ],
+  "z": "Qoida — bazaning o‘zida",
+  "pyto": "Ilova kodidagi tekshiruvni chetlab o‘tish oson: boshqa ilova, import skripti yoki administratorning qo‘lda yozgan so‘rovi. <b>Baza darajasidagi cheklov</b> esa hammaga birdek ishlaydi. Shuning uchun muhim biznes-qoidani ikki joyda yozing: formada (qulaylik uchun) va jadvalda (kafolat uchun)."
+}
+-->
+<div class="hook"><b class="q">Bemor 2099-yilda tug‘ilgan bo‘lishi mumkinmi?</b><p>Klinika tizimida shunday yozuvlar bor: tug‘ilgan sanasi «2099-08-18», qabul holati «keldi?», kardiolog qabuli narxi «−150000», bitta shifokorga bir vaqtga ikki bemor yozilgan. Hammasi dasturchilar «formada tekshiramiz» degani uchun. Keyin Excel’dan import qilindi — va forma chetlab o‘tildi. Bugun shunday ma’lumotlarni bazaning o‘zi <b>qabul qilmaydigan</b> qilib jadvallar yaratamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">DDL (Data Definition Language) ning 8 ta asosiy tushunchasi. Har birining SQL sintaksisini eslab ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"DDL (Data Definition Language)","d":"Sxemani aniqlovchi SQL buyruqlari: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>. Ma’lumotni emas, <b>tuzilmani</b> o‘zgartiradi."},
+   {"t":"Ma’lumot turi (data type)","d":"Ustun qiymatlari turi: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite «tur yaqinligi» (type affinity) bilan ishlaydi; PostgreSQL/MySQL qat’iyroq."},
+   {"t":"PRIMARY KEY","d":"Birlamchi kalit cheklovi: qiymat yagona va bo‘sh emas. SQLite’da <code>INTEGER PRIMARY KEY</code> avtomatik raqam oladi."},
+   {"t":"NOT NULL","d":"Ustun bo‘sh qoldirilishi mumkin emas: <code>fio TEXT NOT NULL</code>. Majburiy maydon."},
+   {"t":"UNIQUE","d":"Ustun (yoki ustunlar to‘plami) qiymati takrorlanmaydi: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
+   {"t":"CHECK","d":"Har bir qator uchun mantiqiy shart: <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
+   {"t":"DEFAULT","d":"Qiymat berilmasa qo‘yiladigan standart qiymat: <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
+   {"t":"FOREIGN KEY (REFERENCES)","d":"Ustun boshqa jadvalning kalitiga havola qiladi: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. SQLite’da <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Jadval yaratish</strong> — fizik loyihalash bosqichi: mantiqiy modeldagi har bir mohiyat <code>CREATE TABLE</code> operatoriga, har bir atribut — tur va cheklovlarga ega ustunga, har bir bog‘lanish — <code>FOREIGN KEY</code> ga aylanadi. Cheklovlar (constraints) — bazaga o‘rnatilgan biznes-qoidalar: ular <b>ma’lumotlar yaxlitligini</b> (integrity) ta’minlaydi — mohiyat yaxlitligi (PK), havola yaxlitligi (FK) va soha yaxlitligi (tur, CHECK, NOT NULL).</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Mantiqiy modeldan CREATE TABLE ga o‘tish">
+      <defs>
+        <pattern id="a14-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a14-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="270" fill="#0B1B33"/><rect width="720" height="270" fill="url(#a14-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#AFC6E2">
+        <rect x="20" y="30" width="200" height="200" rx="4" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <rect x="20" y="30" width="200" height="24" rx="4" fill="rgba(125,211,252,.18)"/>
+        <text x="120" y="47" fill="#7DD3FC" text-anchor="middle" font-weight="600">BEMOR (mantiqiy)</text>
+        <text x="32" y="78" fill="#FDE68A">PK bemor_id</text>
+        <text x="32" y="100">   fio      majburiy</text>
+        <text x="32" y="122">   jshshir  yagona, 14 belgi</text>
+        <text x="32" y="144">   telefon  ixtiyoriy</text>
+        <text x="32" y="166">   tug_sana 1900…bugun</text>
+        <text x="32" y="188">   holat    faol/arxiv</text>
+        <text x="32" y="210" fill="#34D399">   (lug‘atdan qoidalar)</text>
+        <path d="M224 130H276" stroke="#FDE68A" stroke-width="2" marker-end="url(#a14-ar)"/>
+        <text x="250" y="120" fill="#FDE68A" text-anchor="middle" font-size="10">DDL</text>
+        <rect x="280" y="30" width="420" height="200" rx="4" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="292" y="54" fill="#FDE68A">CREATE TABLE bemor (</text>
+        <text x="292" y="76"><tspan fill="#EAF4FF">  bemor_id</tspan> INTEGER <tspan fill="#FDE68A">PRIMARY KEY</tspan>,</text>
+        <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">NOT NULL</tspan>,</text>
+        <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">NOT NULL UNIQUE</tspan></text>
+        <text x="292" y="142">           <tspan fill="#FDE68A">CHECK</tspan> (length(jshshir) = 14),</text>
+        <text x="292" y="164"><tspan fill="#EAF4FF">  telefon</tspan>  TEXT,</text>
+        <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> (tug_sana &gt;= '1900-01-01'),</text>
+        <text x="292" y="208"><tspan fill="#EAF4FF">  holat</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> 'faol' );</text>
+        <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">har bir qoida — bazada kafolatlangan cheklov</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> Ma’lumotlar lug‘atidagi qoidalar CREATE TABLE cheklovlariga aylanadi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">14.1-jadval. Cheklovlar va ular himoya qiladigan biznes-qoidalar</div>
+  <table><thead><tr><th>Cheklov</th><th>Sintaksis (SQLite)</th><th>Klinikadagi qoida</th><th>Buzilganda xato</th></tr></thead><tbody>
+    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>har bir bemorning yagona raqami</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>ismsiz bemor yozilmaydi</td><td>NOT NULL constraint failed</td></tr>
+    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>bir odam — bitta karta; bir vaqtga bitta qabul</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>narx musbat, holat ro‘yxatdan</td><td>CHECK constraint failed</td></tr>
+    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>yangi qabul «kutilmoqda» bo‘lib tushadi</td><td>(xato emas — qiymat to‘ldiriladi)</td></tr>
+    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>mavjud bo‘lmagan bemorga qabul yo‘q</td><td>FOREIGN KEY constraint failed</td></tr>
+  </tbody></table></div>
+
+  <div class="callout note"><span class="ct">SQLite xususiyatlari</span><p>Brauzerdagi mashqlar SQLite’da ishlaydi. Uch narsani yodda tuting: (1) turlar «yaqinlik» asosida — <code>TEXT</code> ustunga son ham yozilishi mumkin, shuning uchun muhim joyda <code>CHECK</code> qo‘yiladi; (2) sana alohida tur emas — <code>'YYYY-MM-DD'</code> ko‘rinishidagi TEXT, u to‘g‘ri tartiblanadi; (3) FK tekshiruvi <code>PRAGMA foreign_keys = ON;</code> bilan yoqiladi. PostgreSQL’da esa <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code> va FK doim yoqilgan.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>CREATE TABLE</code> — DML (ma’lumotlarni boshqarish) buyrug‘i.","a":false,"e":"Bu — DDL: tuzilmani aniqlaydi. DML — INSERT, UPDATE, DELETE, SELECT."},
+   {"s":"UNIQUE cheklovi bir nechta ustun to‘plamiga ham qo‘yilishi mumkin.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — har bir ustun alohida takrorlanadi, lekin uchtasining birikmasi yagona."},
+   {"s":"DEFAULT qiymat berilgan ustunga foydalanuvchi boshqa qiymat yoza olmaydi.","a":false,"e":"DEFAULT faqat qiymat <b>berilmaganda</b> ishlaydi; aniq qiymat berilsa, o‘sha yoziladi (CHECK ga mos bo‘lsa)."},
+   {"s":"Biznes-qoidani faqat veb-formada tekshirish yetarli.","a":false,"e":"Import, boshqa ilova yoki qo‘lda so‘rov formani chetlab o‘tadi. Muhim qoidalar bazada ham bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jadvallar yaratish" data-sub="14-amaliy">
+  <h2>Ma’lumotlar bazasi jadvallarini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>«DDL skripti»</b>: 13-amaliyotdagi ma’lumotlar modelingizning har bir jadvali uchun CREATE TABLE, cheklovlar izohi va har bir cheklovni sinovchi «yomon» INSERT lar ro‘yxati. Avval ikkita namunani birga yozamiz, keyin simulyatorda cheklovlarni «yoqib-o‘chirib» ko‘ramiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Mutaxassislik va Shifokor jadvallari</h3>
+  <p><b>Shart:</b> ma’lumotlar lug‘atiga ko‘ra: mutaxassislik nomi majburiy va takrorlanmaydi, narx majburiy va musbat; shifokorning F.I.Sh. majburiy, telefoni yagona (ikki shifokorda bir xil raqam bo‘lmaydi), har bir shifokor mavjud mutaxassislikka tegishli.</p>
+  <ol class="steps">
+    <li><div class="st-title">Tartib: avval «ota» jadval</div><p>Shifokor mutaxassislikka havola qiladi, demak, <code>mutaxassislik</code> birinchi yaratiladi. DDL skriptida jadvallar FK bog‘liqligi tartibida yoziladi (o‘chirishda esa teskari tartibda).</p></li>
+    <li><div class="st-title">Turlarni tanlang</div><p>Identifikator — <code>INTEGER</code>; nom, F.I.Sh., telefon — <code>TEXT</code> (telefon son emas: «+998…» va boshidagi nollar saqlanishi kerak, u bilan arifmetika qilinmaydi); narx — so‘mda butun <code>INTEGER</code> (pul uchun REAL ishlatilmaydi — yaxlitlash xatolari).</p></li>
+    <li><div class="st-title">Lug‘atdagi so‘zlarni cheklovga aylantiring</div><p>«majburiy» → <code>NOT NULL</code>; «takrorlanmaydi» → <code>UNIQUE</code>; «musbat» → <code>CHECK (narx &gt; 0)</code>; «mavjud mutaxassislikka tegishli» → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
+    <li><div class="st-title">Sinovni o‘ylang</div><p>Har bir cheklov uchun uni buzadigan bitta INSERT yozing: narx 0, ismsiz shifokor, takroriy telefon, mavjud bo‘lmagan mutax_id = 99. Agar baza ularning birortasini qabul qilsa — cheklov yo‘q yoki noto‘g‘ri.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">klinika.sql — 1-qism</span><span class="tk">CREATE TABLE</span> mutaxassislik (
+    mutax_id  <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    nomi      <span class="tb">TEXT</span>    <span class="tk">NOT NULL UNIQUE</span>,
+    narx      <span class="tb">INTEGER</span> <span class="tk">NOT NULL CHECK</span> (narx &gt; <span class="tn">0</span>)
+);
+<span class="tk">CREATE TABLE</span> shifokor (
+    shifokor_id <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    fio         <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+    telefon     <span class="tb">TEXT</span>    <span class="tk">UNIQUE</span>,
+    mutax_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> mutaxassislik(mutax_id)
+);</pre>
+
+  <p>Endi sinab ko‘ring. Skript jadvallarni yaratadi, to‘g‘ri yozuvlarni qo‘shadi va oxirida <b>ataylab xato</b> INSERT ni bajaradi. Xato xabarini o‘qing, keyin oxirgi qatordagi qiymatlarni o‘zgartirib, boshqa cheklovlarni ham «uring»: narxni <code>-5</code>, nomni <code>NULL</code>, mutax_id ni <code>99</code> qiling.</p>
+  <div class="w-sql" data-bug data-title="Cheklovlarni sinab ko‘ring" data-rows="14" data-desc="PRAGMA foreign_keys = ON — SQLite’da FK tekshiruvini yoqadi. Har bir xatoli INSERT dan keyin skript to‘xtaydi: «Jadvallar» tugmasi bilan nechta qator yozilganini ko‘ring.">
+  <script type="text/plain" class="baza">
+SELECT 1;
+  </script>
+  <script type="text/plain" class="kod">
+PRAGMA foreign_keys = ON;
+CREATE TABLE mutaxassislik (
+    mutax_id INTEGER PRIMARY KEY,
+    nomi     TEXT    NOT NULL UNIQUE,
+    narx     INTEGER NOT NULL CHECK (narx > 0)
+);
+CREATE TABLE shifokor (
+    shifokor_id INTEGER PRIMARY KEY,
+    fio         TEXT    NOT NULL,
+    telefon     TEXT    UNIQUE,
+    mutax_id    INTEGER NOT NULL REFERENCES mutaxassislik(mutax_id)
+);
+INSERT INTO mutaxassislik (nomi, narx) VALUES ('terapevt', 120000), ('kardiolog', 180000);
+INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Karimov Anvar', '+998901110011', 1);
+-- ataylab xato: mavjud bo‘lmagan mutaxassislik
+INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+998902220022', 99);
+  </script></div>
+
+  <h3>Namunaviy topshiriq 2. Qabul jadvali: ikki marta band qilishni taqiqlash</h3>
+  <p><b>Shart:</b> qabul bemor va shifokorga havola qiladi; sana va vaqt majburiy; holat faqat «kutilmoqda», «keldi», «kelmadi», «bekor» bo‘lishi mumkin, yangi qabul avtomatik «kutilmoqda»; <b>bir shifokorga bir vaqtga ikki bemor yozilmaydi</b>; bir bemor ham bir vaqtda ikki joyda bo‘la olmaydi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ro‘yxatdan qiymat → CHECK … IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. Alternativa — alohida <code>qabul_holati</code> ma’lumotnoma jadvali va FK: ro‘yxat tez-tez o‘zgarsa shunisi qulay.</p></li>
+    <li><div class="st-title">«Bir vaqtga bitta» → tarkibli UNIQUE</div><p>Qoida bitta ustun haqida emas, <b>uchta ustun birikmasi</b> haqida: <code>UNIQUE (shifokor_id, sana, vaqt)</code> va <code>UNIQUE (bemor_id, sana, vaqt)</code>. Bu talab ilova kodida «avval SELECT, keyin INSERT» qilib yozilsa, ikki registrator bir soniyada bosganda ikkala yozuv ham o‘tib ketadi; baza cheklovi esa poyga holatida ham (race condition) kafolat beradi.</p></li>
+    <li><div class="st-title">Format tekshiruvi</div><p>Sana TEXT bo‘lgani uchun noto‘g‘ri yozuvlarni ham CHECK bilan to‘sish mumkin: <code>CHECK (sana = date(sana))</code> — «2026-02-30» kabi mavjud bo‘lmagan sanani rad etadi (SQLite’da <code>date()</code> noto‘g‘ri sana uchun NULL qaytaradi).</p></li>
+    <li><div class="st-title">Bog‘lanishlar — faqat asosi</div><p>Hozircha FK larni oddiy <code>REFERENCES</code> bilan yozamiz. Ota yozuv o‘chirilganda nima bo‘lishi (<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>), 1:1 va M:N bog‘lanishlarni amalga oshirish — <b>15-amaliyot</b>ning mavzusi.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">klinika.sql — 2-qism</span><span class="tk">CREATE TABLE</span> qabul (
+    qabul_id    <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    bemor_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> bemor(bemor_id),
+    shifokor_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> shifokor(shifokor_id),
+    sana        <span class="tb">TEXT</span>    <span class="tk">NOT NULL CHECK</span> (sana = date(sana)),
+    vaqt        <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+    holat       <span class="tb">TEXT</span>    <span class="tk">NOT NULL DEFAULT</span> <span class="ts">'kutilmoqda'</span>
+                <span class="tk">CHECK</span> (holat <span class="tk">IN</span> (<span class="ts">'kutilmoqda'</span>,<span class="ts">'keldi'</span>,<span class="ts">'kelmadi'</span>,<span class="ts">'bekor'</span>)),
+    tashxis     <span class="tb">TEXT</span>,
+    <span class="tk">UNIQUE</span> (shifokor_id, sana, vaqt),
+    <span class="tk">UNIQUE</span> (bemor_id, sana, vaqt)
+);</pre>
+
+  <h3>Simulyator: cheklovlarni yoqing va INSERT larni «o‘tkazing»</h3>
+  <p>Chapda <code>bemor</code> jadvalining cheklovlari. Ularni yoqib-o‘chiring — o‘ngda DDL avtomatik yangilanadi. «8 ta INSERT ni bajarish» tugmasi registratura, import va mobil ilovadan kelgan 8 ta yozuvni ketma-ket qo‘shadi: qaysilari rad etiladi va nima uchun? Maqsad — <b>barcha yomon yozuvlarni to‘sib, yaxshilarini o‘tkazish</b>.</p>
+  <div class="card" id="a14-sim">
+    <style>
+      #a14-sim .a14-g{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:12px}
+      @media (max-width:720px){#a14-sim .a14-g{grid-template-columns:1fr}}
+      #a14-sim label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;margin-bottom:5px;font-size:.86rem;cursor:pointer;background:rgba(125,211,252,.03)}
+      #a14-sim label input{margin-top:3px;accent-color:#FDE68A}
+      #a14-sim label code{font-size:.78rem}
+      #a14-sim pre{margin:0;font:.78rem/1.55 var(--f-mono);white-space:pre-wrap;padding:10px;border-radius:8px;border:1px solid rgba(253,230,138,.5);background:#0B1B33;color:#EAF4FF;min-height:180px}
+      #a14-sim pre b{color:#FDE68A;font-weight:600}
+      #a14-sim table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+      #a14-sim th,#a14-sim td{border:1px solid var(--line-2);padding:4px 6px;text-align:left;vertical-align:top}
+      #a14-sim td.ok{color:var(--ok)} #a14-sim td.bad{color:var(--bad)}
+      #a14-sim .a14-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a14-sim .a14-fb:empty{display:none}
+      #a14-sim .a14-tw{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: Cheklovlar simulyatori: bemor jadvali</h4>
+    <div class="a14-g">
+      <div class="a14-opts"></div>
+      <pre class="a14-ddl"></pre>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a14-run" type="button">8 ta INSERT ni bajarish</button><button class="btn sm a14-all" type="button">Hammasini yoqish</button><button class="btn sm a14-none" type="button">Hammasini o‘chirish</button></div>
+    <div class="a14-tw"><div class="table-wrap"><table class="a14-res"></table></div></div>
+    <div class="a14-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-sim'); if(!w) return;
+    var C=[
+      {k:'pk',t:'bemor_id — PRIMARY KEY',d:'yagona raqam; NULL bo‘lsa avtomatik beriladi'},
+      {k:'nn',t:'fio — NOT NULL',d:'ismsiz yozuv yo‘q'},
+      {k:'uq',t:'jshshir — UNIQUE',d:'bir odam — bitta karta'},
+      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'JShShIR 14 raqam'},
+      {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'real tug‘ilgan sana'},
+      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'faqat E yoki A'},
+      {k:'df',t:'holat — DEFAULT \'faol\'',d:'berilmasa «faol»'}
+    ];
+    // [id, fio, jshshir, tug_sana, jins, manba, yaxshimi]
+    var R=[
+      [1,'Aliyeva Gulnoza','30101995123456','1995-01-10','A','registratura',true],
+      [2,null,'31502001234567','2001-02-15','E','mobil ilova (bo‘sh maydon)',false],
+      [3,'Karimov Anvar','30101995123456','1988-07-01','E','import (JShShIR nusxasi)',false],
+      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','import (id takrori)',false],
+      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','registratura (id siz)',true],
+      [6,'Tursunov Jasur','3150','2003-09-09','E','mobil ilova (qisqa JShShIR)',false],
+      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','import (sana xato)',false],
+      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','eski tizim (jins kodi)',false]
+    ];
+    var on={pk:true,nn:false,uq:false,len:false,dt:false,js:false,df:false};
+    var opts=w.querySelector('.a14-opts'), ddl=w.querySelector('.a14-ddl'), res=w.querySelector('.a14-res'), fb=w.querySelector('.a14-fb');
+    function drawOpts(){ opts.innerHTML=''; C.forEach(function(c){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox"'+(on[c.k]?' checked':'')+'><span><code>'+c.t+'</code><br><small>'+c.d+'</small></span>';
+      l.querySelector('input').onchange=function(e){ on[c.k]=e.target.checked; drawDDL(); res.innerHTML=''; fb.textContent=''; }; opts.appendChild(l); }); }
+    function B(s){ return '<b>'+s+'</b>'; }
+    function drawDDL(){
+      var L=['CREATE TABLE bemor (',
+        '  bemor_id INTEGER'+(on.pk?' '+B('PRIMARY KEY'):'')+',',
+        '  fio      TEXT'+(on.nn?' '+B('NOT NULL'):'')+',',
+        '  jshshir  TEXT'+(on.uq?' '+B('UNIQUE'):'')+(on.len?' '+B('CHECK')+' (length(jshshir) = 14)':'')+',',
+        '  tug_sana TEXT'+(on.dt?' '+B('CHECK')+' (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')':'')+',',
+        '  jins     TEXT'+(on.js?' '+B('CHECK')+' (jins IN (\'E\',\'A\'))':'')+',',
+        '  holat    TEXT'+(on.df?' '+B('DEFAULT')+' \'faol\'':''),
+        ');'];
+      ddl.innerHTML=L.join('\n');
+    }
+    function esc(s){ return s==null?'<i>NULL</i>':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    w.querySelector('.a14-run').onclick=function(){
+      var tab=[], h='<tr><th>#</th><th>Manba</th><th>INSERT qiymatlari</th><th>Natija</th></tr>', goodIn=0, badIn=0, goodOut=0;
+      R.forEach(function(r,i){
+        var id=r[0], why=null;
+        if(on.pk){ if(id==null){ id=tab.reduce(function(m,x){ return Math.max(m,x.id||0); },0)+1; } else if(tab.some(function(x){ return x.id===id; })) why='UNIQUE constraint failed: bemor.bemor_id'; }
+        if(!why && on.nn && r[1]==null) why='NOT NULL constraint failed: bemor.fio';
+        if(!why && on.uq && tab.some(function(x){ return x.j===r[2]; })) why='UNIQUE constraint failed: bemor.jshshir';
+        if(!why && on.len && r[2].length!==14) why='CHECK constraint failed: length(jshshir) = 14';
+        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint failed: tug_sana BETWEEN …';
+        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: jins IN (…)';
+        var vals='('+[id==null?'NULL':id,esc(r[1]),esc(r[2]),r[3],r[4]].join(', ')+')';
+        if(why){ h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="bad">✗ '+why+'</td></tr>'; if(r[6]) goodOut++; }
+        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ yozildi'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
+      });
+      res.innerHTML=h;
+      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Mukammal! 6 ta yomon yozuv to‘sildi, 2 ta to‘g‘ri yozuv o‘tdi va holat standart qiymat oldi. Bu — mohiyat (entity) va soha (domain) yaxlitligi amalda; havola yaxlitligi (FOREIGN KEY) — keyingi bosqichda.';
+      else if(badIn===0 && goodOut===0) fb.innerHTML='Barcha yomon yozuvlar to‘sildi. Lekin yozilgan bemorlarning holati NULL — DEFAULT cheklovini ham yoqing.';
+      else fb.innerHTML='Bazaga <b>'+badIn+'</b> ta yomon yozuv kirib qoldi'+(goodOut?' va '+goodOut+' ta to‘g‘ri yozuv rad etildi':'')+'. Qizil bo‘lmagan, lekin «xato» manbali qatorlarni toping va qaysi cheklov ularni to‘sishini o‘ylang.';
+    };
+    w.querySelector('.a14-all').onclick=function(){ C.forEach(function(c){ on[c.k]=true; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
+    w.querySelector('.a14-none').onclick=function(){ C.forEach(function(c){ on[c.k]=false; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
+    drawOpts(); drawDDL();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>Simulyatordagi 5-qatorga e’tibor bering: <code>bemor_id</code> berilmagan, lekin PRIMARY KEY yoqilganda SQLite unga avtomatik raqam berdi. Shuning uchun INSERT larda sun’iy kalitni odatda yozmaysiz: <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. PK o‘chirilganda esa id takrori ham, NULL id ham o‘tib ketadi — yozuvni keyin aniqlab ham, o‘chirib ham bo‘lmaydi.</p></div>
+
+  <h3>Sxemani o‘zgartirish: ALTER va DROP</h3>
+  <p>Tizim ishga tushgandan keyin ham talablar o‘zgaradi: «bemorga email qo‘shing», «eski jadvalni olib tashlang». Buning uchun jadvalni qayta yaratmaysiz — <b>migratsiya</b> yozasiz.</p>
+  <div class="table-wrap"><div class="cap">14.2-jadval. Sxemani o‘zgartirish buyruqlari</div>
+  <table><thead><tr><th>Vazifa</th><th>SQL</th><th>Diqqat</th></tr></thead><tbody>
+    <tr><td>ustun qo‘shish</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>NOT NULL ustun qo‘shilsa, eski qatorlar uchun DEFAULT shart</td></tr>
+    <tr><td>ustun nomini o‘zgartirish</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>ilova kodi va so‘rovlar ham yangilanadi</td></tr>
+    <tr><td>jadval nomini o‘zgartirish</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>FK havolalarni tekshiring</td></tr>
+    <tr><td>jadvalni o‘chirish</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>ma’lumot bilan birga yo‘qoladi; avval zaxira nusxa</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Baza nima deydi?"><script type="application/json">
+  [{"t":"UNIQUE va NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"Ikkinchi INSERT nima bo‘ladi?","o":["Muvaffaqiyatli — NULL lar bir-biriga teng hisoblanmaydi","UNIQUE xatosi","NOT NULL xatosi","Jadval o‘chadi"],"a":0},"result":"Ikkala qator ham yoziladi.","why":"SQL standartida NULL — «noma’lum», ikki noma’lum teng emas. UNIQUE faqat ma’lum qiymatlarni solishtiradi (SQLite, PostgreSQL, MySQL shunday).","more":"Telefon majburiy bo‘lsa, <code>NOT NULL UNIQUE</code> birga yoziladi."},
+   {"t":"TEXT ustunga son","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"SQLite nima qiladi?","o":["Qabul qiladi: nomi '123' matn, narx 'qimmat' matn bo‘lib yoziladi","Tur xatosi beradi","narx 0 bo‘lib yoziladi","Faqat nomi yoziladi"],"a":0},"result":"Qator yoziladi — xato yo‘q.","why":"SQLite turlarni «yaqinlik» bo‘yicha qo‘llaydi: songa o‘girib bo‘lmaydigan matn INTEGER ustunda matn bo‘lib qoladi. PostgreSQL bu yerda xato beradi.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
+   {"t":"NOT NULL ustun qo‘shish","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["Xato: NOT NULL ustun uchun DEFAULT kerak","Ustun qo‘shiladi, 500 qator bo‘sh qator","500 ta qator o‘chiriladi","Ustun qo‘shiladi, qiymati 'shahar'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"Eski 500 qator yangi ustunga qanday qiymat olishi noma’lum — NOT NULL buziladi.","more":"To‘g‘risi: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, keyin haqiqiy qiymatlarni UPDATE bilan yozish."},
+   {"t":"FK yoqilmagan","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 999-bemor yo‘q</pre>","predict":{"q":"SQLite qabul qiladimi?","o":["Ha — SQLite’da FK tekshiruvi standart holda o‘chiq","Yo‘q — FOREIGN KEY xatosi","Bemor avtomatik yaratiladi","Faqat ogohlantirish"],"a":0},"result":"Qator yoziladi — «yetim» qabul paydo bo‘ladi.","why":"Orqaga moslik uchun SQLite FK ni har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqishni talab qiladi.","more":"Ilova bazaga ulanganda birinchi buyruq sifatida yoziladi. PostgreSQL va MySQL (InnoDB) da FK doim ishlaydi."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>«Majburiy» → NOT NULL, «takrorlanmaydi» → UNIQUE, «faqat shular» → CHECK … IN, «berilmasa» → DEFAULT.</li>
+    <li>Ko‘p ustunli qoida («bir vaqtga bitta qabul») — tarkibli UNIQUE (shifokor_id, sana, vaqt).</li>
+    <li>Pul — INTEGER (tiyin/so‘m), telefon va JShShIR — TEXT, sana — 'YYYY-MM-DD'.</li>
+    <li>Jadvallar FK tartibida yaratiladi: avval ota, keyin bola. SQLite’da PRAGMA foreign_keys = ON.</li>
+    <li>Har bir cheklov uchun uni buzadigan bitta sinov INSERT yozing.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>HEMIS</b><code>CHECK (ball BETWEEN 0 AND 100)</code> — o‘qituvchi tasodifan 870 yozsa, baza qabul qilmaydi.</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum</b><code>CHECK (qoldiq &gt;= 0)</code> — omborda yo‘q mahsulot sotilmaydi, hatto ikki xaridor bir soniyada bosganda ham.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b><code>UNIQUE (reys_id, orindiq)</code> — bitta o‘rindiqqa ikki chipta sotilmaydi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 10 ta topshiriq. SQL topshiriqlarda tekshiruv siz yaratgan jadvallarning <b>tuzilmasini</b> (ustun nomlari va tartibi, turlari, NOT NULL, PK, UNIQUE va CHECK lar soni) solishtiradi — shuning uchun nomlarni aynan shartdagidek yozing. 10-topshiriq — loyihangizning DDL skripti.</p>
+
+  <div class="w-match" data-title="1. Biznes-qoida va cheklov"><script type="application/json">
+  [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
+   ["Bir JShShIR bilan ikki bemor kartasi ochilmaydi","UNIQUE"],
+   ["Qabul narxi musbat bo‘lishi kerak","CHECK (narx > 0)"],
+   ["Yangi qabul avtomatik «kutilmoqda» holatida","DEFAULT 'kutilmoqda'"],
+   ["Qabul faqat mavjud shifokorga yoziladi","FOREIGN KEY … REFERENCES shifokor"],
+   ["Bir shifokorga bir vaqtga bitta qabul","UNIQUE (shifokor_id, sana, vaqt)"],
+   ["Har bir qabulning yagona raqami","PRIMARY KEY"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qaysi INSERT rad etiladi?"><script type="application/json">
+  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' takrorlandi — UNIQUE. NULL narx CHECK dan o‘tadi (NULL &gt; 0 — noma’lum, rad etilmaydi), NULL id esa avtomatik raqam oladi."},
+   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> natijasi?","o":["CHECK xatosi — katta harf boshqa qiymat","'keldi' bo‘lib yoziladi","'kutilmoqda' bo‘lib yoziladi","NULL yoziladi"],"a":0,"e":"Matn taqqoslash harfga sezgir: 'Keldi' ≠ 'keldi'. Ilovada qiymatlar ro‘yxatdan tanlanishi (select) shuning uchun muhim."},
+   {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","CHECK xatosi beradi","0 ga almashtiriladi","DEFAULT ga almashtiriladi"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
+   {"q":"<code>UNIQUE (shifokor_id, sana, vaqt)</code> bor. Qaysi juftlik ikkinchi INSERT da xato beradi?","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"Faqat uchala qiymat bir xil bo‘lganda birikma takrorlanadi."},
+   {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"5-bemor mavjud emas — havola yaxlitligi buziladi. NULL FK «hali bog‘lanmagan» deb qabul qilinadi."}]
+  </script></div>
+
+  <div class="w-sql" data-title="3. Mutaxassislik jadvali" data-rows="7" data-desc="Jadval yarating: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — majburiy va takrorlanmaydi, narx INTEGER — majburiy va musbat). Ustunlar aynan shu tartibda." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
+  <script type="text/plain" class="baza">
+SELECT 1;
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE mutaxassislik (
+    mutax_id INTEGER PRIMARY KEY
+    -- qolgan ustunlarni yozing
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE mutaxassislik (
+    mutax_id INTEGER PRIMARY KEY,
+    nomi     TEXT    NOT NULL UNIQUE,
+    narx     INTEGER NOT NULL CHECK (narx > 0)
+);
+  </script></div>
+
+  <div class="w-sql" data-title="4. Bemor jadvali" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT majburiy, jshshir TEXT majburiy, takrorlanmaydi va uzunligi aynan 14, telefon TEXT ixtiyoriy, tug_sana TEXT majburiy va 1900-01-01 dan kichik emas). Jami 2 ta CHECK." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
+  <script type="text/plain" class="baza">
+SELECT 1;
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE bemor (
+    bemor_id INTEGER PRIMARY KEY,
+    fio      TEXT NOT NULL
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE bemor (
+    bemor_id INTEGER PRIMARY KEY,
+    fio      TEXT NOT NULL,
+    jshshir  TEXT NOT NULL UNIQUE CHECK (length(jshshir) = 14),
+    telefon  TEXT,
+    tug_sana TEXT NOT NULL CHECK (tug_sana >= '1900-01-01')
+);
+  </script></div>
+
+  <div class="w-sql" data-title="5. Qabul jadvali: DEFAULT, CHECK va tarkibli UNIQUE" data-rows="12" data-desc="bemor va shifokor jadvallari tayyor. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER majburiy FK → bemor, shifokor_id INTEGER majburiy FK → shifokor, sana TEXT majburiy, vaqt TEXT majburiy, holat TEXT majburiy, standart qiymati 'kutilmoqda', faqat 'kutilmoqda','keldi','kelmadi','bekor'). Bir shifokorga bir sana va vaqtga bitta qabul (tarkibli UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
+  <script type="text/plain" class="baza">
+CREATE TABLE bemor (bemor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE qabul (
+    qabul_id INTEGER PRIMARY KEY
+    -- ...
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE qabul (
+    qabul_id    INTEGER PRIMARY KEY,
+    bemor_id    INTEGER NOT NULL REFERENCES bemor(bemor_id),
+    shifokor_id INTEGER NOT NULL REFERENCES shifokor(shifokor_id),
+    sana        TEXT NOT NULL,
+    vaqt        TEXT NOT NULL,
+    holat       TEXT NOT NULL DEFAULT 'kutilmoqda'
+                CHECK (holat IN ('kutilmoqda', 'keldi', 'kelmadi', 'bekor')),
+    UNIQUE (shifokor_id, sana, vaqt)
+);
+  </script></div>
+
+  <div class="w-sql" data-title="6. HEMIS: talaba jadvali" data-rows="8" data-desc="talaba(talaba_id INTEGER PRIMARY KEY, fio TEXT majburiy, guruh TEXT majburiy, kurs INTEGER majburiy, 1 dan 4 gacha (BETWEEN), email TEXT ixtiyoriy, lekin takrorlanmaydi)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('talaba')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('talaba') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='talaba') AS check_soni">
+  <script type="text/plain" class="baza">
+SELECT 1;
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE talaba (
+    talaba_id INTEGER PRIMARY KEY
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE talaba (
+    talaba_id INTEGER PRIMARY KEY,
+    fio       TEXT NOT NULL,
+    guruh     TEXT NOT NULL,
+    kurs      INTEGER NOT NULL CHECK (kurs BETWEEN 1 AND 4),
+    email     TEXT UNIQUE
+);
+  </script></div>
+
+  <div class="w-sql" data-title="7. Uzum: mahsulot jadvali" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT majburiy, narx INTEGER majburiy va musbat, qoldiq INTEGER majburiy, standart qiymati 0, manfiy bo‘lmaydi). Jami 2 ta CHECK. Tekshiruv qoldiq standart qiymatini ham solishtiradi." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
+  <script type="text/plain" class="baza">
+SELECT 1;
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE mahsulot (
+    mahsulot_id INTEGER PRIMARY KEY
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE mahsulot (
+    mahsulot_id INTEGER PRIMARY KEY,
+    nomi        TEXT    NOT NULL,
+    narx        INTEGER NOT NULL CHECK (narx > 0),
+    qoldiq      INTEGER NOT NULL DEFAULT 0 CHECK (qoldiq >= 0)
+);
+  </script></div>
+
+  <div class="w-sql" data-title="8. Avtovokzal: ALTER TABLE migratsiyasi" data-rows="5" data-desc="reys jadvalida 3 ta reys bor. Unga orinlar_soni INTEGER ustunini qo‘shing: majburiy, standart qiymati 50 (eski reyslar ham 50 olishi kerak). Keyin AND-TSH-07 reysi uchun uni 45 ga o‘zgartiring (UPDATE)." data-tekshir="SELECT r.reys_kodi, r.orinlar_soni, (SELECT [notnull] FROM pragma_table_info('reys') WHERE name='orinlar_soni') AS majburiy FROM reys r ORDER BY r.reys_kodi">
+  <script type="text/plain" class="baza">
+CREATE TABLE reys (reys_id INTEGER PRIMARY KEY, reys_kodi TEXT NOT NULL UNIQUE, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
+INSERT INTO reys (reys_kodi, yonalish, jonash) VALUES ('AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00'),('AND-FAR-09','Andijon – Farg‘ona','2026-04-01 09:30'),('AND-NAM-11','Andijon – Namangan','2026-04-01 11:00');
+  </script>
+  <script type="text/plain" class="kod">
+-- ALTER TABLE reys ADD COLUMN ...
+  </script>
+  <script type="text/plain" class="yechim">
+ALTER TABLE reys ADD COLUMN orinlar_soni INTEGER NOT NULL DEFAULT 50;
+UPDATE reys SET orinlar_soni = 45 WHERE reys_kodi = 'AND-TSH-07';
+  </script></div>
+
+  <div class="w-sql" data-title="9. Cheklovlar «darvozabon»: faqat to‘g‘ri yozuvlar" data-rows="10" data-desc="Skriptda 6 ta INSERT bor; ularning bir qismi cheklovlarni buzadi va skriptni to‘xtatadi. Bajarib ko‘ring, xatoni o‘qing va cheklovni buzadigan INSERT larni o‘chirib tashlang (to‘g‘rilarini o‘zgartirmang). Natijada bemor jadvalida faqat to‘g‘ri yozuvlar qolishi kerak." data-tekshir="SELECT fio, jshshir FROM bemor ORDER BY jshshir">
+  <script type="text/plain" class="baza">
+CREATE TABLE bemor (
+    bemor_id INTEGER PRIMARY KEY,
+    fio      TEXT NOT NULL,
+    jshshir  TEXT NOT NULL UNIQUE CHECK (length(jshshir) = 14),
+    tug_sana TEXT CHECK (tug_sana BETWEEN '1900-01-01' AND '2026-12-31')
+);
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Aliyeva Gulnoza', '30101995123456', '1995-01-10');
+  </script>
+  <script type="text/plain" class="kod">
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Karimov Anvar', '31203990000111', '1990-03-12');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES (NULL, '31502001234567', '2001-02-15');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Ergashev Sardor', '30101995123456', '1988-07-01');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871112223', '1987-05-20');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Tursunov Jasur', '3150200', '2003-09-09');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Rahimova Nilufar', '41808992223334', '2099-08-18');
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Karimov Anvar', '31203990000111', '1990-03-12');
+INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871112223', '1987-05-20');
+  </script></div>
+
+  <h3>10. Loyiha artefakti: o‘z tizimingizning DDL skripti</h3>
+  <p>13-amaliyotdagi ma’lumotlar modelingiz asosida <code>loyiha.sql</code> faylini tayyorlang va uni shu sahifadagi istalgan SQL oynada yoki DB Browser for SQLite’da ishga tushiring. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Skript boshida izoh: tizim nomi, muallif, sana; <code>PRAGMA foreign_keys = ON;</code></li>
+    <li data-pts="2">Modeldagi har bir jadval uchun CREATE TABLE, FK tartibida (avval ota jadvallar)</li>
+    <li data-pts="2">Har bir ustun uchun asoslangan tur; pul — INTEGER, telefon/JShShIR — TEXT, sana — 'YYYY-MM-DD'</li>
+    <li data-pts="2">Kamida 3 ta CHECK, 2 ta UNIQUE (shulardan bittasi tarkibli), 1 ta DEFAULT</li>
+    <li data-pts="1">Har bir jadvalga 3–5 ta to‘g‘ri test yozuvi (INSERT)</li>
+    <li data-pts="2">Har bir cheklov uchun uni buzadigan «yomon» INSERT va olingan xato xabari (izoh sifatida)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bola jadvalni otadan oldin yaratish</td><td>PostgreSQL/MySQL da xato: havola qilinayotgan jadval yo‘q</td><td>FK tartibida: mutaxassislik → shifokor → bemor → qabul</td></tr>
+    <tr><td>Pulni <code>REAL</code> da saqlash</td><td>0.1 + 0.2 ≠ 0.3 — hisobotda tiyinlar «yo‘qoladi»</td><td><code>INTEGER</code> (so‘m yoki tiyin) yoki <code>NUMERIC(12,2)</code></td></tr>
+    <tr><td>Telefonni <code>INTEGER</code> qilish</td><td>«+» va boshidagi 0 yo‘qoladi, katta sonlar to‘lib ketadi</td><td><code>TEXT</code> + kerak bo‘lsa format CHECK</td></tr>
+    <tr><td>CHECK bor, NOT NULL yo‘q</td><td>NULL qiymat CHECK dan o‘tib ketadi</td><td>majburiy ustunda <code>NOT NULL CHECK (…)</code></td></tr>
+    <tr><td>«Bir vaqtga bitta qabul»ni faqat ilovada tekshirish</td><td>bir vaqtda kelgan ikki so‘rov — ikki qabul (poyga holati)</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
+    <tr><td>SQLite’da <code>PRAGMA foreign_keys</code> ni unutish</td><td>«yetim» qabullar — mavjud bo‘lmagan bemorga havola</td><td>har ulanishda birinchi buyruq</td></tr>
+    <tr><td><code>CHECK</code> ichida <code>date('now')</code></td><td>SQLite: o‘zgaruvchan (non-deterministic) funksiya CHECK da taqiqlangan</td><td>qat’iy chegara yoki tekshiruvni triggerga/ilovaga o‘tkazish</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Ishlayotgan bazada <code>DROP TABLE</code> va ustunni o‘chirish — qaytarib bo‘lmaydigan amal. Real loyihada sxema o‘zgarishlari <b>migratsiya fayllari</b> ko‘rinishida versiyalanadi (Flyway, Liquibase, Django/Laravel migratsiyalari) va avval test bazada sinaladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: klinika bazasining to‘liq DDL skripti</h3>
+    <p>13-amaliyotdagi ER-diagramma (13.2-rasm) bo‘yicha beshta jadvalni yarating: <b>mutaxassislik</b>(mutax_id, nomi UNIQUE, narx CHECK &gt; 0), <b>shifokor</b>(shifokor_id, fio, mutax_id FK), <b>bemor</b>(bemor_id, fio, jshshir UNIQUE va 14 belgi, telefon), <b>xona</b>(xona_raqami PK, qavat), <b>qabul</b>(qabul_id, bemor_id FK, shifokor_id FK, xona_raqami FK, sana, vaqt, holat DEFAULT 'kutilmoqda' va CHECK ro‘yxati). Qabulda <b>ikkita</b> tarkibli UNIQUE: shifokor uchun va xona uchun (bir xonada bir vaqtda bitta qabul). Oxirida <code>qabul</code> jadvaliga aynan <b>3 ta</b> to‘g‘ri yozuv qo‘shing (buning uchun avval ota jadvallarni to‘ldiring). <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> tekshiruv jadvallar ro‘yxatini, FK lar sonini, UNIQUE cheklovlar sonini, holat standart qiymatini va qabullar sonini solishtiradi. Skriptni yozib bo‘lgach, o‘zingiz bitta «ikki marta band qilish» INSERT ini sinab ko‘ring — u xato berishi kerak (keyin uni o‘chirib, tekshiring).</p>
+    <div class="w-sql" data-title="Klinika: to‘liq sxema" data-rows="16" data-tekshir="SELECT (SELECT group_concat(name, ',') FROM (SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name)) AS jadvallar, (SELECT count(*) FROM pragma_foreign_key_list('shifokor')) AS fk_shifokor, (SELECT count(*) FROM pragma_foreign_key_list('qabul')) AS fk_qabul, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS uq_qabul, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS uq_bemor, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS uq_mutax, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS holat_standart, (SELECT count(*) FROM qabul) AS qabullar">
+    <script type="text/plain" class="baza">
+SELECT 1;
+    </script>
+    <script type="text/plain" class="kod">
+PRAGMA foreign_keys = ON;
+-- 1) mutaxassislik  2) shifokor  3) bemor  4) xona  5) qabul
+-- keyin test yozuvlari (qabulga aynan 3 ta)
+    </script>
+    <script type="text/plain" class="yechim">
+PRAGMA foreign_keys = ON;
+CREATE TABLE mutaxassislik (
+    mutax_id INTEGER PRIMARY KEY,
+    nomi     TEXT    NOT NULL UNIQUE,
+    narx     INTEGER NOT NULL CHECK (narx > 0)
+);
+CREATE TABLE shifokor (
+    shifokor_id INTEGER PRIMARY KEY,
+    fio         TEXT    NOT NULL,
+    mutax_id    INTEGER NOT NULL REFERENCES mutaxassislik(mutax_id)
+);
+CREATE TABLE bemor (
+    bemor_id INTEGER PRIMARY KEY,
+    fio      TEXT NOT NULL,
+    jshshir  TEXT NOT NULL UNIQUE CHECK (length(jshshir) = 14),
+    telefon  TEXT
+);
+CREATE TABLE xona (
+    xona_raqami INTEGER PRIMARY KEY,
+    qavat       INTEGER NOT NULL CHECK (qavat BETWEEN 1 AND 5)
+);
+CREATE TABLE qabul (
+    qabul_id    INTEGER PRIMARY KEY,
+    bemor_id    INTEGER NOT NULL REFERENCES bemor(bemor_id),
+    shifokor_id INTEGER NOT NULL REFERENCES shifokor(shifokor_id),
+    xona_raqami INTEGER NOT NULL REFERENCES xona(xona_raqami),
+    sana        TEXT NOT NULL,
+    vaqt        TEXT NOT NULL,
+    holat       TEXT NOT NULL DEFAULT 'kutilmoqda'
+                CHECK (holat IN ('kutilmoqda', 'keldi', 'kelmadi', 'bekor')),
+    UNIQUE (shifokor_id, sana, vaqt),
+    UNIQUE (xona_raqami, sana, vaqt)
+);
+INSERT INTO mutaxassislik (nomi, narx) VALUES ('terapevt', 120000), ('kardiolog', 180000);
+INSERT INTO shifokor (fio, mutax_id) VALUES ('Karimov Anvar', 1), ('Yusupova Lola', 2);
+INSERT INTO bemor (fio, jshshir, telefon) VALUES ('Aliyeva Gulnoza', '30101995123456', '+998909998877'), ('Ergashev Sardor', '31203990000111', NULL);
+INSERT INTO xona (xona_raqami, qavat) VALUES (101, 1), (204, 2);
+INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
+ (1, 1, 101, '2026-03-10', '09:00'),
+ (2, 2, 204, '2026-03-10', '09:00'),
+ (1, 2, 204, '2026-03-11', '10:00');
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Avtovokzalda bitta reysning bitta o‘rindig‘iga faqat bitta chipta» qoidasi qaysi cheklov bilan ifodalanadi?","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"Qoida ikki ustun birikmasi haqida — tarkibli UNIQUE."},
+   {"q":"Qaysi buyruqlar DDL ga kiradi?","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL — tuzilmani aniqlash. DML, DCL va TCL — boshqa guruhlar."},
+   {"q":"Narx ustuni uchun eng to‘g‘ri ta’rif qaysi?","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> (NOT NULL siz)"],"a":0,"e":"Butun so‘m, majburiy va musbat. NOT NULL siz NULL narx CHECK dan o‘tib ketadi."},
+   {"q":"Jadvalda 300 ta qator bor. <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> natijasi?","o":["Xato — DEFAULT qiymat kerak","300 qatorga bo‘sh satr yoziladi","Ustun NULL bilan qo‘shiladi","Jadval qayta yaratiladi"],"a":0,"e":"Eski qatorlar uchun qiymat bo‘lishi shart: <code>… NOT NULL DEFAULT 'Andijon'</code>."},
+   {"q":"Nega muhim biznes-qoidalar ilovadan tashqari bazada ham cheklov sifatida yoziladi?","o":["Import, boshqa ilovalar va qo‘lda so‘rovlar formani chetlab o‘tadi; baza hammaga birdek kafolat beradi","Baza tezroq ishlashi uchun","Forma kerak bo‘lmasligi uchun","Bu faqat SQLite talabi"],"a":0,"e":"Ma’lumotlar yaxlitligi — bazaning vazifasi; ilovadagi tekshiruv esa foydalanuvchiga qulay xabar berish uchun."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>DDL va DML farqi nimada? Har biriga misol keltiring.</summary><p>DDL tuzilmani aniqlaydi (CREATE TABLE, ALTER TABLE, DROP TABLE), DML ma’lumotlar bilan ishlaydi (INSERT, UPDATE, DELETE, SELECT).</p></details>
+    <details class="qa"><summary>Ma’lumotlar yaxlitligining qanday turlari bor va ular qaysi cheklovlar bilan ta’minlanadi?</summary><p>Mohiyat yaxlitligi — PRIMARY KEY; havola yaxlitligi — FOREIGN KEY; soha (domen) yaxlitligi — tur, NOT NULL, CHECK, UNIQUE; foydalanuvchi qoidalari — CHECK, trigger.</p></details>
+    <details class="qa"><summary>Nega telefon raqami va JShShIR TEXT turida saqlanadi?</summary><p>Ular bilan arifmetika qilinmaydi; boshidagi «+» va nollar saqlanishi kerak; uzunlik va formatni CHECK bilan tekshirish qulay.</p></details>
+    <details class="qa"><summary>Tarkibli UNIQUE nima va klinikada u qaysi muammoni hal qiladi?</summary><p>Bir nechta ustun birikmasining yagonaligi: UNIQUE (shifokor_id, sana, vaqt) bir shifokorga bir vaqtga ikki bemor yozilishini, hatto bir vaqtda kelgan so‘rovlarda ham, to‘sadi.</p></details>
+    <details class="qa"><summary>CHECK cheklovi NULL qiymatga qanday munosabatda bo‘ladi?</summary><p>CHECK faqat FALSE natijani rad etadi; NULL bilan shart NULL (noma’lum) bo‘ladi va qator qabul qilinadi. Shuning uchun majburiy ustunda NOT NULL alohida yoziladi.</p></details>
+    <details class="qa"><summary>DEFAULT qachon ishlaydi va qachon ishlamaydi?</summary><p>INSERT da ustun umuman ko‘rsatilmaganda ishlaydi. Aniq qiymat (hatto NULL) berilsa, DEFAULT qo‘llanmaydi.</p></details>
+    <details class="qa"><summary>SQLite’da FK tekshiruvining o‘ziga xosligi nimada?</summary><p>Orqaga moslik uchun standart holda o‘chiq: har bir ulanishda <code>PRAGMA foreign_keys = ON;</code> bajarilishi kerak. PostgreSQL va MySQL (InnoDB) da FK doim tekshiriladi.</p></details>
+    <details class="qa"><summary>Ishlayotgan tizimda sxemani qanday xavfsiz o‘zgartirish kerak?</summary><p>ALTER TABLE asosidagi migratsiya fayllari bilan: versiyalanadi, test bazada sinaladi, oldin zaxira nusxa olinadi; NOT NULL ustun qo‘shishda DEFAULT beriladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlar bazasini loyihalash, jadvallar va ular o‘rtasidagi bog‘lanishlarni yaratish»</b> (10 soat). Bu amaliyotda uning ikkinchi qismini bajarasiz: 13-amaliyotda tuzgan ma’lumotlar modelingiz (yoki pastdagi variant) uchun <b>to‘liq DDL skripti</b>, test ma’lumotlari va <b>cheklovlar sinovi jadvali</b> (cheklov → uni buzuvchi INSERT → olingan xato). Jadvallar orasidagi bog‘lanishlarni (ON DELETE qoidalari, M:N oraliq jadvallar) 15-amaliyotda kengaytirasiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
+   "Poliklinika: bemor, shifokor, mutaxassislik, qabul, retsept — bir vaqtga bitta qabul, holat DEFAULT, JShShIR 14 belgi.",
+   "Kutubxona: kitob, nusxa, o‘quvchi, berish — inventar raqami UNIQUE, qaytarish sanasi berish sanasidan keyin (CHECK).",
+   "Marketpleys: sotuvchi, mahsulot, kategoriya, buyurtma, buyurtma_qatori — qoldiq >= 0, soni > 0, narx > 0.",
+   "HEMIS: talaba, guruh, fan, o‘qituvchi, baho — ball 0–100, kurs 1–4, UNIQUE (talaba_id, fan_id, semestr).",
+   "Fitnes-klub: a’zo, abonement, murabbiy, mashg‘ulot, tashrif — abonement tugash sanasi boshlanishidan keyin.",
+   "Mehmonxona: xona, xona_turi, mehmon, bron, to‘lov — chiqish sanasi kirishdan keyin, kishilar soni 1–6.",
+   "Ovqat yetkazish: restoran, taom, mijoz, kuryer, buyurtma — holat ro‘yxati, yetkazish narxi >= 0, DEFAULT holat.",
+   "Avtomaktab: o‘quvchi, guruh, instruktor, avtomobil, dars — UNIQUE (instruktor_id, sana, vaqt), davlat raqami UNIQUE.",
+   "Dorixona: filial, dori, partiya, savdo — yaroqlilik muddati ishlab chiqarilgan sanadan keyin, miqdor > 0.",
+   "Transport kartasi: karta, egasi, to‘ldirish, tranzaksiya — balans >= 0, karta raqami 16 belgi, DEFAULT holat 'faol'.",
+   "IT-kurslar: kurs, guruh, o‘qituvchi, tinglovchi, to‘lov — to‘lov summasi > 0, guruh sig‘imi 5–25, email UNIQUE."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Skript xatosiz ishlaydi; barcha jadvallar FK tartibida, turlari asoslangan</td><td>2</td></tr>
+    <tr><td>Variantdagi biznes-qoidalar PK, NOT NULL, UNIQUE, CHECK, DEFAULT, FK bilan to‘liq ifodalangan</td><td>1</td></tr>
+    <tr><td>Test ma’lumotlari va cheklovlar sinovi jadvali (har bir cheklov uchun yomon INSERT va xato)</td><td>1</td></tr>
+    <tr><td>Kamida bitta ALTER TABLE migratsiyasi va qarorlar izohi (nima uchun shu tur/cheklov)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Modeldan DDL ga</b>Mohiyat → CREATE TABLE, atribut → tur va cheklovli ustun, bog‘lanish → FOREIGN KEY.</div>
+    <div><b>Lug‘at → cheklov</b>«Majburiy» → NOT NULL, «yagona» → UNIQUE, «faqat shular» → CHECK, «berilmasa» → DEFAULT.</div>
+    <div><b>Tarkibli UNIQUE</b>Bir vaqtga bitta qabul, bir o‘rindiqqa bitta chipta — poyga holatida ham kafolat.</div>
+    <div><b>To‘g‘ri tur</b>Pul — INTEGER, telefon va JShShIR — TEXT, sana — 'YYYY-MM-DD'.</div>
+    <div><b>NULL tuzog‘i</b>CHECK va UNIQUE NULL ni to‘smaydi — majburiy ustunga NOT NULL.</div>
+    <div><b>Tartib va FK</b>Avval ota jadvallar; SQLite’da PRAGMA foreign_keys = ON.</div>
+    <div><b>Sinab ko‘ring</b>Har bir cheklovga uni buzuvchi INSERT — DDL ning eng yaxshi testi. Keyingi qadam: bog‘lanishlar (15-amaliyot).</div>
+  </div>
+</section>

@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "8-ma’ruzada bazaning «chizmasini» chizdik: mohiyatlar, bog‘lanishlar, normal shakllar. Endi chizmadan g‘isht teramiz: <b>jadvallar</b>, ularning <b>maydonlari</b>, <b>kalitlari</b> va jadvallarni bir-biriga mahkam bog‘laydigan <b>tashqi kalitlar</b>. Bu darsda SQL’da cheklovli jadvallar yaratasiz, kalit qidiruvchi simulyatorda kalit nomzodlarini topasiz va «o‘chirsam nima bo‘ladi?» degan savolga CASCADE simulyatorida javob olasiz.",
+  "goals": [
+    "relyatsion jadval (munosabat), satr, ustun, domen, daraja va quvvat tushunchalarini aniq qo‘llay olasiz",
+    "jadvalning xossalarini va maydonlar uchun ma’lumot turlarini to‘g‘ri tanlay olasiz",
+    "superkalit, kalit nomzodi, birlamchi, muqobil va tashqi kalitlarni farqlab, tabiiy va surrogat kalit o‘rtasida asosli tanlov qila olasiz",
+    "NOT NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY va FOREIGN KEY cheklovlari bilan jadval yarata olasiz",
+    "1:1, 1:N va M:N bog‘lanishlarni SQL’da amalga oshira olasiz",
+    "ON DELETE / ON UPDATE harakatlarini (RESTRICT, CASCADE, SET NULL) vaziyatga qarab tanlay olasiz"
+  ],
+  "z": "Kalit — jadvalning pasporti",
+  "pyto": "Cheklovlar — bu dasturchiga ishonchsizlik emas, balki <b>bazaning immun tizimi</b>. Ilovada tekshiruv bo‘lsa ham, ertaga ma’lumot boshqa ilovadan, import skriptidan yoki qo‘lda SQL bilan keladi. Qoida bazada yozilgan bo‘lsa, uni hech kim chetlab o‘tolmaydi."
+}
+-->
+<div class="hook"><b class="q">Bitta pasport — ikki talaba, egasiz chiptalar va «arvoh» buyurtmalar. Qayerdan?</b><p>Universitet tizimiga import paytida bitta talaba ikki marta kiritilgan: biri «Valiyev Aziz», ikkinchisi «Aziz Valiyev». Endi baholarning yarmi bir yozuvda, yarmi boshqasida, stipendiya esa ikki marta hisoblangan. Avtovokzal bazasida bekor qilingan reys o‘chirilgan, lekin unga sotilgan 40 ta chipta «hech qayerga» olib boradi. Uzum’ga o‘xshash do‘konda o‘chirilgan mahsulotga bog‘langan buyurtmalar hisobotni buzmoqda. Uchala muammoning ham yechimi bitta: jadvallarni to‘g‘ri <b>kalitlar</b> va <b>bog‘lanishlar</b> bilan yaratish. Bugun aynan shu ishni SQL’da bajaramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Jadval (munosabat, relation)","d":"Bir xil tuzilishdagi yozuvlar to‘plami: ustunlar — atributlar, satrlar — yozuvlar (kortejlar)."},
+   {"t":"Domen (domain)","d":"Atribut qabul qilishi mumkin bo‘lgan qiymatlar to‘plami: ball — 0..100 butun sonlar, holat — {yangi, tasdiqlangan, bekor}."},
+   {"t":"Superkalit (superkey)","d":"Har bir satrni yagona aniqlaydigan ustunlar to‘plami; ortiqcha ustunlar ham bo‘lishi mumkin."},
+   {"t":"Kalit nomzodi (candidate key)","d":"Minimal superkalit: undan birorta ustunni olib tashlasangiz, yagonalik yo‘qoladi."},
+   {"t":"Birlamchi kalit (primary key, PK)","d":"Kalit nomzodlaridan tanlangan, satrlarni aniqlash uchun asosiy kalit. NULL bo‘lmaydi va takrorlanmaydi."},
+   {"t":"Muqobil kalit (alternate key)","d":"Birlamchi sifatida tanlanmagan kalit nomzodi; odatda UNIQUE cheklovi bilan himoyalanadi (pasport, email)."},
+   {"t":"Tashqi kalit (foreign key, FK)","d":"Bir jadvaldagi ustun(lar) qiymati boshqa jadvalning kalitiga havola qiladi: chipta.reys_id → reys.id."},
+   {"t":"Surrogat kalit (surrogate key)","d":"Ma’noga ega bo‘lmagan, tizim generatsiya qiladigan kalit: avtoinkrement id yoki UUID."},
+   {"t":"Referensial yaxlitlik","d":"Tashqi kalit qiymati yo mavjud yozuvga havola qiladi, yo NULL bo‘ladi — «yetim» yozuvlar yo‘q."},
+   {"t":"Oraliq jadval (junction table)","d":"M:N bog‘lanishni ikki 1:N bog‘lanishga aylantiruvchi jadval: reys_haydovchi(reys_id, haydovchi_id)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jadval tushunchasi" data-sub="9.1-mavzu">
+  <h2>Ma’lumotlar bazasida jadval tushunchasi</h2>
+  <p class="lead-p">Jadval Excel varag‘iga o‘xshaydi, lekin undan muhim farqi bor: relyatsion jadval matematik <b>munosabat</b> (relation) tushunchasiga asoslangan va qat’iy qoidalarga bo‘ysunadi. Aynan shu qoidalar SQL so‘rovlarini bashorat qilinadigan va optimallashtiriladigan qiladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Jadval (munosabat)</strong> — sarlavha (atributlar nomlari va ularning domenlari) va tanadan (shu atributlar qiymatlaridan tuzilgan kortejlar to‘plami) iborat tuzilma. Atributlar soni jadvalning <b>darajasi</b> (degree), satrlar soni esa <b>quvvati</b> (cardinality) deyiladi.</p></div>
+
+  <div class="table-wrap"><div class="cap">9.1-jadval. Bir tushunchaning uch xil nomi</div>
+  <table><thead><tr><th>Relyatsion nazariya</th><th>SQL / MBBT</th><th>Kundalik til</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Munosabat (relation)</td><td>Jadval (table)</td><td>Fayl, varaq</td><td><code>talabalar</code></td></tr>
+    <tr><td>Kortej (tuple)</td><td>Satr (row)</td><td>Yozuv</td><td>(17, 'Aziz Valiyev', 'KT-21')</td></tr>
+    <tr><td>Atribut (attribute)</td><td>Ustun (column)</td><td>Maydon</td><td><code>guruh</code></td></tr>
+    <tr><td>Domen (domain)</td><td>Ma’lumot turi + cheklov</td><td>Ruxsat etilgan qiymatlar</td><td><code>INTEGER CHECK(ball BETWEEN 0 AND 100)</code></td></tr>
+    <tr><td>Daraja / quvvat</td><td>Ustunlar / satrlar soni</td><td>«Eni» va «bo‘yi»</td><td>5 ustun, 20 000 satr</td></tr>
+  </tbody></table></div>
+
+  <h3>Relyatsion jadvalning xossalari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kalit: Takroriy satrlar yo‘q</h4><p style="margin:0">To‘plamda bir xil element ikki marta bo‘lmaydi. Amalda buni birlamchi kalit ta’minlaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: Satrlar tartibi ahamiyatsiz</h4><p style="margin:0">Jadvalda «birinchi» va «oxirgi» satr yo‘q. Tartib kerak bo‘lsa — so‘rovda <code>ORDER BY</code>.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kubik: Atomar qiymatlar</h4><p style="margin:0">Har bir katakda bitta qiymat (1NF): telefonlar ro‘yxati bitta katakda emas, alohida jadvalda.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-royxat: Ustun nomlari yagona</h4><p style="margin:0">Ustunlar tartibi ham nazariy jihatdan ahamiyatsiz — ularga nom bilan murojaat qilinadi (<code>SELECT *</code> ga tayanmang).</p></div>
+  </div>
+
+  <h3>Maydonlar uchun ma’lumot turlari</h3>
+  <p>Tur — domenning birinchi chegarasi. Noto‘g‘ri tur keyinchalik qimmat migratsiyalarga olib keladi.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Tez-tez ishlatiladigan turlar (PostgreSQL va SQLite)</div>
+  <table><thead><tr><th>Ma’lumot</th><th>PostgreSQL</th><th>SQLite</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Identifikator</td><td><code>BIGINT GENERATED ALWAYS AS IDENTITY</code> yoki <code>UUID</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>SQLite’da u rowid bilan bir xil va avtomatik o‘sadi</td></tr>
+    <tr><td>Ism, nom</td><td><code>VARCHAR(100)</code>, <code>TEXT</code></td><td><code>TEXT</code></td><td>Unicode: o‘, g‘, ’ belgilari</td></tr>
+    <tr><td>Pul</td><td><code>NUMERIC(12,2)</code></td><td><code>INTEGER</code> (tiyinda)</td><td>FLOAT emas</td></tr>
+    <tr><td>Sana / vaqt</td><td><code>DATE</code>, <code>TIMESTAMPTZ</code></td><td><code>TEXT</code> (ISO 8601)</td><td>'2026-11-28 09:30'</td></tr>
+    <tr><td>Ha / yo‘q</td><td><code>BOOLEAN</code></td><td><code>INTEGER</code> 0/1</td><td>CHECK bilan cheklang</td></tr>
+    <tr><td>Telefon, pasport</td><td><code>VARCHAR(20)</code></td><td><code>TEXT</code></td><td>Son emas: boshidagi + va 0 yo‘qolmasin</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Nomlash kelishuvi</span><p>Jadval va ustunlar uchun bitta uslubni tanlang va hamma joyda unga amal qiling: kichik harflar va pastki chiziq (<code>snake_case</code>), lotin harflarida apostrofsiz (<code>yolovchi</code>, <code>orindiq</code>), tashqi kalit — <code>&lt;jadval&gt;_id</code>. Ko‘plikda (<code>talabalar</code>) yoki birlikda (<code>talaba</code>) — muhim emas, muhimi bir xil bo‘lishi.</p></div>
+
+  <p>Birinchi jadvalingizni yarating. SQLite brauzerning o‘zida ishlaydi; <b>Tekshirish</b> yaratilgan jadval tuzilishini namunaviy yechim bilan solishtiradi.</p>
+  <div class="w-sql" data-title="1. Yo‘lovchilar jadvali" data-desc="yolovchilar jadvalini yarating: id INTEGER PRIMARY KEY; fish TEXT NOT NULL; pasport TEXT NOT NULL UNIQUE; telefon TEXT; tugilgan_sana TEXT NOT NULL. Ustunlar aynan shu tartibda bo‘lsin. Tekshiruv ustun nomi, turi, NOT NULL va PK belgilarini solishtiradi." data-rows="8" data-tekshir="SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar') ORDER BY cid">
+  <script type="text/plain" class="baza">
+-- bo‘sh baza
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE yolovchilar (
+  id INTEGER PRIMARY KEY,
+  fish TEXT NOT NULL
+  -- qolgan ustunlar
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE yolovchilar (
+  id INTEGER PRIMARY KEY,
+  fish TEXT NOT NULL,
+  pasport TEXT NOT NULL UNIQUE,
+  telefon TEXT,
+  tugilgan_sana TEXT NOT NULL
+);
+SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
+  </script></div>
+
+  <div class="w-trials" data-title="Cheklovlar ishda: bashorat qiling"><script type="application/json">
+  [{"t":"Bo‘sh F.I.Sh.","task":"<p>Yuqoridagi jadvalga quyidagini qo‘shamiz: <code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Xato: NOT NULL cheklovi buzildi","Satr qo‘shiladi, fish bo‘sh qoladi","fish avtomatik '' bo‘ladi","Faqat ogohlantirish chiqadi"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL — qiymat majburiy. Ilova tekshiruvni unutsa ham, baza noto‘g‘ri yozuvni qabul qilmaydi."},
+   {"t":"Bir xil pasport","task":"<p>Jadvalda <code>AB1234567</code> pasportli yo‘lovchi bor. Yana xuddi shu pasport bilan boshqa ism kiritilmoqda.</p>","predict":{"q":"Natija?","o":["UNIQUE cheklovi xatosi","Ikkinchi yozuv birinchisini almashtiradi","Ikkalasi ham saqlanadi","Pasport avtomatik o‘zgartiriladi"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"Pasport — muqobil (tabiiy) kalit. UNIQUE hook’dagi «bitta pasport — ikki talaba» muammosini butunlay yo‘qotadi."},
+   {"t":"Telefon kiritilmadi","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Satr qo‘shiladi, telefon NULL bo‘ladi","Xato: telefon majburiy","id ham NULL bo‘ladi","Xato: tartib noto‘g‘ri"],"a":0},"result":"Satr qo‘shildi, <code>id</code> avtomatik berildi, <code>telefon</code> = NULL.","why":"telefon ustunida NOT NULL yo‘q — ixtiyoriy. <code>INTEGER PRIMARY KEY</code> esa SQLite’da avtomatik qiymat oladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maydonlar va kalitlar" data-sub="9.2-mavzu">
+  <h2>Jadvallarning maydonlari va kalitlari</h2>
+  <p class="lead-p">Har bir fuqaroni pasport raqami, har bir avtomobilni davlat raqami, har bir talabani ID kartasi aniqlaydi. Jadvalda bu vazifani <b>kalit</b> bajaradi. Kalitsiz jadval — ismi bor, lekin pasporti yo‘q odamlar ro‘yxati: «Aziz Valiyev» degan uch kishidan qaysi biri baho olganini hech kim bilmaydi.</p>
+
+  <h3>Kalitlar ierarxiyasi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 720 240" role="img" aria-label="Kalitlar ierarxiyasi">
+      <defs><pattern id="m09-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="240" fill="#0B1B33"/><rect width="720" height="240" fill="url(#m09-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="20" y="20" width="680" height="200" rx="10" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="36" y="42" fill="#7DD3FC" font-weight="600">SUPERKALITLAR</text><text x="36" y="60" fill="#AFC6E2" font-size="11">{chipta_no, narx}, {reys_id, orindiq, sana} ...</text>
+        <rect x="60" y="76" width="600" height="130" rx="10" fill="none" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="76" y="98" fill="#FDE68A" font-weight="600">KALIT NOMZODLARI (minimal)</text>
+        <rect x="90" y="114" width="250" height="76" rx="8" fill="none" stroke="#4ADE80" stroke-width="2"/>
+        <text x="215" y="138" fill="#4ADE80" text-anchor="middle" font-weight="600">BIRLAMCHI KALIT</text>
+        <text x="215" y="160" fill="#EAF4FF" text-anchor="middle">{chipta_no}</text>
+        <text x="215" y="178" fill="#AFC6E2" text-anchor="middle" font-size="10.5">bittasi tanlanadi</text>
+        <rect x="380" y="114" width="250" height="76" rx="8" fill="none" stroke="#EAF4FF" stroke-dasharray="5 4"/>
+        <text x="505" y="138" fill="#EAF4FF" text-anchor="middle" font-weight="600">MUQOBIL KALITLAR</text>
+        <text x="505" y="160" fill="#EAF4FF" text-anchor="middle">{reys_id, orindiq}</text>
+        <text x="505" y="178" fill="#AFC6E2" text-anchor="middle" font-size="10.5">UNIQUE bilan himoyalanadi</text>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> Superkalit ⊇ kalit nomzodi ⊇ birlamchi kalit; tanlanmagan nomzodlar — muqobil kalitlar</figcaption>
+  </figure>
+
+  <div class="callout warn"><span class="ct">Magistr darajasidagi nozik nuqta</span><p>Kalitni <b>ma’lumotga qarab isbotlab bo‘lmaydi</b>, faqat <b>rad etish</b> mumkin. Bugun jadvaldagi 6 ta qatorda «yolovchi_pasport + sana» takrorlanmasligi mumkin, lekin ertaga bitta yo‘lovchi bir kunda ikki reysga chipta oladi. Kalit — predmet sohasi qoidasi («bitta reysda bitta o‘rindiq bitta marta sotiladi»), ma’lumotdagi tasodif emas.</p></div>
+
+  <p>Quyidagi simulyatorda AvtoBilet’ning <code>chiptalar</code> jadvalidagi 8 ta qator berilgan. Ustunlarni belgilang — simulyator tanlangan to‘plam superkalit, kalit nomzodi yoki kalit emasligini ma’lumot bo‘yicha tekshiradi va takrorlangan qatorlarni ko‘rsatadi.</p>
+  <div class="card" id="m09-key">
+    <style>
+      #m09-key .m09-cols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m09-key .m09-cols button{border:1.5px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:5px 10px;font:600 .8rem var(--f-mono);cursor:pointer}
+      #m09-key .m09-cols button.on{background:var(--accent);color:var(--bg);border:1.5px solid var(--accent)}
+      #m09-key .m09-tw{overflow-x:auto}
+      #m09-key table{border-collapse:collapse;width:100%;font:500 .8rem var(--f-mono)}
+      #m09-key th,#m09-key td{border:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+      #m09-key th.on,#m09-key td.on{background:rgba(var(--accent-rgb),.16)}
+      #m09-key tr.dup td{background:rgba(248,113,113,.18)}
+      #m09-key .m09-out{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalit: Simulyator: kalit qidiruvchi</h4>
+    <div class="m09-cols"></div>
+    <div class="m09-tw"><div class="table-wrap"><table class="m09-t"></table></div></div>
+    <div class="m09-out">Kamida bitta ustunni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-key'); if(!w) return;
+    var C=['chipta_no','reys_id','orindiq','yolovchi_pasport','sana','narx'];
+    var D=[
+      ['T-1001',12,3,'AB1234567','2026-12-01',120000],['T-1002',12,4,'AC7654321','2026-12-01',120000],['T-1003',12,5,'AD1112233','2026-12-01',120000],
+      ['T-1004',15,3,'AB1234567','2026-12-02',95000],['T-1005',15,4,'AE5556677','2026-12-02',95000],['T-1006',18,3,'AC7654321','2026-12-01',60000],
+      ['T-1007',18,9,'AF9998877','2026-12-01',60000],['T-1008',15,5,'AD1112233','2026-12-02',95000]
+    ];
+    var sel={}, cols=w.querySelector('.m09-cols'), t=w.querySelector('.m09-t'), out=w.querySelector('.m09-out');
+    function uniq(ix){ var seen={}, dup={}; D.forEach(function(r,i){ var k=ix.map(function(j){return r[j];}).join('|'); if(seen[k]!==undefined){ dup[i]=1; dup[seen[k]]=1; } else seen[k]=i; }); return dup; }
+    function draw(){
+      var ix=C.map(function(c,i){return i;}).filter(function(i){return sel[i];});
+      var dup=ix.length?uniq(ix):{};
+      var h='<tr>'+C.map(function(c,i){return '<th'+(sel[i]?' class="on"':'')+'>'+c+'</th>';}).join('')+'</tr>';
+      D.forEach(function(r,i){ h+='<tr'+(dup[i]?' class="dup"':'')+'>'+r.map(function(v,j){return '<td'+(sel[j]?' class="on"':'')+'>'+v+'</td>';}).join('')+'</tr>'; });
+      t.innerHTML=h;
+      if(!ix.length){ out.innerHTML='Kamida bitta ustunni tanlang.'; return; }
+      var nm='{'+ix.map(function(i){return C[i];}).join(', ')+'}';
+      if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' — <b>kalit emas</b>: qizil qatorlarda qiymatlar takrorlangan.'; return; }
+      var minimal=ix.every(function(j){ var r=ix.filter(function(x){return x!==j;}); return !r.length || Object.keys(uniq(r)).length>0; });
+      var sem='';
+      if(ix.length===1&&ix[0]===0) sem=' Bu tabiiy birlamchi kalit uchun yaxshi tanlov: chipta raqami predmet sohasida ham yagona.';
+      else if(ix.length===2&&sel[1]&&sel[2]) sem=' Bu predmet sohasi qoidasi: bitta reysda bitta o‘rindiq bir marta sotiladi. UNIQUE(reys_id, orindiq) cheklovi bilan himoyalang.';
+      else if(sel[3]&&sel[4]&&ix.length===2) sem=' Diqqat: ma’lumotda takror yo‘q, lekin bu tasodif — yo‘lovchi bir kunda ikki reysga chipta olishi mumkin. Semantik jihatdan kalit emas!';
+      else if(sel[3]&&sel[1]&&ix.length===2) sem=' Ma’lumotga ko‘ra yagona. Lekin yo‘lovchi bir reysga oilasi uchun bir nechta chipta ola oladimi? Javob biznes qoidasiga bog‘liq.';
+      out.innerHTML=(minimal?':ik-ok: '+nm+' — <b>kalit nomzodi</b> (minimal superkalit) shu ma’lumotlar bo‘yicha.':':ik-info: '+nm+' — <b>superkalit</b>, lekin minimal emas: bir ustunni olib tashlasangiz ham yagonalik saqlanadi.')+sem;
+    }
+    C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',function(){ sel[i]=!sel[i]; b.classList.toggle('on',!!sel[i]); draw(); }); cols.appendChild(b); });
+    draw();
+  })();
+  </script>
+
+  <h3>Tabiiy yoki surrogat kalit?</h3>
+  <div class="table-wrap"><div class="cap">9.3-jadval. Tabiiy va surrogat kalitlarni solishtirish</div>
+  <table><thead><tr><th>Mezon</th><th>Tabiiy kalit (pasport, JSHSHIR, ISBN)</th><th>Surrogat kalit (id, UUID)</th></tr></thead><tbody>
+    <tr><td>Ma’no</td><td>Predmet sohasida ma’noga ega</td><td>Ma’nosiz, faqat identifikatsiya uchun</td></tr>
+    <tr><td>Barqarorlik</td><td>O‘zgarishi mumkin (pasport almashtiriladi)</td><td>Hech qachon o‘zgarmaydi</td></tr>
+    <tr><td>Hajm va tezlik</td><td>Ko‘pincha uzun matn, tashqi kalitlarda takrorlanadi</td><td>Ixcham butun son, tez JOIN</td></tr>
+    <tr><td>Maxfiylik</td><td>Shaxsga doir ma’lumot boshqa jadvallarga «tarqaladi»</td><td>Shaxsiy ma’lumot bitta jadvalda qoladi</td></tr>
+    <tr><td>Takrorlanish xavfi</td><td>Yagonalik tabiiy ravishda tekshiriladi</td><td>Alohida UNIQUE bo‘lmasa, dublikatlar paydo bo‘ladi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Amaliy qoida</span><p>Ko‘p loyihalarda eng yaxshi variant — <b>ikkalasi</b>: birlamchi kalit sifatida surrogat <code>id</code>, tabiiy kalitga esa <code>UNIQUE NOT NULL</code>. Shunda JOIN’lar tez, pasport almashsa — bitta qator yangilanadi, dublikat esa baribir taqiqlangan. Hook’dagi «ikki marta kiritilgan talaba» muammosi aynan tabiiy kalitga UNIQUE qo‘yilmagani uchun yuzaga kelgan.</p></div>
+
+  <h3>Maydon cheklovlari</h3>
+  <div class="table-wrap"><div class="cap">9.4-jadval. SQL cheklovlari</div>
+  <table><thead><tr><th>Cheklov</th><th>Vazifasi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><code>PRIMARY KEY</code></td><td>Yagona va NULL bo‘lmagan identifikator</td><td><code>id INTEGER PRIMARY KEY</code></td></tr>
+    <tr><td><code>NOT NULL</code></td><td>Qiymat majburiy</td><td><code>fish TEXT NOT NULL</code></td></tr>
+    <tr><td><code>UNIQUE</code></td><td>Takrorlanmas (bir yoki bir nechta ustun)</td><td><code>UNIQUE(reys_id, orindiq)</code></td></tr>
+    <tr><td><code>CHECK</code></td><td>Domen qoidasi</td><td><code>CHECK(narx &gt; 0)</code>, <code>CHECK(holat IN ('band','sotilgan','qaytarilgan'))</code></td></tr>
+    <tr><td><code>DEFAULT</code></td><td>Qiymat berilmasa ishlatiladigan qiymat</td><td><code>holat TEXT DEFAULT 'band'</code></td></tr>
+    <tr><td><code>FOREIGN KEY</code></td><td>Boshqa jadvalga havola, referensial yaxlitlik</td><td><code>REFERENCES reyslar(id)</code></td></tr>
+  </tbody></table></div>
+
+  <div class="w-sql" data-title="2. Chiptalar: tarkibli UNIQUE va CHECK" data-desc="chiptalar jadvalini yarating: id INTEGER PRIMARY KEY; reys_id INTEGER NOT NULL; orindiq INTEGER NOT NULL CHECK(orindiq BETWEEN 1 AND 50); narx INTEGER NOT NULL CHECK(narx &gt; 0); holat TEXT NOT NULL DEFAULT 'band' CHECK(holat IN ('band','sotilgan','qaytarilgan')); va jadval darajasida UNIQUE(reys_id, orindiq). Tekshiruv ustunlar tuzilmasi va UNIQUE indekslar sonini solishtiradi." data-rows="10" data-tekshir="SELECT name, type, [notnull], dflt_value, pk, (SELECT COUNT(*) FROM pragma_index_list('chiptalar') WHERE [unique] = 1) FROM pragma_table_info('chiptalar') ORDER BY cid">
+  <script type="text/plain" class="baza">
+-- bo‘sh baza
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE chiptalar (
+  id INTEGER PRIMARY KEY,
+  reys_id INTEGER NOT NULL,
+  orindiq INTEGER NOT NULL
+  -- narx, holat va UNIQUE(...) ni qo‘shing
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE chiptalar (
+  id INTEGER PRIMARY KEY,
+  reys_id INTEGER NOT NULL,
+  orindiq INTEGER NOT NULL CHECK(orindiq BETWEEN 1 AND 50),
+  narx INTEGER NOT NULL CHECK(narx > 0),
+  holat TEXT NOT NULL DEFAULT 'band' CHECK(holat IN ('band','sotilgan','qaytarilgan')),
+  UNIQUE(reys_id, orindiq)
+);
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 9.2-mavzu"><script type="application/json">
+  [{"s":"Har bir kalit nomzodi superkalit hisoblanadi.","a":true,"e":"Kalit nomzodi — minimal superkalit; demak u superkalitlar to‘plamiga kiradi."},
+   {"s":"Jadvaldagi joriy ma’lumotlarda takrorlanmaydigan har qanday ustun kalit bo‘ladi.","a":false,"e":"Kalit predmet sohasi qoidasidan kelib chiqadi; joriy ma’lumot uni faqat rad eta oladi."},
+   {"s":"Birlamchi kalit ustunida NULL qiymat bo‘lishi mumkin.","a":false,"e":"PK yagona va NULL bo‘lmasligi kerak (entity integrity)."},
+   {"s":"Surrogat id ishlatilsa ham, tabiiy kalitga UNIQUE qo‘yish tavsiya etiladi.","a":true,"e":"Aks holda bitta odam ikki xil id bilan ikki marta kiritilishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bog‘lanishlar" data-sub="9.3-mavzu">
+  <h2>Jadvallar o‘rtasidagi bog‘lanishlarni tashkil etish</h2>
+  <p class="lead-p">Normallashtirish ma’lumotni ko‘p jadvalga «sochib» yubordi. Endi ularni qayta bog‘lash kerak — shunday bog‘lashki, havola hech qachon bo‘shliqqa ishora qilmasin. Bu vazifani <b>tashqi kalit</b> bajaradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Tashqi kalit (FOREIGN KEY)</strong> — bola (child) jadvaldagi ustun(lar) bo‘lib, uning har bir qiymati ota (parent) jadvaldagi birlamchi yoki muqobil kalit qiymatiga teng bo‘lishi yoki NULL bo‘lishi shart. Bu talab <strong>referensial yaxlitlik</strong> deyiladi.</p></div>
+
+  <h3>Uch turdagi bog‘lanishni amalga oshirish</h3>
+  <div class="tabs">
+    <div class="tab" data-label="1:N">
+      <p>Eng ko‘p uchraydigan bog‘lanish. Tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.</p>
+      <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE reyslar (
+  id INTEGER PRIMARY KEY,
+  yonalish TEXT NOT NULL,
+  jonash_vaqti TEXT NOT NULL
+);
+CREATE TABLE chiptalar (
+  id INTEGER PRIMARY KEY,
+  reys_id INTEGER NOT NULL REFERENCES reyslar(id),   -- har bir chipta bitta reysga
+  orindiq INTEGER NOT NULL,
+  UNIQUE(reys_id, orindiq)
+);</pre>
+    </div>
+    <div class="tab" data-label="M:N">
+      <p>Oraliq jadval ikki 1:N bog‘lanishga ajratadi. Uning birlamchi kaliti — ikki tashqi kalitning birikmasi; qo‘shimcha atributlar (rol, sana) ham shu yerda saqlanadi.</p>
+      <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE reys_haydovchi (
+  reys_id      INTEGER NOT NULL REFERENCES reyslar(id) ON DELETE CASCADE,
+  haydovchi_id INTEGER NOT NULL REFERENCES haydovchilar(id),
+  rol          TEXT NOT NULL CHECK(rol IN ('asosiy','almashinuvchi')),
+  PRIMARY KEY (reys_id, haydovchi_id)
+);</pre>
+    </div>
+    <div class="tab" data-label="1:1">
+      <p>Tashqi kalit + UNIQUE. Ko‘pincha jadvallarni ajratish sababi — kamdan-kam ishlatiladigan yoki maxfiy ma’lumotni alohida saqlash (masalan, talabaning tibbiy ma’lumotlari).</p>
+      <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE tolovlar (
+  id INTEGER PRIMARY KEY,
+  chipta_id INTEGER NOT NULL UNIQUE REFERENCES chiptalar(id),  -- bitta chiptaga bitta to‘lov
+  summa INTEGER NOT NULL CHECK(summa &gt; 0),
+  provayder TEXT NOT NULL
+);</pre>
+    </div>
+    <div class="tab" data-label="O‘ziga havola">
+      <p>Jadval o‘ziga havola qilishi mumkin: fanning prerekviziti ham fan, xodimning rahbari ham xodim.</p>
+      <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE fanlar (
+  id INTEGER PRIMARY KEY,
+  nomi TEXT NOT NULL,
+  prerekvizit_id INTEGER REFERENCES fanlar(id)   -- NULL: prerekviziti yo‘q
+);</pre>
+    </div>
+  </div>
+  <div class="callout warn"><span class="ct">SQLite xususiyati</span><p>SQLite’da tashqi kalitlar tekshiruvi sukut bo‘yicha o‘chirilgan — har bir ulanishda <code>PRAGMA foreign_keys = ON;</code> buyrug‘ini berish kerak. PostgreSQL va MySQL (InnoDB) da tekshiruv doimo yoqilgan. Bu misol MBBT tanlovi fizik loyihaga qanday ta’sir qilishini yaxshi ko‘rsatadi.</p></div>
+
+  <h3>Ota yozuv o‘chirilsa yoki o‘zgarsa: ON DELETE / ON UPDATE</h3>
+  <div class="table-wrap"><div class="cap">9.5-jadval. Referensial harakatlar</div>
+  <table><thead><tr><th>Harakat</th><th>Ota yozuv o‘chirilganda</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td><code>RESTRICT</code> / <code>NO ACTION</code></td><td>Bola yozuvlar bo‘lsa, o‘chirish rad etiladi (sukut bo‘yicha)</td><td>Moliyaviy va yuridik ma’lumotlar: sotilgan chiptasi bor reysni o‘chirib bo‘lmaydi</td></tr>
+    <tr><td><code>CASCADE</code></td><td>Bola yozuvlar ham o‘chiriladi</td><td>Kompozitsiya: buyurtma va uning qatorlari, reys va haydovchi biriktirishlari</td></tr>
+    <tr><td><code>SET NULL</code></td><td>Bola yozuvdagi tashqi kalit NULL bo‘ladi</td><td>Ixtiyoriy bog‘lanish: o‘chirilgan kurator o‘rniga guruh «kuratorsiz» qoladi</td></tr>
+    <tr><td><code>SET DEFAULT</code></td><td>Tashqi kalit sukut qiymatiga o‘tadi</td><td>Kamdan-kam: «noma’lum» kategoriya</td></tr>
+  </tbody></table></div>
+
+  <p>Simulyatorda reyslardan birini o‘chirib ko‘ring. Har bir harakat turida bog‘liq chiptalar bilan nima bo‘lishini kuzating.</p>
+  <div class="card" id="m09-fk">
+    <style>
+      #m09-fk .m09-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m09-fk .m09-ctl button{border:1.5px solid var(--accent);background:transparent;color:var(--text);border-radius:6px;padding:6px 10px;font:600 .8rem var(--f-mono);cursor:pointer}
+      #m09-fk .m09-ctl button.on{background:var(--accent);color:var(--bg)}
+      #m09-fk .m09-g{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+      @media(max-width:640px){#m09-fk .m09-g{grid-template-columns:1fr}}
+      #m09-fk h5{margin:0 0 6px;font:700 .85rem var(--f-mono);color:var(--accent-2)}
+      #m09-fk table{width:100%;border-collapse:collapse;font:500 .78rem var(--f-mono)}
+      #m09-fk td,#m09-fk th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+      #m09-fk tr.hit td{background:rgba(248,113,113,.22)} #m09-fk tr.nul td{background:rgba(253,230,138,.18)}
+      #m09-fk td button{border:1px solid var(--bad);background:transparent;color:var(--bad);border-radius:5px;font:600 .7rem var(--f-mono);padding:2px 6px;cursor:pointer}
+      #m09-fk .m09-sql{margin-top:10px;font:500 .8rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+      #m09-fk .m09-msg{margin-top:8px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-havola: Simulyator: ON DELETE harakatlari</h4>
+    <div class="m09-ctl"></div>
+    <div class="m09-g"><div><h5>reyslar (ota)</h5><div class="table-wrap"><table class="m09-p"></table></div></div><div><h5>chiptalar (bola)</h5><div class="table-wrap"><table class="m09-c"></table></div></div></div>
+    <div class="m09-sql"></div>
+    <div class="m09-msg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-fk'); if(!w) return;
+    var M=[['RESTRICT','Bola yozuvlari bor ota yozuvni o‘chirish taqiqlanadi.'],['CASCADE','Ota bilan birga bolalar ham o‘chiriladi.'],['SET NULL','Bolalar qoladi, havola NULL bo‘ladi (ustun NULL ga ruxsat berishi kerak).']];
+    var P0=[[1,'Andijon–Toshkent','08:00'],[2,'Andijon–Farg‘ona','09:30'],[3,'Andijon–Namangan','11:00'],[4,'Andijon–Qo‘qon','14:00']];
+    var C0=[[101,1,3],[102,1,4],[103,2,1],[104,2,7],[105,2,8],[106,3,2]];
+    var mode=0, P, C, ctl=w.querySelector('.m09-ctl'), msg=w.querySelector('.m09-msg'), sq=w.querySelector('.m09-sql'), busy=false;
+    function reset(){ P=P0.map(function(r){return r.slice();}); C=C0.map(function(r){return r.slice();}); msg.textContent=''; draw(); }
+    function draw(hit,nul){
+      ctl.querySelectorAll('button[data-m]').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-m')===mode); });
+      sq.textContent='reys_id INTEGER '+(mode===2?'':'NOT NULL ')+'REFERENCES reyslar(id) ON DELETE '+M[mode][0];
+      w.querySelector('.m09-p').innerHTML='<tr><th>id</th><th>yo‘nalish</th><th>vaqt</th><th></th></tr>'+P.map(function(r){ return '<tr'+(hit==='p'+r[0]?' class="hit"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button type="button" data-d="'+r[0]+'">DELETE</button></td></tr>'; }).join('');
+      w.querySelector('.m09-c').innerHTML='<tr><th>id</th><th>reys_id</th><th>o‘rindiq</th></tr>'+C.map(function(r){ var cl=(hit&&hit.c&&hit.c.indexOf(r[0])>=0)?' class="hit"':((nul&&nul.indexOf(r[0])>=0)?' class="nul"':''); return '<tr'+cl+'><td>'+r[0]+'</td><td>'+(r[1]===null?'<i>NULL</i>':r[1])+'</td><td>'+r[2]+'</td></tr>'; }).join('');
+      w.querySelectorAll('button[data-d]').forEach(function(b){ b.addEventListener('click',function(){ del(+b.getAttribute('data-d')); }); });
+    }
+    function del(id){
+      if(busy) return;
+      var kids=C.filter(function(r){return r[1]===id;}).map(function(r){return r[0];});
+      var s='DELETE FROM reyslar WHERE id = '+id+';\n';
+      if(mode===0&&kids.length){ sq.textContent=s+'-- Error: FOREIGN KEY constraint failed'; msg.innerHTML=':ik-xato: <b>Rad etildi.</b> '+id+'-reysga '+kids.length+' ta chipta bog‘langan. Avval chiptalarni qaytarish (refund) jarayonidan o‘tkazish kerak — RESTRICT aynan shunga majbur qiladi.'; draw('p'+id); return; }
+      busy=true;
+      draw({c:mode===1?kids:[]}, null); var tr=w.querySelectorAll('.m09-p tr'); P.forEach(function(r,i){ if(r[0]===id) tr[i+1].classList.add('hit'); });
+      setTimeout(function(){
+        P=P.filter(function(r){return r[0]!==id;});
+        var nul=[];
+        if(mode===1) C=C.filter(function(r){return r[1]!==id;});
+        if(mode===2) C.forEach(function(r){ if(r[1]===id){ r[1]=null; nul.push(r[0]); } });
+        draw(null,nul);
+        sq.textContent=s+(mode===1?'-- + '+kids.length+' ta chipta avtomatik o‘chirildi':mode===2?'-- '+kids.length+' ta chiptada reys_id = NULL':'-- OK');
+        msg.innerHTML=kids.length?(mode===1?':ik-ogoh: Reys va <b>'+kids.length+' ta chipta</b> o‘chdi. Pul to‘lagan yo‘lovchilarning yozuvi ham yo‘qoldi — chipta uchun CASCADE xavfli tanlov!':':ik-info: Reys o‘chdi, <b>'+kids.length+' ta chipta</b> egasiz (reys_id = NULL) qoldi. Yozuv saqlandi, lekin «qaysi reys edi?» degan ma’lumot yo‘qoldi.'):':ik-ok: Bu reysga chipta sotilmagan edi, shuning uchun har qanday rejimda xavfsiz o‘chirildi.';
+        busy=false; },600);
+    }
+    M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-m',i); b.textContent='ON DELETE '+m[0]; b.title=m[1]; b.addEventListener('click',function(){ mode=i; reset(); }); ctl.appendChild(b); });
+    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Qayta'; r.addEventListener('click',reset); ctl.appendChild(r);
+    reset();
+  })();
+  </script>
+
+  <p>Endi o‘zingiz bog‘lang. Bazada tashqi kalit tekshiruvi yoqilgan. Kassir xato qilib, mavjud bo‘lmagan 99-reysga chipta yozmoqda — so‘rov xato beradi. Uni to‘g‘rilang: chipta <b>Andijon–Farg‘ona</b> reysining 12-o‘rindig‘iga yozilishi kerak.</p>
+  <div class="w-sql" data-title="3. «Yetim» chiptani tuzatish" data-desc="INSERT buyrug‘i FOREIGN KEY xatosini beradi. reys_id ni to‘g‘ri qiymatga o‘zgartiring (yo‘nalishni reyslar jadvalidan toping). Tekshiruv chiptalar jadvalining yakuniy holatini solishtiradi." data-rows="5" data-tekshir="SELECT c.id, r.yonalish, c.orindiq FROM chiptalar c JOIN reyslar r ON r.id = c.reys_id ORDER BY c.id">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash_vaqti TEXT NOT NULL);
+CREATE TABLE chiptalar(id INTEGER PRIMARY KEY, reys_id INTEGER NOT NULL REFERENCES reyslar(id), orindiq INTEGER NOT NULL, UNIQUE(reys_id, orindiq));
+INSERT INTO reyslar VALUES (1,'Andijon–Toshkent','08:00'),(2,'Andijon–Farg‘ona','09:30'),(3,'Andijon–Namangan','11:00');
+INSERT INTO chiptalar VALUES (101,1,3),(102,1,4),(103,2,1);
+  </script>
+  <script type="text/plain" class="kod">
+INSERT INTO chiptalar(id, reys_id, orindiq) VALUES (104, 99, 12);
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT INTO chiptalar(id, reys_id, orindiq) VALUES (104, 2, 12);
+  </script></div>
+
+  <div class="w-sql" data-title="4. M:N: reys va haydovchilar" data-desc="reys_haydovchi oraliq jadvalini yarating: reys_id INTEGER NOT NULL (reyslar(id) ga havola, ON DELETE CASCADE), haydovchi_id INTEGER NOT NULL (haydovchilar(id) ga havola), rol TEXT NOT NULL CHECK(rol IN ('asosiy','almashinuvchi')), PRIMARY KEY (reys_id, haydovchi_id). So‘ng 1-reysga 1-haydovchini «asosiy», 2-haydovchini «almashinuvchi» qilib biriktiring." data-rows="10" data-tekshir="SELECT (SELECT group_concat(x, ' ') FROM (SELECT [table] || '.' || [to] || ':' || on_delete AS x FROM pragma_foreign_key_list('reys_haydovchi') ORDER BY x)), (SELECT COUNT(*) FROM pragma_table_info('reys_haydovchi') WHERE pk &gt; 0), (SELECT group_concat(haydovchi_id || rol, ',') FROM (SELECT * FROM reys_haydovchi ORDER BY haydovchi_id))">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash_vaqti TEXT NOT NULL);
+CREATE TABLE haydovchilar(id INTEGER PRIMARY KEY, fish TEXT NOT NULL, guvohnoma TEXT NOT NULL UNIQUE);
+INSERT INTO reyslar VALUES (1,'Andijon–Toshkent','08:00'),(2,'Andijon–Farg‘ona','09:30');
+INSERT INTO haydovchilar VALUES (1,'Rustam Qodirov','AA123456'),(2,'Sherzod Aliyev','AB654321');
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE reys_haydovchi (
+  reys_id INTEGER NOT NULL REFERENCES reyslar(id) ON DELETE CASCADE
+  -- qolganini yozing
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE reys_haydovchi (
+  reys_id INTEGER NOT NULL REFERENCES reyslar(id) ON DELETE CASCADE,
+  haydovchi_id INTEGER NOT NULL REFERENCES haydovchilar(id),
+  rol TEXT NOT NULL CHECK(rol IN ('asosiy','almashinuvchi')),
+  PRIMARY KEY (reys_id, haydovchi_id)
+);
+INSERT INTO reys_haydovchi VALUES (1, 1, 'asosiy'), (1, 2, 'almashinuvchi');
+SELECT r.yonalish, h.fish, rh.rol
+FROM reys_haydovchi rh
+JOIN reyslar r ON r.id = rh.reys_id
+JOIN haydovchilar h ON h.id = rh.haydovchi_id;
+  </script></div>
+
+  <h3>Bog‘lanishlar bo‘ylab so‘rov: JOIN</h3>
+  <p>Tashqi kalitlar ma’lumotni bo‘lib saqlaydi, <code>JOIN</code> esa so‘rov paytida uni qayta birlashtiradi. Normallashgan sxemada hisobot — bir nechta jadvalni kalitlar bo‘yicha ulash.</p>
+  <div class="w-sql" data-title="5. Reyslar bo‘yicha sotilgan chiptalar" data-desc="Har bir reys uchun yo‘nalish va sotilgan chiptalar sonini (soni) chiqaring; chiptasi yo‘q reyslar ham 0 bilan ko‘rinsin. Yo‘nalish bo‘yicha alifbo tartibida saralang. Maslahat: LEFT JOIN va COUNT(c.id).">
+  <script type="text/plain" class="baza">
+CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL);
+CREATE TABLE chiptalar(id INTEGER PRIMARY KEY, reys_id INTEGER NOT NULL REFERENCES reyslar(id), orindiq INTEGER NOT NULL);
+INSERT INTO reyslar VALUES (1,'Andijon–Toshkent'),(2,'Andijon–Farg‘ona'),(3,'Andijon–Namangan'),(4,'Andijon–Qo‘qon');
+INSERT INTO chiptalar VALUES (101,1,3),(102,1,4),(103,2,1),(104,2,7),(105,2,8),(106,3,2);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT r.yonalish, c.orindiq
+FROM reyslar r JOIN chiptalar c ON c.reys_id = r.id;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT r.yonalish, COUNT(c.id) AS soni
+FROM reyslar r
+LEFT JOIN chiptalar c ON c.reys_id = r.id
+GROUP BY r.id, r.yonalish
+ORDER BY r.yonalish;
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Tashqi kalitni faqat «nom» bilan bog‘lash (cheklovsiz <code>reys_id</code>)</td><td>Yetim yozuvlar, hisobotlarda bo‘shliqlar</td><td><code>REFERENCES</code> va SQLite’da <code>PRAGMA foreign_keys = ON</code></td></tr>
+    <tr><td>Surrogat id qo‘yib, tabiiy kalitga UNIQUE qo‘ymaslik</td><td>Bitta talaba ikki marta</td><td><code>pasport TEXT NOT NULL UNIQUE</code></td></tr>
+    <tr><td>Hamma joyda <code>ON DELETE CASCADE</code></td><td>Bitta o‘chirish moliyaviy tarixni yo‘q qiladi</td><td>CASCADE faqat kompozitsiyada; pul va hujjatlar uchun RESTRICT</td></tr>
+    <tr><td>M:N ni vergulli matn bilan saqlash (<code>haydovchilar = '1,2'</code>)</td><td>1NF buziladi, FK qo‘yib bo‘lmaydi</td><td>Oraliq jadval</td></tr>
+    <tr><td>Telefon yoki pasportni INTEGER turida saqlash</td><td>Boshidagi nol va «+» yo‘qoladi</td><td>Matn turi + CHECK yoki format tekshiruvi</td></tr>
+    <tr><td>Tashqi kalit ustunlariga indeks qo‘ymaslik (PostgreSQL)</td><td>JOIN va ota yozuvni o‘chirish sekinlashadi</td><td>Ko‘p ishlatiladigan FK ustunlariga indeks</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Jadval = munosabat: satrlar takrorlanmaydi, tartibsiz, qiymatlar atomar; daraja — ustunlar, quvvat — satrlar.</li>
+    <li>Superkalit ⊇ kalit nomzodi (minimal) ⊇ birlamchi kalit; qolgan nomzodlar — muqobil (UNIQUE).</li>
+    <li>Kalit — predmet sohasi qoidasi; ma’lumot uni faqat rad eta oladi.</li>
+    <li>Cheklovlar: PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT, FOREIGN KEY.</li>
+    <li>1:N — FK «ko‘p» tomonda; M:N — oraliq jadval; 1:1 — FK + UNIQUE.</li>
+    <li>ON DELETE: RESTRICT (sukut), CASCADE (kompozitsiya), SET NULL (ixtiyoriy bog‘lanish).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Talaba jadvalida JSHSHIR — UNIQUE muqobil kalit, id — surrogat birlamchi kalit; baho jadvali ikkalasiga emas, id ga havola qiladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Mahsulot o‘chirilmaydi, «arxivlangan» holatiga o‘tadi — eski buyurtmalardagi FK buzilmaydi (soft delete).</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>UNIQUE(reys_id, orindiq) — bitta o‘rindiqni ikki marta sotishni baza darajasida taqiqlaydi.</div>
+  </div>
+  <div class="w-match" data-title="Vaziyat va to‘g‘ri yechim"><script type="application/json">
+  [["Buyurtma o‘chirilsa, uning qatorlari ham o‘chsin","ON DELETE CASCADE"],["Sotilgan chiptasi bor reysni o‘chirib bo‘lmasin","ON DELETE RESTRICT"],["Kurator ishdan ketsa, guruh kuratorsiz qolsin","ON DELETE SET NULL"],["Talaba va fanlar o‘rtasidagi M:N","Oraliq jadval tarkibli kalit bilan"],["Bitta chiptaga bitta to‘lov","FK + UNIQUE (1:1)"],["Fanning prerekviziti ham fan","O‘ziga havola qiluvchi FK"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Relyatsion jadvalda satrlar tartibi kafolatlanadi va birinchi qo‘shilgan satr doim birinchi chiqadi.","a":false,"e":"Tartib faqat ORDER BY bilan kafolatlanadi."},
+   {"s":"Tashqi kalit ustuni NULL qiymat qabul qilishi mumkin (agar NOT NULL qo‘yilmagan bo‘lsa).","a":true,"e":"NULL — «bog‘lanish yo‘q» degani; bu ixtiyoriy bog‘lanishda normal holat."},
+   {"s":"SQLite’da tashqi kalit tekshiruvi sukut bo‘yicha yoqilgan.","a":false,"e":"PRAGMA foreign_keys = ON bilan yoqish kerak."},
+   {"s":"M:N oraliq jadvalida qo‘shimcha atributlar (rol, sana) saqlanishi mumkin.","a":true,"e":"Masalan, haydovchining reysdagi roli — bog‘lanishning o‘z atributi."},
+   {"s":"Moliyaviy yozuvlar uchun ON DELETE CASCADE eng xavfsiz tanlov.","a":false,"e":"Aksincha: CASCADE tarixni yo‘q qiladi; RESTRICT yoki soft delete afzal."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Jadvalning «darajasi» (degree) nima?","o":["Ustunlar (atributlar) soni","Satrlar soni","Kalitlar soni","Indekslar soni"],"a":0,"e":"Satrlar soni — quvvat (cardinality)."},
+   {"q":"Kalit nomzodi qanday kalit?","o":["Minimal superkalit","Har qanday ustunlar to‘plami","Faqat surrogat kalit","Tashqi kalit"],"a":0,"e":"Undan bitta ustunni olib tashlasangiz, yagonalik yo‘qoladi."},
+   {"q":"Birlamchi kalit sifatida tanlanmagan kalit nomzodi qanday ataladi?","o":["Muqobil kalit","Tashqi kalit","Superkalit","Surrogat kalit"],"a":0,"e":"Odatda UNIQUE bilan himoyalanadi."},
+   {"q":"Surrogat kalitning asosiy afzalligi nimada?","o":["O‘zgarmas va ixcham, JOIN tez","Predmet sohasida ma’noga ega","Dublikatlarni avtomatik taqiqlaydi","Shifrlangan bo‘ladi"],"a":0,"e":"Dublikatlarni taqiqlash uchun tabiiy kalitga UNIQUE baribir kerak."},
+   {"q":"Bitta reysda bitta o‘rindiq ikki marta sotilmasligi qaysi cheklov bilan ta’minlanadi?","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"Tarkibli UNIQUE — muqobil kalit."},
+   {"q":"1:N bog‘lanishda tashqi kalit qayerda bo‘ladi?","o":["«N» (ko‘p) tomondagi jadvalda","«1» tomondagi jadvalda","Oraliq jadvalda","Ikkala jadvalda"],"a":0,"e":"Har bir chipta o‘z reysini ko‘rsatadi."},
+   {"q":"M:N bog‘lanish qanday amalga oshiriladi?","o":["Ikki tashqi kalitli oraliq jadval bilan","Bitta ustunda vergulli ro‘yxat bilan","Jadvallarni birlashtirib","Faqat VIEW bilan"],"a":0,"e":"Oraliq jadval M:N ni ikki 1:N ga ajratadi."},
+   {"q":"Buyurtma o‘chirilganda uning qatorlari ham o‘chishi uchun qaysi harakat?","o":["ON DELETE CASCADE","ON DELETE RESTRICT","ON DELETE SET NULL","ON UPDATE NO ACTION"],"a":0,"e":"Kompozitsiya — CASCADE."},
+   {"q":"Referensial yaxlitlik nimani talab qiladi?","o":["FK qiymati mavjud ota yozuvga havola qilishi yoki NULL bo‘lishi","Har bir jadvalda indeks bo‘lishi","Barcha ustunlar NOT NULL bo‘lishi","Jadvallar soni teng bo‘lishi"],"a":0,"e":"«Yetim» yozuvlar bo‘lmasligi kerak."},
+   {"q":"SQLite’da tashqi kalit tekshiruvini yoqish uchun nima qilinadi?","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","Hech narsa — doim yoqilgan"],"a":0,"e":"Har bir ulanish uchun PRAGMA beriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Relyatsion jadval (munosabat) nima? Uning darajasi va quvvati nima?</summary><p>Atributlar sarlavhasi va kortejlar to‘plamidan iborat tuzilma. Daraja — atributlar soni, quvvat — kortejlar soni.</p></details>
+    <details class="qa"><summary>Relyatsion jadvalning asosiy xossalarini sanang.</summary><p>Takroriy satrlar yo‘q, satrlar va ustunlar tartibi ahamiyatsiz, qiymatlar atomar, ustun nomlari yagona.</p></details>
+    <details class="qa"><summary>Domen nima va u SQL’da qanday ifodalanadi?</summary><p>Atributning ruxsat etilgan qiymatlar to‘plami; SQL’da ma’lumot turi va CHECK cheklovi (yoki CREATE DOMAIN, PostgreSQL’da) orqali.</p></details>
+    <details class="qa"><summary>Superkalit, kalit nomzodi va birlamchi kalitni farqlang.</summary><p>Superkalit — satrni yagona aniqlaydigan to‘plam; kalit nomzodi — minimal superkalit; birlamchi kalit — nomzodlardan tanlangani.</p></details>
+    <details class="qa"><summary>Nima uchun kalitni ma’lumotga qarab aniqlab bo‘lmaydi?</summary><p>Joriy ma’lumotda yagonalik tasodif bo‘lishi mumkin; kalit predmet soha qoidasiga asoslanadi, ma’lumot esa uni faqat rad eta oladi.</p></details>
+    <details class="qa"><summary>Tabiiy va surrogat kalitlarning afzallik va kamchiliklari qanday?</summary><p>Tabiiy — ma’noli, dublikatni tabiiy tekshiradi, lekin o‘zgarishi va shaxsiy ma’lumotni tarqatishi mumkin; surrogat — barqaror va ixcham, lekin alohida UNIQUE talab qiladi.</p></details>
+    <details class="qa"><summary>SQL’dagi asosiy cheklovlarni sanab, misol keltiring.</summary><p>PRIMARY KEY, NOT NULL, UNIQUE, CHECK(narx &gt; 0), DEFAULT 'band', FOREIGN KEY ... REFERENCES.</p></details>
+    <details class="qa"><summary>1:1, 1:N va M:N bog‘lanishlar SQL’da qanday amalga oshiriladi?</summary><p>1:1 — FK + UNIQUE; 1:N — «ko‘p» tomonda FK; M:N — ikki FK va tarkibli PK li oraliq jadval.</p></details>
+    <details class="qa"><summary>ON DELETE harakatlarini va ularni qachon tanlashni tushuntiring.</summary><p>RESTRICT — muhim tarixiy ma’lumot; CASCADE — kompozitsiya (butun–qism); SET NULL — ixtiyoriy bog‘lanish; SET DEFAULT — sukut qiymatga o‘tkazish.</p></details>
+    <details class="qa"><summary>Referensial yaxlitlik nima va u qanday ta’minlanadi?</summary><p>Har bir FK qiymati mavjud ota yozuvga havola qiladi yoki NULL; FOREIGN KEY cheklovi va referensial harakatlar bilan ta’minlanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlar bazasini loyihalash, jadvallar va ular o‘rtasidagi bog‘lanishlarni yaratish»</b> (10 soat). 8-ma’ruzada loyihalagan ER-modelingizni endi SQL’da jadvallar va bog‘lanishlarga aylantirasiz.</p>
+  <ol class="num-list">
+    <li>Variantingiz uchun kamida 6 ta jadvalning <b>SQL DDL</b> skriptini yozing (SQLite yoki PostgreSQL): har bir jadvalda PK, kerakli NOT NULL, kamida 3 ta CHECK va 2 ta UNIQUE (shundan biri tarkibli).</li>
+    <li>Kamida bitta 1:N, bitta M:N (oraliq jadval) va bitta 1:1 yoki o‘ziga havola bog‘lanishni FOREIGN KEY bilan yarating; har bir FK uchun ON DELETE harakatini tanlab, sababini izohda yozing.</li>
+    <li>Har bir jadvalga 5–10 ta sinov yozuvini kiriting va cheklovlarni buzuvchi 3 ta INSERT’ni sinab, xato xabarlarini hisobotga qo‘shing.</li>
+    <li>Kamida 3 jadvalni bog‘lovchi 2 ta JOIN so‘rovini yozing (bittasi LEFT JOIN va GROUP BY bilan).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: jadvallar yaratiladigan predmet soha"><script type="application/json">
+  ["Universitet kutubxonasi: kitoblar, nusxalar, o‘quvchilar, ijara, jarimalar","Talabalar turar joyi: binolar, xonalar, joylar, talabalar, to‘lovlar","Poliklinika: shifokorlar, bemorlar, qabullar, tashxislar, retseptlar","Onlayn do‘kon: mahsulotlar, kategoriyalar, sotuvchilar, buyurtmalar, buyurtma qatorlari","Avtovokzal: yo‘nalishlar, reyslar, avtobuslar, haydovchilar, chiptalar","Mehmonxona: xonalar, toifalar, mehmonlar, bronlar, xizmatlar","Fitnes-klub: abonementlar, a’zolar, murabbiylar, mashg‘ulotlar, tashriflar","Avtoservis: mijozlar, avtomobillar, buyurtmalar, ishlar, ehtiyot qismlar","Kinoteatr: zallar, o‘rindiqlar, filmlar, seanslar, chiptalar","Maktab elektron kundaligi: o‘quvchilar, sinflar, fanlar, baholar, davomat","Dorixona tarmog‘i: dorilar, filiallar, qoldiqlar, retseptlar, sotuvlar","Universitet fanlari: fanlar, prerekvizitlar, o‘qituvchilar, guruhlar, dars jadvali"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>DDL skript xatosiz ishlaydi, turlar to‘g‘ri tanlangan</td><td>1</td></tr>
+    <tr><td>Kalitlar (PK, muqobil UNIQUE, tarkibli) to‘g‘ri va asoslangan</td><td>1</td></tr>
+    <tr><td>1:N, M:N, 1:1 bog‘lanishlar FK bilan to‘g‘ri, ON DELETE tanlovi asoslangan</td><td>1,5</td></tr>
+    <tr><td>Cheklovlar sinovdan o‘tkazilgan (xato xabarlari bilan)</td><td>1</td></tr>
+    <tr><td>JOIN so‘rovlari to‘g‘ri natija beradi</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Jadval = munosabat</b>Takrorsiz, tartibsiz, atomar qiymatli satrlar to‘plami.</div>
+    <div><b>Turlar — domen chegarasi</b>Pul — NUMERIC yoki tiyinda INTEGER, telefon — matn, vaqt — ISO 8601.</div>
+    <div><b>Kalitlar ierarxiyasi</b>Superkalit → kalit nomzodi → birlamchi va muqobil kalitlar.</div>
+    <div><b>Kalit — qoida</b>Ma’lumot kalitni isbotlamaydi, faqat rad etadi.</div>
+    <div><b>Surrogat + UNIQUE</b>id birlamchi, tabiiy kalit UNIQUE NOT NULL — eng amaliy kombinatsiya.</div>
+    <div><b>Cheklovlar</b>NOT NULL, UNIQUE, CHECK, DEFAULT, FK — bazaning immun tizimi.</div>
+    <div><b>Bog‘lanishlar</b>1:N — FK «ko‘p» tomonda, M:N — oraliq jadval, 1:1 — FK + UNIQUE.</div>
+    <div><b>ON DELETE</b>RESTRICT tarixni, CASCADE kompozitsiyani, SET NULL ixtiyoriy bog‘lanishni himoyalaydi.</div>
+  </div>
+</section>

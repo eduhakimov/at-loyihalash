@@ -1,0 +1,535 @@
+<!--meta
+{
+  "lead": "Kod yozildi, testlar yashil, qabul dalolatnomasi imzolandi. Ko‘pchilik shu yerda loyiha tugadi deb o‘ylaydi — aslida tizim hayoti endi boshlanyapti. Bu darsda axborot tizimini amaliyotga joriy etish strategiyalarini (bir yo‘la, parallel, bosqichma-bosqich, pilot), ma’lumotlar migratsiyasi va foydalanuvchilarni tayyorlashni, tizim faoliyatini kuzatish va baholashni (monitoring, SLI/SLO, xato byudjeti, KPI) hamda tizimni kuzatib borish turlari, texnik qarz va modernizatsiya orqali rivojlantirishni simulyator va kalkulyatorlar yordamida o‘rganamiz.",
+  "goals": [
+    "axborot tizimini joriy etish jarayonining tarkibi va bosqichlarini (tayyorgarlik, o‘qitish, migratsiya, tajribaviy ekspluatatsiya, qabul) tushuntira olasiz",
+    "bir yo‘la, parallel, bosqichma-bosqich va pilot joriy etish strategiyalarini risk, narx va muddat bo‘yicha taqqoslab, vaziyatga mosini tanlay olasiz",
+    "ma’lumotlar migratsiyasini rejalashtirib, ma’lumotlarni tozalash va solishtirish (reconciliation) so‘rovlarini yoza olasiz",
+    "monitoring, «oltin signallar», SLI/SLO/SLA va xato byudjeti tushunchalarini qo‘llab, tizim faoliyatini baholay olasiz",
+    "joriy etishdan keyingi baholash (PIR) uchun texnik va biznes KPI’larni tanlay olasiz",
+    "kuzatib borishning to‘rt turini (tuzatuvchi, moslashtiruvchi, takomillashtiruvchi, profilaktik), texnik qarz va semantik versiyalashni amalda ajrata olasiz",
+    "eski tizimni modernizatsiya qilish yondashuvlarini (masalan, «strangler fig») va tizimni foydalanishdan chiqarishni asoslay olasiz"
+  ],
+  "z": "Ishga tushirish — boshlanish",
+  "pyto": "Yakuniy loyihangiz himoyasida komissiya albatta so‘raydi: <b>«Tizimni qanday ishga tushirasiz va bir yildan keyin u yaxshi ishlayotganini qanday bilasiz?»</b> Bu darsdagi strategiya, SLO va KPI’lar — aynan shu savolga tayyor javob."
+}
+-->
+<div class="hook"><b class="q">Nega «ajoyib» yangi tizim birinchi haftada o‘chirib qo‘yildi?</b><p>Viloyat avtovokzallari uchun yangi Yo‘lChipta tizimi ishlab chiqildi: testlar o‘tgan, interfeys zamonaviy. Ishga tushirish kuni dushanba ertalab barcha kassalarda eski dastur o‘chirildi. Kassirlar yangi ekranni birinchi marta ko‘rdi, eski bazadan ko‘chirilgan reyslarning bir qismi noto‘g‘ri vaqt mintaqasi bilan chiqdi, oylik abonementlar umuman ko‘chmagan edi. Navbatlar uzaydi, rahbariyat chorshanba kuni eski dasturni qayta yoqishni buyurdi. Tizim yomon emas edi — <b>joriy etish</b> loyihalanmagan edi: o‘qitish yo‘q, migratsiya tekshirilmagan, orqaga qaytish rejasi yo‘q, «bir yo‘la» strategiyasi esa eng xavflisi edi. Bugun joriy etishni va undan keyingi hayotni qanday loyihalashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Joriy etish (implementation, deployment)","d":"Ishlab chiqilgan axborot tizimini tashkilotning real faoliyatiga kiritish: infratuzilma, ma’lumotlar, odamlar va jarayonlarni yangi tizimga o‘tkazish."},
+   {"t":"Ma’lumotlar migratsiyasi","d":"Eski tizim yoki manbalardagi ma’lumotlarni tozalab, o‘zgartirib, yangi tizim tuzilmasiga ko‘chirish va to‘g‘riligini tekshirish."},
+   {"t":"Pilot joriy etish","d":"Tizimni avval tashkilotning bir qismida (bitta fakultet, filial, vokzal) ishga tushirib, tajriba asosida qolganlariga kengaytirish."},
+   {"t":"Tajribaviy ekspluatatsiya","d":"Tizimni real sharoitda, lekin cheklangan muddat va kuzatuv ostida ishlatib, kamchiliklarni aniqlash va qabul sinovlariga tayyorlash bosqichi."},
+   {"t":"Monitoring","d":"Tizimning texnik va biznes ko‘rsatkichlarini uzluksiz yig‘ish, ko‘rsatish va me’yordan chetga chiqqanda ogohlantirish."},
+   {"t":"SLI / SLO / SLA","d":"SLI — o‘lchanadigan ko‘rsatkich (muvaffaqiyatli so‘rovlar ulushi); SLO — unga ichki maqsad (99,9%); SLA — mijoz bilan rasmiy shartnoma va buzilganda javobgarlik."},
+   {"t":"Xato byudjeti (error budget)","d":"SLO ruxsat bergan nosozlik hajmi: 30 kunda 99,9% SLO uchun taxminan 43 daqiqa. Byudjet tugasa, yangi funksiyalar o‘rniga barqarorlikka e’tibor qaratiladi."},
+   {"t":"Kuzatib borish (maintenance)","d":"Joriy etilgan tizimni xatolarni tuzatish, muhitga moslashtirish, yaxshilash va nosozliklarning oldini olish uchun o‘zgartirish faoliyati."},
+   {"t":"Texnik qarz (technical debt)","d":"Tezlik uchun qabul qilingan «vaqtinchalik» yechimlar to‘plami: ular keyingi har bir o‘zgarishni qimmatlashtiradi («foiz») va qayta ishlashni («asosiy qarz») talab qiladi."},
+   {"t":"Modernizatsiya (legacy modernization)","d":"Eskirgan tizimni bosqichma-bosqich yangi arxitektura va texnologiyalarga o‘tkazish (qayta joylashtirish, refaktoring, qayta yozish yoki almashtirish)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Amaliyotga joriy etish" data-sub="15.1-mavzu">
+  <h2>Axborot tizimini amaliyotga joriy etish</h2>
+  <p class="lead-p">3-ma’ruzada hayotiy siklning oxirgi bosqichlari sifatida «joriy etish» va «kuzatib borish»ni nomladik. Endi ularning ichiga kiramiz. Joriy etish — texnik «deploy» tugmasini bosish emas: bu <b>odamlar, ma’lumotlar, jarayonlar va texnologiya</b>ni bir vaqtda yangi holatga o‘tkazish loyihasi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimini amaliyotga joriy etish</strong> — ishlab chiqilgan tizimni tashkilot faoliyatiga kiritish bo‘yicha tadbirlar majmui: ekspluatatsiya muhitini tayyorlash, dasturiy ta’minotni o‘rnatish va sozlash, ma’lumotlarni ko‘chirish, foydalanuvchi va xodimlarni o‘qitish, me’yoriy hujjatlarni (buyruq, reglament, yo‘riqnoma) tasdiqlash, tajribaviy ekspluatatsiya va qabul sinovlarini o‘tkazish.</p></div>
+
+  <h3>Joriy etish jarayoni tarkibi</h3>
+  <p>MDH an’anasidagi GOST 34.601 standarti ham «ishga tushirish» (vvod v deystvie) bosqichini alohida ajratadi: ob’ektni va xodimlarni tayyorlash, komplektlash, sozlash ishlari, dastlabki sinovlar, tajribaviy ekspluatatsiya va qabul sinovlari. Zamonaviy amaliyotda bu bosqichlar quyidagi ish paketlariga aylanadi:</p>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Joriy etish ish paketlari (UniTizim misolida)</div>
+  <table><thead><tr><th>Ish paketi</th><th>Tarkibi</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>Infratuzilma</td><td>Serverlar, tarmoq, zaxira, monitoring, sertifikatlar, ekspluatatsiya muhitida xavfsizlik sozlamalari</td><td>Ishchi muhit, joylashtirish yo‘riqnomasi</td></tr>
+    <tr><td>Ma’lumotlar migratsiyasi</td><td>Eski bazalar va Excel fayllaridan talabalar, o‘quv rejalar, baholar tarixini ko‘chirish</td><td>Tekshirilgan, solishtirilgan ma’lumotlar</td></tr>
+    <tr><td>Integratsiyalar</td><td>Bank, vazirlik, kutubxona tizimlari bilan ulanishni ekspluatatsiya rejimida yoqish</td><td>Ishlayotgan almashinuv kanallari</td></tr>
+    <tr><td>Tashkiliy tayyorgarlik</td><td>Rektor buyrug‘i, reglamentlar (kim, qachon baho qo‘yadi), rollar va mas’ullar</td><td>Tasdiqlangan me’yoriy hujjatlar</td></tr>
+    <tr><td>O‘qitish</td><td>Dekanat xodimlari, o‘qituvchilar, talabalar uchun treninglar, video-qo‘llanmalar, «trenerlarni o‘qitish»</td><td>Har rol uchun yo‘riqnoma, o‘qitilganlar ro‘yxati</td></tr>
+    <tr><td>Qo‘llab-quvvatlash</td><td>Yordam xizmati (helpdesk), murojaatlarni qabul qilish tartibi, «issiq liniya»</td><td>Qo‘llab-quvvatlash reglamenti, SLA</td></tr>
+    <tr><td>Ishga tushirish va qabul</td><td>Ishga tushirish rejasi (cutover), orqaga qaytish (rollback) rejasi, tajribaviy ekspluatatsiya, qabul dalolatnomasi</td><td>Tizim sanoat ekspluatatsiyasida</td></tr>
+  </tbody></table></div>
+
+  <h3>To‘rtta klassik joriy etish strategiyasi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Bir yo‘la (big bang, direct cutover)</h4><p style="margin:0;font-size:.92rem">Belgilangan kuni eski tizim o‘chadi, yangisi hammada ishga tushadi. Tez va arzon, lekin eng xavfli: muammo bo‘lsa, butun tashkilot to‘xtaydi. Kichik tizim yoki eski tizimni saqlab bo‘lmaydigan holatda, puxta rollback rejasi bilan.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: Parallel</h4><p style="margin:0;font-size:.92rem">Bir muddat eski va yangi tizim birga ishlaydi, natijalar solishtiriladi. Eng xavfsiz, lekin eng qimmat: xodimlar ishni ikki marta bajaradi. Moliyaviy va tibbiy hisob kabi xatoga chidamsiz sohalarda.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qadam: Bosqichma-bosqich (phased)</h4><p style="margin:0;font-size:.92rem">Tizim modullar yoki funksiyalar bo‘yicha qismlab ishga tushiriladi: avval Kontingent, keyin Baholash, keyin Kontrakt. Risk taqsimlanadi, lekin eski va yangi tizim orasida vaqtinchalik integratsiya kerak.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-bayroq: Pilot</h4><p style="margin:0;font-size:.92rem">To‘liq tizim avval tashkilotning bir bo‘limida (bitta fakultet, bitta vokzal) ishga tushadi. Saboqlar olinib, qolganlariga kengaytiriladi. Bir xil bo‘linmalardan iborat tarmoqli tashkilotlar uchun ideal.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Texnik relizlar ham shunday</span><p>Veb va mobil tizimlarda bu g‘oyalar texnik andozalar ko‘rinishida yashaydi: <b>blue-green</b> (ikki bir xil muhit, trafik bir zumda yangisiga o‘tkaziladi va kerak bo‘lsa qaytariladi), <b>canary</b> (yangi versiya avval foydalanuvchilarning 1–5% iga), <b>rolling</b> (serverlar navbat bilan yangilanadi) va <b>feature flags</b> (funksiya kodda bor, lekin bayroq bilan kimgadir yoqiladi). Canary — mohiyatan texnik pilot.</p></div>
+
+  <h3>Simulyator: joriy etish strategiyasini tanlang</h3>
+  <p>Keysni va strategiyani tanlang: vaqt jadvali (Gantt), risk, narx va xodimlarga yuklama ko‘rsatkichlari hamda shu keys uchun strategiyaning mosligi bo‘yicha izoh chiqadi. Haftalar va ballar — <b>namunaviy</b>.</p>
+  <div class="card" id="m15-joriy">
+    <style>
+      #m15-joriy .m15-bt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #m15-joriy .m15-bt button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font:600 .8rem var(--f-body);cursor:pointer}
+      #m15-joriy .m15-bt button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m15-joriy .m15-bt.st button.on{background:var(--accent-2);border-color:var(--accent-2)}
+      #m15-joriy .m15-lb{font:600 .76rem var(--f-mono);color:var(--text-2);margin:6px 0 4px}
+      #m15-joriy svg{width:100%;height:auto;background:#0B1B33;border-radius:8px;border:1px solid var(--line);margin-top:6px}
+      #m15-joriy .m15-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+      #m15-joriy .m15-k div{border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px;font-size:.8rem;color:var(--text-2)}
+      #m15-joriy .m15-k i{display:block;height:8px;border-radius:4px;background:var(--surface-2);margin-top:6px;overflow:hidden}
+      #m15-joriy .m15-k i span{display:block;height:100%}
+      #m15-joriy .m15-o{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-raketa: Joriy etish strategiyasi simulyatori</h4>
+    <div class="m15-lb">KEYS</div><div class="m15-bt cs"></div>
+    <div class="m15-lb">STRATEGIYA</div><div class="m15-bt st"></div>
+    <svg viewBox="0 0 720 200" class="m15-g" role="img" aria-label="Joriy etish vaqt jadvali"></svg>
+    <div class="m15-k"></div>
+    <div class="m15-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-joriy'); if(!w) return;
+    var C=['UniTizim: 12 fakultet, 20 000 talaba','Shifo klinikasi: 40 xodim, qog‘oz jurnaldan o‘tish','Yo‘lChipta: 3 viloyatdagi 14 ta avtovokzal','Ichki hisobot moduli: 5 foydalanuvchi'];
+    var S=[
+      ['Bir yo‘la',{r:5,n:1,y:2},[['Tayyorgarlik',0,4],['O‘qitish',3,2],['Migratsiya',5,1],['Ishga tushirish',6,1],['Barqarorlashtirish',6,3]]],
+      ['Parallel',{r:1,n:5,y:5},[['Tayyorgarlik',0,4],['O‘qitish',3,2],['Migratsiya',5,1],['Ikki tizim parallel',6,6],['Eskisini o‘chirish',12,1]]],
+      ['Bosqichma-bosqich',{r:3,n:3,y:3},[['Tayyorgarlik',0,4],['1-bosqich: modul A',4,3],['2-bosqich: modul B',7,3],['3-bosqich: modul C',10,3],['Barqarorlashtirish',13,2]]],
+      ['Pilot',{r:2,n:3,y:2},[['Tayyorgarlik',0,4],['Pilot: 1 bo‘linma',4,4],['Tuzatishlar',8,2],['Kengaytirish',10,3],['Barqarorlashtirish',13,2]]]
+    ];
+    // [keys][strategiya] = [moslik 0..2, izoh]
+    var F=[
+      [[0,'20 000 foydalanuvchini bir kunda o‘tkazish — hook’dagi Yo‘lChipta xatosini takrorlash. Ayniqsa sessiya oldidan — juda xavfli.'],[0,'Dekanatlar barcha ma’lumotni ikki tizimga kiritishi 12 fakultet uchun real emas: yuklama juda katta, ma’lumotlar baribir farqlanib ketadi.'],[2,'Eng mos: modullar tabiiy chegaralarga ega (Kontingent → O‘quv reja → Baholash → Kontrakt). Har bosqich alohida o‘qitish va migratsiya bilan; baholash moduli sessiyadan tashqari vaqtda ishga tushiriladi.'],[1,'Yaxshi variant ham: bitta fakultetda sinab ko‘rish foydali. Lekin fakultetlar umumiy ma’lumotlarni (o‘quv reja, kafedralar) bo‘lishadi — pilotni modul bosqichlari bilan birlashtirish kerak bo‘ladi.']],
+      [[1,'Klinika kichik, lekin tibbiy yozuvlar xatosi qimmat. Faqat dam olish kunida, puxta rollback rejasi bilan qilinsa, qabul qilsa bo‘ladi.'],[2,'Eng mos: 2 hafta davomida qog‘oz jurnal va tizim birga yuritiladi, kun oxirida solishtiriladi. 40 xodim uchun qo‘shimcha yuklama qisqa va chidasa bo‘ladi, xatolar bemorga ta’sir qilmasdan ushlanadi.'],[1,'Mumkin (avval navbat, keyin tibbiy karta), lekin kichik tashkilotda bosqichlar orasidagi vaqtinchalik «qog‘oz + tizim» chalkashligi foydadan ko‘ra ko‘proq muammo tug‘dirishi mumkin.'],[0,'Bitta klinikada «pilot bo‘linma» deyarli yo‘q: bo‘limlar bitta navbat va bitta registraturani bo‘lishadi.']],
+      [[0,'Aynan hook’dagi xato: 14 vokzalda bir kunda, o‘qitishsiz — navbatlar va eski tizimga qaytish.'],[1,'Xavfsiz, lekin 14 vokzal kassirlari har chiptani ikki tizimda sotishi mumkin emas (o‘rindiqlar ikki marta sotilishi xavfi). Faqat qisqa muddat va bitta vokzalda real.'],[1,'Funksiyalar bo‘yicha (avval jadval, keyin sotuv) bo‘lish mumkin, lekin sotuv — yadro funksiya, uni bo‘lib bo‘lmaydi.'],[2,'Eng mos: bir xil 14 vokzal — klassik pilot holati. Avval bitta vokzalda 4 hafta, saboqlar asosida tuzatish, keyin viloyatlar bo‘yicha kengaytirish.']],
+      [[2,'Eng mos: 5 foydalanuvchi, biznes uchun kritik emas, eski hisobotni bir kunda almashtirish oson; o‘qitish 1 soat, orqaga qaytish oddiy.'],[0,'5 kishilik ichki modul uchun ikki tizimni yuritish — ortiqcha xarajat.'],[1,'Mumkin, lekin kichik modulni yana bo‘lish keraksiz murakkablik.'],[1,'Ortiqcha: «bo‘linma» tushunchasi yo‘q, foydalanuvchilar juda kam.']]
+    ];
+    var ci=0, si=0, cs=w.querySelector('.cs'), ss=w.querySelector('.st');
+    C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',function(){ci=i;draw();}); cs.appendChild(b); });
+    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.textContent=s[0]; b.addEventListener('click',function(){si=i;draw();}); ss.appendChild(b); });
+    function bar(lbl,v,col){ return '<div>'+lbl+' — '+v+'/5<i><span style="width:'+(v*20)+'%;background:'+col+'"></span></i></div>'; }
+    function draw(){
+      cs.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===ci);}); ss.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===si);});
+      var s=S[si], T=0; s[2].forEach(function(p){ T=Math.max(T,p[1]+p[2]); });
+      var sc=480/16, h='<g font-family="IBM Plex Mono, monospace" font-size="11">';
+      for(var k=0;k<=16;k+=2){ var x=200+k*sc; h+='<line x1="'+x+'" y1="18" x2="'+x+'" y2="190" stroke="#7DD3FC" stroke-opacity=".15"/><text x="'+x+'" y="14" fill="#AFC6E2" text-anchor="middle" font-size="10">'+k+'</text>'; }
+      s[2].forEach(function(p,i){ var y=28+i*32; h+='<text x="10" y="'+(y+15)+'" fill="#EAF4FF">'+p[0]+'</text><rect x="'+(200+p[1]*sc)+'" y="'+y+'" width="'+(p[2]*sc)+'" height="20" rx="3" fill="'+(i%2?'#7DD3FC':'#FDE68A')+'" fill-opacity=".85"/>'; });
+      h+='<text x="710" y="196" fill="#AFC6E2" text-anchor="end" font-size="10">hafta · jami '+T+' hafta</text></g>';
+      w.querySelector('.m15-g').innerHTML=h;
+      w.querySelector('.m15-k').innerHTML=bar('Risk',s[1].r,'#F87171')+bar('Narx',s[1].n,'#FDE68A')+bar('Xodimlarga yuklama',s[1].y,'#7DD3FC')+'<div>Muddat — '+T+' hafta<i><span style="width:'+(T/16*100)+'%;background:#86EFAC"></span></i></div>';
+      var f=F[ci][si], tag=f[0]===2?':ik-ok: <b>Mos keladi.</b> ':f[0]===1?':ik-ogoh: <b>Qisman mos.</b> ':':ik-xato: <b>Mos emas.</b> ';
+      w.querySelector('.m15-o').innerHTML=tag+f[1];
+    }
+    draw();
+  })();
+  </script>
+
+  <h3>Ma’lumotlar migratsiyasi</h3>
+  <p>Migratsiya — joriy etishning eng ko‘p kam baholanadigan qismi. Eski ma’lumotlar deyarli hech qachon «toza» bo‘lmaydi: ortiqcha bo‘shliqlar, turli yozuv shakllari, takrorlar, noto‘g‘ri qiymatlar. Migratsiya bosqichlari:</p>
+  <ol class="steps">
+    <li><span class="st-title">Inventarizatsiya va profillash</span>Manbalar (eski MB, Excel, qog‘oz) ro‘yxati, har ustundagi qiymatlar taqsimoti, bo‘sh va noto‘g‘ri qiymatlar ulushi.</li>
+    <li><span class="st-title">Xaritalash (mapping)</span>Eski maydon → yangi maydon, o‘zgartirish qoidalari («ki-21 » → «KI-21»), ma’lumotnomalar mosligi.</li>
+    <li><span class="st-title">Tozalash va o‘zgartirish</span>Takrorlarni birlashtirish, formatlarni yagona ko‘rinishga keltirish, noto‘g‘ri yozuvlarni alohida «karantin» ro‘yxatiga ajratish.</li>
+    <li><span class="st-title">Sinov migratsiyalari</span>Kamida 2–3 marta test muhitiga to‘liq ko‘chirish, vaqtini o‘lchash, xatolarni tuzatish.</li>
+    <li><span class="st-title">Solishtirish (reconciliation)</span>Yozuvlar soni, summalar, nazorat namunalari eski va yangi tizimda mosligini tekshirish.</li>
+    <li><span class="st-title">Yakuniy migratsiya va muzlatish</span>Ishga tushirish oynasida eski tizimga yozish to‘xtatiladi, oxirgi ko‘chirish bajariladi, orqaga qaytish nuqtasi belgilanadi.</li>
+  </ol>
+  <div class="w-sql" data-title="Migratsiya: eski jadvaldan yangi sxemaga" data-desc="Eski «eski» jadvalidagi yozuvlarni tozalab, «talaba» jadvaliga ko‘chiring: ism va guruhdagi ortiqcha bo‘shliqlarni olib tashlang, guruhni katta harflarga o‘tkazing, kursni songa aylantiring; takrorlar ko‘chmasin; ismi bo‘sh yoki kursi 1–4 oralig‘ida bo‘lmagan yozuvlar ko‘chmasin." data-tekshir="SELECT fio, guruh, kurs FROM talaba ORDER BY fio">
+  <script type="text/plain" class="baza">
+CREATE TABLE eski(fio TEXT, guruh TEXT, tel TEXT, kurs TEXT);
+INSERT INTO eski VALUES (' Karimova Madina', 'ki-21', '+998901112233', '2');
+INSERT INTO eski VALUES ('Karimova Madina ', 'KI-21 ', '90 111 22 33', '2');
+INSERT INTO eski VALUES ('Toshpulatov Jasur', 'KI-21', '', '2');
+INSERT INTO eski VALUES ('Rahimov Botir', 'ai-22', '998977778899', '1');
+INSERT INTO eski VALUES ('Saidova Malika', 'KI-21', '+998935556677', '5');
+INSERT INTO eski VALUES ('Aliyev Sardor', ' dt-20', NULL, '4');
+INSERT INTO eski VALUES ('', 'KI-21', '', '2');
+CREATE TABLE talaba(
+  id INTEGER PRIMARY KEY,
+  fio TEXT NOT NULL,
+  guruh TEXT NOT NULL,
+  kurs INTEGER CHECK (kurs BETWEEN 1 AND 4),
+  UNIQUE (fio, guruh)
+);
+  </script>
+  <script type="text/plain" class="kod">
+-- 1) Avval eski ma'lumotni ko'ring:
+-- SELECT * FROM eski;
+-- 2) Keyin ko'chiring:
+INSERT INTO talaba(fio, guruh, kurs)
+SELECT fio, guruh, kurs
+FROM eski;
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT INTO talaba(fio, guruh, kurs)
+SELECT DISTINCT TRIM(fio), UPPER(TRIM(guruh)), CAST(kurs AS INTEGER)
+FROM eski
+WHERE TRIM(fio) <> '' AND CAST(kurs AS INTEGER) BETWEEN 1 AND 4;
+  </script></div>
+  <p>Boshlang‘ich so‘rovni ishga tushirib ko‘ring: <code>CHECK</code> va <code>UNIQUE</code> cheklovlari xatoni darhol ushlaydi — bu yangi sxemadagi cheklovlar migratsiyada «himoya to‘ri» bo‘lishining amaliy isboti. Ko‘chirilmagan yozuvlar (Saidova — kurs 5, ismsiz yozuv) yo‘qolib ketmasligi uchun real loyihada ular alohida karantin jadvaliga yoziladi va mas’ul xodimga yuboriladi.</p>
+
+  <h3>O‘zgarishlarni boshqarish: odamlar omili</h3>
+  <p>Tizim texnik jihatdan mukammal bo‘lsa ham, foydalanuvchilar uni qabul qilmasa, joriy etish muvaffaqiyatsiz. Odatda qarshilik sabablari: o‘rganishga vaqt yo‘qligi, ish yo‘qotish qo‘rquvi, «eskisi qulay edi» odati, shaffoflikdan cho‘chish. Choralar:</p>
+  <ul>
+    <li><b>Erta jalb qilish</b>: kalit foydalanuvchilar talablar va prototip bosqichidan ishtirok etadi.</li>
+    <li><b>Rolga mos o‘qitish</b>: o‘qituvchi uchun 30 daqiqalik amaliy mashg‘ulot, dekanat uchun chuqur trening, talabalar uchun 2 daqiqalik video.</li>
+    <li><b>«Chempionlar» tarmog‘i</b>: har fakultetda bir o‘rgatilgan xodim hamkasblariga yordam beradi (train-the-trainer).</li>
+    <li><b>Kuchaytirilgan qo‘llab-quvvatlash</b> birinchi haftalarda: «issiq liniya», Telegram-guruh, joyida yordam.</li>
+    <li><b>Rahbariyat qo‘llovi</b>: buyruq, aniq muddat va eski usulni bosqichma-bosqich to‘xtatish.</li>
+  </ul>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 15.1-mavzu"><script type="application/json">
+  [{"s":"Parallel strategiya eng xavfsiz, lekin odatda eng qimmat strategiya.","a":true,"e":"Ikki tizim yuritiladi, xodimlar ishni ikki marta bajaradi, lekin xatolar solishtirish bilan ushlanadi."},
+   {"s":"Bir yo‘la (big bang) joriy etishda orqaga qaytish (rollback) rejasi shart emas.","a":false,"e":"Aksincha: aynan bir yo‘la strategiyada rollback rejasi eng muhim himoya."},
+   {"s":"Canary relizi mohiyatan texnik darajadagi pilot joriy etishdir.","a":true,"e":"Yangi versiya avval kichik foydalanuvchilar ulushiga beriladi."},
+   {"s":"Ma’lumotlar migratsiyasini ishga tushirish kuni birinchi marta bajarish mumkin.","a":false,"e":"Kamida bir necha sinov migratsiyasi va solishtirish kerak — aks holda hook’dagi kabi ma’lumotlar yo‘qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kuzatish va baholash" data-sub="15.2-mavzu">
+  <h2>Tizim faoliyatini kuzatish va baholash</h2>
+  <p class="lead-p">«Tizim yaxshi ishlayaptimi?» degan savolga «shikoyat kelmayapti» deb javob berish — mashinani faqat dvigatel tutun chiqarganda tekshirish bilan barobar. Ishga tushirilgan tizim <b>o‘lchanadi</b>: texnik jihatdan (tez, barqaror, xavfsizmi?) va biznes jihatidan (maqsadga erishildimi?).</p>
+
+  <h3>Kuzatuvchanlik: metrikalar, jurnallar, treyslar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-grafik:</div><h4>Metrikalar</h4><p>Vaqt bo‘yicha raqamli qatorlar: so‘rovlar soni, javob vaqti, xatolar ulushi, CPU va disk. Vositalar: Prometheus + Grafana, Zabbix.</p></div>
+    <div class="feature"><div class="ic">:ik-hujjat:</div><h4>Jurnallar (logs)</h4><p>Hodisalar yozuvi: «12:03:41 baho saqlandi, user=1042». Markazlashgan qidiruv: ELK/OpenSearch, Loki.</p></div>
+    <div class="feature"><div class="ic">:ik-havola:</div><h4>Treyslar (traces)</h4><p>Bitta so‘rovning xizmatlar bo‘ylab yo‘li va har bosqich vaqti — sekinlik qayerdaligini ko‘rsatadi. OpenTelemetry, Jaeger.</p></div>
+  </div>
+  <p>Google SRE amaliyotida foydalanuvchiga qaratilgan tizim uchun to‘rtta <b>«oltin signal»</b> tavsiya etiladi:</p>
+  <div class="table-wrap"><div class="cap">15.2-jadval. To‘rt oltin signal (UniTizim)</div>
+  <table><thead><tr><th>Signal</th><th>Savol</th><th>Ko‘rsatkich misoli</th><th>Ogohlantirish misoli</th></tr></thead><tbody>
+    <tr><td><b>Kechikish</b> (latency)</td><td>Qanchalik tez javob beramiz?</td><td>Baholar sahifasi p95 javob vaqti</td><td>p95 &gt; 2 s 5 daqiqa davomida</td></tr>
+    <tr><td><b>Trafik</b> (traffic)</td><td>Qancha yuklama bor?</td><td>Sekundiga so‘rovlar, faol sessiyalar</td><td>Odatdagidan 5 baravar ko‘p (sessiya yoki hujum?)</td></tr>
+    <tr><td><b>Xatolar</b> (errors)</td><td>Qancha so‘rov muvaffaqiyatsiz?</td><td>5xx javoblar ulushi</td><td>&gt; 1% 5 daqiqa davomida</td></tr>
+    <tr><td><b>To‘yinganlik</b> (saturation)</td><td>Resurslar qanchalik to‘lgan?</td><td>MB ulanishlari, disk, navbat uzunligi</td><td>Disk &gt; 85%, navbat o‘sib bormoqda</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Nega o‘rtacha emas, persentil?</span><p>O‘rtacha javob vaqti 300 ms bo‘lishi mumkin, lekin har 20-foydalanuvchi 4 soniya kutayotgan bo‘lishi mumkin. <b>p95</b> (95-persentil) — so‘rovlarning 95% i shu vaqtdan tezroq degani. U «eng sekin» foydalanuvchilar tajribasini ko‘rsatadi va SLO’lar odatda persentilda yoziladi.</p></div>
+  <div class="w-py" data-title="Jurnaldan SLI hisoblash: p50, p95 va muvaffaqiyat ulushi" data-desc="Sintetik jurnal: 1000 ta so‘rov, ba’zilari sekin yoki xato bilan. random.seed tufayli natija barqaror. Sekin so‘rovlar ulushini o‘zgartirib ko‘ring.">
+  <script type="text/plain" class="kod">
+import random, statistics
+random.seed(2026)
+
+SEKIN_ULUSH = 0.06       # sekin so'rovlar ulushi
+XATO_ULUSH = 0.004       # 5xx xatolar ulushi
+
+jurnal = []
+for _ in range(1000):
+    ms = random.gauss(280, 60)
+    if random.random() < SEKIN_ULUSH:
+        ms += random.uniform(1500, 4000)
+    kod = 500 if random.random() < XATO_ULUSH else 200
+    jurnal.append((max(30, ms), kod))
+
+vaqtlar = sorted(ms for ms, _ in jurnal)
+def persentil(p):
+    return vaqtlar[min(len(vaqtlar) - 1, int(p / 100 * len(vaqtlar)))]
+
+ok = sum(1 for _, k in jurnal if k < 500)
+print(f"O'rtacha : {statistics.mean(vaqtlar):7.0f} ms")
+print(f"p50      : {persentil(50):7.0f} ms")
+print(f"p95      : {persentil(95):7.0f} ms")
+print(f"p99      : {persentil(99):7.0f} ms")
+print(f"Muvaffaqiyat SLI: {ok / len(jurnal) * 100:.2f}%")
+tez = sum(1 for ms, k in jurnal if ms <= 2000 and k < 500)
+print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO: 95%)")
+  </script></div>
+
+  <h3>SLI, SLO, SLA va xato byudjeti</h3>
+  <div class="table-wrap"><div class="cap">15.3-jadval. Xizmat darajasi tushunchalari</div>
+  <table><thead><tr><th>Tushuncha</th><th>Ma’nosi</th><th>Misol (Shifo onlayn yozilish)</th></tr></thead><tbody>
+    <tr><td><b>SLI</b> — ko‘rsatkich</td><td>O‘lchanadigan miqdor</td><td>30 kunda muvaffaqiyatli yozilish so‘rovlari ulushi</td></tr>
+    <tr><td><b>SLO</b> — maqsad</td><td>SLI uchun ichki maqsad qiymati</td><td>≥ 99,5% so‘rov muvaffaqiyatli va 2 s ichida</td></tr>
+    <tr><td><b>SLA</b> — shartnoma</td><td>Mijoz bilan rasmiy kelishuv va jarima</td><td>Hosting provayderi: oylik mavjudlik ≥ 99,9%, aks holda chegirma</td></tr>
+    <tr><td><b>Xato byudjeti</b></td><td>1 − SLO: ruxsat etilgan «yomon» ulush</td><td>0,5% so‘rov yoki 30 kunda ≈ 3,6 soat to‘xtash</td></tr>
+  </tbody></table></div>
+  <div class="card" id="m15-slo">
+    <style>
+      #m15-slo .m15-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px}
+      #m15-slo label{font-size:.8rem;color:var(--text-2);display:block}
+      #m15-slo input,#m15-slo select{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px;font:600 .88rem var(--f-mono)}
+      #m15-slo .m15-inc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #m15-slo .m15-inc button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 9px;font:600 .78rem var(--f-body);cursor:pointer}
+      #m15-slo .m15-bar{height:22px;border-radius:5px;background:var(--surface-2);margin-top:12px;overflow:hidden;position:relative}
+      #m15-slo .m15-bar div{height:100%;transition:width .3s,background .3s}
+      #m15-slo .m15-bar span{position:absolute;left:8px;top:2px;font:700 .8rem var(--f-mono);color:var(--text)}
+      #m15-slo .m15-log{margin-top:8px;font:500 .8rem var(--f-mono);color:var(--text-2)}
+      #m15-slo .m15-o{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-soat: Xato byudjeti kalkulyatori</h4>
+    <div class="m15-in">
+      <div><label>SLO (mavjudlik), %</label><select class="m15-s"><option>99</option><option>99.5</option><option selected>99.9</option><option>99.95</option><option>99.99</option></select></div>
+      <div><label>Davr, kun</label><input type="number" class="m15-d" value="30" min="1"></div>
+    </div>
+    <div class="m15-inc">
+      <button type="button" data-m="12">+ Reliz xatosi, 12 daq</button>
+      <button type="button" data-m="25">+ MB to‘yinishi, 25 daq</button>
+      <button type="button" data-m="5">+ Sertifikat muddati tugadi, 5 daq</button>
+      <button type="button" data-m="90">+ Data-markazda elektr, 90 daq</button>
+      <button type="button" data-m="0" class="m15-clr">:ik-takror: Tozalash</button>
+    </div>
+    <div class="m15-bar"><div></div><span></span></div>
+    <div class="m15-log"></div>
+    <div class="m15-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-slo'); if(!w) return;
+    var inc=[];
+    function calc(){
+      var slo=parseFloat(w.querySelector('.m15-s').value), d=parseFloat(w.querySelector('.m15-d').value)||30;
+      var bud=(100-slo)/100*d*24*60, used=inc.reduce(function(a,b){return a+b;},0), left=bud-used, pc=bud?Math.max(0,left)/bud*100:0;
+      var b=w.querySelector('.m15-bar div'); b.style.width=pc+'%'; b.style.background=pc>50?'#86EFAC':pc>20?'#FDE68A':'#F87171';
+      w.querySelector('.m15-bar span').textContent='Qolgan byudjet: '+Math.max(0,left).toFixed(1)+' / '+bud.toFixed(1)+' daqiqa ('+pc.toFixed(0)+'%)';
+      w.querySelector('.m15-log').textContent=inc.length?'Hodisalar: '+inc.map(function(x){return x+' daq';}).join(' + ')+' = '+used+' daq':'Hali hodisa yo‘q.';
+      var o;
+      if(left<0) o=':ik-xato: <b>Byudjet tugadi ('+(-left).toFixed(1)+' daqiqa oshib ketdi).</b> SRE amaliyotida bunday holatda yangi funksiyalar relizi to‘xtatiladi va jamoa barqarorlikka (sabablarni bartaraf etish, avtomatlashtirish) e’tibor qaratadi. Har hodisa uchun «aybsiz» tahlil (blameless postmortem) yoziladi.';
+      else if(pc<20) o=':ik-ogoh: Byudjet oz qoldi. Xavfli relizlarni keyinga qoldiring, canary va feature flag’lardan foydalaning.';
+      else o=':ik-ok: Byudjet yetarli — jamoa yangi funksiyalarni chiqarishi mumkin. E’tibor bering: SLO’dagi har bir «to‘qqiz» byudjetni taxminan 10 baravar kamaytiradi ('+slo+'% → '+bud.toFixed(1)+' daqiqa).';
+      w.querySelector('.m15-o').innerHTML=o;
+    }
+    w.querySelectorAll('.m15-inc button').forEach(function(b){ b.addEventListener('click',function(){ var m=+b.getAttribute('data-m'); if(b.classList.contains('m15-clr')) inc=[]; else inc.push(m); calc(); }); });
+    w.querySelector('.m15-s').addEventListener('change',calc); w.querySelector('.m15-d').addEventListener('input',calc);
+    calc();
+  })();
+  </script>
+
+  <h3>Biznes samaradorligini baholash</h3>
+  <p>Texnik ko‘rsatkichlar yashil bo‘lsa ham, tizim o‘z maqsadiga erishmagan bo‘lishi mumkin. Shuning uchun joriy etishdan 3–6 oy o‘tib <b>joriy etishdan keyingi baholash</b> (Post-Implementation Review, PIR) o‘tkaziladi: loyiha boshida qo‘yilgan maqsadlar o‘lchanadi.</p>
+  <div class="table-wrap"><div class="cap">15.4-jadval. Baholash yo‘nalishlari va KPI misollari</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>KPI (misol)</th><th>Manba</th></tr></thead><tbody>
+    <tr><td>Qabul qilinish (adoption)</td><td>Faol foydalanuvchilar ulushi; onlayn yozilishlar / jami yozilishlar</td><td>Tizim analitikasi</td></tr>
+    <tr><td>Jarayon samaradorligi</td><td>Qaydnomani yopish vaqti 3 kundan 1 kunga; navbatda kutish 40 daqiqadan 10 ga</td><td>Jarayon jurnallari, vaqt o‘lchovlari</td></tr>
+    <tr><td>Sifat</td><td>Ma’lumot kiritishdagi xatolar soni; qayta ishlash ulushi</td><td>Audit, tanlab tekshirish</td></tr>
+    <tr><td>Foydalanuvchi qoniqishi</td><td>SUS (System Usability Scale) bali, NPS, murojaatlar soni</td><td>So‘rovnomalar, helpdesk</td></tr>
+    <tr><td>Iqtisodiy samara</td><td>TCO (umumiy egalik narxi), ROI = (foyda − xarajat) / xarajat</td><td>Moliya hisobotlari</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Baselinesiz baholash yo‘q</span><p>«Navbatda kutish vaqti kamaydi» deyish uchun joriy etishdan <b>oldingi</b> qiymat (boshlang‘ich nuqta, baseline) o‘lchangan bo‘lishi kerak. Shuning uchun KPI’lar va ularni o‘lchash usuli talablar bosqichida (4–5-ma’ruzalar) belgilanadi, joriy etishdan oldin esa boshlang‘ich qiymatlar yozib olinadi.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 15.2-mavzu"><script type="application/json">
+  [{"q":"30 kunlik davr uchun 99,9% SLO qancha to‘xtashga ruxsat beradi?","o":["≈ 43 daqiqa","≈ 4,3 daqiqa","≈ 7,2 soat","≈ 3 kun"],"a":0,"e":"0,001 × 30 × 24 × 60 = 43,2 daqiqa."},
+   {"q":"To‘rt «oltin signal»ga qaysi biri kirmaydi?","o":["Kod qatorlari soni","Kechikish","Xatolar","To‘yinganlik"],"a":0,"e":"Oltin signallar: latency, traffic, errors, saturation."},
+   {"q":"SLA ning SLO dan asosiy farqi nimada?","o":["SLA — mijoz bilan rasmiy shartnoma va buzilganda javobgarlik","SLA — ichki maqsad","SLA — o‘lchanadigan ko‘rsatkich","Farqi yo‘q"],"a":0,"e":"SLO — ichki maqsad, SLA — tashqi majburiyat (odatda SLO dan yumshoqroq)."},
+   {"q":"Nima uchun SLO’lar ko‘pincha o‘rtacha emas, p95/p99 bo‘yicha yoziladi?","o":["O‘rtacha sekin foydalanuvchilar tajribasini yashiradi","Persentilni hisoblash osonroq","O‘rtacha har doim kattaroq","Standart shuni taqiqlaydi"],"a":0,"e":"Kam sonli juda sekin so‘rovlar o‘rtachaga deyarli ta’sir qilmaydi, lekin foydalanuvchilar ularni sezadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Rivojlantirish" data-sub="15.3-mavzu">
+  <h2>Axborot tizimini rivojlantirish va takomillashtirish</h2>
+  <p class="lead-p">Ishlayotgan axborot tizimi hech qachon «tayyor» bo‘lmaydi: qonunlar o‘zgaradi, yangi to‘lov tizimlari paydo bo‘ladi, foydalanuvchilar yangi imkoniyat so‘raydi, kutubxonalar eskiradi. M. Lehman 1970-yillardan boshlab ta’riflagan dasturiy tizimlar evolyutsiyasi qonunlarining birinchisi aynan shuni aytadi: real dunyoda ishlatiladigan tizim <b>uzluksiz o‘zgarishi kerak</b>, aks holda u tobora foydasiz bo‘lib boradi. Ikkinchisi esa ogohlantiradi: o‘zgargan sari tizim <b>murakkablashadi</b>, agar bunga qarshi maxsus ish qilinmasa.</p>
+
+  <h3>Kuzatib borishning to‘rt turi</h3>
+  <p>ISO/IEC/IEEE 14764 standarti dasturiy ta’minotni kuzatib borishni (maintenance) to‘rt turga ajratadi:</p>
+  <div class="table-wrap"><div class="cap">15.5-jadval. Kuzatib borish turlari</div>
+  <table><thead><tr><th>Tur</th><th>Maqsadi</th><th>Misol (Bozor marketpleysi)</th></tr></thead><tbody>
+    <tr><td><b>Tuzatuvchi</b> (corrective)</td><td>Topilgan nuqsonlarni bartaraf etish</td><td>Chegirma ikki marta qo‘llanishi tuzatildi</td></tr>
+    <tr><td><b>Moslashtiruvchi</b> (adaptive)</td><td>Tizimni o‘zgargan muhitga moslashtirish: qonun, OT, tashqi API, valyuta</td><td>Soliq qoidalari o‘zgargani uchun chek formati yangilandi; to‘lov provayderi API v2 ga o‘tildi</td></tr>
+    <tr><td><b>Takomillashtiruvchi</b> (perfective)</td><td>Yangi funksiya, unumdorlik va qulaylikni oshirish</td><td>«Bo‘lib to‘lash» funksiyasi, qidiruv 2 baravar tezlashtirildi</td></tr>
+    <tr><td><b>Profilaktik</b> (preventive)</td><td>Kelajakdagi nosozliklarning oldini olish, kuzatib borishni osonlashtirish</td><td>Eskirgan kutubxona yangilandi, murakkab modul refaktoring qilindi, disk to‘lishidan oldin arxivlash</td></tr>
+  </tbody></table></div>
+  <p>Ko‘plab tadqiqotlarda tizimning butun hayotiy siklidagi xarajatlarning <b>katta qismi</b> (ko‘pincha yarmidan ko‘pi) ishlab chiqishga emas, aynan kuzatib borishga to‘g‘ri kelishi qayd etiladi — va uning asosiy ulushi tuzatishga emas, takomillashtirish va moslashtirishga sarflanadi. Bu 11-ma’ruzadagi «o‘zgartirishga qulay arxitektura» talabining iqtisodiy asosi.</p>
+
+  <div class="card" id="m15-tur">
+    <style>
+      #m15-tur .m15-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--surface)}
+      #m15-tur .m15-row .tx{flex:1;font-size:.9rem}
+      #m15-tur .m15-row .tx small{display:block;color:var(--text-2);margin-top:3px}
+      #m15-tur .m15-b{display:flex;gap:4px;flex-wrap:wrap}
+      #m15-tur .m15-b button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:5px 8px;font:600 .74rem var(--f-mono);cursor:pointer}
+      #m15-tur .m15-b button.on{background:var(--accent);color:var(--bg);border-style:solid;border-color:var(--accent)}
+      #m15-tur .m15-row.ok{border-color:var(--ok)} #m15-tur .m15-row.no{border-color:var(--bad)}
+      #m15-tur .m15-res{margin-top:10px;font-size:.93rem}
+      @media(max-width:720px){#m15-tur .m15-row{flex-direction:column;align-items:flex-start}}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Saralovchi: UniTizim’ga kelgan o‘zgartirish so‘rovlari</h4>
+    <p style="margin-top:0;font-size:.9rem">Joriy etishdan keyingi birinchi yilda kelgan so‘rovlarni kuzatib borish turlari bo‘yicha saralang.</p>
+    <div class="m15-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m15-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m15-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m15-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-tur'); if(!w) return;
+    var L=['Tuzatuvchi','Moslashtiruvchi','Takomillashtiruvchi','Profilaktik'];
+    var S=[
+      ['Qayta topshirishdan keyingi baho reytingga qo‘shilmayapti',0,'Mavjud funksiya noto‘g‘ri ishlayapti — nuqson.'],
+      ['Vazirlik yangi baholash nizomini tasdiqladi, oraliq nazorat ulushi o‘zgardi',1,'Tashqi muhit (me’yoriy hujjat) o‘zgardi — moslashtirish.'],
+      ['Talabalar baholarni Telegram-bot orqali ham ko‘rishni so‘radi',2,'Yangi imkoniyat — takomillashtirish.'],
+      ['Freymvorkning qo‘llab-quvvatlash muddati keyingi yil tugaydi, yangi versiyaga o‘tish',3,'Hozir nosozlik yo‘q, lekin kelajakdagi xavfning oldi olinadi — profilaktik.'],
+      ['Bank to‘lov API’sini yangi versiyaga o‘tkazdi, eski versiya o‘chiriladi',1,'Tashqi tizim o‘zgardi — moslashtirish.'],
+      ['Sessiya kunlari qaydnoma 6 soniyada ochiladi — 1 soniyaga tushirish kerak',2,'Unumdorlikni yaxshilash — takomillashtirish (agar SLO buzilmagan bo‘lsa, bu nuqson emas).'],
+      ['Audit jurnali jadvali 2 yilda 80 GB ga yetdi, disk to‘lishidan oldin arxivlash',3,'Kelajakdagi nosozlikning oldini olish — profilaktik.'],
+      ['PDF ma’lumotnomada lotin harflari «‘» o‘rniga «?» chiqmoqda',0,'Noto‘g‘ri natija — nuqson.'],
+      ['Dekanatlar uchun yangi analitik panel (davomat va o‘zlashtirish grafiklari)',2,'Yangi funksiya — takomillashtirish.'],
+      ['Baholash modulining murakkab, testlarsiz kodini qismlarga bo‘lib, testlar yozish',3,'Texnik qarzni kamaytirish, kelajakdagi xatolarning oldini olish — profilaktik.']
+    ];
+    var list=w.querySelector('.m15-list'), ch={};
+    function build(){ list.innerHTML=''; ch={}; w.querySelector('.m15-res').textContent='';
+      S.forEach(function(s,i){ var d=document.createElement('div'); d.className='m15-row';
+        d.innerHTML='<div class="tx">'+(i+1)+'. '+s[0]+'</div><div class="m15-b">'+L.map(function(l,j){return '<button type="button" data-v="'+j+'">'+l+'</button>';}).join('')+'</div>';
+        d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=+b.getAttribute('data-v'); d.classList.remove('ok','no'); var sm=d.querySelector('small'); if(sm) sm.remove(); }); });
+        list.appendChild(d); }); }
+    w.querySelector('.m15-chk').addEventListener('click',function(){
+      var ok=0,n=0,rows=list.querySelectorAll('.m15-row');
+      S.forEach(function(s,i){ var d=rows[i]; if(ch[i]===undefined) return; n++; var g=ch[i]===s[1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
+        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+L[s[1]]+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
+      var r=w.querySelector('.m15-res');
+      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' ta band belgilanmagan.'; return; }
+      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'A’lo! So‘rovlarni turlarga ajratish byudjet va ustuvorlikni rejalashtirishning asosi.':(ok>=6?'Yaxshi. Kalit savol: muammo hozir bormi (tuzatuvchi), muhit o‘zgardimi (moslashtiruvchi), yangi qiymat kerakmi (takomillashtiruvchi) yoki kelajak xavfimi (profilaktik)?':'Jadvaldagi ta’riflarni qayta o‘qing va urinib ko‘ring.'));
+    });
+    w.querySelector('.m15-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <h3>Texnik qarz va refaktoring</h3>
+  <p>«Texnik qarz» metaforasini W. Cunningham (1992) taklif etgan: muddatga ulgurish uchun tanlangan tezkor, lekin nomukammal yechim — qarz olish kabi. Qarzning <b>foizi</b> — har yangi o‘zgarishda qo‘shimcha sarflanadigan vaqt; <b>asosiy qarz</b> — yechimni to‘g‘rilash uchun kerak bo‘lgan ish. Qarz o‘z-o‘zidan yomon emas (MVP’ni tez chiqarish uchun ongli qarz o‘rinli), xavfli — uni hisobga olmaslik.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Qarz belgilari</h4><ul style="margin:0">
+      <li>Oddiy o‘zgarish uchun ko‘p modulga tegish kerak</li>
+      <li>Testlar yo‘q, hamma «tegishga qo‘rqadi»</li>
+      <li>Nusxalangan kod (DRY buzilgan), «vaqtinchalik» yechimlar</li>
+      <li>Eskirgan kutubxonalar va xavfsizlik ogohlantirishlari</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Boshqarish usullari</h4><ul style="margin:0">
+      <li>Qarz reyestri: backlog’da alohida belgilangan vazifalar</li>
+      <li>Har sprint resursining bir qismini (masalan, 15–20%) qarzga ajratish</li>
+      <li><b>Refaktoring</b> — tashqi xatti-harakatni o‘zgartirmasdan ichki tuzilmani yaxshilash, testlar himoyasi ostida</li>
+      <li>«Skaut qoidasi»: tegilgan kodni avvalgidan biroz tozaroq qoldirish</li></ul></div>
+  </div>
+
+  <h3>Relizlar va versiyalash</h3>
+  <p>Takomillashtirish relizlar orqali yetkaziladi. Versiya raqamlash uchun keng tarqalgan kelishuv — <b>semantik versiyalash</b> (SemVer): <code>ASOSIY.KICHIK.TUZATISH</code>, masalan <code>2.4.1</code>.</p>
+  <div class="table-wrap"><div class="cap">15.6-jadval. Semantik versiyalash</div>
+  <table><thead><tr><th>Qism</th><th>Qachon oshiriladi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>ASOSIY</b> (major)</td><td>Orqaga mos kelmaydigan o‘zgarish (API’dan maydon olib tashlandi)</td><td>2.4.1 → 3.0.0</td></tr>
+    <tr><td><b>KICHIK</b> (minor)</td><td>Orqaga mos yangi funksiya</td><td>2.4.1 → 2.5.0</td></tr>
+    <tr><td><b>TUZATISH</b> (patch)</td><td>Orqaga mos nuqson tuzatish</td><td>2.4.1 → 2.4.2</td></tr>
+  </tbody></table></div>
+  <div class="w-quiz" data-title="SemVer: keyingi versiya qanday bo‘ladi?"><script type="application/json">
+  [{"q":"UniTizim 2.4.1 da 86 ball nuqsoni tuzatildi. Keyingi versiya?","o":["2.4.2","2.5.0","3.0.0","2.4.1.1"],"a":0,"e":"Orqaga mos nuqson tuzatish — patch."},
+   {"q":"2.4.2 ga Telegram-bot orqali baho ko‘rish funksiyasi qo‘shildi (eski API o‘zgarmadi). Keyingi versiya?","o":["2.5.0","2.4.3","3.0.0","2.5.2"],"a":0,"e":"Yangi orqaga mos funksiya — minor, patch nolga tushadi."},
+   {"q":"2.5.0 da mobil API’dan eski <code>/grades</code> endpointi olib tashlandi. Keyingi versiya?","o":["3.0.0","2.6.0","2.5.1","2.5.0-b"],"a":0,"e":"Orqaga mos kelmaydigan o‘zgarish — major."}]
+  </script></div>
+
+  <h3>Takomillashtirish sikli</h3>
+  <p>Rivojlantirish — tasodifiy so‘rovlar oqimi emas, boshqariladigan sikl. Uning asosida W. Deming nomi bilan bog‘liq <b>PDCA</b> (Plan–Do–Check–Act: rejalashtir–bajar–tekshir–harakat qil) g‘oyasi turadi:</p>
+  <div class="w-order" data-title="Takomillashtirish siklini tartiblang" data-desc="Bitta takomillashtirish iteratsiyasining mantiqiy ketma-ketligi."><script type="application/json">
+  ["Fikr-mulohaza yig‘ish: monitoring, murojaatlar, so‘rovnomalar, PIR natijalari","So‘rovlarni tahlil qilish va turlarga ajratish (tuzatuvchi, moslashtiruvchi, takomillashtiruvchi, profilaktik)","Ustuvorlik berish va yo‘l xaritasiga (roadmap) kiritish","Ta’sirni tahlil qilish: qaysi modullar, ma’lumotlar, integratsiyalar o‘zgaradi","Loyihalash, ishlab chiqish va regressiya testlari","Reliz (canary yoki bosqichma-bosqich) va hujjatlarni yangilash","Natijani KPI va SLO bo‘yicha o‘lchab, keyingi siklga o‘tish"]
+  </script></div>
+
+  <h3>Eski tizimlarni modernizatsiya qilish va foydalanishdan chiqarish</h3>
+  <p>Bir kun kelib tizim shunchalik eskiradiki, uni kuzatib borish yangisini qurishdan qimmatga tushadi. Modernizatsiya variantlari xavf va narx bo‘yicha farqlanadi:</p>
+  <div class="table-wrap"><div class="cap">15.7-jadval. Modernizatsiya yondashuvlari</div>
+  <table><thead><tr><th>Yondashuv</th><th>Mazmuni</th><th>Risk / narx</th></tr></thead><tbody>
+    <tr><td>Qayta joylashtirish (rehost)</td><td>Kod o‘zgarmaydi, yangi infratuzilmaga (bulutga) ko‘chiriladi</td><td>Past / past</td></tr>
+    <tr><td>Platformani almashtirish (replatform)</td><td>Kichik o‘zgarishlar bilan boshqaruvchi xizmatlarga o‘tish (masalan, boshqariladigan MB)</td><td>Past–o‘rta</td></tr>
+    <tr><td>Refaktoring / qayta arxitekturalash</td><td>Ichki tuzilmani bosqichma-bosqich yangilash, modullarni ajratish</td><td>O‘rta</td></tr>
+    <tr><td>Qayta yozish (rebuild)</td><td>Noldan yangi tizim</td><td>Yuqori / yuqori — «ikkinchi tizim sindromi» xavfi</td></tr>
+    <tr><td>Almashtirish (replace)</td><td>Tayyor mahsulot yoki SaaS’ga o‘tish</td><td>O‘rta; moslashtirish va migratsiya muhim</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">«Strangler fig» andozasi</span><p>M. Fowler (2004) tasvirlagan yondashuv: eski tizim atrofida yangisi asta-sekin «o‘sadi». API shlyuzi orqali avval bitta funksiya (masalan, baholarni ko‘rish) yangi xizmatga yo‘naltiriladi, keyin ikkinchisi va hokazo — eski tizim bo‘shab qolgach, o‘chiriladi. Bu «katta qayta yozish»ning yuqori xavfidan qochish va qiymatni bosqichma-bosqich yetkazish usuli; mohiyatan bu bosqichma-bosqich joriy etish strategiyasining modernizatsiyadagi ko‘rinishi.</p></div>
+  <p><b>Foydalanishdan chiqarish</b> (decommissioning) ham loyihalanadi: ma’lumotlarni arxivlash va saqlash muddatlari (qonun talablari bo‘yicha), foydalanuvchilarni yangi tizimga o‘tkazish, integratsiyalarni uzish, litsenziya va serverlarni bo‘shatish, shaxsga doir ma’lumotlarni xavfsiz yo‘q qilish va buni dalolatnoma bilan rasmiylashtirish.</p>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Joriy etishni faqat texnik «deploy» deb tushunish</td><td>O‘qitilmagan xodimlar, qabul qilinmagan tizim</td><td>Odamlar, ma’lumot, jarayon va texnologiya bo‘yicha alohida ish paketlari</td></tr>
+    <tr><td>Rollback rejasiz ishga tushirish</td><td>Muammo bo‘lsa, eski holatga qaytish imkonsiz yoki xaotik</td><td>Aniq orqaga qaytish mezonlari, nuqtasi va tartibi</td></tr>
+    <tr><td>Migratsiyani tekshirmasdan bajarish</td><td>Yo‘qolgan yoki buzilgan ma’lumotlar (abonementlar ko‘chmagan)</td><td>Sinov migratsiyalari, solishtirish, karantin ro‘yxati</td></tr>
+    <tr><td>Monitoringni «keyin» qo‘shish</td><td>Muammolar haqida foydalanuvchilardan bilinadi</td><td>Oltin signallar, SLO va ogohlantirishlar ishga tushirishdan oldin</td></tr>
+    <tr><td>Boshlang‘ich qiymatlarni (baseline) o‘lchamaslik</td><td>Samarani isbotlab bo‘lmaydi</td><td>KPI va baseline joriy etishdan oldin</td></tr>
+    <tr><td>Faqat yangi funksiyalar, texnik qarz «keyinroq»</td><td>Har o‘zgarish qimmatlashadi, tizim mo‘rtlashadi</td><td>Qarz reyestri va doimiy profilaktik ish ulushi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Joriy etish = infratuzilma + migratsiya + integratsiya + tashkiliy hujjatlar + o‘qitish + qo‘llab-quvvatlash + qabul.</li>
+    <li>Strategiyalar: bir yo‘la (tez, xavfli), parallel (xavfsiz, qimmat), bosqichma-bosqich, pilot; texnikada — blue-green, canary.</li>
+    <li>Kuzatish: metrikalar, jurnallar, treyslar; oltin signallar; SLI → SLO → SLA; xato byudjeti = 1 − SLO.</li>
+    <li>Baholash: PIR, KPI va boshlang‘ich qiymat (baseline), TCO va ROI.</li>
+    <li>Rivojlantirish: tuzatuvchi, moslashtiruvchi, takomillashtiruvchi, profilaktik; texnik qarz, SemVer, strangler fig.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Mobil ilovalar</b>Yangi versiya avval kichik ulushga (canary), xatolar oshsa — avtomatik to‘xtatiladi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzallar</b>Bitta vokzalda pilot, keyin viloyatlar bo‘yicha kengaytirish — hook’dagi xatoning davosi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Har yangi o‘quv yili nizomlar o‘zgaradi — moslashtiruvchi kuzatib borish rejaga oldindan kiritiladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Pilot strategiyasi bir xil bo‘linmalardan iborat tarmoqli tashkilotlar uchun ayniqsa qulay.","a":true,"e":"Bitta bo‘linmada saboq olinib, qolganlarga takrorlanadi."},
+   {"s":"Xato byudjeti tugagan bo‘lsa, jamoa yangi funksiyalar relizini tezlashtirishi kerak.","a":false,"e":"Aksincha: barqarorlikka e’tibor qaratiladi, xavfli relizlar to‘xtatiladi."},
+   {"s":"Tashqi to‘lov provayderi API versiyasini o‘zgartirgani uchun kodni yangilash — moslashtiruvchi kuzatib borish.","a":true,"e":"Tizim o‘zgargan tashqi muhitga moslashtirilyapti."},
+   {"s":"Refaktoring tizimning tashqi xatti-harakatini o‘zgartirishni anglatadi.","a":false,"e":"Refaktoring ichki tuzilmani yaxshilaydi, tashqi xatti-harakat o‘zgarmaydi (testlar buni kafolatlaydi)."},
+   {"s":"KPI bo‘yicha samarani baholash uchun joriy etishdan oldingi boshlang‘ich qiymatlar kerak.","a":true,"e":"Baselinesiz «yaxshilandi» deyishning isboti yo‘q."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="15-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Qaysi joriy etish strategiyasi eng xavfsiz, lekin odatda eng qimmat?","o":["Parallel","Bir yo‘la (big bang)","Pilot","Bosqichma-bosqich"],"a":0,"e":"Ikki tizim birga ishlaydi, natijalar solishtiriladi."},
+   {"q":"Tizimni avval bitta fakultetda ishga tushirib, keyin qolganlariga kengaytirish — bu…","o":["Pilot joriy etish","Parallel joriy etish","Bir yo‘la joriy etish","Rollback"],"a":0,"e":"Tashkilotning bir bo‘linmasida sinov."},
+   {"q":"Migratsiyada eski va yangi tizimdagi yozuvlar soni va summalarni solishtirish nima deb ataladi?","o":["Solishtirish (reconciliation)","Refaktoring","Canary","Profillash"],"a":0,"e":"Reconciliation — ko‘chirilgan ma’lumot to‘liqligi va to‘g‘riligini tekshirish."},
+   {"q":"Yangi versiyani avval foydalanuvchilarning kichik ulushiga chiqarish texnikasi qaysi?","o":["Canary reliz","Big bang","Rehost","Hotfix"],"a":0,"e":"Muammo bo‘lsa, ta’sir kichik guruh bilan cheklanadi."},
+   {"q":"SLO 99,5%, davr 30 kun. Xato byudjeti taxminan qancha?","o":["3,6 soat","43 daqiqa","36 soat","4,3 daqiqa"],"a":0,"e":"0,005 × 720 soat = 3,6 soat."},
+   {"q":"Oltin signallardan qaysi biri resurslarning qanchalik to‘lganini ko‘rsatadi?","o":["To‘yinganlik (saturation)","Kechikish","Trafik","Xatolar"],"a":0,"e":"Disk, xotira, ulanishlar, navbat uzunligi."},
+   {"q":"Yangi soliq qoidalariga ko‘ra chek formatini o‘zgartirish qaysi kuzatib borish turi?","o":["Moslashtiruvchi","Tuzatuvchi","Takomillashtiruvchi","Profilaktik"],"a":0,"e":"Tashqi muhit (qonunchilik) o‘zgardi."},
+   {"q":"Texnik qarzning «foizi» nimani bildiradi?","o":["Nomukammal yechim tufayli har yangi o‘zgarishga sarflanadigan qo‘shimcha kuch","Bank krediti stavkasi","Testlar qamrovi","Serverlar ijarasi"],"a":0,"e":"Qarz to‘lanmaguncha har o‘zgarish qimmatroq."},
+   {"q":"SemVer bo‘yicha 1.8.3 versiyasida orqaga mos yangi funksiya qo‘shildi. Keyingi versiya?","o":["1.9.0","1.8.4","2.0.0","1.9.3"],"a":0,"e":"Minor oshadi, patch nolga tushadi."},
+   {"q":"Eski tizim atrofida yangi xizmatlarni bosqichma-bosqich o‘stirib, eskisini asta-sekin o‘chirish andozasi qanday ataladi?","o":["Strangler fig","Big bang","Blue-green","Waterfall"],"a":0,"e":"M. Fowler tasvirlagan modernizatsiya andozasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimini amaliyotga joriy etish deganda nima tushuniladi va u qanday ish paketlaridan iborat?</summary><p>Tizimni tashkilot faoliyatiga kiritish: infratuzilma, ma’lumotlar migratsiyasi, integratsiyalar, me’yoriy hujjatlar, o‘qitish, qo‘llab-quvvatlash, tajribaviy ekspluatatsiya va qabul.</p></details>
+    <details class="qa"><summary>To‘rt joriy etish strategiyasini taqqoslang.</summary><p>Bir yo‘la — tez, arzon, xavfli; parallel — xavfsiz, qimmat; bosqichma-bosqich — modullar bo‘yicha, risk taqsimlanadi; pilot — bitta bo‘linmada sinov, keyin kengaytirish.</p></details>
+    <details class="qa"><summary>Blue-green va canary relizlarining farqi nimada?</summary><p>Blue-green — ikki to‘liq muhit, trafik bir zumda o‘tkaziladi va qaytariladi; canary — yangi versiya foydalanuvchilarning kichik ulushiga beriladi va asta-sekin kengaytiriladi.</p></details>
+    <details class="qa"><summary>Ma’lumotlar migratsiyasi qanday bosqichlardan iborat?</summary><p>Inventarizatsiya va profillash, xaritalash, tozalash va o‘zgartirish, sinov migratsiyalari, solishtirish, yakuniy migratsiya va eski tizimni muzlatish.</p></details>
+    <details class="qa"><summary>Foydalanuvchilar qarshiligini kamaytirish uchun qanday choralar ko‘riladi?</summary><p>Erta jalb qilish, rolga mos o‘qitish, «chempionlar» tarmog‘i, kuchaytirilgan qo‘llab-quvvatlash, rahbariyat qo‘llovi.</p></details>
+    <details class="qa"><summary>To‘rt oltin signal va ularning ma’nosi?</summary><p>Kechikish (javob vaqti), trafik (yuklama), xatolar (muvaffaqiyatsiz so‘rovlar), to‘yinganlik (resurslar bandligi).</p></details>
+    <details class="qa"><summary>SLI, SLO, SLA va xato byudjetini tushuntiring.</summary><p>SLI — o‘lchanadigan ko‘rsatkich; SLO — unga ichki maqsad; SLA — mijoz bilan shartnoma; xato byudjeti — 1 − SLO, ruxsat etilgan nosozlik hajmi.</p></details>
+    <details class="qa"><summary>Joriy etishdan keyingi baholash (PIR) nimani o‘lchaydi?</summary><p>Loyiha maqsadlariga erishilganini: qabul qilinish, jarayon samaradorligi, sifat, foydalanuvchi qoniqishi, TCO va ROI — boshlang‘ich qiymatlar bilan solishtirib.</p></details>
+    <details class="qa"><summary>Kuzatib borishning to‘rt turini misollar bilan ayting.</summary><p>Tuzatuvchi — nuqsonni tuzatish; moslashtiruvchi — yangi qonun yoki API’ga moslash; takomillashtiruvchi — yangi funksiya, tezlashtirish; profilaktik — kutubxonani yangilash, refaktoring, arxivlash.</p></details>
+    <details class="qa"><summary>Texnik qarz nima va u qanday boshqariladi?</summary><p>Tezlik uchun qabul qilingan nomukammal yechimlar; qarz reyestri, har iteratsiyada ulush ajratish, testlar himoyasida refaktoring orqali boshqariladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kichik axborot tizimi loyihasini ishlab chiqish, joriy etish va takomillashtirish bo‘yicha loyiha tayyorlash»</b> (14 soat). Bu — kurs davomida tayyorlagan artefaktlaringizni yagona loyiha hujjatiga birlashtiruvchi yakuniy ish; u 21-amaliy mashg‘ulotdagi loyiha taqdimotiga asos bo‘ladi.</p>
+  <ol class="num-list">
+    <li>Avvalgi mustaqil ishlaringizni bitta <b>loyiha hujjatiga</b> jamlang: pasport, talablar (SRS), UML diagrammalar, MB sxemasi, arxitektura (ADR bilan), almashinuv va xavfsizlik bo‘limlari, test rejasi.</li>
+    <li><b>Joriy etish rejasi</b>ni yozing: strategiya va uni tanlash sababi, ish paketlari, vaqt jadvali (Gantt), migratsiya rejasi, o‘qitish rejasi, rollback mezonlari.</li>
+    <li><b>Monitoring va baholash</b> bo‘limi: kamida 3 ta SLI va SLO (xato byudjeti bilan), 4 ta biznes KPI va ularning boshlang‘ich qiymatini o‘lchash usuli.</li>
+    <li><b>Rivojlantirish rejasi</b>: birinchi yil uchun yo‘l xaritasi (kamida 8 ta vazifa, kuzatib borish turi va ustuvorligi bilan), texnik qarz reyestri, versiyalash qoidasi.</li>
+    <li>10–12 slayddan iborat himoya taqdimotini tayyorlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: yakuniy loyiha uchun tizim"><script type="application/json">
+  ["Universitet kutubxonasining elektron kitob berish tizimi","Talabalar turar joyi (yotoqxona) joylashtirish va to‘lov tizimi","Fitnes-klub abonementlari va mashg‘ulotlar jadvali tizimi","Dorixonalar tarmog‘ining dori qoldig‘ini kuzatish tizimi","Shahar taksi xizmatining buyurtma va dispetcherlik tizimi","Mehmonxona xonalarini bron qilish tizimi","Maktab elektron kundaligi va ota-onalar bilan aloqa tizimi","Kinoteatr chiptalarini onlayn sotish tizimi","Qurilish materiallari do‘koni ombor va savdo tizimi","Kommunal to‘lovlar va hisoblagich ko‘rsatkichlarini qabul qilish tizimi","Ishga yollash portali (vakansiya va rezyume) tizimi","Avtoservis ta’mirlash buyurtmalari va ehtiyot qismlar tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (yakuniy loyiha)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Loyiha hujjati to‘liq va izchil: talablar, modellar, MB, arxitektura, xavfsizlik, testlar o‘zaro mos</td><td>1,5</td></tr>
+    <tr><td>Joriy etish rejasi: strategiya asoslangan, migratsiya, o‘qitish va rollback rejalari bor</td><td>1</td></tr>
+    <tr><td>Monitoring va baholash: SLI/SLO, xato byudjeti, KPI va baseline aniq</td><td>1</td></tr>
+    <tr><td>Rivojlantirish rejasi: yo‘l xaritasi, kuzatib borish turlari, texnik qarz, versiyalash</td><td>1</td></tr>
+    <tr><td>Taqdimot sifati, savollarga javob, rasmiylashtirish</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Joriy etish</b>Odamlar, ma’lumot, jarayon va texnologiyani birga o‘tkazish loyihasi, faqat «deploy» emas.</div>
+    <div><b>Strategiyalar</b>Bir yo‘la, parallel, bosqichma-bosqich, pilot — keysga qarab tanlanadi; texnikada blue-green va canary.</div>
+    <div><b>Migratsiya</b>Profillash, xaritalash, tozalash, sinov ko‘chirishlari, solishtirish; cheklovlar — himoya to‘ri.</div>
+    <div><b>Odamlar</b>Erta jalb qilish, rolga mos o‘qitish, chempionlar va kuchaytirilgan qo‘llab-quvvatlash.</div>
+    <div><b>Kuzatish</b>Metrikalar, jurnallar, treyslar; oltin signallar; persentillar.</div>
+    <div><b>SLO va byudjet</b>SLI → SLO → SLA; xato byudjeti relizlar va barqarorlik muvozanatini boshqaradi.</div>
+    <div><b>Baholash</b>PIR, KPI, baseline, TCO va ROI — maqsadga erishilganini isbotlash.</div>
+    <div><b>Rivojlantirish</b>To‘rt kuzatib borish turi, texnik qarz, SemVer, PDCA, strangler fig va foydalanishdan chiqarish.</div>
+  </div>
+</section>

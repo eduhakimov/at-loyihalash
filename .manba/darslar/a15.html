@@ -1,0 +1,667 @@
+<!--meta
+{
+  "lead": "Oldingi amaliyotda jadvallarni alohida-alohida yaratdingiz. Bugun ularni <b>bir tizimga bog‘laymiz</b>: tashqi kalitlar, 1:1, 1:N va M:N bog‘lanishlar, oraliq jadvallar, o‘z-o‘ziga havola va — eng muhimi — o‘chirish siyosatlari (CASCADE, RESTRICT, SET NULL). Natija — avtovokzal va Uzum’ga o‘xshash marketpleys uchun <b>yaxlitligi kafolatlangan sxema</b>, uni SQLite’da sinab ko‘rasiz.",
+  "goals": [
+    "predmet soha gaplaridan bog‘lanish turini (1:1, 1:N, M:N) va kardinallikni asoslab aniqlay olasiz",
+    "tashqi kalitni (FOREIGN KEY) to‘g‘ri jadvalga joylab, REFERENCES bilan e’lon qila olasiz",
+    "M:N bog‘lanishni tarkibiy birlamchi kalitli oraliq jadval orqali amalga oshira olasiz",
+    "ON DELETE CASCADE, RESTRICT va SET NULL siyosatlaridan biznes-qoidaga mosini tanlay olasiz",
+    "o‘z-o‘ziga havola (ierarxiya) va 1:1 bog‘lanishni UNIQUE bilan qura olasiz",
+    "bog‘langan jadvallar bo‘yicha JOIN so‘rovlari bilan sxemani tekshira olasiz",
+    "loyihangiz uchun bog‘lanishlar matritsasi va fizik sxema artefaktini tayyorlay olasiz"
+  ],
+  "z": "Kalit — jadvallar ko‘prigi",
+  "pyto": "Loyihachi qoidasi: har bir tashqi kalitni yozganda <b>ikki savol</b> bering. 1) «Bu yozuv ota yozuvsiz yashay oladimi?» (NULL ruxsat etiladimi). 2) «Ota yozuv o‘chsa, bola nima bo‘ladi?» (ON DELETE). Javobni kod emas, <b>biznes-qoida</b> beradi — uni buyurtmachidan so‘rang."
+}
+-->
+<div class="hook"><b class="q">Reys o‘chirildi — 40 ta chipta kimga tegishli?</b><p>Avtovokzal administratori bekor qilingan «Andijon — Toshkent 07:30» reysini bazadan o‘chirib tashladi. Ertasi kuni hisobotda 40 ta sotilgan chipta paydo bo‘ldi — ular hech qaysi reysga tegishli emas, pulini kimga qaytarish ham noma’lum. Bunday yozuvlarni <b>yetim yozuvlar</b> (orphan records) deyishadi. Ularning sababi bitta: jadvallar o‘rtasida bog‘lanish faqat dasturchining boshida bor edi, ma’lumotlar bazasida esa — yo‘q. Bugun bog‘lanishni bazaning o‘ziga «qattiq» yozib qo‘yishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bog‘lanishlar bilan ishlashda kerak bo‘ladigan 8 ta atama. Kartani ochishdan oldin ta’rifni o‘zingiz ayting.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tashqi kalit (foreign key, внешний ключ)","d":"Bola jadvaldagi ustun bo‘lib, ota jadvalning birlamchi (yoki UNIQUE) kalitiga havola qiladi: <code>chipta.reys_id → reys.id</code>."},
+   {"t":"Havola yaxlitligi (referential integrity)","d":"Har bir tashqi kalit qiymati ota jadvalda mavjud yozuvga ishora qilishi yoki NULL bo‘lishi kerakligi qoidasi. MBBT uni avtomatik tekshiradi."},
+   {"t":"Ota va bola jadval (parent / child)","d":"Ota — havola qilinadigan jadval (<b>reys</b>), bola — tashqi kalit saqlovchi jadval (<b>chipta</b>). FK har doim «ko‘p» tomonda turadi."},
+   {"t":"1:N bog‘lanish (birga-ko‘p)","d":"Bitta ota yozuvga ko‘p bola yozuv mos keladi: bitta reysda ko‘p chipta, bitta sotuvchida ko‘p mahsulot. Eng ko‘p uchraydigan tur."},
+   {"t":"M:N bog‘lanish (ko‘pga-ko‘p)","d":"Talaba ko‘p fanga yoziladi, fanda ko‘p talaba. Relyatsion modelda to‘g‘ridan-to‘g‘ri bo‘lmaydi — <b>oraliq jadval</b> orqali ikkita 1:N ga ajratiladi."},
+   {"t":"Oraliq jadval (junction / associative table)","d":"M:N ni amalga oshiruvchi jadval: <code>yozilish(talaba_id, fan_id, ...)</code>. Odatda tarkibiy PK va o‘z atributlari (sana, baho) bo‘ladi."},
+   {"t":"ON DELETE siyosati","d":"Ota yozuv o‘chganda bolalar bilan nima qilinishi: <b>CASCADE</b> (birga o‘chadi), <b>RESTRICT</b> (o‘chirishni taqiqlaydi), <b>SET NULL</b> (FK NULL bo‘ladi)."},
+   {"t":"O‘z-o‘ziga havola (self-reference)","d":"Jadval o‘ziga FK bilan bog‘lanadi: <code>kategoriya.ota_id → kategoriya.id</code>. Ierarxiyalar uchun: kategoriyalar daraxti, xodim–rahbar."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Jadvallar o‘rtasidagi bog‘lanish</strong> — ER-modeldagi mohiyatlar aloqasining relyatsion bazada <b>tashqi kalitlar va cheklovlar</b> orqali amalga oshirilishi. Bog‘lanishning ikki xossasi bor: <b>kardinallik</b> (har tomonda nechta yozuv: 1 yoki N) va <b>majburiylik</b> (bola ota yozuvsiz bo‘la oladimi: <code>NOT NULL</code> yoki NULL ruxsat). Uchinchi, ko‘pincha unutiladigan xossa — <b>o‘chirish va yangilash siyosati</b>.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Uch turdagi bog‘lanishning «qarg‘a oyog‘i» belgilari bilan tasviri">
+      <defs>
+        <pattern id="a15-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+      </defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a15-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="none">
+        <text x="20" y="34" fill="#FDE68A" font-weight="600">1:1</text>
+        <rect x="70" y="16" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="38" fill="#EAF4FF" text-anchor="middle">talaba</text>
+        <rect x="500" y="16" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="38" fill="#EAF4FF" text-anchor="middle">talaba_pasport</text>
+        <path d="M220 33H500" stroke="#FDE68A" stroke-width="1.6"/>
+        <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: talaba_pasport.talaba_id</text>
+
+        <text x="20" y="134" fill="#FDE68A" font-weight="600">1:N</text>
+        <rect x="70" y="116" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="138" fill="#EAF4FF" text-anchor="middle">reys</text>
+        <rect x="500" y="116" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="138" fill="#EAF4FF" text-anchor="middle">chipta</text>
+        <path d="M220 133H500" stroke="#FDE68A" stroke-width="1.6"/>
+        <path d="M232 124V142M240 124V142" stroke="#FDE68A" stroke-width="1.6"/>
+        <path d="M480 133L500 122M480 133L500 144M478 124V142" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK «ko‘p» tomonda: chipta.reys_id → reys.id</text>
+
+        <text x="20" y="234" fill="#FDE68A" font-weight="600">M:N</text>
+        <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">talaba</text>
+        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
+        <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
+        <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
+        <path d="M230 224V242M270 233L290 222M270 233L290 244M460 222L440 233L460 244M530 224V242" stroke="#FDE68A" stroke-width="1.6"/>
+        <text x="360" y="284" fill="#AFC6E2" text-anchor="middle">M:N = ikkita 1:N + oraliq jadval</text>
+      </g>
+    </svg>
+    <figcaption><b>15.1-rasm.</b> «Qarg‘a oyog‘i» (crow’s foot) belgilari: chiziqcha — «bitta», uch tirnoq — «ko‘p»</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">15.1-jadval. Bog‘lanish turidan SQL ga: amalga oshirish qoidalari</div>
+  <table><thead><tr><th>Tur</th><th>Misol</th><th>FK qayerda</th><th>Qo‘shimcha cheklov</th></tr></thead><tbody>
+    <tr><td><b>1:N</b></td><td>reys — chipta</td><td>«ko‘p» tomonda: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — agar chipta reyssiz bo‘lmasa</td></tr>
+    <tr><td><b>1:1</b></td><td>talaba — talaba_pasport</td><td>ixtiyoriy tomonda (kamroq yozuvli, ixtiyoriy qism)</td><td><code>UNIQUE</code> — aks holda u 1:N bo‘lib qoladi</td></tr>
+    <tr><td><b>M:N</b></td><td>talaba — fan</td><td>oraliq jadvalda ikkita FK</td><td>tarkibiy PK <code>(talaba_id, fan_id)</code> — takroriy yozilishni taqiqlaydi</td></tr>
+    <tr><td><b>Ierarxiya</b></td><td>kategoriya — ichki kategoriya</td><td>shu jadvalning o‘zida: <code>ota_id</code></td><td>ildiz uchun NULL ruxsat; o‘chirishda odatda RESTRICT</td></tr>
+  </tbody></table></div>
+
+  <pre class="code"><span class="code-cap">SQLite: tashqi kalit sintaksisi</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- SQLite’da FK tekshiruvi standart holatda o‘chiq!</span>
+<span class="tk">CREATE TABLE</span> chipta (
+  id       <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+  reys_id  <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>
+           <span class="tk">REFERENCES</span> reys(id) <span class="tk">ON DELETE RESTRICT</span>,   <span class="tc">-- ustun darajasida</span>
+  orindiq  <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>,
+  <span class="tk">UNIQUE</span> (reys_id, orindiq)                         <span class="tc">-- bitta o‘rin ikki marta sotilmaydi</span>
+);
+<span class="tc">-- jadval darajasida ham yozish mumkin:</span>
+<span class="tc">-- FOREIGN KEY (reys_id) REFERENCES reys(id) ON DELETE RESTRICT</span></pre>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"1:N bog‘lanishda tashqi kalit «bir» tomondagi jadvalga qo‘yiladi.","a":false,"e":"Aksincha: FK «ko‘p» tomonda turadi. Reys jadvaliga «chipta_id» qo‘ysak, bitta reysga faqat bitta chipta sig‘ardi."},
+   {"s":"M:N bog‘lanishni ikki jadvalning birida vergul bilan ajratilgan ID lar ro‘yxati sifatida saqlash mumkin.","a":false,"e":"Bu 1NF ni buzadi: «1,5,7» qatorini JOIN qilib, indekslab va FK bilan tekshirib bo‘lmaydi. To‘g‘ri yo‘l — oraliq jadval."},
+   {"s":"1:1 bog‘lanishni oddiy FK ga UNIQUE cheklovini qo‘shib amalga oshirish mumkin.","a":true,"e":"UNIQUE bir ota yozuvga bittadan ortiq bola bog‘lanishiga yo‘l qo‘ymaydi."},
+   {"s":"SQLite’da PRAGMA foreign_keys = ON yozilmasa, FK cheklovlari tekshirilmaydi.","a":true,"e":"Orqaga moslik uchun SQLite’da FK tekshiruvi har bir ulanishda alohida yoqiladi. PostgreSQL va MySQL (InnoDB) da doim yoqiq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bog‘lanishlarni yaratish" data-sub="15-amaliy">
+  <h2>Jadvallar o‘rtasidagi bog‘lanishlarni yaratish</h2>
+  <p class="lead-p">Ish uch bosqichda boradi: <b>1)</b> soha gaplaridan bog‘lanishlar matritsasini tuzamiz, <b>2)</b> har bir bog‘lanishni SQL cheklovlariga aylantiramiz, <b>3)</b> sxemani «buzib» ko‘rib, yaxlitlik haqiqatan ishlayotganini tekshiramiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Avtovokzal: reys — chipta (1:N)</h3>
+  <p><b>Shart:</b> «Har bir reys bitta yo‘nalishga tegishli. Reysda ko‘p chipta sotiladi; chipta faqat bitta reysga va bitta o‘rindiqqa beriladi. Chipta sotilgan reysni o‘chirib bo‘lmaydi — uni faqat «bekor» holatiga o‘tkazish mumkin.»</p>
+  <ol class="steps">
+    <li><div class="st-title">Gaplardan bog‘lanishni ajrating</div><p>«Reysda <b>ko‘p</b> chipta», «chipta <b>bitta</b> reysga» → reys 1 : N chipta. «Har bir reys bitta yo‘nalishga» → yo‘nalish 1 : N reys.</p></li>
+    <li><div class="st-title">FK ni «ko‘p» tomonga qo‘ying</div><p><code>chipta.reys_id → reys.id</code>, <code>reys.yonalish_id → yonalish.id</code>. Chipta reyssiz bo‘lmaydi — demak <code>NOT NULL</code>.</p></li>
+    <li><div class="st-title">O‘chirish siyosatini biznes-qoidadan oling</div><p>«Chipta sotilgan reysni o‘chirib bo‘lmaydi» → <code>ON DELETE RESTRICT</code>. Bekor qilish — o‘chirish emas, <code>holat</code> ustunini o‘zgartirish (yumshoq o‘chirish, soft delete).</p></li>
+    <li><div class="st-title">Qo‘shimcha yaxlitlik</div><p>Bir o‘rindiq ikki marta sotilmasin: <code>UNIQUE(reys_id, orindiq)</code>. Bu ham bog‘lanishning bir qismi — u «reys ichida o‘rindiq yagona» degan qoidani bildiradi.</p></li>
+    <li><div class="st-title">Sxemani «buzib» ko‘ring</div><p>Mavjud bo‘lmagan reysga chipta qo‘shing, chiptali reysni o‘chiring, bir o‘rinni ikki marta soting — uchala holatda ham MBBT xato berishi kerak.</p></li>
+  </ol>
+  <div class="w-sql" data-bug data-title="Namuna 1: yaxlitlikni buzib ko‘ring" data-rows="9" data-desc="So‘rovlarni birma-bir bajaring (ortiqchasini -- bilan izohga oling). Har biri qanday xato berishini kuzating: FOREIGN KEY constraint failed yoki UNIQUE constraint failed.">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE yonalish (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE);
+CREATE TABLE reys (id INTEGER PRIMARY KEY, yonalish_id INTEGER NOT NULL REFERENCES yonalish(id) ON DELETE RESTRICT, jonash TEXT NOT NULL, holat TEXT NOT NULL DEFAULT 'faol');
+CREATE TABLE chipta (id INTEGER PRIMARY KEY, reys_id INTEGER NOT NULL REFERENCES reys(id) ON DELETE RESTRICT, orindiq INTEGER NOT NULL, yolovchi TEXT NOT NULL, narx INTEGER NOT NULL, UNIQUE (reys_id, orindiq));
+INSERT INTO yonalish VALUES (1,'Andijon — Toshkent'),(2,'Andijon — Samarqand'),(3,'Andijon — Farg‘ona');
+INSERT INTO reys VALUES (10,1,'2026-03-02 07:30','faol'),(11,1,'2026-03-02 14:00','faol'),(12,2,'2026-03-02 08:00','faol'),(13,3,'2026-03-02 09:15','faol');
+INSERT INTO chipta VALUES (1,10,1,'Aliyev S.',120000),(2,10,2,'Karimova M.',120000),(3,11,5,'Tursunov J.',120000),(4,12,3,'Rahimova N.',150000);
+  </script>
+  <script type="text/plain" class="kod">
+-- 1) mavjud bo‘lmagan reysga chipta
+INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
+-- 2) chiptasi bor reysni o‘chirish
+-- DELETE FROM reys WHERE id = 10;
+-- 3) bir o‘rinni ikki marta sotish
+-- INSERT INTO chipta VALUES (6, 10, 2, 'Qodirov O.', 120000);
+-- 4) to‘g‘ri yo‘l: reysni bekor qilish
+-- UPDATE reys SET holat = 'bekor' WHERE id = 10;
+  </script></div>
+
+  <h3>Namunaviy topshiriq 2. HEMIS: talaba — fan (M:N)</h3>
+  <p><b>Shart:</b> «Talaba semestrda bir nechta fanga yoziladi, har bir fanga ko‘p talaba yoziladi. Yozilish sanasi va yakuniy ball saqlanadi. Bir talaba bir fanga bir semestrda ikki marta yozila olmaydi.»</p>
+  <ol class="steps">
+    <li><div class="st-title">M:N ni taniy oling</div><p>Ikkala tomonda ham «ko‘p» — demak, FK ni talabaga ham, fanga ham qo‘yib bo‘lmaydi. Uchinchi jadval kerak: <code>yozilish</code>.</p></li>
+    <li><div class="st-title">Oraliq jadvalga o‘z atributlarini bering</div><p>Sana va ball talabaga ham, fanga ham tegishli emas — ular aynan <b>bog‘lanishning</b> xossasi. Shuning uchun ular <code>yozilish</code> jadvalida turadi.</p></li>
+    <li><div class="st-title">Tarkibiy PK</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code> — «ikki marta yozila olmaydi» qoidasini MBBT o‘zi ta’minlaydi.</p></li>
+    <li><div class="st-title">Siyosat</div><p>Talaba bazadan o‘chirilsa (masalan, xato kiritilgan bo‘lsa) — uning yozilishlari ham kerak emas: <code>ON DELETE CASCADE</code>. Fan esa yozilishlari bor bo‘lsa o‘chirilmasin: <code>ON DELETE RESTRICT</code>.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">oraliq jadval</span><span class="tk">CREATE TABLE</span> yozilish (
+  talaba_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> talaba(id) <span class="tk">ON DELETE CASCADE</span>,
+  fan_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> fan(id)    <span class="tk">ON DELETE RESTRICT</span>,
+  semestr   <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>,
+  sana      <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+  ball      <span class="tb">INTEGER</span> <span class="tk">CHECK</span> (ball <span class="tk">BETWEEN</span> <span class="tn">0</span> <span class="tk">AND</span> <span class="tn">100</span>),
+  <span class="tk">PRIMARY KEY</span> (talaba_id, fan_id, semestr)
+);</pre>
+
+  <h3>Namunaviy topshiriq 3. O‘chirish siyosatini tanlash</h3>
+  <p>Bir xil texnik bog‘lanish turli biznesda turli siyosat talab qiladi. Quyidagi jadval — loyiha hujjatiga kiradigan <b>bog‘lanishlar matritsasi</b>ning namunasi.</p>
+  <div class="table-wrap"><div class="cap">15.2-jadval. Bog‘lanishlar matritsasi (namuna)</div>
+  <table><thead><tr><th>Ota → bola</th><th>Tur</th><th>Majburiy?</th><th>ON DELETE</th><th>Asos (biznes-qoida)</th></tr></thead><tbody>
+    <tr><td>buyurtma → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>CASCADE</b></td><td>qatorlar buyurtmasiz ma’nosiz — kompozitsiya</td></tr>
+    <tr><td>mahsulot → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>sotilgan mahsulot tarixi saqlanishi shart (hisobot, soliq)</td></tr>
+    <tr><td>kuryer → buyurtma</td><td>1:N</td><td>yo‘q</td><td><b>SET NULL</b></td><td>kuryer ishdan ketsa, buyurtma qoladi, yangi kuryer biriktiriladi</td></tr>
+    <tr><td>reys → chipta</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>pul qaytarish va hisobot uchun chipta tarixi kerak</td></tr>
+    <tr><td>kategoriya → kategoriya</td><td>1:N (ierarxiya)</td><td>yo‘q</td><td><b>RESTRICT</b></td><td>ichki kategoriyalari bor bo‘lim tasodifan o‘chmasin</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>CASCADE — kuchli qurol. U <b>kompozitsiya</b> (bola ota bilan birga tug‘iladi va o‘ladi: buyurtma va uning qatorlari) uchun to‘g‘ri, <b>assotsiatsiya</b> (mustaqil mohiyatlar: mahsulot va buyurtma) uchun xavfli. UML class diagrammasidagi qora romb (kompozitsiya) ko‘pincha bazada aynan CASCADE ga aylanadi — 12-amaliyot bilan bog‘lang.</p></div>
+
+  <h3>Konstruktor: bog‘lanishlar matritsasini to‘ldiring</h3>
+  <p>Keysni tanlang. Har bir gap uchun bog‘lanish turini, tashqi kalit qayerda turishini va o‘chirish siyosatini tanlang. Diagramma tanlovingizga qarab chiziladi; «Tekshirish» har bir qator uchun izoh beradi.</p>
+  <div class="card" id="a15-er">
+    <style>
+      #a15-er .a15-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a15-er .a15-tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a15-er svg{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:10px}
+      #a15-er .a15-row{display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:8px;align-items:center;padding:8px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:6px;background:var(--surface-2)}
+      #a15-er .a15-row.ok{border-color:var(--ok)}
+      #a15-er .a15-row.bad{border-color:var(--bad)}
+      #a15-er .a15-row p{margin:0;font-size:.88rem}
+      #a15-er select{width:100%;padding:5px;border-radius:8px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font-size:.84rem}
+      #a15-er .a15-hd{font:600 .75rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+      #a15-er .a15-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a15-er .a15-fb:empty{display:none}
+      @media (max-width:700px){#a15-er .a15-row{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Bog‘lanishlar konstruktori</h4>
+    <div class="a15-tabs"></div>
+    <svg class="a15-svg" viewBox="0 0 720 230" role="img" aria-label="Bog‘lanishlar diagrammasi"></svg>
+    <div class="a15-row" style="background:none;border:none"><span class="a15-hd">Biznes-gap</span><span class="a15-hd">Tur</span><span class="a15-hd">FK qayerda</span><span class="a15-hd">ON DELETE</span></div>
+    <div class="a15-rows"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a15-chk" type="button">Tekshirish</button><button class="btn sm a15-rst" type="button">↻ Qaytadan</button><span class="a15-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a15-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-er'); if(!w) return;
+    var CASES=[
+      {nom:'Uzum Market',ent:[['sotuvchi',40,20],['mahsulot',280,20],['kategoriya',540,20],['xaridor',40,150],['buyurtma',280,150],['buyurtma_qatori',520,150]],
+       rel:[
+        {a:0,b:1,s:'Sotuvchi ko‘p mahsulot joylaydi; mahsulot bitta sotuvchiniki. Sotuvchi o‘chirilsa ham sotilgan mahsulotlar tarixi kerak.',t:'1:N',fk:'mahsulot',d:'RESTRICT',e:'FK mahsulot.sotuvchi_id; sotuv tarixi uchun RESTRICT (sotuvchi odatda bloklanadi, o‘chirilmaydi).'},
+        {a:2,b:1,s:'Mahsulot bitta kategoriyada turadi, kategoriyada ko‘p mahsulot. Kategoriya o‘chirilsa, mahsulot «kategoriyasiz» qolishi mumkin.',t:'1:N',fk:'mahsulot',d:'SET NULL',e:'Mahsulot mustaqil yashaydi — kategoriya_id NULL bo‘ladi, moderator keyin qayta biriktiradi.'},
+        {a:3,b:4,s:'Xaridor ko‘p buyurtma beradi; buyurtma bitta xaridorniki. Buyurtmalar soliq hisoboti uchun saqlanadi.',t:'1:N',fk:'buyurtma',d:'RESTRICT',e:'Moliyaviy hujjatlar o‘chmasligi kerak — RESTRICT. Xaridor hisobini o‘chirish o‘rniga anonimlashtiriladi.'},
+        {a:4,b:5,s:'Buyurtma bir nechta qatordan iborat; qator faqat o‘z buyurtmasi ichida ma’noga ega.',t:'1:N',fk:'buyurtma_qatori',d:'CASCADE',e:'Kompozitsiya: qatorlar buyurtmasiz yashamaydi — CASCADE.'},
+        {a:1,b:4,s:'Buyurtmada ko‘p mahsulot, mahsulot ko‘p buyurtmada (miqdori va narxi bilan).',t:'M:N',fk:'oraliq',d:'RESTRICT',e:'M:N — oraliq jadval (buyurtma_qatori) orqali; mahsulot tomonidan RESTRICT.'}]},
+      {nom:'Avtovokzal',ent:[['yonalish',40,20],['reys',280,20],['avtobus',540,20],['haydovchi',540,150],['chipta',280,150],['yolovchi',40,150]],
+       rel:[
+        {a:0,b:1,s:'Yo‘nalish bo‘yicha har kuni ko‘p reys; reys bitta yo‘nalishniki. Reyslari bor yo‘nalish o‘chirilmaydi.',t:'1:N',fk:'reys',d:'RESTRICT',e:'FK reys.yonalish_id, RESTRICT.'},
+        {a:2,b:1,s:'Avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi. Avtobus hisobdan chiqarilsa, kelgusi reyslarga boshqasi qo‘yiladi.',t:'1:N',fk:'reys',d:'SET NULL',e:'Reys avtobussiz vaqtincha mavjud bo‘ladi (avtobus_id NULL) — dispetcher yangisini biriktiradi.'},
+        {a:1,b:4,s:'Reysda ko‘p chipta; chipta bitta reysga. Sotilgan chiptali reys o‘chirilmaydi.',t:'1:N',fk:'chipta',d:'RESTRICT',e:'Pul qaytarish tarixi uchun RESTRICT; bekor qilish — holat ustuni.'},
+        {a:5,b:4,s:'Yo‘lovchi ko‘p chipta oladi; chipta bitta yo‘lovchiga. Yo‘lovchi o‘z hisobini o‘chirsa, chiptalar hisobot uchun qoladi.',t:'1:N',fk:'chipta',d:'SET NULL',e:'Ro‘yxatdan o‘tmagan (kassada sotilgan) chiptalar ham bor — yolovchi_id ixtiyoriy, SET NULL.'},
+        {a:3,b:2,s:'Har bir avtobusga bitta doimiy haydovchi, har bir haydovchida bitta doimiy avtobus.',t:'1:1',fk:'avtobus',d:'SET NULL',e:'1:1 — avtobus.haydovchi_id UNIQUE; haydovchi ketsa — NULL.'}]},
+      {nom:'HEMIS',ent:[['fakultet',40,20],['guruh',280,20],['talaba',540,20],['fan',40,150],['yozilish',280,150],['talaba_pasport',520,150]],
+       rel:[
+        {a:0,b:1,s:'Fakultetda ko‘p guruh; guruh bitta fakultetga tegishli. Guruhlari bor fakultet o‘chirilmaydi.',t:'1:N',fk:'guruh',d:'RESTRICT',e:'FK guruh.fakultet_id, RESTRICT.'},
+        {a:1,b:2,s:'Guruhda ko‘p talaba; talaba bitta guruhda. Guruh tarqatilsa, talabalar qayta taqsimlanguncha guruhsiz turadi.',t:'1:N',fk:'talaba',d:'SET NULL',e:'Talaba mustaqil mohiyat — SET NULL, keyin dekanat buyrug‘i bilan yangi guruh.'},
+        {a:2,b:3,s:'Talaba ko‘p fanga yoziladi, fanda ko‘p talaba; yozilishda ball saqlanadi.',t:'M:N',fk:'oraliq',d:'CASCADE',e:'Oraliq jadval yozilish; talaba tomondan CASCADE (xato kiritilgan talaba bilan yozilishlari ham ketadi).'},
+        {a:2,b:5,s:'Har bir talabaning bitta pasport yozuvi bor va u faqat shu talabaga tegishli.',t:'1:1',fk:'talaba_pasport',d:'CASCADE',e:'1:1 — talaba_pasport.talaba_id UNIQUE NOT NULL; pasport talabasiz ma’nosiz — CASCADE.'},
+        {a:1,b:1,s:'Guruh sardori — shu guruhdagi talabalardan biri (guruh bitta sardorga ega).',t:'1:1',fk:'guruh',d:'SET NULL',e:'guruh.sardor_id → talaba.id UNIQUE; talaba ketsa sardor NULL bo‘ladi. (Diagrammada guruh–talaba ikkinchi chiziq.)',bb:2}]}
+    ];
+    var TUR=['—','1:1','1:N','M:N'], DEL=['—','CASCADE','RESTRICT','SET NULL'];
+    var cur=0, ans=[];
+    var tabs=w.querySelector('.a15-tabs'), rows=w.querySelector('.a15-rows'), svg=w.querySelector('.a15-svg'), fb=w.querySelector('.a15-fb'), sc=w.querySelector('.a15-sc');
+    function fkOpts(r){ var C=CASES[cur]; var o=['—',C.ent[r.a][0],C.ent[r.bb!=null?r.bb:r.b][0],'oraliq']; return o; }
+    function opt(sel,list,val){ sel.innerHTML=''; list.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=(x==='oraliq'?'oraliq jadvalda':x); if(x===val) o.selected=true; sel.appendChild(o); }); }
+    function draw(){
+      var C=CASES[cur], h='<rect width="720" height="230" fill="#0B1B33"/>';
+      for(var gx=0;gx<720;gx+=20) h+='<path d="M'+gx+' 0V230" stroke="#7DD3FC" stroke-opacity=".08"/>';
+      for(var gy=0;gy<230;gy+=20) h+='<path d="M0 '+gy+'H720" stroke="#7DD3FC" stroke-opacity=".08"/>';
+      function ctr(i){ var e=C.ent[i]; return [e[1]+80,e[2]+22]; }
+      C.rel.forEach(function(r,k){
+        var bi=r.bb!=null?r.bb:r.b, p=ctr(r.a), q=ctr(bi), a=ans[k]||{};
+        var off=(r.bb!=null)?14:0;
+        var col=a.t&&a.t!=='—'?'#FDE68A':'#5B7BA3';
+        h+='<path d="M'+p[0]+' '+(p[1]+off)+'L'+q[0]+' '+(q[1]+off)+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="'+(a.t&&a.t!=='—'?'0':'5 4')+'"/>';
+        if(a.t&&a.t!=='—'){
+          var mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2+off, L=a.t==='1:1'?['1','1']:a.t==='1:N'?['1','N']:['M','N'];
+          var dx=q[0]-p[0], dy=q[1]-p[1], len=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/len, uy=dy/len;
+          h+='<text x="'+(p[0]+ux*95)+'" y="'+(p[1]+uy*40+off-4)+'" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">'+L[0]+'</text>';
+          h+='<text x="'+(q[0]-ux*100)+'" y="'+(q[1]-uy*40+off-4)+'" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">'+L[1]+'</text>';
+          if(a.d&&a.d!=='—') h+='<text x="'+mx+'" y="'+(my+14)+'" fill="#34D399" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+a.d+'</text>';
+        }
+      });
+      C.ent.forEach(function(e){ h+='<rect x="'+e[1]+'" y="'+e[2]+'" width="160" height="44" rx="5" fill="#0E2444" stroke="#7DD3FC" stroke-width="1.6"/><text x="'+(e[1]+80)+'" y="'+(e[2]+27)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">'+e[0]+'</text>'; });
+      svg.innerHTML=h;
+    }
+    function render(){
+      tabs.innerHTML=''; CASES.forEach(function(c,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=c.nom; b.onclick=function(){ cur=k; ans=[]; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
+      rows.innerHTML='';
+      CASES[cur].rel.forEach(function(r,k){
+        ans[k]=ans[k]||{t:'—',f:'—',d:'—'};
+        var d=document.createElement('div'); d.className='a15-row';
+        var p=document.createElement('p'); p.textContent=(k+1)+'. '+r.s; d.appendChild(p);
+        var s1=document.createElement('select'), s2=document.createElement('select'), s3=document.createElement('select');
+        s1.setAttribute('aria-label','Bog‘lanish turi'); s2.setAttribute('aria-label','FK joyi'); s3.setAttribute('aria-label','ON DELETE');
+        opt(s1,TUR,ans[k].t); opt(s2,fkOpts(r),ans[k].f); opt(s3,DEL,ans[k].d);
+        s1.onchange=function(){ ans[k].t=s1.value; draw(); }; s2.onchange=function(){ ans[k].f=s2.value; }; s3.onchange=function(){ ans[k].d=s3.value; draw(); };
+        d.appendChild(s1); d.appendChild(s2); d.appendChild(s3); rows.appendChild(d);
+      });
+      draw();
+    }
+    w.querySelector('.a15-chk').onclick=function(){
+      var C=CASES[cur], ok=0, msg=[], els=rows.querySelectorAll('.a15-row');
+      C.rel.forEach(function(r,k){ var a=ans[k], e=[];
+        if(a.t!==r.t) e.push('tur: '+r.t); if(a.f!==r.fk) e.push('FK: '+(r.fk==='oraliq'?'oraliq jadvalda':r.fk)); if(a.d!==r.d) e.push('ON DELETE: '+r.d);
+        els[k].classList.remove('ok','bad'); els[k].classList.add(e.length?'bad':'ok');
+        if(!e.length) ok++; else msg.push('✗ '+(k+1)+'-gap → to‘g‘risi '+e.join(', ')+'. '+r.e);
+      });
+      sc.textContent=ok+' / '+C.rel.length;
+      fb.innerHTML= ok===C.rel.length ? ':ik-kubok: Matritsa to‘liq to‘g‘ri! «'+C.nom+'» sxemasini endi CREATE TABLE ga aylantirsa bo‘ladi. Boshqa keysni ham sinang.' : msg.join('<br>');
+    };
+    w.querySelector('.a15-rst').onclick=function(){ ans=[]; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Simulyator: ota yozuv o‘chganda nima bo‘ladi?</h3>
+  <p>Uzum’ga o‘xshash kichik baza. Siyosatni tanlang va jadvaldagi istalgan <b>buyurtma</b> yoki <b>kuryer</b> qatoridagi «o‘chirish» tugmasini bosing. Bola jadvallarda qaysi qatorlar o‘chadi, qaysilari NULL bo‘ladi yoki o‘chirish nega rad etiladi — darhol ko‘rasiz.</p>
+  <div class="card" id="a15-cas">
+    <style>
+      #a15-cas .a15-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      #a15-cas table{width:100%;border-collapse:collapse;font:400 .8rem var(--f-mono)}
+      #a15-cas th,#a15-cas td{border:1px solid var(--line-2);padding:3px 6px;text-align:left}
+      #a15-cas th{color:var(--accent)}
+      #a15-cas tr.gone td{text-decoration:line-through;opacity:.45}
+      #a15-cas tr.nul td.fk{color:var(--warn,#FDE68A);font-weight:600}
+      #a15-cas button.x{padding:1px 6px;font-size:.72rem;border-radius:6px;border:1px solid var(--bad);background:none;color:var(--bad);cursor:pointer}
+      #a15-cas .a15-pol{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 10px;font-size:.88rem}
+      #a15-cas .a15-log{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font:400 .84rem var(--f-mono);white-space:pre-wrap;min-height:40px}
+      #a15-cas h5{margin:0 0 4px;font:600 .82rem var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-baza: Kaskad simulyatori</h4>
+    <div class="a15-pol">
+      <label>buyurtma → buyurtma_qatori: <select class="a15-p1" aria-label="qatorlar siyosati"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
+      <label>kuryer → buyurtma: <select class="a15-p2" aria-label="kuryer siyosati"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
+      <button class="btn sm a15-new" type="button">↻ Bazani tiklash</button>
+    </div>
+    <div class="a15-g">
+      <div><h5>kuryer (ota)</h5><div class="table-wrap"><table class="a15-tk"></table></div></div>
+      <div><h5>buyurtma (ota/bola)</h5><div class="table-wrap"><table class="a15-tb"></table></div></div>
+      <div><h5>buyurtma_qatori (bola)</h5><div class="table-wrap"><table class="a15-tq"></table></div></div>
+    </div>
+    <div class="a15-log">Siyosatni tanlang va «o‘chirish»ni bosing…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-cas'); if(!w) return;
+    var K,B,Q, log=w.querySelector('.a15-log');
+    function init(){
+      K=[{id:1,ism:'Bekzod',ok:1},{id:2,ism:'Shoxrux',ok:1}];
+      B=[{id:101,kuryer:1,summa:185000,ok:1},{id:102,kuryer:1,summa:96000,ok:1},{id:103,kuryer:2,summa:420000,ok:1}];
+      Q=[{id:1,b:101,m:'Quloqchin',ok:1},{id:2,b:101,m:'G‘ilof',ok:1},{id:3,b:102,m:'Termos',ok:1},{id:4,b:103,m:'Planshet',ok:1},{id:5,b:103,m:'Stilus',ok:1}];
+      log.textContent='Baza tiklandi. Siyosatni tanlang va «o‘chirish»ni bosing…'; draw();
+    }
+    function p1(){ return w.querySelector('.a15-p1').value; } function p2(){ return w.querySelector('.a15-p2').value; }
+    function tbl(el,cols,data,fkc,kind){
+      var h='<tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'<th></th></tr>';
+      data.forEach(function(r){ h+='<tr class="'+(r.ok?'':'gone')+(r.nul?' nul':'')+'">'+cols.map(function(c){ var v=r[c[1]]; return '<td class="'+(c[1]===fkc?'fk':'')+'">'+(v===null?'NULL':v)+'</td>'; }).join('')+'<td>'+(r.ok&&kind?'<button class="x" type="button" data-k="'+kind+'" data-id="'+r.id+'">o‘chirish</button>':'')+'</td></tr>'; });
+      el.innerHTML=h;
+    }
+    function draw(){
+      tbl(w.querySelector('.a15-tk'),[['id','id'],['ism','ism']],K,null,'k');
+      tbl(w.querySelector('.a15-tb'),[['id','id'],['kuryer_id','kuryer'],['summa','summa']],B,'kuryer','b');
+      tbl(w.querySelector('.a15-tq'),[['id','id'],['buyurtma_id','b'],['mahsulot','m']],Q,'b',null);
+      w.querySelectorAll('button.x').forEach(function(bt){ bt.onclick=function(){ del(bt.dataset.k,+bt.dataset.id); }; });
+    }
+    function delB(id,lines){
+      var kids=Q.filter(function(q){return q.ok&&q.b===id;}), pol=p1();
+      if(kids.length&&pol==='RESTRICT'){ lines.push('✗ buyurtma '+id+' o‘chirilmadi: unga '+kids.length+' ta qator bog‘langan (RESTRICT).'); return false; }
+      if(pol==='CASCADE') kids.forEach(function(q){ q.ok=0; lines.push('  → buyurtma_qatori '+q.id+' ('+q.m+') ham o‘chdi (CASCADE)'); });
+      if(pol==='SET NULL') kids.forEach(function(q){ q.b=null; q.nul=1; lines.push('  → buyurtma_qatori '+q.id+'.buyurtma_id = NULL (SET NULL) — yetim qator! Bu yerda NOT NULL bo‘lishi kerak edi.'); });
+      B.forEach(function(b){ if(b.id===id) b.ok=0; }); lines.push('✓ buyurtma '+id+' o‘chdi.'); return true;
+    }
+    function del(k,id){
+      var lines=['DELETE FROM '+(k==='k'?'kuryer':'buyurtma')+' WHERE id = '+id+';'];
+      if(k==='b'){ delB(id,lines); }
+      else {
+        var kids=B.filter(function(b){return b.ok&&b.kuryer===id;}), pol=p2();
+        if(kids.length&&pol==='RESTRICT'){ lines.push('✗ kuryer '+id+' o‘chirilmadi: '+kids.length+' ta buyurtma unga biriktirilgan (RESTRICT).'); }
+        else {
+          if(pol==='SET NULL') kids.forEach(function(b){ b.kuryer=null; b.nul=1; lines.push('  → buyurtma '+b.id+'.kuryer_id = NULL (SET NULL) — buyurtma saqlandi, yangi kuryer kutilmoqda'); });
+          var stop=false;
+          if(pol==='CASCADE') kids.forEach(function(b){ if(stop) return; lines.push('  → buyurtma '+b.id+' ham o‘chiriladi (CASCADE) — moliyaviy hujjat yo‘qoldi!'); if(!delB(b.id,lines)) stop=true; });
+          if(stop){ lines.push('✗ Zanjir to‘xtadi: tranzaksiya bekor qilindi, hech narsa o‘chmadi.'); init(); }
+          else { K.forEach(function(x){ if(x.id===id) x.ok=0; }); lines.push('✓ kuryer '+id+' o‘chdi.'); }
+        }
+      }
+      log.textContent=lines.join('\n'); draw();
+    }
+    w.querySelector('.a15-new').onclick=init;
+    init();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint failed","Sintaksis xatosi","reys jadvaliga 77 avtomatik qo‘shiladi"],"a":0},"result":"Qator <b>qo‘shiladi</b> — 77-reys mavjud bo‘lmasa ham.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"Loyiha hujjatida MBBT ga xos bunday sozlamalar alohida «Fizik model eslatmalari» bandida yoziladi."},
+   {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"Jami nechta qator o‘chadi?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12 ta</b> qator: xaridor, 3 buyurtma va 8 buyurtma qatori.","why":"CASCADE zanjir bo‘ylab tarqaladi. Bitta DELETE butun moliyaviy tarixni o‘chirib yubordi.","more":"Shuning uchun moliyaviy hujjatlarga olib boruvchi zanjirda kamida bitta RESTRICT bo‘lishi kerak (xaridor → buyurtma)."},
+   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"Ikkinchi INSERT natijasi?","o":["Qo‘shiladi — endi 7-talabaning 2 ta pasporti bor","UNIQUE constraint failed","FOREIGN KEY constraint failed","Birinchi yozuv almashtiriladi"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
+   {"t":"Oraliq jadvalda takror","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Ikkala qator ham qo‘shiladi","Ikkinchisi rad etiladi","Ikkinchisi birinchisini yangilaydi","Sintaksis xatosi"],"a":0},"result":"Ikkala qator qo‘shiladi — talaba bir fanga ikki marta «yozildi».","why":"Surrogat <code>id</code> PK takrorni ushlamaydi. Tabiiy kalit <code>(talaba_id, fan_id)</code> PK yoki UNIQUE bo‘lishi kerak.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>FK har doim «ko‘p» tomonda; M:N — oraliq jadval va tarkibiy kalit.</li>
+    <li>1:1 = FK + <b>UNIQUE</b>. UNIQUE’siz u jimgina 1:N ga aylanadi.</li>
+    <li>Majburiylik = <code>NOT NULL</code>; ixtiyoriy bog‘lanish = NULL ruxsat.</li>
+    <li>CASCADE — kompozitsiya uchun, RESTRICT — tarix va pul uchun, SET NULL — mustaqil bola uchun.</li>
+    <li>SQLite’da <code>PRAGMA foreign_keys = ON</code> ni unutmang.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>Chiptali reysni o‘chirishni RESTRICT taqiqlaydi — kassir uni faqat «bekor» qiladi, pul qaytarish tarixi saqlanadi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Buyurtma bekor bo‘lsa qatorlari CASCADE bilan ketadi, lekin mahsulot RESTRICT tufayli katalogda qoladi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Talaba–fan M:N oraliq jadvali ballar saqlanadigan joy: aslida HEMIS’ning «yuragi» shu jadval.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–7-topshiriqlar avtomatik tekshiriladi. SQL topshiriqlarda «Tekshirish» bazaning yakuniy holatini (jadval tuzilishi, tashqi kalitlar, ma’lumotlar) kutilgan holat bilan solishtiradi.</p>
+
+  <div class="w-match" data-title="1. Gap va bog‘lanish turi"><script type="application/json">
+  [["Klinikada har bir bemorning bitta tibbiy kartasi bor, karta bitta bemorniki","1:1 (FK + UNIQUE)"],
+   ["Shifokor ko‘p qabul o‘tkazadi, qabul bitta shifokorda","1:N (FK qabul jadvalida)"],
+   ["Bemor ko‘p dori oladi, dori ko‘p bemorga yoziladi (dozasi bilan)","M:N (oraliq jadval retsept)"],
+   ["Xodimning bitta bevosita rahbari bor, rahbar ham xodim","O‘z-o‘ziga havola (rahbar_id)"],
+   ["Buyurtma qatori buyurtmasiz ma’nosiz","Kompozitsiya → ON DELETE CASCADE"],
+   ["Sotilgan mahsulot tarixi soliq uchun saqlanadi","Assotsiatsiya → ON DELETE RESTRICT"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Tashqi kalit qayerga?"><script type="application/json">
+  [{"q":"«Avtobusda ko‘p o‘rindiq, o‘rindiq bitta avtobusda» — FK qayerda?","o":["orindiq.avtobus_id","avtobus.orindiq_id","oraliq jadvalda","ikkala jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda (o‘rindiq)."},
+   {"q":"«Talaba ko‘p to‘garakka a’zo, to‘garakda ko‘p talaba» — qanday amalga oshiriladi?","o":["azolik(talaba_id, togarak_id) oraliq jadvali","talaba.togarak_id","togarak.talaba_id","talaba jadvalida togaraklar TEXT ustuni"],"a":0,"e":"M:N — oraliq jadval; TEXT ro‘yxat 1NF ni buzadi."},
+   {"q":"«Har bir do‘konning bitta ombori bor, ombor faqat bitta do‘konga xizmat qiladi»","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (UNIQUE’siz)","dokon_ombor oraliq jadvali","FK kerak emas"],"a":0,"e":"1:1 = FK + UNIQUE. UNIQUE’siz bir do‘konga ko‘p ombor bog‘lanib qoladi."},
+   {"q":"«Kategoriya ichida ichki kategoriyalar bo‘ladi» — FK?","o":["kategoriya.ota_id → kategoriya.id","ichki_kategoriya jadvali (har daraja uchun alohida)","kategoriya.ichki_idlar TEXT","mahsulot.ota_kategoriya"],"a":0,"e":"Ierarxiya — o‘z-o‘ziga havola; chuqurlik cheksiz bo‘lishi mumkin."},
+   {"q":"Qaysi holatda FK ustuni NULL bo‘lishiga ruxsat beriladi?","o":["Bog‘lanish ixtiyoriy bo‘lsa (buyurtmaga hali kuryer biriktirilmagan)","Har doim","Hech qachon","Faqat M:N da"],"a":0,"e":"Majburiylik biznes-qoidadan: «buyurtma kuryersiz bo‘lishi mumkin» → NULL ruxsat."}]
+  </script></div>
+
+  <div class="w-sql" data-title="3. chipta jadvalini reysga bog‘lang" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="chipta(id INTEGER PRIMARY KEY, reys_id INTEGER, orindiq INTEGER, narx INTEGER) jadvalini yarating: reys_id — majburiy (NOT NULL), reys(id) ga havola, ON DELETE RESTRICT.">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE reys (id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
+INSERT INTO reys VALUES (10,'Andijon — Toshkent','07:30'),(11,'Andijon — Samarqand','08:00');
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE chipta (
+  id INTEGER PRIMARY KEY,
+  reys_id INTEGER,
+  orindiq INTEGER,
+  narx INTEGER
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE chipta (
+  id INTEGER PRIMARY KEY,
+  reys_id INTEGER NOT NULL REFERENCES reys(id) ON DELETE RESTRICT,
+  orindiq INTEGER,
+  narx INTEGER
+);
+  </script></div>
+
+  <div class="w-sql" data-title="4. M:N: talaba — fan oraliq jadvali" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('yozilish') UNION ALL SELECT 'pk', name, pk FROM pragma_table_info('yozilish') WHERE pk &gt; 0 UNION ALL SELECT 'soni', COUNT(*), NULL FROM yozilish" data-desc="yozilish(talaba_id, fan_id, ball) jadvalini yarating: PK — (talaba_id, fan_id); talaba o‘chsa yozilishlari ham o‘chsin (CASCADE), fan o‘chirilmasin (RESTRICT). So‘ng 1-talabani 1 va 2-fanga, 2-talabani 2-fanga yozing (ball NULL bo‘lsin).">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+CREATE TABLE fan (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL);
+INSERT INTO talaba VALUES (1,'Aliyev Sardor'),(2,'Karimova Madina');
+INSERT INTO fan VALUES (1,'Ma’lumotlar bazasi'),(2,'Tizim tahlili');
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE yozilish (
+  talaba_id INTEGER,
+  fan_id INTEGER,
+  ball INTEGER
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE yozilish (
+  talaba_id INTEGER NOT NULL REFERENCES talaba(id) ON DELETE CASCADE,
+  fan_id INTEGER NOT NULL REFERENCES fan(id) ON DELETE RESTRICT,
+  ball INTEGER,
+  PRIMARY KEY (talaba_id, fan_id)
+);
+INSERT INTO yozilish (talaba_id, fan_id) VALUES (1, 1), (1, 2), (2, 2);
+  </script></div>
+
+  <div class="w-sql" data-title="5. CASCADE ni ishda ko‘ring" data-rows="6" data-tekshir="SELECT 'buyurtma', COUNT(*) FROM buyurtma UNION ALL SELECT 'qator', COUNT(*) FROM buyurtma_qatori UNION ALL SELECT 'mahsulot', COUNT(*) FROM mahsulot" data-desc="Xaridor 102-buyurtmani bekor qildi va u bazadan o‘chirilishi kerak. Bitta DELETE so‘rovi bilan uni o‘chiring — qatorlari CASCADE bilan o‘zi ketadi, mahsulotlar esa qolishi kerak. Avval jadvallarni ko‘ring.">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE mahsulot (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, narx INTEGER NOT NULL);
+CREATE TABLE buyurtma (id INTEGER PRIMARY KEY, xaridor TEXT NOT NULL, sana TEXT NOT NULL);
+CREATE TABLE buyurtma_qatori (buyurtma_id INTEGER NOT NULL REFERENCES buyurtma(id) ON DELETE CASCADE, mahsulot_id INTEGER NOT NULL REFERENCES mahsulot(id) ON DELETE RESTRICT, soni INTEGER NOT NULL, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO mahsulot VALUES (1,'Simsiz quloqchin',185000),(2,'Termos 1 l',96000),(3,'Planshet',2400000),(4,'G‘ilof',35000);
+INSERT INTO buyurtma VALUES (101,'Aziza','2026-03-01'),(102,'Jasur','2026-03-02'),(103,'Nilufar','2026-03-02');
+INSERT INTO buyurtma_qatori VALUES (101,1,1),(101,4,2),(102,2,1),(102,4,1),(102,1,1),(103,3,1);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM buyurtma_qatori;
+  </script>
+  <script type="text/plain" class="yechim">
+DELETE FROM buyurtma WHERE id = 102;
+  </script></div>
+
+  <div class="w-sql" data-title="6. Oraliq jadval orqali JOIN" data-rows="7" data-desc="Har bir talaba qaysi fanlarga yozilganini chiqaring: fio, fan (nomi), ball. Ball NULL bo‘lsa ham qator chiqsin. fio, so‘ng fan bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+CREATE TABLE fan (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL);
+CREATE TABLE yozilish (talaba_id INTEGER REFERENCES talaba(id), fan_id INTEGER REFERENCES fan(id), ball INTEGER, PRIMARY KEY (talaba_id, fan_id));
+INSERT INTO talaba VALUES (1,'Aliyev Sardor'),(2,'Karimova Madina'),(3,'Yo‘ldoshev Bekzod');
+INSERT INTO fan VALUES (1,'Ma’lumotlar bazasi'),(2,'Tizim tahlili'),(3,'UML');
+INSERT INTO yozilish VALUES (1,1,87),(1,3,72),(2,1,91),(2,2,NULL),(3,2,61),(3,3,58);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM yozilish;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT t.fio, f.nomi AS fan, y.ball
+FROM yozilish y
+JOIN talaba t ON t.id = y.talaba_id
+JOIN fan f ON f.id = y.fan_id
+ORDER BY t.fio, f.nomi;
+  </script></div>
+
+  <div class="w-sql" data-title="7. Ierarxiya: o‘z-o‘ziga havola" data-rows="7" data-desc="kategoriya jadvalida ota_id o‘sha jadvalga havola qiladi. Har bir ichki kategoriya uchun: bolim (ichki kategoriya nomi) va ota (ota kategoriya nomi) ni chiqaring. Ildiz kategoriyalar (ota_id NULL) chiqmasin. bolim bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE kategoriya (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, ota_id INTEGER REFERENCES kategoriya(id) ON DELETE RESTRICT);
+INSERT INTO kategoriya VALUES (1,'Elektronika',NULL),(2,'Uy-ro‘zg‘or',NULL),(3,'Smartfonlar',1),(4,'Quloqchinlar',1),(5,'Oshxona',2),(6,'Termoslar',5),(7,'Simsiz quloqchinlar',4);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM kategoriya;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT b.nomi AS bolim, o.nomi AS ota
+FROM kategoriya b
+JOIN kategoriya o ON o.id = b.ota_id
+ORDER BY b.nomi;
+  </script></div>
+
+  <h3>8. Loyiha artefakti: bog‘lanishlar matritsasi va fizik sxema</h3>
+  <p>14-amaliyotda yaratgan jadvallaringizni (o‘z keysingiz: klinika, avtovokzal, marketpleys yoki variant) bog‘lang. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Bog‘lanishlar matritsasi (15.2-jadval shaklida): kamida 6 ta bog‘lanish</li>
+    <li data-pts="2">Har bir bog‘lanish uchun tur, majburiylik va ON DELETE biznes-qoida bilan asoslangan</li>
+    <li data-pts="2">Kamida bitta M:N oraliq jadval (tarkibiy kalit + o‘z atributi bilan)</li>
+    <li data-pts="1">Kamida bitta 1:1 (UNIQUE bilan) yoki ierarxiya (o‘z-o‘ziga havola)</li>
+    <li data-pts="2">To‘liq CREATE TABLE skripti SQLite’da xatosiz bajariladi</li>
+    <li data-pts="1">«Buzish testi»: 3 ta noto‘g‘ri INSERT/DELETE va ularning xato xabarlari skrinshotda</li>
+    <li data-pts="1">ER-diagramma (draw.io) skript bilan mos</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>FK «bir» tomonga qo‘yilgan (<code>reys.chipta_id</code>)</td><td>reysga faqat bitta chipta sig‘adi</td><td>FK «ko‘p» tomonda: <code>chipta.reys_id</code></td></tr>
+    <tr><td>M:N ni <code>'1,5,7'</code> satri bilan saqlash</td><td>JOIN, FK, indeks ishlamaydi; 1NF buziladi</td><td>oraliq jadval + tarkibiy PK</td></tr>
+    <tr><td>1:1 da UNIQUE yo‘q</td><td>bog‘lanish jimgina 1:N bo‘lib qoladi</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
+    <tr><td>Hamma joyda CASCADE</td><td>bitta DELETE butun moliyaviy tarixni o‘chiradi</td><td>pul va hisobot zanjirida RESTRICT, o‘chirish o‘rniga «holat»</td></tr>
+    <tr><td>SET NULL + NOT NULL ustun</td><td>ota o‘chganda xato (NOT NULL constraint failed)</td><td>SET NULL faqat ixtiyoriy (NULL ruxsat etilgan) FK uchun</td></tr>
+    <tr><td>FK va PK turlari har xil (<code>TEXT</code> va <code>INTEGER</code>)</td><td>JOIN sekinlashadi, ba’zi MBBT da FK yaratilmaydi</td><td>FK turi aynan PK turi bilan bir xil</td></tr>
+    <tr><td>SQLite’da <code>PRAGMA foreign_keys</code> yoqilmagan</td><td>cheklovlar umuman tekshirilmaydi</td><td>har ulanishda <code>PRAGMA foreign_keys = ON;</code></td></tr>
+  </tbody></table></div>
+  <div class="w-sql" data-bug data-title="Bug hunt: klinika sxemasi" data-rows="12" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'unique', name, [unique] FROM pragma_index_list('karta') WHERE [unique] = 1 UNION ALL SELECT [table], [from], on_delete FROM pragma_foreign_key_list('karta')" data-desc="Sxemada 3 ta xato bor: (1) bemorning tibbiy kartasi bittadan ko‘p bo‘lib qolishi mumkin; (2) qabul shifokorsiz yaratilishi mumkin va shifokor o‘chsa qabullar tarixi ham o‘chadi; (3) bemor o‘chirilsa uning qabullar tarixi CASCADE bilan yo‘qoladi — tibbiy tarix saqlanishi uchun o‘chirish taqiqlanishi kerak. Tuzating: karta.bemor_id UNIQUE; qabul.shifokor_id NOT NULL va RESTRICT; qabul.bemor_id RESTRICT.">
+  <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+CREATE TABLE bemor (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+CREATE TABLE shifokor (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
+  </script>
+  <script type="text/plain" class="kod">
+CREATE TABLE karta (
+  id INTEGER PRIMARY KEY,
+  bemor_id INTEGER NOT NULL REFERENCES bemor(id) ON DELETE CASCADE,
+  qon_guruhi TEXT
+);
+CREATE TABLE qabul (
+  id INTEGER PRIMARY KEY,
+  bemor_id INTEGER NOT NULL REFERENCES bemor(id) ON DELETE CASCADE,
+  shifokor_id INTEGER REFERENCES shifokor(id) ON DELETE CASCADE,
+  vaqt TEXT NOT NULL
+);
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TABLE karta (
+  id INTEGER PRIMARY KEY,
+  bemor_id INTEGER NOT NULL UNIQUE REFERENCES bemor(id) ON DELETE CASCADE,
+  qon_guruhi TEXT
+);
+CREATE TABLE qabul (
+  id INTEGER PRIMARY KEY,
+  bemor_id INTEGER NOT NULL REFERENCES bemor(id) ON DELETE RESTRICT,
+  shifokor_id INTEGER NOT NULL REFERENCES shifokor(id) ON DELETE RESTRICT,
+  vaqt TEXT NOT NULL
+);
+  </script></div>
+  <div class="callout note"><span class="ct">Eslatma</span><p>Bug hunt tekshiruvi qabul jadvalidagi tashqi kalitlar, karta jadvalidagi UNIQUE indeks va kartaning FK sini solishtiradi. <code>NOT NULL</code> ni ham unutmang — bu sizning loyiha himoyangizda albatta so‘raladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: marketpleys sxemasining yadrosi</h3>
+    <p>Uzum’ga o‘xshash marketpleys uchun 4 ta jadvalni bog‘lab yarating (ustun nomlarini aynan shunday yozing). <span class="xp">+60 XP</span></p>
+    <ul>
+      <li><code>sotuvchi(id, nomi)</code> — nomi majburiy va yagona.</li>
+      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code> — sotuvchi majburiy, sotuvchini sotilgan mahsuloti bor bo‘lsa o‘chirib bo‘lmaydi (RESTRICT); narx &gt; 0 (CHECK).</li>
+      <li><code>buyurtma(id, xaridor, sana)</code>.</li>
+      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code> — PK (buyurtma_id, mahsulot_id); buyurtma o‘chsa qatorlari ham o‘chadi (CASCADE); mahsulot o‘chirilmaydi (RESTRICT); soni &gt;= 1.</li>
+    </ul>
+    <p>Keyin sinov ma’lumotlari: 1 ta sotuvchi, 2 ta mahsulot, 1 ta buyurtma va unda 2 ta qator. <b>Maslahat:</b> jadvallarni ota → bola tartibida yarating; narxni qatorda ham saqlash (buyurtma paytidagi narx) — tarixiy ma’lumot uchun ataylab qilingan denormalizatsiya.</p>
+    <div class="w-sql" data-title="Marketpleys yadrosi" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
+    <script type="text/plain" class="baza">
+PRAGMA foreign_keys = ON;
+    </script>
+    <script type="text/plain" class="kod">
+-- 1) sotuvchi
+-- 2) mahsulot
+-- 3) buyurtma
+-- 4) buyurtma_qatori
+-- 5) sinov ma’lumotlari
+    </script>
+    <script type="text/plain" class="yechim">
+CREATE TABLE sotuvchi (
+  id INTEGER PRIMARY KEY,
+  nomi TEXT NOT NULL UNIQUE
+);
+CREATE TABLE mahsulot (
+  id INTEGER PRIMARY KEY,
+  sotuvchi_id INTEGER NOT NULL REFERENCES sotuvchi(id) ON DELETE RESTRICT,
+  nomi TEXT NOT NULL,
+  narx INTEGER NOT NULL CHECK (narx > 0)
+);
+CREATE TABLE buyurtma (
+  id INTEGER PRIMARY KEY,
+  xaridor TEXT NOT NULL,
+  sana TEXT NOT NULL
+);
+CREATE TABLE buyurtma_qatori (
+  buyurtma_id INTEGER NOT NULL REFERENCES buyurtma(id) ON DELETE CASCADE,
+  mahsulot_id INTEGER NOT NULL REFERENCES mahsulot(id) ON DELETE RESTRICT,
+  soni INTEGER NOT NULL CHECK (soni >= 1),
+  narx INTEGER NOT NULL,
+  PRIMARY KEY (buyurtma_id, mahsulot_id)
+);
+INSERT INTO sotuvchi VALUES (1, 'TechMarket');
+INSERT INTO mahsulot VALUES (1, 1, 'Simsiz quloqchin', 185000), (2, 1, 'G‘ilof', 35000);
+INSERT INTO buyurtma VALUES (1, 'Aziza', '2026-03-02');
+INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"M:N bog‘lanish relyatsion bazada qanday amalga oshiriladi?","o":["Ikkita FK va tarkibiy PK li oraliq jadval bilan","Ikkala jadvalga bittadan FK qo‘yib","Bitta jadvalga ID lar ro‘yxatini yozib","Faqat dastur kodida"],"a":0,"e":"M:N = ikki 1:N + oraliq jadval; tarkibiy kalit takrorni taqiqlaydi."},
+   {"q":"Buyurtma va uning qatorlari o‘rtasidagi bog‘lanish uchun eng mos ON DELETE?","o":["CASCADE","RESTRICT","SET NULL","Hech qanday"],"a":0,"e":"Kompozitsiya: qatorlar buyurtmasiz yashamaydi."},
+   {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — muammo nimada?","o":["NOT NULL ustunga NULL yozib bo‘lmaydi — kuryer o‘chirilganda xato","Muammo yo‘q","REFERENCES dan keyin ustun nomi yozilmaydi","SET NULL faqat M:N uchun"],"a":0,"e":"SET NULL faqat NULL ruxsat etilgan FK bilan ma’noga ega."},
+   {"q":"1:1 bog‘lanishni 1:N dan nima ajratib turadi (SQL darajasida)?","o":["FK ustunidagi UNIQUE cheklovi","PRIMARY KEY borligi","CHECK cheklovi","Ustun turi"],"a":0,"e":"UNIQUE bir ota yozuvga bittadan ortiq bola bog‘lanishini taqiqlaydi."},
+   {"q":"Avtovokzal: «chipta sotilgan reysni o‘chirib bo‘lmaydi» qoidasi bazada qanday ifodalanadi?","o":["chipta.reys_id … ON DELETE RESTRICT","chipta.reys_id … ON DELETE CASCADE","reys.chipta_id UNIQUE","CHECK (reys_id > 0)"],"a":0,"e":"RESTRICT bolalari bor ota yozuvni o‘chirishni rad etadi; bekor qilish — holat ustuni bilan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tashqi kalit nima va u qaysi yaxlitlik turini ta’minlaydi?</summary><p>Bola jadvaldagi ota jadval PK siga havola qiluvchi ustun. U havola yaxlitligini (referential integrity) ta’minlaydi: mavjud bo‘lmagan ota yozuvga havola qilib bo‘lmaydi.</p></details>
+    <details class="qa"><summary>Nega 1:N da FK «ko‘p» tomonda turadi?</summary><p>Bitta ustun bitta qiymat saqlaydi. Chipta faqat bitta reysga tegishli — demak <code>chipta.reys_id</code> bitta qiymat bilan yetarli. Aksincha qilsak, reysga ko‘p chipta ID sini bitta katakka joylashtirishga to‘g‘ri keladi.</p></details>
+    <details class="qa"><summary>M:N ni oraliq jadval bilan amalga oshirishning afzalliklari qanday?</summary><p>1NF saqlanadi, ikkala FK tekshiriladi, tarkibiy PK takrorni taqiqlaydi, bog‘lanishning o‘z atributlari (ball, miqdor, sana) uchun joy paydo bo‘ladi, JOIN va indekslar ishlaydi.</p></details>
+    <details class="qa"><summary>CASCADE, RESTRICT va SET NULL ni qanday tanlaysiz?</summary><p>Biznes-qoida bo‘yicha: bola ota bilan birga yashab o‘lsa (kompozitsiya) — CASCADE; bola tarixi muhim (pul, hisobot) — RESTRICT; bola mustaqil va ota ixtiyoriy — SET NULL.</p></details>
+    <details class="qa"><summary>1:1 bog‘lanish qachon kerak bo‘ladi?</summary><p>Kam ishlatiladigan yoki maxfiy atributlarni ajratishda (talaba va pasport ma’lumotlari), turli kirish huquqlari kerak bo‘lganda, yoki ixtiyoriy qism ko‘p yozuvlarda bo‘sh bo‘lganda.</p></details>
+    <details class="qa"><summary>O‘z-o‘ziga havola nima? Misol keltiring.</summary><p>Jadvalning o‘z PK siga havola qiluvchi FK: <code>kategoriya.ota_id</code>, <code>xodim.rahbar_id</code>. Ierarxiyalarni cheksiz chuqurlikda saqlash imkonini beradi.</p></details>
+    <details class="qa"><summary>«Yumshoq o‘chirish» (soft delete) nima va u bog‘lanishlarga qanday ta’sir qiladi?</summary><p>Yozuv o‘chirilmaydi, balki <code>holat = 'bekor'</code> yoki <code>ochirilgan_vaqt</code> belgilanadi. FK lar buzilmaydi, tarix saqlanadi; lekin so‘rovlarda bu ustun bo‘yicha filtr qo‘yish kerak.</p></details>
+    <details class="qa"><summary>SQLite’da FK bilan ishlashning o‘ziga xosligi nimada?</summary><p>FK tekshiruvi standart holatda o‘chiq: har ulanishda <code>PRAGMA foreign_keys = ON</code> kerak. <code>pragma_foreign_key_list('jadval')</code> orqali mavjud FK larni ko‘rish mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlar bazasini loyihalash, jadvallar va ular o‘rtasidagi bog‘lanishlarni yaratish»</b> (10 soat). Variantingizdagi tizim uchun: ER-diagramma (kamida 6 mohiyat), bog‘lanishlar matritsasi (tur, majburiylik, ON DELETE va asos), to‘liq SQLite skripti (CREATE TABLE + sinov INSERT lari) va «buzish testi» hisobotini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: yo‘nalish, reys, avtobus, haydovchi, yo‘lovchi, chipta, chipta qaytarish.",
+   "Oilaviy poliklinika: bemor, tibbiy karta (1:1), shifokor, mutaxassislik, qabul, tashxis, retsept (M:N dori).",
+   "Marketpleys: sotuvchi, kategoriya (ierarxiya), mahsulot, xaridor, buyurtma, buyurtma qatori, sharh.",
+   "HEMIS: fakultet, kafedra, guruh, talaba, fan, o‘qituvchi, yozilish (M:N), dars jadvali.",
+   "Kutubxona: kitob, muallif (M:N), nusxa, o‘quvchi, berish yozuvi, jarima.",
+   "Mehmonxona: xona turi, xona, mehmon, bron (M:N sanalar bilan), to‘lov, qo‘shimcha xizmat.",
+   "Ovqat yetkazish: restoran, menyu bo‘limi, taom, mijoz, buyurtma, kuryer (SET NULL), baho.",
+   "Avtomaktab: guruh, o‘quvchi, instruktor, avtomobil (1:1 instruktor), amaliy dars, imtihon.",
+   "Dorixonalar tarmog‘i: dorixona, dori, partiya, qoldiq (M:N dorixona-dori), sotuv, sotuv qatori.",
+   "Fitnes-klub: a’zo, abonement turi, abonement, murabbiy, mashg‘ulot, yozilish (M:N).",
+   "Shahar transport kartasi: karta, yo‘lovchi (1:1 ixtiyoriy), to‘ldirish, yo‘nalish, validator, safar.",
+   "Konferensiya tizimi: tadbir, seksiya (ierarxiya), ma’ruzachi, ma’ruza (M:N mualliflar), ishtirokchi, ro‘yxatdan o‘tish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>ER-diagramma to‘liq: mohiyatlar, kardinallik va majburiylik to‘g‘ri belgilangan</td><td>1</td></tr>
+    <tr><td>Bog‘lanishlar matritsasi: har bir ON DELETE biznes-qoida bilan asoslangan</td><td>1</td></tr>
+    <tr><td>SQL skript xatosiz; M:N oraliq jadval, 1:1 yoki ierarxiya to‘g‘ri amalga oshirilgan</td><td>2</td></tr>
+    <tr><td>«Buzish testi»: kamida 3 ta cheklov ishlashi isbotlangan, JOIN bilan tekshiruv so‘rovi bor</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>FK — ko‘prik</b>Bog‘lanish dasturchining boshida emas, bazaning o‘zida yashashi kerak: shunda yetim yozuvlar bo‘lmaydi.</div>
+    <div><b>«Ko‘p» tomonda</b>1:N da FK bola jadvalda; M:N — oraliq jadval va tarkibiy kalit.</div>
+    <div><b>1:1 = FK + UNIQUE</b>UNIQUE’siz diagrammadagi 1:1 bazada 1:N bo‘lib qoladi.</div>
+    <div><b>Majburiylik</b>NOT NULL — «ota yozuvsiz yashamaydi»; NULL ruxsat — ixtiyoriy bog‘lanish.</div>
+    <div><b>Siyosat biznesdan</b>CASCADE — kompozitsiya, RESTRICT — pul va tarix, SET NULL — mustaqil bola.</div>
+    <div><b>Buzib tekshiring</b>Har bir cheklovni noto‘g‘ri INSERT/DELETE bilan sinab ko‘rmaguncha, u ishlayapti deb hisoblamang.</div>
+    <div><b>Artefakt</b>Bog‘lanishlar matritsasi + fizik skript — loyiha hujjatining «Ma’lumotlar modeli» bo‘limi.</div>
+  </div>
+</section>

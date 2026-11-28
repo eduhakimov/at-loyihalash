@@ -1,0 +1,614 @@
+<!--meta
+{
+  "lead": "Ma’ruzada model nima ekanini va IDEF0, DFD, CRUD-matritsa qanday ishlashini ko‘rdingiz. Bugun qalam (aniqrog‘i — sichqoncha) qo‘lga olinadi: klinika navbat tizimi uchun <b>kontekst diagramma</b>, <b>DFD 1-daraja</b> va <b>CRUD-matritsa</b>ni, avtovokzal chipta tizimi uchun esa <b>IDEF0 A-0</b> diagrammasini chizasiz. DFD konstruktori har bir strelkangizni qoidalar bo‘yicha tekshiradi — xuddi qattiqqo‘l bosh arxitektor kabi.",
+  "goals": [
+    "tizim chegarasini aniqlab, kontekst diagrammasini (0-daraja) chiza olasiz",
+    "kontekst diagrammani DFD 1-darajaga dekompozitsiya qilib, jarayon, ombor, tashqi obyekt va oqimlarni to‘g‘ri joylay olasiz",
+    "DFD qoidalarini (jarayonsiz oqim, «qora tuynuk», «mo‘jiza», muvozanat) qo‘llab, modeldagi xatolarni topa olasiz",
+    "IDEF0 blokining kirish, boshqaruv, chiqish va mexanizm (ICOM) strelkalarini ajrata olasiz",
+    "CRUD-matritsa yordamida model to‘liqligini tekshira olasiz va buni SQL so‘rovi bilan avtomatlashtira olasiz",
+    "o‘z loyihangiz uchun «Oddiy model» artefaktini (3 diagramma + matritsa) tayyorlay olasiz"
+  ],
+  "z": "Avval chizma, keyin kod",
+  "pyto": "Amaliyot qoidasi: har bir strelkani chizishdan oldin o‘zingizga ikki savol bering — <b>bu oqimda qanday ma’lumot bor?</b> va <b>uni kim o‘zgartiradi?</b> Agar javob «hech kim» bo‘lsa, strelkaning bir uchida jarayon yo‘q — demak, chizma xato."
+}
+-->
+<div class="hook"><b class="q">Nega binokorlar g‘isht terishdan oldin chizma chizadi-yu, dasturchilar ko‘pincha chizmaydi?</b><p>Andijondagi xususiy klinika onlayn navbat tizimini buyurtma qildi. Dasturchilar ikki oyda sayt yasadi: bemor yoziladi, SMS keladi. Ishga tushgan kuni ma’lum bo‘ldiki, <b>registrator</b> telefon orqali yozilganlarni kiritadigan joy yo‘q, shifokor xulosasi hech qayerda saqlanmaydi, bosh shifokor so‘raydigan «kelmaganlar hisoboti» uchun ma’lumot umuman yig‘ilmagan. Bularning hammasini bir varaq qog‘ozdagi <b>oddiy model</b> birinchi kunning o‘zidayoq ko‘rsatgan bo‘lardi. Bugun shu varaqni chizamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bugungi chizmalarning 8 ta «g‘ishti». Kartani ochishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Kontekst diagramma (context diagram)","d":"DFD ning eng yuqori, 0-darajasi: butun tizim <b>bitta jarayon</b> sifatida, atrofida tashqi obyektlar va ular bilan almashinadigan oqimlar. Tizim chegarasini belgilaydi."},
+   {"t":"Tashqi obyekt (external entity)","d":"Tizimdan tashqarida turib, unga ma’lumot beradigan yoki undan oladigan shaxs, tashkilot yoki boshqa tizim: bemor, shifokor, SMS-shlyuz."},
+   {"t":"Jarayon (process)","d":"Kiruvchi ma’lumotni chiquvchiga aylantiruvchi amal. Nomi — fe’l + ot: «Qabulga yozish», «Hisobot tuzish». Raqamlanadi: 1, 2, 3 yoki 1.1, 1.2."},
+   {"t":"Ma’lumotlar ombori (data store)","d":"Ma’lumot vaqtincha yoki doimiy saqlanadigan joy: jadval, fayl, kartoteka. Belgisi D1, D2… Keyinchalik ko‘pincha MB jadvaliga aylanadi."},
+   {"t":"Ma’lumot oqimi (data flow)","d":"Ikki element orasida harakatlanuvchi ma’lumot. Strelka va <b>ot</b> bilan nomlanadi: «yozilish so‘rovi», «qabul natijasi». Har bir oqimning bir uchida albatta jarayon bo‘ladi."},
+   {"t":"Muvozanat qoidasi (balancing)","d":"Quyi darajadagi diagramma tashqi dunyo bilan yuqori darajadagi oqimlarning <b>aynan o‘zini</b> almashishi kerak: yangisi qo‘shilmaydi, birortasi yo‘qolmaydi."},
+   {"t":"ICOM strelkalari","d":"IDEF0 blokining to‘rt tomoni: Input (chap, kirish), Control (yuqori, boshqaruv — qoida, me’yor), Output (o‘ng, chiqish), Mechanism (past, bajaruvchi — odam, dastur, uskuna)."},
+   {"t":"CRUD-matritsa","d":"Jarayonlar × ma’lumot obyektlari jadvali: har katakda C (yaratish), R (o‘qish), U (yangilash), D (o‘chirish). Modeldagi «tashlab ketilgan» ma’lumotlarni topadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimining oddiy modeli</strong> — tizimning ma’lumotlar qayerdan kelishi, qanday qayta ishlanishi, qayerda saqlanishi va kimga ketishini ko‘rsatuvchi soddalashtirilgan tasviri. Bu amaliyotda u uch qatlamdan iborat: <b>kontekst diagramma</b> (chegara), <b>DFD 1-daraja</b> (ichki jarayonlar va omborlar) va <b>CRUD-matritsa</b> (to‘liqlikni tekshirish). IDEF0 esa bitta funksiyani «nima bilan boshqariladi va kim bajaradi» nuqtai nazaridan ochadi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 210" role="img" aria-label="DFD belgilari: tashqi obyekt, jarayon, ombor, oqim">
+      <defs>
+        <pattern id="a08-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="210" fill="#0B1B33"/><rect width="720" height="210" fill="url(#a08-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <rect x="25" y="55" width="130" height="60" fill="none" stroke="#7DD3FC" stroke-width="1.8"/>
+        <path d="M31 61h130v60" fill="none" stroke="#7DD3FC" stroke-opacity=".5"/>
+        <text x="90" y="90" fill="#EAF4FF" text-anchor="middle">Bemor</text>
+        <text x="90" y="160" fill="#7DD3FC" text-anchor="middle" font-size="12">TASHQI OBYEKT</text>
+        <text x="90" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">tizimdan tashqarida</text>
+        <rect x="205" y="40" width="130" height="90" rx="14" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+        <path d="M205 66h130" stroke="#FDE68A" stroke-opacity=".7"/>
+        <text x="270" y="59" fill="#FDE68A" text-anchor="middle" font-size="12">1</text>
+        <text x="270" y="95" fill="#EAF4FF" text-anchor="middle">Qabulga</text>
+        <text x="270" y="113" fill="#EAF4FF" text-anchor="middle">yozish</text>
+        <text x="270" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">JARAYON</text>
+        <text x="270" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">fe’l + ot</text>
+        <path d="M385 65h150M385 105h150M385 65v40M425 65v40" fill="none" stroke="#EAF4FF" stroke-width="1.6"/>
+        <text x="405" y="90" fill="#7DD3FC" text-anchor="middle">D1</text>
+        <text x="478" y="90" fill="#EAF4FF" text-anchor="middle">Jadval</text>
+        <text x="460" y="160" fill="#EAF4FF" text-anchor="middle" font-size="12">OMBOR</text>
+        <text x="460" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">saqlanadigan ma’lumot</text>
+        <path d="M575 85H700" stroke="#FDE68A" stroke-width="2" marker-end="url(#a08-ar)"/>
+        <text x="637" y="75" fill="#AFC6E2" text-anchor="middle" font-size="11">yozilish so‘rovi</text>
+        <text x="637" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">OQIM</text>
+        <text x="637" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">ot bilan nomlanadi</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> DFD ning to‘rtta belgisi (Gane–Sarson uslubi; Yourdon uslubida jarayon aylana bilan chiziladi)</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">8.1-jadval. Uch model — uch savol</div>
+  <table><thead><tr><th>Model</th><th>Qaysi savolga javob beradi</th><th>Asosiy qoida</th><th>Natija qayerda ishlatiladi</th></tr></thead><tbody>
+    <tr><td><b>Kontekst diagramma</b></td><td>Tizim kim bilan nima almashadi? Chegara qayerda?</td><td>bitta jarayon, omborlar ko‘rsatilmaydi</td><td>loyiha doirasi (scope), integratsiyalar ro‘yxati</td></tr>
+    <tr><td><b>DFD 1-daraja</b></td><td>Tizim ichida ma’lumot qanday harakatlanadi?</td><td>3–7 jarayon; har oqimda jarayon; muvozanat</td><td>modullar, ma’lumotlar bazasi jadvallari</td></tr>
+    <tr><td><b>IDEF0 A-0 / A0</b></td><td>Funksiya nima bilan boshqariladi va kim bajaradi?</td><td>ICOM: chapdan kirish, tepadan boshqaruv, o‘ngga chiqish, pastdan mexanizm</td><td>biznes-qoidalar, rollar, resurslar</td></tr>
+    <tr><td><b>CRUD-matritsa</b></td><td>Har bir ma’lumotni kim yaratadi, o‘qiydi, o‘zgartiradi, o‘chiradi?</td><td>har obyektda kamida C va R bo‘lishi kerak</td><td>modelni tekshirish, kirish huquqlari</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kontekst diagrammada ma’lumotlar omborlari ham ko‘rsatiladi.","a":false,"e":"Kontekst darajasida butun tizim — bitta «qora quti». Omborlar uning ichida, shuning uchun 1-darajada paydo bo‘ladi."},
+   {"s":"DFD da «Bemor» to‘g‘ridan-to‘g‘ri «D2 Qabullar» omboriga yozishi mumkin.","a":false,"e":"Tashqi obyekt omborga faqat jarayon orqali murojaat qiladi — aks holda ma’lumotni kim tekshiradi?"},
+   {"s":"IDEF0 da «Tarif nizomi» boshqaruv (Control) strelkasi bo‘ladi.","a":true,"e":"Qoida, me’yor, standart — funksiya qanday bajarilishini belgilaydi, lekin o‘zi o‘zgarmaydi. Shuning uchun tepadan kiradi."},
+   {"s":"DFD amallar ketma-ketligini (avval nima, keyin nima) ko‘rsatadi.","a":false,"e":"DFD — <b>ma’lumot</b> oqimi, boshqaruv oqimi emas. Tartib va shartlar Activity diagrammada (10-amaliy) ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Oddiy model" data-sub="8-amaliy">
+  <h2>Axborot tizimining oddiy modelini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>«Oddiy model» varag‘i</b>: kontekst diagramma, DFD 1-daraja, CRUD-matritsa va bitta IDEF0 blok. Avval klinika uchun birga chizamiz, keyin avtovokzal uchun IDEF0 ni, so‘ng konstruktorda DFD ni o‘zingiz yig‘asiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Klinika navbat tizimi: kontekstdan DFD gacha</h3>
+  <p><b>Shart:</b> xususiy klinika onlayn navbat tizimini buyurtma qilmoqda. Bemor sayt yoki bot orqali yoziladi, registrator telefon orqali yozilganlarni kiritadi, shifokor qabul natijasini kiritadi, tizim SMS-shlyuz orqali eslatma yuboradi, registrator oyiga bir marta «kelmaganlar» hisobotini oladi. Oddiy modelni tuzing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Tizim chegarasini belgilang</div><p>Kim tizimdan <b>tashqarida</b>? Bemor, shifokor, registrator (ular odamlar — tizimga ma’lumot beradi va oladi) va SMS-shlyuz (tashqi xizmat). Shifokorning ish jadvalini kim tuzadi? Agar u Excel’da tuzilib, bizga import qilinsa — bu ham tashqi manba. Bugun soddalik uchun jadvalni registrator kiritadi deb olamiz.</p></li>
+    <li><div class="st-title">Kontekst diagrammani chizing</div><p>Markazda bitta jarayon — «0. Klinika navbat tizimi». Har bir tashqi obyekt bilan qaysi oqimlar bor? Bemor → «yozilish so‘rovi», tizim → bemor «tasdiq (talon)». Registrator → «telefon orqali yozuv», tizim → registrator «kelmaganlar hisoboti». Shifokor → «tashxis va xulosa», tizim → shifokor «kunlik qabullar ro‘yxati». Tizim → SMS-shlyuz «eslatma matni» (8.2-rasm).</p></li>
+    <li><div class="st-title">Jarayonlarga ajrating (dekompozitsiya)</div><p>Kontekst diagrammadagi oqimlarni «kim ularni qayta ishlaydi?» degan savol bo‘yicha guruhlang: yozilishga oid oqimlar → <b>1. Qabulga yozish</b>; shifokorga oid → <b>2. Qabul o‘tkazish</b>; hisobot → <b>3. Hisobot tuzish</b>. 3 ta jarayon — 1-daraja uchun me’yorda (3–7).</p></li>
+    <li><div class="st-title">Omborlarni toping</div><p>Jarayonlar o‘rtasida qaysi ma’lumot «kutib turadi»? Bo‘sh vaqtlar — <b>D1 Jadval</b>; yozilgan va o‘tgan qabullar — <b>D2 Qabullar</b>; bemor ma’lumotlari — <b>D3 Bemorlar</b>. Qoida: jarayonlar bir-biriga to‘g‘ridan-to‘g‘ri emas, ko‘pincha ombor orqali «gaplashadi» — 1-jarayon bugun yozgan qabulni 2-jarayon ertaga o‘qiydi.</p></li>
+    <li><div class="st-title">Oqimlarni ulang va muvozanatni tekshiring</div><p>Kontekst diagrammadagi 7 ta tashqi oqimning har biri 1-darajada <b>aynan shu nom bilan</b> bor bo‘lishi kerak. Yangi tashqi oqim paydo bo‘lsa (masalan, «to‘lov») — yo kontekst diagrammaga qo‘shing, yo 1-darajadan olib tashlang.</p></li>
+    <li><div class="st-title">CRUD-matritsa bilan tekshiring</div><p>8.2-jadvalni to‘ldiring. Har bir ombor ustunida kamida bitta <b>C</b> (kimdir yaratadi) va bitta <b>R</b> (kimdir o‘qiydi) bo‘lishi shart. Faqat C bo‘lsa — keraksiz arxiv; faqat R bo‘lsa — ma’lumot «osmondan tushyapti».</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Klinika navbat tizimining kontekst diagrammasi">
+      <defs>
+        <pattern id="a08-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a08-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a08-grid2)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="270" y="115" width="180" height="100" rx="16" fill="rgba(253,230,138,.06)" stroke="#FDE68A" stroke-width="2"/>
+        <path d="M270 142h180" stroke="#FDE68A" stroke-opacity=".7"/>
+        <text x="360" y="134" fill="#FDE68A" text-anchor="middle">0</text>
+        <text x="360" y="170" fill="#EAF4FF" text-anchor="middle" font-size="13">Klinika navbat</text>
+        <text x="360" y="190" fill="#EAF4FF" text-anchor="middle" font-size="13">tizimi</text>
+        <rect x="30" y="40" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="67" fill="#EAF4FF" text-anchor="middle">Bemor</text>
+        <rect x="30" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="272" fill="#EAF4FF" text-anchor="middle">Registrator</text>
+        <rect x="570" y="40" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="630" y="67" fill="#EAF4FF" text-anchor="middle">SMS-shlyuz</text>
+        <rect x="570" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="630" y="272" fill="#EAF4FF" text-anchor="middle">Shifokor</text>
+        <path d="M150 58C220 60 250 100 285 118" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="200" y="48" fill="#AFC6E2" font-size="11">yozilish so‘rovi</text>
+        <path d="M272 140C230 120 190 90 152 78" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="160" y="120" fill="#AFC6E2" font-size="11">tasdiq (talon)</text>
+        <path d="M150 262C210 250 245 225 280 213" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="160" y="232" fill="#AFC6E2" font-size="11">telefon orqali yozuv</text>
+        <path d="M300 217C280 260 220 285 152 282" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="215" y="312" fill="#AFC6E2" font-size="11">kelmaganlar hisoboti</text>
+        <path d="M450 130C500 100 530 80 568 66" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="470" y="80" fill="#AFC6E2" font-size="11">eslatma matni</text>
+        <path d="M570 262C520 250 480 230 452 205" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="470" y="275" fill="#AFC6E2" font-size="11">tashxis va xulosa</text>
+        <path d="M452 185C500 200 540 230 568 250" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
+        <text x="505" y="195" fill="#AFC6E2" font-size="11">kunlik ro‘yxat</text>
+        <rect x="255" y="20" width="210" height="300" fill="none" stroke="#34D399" stroke-dasharray="6 5" stroke-opacity=".7"/>
+        <text x="360" y="36" fill="#34D399" text-anchor="middle" font-size="11">TIZIM CHEGARASI</text>
+      </g>
+    </svg>
+    <figcaption><b>8.2-rasm.</b> Kontekst diagramma: 4 ta tashqi obyekt, 7 ta oqim. Bu oqimlar 1-darajada ham aynan shu nomlar bilan qolishi kerak</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">8.2-jadval. Klinika DFD 1-darajasi uchun CRUD-matritsa</div>
+  <table><thead><tr><th>Jarayon</th><th>D1 Jadval</th><th>D2 Qabullar</th><th>D3 Bemorlar</th></tr></thead><tbody>
+    <tr><td>1. Qabulga yozish</td><td>R, U (bo‘sh vaqtni band qiladi)</td><td>C</td><td>C, R</td></tr>
+    <tr><td>2. Qabul o‘tkazish</td><td>—</td><td>R, U (natija yoziladi)</td><td>R</td></tr>
+    <tr><td>3. Hisobot tuzish</td><td>—</td><td>R</td><td>R</td></tr>
+    <tr><td><i>Kim D1 ni yaratadi?</i></td><td><b style="color:var(--bad)">? — topildi!</b></td><td></td><td></td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Loyihachi topilmasi</span><p>Matritsa birinchi urinishda xatoni ko‘rsatdi: <b>D1 Jadval</b>da C yo‘q — shifokor jadvalini hech bir jarayon yaratmayapti. Ikki yechim bor: (a) to‘rtinchi jarayon «4. Jadvalni yuritish» (registrator kiritadi) qo‘shiladi; (b) jadval tashqi tizimdan (kadrlar bo‘limi) import qilinadi va kontekst diagrammaga yangi tashqi obyekt qo‘shiladi. Qaysi yechim tanlansa ham, u <b>buyurtmachi bilan kelishiladi</b> — bu modellashtirishning asl foydasi: savol kod yozilmasdan oldin tug‘ildi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Avtovokzal: IDEF0 A-0 bloki</h3>
+  <p><b>Shart:</b> viloyat avtovokzalining «Chipta sotish» funksiyasini IDEF0 notatsiyasida tasvirlang: nima kiradi, nima chiqadi, nima boshqaradi va kim bajaradi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Funksiyani fe’l bilan nomlang</div><p>«A0. Chipta sotish» — bitta faol amal. «Kassa» yoki «Chipta tizimi» — bu nom emas, ular mexanizm.</p></li>
+    <li><div class="st-title">Kirish va chiqishni ajrating</div><p>Kirish (o‘zgartiriladigan narsa): yo‘lovchi so‘rovi (yo‘nalish, sana), to‘lov. Chiqish (natija): chipta, kassa hisoboti, haydovchi uchun yo‘lovchilar ro‘yxati.</p></li>
+    <li><div class="st-title">Boshqaruvni toping</div><p>Funksiya qanday bajarilishini nima belgilaydi, lekin o‘zi iste’mol qilinmaydi? Reyslar jadvali, tariflar, chiptani qaytarish qoidalari, imtiyozlar to‘g‘risidagi nizom. Test savoli: «Shu narsa o‘zgarsa, natija o‘zgaradimi, lekin u o‘zi sarflanadimi?» — sarflanmasa, bu boshqaruv.</p></li>
+    <li><div class="st-title">Mexanizmni yozing</div><p>Kim va nima bilan bajaradi: kassir, chipta sotish dasturi, POS-terminal, chipta printeri. Mexanizm — keyinchalik UML’da aktyor yoki joylashtirish (deployment) tuguniga aylanadi.</p></li>
+    <li><div class="st-title">A0 ga dekompozitsiya qiling</div><p>A0 ichida 3–6 blok: A1 Reys va joyni tanlash → A2 Narxni hisoblash → A3 To‘lovni qabul qilish → A4 Chiptani rasmiylashtirish. Bloklar zinapoya bo‘lib joylashadi, birining chiqishi keyingisiga kirish yoki boshqaruv bo‘ladi.</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Avtovokzal chipta sotish funksiyasining IDEF0 A-0 diagrammasi">
+      <defs>
+        <pattern id="a08-grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a08-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a08-grid3)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="270" y="105" width="180" height="90" fill="rgba(125,211,252,.05)" stroke="#7DD3FC" stroke-width="2"/>
+        <text x="360" y="148" fill="#EAF4FF" text-anchor="middle" font-size="14" font-weight="600">Chipta sotish</text>
+        <text x="440" y="188" fill="#7DD3FC" text-anchor="end">A0</text>
+        <path d="M60 135H268M60 165H268" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
+        <text x="60" y="128" fill="#AFC6E2">yo‘lovchi so‘rovi</text>
+        <text x="60" y="158" fill="#AFC6E2">to‘lov</text>
+        <text x="20" y="100" fill="#FDE68A" font-size="11">I — KIRISH</text>
+        <path d="M452 125H660M452 150H660M452 175H660" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
+        <text x="470" y="119" fill="#AFC6E2">chipta (QR)</text>
+        <text x="470" y="144" fill="#AFC6E2">kassa hisoboti</text>
+        <text x="470" y="169" fill="#AFC6E2">yo‘lovchilar ro‘yxati</text>
+        <text x="600" y="100" fill="#FDE68A" font-size="11">O — CHIQISH</text>
+        <path d="M300 30V103M360 30V103M420 30V103" stroke="#34D399" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
+        <text x="300" y="22" fill="#AFC6E2" text-anchor="middle">reys jadvali</text>
+        <text x="380" y="50" fill="#AFC6E2" text-anchor="middle">tariflar</text>
+        <text x="470" y="40" fill="#AFC6E2" text-anchor="start">qaytarish qoidasi</text>
+        <text x="560" y="70" fill="#34D399" font-size="11">C — BOSHQARUV</text>
+        <path d="M300 270V197M360 270V197M420 270V197" stroke="#7DD3FC" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
+        <text x="300" y="288" fill="#AFC6E2" text-anchor="middle">kassir</text>
+        <text x="380" y="262" fill="#AFC6E2" text-anchor="start">dastur</text>
+        <text x="440" y="288" fill="#AFC6E2" text-anchor="start">POS-terminal</text>
+        <text x="40" y="262" fill="#7DD3FC" font-size="11">M — MEXANIZM</text>
+      </g>
+    </svg>
+    <figcaption><b>8.3-rasm.</b> IDEF0 A-0: kirish chapdan, boshqaruv tepadan, chiqish o‘ngga, mexanizm pastdan</figcaption>
+  </figure>
+
+  <h3>Konstruktor: klinika DFD 1-darajasini yig‘ing</h3>
+  <p>Elementlar joylashtirilgan — siz faqat oqimlarni chizasiz. <b>Birinchi elementni bosing, keyin ikkinchisini</b> — strelka manbadan qabul qiluvchiga chiziladi va namunadagi nom bilan nomlanadi (namunada yo‘q bo‘lsa — «?»). Strelkani bosib o‘chirasiz. Qoidaga zid strelka chizish ham mumkin — «Tekshirish» uni ushlaydi. Maqsad: 15 ta zarur oqimning barchasini topish va birorta qoida buzmaslik.</p>
+  <div class="card" id="a08-dfd">
+    <style>
+      #a08-dfd svg{width:100%;height:auto;display:block;border-radius:12px;background:#0B1B33;touch-action:manipulation}
+      #a08-dfd .a08-n{cursor:pointer}
+      #a08-dfd .a08-n:hover .a08-sh{stroke-width:3}
+      #a08-dfd .a08-n.sel .a08-sh{stroke:#34D399;stroke-width:3.2}
+      #a08-dfd .a08-e{cursor:pointer}
+      #a08-dfd .a08-e:hover .a08-ln{stroke:#FB7185}
+      #a08-dfd .a08-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem;line-height:1.5}
+      #a08-dfd .a08-fb:empty{display:none}
+      #a08-dfd .a08-st{font-family:var(--f-mono);color:var(--accent-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: DFD konstruktori va qoida tekshiruvchisi</h4>
+    <svg viewBox="0 0 760 450" role="img" aria-label="DFD konstruktori"></svg>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a08-ref" type="button">Namunani ko‘rsatish</button><button class="btn sm a08-rst" type="button">:ik-takror: Qaytadan</button><span class="a08-st"></span></div>
+    <div class="a08-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-dfd'); if(!w) return;
+    var svg=w.querySelector('svg'), fb=w.querySelector('.a08-fb'), st=w.querySelector('.a08-st'), NS='http://www.w3.org/2000/svg';
+    var N={
+      E1:{t:'E',nom:'Bemor',x:20,y:90,w:120,h:46},
+      E3:{t:'E',nom:'Registrator',x:20,y:330,w:120,h:46},
+      E2:{t:'E',nom:'Shifokor',x:620,y:250,w:120,h:46},
+      E4:{t:'E',nom:'SMS-shlyuz',x:620,y:40,w:120,h:46},
+      P1:{t:'P',nom:'1. Qabulga yozish',x:200,y:150,w:150,h:70},
+      P2:{t:'P',nom:'2. Qabul o‘tkazish',x:420,y:270,w:150,h:70},
+      P3:{t:'P',nom:'3. Hisobot tuzish',x:220,y:375,w:150,h:64},
+      D1:{t:'D',nom:'D1 Jadval',x:400,y:60,w:150,h:34},
+      D2:{t:'D',nom:'D2 Qabullar',x:400,y:180,w:150,h:34},
+      D3:{t:'D',nom:'D3 Bemorlar',x:190,y:272,w:150,h:34}
+    };
+    var REF={
+      'E1>P1':'yozilish so‘rovi','P1>E1':'tasdiq (talon)','E3>P1':'telefon orqali yozuv',
+      'D1>P1':'bo‘sh vaqtlar','P1>D1':'band qilingan vaqt','P1>D2':'yangi qabul','P1>D3':'yangi bemor',
+      'P1>E4':'eslatma matni','D2>P2':'kunlik qabullar','D3>P2':'bemor kartasi','E2>P2':'tashxis va xulosa',
+      'P2>D2':'qabul natijasi','P2>E2':'kunlik ro‘yxat','D2>P3':'qabullar statistikasi','P3>E3':'kelmaganlar hisoboti'
+    };
+    var OPT={'D3>P1':'mavjud bemor','D3>P3':'bemor kontaktlari'};
+    var flows=[], sel=null, checked=false;
+    function mk(tag,a,txt){ var e=document.createElementNS(NS,tag); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+    function cen(n){ return {x:n.x+n.w/2,y:n.y+n.h/2}; }
+    function edge(n,dx,dy){ var hw=n.w/2+4, hh=n.h/2+4; var t=Math.min(dx?hw/Math.abs(dx):1e9, dy?hh/Math.abs(dy):1e9); return t; }
+    function bad(f){ var a=N[f.a].t, b=N[f.b].t; return a!=='P' && b!=='P'; }
+    function why(f){
+      var a=N[f.a].t, b=N[f.b].t;
+      if(a==='E'&&b==='E') return 'tashqi obyektlar orasidagi oqim tizim chegarasidan tashqarida — DFD da chizilmaydi';
+      if(a==='D'&&b==='D') return 'ma’lumot o‘zi ko‘chmaydi: ikki ombor orasida jarayon bo‘lishi shart';
+      return 'tashqi obyekt omborga to‘g‘ridan-to‘g‘ri murojaat qila olmaydi — oqim jarayon orqali o‘tishi kerak';
+    }
+    function draw(){
+      svg.innerHTML='';
+      var defs=mk('defs',{});
+      var pat=mk('pattern',{id:'a08-g4',width:20,height:20,patternUnits:'userSpaceOnUse'}); pat.appendChild(mk('path',{d:'M20 0H0V20',fill:'none',stroke:'#7DD3FC','stroke-opacity':'.12'})); defs.appendChild(pat);
+      [['a08-m1','#FDE68A'],['a08-m2','#FB7185'],['a08-m3','#34D399']].forEach(function(m){ var mm=mk('marker',{id:m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'}); mm.appendChild(mk('path',{d:'M0 0L10 5L0 10z',fill:m[1]})); defs.appendChild(mm); });
+      svg.appendChild(defs);
+      svg.appendChild(mk('rect',{width:760,height:450,fill:'url(#a08-g4)'}));
+      var g=mk('g',{'font-family':'IBM Plex Mono, monospace','font-size':'11'}); svg.appendChild(g);
+      flows.forEach(function(f,i){
+        var A=N[f.a], B=N[f.b], ca=cen(A), cb=cen(B), dx=cb.x-ca.x, dy=cb.y-ca.y, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L;
+        var rev=flows.some(function(o){ return o.a===f.b && o.b===f.a; }), off=rev?7:0, px=-uy*off, py=ux*off;
+        var t1=edge(A,ux,uy), t2=edge(B,ux,uy);
+        var x1=ca.x+ux*t1+px, y1=ca.y+uy*t1+py, x2=cb.x-ux*t2+px, y2=cb.y-uy*t2+py;
+        var col='#FDE68A', mid='a08-m1';
+        if(checked){ if(bad(f)){ col='#FB7185'; mid='a08-m2'; } else if(REF[f.a+'>'+f.b]||OPT[f.a+'>'+f.b]){ col='#34D399'; mid='a08-m3'; } }
+        var eg=mk('g',{'class':'a08-e'});
+        eg.appendChild(mk('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'transparent','stroke-width':14}));
+        eg.appendChild(mk('line',{'class':'a08-ln',x1:x1,y1:y1,x2:x2,y2:y2,stroke:col,'stroke-width':1.8,'marker-end':'url(#'+mid+')'}));
+        var lx=(x1+x2)/2+px*1.6, ly=(y1+y2)/2+py*1.6-3;
+        var nm=REF[f.a+'>'+f.b]||OPT[f.a+'>'+f.b]||'?';
+        var tx=mk('text',{x:lx,y:ly,fill:'#AFC6E2','text-anchor':'middle','paint-order':'stroke',stroke:'#0B1B33','stroke-width':3},nm);
+        eg.appendChild(tx);
+        eg.addEventListener('click',function(e){ e.stopPropagation(); flows.splice(i,1); checked=false; fb.textContent=''; st.textContent=''; draw(); });
+        g.appendChild(eg);
+      });
+      Object.keys(N).forEach(function(k){
+        var n=N[k], ng=mk('g',{'class':'a08-n'+(sel===k?' sel':'')}), c=cen(n);
+        if(n.t==='E'){ ng.appendChild(mk('rect',{'class':'a08-sh',x:n.x,y:n.y,width:n.w,height:n.h,fill:'#0E2442',stroke:'#7DD3FC','stroke-width':1.8})); ng.appendChild(mk('text',{x:c.x,y:c.y+4,fill:'#EAF4FF','text-anchor':'middle','font-size':'12'},n.nom)); }
+        else if(n.t==='P'){ ng.appendChild(mk('rect',{'class':'a08-sh',x:n.x,y:n.y,width:n.w,height:n.h,rx:14,fill:'#132A4D',stroke:'#FDE68A','stroke-width':1.8})); ng.appendChild(mk('text',{x:c.x,y:c.y+4,fill:'#EAF4FF','text-anchor':'middle','font-size':'12'},n.nom)); }
+        else { ng.appendChild(mk('rect',{x:n.x,y:n.y,width:n.w,height:n.h,fill:'#0E2442',stroke:'none'})); ng.appendChild(mk('path',{'class':'a08-sh',d:'M'+n.x+' '+n.y+'h'+n.w+'M'+n.x+' '+(n.y+n.h)+'h'+n.w+'M'+n.x+' '+n.y+'v'+n.h+'M'+(n.x+34)+' '+n.y+'v'+n.h,fill:'none',stroke:'#EAF4FF','stroke-width':1.8})); ng.appendChild(mk('text',{x:n.x+n.w/2+12,y:c.y+4,fill:'#EAF4FF','text-anchor':'middle','font-size':'12'},n.nom)); }
+        ng.addEventListener('click',function(e){ e.stopPropagation(); clickNode(k); });
+        g.appendChild(ng);
+      });
+    }
+    function clickNode(k){
+      if(sel===null){ sel=k; fb.textContent='Manba: «'+N[k].nom+'». Endi qabul qiluvchini bosing.'; draw(); return; }
+      if(sel===k){ sel=null; fb.textContent=''; draw(); return; }
+      var a=sel; sel=null;
+      if(flows.some(function(f){ return f.a===a && f.b===k; })){ fb.textContent='Bu oqim allaqachon bor.'; draw(); return; }
+      flows.push({a:a,b:k}); checked=false; st.textContent='';
+      fb.textContent='Oqim qo‘shildi: '+N[a].nom+' → '+N[k].nom+(REF[a+'>'+k]||OPT[a+'>'+k]?' («'+(REF[a+'>'+k]||OPT[a+'>'+k])+'»)':' (namunada bunday oqim nomi yo‘q)');
+      draw();
+    }
+    w.querySelector('.a08-chk').onclick=function(){
+      checked=true; var err=[], warn=[], ok=0;
+      flows.forEach(function(f){ if(bad(f)) err.push('✗ '+N[f.a].nom+' → '+N[f.b].nom+': '+why(f)+'.'); });
+      Object.keys(N).forEach(function(k){
+        var n=N[k], inn=flows.filter(function(f){ return f.b===k; }).length, out=flows.filter(function(f){ return f.a===k; }).length;
+        if(n.t==='P'){
+          if(inn===0 && out===0) err.push('✗ «'+n.nom+'» — hech qanday oqim yo‘q (yolg‘iz jarayon).');
+          else if(inn===0) err.push('✗ «'+n.nom+'» — «mo‘jiza»: kirishsiz chiqish. Ma’lumot qayerdan olinyapti?');
+          else if(out===0) err.push('✗ «'+n.nom+'» — «qora tuynuk»: kiradi, lekin hech narsa chiqmaydi.');
+        }
+        if(n.t==='D'){
+          var w1=flows.some(function(f){ return f.b===k && N[f.a].t==='P'; }), r1=flows.some(function(f){ return f.a===k && N[f.b].t==='P'; });
+          if(!w1 && !r1) err.push('✗ «'+n.nom+'» — ombor ishlatilmayapti.');
+          else if(!w1) err.push('✗ «'+n.nom+'» faqat o‘qiladi: unga kim yozadi? (CRUD dagi C yo‘q)');
+          else if(!r1) err.push('✗ «'+n.nom+'» faqat yoziladi: bu ma’lumotdan kim foydalanadi? (R yo‘q)');
+        }
+      });
+      Object.keys(REF).forEach(function(key){ if(flows.some(function(f){ return f.a+'>'+f.b===key; })) ok++; else { var p=key.split('>'); warn.push('• Yetishmaydi: '+N[p[0]].nom+' → '+N[p[1]].nom); } });
+      flows.forEach(function(f){ var key=f.a+'>'+f.b; if(!bad(f) && !REF[key] && !OPT[key]) warn.push('• Ortiqcha (qoidaga zid emas, lekin shartda yo‘q): '+N[f.a].nom+' → '+N[f.b].nom); });
+      st.textContent='Zarur oqimlar: '+ok+' / 15 · qoida xatolari: '+err.length;
+      if(ok===15 && err.length===0 && warn.length===0){ fb.innerHTML=':ik-kubok: Mukammal! DFD qoidalarga mos va kontekst diagramma bilan muvozanatda: 7 ta tashqi oqimning hammasi joyida. Endi CRUD-matritsani (8.2-jadval) shu chizma bo‘yicha tekshirib ko‘ring.'; }
+      else { fb.innerHTML=(err.length?'<b>Qoida xatolari:</b><br>'+err.join('<br>')+'<br>':'<b>Qoida xatolari yo‘q.</b><br>')+(warn.length?'<b>Namuna bilan solishtirish:</b><br>'+warn.slice(0,10).join('<br>')+(warn.length>10?'<br>… yana '+(warn.length-10)+' ta':''):''); }
+      draw();
+    };
+    w.querySelector('.a08-ref').onclick=function(){ flows=Object.keys(REF).map(function(k){ var p=k.split('>'); return {a:p[0],b:p[1]}; }); sel=null; checked=true; st.textContent='Namuna: 15 ta oqim'; fb.innerHTML='Bu — namunaviy yechim. E’tibor bering: har bir strelkaning kamida bir uchida jarayon bor, har bir ombor ham yoziladi, ham o‘qiladi.'; draw(); };
+    w.querySelector('.a08-rst').onclick=function(){ flows=[]; sel=null; checked=false; fb.textContent=''; st.textContent=''; draw(); };
+    svg.addEventListener('click',function(){ if(sel!==null){ sel=null; fb.textContent=''; draw(); } });
+    flows=[{a:'E1',b:'P1'},{a:'E1',b:'D3'},{a:'P1',b:'E1'}];
+    fb.textContent='Boshlang‘ich holatda 3 ta oqim bor va ulardan biri qoidaga zid. Topa olasizmi? «Tekshirish»ni bosing yoki o‘zingiz davom eting.';
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Modelni «buzib» ko‘ring"><script type="application/json">
+  [{"t":"Yangi tashqi oqim","task":"<p>Kontekst diagrammada bemor faqat «yozilish so‘rovi» yuboradi. 1-darajada esa tahlilchi «1. Qabulga yozish» jarayoniga bemordan kelayotgan «to‘lov» oqimini qo‘shdi.</p>","predict":{"q":"Qaysi qoida buzildi?","o":["Muvozanat qoidasi","Qora tuynuk qoidasi","Hech qaysi","Omborlar qoidasi"],"a":0},"result":"<b>Muvozanat</b> buzildi.","why":"Quyi daraja tashqi dunyo bilan yuqori darajada yo‘q oqim almashyapti. Ikki model bir-biriga zid bo‘lib qoldi.","more":"Yechim: «to‘lov» haqiqatan kerak bo‘lsa, uni kontekst diagrammaga ham qo‘shing — va bu loyiha doirasining kengayishi ekanini buyurtmachiga ayting (to‘lov tizimi bilan integratsiya — alohida ish hajmi)."},
+   {"t":"Hisobot jarayoni","task":"<p>«3. Hisobot tuzish» jarayoniga D2 Qabullar omboridan oqim kiradi, lekin undan hech qanday oqim chiqmaydi.</p>","predict":{"q":"Bu xato qanday ataladi?","o":["Qora tuynuk","Mo‘jiza","Muvozanat buzilishi","Bu xato emas"],"a":0},"result":"<b>Qora tuynuk</b> (black hole).","why":"Jarayon ma’lumotni «yutib yuboradi»: natija hech kimga yetib bormaydi. Bunday jarayon yo keraksiz, yo uning chiqishi unutilgan.","more":"Bu yerda unutilgan chiqish — «kelmaganlar hisoboti» → Registrator. Teskari aloqa shu oqim orqali ishlaydi."},
+   {"t":"IDEF0 strelkasi","task":"<p>Avtovokzal IDEF0 blokida «Chipta sotish». Yangi qoida: 7 yoshgacha bolalarga chipta 50% chegirma bilan.</p>","predict":{"q":"Bu qoida qaysi tomondan kiradi?","o":["Tepadan — boshqaruv (C)","Chapdan — kirish (I)","Pastdan — mexanizm (M)","O‘ngdan — chiqish (O)"],"a":0},"result":"<b>Boshqaruv</b> (Control).","why":"Qoida chipta narxini qanday hisoblashni belgilaydi, lekin o‘zi sotish jarayonida sarflanmaydi va o‘zgarmaydi.","more":"Loyihada boshqaruv strelkalari <b>biznes-qoidalar</b> ro‘yxatiga aylanadi. Ularni kodga qattiq yozmay, sozlama sifatida saqlash kerak."},
+   {"t":"CRUD bo‘shlig‘i","task":"<p>Avtovokzal modelining CRUD-matritsasida «Reys» obyekti uchun barcha jarayonlarda faqat R bor.</p>","predict":{"q":"Bu nimani anglatadi?","o":["Reyslarni yaratuvchi jarayon modelda yo‘q","Model to‘liq va to‘g‘ri","Reyslar keraksiz","Reyslarni o‘chirish taqiqlangan"],"a":0},"result":"Modelda <b>«Reyslar jadvalini yuritish»</b> jarayoni tushib qolgan.","why":"Har bir ma’lumot obyektini kimdir yaratishi kerak (C). Hamma faqat o‘qisa, ma’lumot tizimga qanday kiradi?","more":"Bu jarayon keyingi amaliyotdagi Use Case diagrammada «Administrator — Reyslarni boshqarish» pretsedenti bo‘ladi."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kontekst diagramma: tizim — bitta jarayon, atrofida tashqi obyektlar; omborlar yo‘q.</li>
+    <li>DFD da har bir oqimning kamida bir uchida <b>jarayon</b> bo‘ladi.</li>
+    <li>Kirishsiz jarayon — «mo‘jiza», chiqishsiz — «qora tuynuk».</li>
+    <li>Muvozanat: 1-daraja tashqi oqimlari = kontekst diagramma oqimlari.</li>
+    <li>IDEF0: I chapdan, C tepadan, O o‘ngga, M pastdan. CRUD: har obyektda C va R bo‘lsin.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>CRUD-matritsa shifokor jadvalini hech kim kiritmasligini kod yozilmasdan oldin ko‘rsatdi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>IDEF0 boshqaruv strelkalari — tariflar va qaytarish qoidalari — sozlanadigan biznes-qoidalarga aylanadi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Uzum kontekst diagrammasida to‘lov tizimi, kuryerlik xizmati va soliq tizimi — tashqi obyektlar, ya’ni integratsiya nuqtalari.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–7-topshiriqlar avtomatik tekshiriladi; 5–7-topshiriqlarda model tekshiruvini SQL bilan avtomatlashtirasiz — CASE vositalari ham ichida aynan shunday ishlaydi. 8-topshiriq — o‘z loyihangiz artefakti.</p>
+
+  <div class="w-match" data-title="1. Belgi va uning ma’nosi"><script type="application/json">
+  [["To‘rtburchak (soya bilan)","Tashqi obyekt — tizimdan tashqaridagi manba yoki qabul qiluvchi"],
+   ["Burchaklari yumaloq to‘rtburchak, raqamli","Jarayon — ma’lumotni o‘zgartiruvchi amal (Gane–Sarson)"],
+   ["Ikki parallel chiziq, chap tomoni yopiq","Ma’lumotlar ombori (D1, D2…)"],
+   ["Nomlangan strelka","Ma’lumot oqimi"],
+   ["IDEF0 blokining yuqori tomoni","Boshqaruv — qoida, me’yor, reja"],
+   ["IDEF0 blokining pastki tomoni","Mexanizm — bajaruvchi odam, dastur yoki uskuna"],
+   ["Kontekst diagrammadagi yagona jarayon","Butun tizim «qora quti» sifatida"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. DFD qoidalari: to‘g‘rimi?"><script type="application/json">
+  [{"s":"Ikki tashqi obyekt (Bemor → Shifokor) orasidagi oqim DFD da ko‘rsatiladi, chunki u klinikada muhim.","a":false,"e":"Bu oqim tizim chegarasidan tashqarida o‘tadi — tizim uni ko‘rmaydi va qayta ishlamaydi. Model faqat tizim ishtirok etadigan oqimlarni ko‘rsatadi."},
+   {"s":"«D2 Qabullar» omboridan «D3 Bemorlar» omboriga to‘g‘ridan-to‘g‘ri oqim chizish mumkin emas.","a":true,"e":"Ombor faol emas: ma’lumotni ko‘chirish uchun jarayon kerak."},
+   {"s":"Jarayon nomi «Bemorlar» bo‘lishi mumkin.","a":false,"e":"Jarayon nomi — fe’l + ot: «Bemorni ro‘yxatga olish». «Bemorlar» — ombor yoki obyekt nomi."},
+   {"s":"Oqim nomi — ot: «qabul natijasi», «yozilish so‘rovi».","a":true,"e":"Oqim harakatlanayotgan ma’lumotni bildiradi, shuning uchun ot bilan nomlanadi."},
+   {"s":"1-darajadagi DFD da 15 ta jarayon bo‘lishi yaxshi — tizim batafsil ko‘rinadi.","a":false,"e":"Bitta darajada 3–7 (ko‘pi bilan 9) jarayon tavsiya etiladi. Ko‘p bo‘lsa — keyingi darajaga dekompozitsiya qiling."},
+   {"s":"Bir xil ombor diagrammada ikki marta chizilishi mumkin (chiziqlar kesishmasligi uchun), lekin bir xil nom va raqam bilan.","a":true,"e":"Bu qabul qilingan amaliyot; takror nusxa odatda qo‘shimcha vertikal chiziq bilan belgilanadi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Avtovokzal: ICOM strelkasini aniqlang"><script type="application/json">
+  [{"q":"«Chipta sotish» bloki uchun «Yo‘lovchining yo‘nalish va sana so‘rovi» —","o":["Kirish (I)","Boshqaruv (C)","Chiqish (O)","Mexanizm (M)"],"a":0,"e":"Funksiya aynan shu so‘rovni chiptaga aylantiradi — u qayta ishlanadi."},
+   {"q":"«Bolalar va nafaqaxo‘rlar uchun imtiyozlar nizomi» —","o":["Boshqaruv (C)","Kirish (I)","Mexanizm (M)","Chiqish (O)"],"a":0,"e":"Qoida natijaga ta’sir qiladi, lekin sarflanmaydi."},
+   {"q":"«Kassa smenasi yakuni hisoboti» —","o":["Chiqish (O)","Kirish (I)","Boshqaruv (C)","Mexanizm (M)"],"a":0,"e":"Funksiya natijasi — chiqish."},
+   {"q":"«POS-terminal» —","o":["Mexanizm (M)","Kirish (I)","Boshqaruv (C)","Chiqish (O)"],"a":0,"e":"Funksiyani bajarish vositasi — mexanizm."},
+   {"q":"«Reyslar jadvali» chipta sotish uchun —","o":["Boshqaruv (C)","Mexanizm (M)","Chiqish (O)","Kirish (I)"],"a":0,"e":"Jadval qaysi reysga sotish mumkinligini belgilaydi, sotishda o‘zgarmaydi. (Agar funksiya «Jadval tuzish» bo‘lsa, u chiqish bo‘lardi — kontekst muhim.)"},
+   {"q":"Qaysi holatda bitta narsa birinchi blokda chiqish, ikkinchisida boshqaruv bo‘ladi?","o":["A1 «Tarif tuzish» chiqishi — A2 «Chipta sotish» uchun tariflar","Kassir A1 da ham, A2 da ham ishlaydi","Yo‘lovchi so‘rovi ikkala blokka kiradi","Bunday bo‘lishi mumkin emas"],"a":0,"e":"A0 diagrammasida bloklar shunday bog‘lanadi: bir funksiyaning natijasi keyingisini boshqaradi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Oddiy model qurish tartibi"><script type="application/json">
+  ["Tizim maqsadi va chegarasini bir gapda yozish",
+   "Tashqi obyektlarni aniqlash (kim ma’lumot beradi va oladi)",
+   "Kontekst diagrammani chizish: bitta jarayon va tashqi oqimlar",
+   "Tashqi oqimlarni guruhlab, 3–7 ta asosiy jarayonni ajratish",
+   "Jarayonlar o‘rtasidagi omborlarni aniqlash",
+   "Ichki oqimlarni ulash va DFD qoidalarini tekshirish",
+   "Muvozanatni tekshirish (kontekst ↔ 1-daraja)",
+   "CRUD-matritsa bilan to‘liqlikni tekshirish va buyurtmachi bilan kelishish"]
+  </script></div>
+
+  <div class="w-sql" data-title="5. CRUD-matritsa: obyektlar qamrovi" data-rows="6" data-desc="crud jadvalida avtovokzal modelining har bir jarayon × obyekt katagi bor (c, r, u, d — 0 yoki 1). Har bir obyekt uchun qamrovni toping: ustunlar obyekt, c, r, u, d (MAX bilan). Obyekt nomi bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE crud (jarayon TEXT, obyekt TEXT, c INTEGER, r INTEGER, u INTEGER, d INTEGER);
+INSERT INTO crud VALUES
+('Reys qidirish','Reys',0,1,0,0),
+('Chipta sotish','Reys',0,1,1,0),
+('Chipta sotish','Chipta',1,0,0,0),
+('Chipta sotish','Yo‘lovchi',1,1,0,0),
+('Chipta sotish','To‘lov',1,0,0,0),
+('Chipta qaytarish','Chipta',0,1,1,0),
+('Chipta qaytarish','To‘lov',1,0,0,0),
+('Hisobot tuzish','Chipta',0,1,0,0),
+('Hisobot tuzish','Reys',0,1,0,0);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM crud;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT obyekt, MAX(c) AS c, MAX(r) AS r, MAX(u) AS u, MAX(d) AS d
+FROM crud
+GROUP BY obyekt
+ORDER BY obyekt;
+  </script></div>
+
+  <div class="w-sql" data-title="6. CRUD: «tashlab ketilgan» ma’lumotlar" data-rows="7" data-desc="Hech bir jarayon yaratmaydigan (c yo‘q) yoki hech bir jarayon o‘qimaydigan (r yo‘q) obyektlarni toping. Ustunlar: obyekt, muammo — c yo‘q bo‘lsa 'C yo‘q', aks holda 'R yo‘q' (CASE bilan). Obyekt bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE crud (jarayon TEXT, obyekt TEXT, c INTEGER, r INTEGER, u INTEGER, d INTEGER);
+INSERT INTO crud VALUES
+('Reys qidirish','Reys',0,1,0,0),
+('Chipta sotish','Reys',0,1,1,0),
+('Chipta sotish','Chipta',1,0,0,0),
+('Chipta sotish','Yo‘lovchi',1,1,0,0),
+('Chipta sotish','To‘lov',1,0,0,0),
+('Chipta qaytarish','Chipta',0,1,1,0),
+('Chipta qaytarish','To‘lov',1,0,0,0),
+('Hisobot tuzish','Chipta',0,1,0,0),
+('Hisobot tuzish','Reys',0,1,0,0);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT obyekt, MAX(c), MAX(r)
+FROM crud
+GROUP BY obyekt;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT obyekt,
+       CASE WHEN MAX(c) = 0 THEN 'C yo‘q' ELSE 'R yo‘q' END AS muammo
+FROM crud
+GROUP BY obyekt
+HAVING MAX(c) = 0 OR MAX(r) = 0
+ORDER BY obyekt;
+  </script></div>
+  <div class="callout info"><span class="ct">Natijani talqin qiling</span><p>«Reys» uchun C yo‘q — modelga «Reyslar jadvalini yuritish» jarayoni kerak. «To‘lov» uchun R yo‘q — to‘lovlar yoziladi, lekin kassa hisobotida ishlatilmaydi: yo «Hisobot tuzish» to‘lovlarni o‘qishi kerak, yo bu ma’lumot ortiqcha. Ikkala topilma ham buyurtmachiga beriladigan <b>savol</b>, dasturchining o‘z qarori emas.</p></div>
+
+  <div class="w-sql" data-title="7. Muvozanat tekshiruvchisi" data-rows="8" data-desc="oqim jadvalida klinikaning kontekst diagrammasi (daraja = 0) va 1-daraja oqimlari (daraja = 1; tashqi = 1 — tashqi obyekt bilan bog‘liq oqim) bor. Muvozanatni buzgan oqimlarni toping: ustunlar nom, holat. 0-darajada bor, lekin 1-darajadagi tashqi oqimlarda yo‘q — 'yo‘qolgan'; 1-darajadagi tashqi oqim, lekin 0-darajada yo‘q — 'ortiqcha'. Ikki so‘rovni UNION ALL bilan birlashtiring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE oqim (daraja INTEGER, manba TEXT, qabul TEXT, nom TEXT, tashqi INTEGER);
+INSERT INTO oqim VALUES
+(0,'Bemor','Tizim','yozilish so‘rovi',1),
+(0,'Tizim','Bemor','tasdiq (talon)',1),
+(0,'Registrator','Tizim','telefon orqali yozuv',1),
+(0,'Tizim','Registrator','kelmaganlar hisoboti',1),
+(0,'Shifokor','Tizim','tashxis va xulosa',1),
+(0,'Tizim','Shifokor','kunlik ro‘yxat',1),
+(0,'Tizim','SMS-shlyuz','eslatma matni',1),
+(1,'Bemor','1','yozilish so‘rovi',1),
+(1,'1','Bemor','tasdiq (talon)',1),
+(1,'Registrator','1','telefon orqali yozuv',1),
+(1,'Shifokor','2','tashxis va xulosa',1),
+(1,'2','Shifokor','kunlik ro‘yxat',1),
+(1,'1','SMS-shlyuz','eslatma matni',1),
+(1,'Bemor','1','to‘lov',1),
+(1,'1','D2','yangi qabul',0),
+(1,'D2','2','kunlik qabullar',0),
+(1,'D2','3','qabullar statistikasi',0);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT daraja, manba, qabul, nom FROM oqim WHERE tashqi = 1 ORDER BY nom, daraja;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT nom, 'yo‘qolgan' AS holat FROM oqim
+WHERE daraja = 0 AND nom NOT IN (SELECT nom FROM oqim WHERE daraja = 1 AND tashqi = 1)
+UNION ALL
+SELECT nom, 'ortiqcha' FROM oqim
+WHERE daraja = 1 AND tashqi = 1 AND nom NOT IN (SELECT nom FROM oqim WHERE daraja = 0);
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Oddiy model» varag‘i</h3>
+  <p>1-amaliyotdagi «AT pasporti»ni yozgan tizimingiz (yoki pastdagi variant) uchun modelni draw.io (diagrams.net) yoki boshqa CASE vositasida chizing. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Tizim chegarasi va maqsadi bir gapda yozildi</li>
+    <li data-pts="2">Kontekst diagramma: kamida 3 ta tashqi obyekt, har bir oqim nomlangan (ot bilan)</li>
+    <li data-pts="2">DFD 1-daraja: 3–7 ta raqamlangan jarayon (fe’l + ot), kamida 2 ta ombor</li>
+    <li data-pts="1">Jarayonsiz oqim, «qora tuynuk» va «mo‘jiza» yo‘q — har bir element tekshirildi</li>
+    <li data-pts="1">Muvozanat: 1-darajadagi tashqi oqimlar kontekst diagramma bilan bir xil</li>
+    <li data-pts="2">CRUD-matritsa tuzildi, har bir ombor uchun C va R bor (yoki bo‘shliq izohlandi)</li>
+    <li data-pts="1">Bitta asosiy funksiya uchun IDEF0 A-0 bloki (to‘rtala ICOM tomoni bilan)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>DFD ni blok-sxema kabi chizish («agar… bo‘lsa»)</td><td>DFD boshqaruvni emas, ma’lumot harakatini ko‘rsatadi</td><td>shartlar va tartibni Activity diagrammaga qoldiring</td></tr>
+    <tr><td>Oqim nomi yo‘q yoki shunchaki «ma’lumot»</td><td>nima harakatlanayotgani noma’lum — keyin MB ni loyihalab bo‘lmaydi</td><td>aniq ot: «yozilish so‘rovi», «qabul natijasi»</td></tr>
+    <tr><td>Tashqi obyekt → ombor</td><td>ma’lumot tekshiruvsiz yoziladi, kim javobgar — noma’lum</td><td>orasiga jarayon qo‘ying</td></tr>
+    <tr><td>Kontekst diagrammada omborlar</td><td>ichki tuzilma chegara aniqlanmasdan ochib yuborildi</td><td>omborlar 1-darajadan boshlab</td></tr>
+    <tr><td>Registratorni «tizim ichida» chizish</td><td>odam tizimdan foydalanadi, lekin tizimning jarayoni emas</td><td>foydalanuvchi — tashqi obyekt; uning ishi — jarayon</td></tr>
+    <tr><td>IDEF0 da qoidani kirish deb chizish</td><td>kirish o‘zgartiriladi, qoida esa o‘zgarmaydi</td><td>«sarflanadimi?» testi: yo‘q bo‘lsa — boshqaruv</td></tr>
+    <tr><td>CRUD-matritsani «keyin to‘ldiramiz»</td><td>bo‘shliqlar kod yozilgandan keyin chiqadi — qimmat</td><td>matritsa — «model tugadi» deyishning sharti</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Chiroyli chizma — to‘g‘ri chizma degani emas. Konstruktordagi tekshiruvchi kabi, har bir diagrammani topshirishdan oldin uch savol bilan o‘zingiz tekshiring: har oqimda jarayon bormi, har jarayonda kirish va chiqish bormi, har omborda C va R bormi?</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtovokzal DFD sining avtomatik auditori</h3>
+    <p>Stajyor avtovokzal chipta tizimining DFD sini chizdi va uni CASE vositasidan jadval ko‘rinishida eksport qildi: <code>tugun(kod, nom, tur)</code> — tur: <code>E</code> tashqi obyekt, <code>P</code> jarayon, <code>D</code> ombor; <code>oqim(id, manba, qabul, nom)</code>. Bitta so‘rov bilan barcha qoida buzilishlarini toping. Ustunlar: <b>obyekt</b>, <b>sabab</b>. <span class="xp">+50 XP</span></p>
+    <ul>
+      <li>ikki uchida ham jarayon bo‘lmagan oqim: obyekt = <code>'oqim ' || id</code>, sabab = <code>'jarayonsiz oqim'</code>;</li>
+      <li>chiquvchi oqimi yo‘q jarayon: obyekt = jarayon nomi, sabab = <code>'qora tuynuk'</code>;</li>
+      <li>kiruvchi oqimi yo‘q jarayon: obyekt = jarayon nomi, sabab = <code>'mo‘jiza'</code>.</li>
+    </ul>
+    <p><b>Maslahat:</b> oqimni ikki marta <code>tugun</code> bilan bog‘lang (manba va qabul uchun); jarayonlar uchun <code>NOT EXISTS</code>; uch qismni <code>UNION ALL</code> bilan birlashtiring. Bu so‘rov — kichik «model validatori», CASE vositalaridagi tekshiruv tugmasining o‘zi.</p>
+    <div class="w-sql" data-title="DFD auditori" data-rows="10">
+    <script type="text/plain" class="baza">
+CREATE TABLE tugun (kod TEXT PRIMARY KEY, nom TEXT, tur TEXT);
+CREATE TABLE oqim (id INTEGER PRIMARY KEY, manba TEXT, qabul TEXT, nom TEXT);
+INSERT INTO tugun VALUES
+('E1','Yo‘lovchi','E'),('E2','Kassir','E'),('E3','To‘lov tizimi','E'),('E4','Haydovchi','E'),
+('P1','1. Reys qidirish','P'),('P2','2. Chipta sotish','P'),('P3','3. Yo‘lovchilar ro‘yxatini tuzish','P'),('P4','4. Chiptani qaytarish','P'),
+('D1','D1 Reyslar','D'),('D2','D2 Chiptalar','D');
+INSERT INTO oqim VALUES
+(1,'E1','P1','qidiruv so‘rovi'),(2,'D1','P1','reyslar'),(3,'P1','E1','mos reyslar'),
+(4,'E1','P2','tanlangan joy'),(5,'P2','E3','to‘lov so‘rovi'),(6,'E3','P2','to‘lov tasdig‘i'),
+(7,'P2','D2','sotilgan chipta'),(8,'P2','E1','elektron chipta'),(9,'E2','D1','reys jadvali'),
+(10,'D2','P3','sotilgan chiptalar'),(11,'E1','E2','savol'),(12,'P4','D2','bekor qilingan chipta'),
+(13,'D2','D1','band o‘rinlar');
+    </script>
+    <script type="text/plain" class="kod">
+SELECT o.id, a.tur AS manba_tur, b.tur AS qabul_tur, o.nom
+FROM oqim o
+JOIN tugun a ON a.kod = o.manba
+JOIN tugun b ON b.kod = o.qabul;
+    </script>
+    <script type="text/plain" class="yechim">
+SELECT 'oqim ' || o.id AS obyekt, 'jarayonsiz oqim' AS sabab
+FROM oqim o
+JOIN tugun a ON a.kod = o.manba
+JOIN tugun b ON b.kod = o.qabul
+WHERE a.tur <> 'P' AND b.tur <> 'P'
+UNION ALL
+SELECT t.nom, 'qora tuynuk' FROM tugun t
+WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE manba = t.kod)
+UNION ALL
+SELECT t.nom, 'mo‘jiza' FROM tugun t
+WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
+    </script></div>
+    <p>So‘rov 5 ta qator qaytarishi kerak. Keyin stajyorga har biri uchun tuzatish taklifini yozing: masalan, 9-oqim uchun «Kassir → 5. Reyslarni yuritish → D1 Reyslar» jarayoni qo‘shiladi; 4-jarayonga yo‘lovchidan «qaytarish so‘rovi» kirishi kerak.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kontekst diagrammada nechta jarayon bo‘ladi?","o":["Bitta — butun tizim","3–7 ta","Har bir aktyor uchun bittadan","Jarayon bo‘lmaydi"],"a":0,"e":"0-daraja tizimni yagona «qora quti» sifatida ko‘rsatadi."},
+   {"q":"DFD dagi qaysi oqim qoidaga zid?","o":["Shifokor → D2 Qabullar","Shifokor → 2. Qabul o‘tkazish","D2 Qabullar → 3. Hisobot tuzish","1. Qabulga yozish → D2 Qabullar"],"a":0,"e":"Tashqi obyekt omborga faqat jarayon orqali yozadi."},
+   {"q":"1-darajada kontekst diagrammada yo‘q «to‘lov» tashqi oqimi paydo bo‘ldi. Bu —","o":["Muvozanat buzilishi","Qora tuynuk","Mo‘jiza","Normal holat"],"a":0,"e":"Quyi va yuqori darajalarning tashqi oqimlari bir xil bo‘lishi kerak."},
+   {"q":"IDEF0 da «Klinika ichki tartib qoidalari» qaysi tomondan kiradi?","o":["Yuqoridan (boshqaruv)","Chapdan (kirish)","Pastdan (mexanizm)","O‘ngdan (chiqish)"],"a":0,"e":"Qoida — boshqaruv: natijaga ta’sir qiladi, lekin sarflanmaydi."},
+   {"q":"CRUD-matritsada «Bemor» obyekti uchun faqat C bor, R yo‘q. Qaysi xulosa to‘g‘ri?","o":["Bemor ma’lumotlari yig‘ilyapti, lekin hech bir jarayon ulardan foydalanmayapti","Model to‘liq","Bemorni o‘chirish kerak","Bu faqat dizayn masalasi"],"a":0,"e":"Yo ma’lumot ortiqcha (shaxsga doir ma’lumotni keraksiz yig‘ish — xavfsizlik muammosi ham), yo uni o‘qiydigan jarayon unutilgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kontekst diagramma nima uchun kerak va unda nima ko‘rsatilmaydi?</summary><p>U tizim chegarasini, tashqi obyektlarni va ular bilan almashinadigan oqimlarni ko‘rsatadi — ya’ni loyiha doirasini belgilaydi. Ichki jarayonlar va omborlar ko‘rsatilmaydi.</p></details>
+    <details class="qa"><summary>DFD ning to‘rtta elementini sanang va har biriga klinikadan misol keltiring.</summary><p>Tashqi obyekt — Bemor; jarayon — «1. Qabulga yozish»; ombor — «D2 Qabullar»; oqim — «yozilish so‘rovi».</p></details>
+    <details class="qa"><summary>«Qora tuynuk» va «mo‘jiza» xatolari nima?</summary><p>Qora tuynuk — kiruvchi oqimi bor, chiquvchisi yo‘q jarayon. Mo‘jiza — kiruvchi oqimsiz natija chiqaradigan jarayon. Ikkalasi ham modelda nimadir unutilganini bildiradi.</p></details>
+    <details class="qa"><summary>Muvozanat qoidasini tushuntiring.</summary><p>Quyi darajadagi diagramma tashqi dunyo bilan yuqori darajadagi oqimlarning aynan o‘zini almashishi kerak: yangisi qo‘shilmaydi, birortasi yo‘qolmaydi.</p></details>
+    <details class="qa"><summary>Nega tashqi obyekt omborga to‘g‘ridan-to‘g‘ri yoza olmaydi?</summary><p>Ma’lumotni tekshirish, o‘zgartirish va unga javobgarlik — jarayonning vazifasi. Jarayonsiz yozuv tekshirilmagan ma’lumot va xavfsizlik teshigi demakdir.</p></details>
+    <details class="qa"><summary>IDEF0 dagi ICOM strelkalarini avtovokzal misolida ayting.</summary><p>Kirish — yo‘lovchi so‘rovi, to‘lov; boshqaruv — reys jadvali, tariflar, qaytarish qoidalari; chiqish — chipta, kassa hisoboti; mexanizm — kassir, dastur, POS-terminal.</p></details>
+    <details class="qa"><summary>Kirish va boshqaruvni qanday farqlaysiz?</summary><p>«Sarflanadimi yoki o‘zgartiriladimi?» testi: funksiya uni qayta ishlab natijaga aylantirsa — kirish; faqat qanday bajarishni belgilasa va o‘zi o‘zgarmasa — boshqaruv.</p></details>
+    <details class="qa"><summary>CRUD-matritsa modelda qanday xatolarni topadi?</summary><p>Hech kim yaratmaydigan (C yo‘q) yoki hech kim o‘qimaydigan (R yo‘q) ma’lumotlarni, o‘chirish qoidasi aniqlanmagan obyektlarni va jarayonlarga ortiqcha huquq berilgan joylarni.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarini tahlil qilish va modellashtirish usullarini o‘rganish»</b> (10 soat). Variantingizdagi tizim uchun <b>«Oddiy model» varag‘ini</b> tayyorlang: kontekst diagramma, DFD 1-daraja (3–7 jarayon), CRUD-matritsa, bitta asosiy funksiya uchun IDEF0 A-0 va A0 (3–4 blok), hamda topilgan bo‘shliqlar bo‘yicha buyurtmachiga 3 ta savol. Diagrammalarni draw.io (diagrams.net) yoki boshqa CASE vositasida chizing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Viloyat avtovokzalining onlayn chipta sotish tizimi (reys, joy, to‘lov, qaytarish, haydovchi ro‘yxati).",
+   "Oilaviy poliklinikaning navbat tizimi (registratura, shifokor jadvali, SMS eslatma, kelmaganlar hisoboti).",
+   "Universitet dekanatining akademik qarzdorlik tizimi (qaydnoma, qayta topshirish arizasi, ruxsatnoma, hisobot).",
+   "Marketpleys sotuvchisining buyurtmalarni qayta ishlash tizimi (buyurtma, ombor, yig‘ish, topshirish punkti).",
+   "Axborot-resurs markazining kitob berish tizimi (katalog, bron, berish, qaytarish, qarzdorlar).",
+   "Ovqat yetkazib berish xizmati (restoran menyusi, buyurtma, kuryer, to‘lov, reyting).",
+   "Talabalar turar joyiga joylashtirish tizimi (ariza, imtiyozlar, xona taqsimoti, to‘lov nazorati).",
+   "Avtomaktab o‘quv jarayoni (guruh, nazariy darslar, amaliy haydash jadvali, ichki imtihon).",
+   "Dorixona tarmog‘ining ombor hisobi (kirim, savdo, qoldiq, muddati o‘tayotgan dorilar).",
+   "Mehmonxona bron tizimi (xonalar, sanalar, oldindan to‘lov, check-in, check-out).",
+   "Shahar jamoat transporti kartasi tizimi (karta to‘ldirish, validator, yo‘l haqi, statistika).",
+   "Sport zali a’zolik tizimi (abonement, mashg‘ulotlar jadvali, murabbiy, tashrif nazorati)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kontekst diagramma: chegara to‘g‘ri, tashqi obyektlar va nomlangan oqimlar to‘liq</td><td>1</td></tr>
+    <tr><td>DFD 1-daraja: qoidalar buzilmagan (jarayonsiz oqim, qora tuynuk, mo‘jiza yo‘q), muvozanat saqlangan</td><td>2</td></tr>
+    <tr><td>CRUD-matritsa tuzilgan, bo‘shliqlar topilgan va izohlangan</td><td>1</td></tr>
+    <tr><td>IDEF0 A-0/A0: ICOM to‘g‘ri ajratilgan; buyurtmachiga asosli savollar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Chegara birinchi</b>Kontekst diagramma loyiha doirasini va barcha integratsiya nuqtalarini bir qarashda ko‘rsatadi.</div>
+    <div><b>Har oqimda jarayon</b>Tashqi obyekt va omborlar faqat jarayon orqali «gaplashadi».</div>
+    <div><b>Kirish va chiqish</b>Kirishsiz jarayon — mo‘jiza, chiqishsiz — qora tuynuk; ikkalasi ham unutilgan narsa belgisi.</div>
+    <div><b>Muvozanat</b>Daraja pasayganda tafsilot qo‘shiladi, tashqi oqimlar esa o‘zgarmaydi.</div>
+    <div><b>ICOM</b>IDEF0 funksiyani qoidalar (C) va bajaruvchilar (M) bilan birga ko‘rsatadi — biznes-qoidalar va rollar manbai.</div>
+    <div><b>CRUD-tekshiruv</b>Har bir ma’lumotni kimdir yaratishi va kimdir o‘qishi kerak; bo‘shliq — buyurtmachiga savol.</div>
+    <div><b>Keyingi qadam</b>DFD dagi tashqi obyektlar 9-amaliyotda Use Case aktyorlariga, jarayonlar esa pretsedentlarga aylanadi.</div>
+  </div>
+</section>

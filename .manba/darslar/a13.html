@@ -1,0 +1,604 @@
+<!--meta
+{
+  "lead": "Bugun klinika navbat tizimining <b>ma’lumotlar bazasi chizmasini</b> chizamiz: talablardan mohiyatlarni ajratamiz, atribut va kalitlarni belgilaymiz, bog‘lanishlarning kardinalligini aniqlaymiz va «bitta katta Excel jadvali»ni 1NF → 2NF → 3NF bosqichlari bilan toza tuzilmaga aylantiramiz. Natija — loyihangizning ER-diagrammasi va jadvallar ro‘yxati, keyingi amaliyotda ular CREATE TABLE ga aylanadi.",
+  "goals": [
+    "predmet soha tavsifidan mohiyatlar (entity), atributlar va bog‘lanishlarni ajrata olasiz",
+    "har bir mohiyat uchun birlamchi kalitni tanlay va tashqi kalitlarni joylashtira olasiz",
+    "bog‘lanishlarning kardinalligini (1:1, 1:N, M:N) asoslab, M:N ni oraliq mohiyat bilan yecha olasiz",
+    "funksional bog‘liqliklarni topib, jadvalni 1NF, 2NF va 3NF ga keltira olasiz",
+    "qo‘shish, yangilash va o‘chirish anomaliyalarini SQL so‘rovlari bilan ko‘rsata olasiz",
+    "o‘z loyihangiz uchun ER-diagramma va ma’lumotlar lug‘ati artefaktini tayyorlay olasiz"
+  ],
+  "z": "Avval chizma, keyin g‘isht",
+  "pyto": "Magistr loyihachining oltin qoidasi: <b>har bir fakt bazada faqat bir joyda yashashi kerak</b>. Bemorning telefoni uch jadvalda turgan bo‘lsa, ertaga u uch xil bo‘ladi. Normalizatsiya — shu qoidani tizimli tekshirish usuli, xolos."
+}
+-->
+<div class="hook"><b class="q">Nega bitta bemorning telefoni bazada uch xil?</b><p>Kichik xususiy klinika yillar davomida qabullarni bitta Excel jadvalida yuritdi: har qatorda bemor ismi, telefoni, shifokor, mutaxassislik, xona, narx. Bemor telefonini almashtirdi — registrator faqat oxirgi qatorni tuzatdi. Endi SMS eslatma eski raqamga ketyapti, kardiolog narxi esa bir qatorda 150 000, boshqasida 180 000 so‘m. Bu «dasturchining xatosi» emas — bu <b>ma’lumotlar bazasi tuzilishi</b>ning xatosi. Bugun shunday xatolarni loyiha bosqichidayoq, kod yozilmasdan oldin yo‘q qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Amaliyotda tayanadigan 8 ta atama. Har birini avval o‘zingiz ta’riflab, keyin kartani oching.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Mohiyat (entity, сущность)","d":"Tizim ma’lumot saqlashi kerak bo‘lgan, bir-biridan ajraladigan ob’ektlar toifasi: <b>Bemor</b>, <b>Shifokor</b>, <b>Qabul</b>. Jadvalga aylanadi."},
+   {"t":"Atribut (attribute)","d":"Mohiyatning xossasi: bemorning F.I.Sh., telefoni, tug‘ilgan sanasi. Jadvalda ustunga aylanadi."},
+   {"t":"Birlamchi kalit (primary key, PK)","d":"Har bir yozuvni yagona aniqlaydigan atribut(lar): <code>bemor_id</code>. Takrorlanmaydi va bo‘sh bo‘lmaydi."},
+   {"t":"Tashqi kalit (foreign key, FK)","d":"Boshqa jadvalning PK siga havola qiluvchi ustun: <code>qabul.bemor_id → bemor.bemor_id</code>. Bog‘lanishni amalga oshiradi."},
+   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir tomondagi bitta yozuvga ikkinchi tomondan nechta yozuv mos kelishi: 1:1, 1:N, M:N."},
+   {"t":"Funksional bog‘liqlik (FD)","d":"<code>A → B</code>: A ning qiymati B ni yagona belgilaydi. <code>bemor_id → telefon</code>, lekin <code>telefon ↛ tashxis</code>."},
+   {"t":"Normalizatsiya (normalization)","d":"Takrorlanish va anomaliyalarni yo‘qotish uchun jadvallarni FD lar asosida bo‘lish jarayoni: 1NF → 2NF → 3NF (→ BCNF)."},
+   {"t":"Anomaliya (anomaly)","d":"Noto‘g‘ri tuzilma sababli yuzaga keladigan muammo: qo‘shish (yangi shifokorni qabulsiz kiritib bo‘lmaydi), yangilash (telefon bir joyda o‘zgaradi), o‘chirish (oxirgi qabul bilan shifokor ham yo‘qoladi)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar bazasi tuzilishini loyihalash</strong> — predmet soha haqidagi talablarni mohiyatlar, atributlar, kalitlar va bog‘lanishlar to‘plamiga aylantirib, uni takrorlanishsiz va yaxlitligi ta’minlangan jadvallar sxemasiga keltirish jarayoni. U uch qatlamda boradi: <b>konseptual</b> (ER-model, texnologiyadan mustaqil), <b>mantiqiy</b> (relyatsion jadvallar, kalitlar, normal formalar) va <b>fizik</b> (aniq MBBT: turlar, indekslar, cheklovlar — 14-amaliyot).</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Ma’lumotlar bazasini loyihalashning uch qatlami">
+      <defs>
+        <pattern id="a13-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a13-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a13-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
+        <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER-model</text>
+        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
+        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">«nima saqlanadi?»</text>
+        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">buyurtmachi bilan kelishiladi</text>
+        <rect x="260" y="50" width="200" height="140" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="360" y="76" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="13">MANTIQIY</text>
+        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">jadvallar, PK, FK</text>
+        <text x="360" y="122" fill="#AFC6E2" text-anchor="middle">1NF → 2NF → 3NF</text>
+        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">«qanday tuziladi?»</text>
+        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">MBBT dan mustaqil</text>
+        <rect x="500" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="600" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">FIZIK</text>
+        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">CREATE TABLE, turlar</text>
+        <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">cheklovlar, indekslar</text>
+        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">«qayerda, qanday?»</text>
+        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">14-amaliyot</text>
+        <path d="M222 120H257" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
+        <path d="M462 120H497" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
+        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">BUGUNGI AMALIYOT: konseptual + mantiqiy qatlam</text>
+        <path d="M20 215H460" stroke="#34D399" stroke-width="2"/>
+        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">talablar (5–7-amaliyot) va class diagramma (12-amaliyot) dan keladi</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> Ma’lumotlar bazasini loyihalashning uch qatlami va bugungi amaliyotning o‘rni</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">13.1-jadval. Normal formalar — qisqa «ko‘rik varag‘i»</div>
+  <table><thead><tr><th>Forma</th><th>Talab</th><th>Buzilish belgisi</th><th>Klinikadan misol</th></tr></thead><tbody>
+    <tr><td><b>1NF</b></td><td>har bir katakda bitta atomar qiymat; takrorlanuvchi guruhlar yo‘q; PK bor</td><td>«telefonlar: 90…, 93…» bitta katakda; tel1, tel2, tel3 ustunlari</td><td>bemorning ikki telefoni bitta katakka vergul bilan yozilgan</td></tr>
+    <tr><td><b>2NF</b></td><td>1NF + har bir kalit bo‘lmagan atribut <b>butun</b> tarkibli kalitga bog‘liq</td><td>tarkibli kalitning bir qismiga bog‘liq atribut</td><td>kalit (bemor_id, sana, vaqt) bo‘lsa, bemor_fio faqat bemor_id ga bog‘liq</td></tr>
+    <tr><td><b>3NF</b></td><td>2NF + kalit bo‘lmagan atributlar o‘zaro bog‘liq emas (tranzitiv bog‘liqlik yo‘q)</td><td><code>A → B → C</code> zanjiri bitta jadvalda</td><td>shifokor_id → mutaxassislik_id → mutaxassislik_nomi</td></tr>
+    <tr><td><b>BCNF</b></td><td>har bir FD ning chap tomoni — superkalit</td><td>kalit bo‘lmagan atribut kalit qismini belgilaydi</td><td>kamdan-kam; magistrlar uchun qo‘shimcha o‘qish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"ER-modelni chizishda avval qaysi MBBT (PostgreSQL yoki MySQL) ishlatilishini aniqlash shart.","a":false,"e":"ER-model <b>konseptual</b> qatlam — texnologiyadan mustaqil. MBBT fizik loyihada tanlanadi."},
+   {"s":"Bemorning F.I.Sh. birlamchi kalit uchun yaxshi tanlov.","a":false,"e":"Ism takrorlanadi va o‘zgarishi mumkin. Sun’iy kalit (<code>bemor_id</code>) yoki barqaror tabiiy kalit (JShShIR) tanlanadi."},
+   {"s":"M:N bog‘lanish relyatsion modelda oraliq (bog‘lovchi) jadval orqali amalga oshiriladi.","a":true,"e":"Masalan, Bemor M:N Shifokor bog‘lanishi <b>Qabul</b> jadvali orqali: unda ikkala FK bor."},
+   {"s":"3NF ga keltirilgan baza har doim eng tez ishlaydi.","a":false,"e":"3NF yaxlitlik va to‘g‘rilikni ta’minlaydi; ba’zan hisobotlar uchun ongli ravishda denormalizatsiya qilinadi. Lekin bu — asoslangan qaror bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="MB tuzilishi" data-sub="13-amaliy">
+  <h2>Ma’lumotlar bazasi tuzilishini loyihalash</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>«Ma’lumotlar modeli»</b>: ER-diagramma, ma’lumotlar lug‘ati (har bir atribut: nomi, mazmuni, turi, majburiyligi, kalit belgisi) va 3NF ga keltirilganligini asoslovchi FD ro‘yxati. Ikkita namunani birga bajaramiz, so‘ng konstruktorlarda o‘zingiz yig‘asiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Klinika navbat tizimi: talablardan ER-modelga</h3>
+  <p><b>Shart (predmet soha tavsifi):</b> «Klinikada bir nechta shifokor ishlaydi; har bir shifokorning bitta asosiy mutaxassisligi bor (terapevt, kardiolog, pediatr…), bir mutaxassislikda esa bir nechta shifokor bo‘lishi mumkin. Mutaxassislik bo‘yicha qabul narxi belgilangan. Bemor istalgan shifokorga, istalgan bo‘sh vaqtga yoziladi. Har bir qabul ma’lum xonada o‘tadi. Qabul «kutilmoqda», «keldi», «kelmadi» yoki «bekor» holatida bo‘ladi, qabuldan so‘ng shifokor tashxis yozadi.»</p>
+  <ol class="steps">
+    <li><div class="st-title">Otlarni ajratib oling</div><p>Matndagi otlar — mohiyat nomzodlari: <i>klinika, shifokor, mutaxassislik, narx, bemor, vaqt, qabul, xona, holat, tashxis</i>. Klinika — tizimning o‘zi (bitta), narx, vaqt, holat, tashxis — boshqa narsaning <b>xossasi</b>. Qolgan mohiyatlar: <b>Mutaxassislik, Shifokor, Bemor, Xona, Qabul</b>.</p></li>
+    <li><div class="st-title">Har biriga atribut va PK bering</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana); Shifokor(<u>shifokor_id</u>, fio, telefon); Mutaxassislik(<u>mutax_id</u>, nomi, narx); Xona(<u>xona_raqami</u>, qavat); Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis). Xona raqami barqaror va yagona — tabiiy kalit bo‘la oladi; qolganlarida sun’iy kalit.</p></li>
+    <li><div class="st-title">Fe’llardan bog‘lanishlarni toping</div><p>«shifokorning mutaxassisligi bor» → Mutaxassislik 1:N Shifokor; «bemor shifokorga yoziladi» → Bemor M:N Shifokor; «qabul xonada o‘tadi» → Xona 1:N Qabul.</p></li>
+    <li><div class="st-title">M:N ni yeching</div><p>Bemor va Shifokor o‘rtasidagi M:N bog‘lanishning o‘z atributlari bor (sana, vaqt, holat, tashxis) — demak, u alohida mohiyat: <b>Qabul</b>. U ikki 1:N ga ajraladi: Bemor 1:N Qabul, Shifokor 1:N Qabul.</p></li>
+    <li><div class="st-title">FK larni «ko‘p» tomoniga qo‘ying</div><p>1:N da FK doim N (ko‘p) tomonda turadi: Shifokor.mutax_id, Qabul.bemor_id, Qabul.shifokor_id, Qabul.xona_raqami. «Bir» tomonga ro‘yxat yozilmaydi — bu 1NF ni buzadi.</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Klinika navbat tizimining ER-diagrammasi">
+      <defs>
+        <pattern id="a13-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+      </defs>
+      <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a13-grid2)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2">
+        <rect x="20" y="20" width="170" height="92" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <rect x="20" y="20" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
+        <text x="105" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">MUTAXASSISLIK</text>
+        <text x="30" y="60" fill="#FDE68A">PK mutax_id</text>
+        <text x="30" y="78">   nomi</text>
+        <text x="30" y="96">   narx</text>
+        <rect x="20" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <rect x="20" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
+        <text x="105" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">SHIFOKOR</text>
+        <text x="30" y="230" fill="#FDE68A">PK shifokor_id</text>
+        <text x="30" y="248">   fio</text>
+        <text x="30" y="266">   telefon</text>
+        <text x="30" y="284" fill="#34D399">FK mutax_id</text>
+        <rect x="275" y="150" width="180" height="160" rx="4" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.8"/>
+        <rect x="275" y="150" width="180" height="22" rx="4" fill="rgba(253,230,138,.16)"/>
+        <text x="365" y="165" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">QABUL</text>
+        <text x="285" y="190" fill="#FDE68A">PK qabul_id</text>
+        <text x="285" y="208" fill="#34D399">FK bemor_id</text>
+        <text x="285" y="226" fill="#34D399">FK shifokor_id</text>
+        <text x="285" y="244" fill="#34D399">FK xona_raqami</text>
+        <text x="285" y="262">   sana, vaqt</text>
+        <text x="285" y="280">   holat</text>
+        <text x="285" y="298">   tashxis</text>
+        <rect x="530" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <rect x="530" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
+        <text x="615" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">BEMOR</text>
+        <text x="540" y="230" fill="#FDE68A">PK bemor_id</text>
+        <text x="540" y="248">   fio</text>
+        <text x="540" y="266">   telefon</text>
+        <text x="540" y="284">   tugilgan_sana</text>
+        <rect x="290" y="20" width="150" height="74" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
+        <rect x="290" y="20" width="150" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
+        <text x="365" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">XONA</text>
+        <text x="300" y="60" fill="#FDE68A">PK xona_raqami</text>
+        <text x="300" y="78">   qavat</text>
+        <g stroke="#EAF4FF" stroke-width="1.5" fill="none">
+          <path d="M105 112V190"/><path d="M98 120h14M98 124h14"/><path d="M105 182l-8 8M105 182l8 8"/>
+          <path d="M190 245H275"/><path d="M198 238v14M202 238v14"/><path d="M267 245l8 -7M267 245l8 7"/>
+          <path d="M530 245H455"/><path d="M522 238v14M518 238v14"/><path d="M463 245l-8 -7M463 245l-8 7"/>
+          <path d="M365 94V150"/><path d="M358 102h14M358 106h14"/><path d="M365 142l-8 8M365 142l8 8"/>
+        </g>
+        <text x="112" y="152" fill="#EAF4FF">1 : N</text>
+        <text x="210" y="236" fill="#EAF4FF">1 : N</text>
+        <text x="470" y="236" fill="#EAF4FF">N : 1</text>
+        <text x="372" y="126" fill="#EAF4FF">1 : N</text>
+        <text x="560" y="60" fill="#34D399" font-size="11">Bemor M:N Shifokor</text>
+        <text x="560" y="78" fill="#34D399" font-size="11">= QABUL orqali</text>
+        <text x="560" y="96" fill="#AFC6E2" font-size="10">|| — bitta, &lt; — ko‘p</text>
+      </g>
+    </svg>
+    <figcaption><b>13.2-rasm.</b> Klinika navbat tizimining mantiqiy ER-diagrammasi («qarg‘a oyog‘i» yozuvida): M:N bog‘lanish Qabul mohiyati orqali yechilgan</figcaption>
+  </figure>
+
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>Diagrammani <b>gaplar bilan o‘qib</b> tekshiring: «Bitta shifokor ko‘p qabul o‘tkazadi; bitta qabul aynan bitta shifokorga tegishli». Agar gap buyurtmachiga g‘alati tuyulsa (masalan, «bir qabulda ikki shifokor — konsilium»), kardinallik noto‘g‘ri va model o‘zgaradi. Bu suhbat CREATE TABLE yozilmasidan oldin bo‘lishi kerak.</p></div>
+
+  <h3>Konstruktor 1: kardinallikni aniqlang</h3>
+  <p>Har bir juftlik uchun biznes-qoidani o‘qing va kardinallikni tanlang. «Tekshirish» har bir javobga izoh beradi va FK qayerga tushishini aytadi.</p>
+  <div class="card" id="a13-kard">
+    <style>
+      #a13-kard .a13-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:7px;background:rgba(125,211,252,.03)}
+      #a13-kard .a13-row b{color:var(--accent)}
+      #a13-kard .a13-row small{display:block;color:var(--muted);margin-top:3px}
+      #a13-kard .a13-opt{display:flex;gap:4px}
+      #a13-kard .a13-opt button{font:600 .8rem var(--f-mono);padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+      #a13-kard .a13-opt button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a13-kard .a13-row.ok{border-color:var(--ok)}
+      #a13-kard .a13-row.bad{border-color:var(--bad)}
+      #a13-kard .a13-ex{grid-column:1/-1;font-size:.86rem;color:var(--text);display:none}
+      #a13-kard .a13-row.ok .a13-ex,#a13-kard .a13-row.bad .a13-ex{display:block}
+      @media (max-width:560px){#a13-kard .a13-row{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Kardinallik tanlovchi</h4>
+    <div class="a13-list"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a13-chk" type="button">Tekshirish</button><button class="btn sm a13-rst" type="button">↻ Qaytadan</button><span class="a13-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-kard'); if(!w) return;
+    var OPT=['1:1','1:N','M:N'];
+    var D=[
+      ['Mutaxassislik — Shifokor','Har bir shifokorning bitta asosiy mutaxassisligi bor; bir mutaxassislikda ko‘p shifokor.',1,'FK (mutax_id) Shifokor jadvalida — «ko‘p» tomonda.'],
+      ['Bemor — Qabul','Bemor ko‘p marta yoziladi; har bir qabul bitta bemorniki.',1,'FK (bemor_id) Qabul jadvalida.'],
+      ['Bemor — Shifokor','Bemor turli shifokorlarga, shifokor turli bemorlarga qabul beradi.',2,'M:N — to‘g‘ridan-to‘g‘ri amalga oshirilmaydi, Qabul oraliq jadvali orqali yechiladi.'],
+      ['Xona — Qabul','Bir xonada kun bo‘yi ko‘p qabul o‘tadi; qabul bitta xonada.',1,'FK (xona_raqami) Qabul jadvalida.'],
+      ['Shifokor — Foydalanuvchi hisobi (login)','Har bir shifokorning tizimga kirish uchun bitta hisobi bor, hisob faqat bitta shifokorniki.',0,'1:1 — FK istalgan tomonda UNIQUE cheklov bilan; jadvallarni birlashtirish ham mumkin, lekin xavfsizlik uchun ko‘pincha ajratiladi.'],
+      ['Qabul — To‘lov cheki','Har bir qabul uchun bitta chek chiqariladi, chek bitta qabulga tegishli.',0,'1:1 — chek jadvalida qabul_id UNIQUE FK.'],
+      ['Qabul — Dori (retsept)','Bir qabulda bir nechta dori yoziladi; bir dori ko‘p qabullarda yoziladi.',2,'M:N — oraliq «retsept» jadvali (qabul_id, dori_id, doza).'],
+      ['Shifokor — Ish jadvali (smena)','Shifokorning haftalik ko‘p smenasi bor; smena bitta shifokorga tegishli.',1,'FK (shifokor_id) Smena jadvalida.']
+    ];
+    var ans={}, list=w.querySelector('.a13-list'), sc=w.querySelector('.a13-sc');
+    function render(){
+      list.innerHTML='';
+      D.forEach(function(d,i){
+        var r=document.createElement('div'); r.className='a13-row'; r.dataset.i=i;
+        r.innerHTML='<div><b>'+d[0]+'</b><small>'+d[1]+'</small></div><div class="a13-opt"></div><div class="a13-ex"></div>';
+        var o=r.querySelector('.a13-opt');
+        OPT.forEach(function(t,k){ var b=document.createElement('button'); b.type='button'; b.textContent=t; if(ans[i]===k) b.className='on';
+          b.onclick=function(){ ans[i]=k; r.className='a13-row'; o.querySelectorAll('button').forEach(function(x,j){ x.className=(j===k?'on':''); }); }; o.appendChild(b); });
+        list.appendChild(r);
+      });
+    }
+    w.querySelector('.a13-chk').onclick=function(){
+      var ok=0;
+      list.querySelectorAll('.a13-row').forEach(function(r){ var i=+r.dataset.i, d=D[i], e=r.querySelector('.a13-ex');
+        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='Javob tanlanmagan.'; return; }
+        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ To‘g‘ri. '+d[3]; }
+        else { r.className='a13-row bad'; e.textContent='✗ Bu yerda '+OPT[d[2]]+'. '+d[3]; } });
+      sc.textContent=ok+' / '+D.length+(ok===D.length?' — barcha bog‘lanishlar to‘g‘ri':'');
+    };
+    w.querySelector('.a13-rst').onclick=function(){ ans={}; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. «Katta Excel»ni 3NF ga keltirish</h3>
+  <p><b>Shart:</b> klinikaning eski jurnali bitta jadval: <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>. Uni normal formalarga keltiring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Funksional bog‘liqliklarni yozing</div><p>Bu — normalizatsiyaning «xom ashyosi». <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>xona → qavat</code>.</p></li>
+    <li><div class="st-title">1NF tekshiruvi</div><p>Har katakda bitta qiymat va PK (<code>qabul_id</code>) bor — jadval 1NF da. Agar bemor_tel katagida «90 123…, 93 456…» bo‘lsa, alohida <i>bemor_telefon</i> jadvaliga chiqarilardi.</p></li>
+    <li><div class="st-title">2NF tekshiruvi</div><p>PK bitta ustundan iborat (<code>qabul_id</code>) — qisman bog‘liqlik bo‘lishi mumkin emas, jadval avtomatik 2NF da. Diqqat: agar PK <code>(bemor_id, sana, vaqt)</code> bo‘lganida, <code>bemor_fio</code> kalitning faqat bir qismiga bog‘liq bo‘lib, 2NF buzilardi.</p></li>
+    <li><div class="st-title">3NF: tranzitiv zanjirlarni uzing</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> — bular tranzitiv bog‘liqliklar. Har bir zanjirning o‘rta bo‘g‘ini (determinant) o‘z jadvaliga chiqadi: Bemor, Shifokor, Mutaxassislik, Xona. Qabul jadvalida faqat o‘z xossalari va FK lar qoladi.</p></li>
+    <li><div class="st-title">Yo‘qotishsiz bo‘linishni tekshiring</div><p>Yangi jadvallarni FK bo‘yicha JOIN qilsangiz, eski jurnal aynan tiklanishi kerak — ortiqcha va yo‘qolgan qatorlarsiz. Bu bo‘linish to‘g‘riligining amaliy testi.</p></li>
+  </ol>
+
+  <p>Quyida eski jurnalning kichik nusxasi. Avval so‘rovni bajarib, <b>yangilash anomaliyasini</b> ko‘ring: bir bemorga ikki xil telefon. Keyin izohdagi 2-so‘rovni ochib, bir mutaxassislikka ikki xil narx ham borligini toping.</p>
+  <div class="w-sql" data-title="Anomaliyalarni ko‘ring" data-rows="9" data-desc="Bu so‘rovlar bitta bemor_id yoki mutaxassislik uchun bir nechta xil qiymat bor-yo‘qligini topadi — 3NF bo‘lmagan jadvalning tipik kasalligi.">
+  <script type="text/plain" class="baza">
+CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, vaqt TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_id INTEGER, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER, xona INTEGER, qavat INTEGER, holat TEXT);
+INSERT INTO qabul_jurnal VALUES
+(1,'2026-03-02','09:00',1,'Aliyeva Gulnoza','+998901112233',1,'Karimov Anvar','terapevt',120000,101,1,'keldi'),
+(2,'2026-03-02','10:00',2,'Toshpo‘latov Rustam','+998935556677',2,'Yusupova Lola','kardiolog',150000,204,2,'keldi'),
+(3,'2026-03-05','11:00',1,'Aliyeva Gulnoza','+998909998877',2,'Yusupova Lola','kardiolog',180000,204,2,'kelmadi'),
+(4,'2026-03-06','09:30',3,'Ergashev Sardor','+998971234567',1,'Karimov Anvar','terapevt',120000,101,1,'keldi'),
+(5,'2026-03-07','14:00',1,'Aliyeva Gulnoza','+998909998877',3,'Nazarova Dilfuza','pediatr',110000,105,1,'kutilmoqda'),
+(6,'2026-03-07','15:00',2,'Toshpo‘latov Rustam','+998935556677',2,'Yusupova Lola','kardiolog',180000,204,2,'kutilmoqda');
+  </script>
+  <script type="text/plain" class="kod">
+-- 1-so‘rov: bir bemor — bir nechta telefon (yangilash anomaliyasi)
+SELECT bemor_id, bemor_fio, COUNT(DISTINCT bemor_tel) AS telefonlar_soni,
+       group_concat(DISTINCT bemor_tel) AS telefonlar
+FROM qabul_jurnal
+GROUP BY bemor_id
+HAVING COUNT(DISTINCT bemor_tel) > 1;
+
+-- 2-so‘rov: bir mutaxassislik — bir nechta narx
+-- SELECT mutax_nomi, group_concat(DISTINCT narx) FROM qabul_jurnal GROUP BY mutax_nomi;
+  </script></div>
+
+  <div class="table-wrap"><div class="cap">13.2-jadval. Uchta anomaliya va 3NF dagi yechimi</div>
+  <table><thead><tr><th>Anomaliya</th><th>Eski jurnalda</th><th>3NF sxemada</th></tr></thead><tbody>
+    <tr><td><b>Qo‘shish</b></td><td>yangi shifokorni (hali qabuli yo‘q) kiritib bo‘lmaydi — qabulsiz qator yo‘q</td><td>Shifokor jadvaliga mustaqil yoziladi</td></tr>
+    <tr><td><b>Yangilash</b></td><td>bemor telefoni yoki kardiolog narxi o‘nlab qatorda o‘zgartirilishi kerak; biri qolib ketadi</td><td>bitta qatorda bir marta o‘zgaradi</td></tr>
+    <tr><td><b>O‘chirish</b></td><td>pediatrning yagona qabuli o‘chirilsa, «pediatr narxi 110 000» degan fakt ham yo‘qoladi</td><td>Mutaxassislik jadvalida qoladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Konstruktor 2: normalizatsiya pazli</h3>
+  <p>Eski jurnal atributlarini 3NF dagi beshta jadvalga taqsimlang. Kalit ustunlar (…_id, xona_raqami) jadvallarga allaqachon qo‘yilgan — ulardan qaysi biri shu jadvalning <b>PK</b> ekanini bosib belgilang (qolganlari FK bo‘lib qoladi). Keyin yuqoridagi atribut kartochkasini tanlab, mos jadvalni bosing.</p>
+  <div class="card" id="a13-norm">
+    <style>
+      #a13-norm .a13-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a13-norm .a13-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+      #a13-norm .a13-bin{min-height:150px;padding:8px;border:1.5px solid rgba(125,211,252,.45);border-radius:6px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a13-norm .a13-bin:hover{border-color:var(--accent-2)}
+      #a13-norm .a13-bin h5{margin:0 0 6px;font:600 .82rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+      #a13-norm .a13-c{display:inline-block;margin:3px 0;padding:4px 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:.8rem var(--f-mono);cursor:pointer;text-align:left}
+      #a13-norm .a13-bin .a13-c{display:block;width:100%}
+      #a13-norm .a13-c.sel{outline:2px solid var(--accent-2);outline-offset:1px}
+      #a13-norm .a13-k{border-style:dashed;color:var(--muted)}
+      #a13-norm .a13-k.pk{border-style:solid;color:#FDE68A;border-color:#FDE68A}
+      #a13-norm .a13-c.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a13-norm .a13-c.bad{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a13-norm .a13-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem;line-height:1.5}
+      #a13-norm .a13-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-baza: 3NF pazli: qabul_jurnal → 5 jadval</h4>
+    <div class="a13-pool"></div>
+    <div class="a13-bins"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a13-chk2" type="button">Tekshirish</button><button class="btn sm a13-rst2" type="button">↻ Qaytadan</button><span class="a13-sc2" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a13-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-norm'); if(!w) return;
+    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Qabul'];
+    var K=[['bemor_id',0,1],['shifokor_id',1,1],['mutax_id',1,0],['mutax_id',2,1],['xona_raqami',3,1],['qabul_id',4,1],['bemor_id',4,0],['shifokor_id',4,0],['xona_raqami',4,0]];
+    var A=[
+      ['bemor_fio',0,'bemor_id → bemor_fio. Qabulda tursa: qabul_id → bemor_id → bemor_fio — tranzitiv.'],
+      ['bemor_tel',0,'Telefon bemorniki, qabulniki emas: aks holda telefon har qabulda takrorlanadi.'],
+      ['tugilgan_sana',0,'Faqat bemor_id ga bog‘liq.'],
+      ['shifokor_fio',1,'shifokor_id → shifokor_fio.'],
+      ['mutax_nomi',2,'shifokor_id → mutax_id → mutax_nomi: tranzitiv, shuning uchun alohida jadval.'],
+      ['narx',2,'Biznes-qoidaga ko‘ra narx mutaxassislikka bog‘liq. Qabulda saqlansa — yangilash anomaliyasi (150 000 / 180 000).'],
+      ['qavat',3,'xona_raqami → qavat. Qabulda tursa, har qabulda takrorlanadi.'],
+      ['sana',4,'Qabulning o‘z xossasi: qabul_id → sana.'],
+      ['vaqt',4,'Qabulning o‘z xossasi.'],
+      ['holat',4,'Har bir qabulning holati alohida: keldi/kelmadi.'],
+      ['tashxis',4,'Tashxis aniq qabulda qo‘yiladi, bemorning «doimiy» atributi emas.']
+    ];
+    var place={}, pk={}, sel=null;
+    var pool=w.querySelector('.a13-pool'), bins=w.querySelector('.a13-bins'), fb=w.querySelector('.a13-fb'), sc=w.querySelector('.a13-sc2');
+    function btn(txt,cls){ var b=document.createElement('button'); b.type='button'; b.className='a13-c '+(cls||''); b.textContent=txt; return b; }
+    function render(){
+      pool.innerHTML=''; var left=0;
+      A.forEach(function(a,i){ if(place[i]==null){ left++; var b=btn(a[0],sel===i?'sel':''); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b);} });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Barcha atributlar joylandi. PK larni belgilaganingizni tekshirib, «Tekshirish»ni bosing.</span>';
+      bins.innerHTML='';
+      T.forEach(function(t,ti){
+        var d=document.createElement('div'); d.className='a13-bin'; d.innerHTML='<h5>'+t+'</h5>';
+        K.forEach(function(k,ki){ if(k[1]!==ti) return; var b=btn((pk[ki]?'PK ':'FK? ')+k[0],'a13-k'+(pk[ki]?' pk':'')); b.dataset.k=ki;
+          b.onclick=function(e){ e.stopPropagation(); pk[ki]=!pk[ki]; render(); }; d.appendChild(b); });
+        A.forEach(function(a,i){ if(place[i]===ti){ var b=btn(a[0]); b.dataset.a=i; b.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(b);} });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval yuqoridan atribut kartochkasini tanlang (kalit ustunni bosish esa PK belgisini almashtiradi).'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
+        bins.appendChild(d);
+      });
+    }
+    w.querySelector('.a13-chk2').onclick=function(){
+      var ok=0, tot=A.length+K.length, msg=[];
+      A.forEach(function(a,i){ if(place[i]===a[1]) ok++; else msg.push('✗ '+a[0]+' → '+T[a[1]]+' jadvali: '+a[2]); });
+      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'bu jadvalning PK si (har yozuvni yagona aniqlaydi).':'bu FK: boshqa jadvalga havola, bu yerda takrorlanishi mumkin.')); });
+      bins.querySelectorAll('.a13-c').forEach(function(c){ if(c.dataset.a!=null){ var i=+c.dataset.a; c.classList.add(place[i]===A[i][1]?'ok':'bad'); } else if(c.dataset.k!=null){ var ki=+c.dataset.k; c.classList.add(!!pk[ki]===!!K[ki][2]?'ok':'bad'); } });
+      sc.textContent=ok+' / '+tot;
+      if(ok===tot) fb.innerHTML=':ik-kubok: Sxema 3NF da! Har bir kalit bo‘lmagan atribut «kalitga, butun kalitga va faqat kalitga» bog‘liq. Qabul jadvalida faqat o‘z xossalari va 3 ta FK qoldi.';
+      else fb.innerHTML=msg.join('<br>');
+    };
+    w.querySelector('.a13-rst2').onclick=function(){ place={}; pk={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Normal formalar nazariyasini relyatsion modelning muallifi Edgar Kodd boshlab bergan. Talabalar uni shunday eslab qolishadi: har bir atribut <b>kalitga</b> (1NF), <b>butun kalitga</b> (2NF) va <b>kalitdan boshqa hech narsaga</b> (3NF) bog‘liq bo‘lsin. Tahliliy tizimlarda (ma’lumotlar ombori, OLAP) esa ataylab denormalizatsiyalangan «yulduz» sxemalar ishlatiladi — lekin bu boshqa vazifa.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Loyihachi qarorlari"><script type="application/json">
+  [{"t":"Yoshni saqlash","task":"<p>Dasturchi Bemor jadvaliga <code>tugilgan_sana</code> bilan birga <code>yosh</code> ustunini ham qo‘shmoqchi: «hisobotlarda qulay».</p>","predict":{"q":"Loyihachi sifatida nima deysiz?","o":["Kerak emas: yosh tug‘ilgan sanadan hisoblanadi va bir yildan keyin eskiradi","Yaxshi fikr, ikkalasi ham bo‘lsin","Faqat yosh qolsin, sana kerak emas","Yoshni alohida jadvalga chiqarish kerak"],"a":0},"result":"<b>Hosilaviy atribut</b> saqlanmaydi.","why":"<code>tugilgan_sana → yosh</code> funksional bog‘liqlik, ustiga-ustak vaqt o‘tishi bilan o‘zgaradi. Saqlansa, ertaga noto‘g‘ri bo‘ladi.","more":"Yosh so‘rovda yoki ko‘rinishda (VIEW) hisoblanadi. Istisno: hisoblash juda qimmat bo‘lsa — ongli denormalizatsiya va yangilash mexanizmi bilan."},
+   {"t":"Narx qayerda?","task":"<p>Klinika narxlarni har yili oshiradi. Buxgalteriya so‘raydi: «O‘tgan yilgi qabullar o‘tgan yilgi narx bilan hisobotda chiqishi shart».</p>","predict":{"q":"Narxni qanday saqlash to‘g‘ri?","o":["Mutaxassislikda joriy narx + Qabulda «tolangan_summa» (o‘sha paytdagi qiymat)","Faqat Mutaxassislikda","Faqat Qabulda, Mutaxassislikda emas","Narxni umuman saqlamaslik"],"a":0},"result":"Ikkalasi — lekin <b>har xil faktlar</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"Bu — tarixiy qiymatni saqlash (snapshot) tamoyili. Chek va buyurtma qatoridagi narx doim shu tarzda saqlanadi."},
+   {"t":"Ikki telefon","task":"<p>Bemorlarning bir qismi ikkita telefon raqami beradi. Jadvalga <code>telefon1</code>, <code>telefon2</code> ustunlari qo‘shildi.</p>","predict":{"q":"Bu qaysi normal formani buzadi?","o":["1NF (takrorlanuvchi guruh)","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
+   {"t":"Konsilium","task":"<p>Klinika yangi xizmat ochdi: murakkab holatlarda bitta qabulda 2–3 shifokor ishtirok etadi.</p>","predict":{"q":"ER-modelda nima o‘zgaradi?","o":["Qabul — Shifokor bog‘lanishi M:N bo‘ladi va oraliq jadval kerak","Hech narsa o‘zgarmaydi","Qabulga shifokor_id2, shifokor_id3 qo‘shiladi","Shifokor jadvali o‘chiriladi"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"Biznes-qoida o‘zgardi — kardinallik o‘zgardi. shifokor_id2/3 ustunlari 1NF ni buzadi.","more":"Shuning uchun kardinallik buyurtmachi bilan <b>gaplar orqali</b> tasdiqlanadi: «bitta qabulda doim bitta shifokormi?»"}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Otlar → mohiyatlar, sifatlar → atributlar, fe’llar → bog‘lanishlar.</li>
+    <li>1:N da FK «ko‘p» tomonda; M:N oraliq jadval bilan yechiladi.</li>
+    <li>Normalizatsiyaning xom ashyosi — funksional bog‘liqliklar ro‘yxati.</li>
+    <li>1NF — atomar qiymat; 2NF — butun kalitga; 3NF — tranzitiv bog‘liqlik yo‘q.</li>
+    <li>Hosilaviy atribut (yosh, jami) saqlanmaydi; tarixiy qiymat (to‘langan summa) saqlanadi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>HEMIS</b>Fan nomi baho yozuvida emas, «fan» jadvalida — nomi o‘zgarsa, minglab baholar tegilmaydi.</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum</b>Buyurtma qatoridagi narx — xarid paytidagi qiymat; mahsulot kartochkasidagi narx — joriy tarif.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>Yo‘lovchi, reys va chipta — uch jadval; reys vaqti o‘zgarsa, 50 ta chipta qatorini tuzatish shart emas.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 9 ta topshiriq. 1–8-topshiriqlar avtomatik tekshiriladi, 9-si — loyihangizning «Ma’lumotlar modeli» artefakti.</p>
+
+  <div class="w-match" data-title="1. Holat va buzilgan normal forma"><script type="application/json">
+  [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF: atomar bo‘lmagan qiymat"],
+   ["Talaba jadvalida fan1_ball, fan2_ball, fan3_ball ustunlari","1NF: takrorlanuvchi guruh"],
+   ["Kalit (talaba_id, fan_id), atribut talaba_fio","2NF: tarkibli kalitning bir qismiga bog‘liqlik"],
+   ["Kalit (buyurtma_id, mahsulot_id), atribut mahsulot_nomi","2NF: mahsulot_nomi faqat mahsulot_id ga bog‘liq"],
+   ["Shifokor jadvalida mutax_id va mutax_nomi","3NF: tranzitiv bog‘liqlik"],
+   ["Reys jadvalida avtobus_raqami va avtobus_sigimi","3NF: sig‘im avtobusga bog‘liq, reysga emas"],
+   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","Buzilish yo‘q: 3NF"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. Kalitlar va bog‘lanishlar"><script type="application/json">
+  [{"s":"Birlamchi kalit NULL qiymat qabul qilishi mumkin, agar yozuv hali to‘liq bo‘lmasa.","a":false,"e":"PK har doim aniq va yagona: NULL bo‘lsa, yozuvni aniqlab bo‘lmaydi (mohiyat yaxlitligi)."},
+   {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
+   {"s":"Talabaning JShShIR (shaxsiy identifikatsiya raqami) tabiiy kalit nomzodi bo‘la oladi.","a":true,"e":"U yagona va barqaror. Lekin shaxsga doir — ko‘pincha sun’iy kalit PK qilinadi, JShShIR esa UNIQUE alternativ kalit."},
+   {"s":"Telefon raqami bemor uchun ideal birlamchi kalit.","a":false,"e":"Raqam almashadi, oila a’zolari bitta raqamdan foydalanadi — yagonalik ham, barqarorlik ham yo‘q."},
+   {"s":"Oraliq jadvalning PK si ko‘pincha ikki FK dan iborat tarkibli kalit bo‘ladi.","a":true,"e":"Masalan, retsept(qabul_id, dori_id). Yoki sun’iy id + (qabul_id, dori_id) UNIQUE."},
+   {"s":"Agar jadval PK si bitta ustun bo‘lsa va u 1NF da bo‘lsa, u 2NF da ham bo‘ladi.","a":true,"e":"Qisman bog‘liqlik faqat tarkibli kalitda bo‘lishi mumkin."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Kardinallik va kalitlar"><script type="application/json">
+  [{"q":"HEMIS: talaba bir nechta fanni o‘qiydi, fanni ko‘p talaba o‘qiydi, har bir juftlikda baho bor. Qanday tuzilma?","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","Talaba jadvalida fanlar ro‘yxati ustuni","Fan jadvalida talaba_id ustuni","Bitta umumiy jadval"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
+   {"q":"Uzum: har bir buyurtma bitta xaridorniki, xaridorning ko‘p buyurtmasi bor. FK qayerda?","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
+   {"q":"Avtovokzal: bir reysda ko‘p chipta, chipta bitta reysga. Bir yo‘lovchi ko‘p chipta oladi. Yo‘lovchi va Reys o‘rtasida qanday bog‘lanish?","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
+   {"q":"Qaysi atribut <b>hosilaviy</b> va odatda saqlanmaydi?","o":["Buyurtmaning jami summasi (qatorlardan hisoblanadi)","Mahsulot narxi","Bemorning tug‘ilgan sanasi","Reys jo‘nash vaqti"],"a":0,"e":"Jami = SUM(soni × narx). Faqat hisobot tezligi kerak bo‘lsa, ongli ravishda saqlanadi."},
+   {"q":"Qaysi biri <b>sun’iy</b> (surrogate) kalit?","o":["Avtoinkrement qabul_id","Pasport seriyasi va raqami","Avtomobil davlat raqami","ISBN"],"a":0,"e":"Sun’iy kalit — biznes ma’nosi yo‘q, faqat identifikatsiya uchun yaratilgan raqam."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. MB tuzilishini loyihalash tartibi"><script type="application/json">
+  ["Predmet soha tavsifi va talablarni yig‘ish",
+   "Mohiyatlarni (otlarni) ajratish",
+   "Har bir mohiyatning atributlarini va birlamchi kalitini aniqlash",
+   "Bog‘lanishlar va ularning kardinalligini aniqlash",
+   "M:N bog‘lanishlarni oraliq mohiyatlar bilan yechish, FK larni joylash",
+   "Funksional bog‘liqliklarni yozib, jadvallarni 3NF ga keltirish",
+   "Ma’lumotlar lug‘atini tuzib, modelni buyurtmachi bilan tasdiqlash"]
+  </script></div>
+
+  <div class="w-sql" data-title="5. Bemorlar ro‘yxatini ajratib oling" data-rows="5" data-desc="Eski jurnaldan takrorlanmaydigan bemorlar ro‘yxatini chiqaring: bemor_id, bemor_fio (telefon hozircha kerak emas — u ziddiyatli). bemor_id bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
+INSERT INTO qabul_jurnal VALUES
+(1,'2026-03-02',1,'Aliyeva Gulnoza','+998901112233','Karimov Anvar','terapevt',120000),
+(2,'2026-03-02',2,'Toshpo‘latov Rustam','+998935556677','Yusupova Lola','kardiolog',150000),
+(3,'2026-03-05',1,'Aliyeva Gulnoza','+998909998877','Yusupova Lola','kardiolog',180000),
+(4,'2026-03-06',3,'Ergashev Sardor','+998971234567','Karimov Anvar','terapevt',120000),
+(5,'2026-03-07',1,'Aliyeva Gulnoza','+998909998877','Nazarova Dilfuza','pediatr',110000),
+(6,'2026-03-07',2,'Toshpo‘latov Rustam','+998935556677','Yusupova Lola','kardiolog',180000);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM qabul_jurnal;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT DISTINCT bemor_id, bemor_fio
+FROM qabul_jurnal
+ORDER BY bemor_id;
+  </script></div>
+
+  <div class="w-sql" data-title="6. Narx anomaliyasini toping" data-rows="5" data-desc="Bir nechta xil narx bilan yozilgan mutaxassisliklarni toping. Ustunlar: mutax_nomi, narxlar_soni (COUNT(DISTINCT narx)). Faqat narxlar_soni 1 dan katta bo‘lganlar.">
+  <script type="text/plain" class="baza">
+CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
+INSERT INTO qabul_jurnal VALUES
+(1,'2026-03-02',1,'Aliyeva Gulnoza','Karimov Anvar','terapevt',120000),
+(2,'2026-03-02',2,'Toshpo‘latov Rustam','Yusupova Lola','kardiolog',150000),
+(3,'2026-03-05',1,'Aliyeva Gulnoza','Yusupova Lola','kardiolog',180000),
+(4,'2026-03-06',3,'Ergashev Sardor','Karimov Anvar','terapevt',120000),
+(5,'2026-03-07',1,'Aliyeva Gulnoza','Nazarova Dilfuza','pediatr',110000),
+(6,'2026-03-08',4,'Qodirova Malika','Rasulov Bobur','terapevt',125000);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT mutax_nomi, narx FROM qabul_jurnal;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT mutax_nomi, COUNT(DISTINCT narx) AS narxlar_soni
+FROM qabul_jurnal
+GROUP BY mutax_nomi
+HAVING COUNT(DISTINCT narx) > 1;
+  </script></div>
+
+  <div class="w-sql" data-title="7. Xona jadvalini to‘ldiring" data-rows="5" data-desc="Bo‘sh xona(xona_raqami, qavat) jadvali yaratilgan. Uni eski jurnaldagi takrorlanmaydigan xonalar bilan INSERT … SELECT DISTINCT orqali to‘ldiring. Tekshiruv xona jadvalining yakuniy holatini solishtiradi." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
+  <script type="text/plain" class="baza">
+CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, xona INTEGER, qavat INTEGER, holat TEXT);
+INSERT INTO qabul_jurnal VALUES (1,'2026-03-02',101,1,'keldi'),(2,'2026-03-02',204,2,'keldi'),(3,'2026-03-05',204,2,'kelmadi'),(4,'2026-03-06',101,1,'keldi'),(5,'2026-03-07',105,1,'kutilmoqda'),(6,'2026-03-07',310,3,'kutilmoqda'),(7,'2026-03-08',204,2,'keldi');
+CREATE TABLE xona (xona_raqami INTEGER PRIMARY KEY, qavat INTEGER);
+  </script>
+  <script type="text/plain" class="kod">
+-- INSERT INTO xona (xona_raqami, qavat)
+-- SELECT ...
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT INTO xona (xona_raqami, qavat)
+SELECT DISTINCT xona, qavat FROM qabul_jurnal;
+  </script></div>
+
+  <div class="w-sql" data-title="8. Yo‘qotishsiz bo‘linishni isbotlang" data-rows="7" data-desc="3NF dagi to‘rt jadvaldan eski jurnalni tiklang: qabul_id, sana, bemor (bemor.fio), shifokor (shifokor.fio), mutaxassislik (mutaxassislik.nomi), narx. qabul_id bo‘yicha tartiblang. Qatorlar soni qabullar soniga teng bo‘lishi kerak.">
+  <script type="text/plain" class="baza">
+CREATE TABLE mutaxassislik (mutax_id INTEGER PRIMARY KEY, nomi TEXT, narx INTEGER);
+CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT, mutax_id INTEGER);
+CREATE TABLE bemor (bemor_id INTEGER PRIMARY KEY, fio TEXT, telefon TEXT);
+CREATE TABLE qabul (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, shifokor_id INTEGER, holat TEXT);
+INSERT INTO mutaxassislik VALUES (1,'terapevt',120000),(2,'kardiolog',180000),(3,'pediatr',110000);
+INSERT INTO shifokor VALUES (1,'Karimov Anvar',1),(2,'Yusupova Lola',2),(3,'Nazarova Dilfuza',3);
+INSERT INTO bemor VALUES (1,'Aliyeva Gulnoza','+998909998877'),(2,'Toshpo‘latov Rustam','+998935556677'),(3,'Ergashev Sardor','+998971234567');
+INSERT INTO qabul VALUES (1,'2026-03-02',1,1,'keldi'),(2,'2026-03-02',2,2,'keldi'),(3,'2026-03-05',1,2,'kelmadi'),(4,'2026-03-06',3,1,'keldi'),(5,'2026-03-07',1,3,'kutilmoqda');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM qabul;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT q.qabul_id, q.sana, b.fio AS bemor, s.fio AS shifokor, m.nomi AS mutaxassislik, m.narx
+FROM qabul q
+JOIN bemor b ON b.bemor_id = q.bemor_id
+JOIN shifokor s ON s.shifokor_id = q.shifokor_id
+JOIN mutaxassislik m ON m.mutax_id = s.mutax_id
+ORDER BY q.qabul_id;
+  </script></div>
+
+  <h3>9. Loyiha artefakti: o‘z tizimingizning ma’lumotlar modeli</h3>
+  <p>Variantdagi (pastdagi «Mustaqil ish» bo‘limi) tizim uchun draw.io (diagrams.net) yoki boshqa CASE vositasida ER-diagramma chizing va ma’lumotlar lug‘atini tuzing. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Predmet soha tavsifi (5–8 gap) va undan ajratilgan otlar/fe’llar ro‘yxati</li>
+    <li data-pts="2">Kamida 5 ta mohiyat, har biri atributlari va PK si bilan</li>
+    <li data-pts="2">Barcha bog‘lanishlar kardinalligi bilan; M:N lar oraliq mohiyat bilan yechilgan</li>
+    <li data-pts="1">FK lar «ko‘p» tomonda, nomlari havola qilgan PK bilan mos</li>
+    <li data-pts="2">Funksional bog‘liqliklar ro‘yxati va har bir jadval 3NF da ekanining asosi</li>
+    <li data-pts="1">Ma’lumotlar lug‘ati: atribut, mazmuni, taxminiy turi, majburiy/ixtiyoriy, kalit belgisi</li>
+    <li data-pts="1">Kamida bitta ongli qaror izohlangan (masalan, tarixiy narxni saqlash yoki 1:1 ni ajratish)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Har bir otni jadval qilish («Klinika», «Narx», «Holat» jadvallari)</td><td>xossalar mohiyatga aylanib, sxema ortiqcha murakkablashadi</td><td>o‘z atributlari va ko‘p nusxasi bo‘lgan narsagina mohiyat</td></tr>
+    <tr><td>M:N ni to‘g‘ridan-to‘g‘ri ikki FK bilan chizish</td><td>relyatsion jadvalda bir katakka ko‘p qiymat sig‘maydi</td><td>oraliq jadval: Qabul, Baho, Chipta, Buyurtma_qatori</td></tr>
+    <tr><td>FK ni «bir» tomonga qo‘yish (bemor.qabullar)</td><td>ro‘yxat bitta katakda — 1NF buziladi</td><td>FK «ko‘p» tomonda: qabul.bemor_id</td></tr>
+    <tr><td>F.I.Sh. yoki telefonni PK qilish</td><td>takrorlanadi va o‘zgaradi</td><td>sun’iy id + kerak bo‘lsa UNIQUE tabiiy kalit</td></tr>
+    <tr><td>Hosilaviy atributlarni saqlash (yosh, jami)</td><td>vaqt o‘tib yoki qator o‘zgarib, nomuvofiq bo‘ladi</td><td>so‘rovda hisoblash; istisno — asoslangan denormalizatsiya</td></tr>
+    <tr><td>Tarixiy qiymatni «normalizatsiya» qilib yo‘qotish</td><td>narx o‘zgarganda eski cheklar ham o‘zgarib ketadi</td><td>«o‘sha paytdagi summa» — alohida fakt, qabul/buyurtmada saqlanadi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Tibbiy ma’lumotlar (tashxis, retsept) — maxsus toifadagi shaxsga doir ma’lumotlar. Modelda ularni alohida belgilang: kim o‘qiy oladi, qancha saqlanadi. Bu 13-ma’ruza (xavfsizlik) va 19-amaliyotda kerak bo‘ladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtovokzal chipta jurnalini normalizatsiya qiling</h3>
+    <p>Avtovokzal yillar davomida sotuvni bitta <code>chipta_jurnal</code> jadvalida yuritgan: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. FD lar: <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. <code>CREATE TABLE … AS SELECT DISTINCT …</code> yordamida 3NF dagi uchta jadval yarating: <b>reys(reys_kodi, yonalish, jonash)</b>, <b>yolovchi(pasport, fio)</b>, <b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b> — ustun nomlari aynan shunday bo‘lsin. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> <code>yolovchi_fio AS fio</code> — ustunga yangi nom beradi. Tekshiruv jadvallardagi qatorlar sonini, ustun nomlarini va uch jadvalni JOIN qilganda barcha chiptalar tiklanishini solishtiradi.</p>
+    <div class="w-sql" data-title="Chipta jurnalini 3NF ga" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
+    <script type="text/plain" class="baza">
+CREATE TABLE chipta_jurnal (chipta_id INTEGER PRIMARY KEY, reys_kodi TEXT, yonalish TEXT, jonash TEXT, pasport TEXT, yolovchi_fio TEXT, orindiq INTEGER, narx INTEGER);
+INSERT INTO chipta_jurnal VALUES
+(1,'AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00','AB1234567','Qodirov Otabek',5,95000),
+(2,'AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00','AC7654321','Sobirova Kamola',6,95000),
+(3,'AND-FAR-09','Andijon – Farg‘ona','2026-04-01 09:30','AB1234567','Qodirov Otabek',12,30000),
+(4,'AND-NAM-11','Andijon – Namangan','2026-04-01 11:00','AD1112233','Rahimov Anvar',3,35000),
+(5,'AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00','AD1112233','Rahimov Anvar',7,95000),
+(6,'AND-FAR-09','Andijon – Farg‘ona','2026-04-01 09:30','AE5556677','Ergasheva Dilnoza',14,30000);
+    </script>
+    <script type="text/plain" class="kod">
+-- CREATE TABLE reys AS SELECT DISTINCT ... FROM chipta_jurnal;
+-- CREATE TABLE yolovchi AS ...
+-- CREATE TABLE chipta AS ...
+    </script>
+    <script type="text/plain" class="yechim">
+CREATE TABLE reys AS SELECT DISTINCT reys_kodi, yonalish, jonash FROM chipta_jurnal;
+CREATE TABLE yolovchi AS SELECT DISTINCT pasport, yolovchi_fio AS fio FROM chipta_jurnal;
+CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM chipta_jurnal;
+    </script></div>
+    <p>Bonus savol (og‘zaki himoya uchun): <code>narx</code> reysga bog‘liqmi yoki chiptaga? Agar talabalar va bolalar uchun chegirma bo‘lsa-chi? Javobingizni FD tilida asoslang.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"ER-modelning qaysi qatlami MBBT dan mustaqil va buyurtmachi bilan muhokama qilinadi?","o":["Konseptual","Fizik","Indekslar darajasi","Tranzaksiyalar darajasi"],"a":0,"e":"Konseptual model — «nima saqlanadi?» savoliga texnologiyasiz javob."},
+   {"q":"Jadval 3NF da bo‘lishi uchun qaysi shart yetishmaydi: 2NF da, lekin <code>shifokor_id → mutax_id → mutax_nomi</code> bor?","o":["Tranzitiv bog‘liqlikni yo‘qotish","Atomar qiymatlar","PK ni qo‘shish","Indeks qo‘shish"],"a":0,"e":"mutax_nomi kalitga mutax_id orqali bog‘liq — alohida jadvalga chiqariladi."},
+   {"q":"Bemor M:N Shifokor bog‘lanishi qanday amalga oshiriladi?","o":["Qabul oraliq jadvali (bemor_id, shifokor_id FK lari bilan)","Bemor jadvalida shifokorlar ustuni","Shifokor jadvalida bemor_id","Ikkala jadvalni birlashtirish"],"a":0,"e":"M:N ikki 1:N ga ajraladi."},
+   {"q":"Eski jurnalda pediatrning yagona qabuli o‘chirilganda pediatr narxi ham yo‘qoldi. Bu…","o":["O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Yangilash anomaliyasi","Normal holat"],"a":0,"e":"Bir faktni o‘chirish boshqa (bog‘liq bo‘lmagan) faktni ham yo‘qotdi."},
+   {"q":"Normalizatsiyani boshlashdan oldin nima yozilishi shart?","o":["Funksional bog‘liqliklar ro‘yxati","SQL indekslari","Foydalanuvchi interfeysi","Server konfiguratsiyasi"],"a":0,"e":"Normal formalar FD lar asosida aniqlanadi — FD siz normalizatsiya taxmin bo‘lib qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Konseptual, mantiqiy va fizik model farqi nimada?</summary><p>Konseptual — mohiyatlar va bog‘lanishlar (ER), texnologiyasiz; mantiqiy — relyatsion jadvallar, PK/FK, normal formalar; fizik — aniq MBBT dagi turlar, cheklovlar, indekslar va saqlash parametrlari.</p></details>
+    <details class="qa"><summary>Predmet soha tavsifidan mohiyatlar qanday ajratiladi?</summary><p>Otlar mohiyat nomzodlari bo‘ladi; o‘z atributlari va ko‘p nusxasi bor narsalar mohiyat, boshqa narsaning xossasi bo‘lganlar atribut sifatida qoldiriladi. Fe’llar bog‘lanishlarni ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Sun’iy va tabiiy kalit farqini misol bilan tushuntiring.</summary><p>Tabiiy — biznes ma’noli (xona raqami, JShShIR, ISBN); sun’iy — faqat identifikatsiya uchun (avtoinkrement bemor_id). Sun’iy kalit o‘zgarmaydi va qisqa, tabiiy kalit esa UNIQUE cheklov bilan saqlanadi.</p></details>
+    <details class="qa"><summary>1:N bog‘lanishda FK nega «ko‘p» tomonga qo‘yiladi?</summary><p>«Ko‘p» tomondagi har bir yozuvga «bir» tomondan aynan bitta yozuv mos keladi — bitta katakka bitta qiymat. Teskari holatda ro‘yxat saqlash kerak bo‘lib, 1NF buziladi.</p></details>
+    <details class="qa"><summary>M:N bog‘lanish qanday yechiladi? Klinika va HEMIS dan misol keltiring.</summary><p>Oraliq jadval orqali: Qabul(bemor_id, shifokor_id, sana, …), Baho(talaba_id, fan_id, ball). Oraliq jadval bog‘lanish atributlarini ham saqlaydi.</p></details>
+    <details class="qa"><summary>Funksional bog‘liqlik nima? Uchta misol keltiring.</summary><p>A qiymati B ni yagona belgilashi: bemor_id → fio; xona_raqami → qavat; reys_kodi → jonash vaqti.</p></details>
+    <details class="qa"><summary>1NF, 2NF, 3NF talablarini qisqacha ayting.</summary><p>1NF — atomar qiymatlar, takrorlanuvchi guruh yo‘q, PK bor; 2NF — kalit bo‘lmagan atributlar butun tarkibli kalitga bog‘liq; 3NF — kalit bo‘lmagan atributlar o‘zaro (tranzitiv) bog‘liq emas.</p></details>
+    <details class="qa"><summary>Qachon denormalizatsiya oqlanadi va qachon «tarixiy qiymat» takrorlanish hisoblanmaydi?</summary><p>Hisobot tezligi muhim va o‘zgarishlarni boshqarish mexanizmi bo‘lsa — ongli denormalizatsiya. Xarid paytidagi narx kabi tarixiy qiymat — alohida fakt, u joriy tarifdan farq qilishi tabiiy.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlar bazasini loyihalash, jadvallar va ular o‘rtasidagi bog‘lanishlarni yaratish»</b> (10 soat). Bu amaliyotda uning birinchi qismini bajarasiz: variantingizdagi tizim uchun <b>ER-diagramma</b> (kamida 5–6 mohiyat), <b>ma’lumotlar lug‘ati</b>, <b>FD ro‘yxati</b> va 3NF asoslanishi. Keyingi amaliyotda shu modeldan CREATE TABLE skriptini yozasiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Viloyat avtovokzali: reyslar, avtobuslar, haydovchilar, yo‘lovchilar, chiptalar, qaytarishlar.",
+   "Oilaviy poliklinika: bemorlar, shifokorlar, mutaxassisliklar, qabullar, tashxislar, retseptlar.",
+   "Universitet axborot-resurs markazi: kitoblar, mualliflar (M:N), nusxalar, o‘quvchilar, berish va qaytarish.",
+   "Marketpleys sotuvchi kabineti: sotuvchilar, mahsulotlar, kategoriyalar, buyurtmalar, buyurtma qatorlari.",
+   "HEMIS moduli: talabalar, guruhlar, fanlar, o‘qituvchilar, o‘quv reja, baholar.",
+   "Fitnes-klub: a’zolar, abonement turlari, murabbiylar, mashg‘ulotlar jadvali, tashriflar.",
+   "Mehmonxona: xonalar, xona turlari, mehmonlar, bronlar, to‘lovlar, qo‘shimcha xizmatlar.",
+   "Ovqat yetkazish: restoranlar, menyu, mijozlar, kuryerlar, buyurtmalar, buyurtma tarkibi.",
+   "Avtomaktab: o‘quvchilar, guruhlar, instruktorlar, avtomobillar, amaliy haydash darslari, imtihonlar.",
+   "Dorixona tarmog‘i: filiallar, dorilar, ishlab chiqaruvchilar, partiyalar (yaroqlilik muddati), savdolar.",
+   "Shahar transport kartasi: kartalar, egalari, to‘ldirishlar, validatorlar, yo‘nalishlar, tranzaksiyalar.",
+   "IT-kurslar markazi: kurslar, modullar, o‘qituvchilar, tinglovchilar, guruhlar, to‘lovlar, sertifikatlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mohiyatlar, atributlar va PK lar to‘g‘ri; predmet soha tavsifi bilan mos</td><td>2</td></tr>
+    <tr><td>Bog‘lanishlar va kardinallik to‘g‘ri, M:N lar oraliq jadval bilan yechilgan, FK lar joyida</td><td>1</td></tr>
+    <tr><td>FD ro‘yxati va 3NF ga keltirilganlik asoslangan (kamida bitta normalizatsiya qadami ko‘rsatilgan)</td><td>1</td></tr>
+    <tr><td>Ma’lumotlar lug‘ati to‘liq, diagramma CASE vositasida toza chizilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval chizma</b>MB tuzilishi kod yozilmasidan oldin, buyurtmachi bilan konseptual modelda kelishiladi.</div>
+    <div><b>Otlar va fe’llar</b>Otlar — mohiyatlar, xossalar — atributlar, fe’llar — bog‘lanishlar.</div>
+    <div><b>Kalitlar</b>PK yagona va barqaror; ko‘pincha sun’iy id, tabiiy kalit esa UNIQUE.</div>
+    <div><b>Kardinallik</b>1:N da FK «ko‘p» tomonda; M:N — oraliq jadval (Qabul, Baho, Chipta).</div>
+    <div><b>FD — xom ashyo</b>Normalizatsiya funksional bog‘liqliklar ro‘yxatidan boshlanadi.</div>
+    <div><b>3NF</b>Kalitga, butun kalitga va faqat kalitga — har bir fakt bir joyda.</div>
+    <div><b>Ongli istisnolar</b>Tarixiy qiymat saqlanadi, hosilaviy qiymat esa yo‘q; denormalizatsiya — faqat asoslangan qaror.</div>
+  </div>
+</section>

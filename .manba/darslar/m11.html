@@ -1,0 +1,727 @@
+<!--meta
+{
+  "lead": "Talablar yig‘ildi, UML diagrammalar chizildi, ma’lumotlar bazasi sxemasi tayyor. Endi eng qimmat qaror qabul qilinadi: tizim <b>qanday dasturiy qismlardan</b> iborat bo‘ladi va ular bir-biriga qanday bog‘lanadi? Bu darsda axborot tizimining dasturiy tarkibini, komponentlar orasidagi bog‘liqliklarni (coupling, cohesion, beqarorlik metrikasi) va dasturiy tuzilmani shakllantirish tamoyillarini — qatlamli arxitektura, MVC, modulli monolit va mikroxizmatlarni — konstruktor va analizatorlar yordamida o‘rganamiz.",
+  "goals": [
+    "axborot tizimining dasturiy tarkibini (taqdimot, biznes mantiq, ma’lumotlarga kirish, integratsiya, infratuzilma qismlari) aniq misolda ajrata olasiz",
+    "komponent, modul, interfeys va bog‘liqlik tushunchalarini UML komponent diagrammasi tilida ifodalay olasiz",
+    "bog‘liqlik (coupling) va ichki birlik (cohesion) darajalarini farqlab, modul sifatini baholay olasiz",
+    "afferent/efferent bog‘liqliklar va beqarorlik (instability) metrikasini hisoblab, bog‘liqlik graflaridagi sikllarni topa olasiz",
+    "modullik, axborotni yashirish, SOLID, DRY/KISS/YAGNI tamoyillarini loyiha qarorlariga qo‘llay olasiz",
+    "monolit, qatlamli, MVC, modulli monolit va mikroxizmat uslublarini taqqoslab, vazifaga mosini asoslab tanlay olasiz",
+    "arxitektura qarorini ADR (Architecture Decision Record) shaklida hujjatlashtira olasiz"
+  ],
+  "z": "Qismlarga bo‘l va boshqar",
+  "pyto": "Arxitektura — bu «qaysi framework?» degan savol emas. Bu <b>«qaysi qism nimani biladi va kimga bog‘liq?»</b> degan savol. Har bir strelkani chizishdan oldin o‘zingizdan so‘rang: bu bog‘liqlik ertaga o‘zgarsa, nechta modul qayta yoziladi?"
+}
+-->
+<div class="hook"><b class="q">Nega chegirma qoidasini o‘zgartirish uchun uch hafta va to‘rtta jamoa kerak bo‘ldi?</b><p>Tasavvur qiling: marketpleys «Bozor» uch yil oldin bitta katta loyiha sifatida yozilgan. Narx hisoblash kodi savat sahifasida, buyurtma xizmatida, mobil ilova API’sida va hisobot modulida — to‘rt joyda nusxalangan. Marketing bo‘limi «ikkinchi mahsulotga 30% chegirma» aksiyasini so‘radi. Dasturchilar bitta joyni o‘zgartirdi — savatda narx boshqa, chekda boshqa chiqdi, to‘lov tizimi farqni rad etdi. Kod «ishlaydi», lekin uni <b>o‘zgartirib bo‘lmaydi</b>. Muammo dasturchilarda emas, dasturiy tuzilmada: mas’uliyat taqsimlanmagan, qismlar bir-biriga chalkash bog‘langan. Bugun bunday «katta loy shar» (big ball of mud) qanday paydo bo‘lishini va uni loyiha bosqichida qanday oldini olishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring. Bu atamalar arxitektura hujjatining «alifbosi».</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Dasturiy arxitektura (software architecture)","d":"Tizimning asosiy dasturiy qismlari, ularning tashqi xususiyatlari, o‘zaro munosabatlari va bu tuzilmani belgilovchi muhim (o‘zgartirish qimmat bo‘lgan) qarorlar majmui."},
+   {"t":"Komponent (component)","d":"Aniq interfeys orqali xizmat ko‘rsatadigan, mustaqil almashtirilishi va joylashtirilishi mumkin bo‘lgan dasturiy qism: to‘lov moduli, bildirishnoma xizmati."},
+   {"t":"Modul (module)","d":"Kodning mantiqan birlashgan, nomlangan qismi (paket, kutubxona, papka). Modul — ishlab chiqish birligi, komponent — ko‘pincha joylashtirish birligi."},
+   {"t":"Interfeys (interface, API)","d":"Komponent tashqi dunyoga beradigan «shartnoma»: qaysi amallar mavjud, qanday parametrlar va natijalar. Ichki tuzilish interfeys ortida yashiriladi."},
+   {"t":"Bog‘liqlik (coupling)","d":"Ikki modulning bir-biriga qanchalik tayanishi. Past bog‘liqlik — bir modul o‘zgarsa, boshqasi deyarli o‘zgarmaydi."},
+   {"t":"Ichki birlik (cohesion)","d":"Modul ichidagi elementlarning bitta maqsadga qanchalik xizmat qilishi. Yuqori ichki birlik — modul «bitta ishni yaxshi bajaradi»."},
+   {"t":"Qatlamli arxitektura (layered)","d":"Tizimni gorizontal qatlamlarga bo‘lish: taqdimot → biznes mantiq → ma’lumotlarga kirish → MB. Har qatlam faqat o‘zidan pastdagisiga murojaat qiladi."},
+   {"t":"MVC (Model–View–Controller)","d":"Interfeysli dasturni uch qismga ajratuvchi andoza: Model — ma’lumot va qoidalar, View — ko‘rinish, Controller — foydalanuvchi so‘rovini qabul qilib, Model va View’ni boshqaradi."},
+   {"t":"Mikroxizmatlar (microservices)","d":"Tizimni o‘z ma’lumotlar bazasiga ega, mustaqil joylashtiriladigan, tarmoq orqali muloqot qiladigan kichik xizmatlarga bo‘lish uslubi."},
+   {"t":"Monolit (monolith)","d":"Barcha funksiyalari bitta dastur sifatida yig‘ilib, bitta birlik sifatida joylashtiriladigan tizim. Ichida yaxshi modullarga bo‘lingani «modulli monolit» deyiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dasturiy tarkib" data-sub="11.1-mavzu">
+  <h2>Axborot tizimining dasturiy tarkibi</h2>
+  <p class="lead-p">Oldingi darslarda tizim <b>nima</b> qilishini (talablar, Use Case) va qanday <b>ma’lumot</b> saqlashini (ER-model, jadvallar) loyihaladik. Endi dasturchilar jamoasi uchun eng muhim savolga javob beramiz: kod qanday qismlarga bo‘linadi, har bir qism nimaga javob beradi va qaysi serverda ishlaydi?</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimining dasturiy tarkibi</strong> — tizim funksiyalarini amalga oshiruvchi dasturiy vositalar majmui: <b>umumiy (tizimli) dasturiy ta’minot</b> (operatsion tizim, MBBT, veb-server, vositachi dasturlar) va <b>maxsus (amaliy) dasturiy ta’minot</b> — aynan shu tashkilot uchun yaratilgan modullar. Loyihalashda asosiy e’tibor maxsus dasturiy ta’minotning tuzilishiga — qanday komponentlardan iboratligi va ularning aloqalariga qaratiladi.</p></div>
+
+  <h3>Ikki qavat: umumiy va maxsus dasturiy ta’minot</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Umumiy (tizimli) DT — tanlanadi</h4><ul>
+      <li>Operatsion tizim: Linux (Ubuntu, Rocky), Windows Server</li>
+      <li>MBBT: PostgreSQL, MySQL, Oracle, MS SQL Server</li>
+      <li>Veb-server va proksi: Nginx, Apache</li>
+      <li>Ilova muhiti: JVM, .NET, Node.js, Python</li>
+      <li>Vositachi (middleware): RabbitMQ, Kafka, Redis</li>
+      <li>Konteyner va orkestratsiya: Docker, Kubernetes</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Maxsus (amaliy) DT — loyihalanadi</h4><ul>
+      <li>Foydalanuvchi interfeyslari: veb-kabinet, mobil ilova, admin panel</li>
+      <li>Biznes mantiq modullari: talabalar, o‘quv reja, baholash</li>
+      <li>Ma’lumotlarga kirish qatlami (repository, ORM xaritalari)</li>
+      <li>Integratsiya adapterlari: to‘lov, SMS, davlat xizmatlari</li>
+      <li>Fon vazifalari: hisobot yaratish, eslatma yuborish</li>
+      <li>Kesib o‘tuvchi xizmatlar: autentifikatsiya, jurnal (log), audit</li></ul></div>
+  </div>
+
+  <h3>Maxsus dasturiy ta’minotning tipik qismlari</h3>
+  <p>Deyarli har qanday biznes axborot tizimi — u HEMIS’ga o‘xshash universitet tizimi bo‘ladimi, klinika navbati yoki avtobus chiptasi — bir xil «anatomiyaga» ega. Quyidagi chizma UniTizim misolida shu qismlarni ko‘rsatadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 360" role="img" aria-label="UniTizim dasturiy tarkibi">
+      <defs>
+        <pattern id="m11-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m11-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="360" fill="#0B1B33"/><rect width="720" height="360" fill="url(#m11-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <text x="16" y="26" fill="#7DD3FC" font-weight="600">TAQDIMOT</text>
+        <rect x="120" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="195" y="32" fill="#EAF4FF" text-anchor="middle">Talaba kabineti (veb)</text>
+        <rect x="290" y="10" width="140" height="34" fill="none" stroke="#EAF4FF"/><text x="360" y="32" fill="#EAF4FF" text-anchor="middle">Mobil ilova</text>
+        <rect x="450" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="525" y="32" fill="#EAF4FF" text-anchor="middle">Dekanat paneli</text>
+        <path d="M195 46V72M360 46V72M525 46V72" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
+        <text x="16" y="96" fill="#7DD3FC" font-weight="600">API</text>
+        <rect x="120" y="76" width="480" height="30" fill="none" stroke="#7DD3FC" stroke-dasharray="5 3"/><text x="360" y="96" fill="#7DD3FC" text-anchor="middle">API shlyuzi: marshrutlash, token tekshirish, limit</text>
+        <path d="M360 108V128" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
+        <text x="16" y="160" fill="#7DD3FC" font-weight="600">BIZNES</text>
+        <text x="16" y="176" fill="#7DD3FC" font-weight="600">MANTIQ</text>
+        <rect x="120" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="175" y="156" fill="#FDE68A" text-anchor="middle">Talabalar</text><text x="175" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">kontingent</text>
+        <rect x="243" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="298" y="156" fill="#FDE68A" text-anchor="middle">O‘quv reja</text><text x="298" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">fanlar, soatlar</text>
+        <rect x="366" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="421" y="156" fill="#FDE68A" text-anchor="middle">Baholash</text><text x="421" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">JN, ON, YaN</text>
+        <rect x="489" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="544" y="156" fill="#FDE68A" text-anchor="middle">Kontrakt</text><text x="544" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">to‘lovlar</text>
+        <rect x="615" y="132" width="95" height="150" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/><text x="662" y="152" fill="#AFC6E2" text-anchor="middle" font-size="11">KESIB</text><text x="662" y="166" fill="#AFC6E2" text-anchor="middle" font-size="11">O‘TUVCHI</text>
+        <text x="662" y="190" fill="#EAF4FF" text-anchor="middle" font-size="10">auth / RBAC</text><text x="662" y="208" fill="#EAF4FF" text-anchor="middle" font-size="10">audit jurnal</text><text x="662" y="226" fill="#EAF4FF" text-anchor="middle" font-size="10">log, metrika</text><text x="662" y="244" fill="#EAF4FF" text-anchor="middle" font-size="10">konfiguratsiya</text><text x="662" y="262" fill="#EAF4FF" text-anchor="middle" font-size="10">kesh</text>
+        <path d="M360 190V212" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
+        <text x="16" y="236" fill="#7DD3FC" font-weight="600">MA’LUMOTGA</text><text x="16" y="252" fill="#7DD3FC" font-weight="600">KIRISH</text>
+        <rect x="120" y="216" width="356" height="40" fill="none" stroke="#EAF4FF"/><text x="298" y="241" fill="#EAF4FF" text-anchor="middle">Repository / ORM: SQL so‘rovlar shu yerda</text>
+        <rect x="489" y="216" width="110" height="40" fill="none" stroke="#EAF4FF"/><text x="544" y="234" fill="#EAF4FF" text-anchor="middle" font-size="11">Integratsiya</text><text x="544" y="249" fill="#EAF4FF" text-anchor="middle" font-size="11">adapterlari</text>
+        <path d="M298 258V284M544 258V284" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
+        <text x="16" y="312" fill="#7DD3FC" font-weight="600">SAQLASH /</text><text x="16" y="328" fill="#7DD3FC" font-weight="600">TASHQI</text>
+        <rect x="200" y="288" width="196" height="40" rx="18" fill="none" stroke="#FDE68A"/><text x="298" y="313" fill="#FDE68A" text-anchor="middle">PostgreSQL</text>
+        <rect x="440" y="288" width="210" height="40" fill="none" stroke="#AFC6E2"/><text x="545" y="306" fill="#AFC6E2" text-anchor="middle" font-size="11">Payme / Click, SMS-shlyuz,</text><text x="545" y="321" fill="#AFC6E2" text-anchor="middle" font-size="11">davlat xizmatlari API</text>
+        <text x="16" y="350" fill="#AFC6E2" font-size="10">Fon vazifalari (worker): hisobotlar, eslatmalar, kechki sinxronlash</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> UniTizim maxsus dasturiy ta’minotining tarkibi: gorizontal qatlamlar, vertikal biznes modullar va kesib o‘tuvchi xizmatlar</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Dasturiy qismlar va ularning mas’uliyati</div>
+  <table><thead><tr><th>Qism</th><th>Mas’uliyati</th><th>Nimani <b>bilmasligi</b> kerak</th><th>Misol (Shifo klinikasi)</th></tr></thead><tbody>
+    <tr><td>Taqdimot (UI)</td><td>Ma’lumotni ko‘rsatish, kiritishni qabul qilish, formalarni tekshirish</td><td>SQL, biznes qoidalar tafsiloti</td><td>«Shifokorga yozilish» ekrani</td></tr>
+    <tr><td>API / kontrollerlar</td><td>So‘rovni qabul qilish, autentifikatsiya, javobni formatlash</td><td>Ekran tuzilishi, jadval nomlari</td><td><code>POST /appointments</code></td></tr>
+    <tr><td>Biznes mantiq (domen)</td><td>Qoidalar va jarayonlar: «bitta vaqtga bitta bemor», «2 soat oldin bekor qilish»</td><td>Qaysi MBBT ishlatilishi, HTTP</td><td><code>NavbatXizmati.yozish()</code></td></tr>
+    <tr><td>Ma’lumotlarga kirish</td><td>Ob’ektlarni saqlash va o‘qish, tranzaksiyalar</td><td>Biznes qoidalar, UI</td><td><code>NavbatRepository</code></td></tr>
+    <tr><td>Integratsiya adapterlari</td><td>Tashqi tizim protokolini ichki tilga «tarjima» qilish</td><td>Boshqa modullarning ichki tuzilishi</td><td>SMS-provayder adapteri</td></tr>
+    <tr><td>Fon vazifalari</td><td>Vaqt yoki hodisa bo‘yicha ishlovchi jarayonlar</td><td>Foydalanuvchi sessiyasi</td><td>Qabuldan 1 kun oldin eslatma</td></tr>
+    <tr><td>Kesib o‘tuvchi xizmatlar</td><td>Xavfsizlik, jurnal, monitoring, konfiguratsiya</td><td>Aniq biznes jarayon</td><td>Har bir kirishni audit jurnalga yozish</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m11-qism">
+    <style>
+      #m11-qism .m11-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--surface)}
+      #m11-qism .m11-row .tx{flex:1;font-size:.92rem}
+      #m11-qism .m11-row .tx small{display:block;color:var(--text-2);margin-top:3px}
+      #m11-qism .m11-bt{display:flex;gap:4px;flex-wrap:wrap}
+      #m11-qism .m11-bt button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:5px 8px;font:600 .74rem var(--f-mono);cursor:pointer}
+      #m11-qism .m11-bt button.on{background:var(--accent);color:var(--bg);border-style:solid;border-color:var(--accent)}
+      #m11-qism .m11-row.ok{border-color:var(--ok)} #m11-qism .m11-row.no{border-color:var(--bad)}
+      #m11-qism .m11-res{margin-top:10px;font-size:.93rem}
+      @media(max-width:720px){#m11-qism .m11-row{flex-direction:column;align-items:flex-start}}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Saralovchi: bu kod qaysi qismda yashashi kerak?</h4>
+    <p style="margin-top:0;font-size:.9rem">Yo‘lChipta (avtobus chiptasi) tizimidagi kod parchalari tavsifi berilgan. Har birini to‘g‘ri qismga joylang: <b>UI</b> (taqdimot), <b>API</b>, <b>Domen</b> (biznes mantiq), <b>Ma’lumot</b> (ma’lumotlarga kirish), <b>Integr.</b> (integratsiya adapteri), <b>Kesib o‘t.</b> (kesib o‘tuvchi xizmat).</p>
+    <div class="m11-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m11-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m11-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m11-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-qism'); if(!w) return;
+    var L=['UI','API','Domen','Ma’lumot','Integr.','Kesib o‘t.'];
+    var S=[
+      ['O‘rindiqlar sxemasini avtobus shaklida chizib, band o‘rinlarni kulrang qilish',0,'Faqat ko‘rinish — taqdimot qatlami.'],
+      ['«Reys jo‘nashiga 30 daqiqadan kam qolgan bo‘lsa, chiptani qaytarib bo‘lmaydi» qoidasi',2,'Bu biznes qoida — domen qatlami. U UI ham, SQL ham emas.'],
+      ['<code>SELECT … FROM seats WHERE trip_id = ? FOR UPDATE</code> so‘rovini bajarish',3,'SQL va qulflash — ma’lumotlarga kirish qatlami.'],
+      ['Click to‘lov tizimining javob kodlarini ichki «To‘landi / Rad etildi» holatlariga o‘girish',4,'Tashqi protokolni ichki tilga tarjima — integratsiya adapteri.'],
+      ['<code>GET /trips?from=Andijon&amp;to=Toshkent</code> so‘rovini qabul qilib, JSON javob qaytarish',1,'HTTP so‘rovni qabul qilish va formatlash — API/kontroller.'],
+      ['Har bir chipta sotilishi va qaytarilishini o‘zgarmas audit jurnalga yozish',5,'Audit barcha modullar uchun umumiy — kesib o‘tuvchi xizmat.'],
+      ['Chipta narxini masofa, avtobus klassi va bayram koeffitsienti bo‘yicha hisoblash',2,'Narx qoidasi — domen. Uni UI’da hisoblash hook’dagi muammoni keltirib chiqaradi.'],
+      ['Telefon raqami formatini (+998 XX XXX-XX-XX) kiritish vaqtida darhol ko‘rsatish',0,'Tezkor tekshiruv UI’da bo‘ladi (lekin serverda ham takrorlanadi!).'],
+      ['JWT tokenni tekshirib, foydalanuvchi rolini aniqlash',5,'Autentifikatsiya — kesib o‘tuvchi xizmat (ko‘pincha API shlyuzida ishlaydi).'],
+      ['Avtovokzallar ma’lumotnomasini tashqi xizmatdan har kecha yuklab olish',4,'Tashqi tizim bilan almashinuv — integratsiya (fon vazifasi sifatida ishga tushadi).']
+    ];
+    var list=w.querySelector('.m11-list'), ch={};
+    function build(){
+      list.innerHTML=''; ch={}; w.querySelector('.m11-res').textContent='';
+      S.forEach(function(s,i){
+        var d=document.createElement('div'); d.className='m11-row';
+        var bt=L.map(function(l,j){return '<button type="button" data-v="'+j+'">'+l+'</button>';}).join('');
+        d.innerHTML='<div class="tx">'+(i+1)+'. '+s[0]+'</div><div class="m11-bt">'+bt+'</div>';
+        d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+          d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+          ch[i]=+b.getAttribute('data-v'); d.classList.remove('ok','no'); var sm=d.querySelector('small'); if(sm) sm.remove(); }); });
+        list.appendChild(d);
+      });
+    }
+    w.querySelector('.m11-chk').addEventListener('click',function(){
+      var ok=0,n=0,rows=list.querySelectorAll('.m11-row');
+      S.forEach(function(s,i){ var d=rows[i]; if(ch[i]===undefined) return; n++; var g=ch[i]===s[1]; if(g) ok++;
+        d.classList.toggle('ok',g); d.classList.toggle('no',!g); var sm=d.querySelector('small'); if(sm) sm.remove();
+        var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+L[s[1]]+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
+      var r=w.querySelector('.m11-res');
+      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' ta band belgilanmagan.'; return; }
+      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'A’lo! Mas’uliyatlarni aniq ajratyapsiz — bu yaxshi arxitekturaning birinchi sharti.':(ok>=6?'Yaxshi. Eng ko‘p chalkashlik «domen» va «UI» orasida bo‘ladi: qoida qayerda bo‘lsa, o‘sha yerda bir marta yozilishi kerak.':'Jadvaldagi «nimani bilmasligi kerak» ustunini qayta o‘qing va urinib ko‘ring.'));
+    });
+    w.querySelector('.m11-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <h3>Arxitekturani bir necha nuqtai nazardan ko‘rish: «4+1» modeli</h3>
+  <p>Bitta diagramma hamma savolga javob bera olmaydi: dasturchi kod tuzilishini, administrator serverlarni, tahlilchi esa ssenariylarni ko‘rmoqchi. Ph. Kruchten taklif etgan <b>«4+1» ko‘rinishlar modeli</b> (1995) arxitekturani beshta o‘zaro bog‘liq nuqtai nazardan tavsiflaydi. ISO/IEC/IEEE 42010 standarti ham arxitekturani manfaatdor tomonlarning tashvishlariga mos <b>ko‘rinishlar</b> (views) orqali hujjatlashtirishni talab qiladi.</p>
+  <div class="table-wrap"><div class="cap">11.2-jadval. «4+1» ko‘rinishlar va UML diagrammalari</div>
+  <table><thead><tr><th>Ko‘rinish</th><th>Savol</th><th>Kim uchun</th><th>UML vositasi</th></tr></thead><tbody>
+    <tr><td><b>Mantiqiy</b> (logical)</td><td>Tizim qanday tushunchalar va funksiyalardan iborat?</td><td>Tahlilchi, dasturchi</td><td>Class, Object diagrammalari</td></tr>
+    <tr><td><b>Ishlab chiqish</b> (development)</td><td>Kod qanday modul, paket va kutubxonalarga bo‘lingan?</td><td>Dasturchi, jamoa rahbari</td><td>Component, Package diagrammalari</td></tr>
+    <tr><td><b>Jarayon</b> (process)</td><td>Qaysi qismlar parallel ishlaydi, qanday sinxronlanadi?</td><td>Integrator, unumdorlik muhandisi</td><td>Activity, Sequence diagrammalari</td></tr>
+    <tr><td><b>Fizik</b> (physical)</td><td>Qaysi komponent qaysi serverda, qanday tarmoqda?</td><td>DevOps, administrator</td><td>Deployment diagrammasi</td></tr>
+    <tr><td><b>+1 Ssenariylar</b></td><td>Ko‘rinishlar birga qanday ishlaydi?</td><td>Hammasi</td><td>Use Case + Sequence</td></tr>
+  </tbody></table></div>
+
+  <h3>UML komponent va joylashtirish diagrammalari</h3>
+  <p>Dasturiy tarkibni chizishning standart vositasi — <b>komponent diagrammasi</b>. Unda komponent to‘rtburchak (stereotip <code>«component»</code>) bilan, u <b>taqdim etadigan interfeys</b> «aylana» (lollipop), <b>talab qiladigan interfeys</b> esa «yarim aylana» (socket) bilan ko‘rsatiladi. Qaysi komponent qaysi tugunda (node) ishlashi <b>joylashtirish (deployment) diagrammasida</b> ko‘rsatiladi. Quyida ikkalasining PlantUML’dagi matnli yozuvi:</p>
+  <div class="grid c2">
+    <pre class="code"><span class="code-cap">Komponent diagrammasi (PlantUML)</span>@startuml
+package "Shifo" {
+  [Navbat xizmati] as NX
+  [Bildirishnoma] as BN
+  [Bemorlar] as BM
+}
+interface "INavbat" as I1
+interface "ISms" as I2
+NX - I1
+NX ..> BM : foydalanadi
+NX ..> I2
+BN - I2
+[Mobil ilova] ..> I1
+@enduml</pre>
+    <pre class="code"><span class="code-cap">Joylashtirish diagrammasi (PlantUML)</span>@startuml
+node "Foydalanuvchi telefoni" {
+  artifact "shifo.apk"
+}
+node "Ilova serveri (Ubuntu)" {
+  [Navbat xizmati]
+  [Bildirishnoma]
+}
+database "MB serveri" {
+  [PostgreSQL]
+}
+"shifo.apk" --> [Navbat xizmati] : HTTPS/JSON
+[Navbat xizmati] --> [PostgreSQL] : TCP 5432
+@enduml</pre>
+  </div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Komponent diagrammasida <b>interfeyslarga</b> e’tibor bering: «Mobil ilova» navbat xizmatining ichki klasslariga emas, <code>INavbat</code> interfeysiga bog‘langan. Interfeys o‘zgarmasa, xizmat ichini istalgancha qayta yozish mumkin — mobil ilova buni sezmaydi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.1-mavzu"><script type="application/json">
+  [{"s":"PostgreSQL va Nginx — axborot tizimining maxsus (amaliy) dasturiy ta’minotiga kiradi.","a":false,"e":"Ular umumiy (tizimli) DT: tayyor holda tanlanadi va sozlanadi. Maxsus DT — aynan shu tashkilot uchun yoziladigan modullar."},
+   {"s":"Biznes qoidalar (masalan, chipta qaytarish shartlari) domen qatlamida bir marta yozilishi kerak.","a":true,"e":"Qoida bir necha joyda nusxalansa, ular vaqt o‘tib bir-biridan farqlanib qoladi (hook’dagi chegirma muammosi)."},
+   {"s":"Komponent diagrammasida «lollipop» belgisi komponent talab qiladigan interfeysni bildiradi.","a":false,"e":"Lollipop (to‘liq aylana) — taqdim etiladigan (provided) interfeys; yarim aylana (socket) — talab qilinadigan (required)."},
+   {"s":"«4+1» modelidagi fizik ko‘rinish UML joylashtirish (deployment) diagrammasi bilan tasvirlanadi.","a":true,"e":"Fizik ko‘rinish: tugunlar, serverlar, tarmoq ulanishlari va ularga joylashgan artefaktlar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qismlar aloqasi" data-sub="11.2-mavzu">
+  <h2>Dasturiy qismlar o‘rtasidagi bog‘lanishlar</h2>
+  <p class="lead-p">Qismlarga bo‘lish — ishning yarmi. Qolgan yarmi — ular qanday bog‘lanishi. Ikki modul orasidagi har bir strelka — bu <b>bog‘liqlik</b>: A modul B ni o‘zgartirsangiz, A ham o‘zgarishi mumkin. Yaxshi loyihada strelkalar kam, yo‘nalishi aniq va sikl hosil qilmaydi.</p>
+
+  <h3>Bog‘lanish turlari</h3>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Dasturiy qismlar qanday bog‘lanadi</div>
+  <table><thead><tr><th>Tur</th><th>Mazmuni</th><th>Misol</th><th>Bog‘liqlik kuchi</th></tr></thead><tbody>
+    <tr><td>To‘g‘ridan-to‘g‘ri chaqiruv</td><td>Bir modul boshqasining funksiyasini/metodini chaqiradi (bitta jarayon ichida)</td><td><code>tolov.yech(summa)</code></td><td>O‘rta: imzo o‘zgarsa, chaqiruvchi ham o‘zgaradi</td></tr>
+    <tr><td>Tarmoq orqali sinxron so‘rov</td><td>REST, gRPC, SOAP — javob kutiladi</td><td><code>POST /payments</code></td><td>O‘rta + vaqt bo‘yicha bog‘liqlik (B ishlamasa, A ham kutadi)</td></tr>
+    <tr><td>Asinxron xabar / hodisa</td><td>Xabar navbatga yoziladi, qabul qiluvchi o‘zi oladi</td><td>«BuyurtmaYaratildi» hodisasi</td><td>Past: jo‘natuvchi qabul qiluvchini bilmaydi</td></tr>
+    <tr><td>Umumiy ma’lumotlar bazasi</td><td>Ikki modul bitta jadvalni o‘qiydi/yozadi</td><td>Hisobot moduli <code>orders</code> jadvaliga to‘g‘ridan-to‘g‘ri kiradi</td><td>Yuqori va yashirin: jadval sxemasi o‘zgarsa, kutilmagan joy buziladi</td></tr>
+    <tr><td>Fayl almashinuvi</td><td>Bir tizim faylni yozadi, boshqasi o‘qiydi</td><td>Kechki CSV eksport bankka</td><td>Format bo‘yicha bog‘liqlik</td></tr>
+    <tr><td>Meros (inheritance)</td><td>Klass boshqa klassdan meros oladi</td><td><code>class VIPMijoz(Mijoz)</code></td><td>Yuqori: ota klass ichki tuzilishi ta’sir qiladi</td></tr>
+  </tbody></table></div>
+  <p>Ma’lumot almashinuvining protokollari va usullari (REST, xabar navbatlari, ETL) keyingi — 12-ma’ruzada batafsil o‘rganiladi. Bu darsda bizni <b>bog‘liqlikning sifati</b> qiziqtiradi.</p>
+
+  <h3>Bog‘liqlik (coupling) va ichki birlik (cohesion)</h3>
+  <p>1970-yillarda L. Constantine va E. Yourdon strukturaviy loyihalash bo‘yicha ishlarida modul sifatining ikki asosiy o‘lchovini taklif etgan. Ular bugun ham har qanday arxitektura muhokamasining asosi: <b>bog‘liqlik past, ichki birlik yuqori</b> bo‘lishi kerak.</p>
+  <div class="grid c2">
+    <div class="table-wrap"><div class="cap">11.4-jadval. Bog‘liqlik darajalari (yomondan yaxshiga)</div>
+    <table><thead><tr><th>Daraja</th><th>Belgisi</th></tr></thead><tbody>
+      <tr><td><b>Ichki (content)</b></td><td>Modul boshqasining ichki ma’lumotini to‘g‘ridan-to‘g‘ri o‘zgartiradi</td></tr>
+      <tr><td><b>Umumiy (common)</b></td><td>Global o‘zgaruvchilar yoki umumiy jadvallar orqali</td></tr>
+      <tr><td><b>Tashqi (external)</b></td><td>Tashqi format/protokolga birgalikda bog‘langan</td></tr>
+      <tr><td><b>Boshqaruv (control)</b></td><td>Bayroq uzatib, boshqa modul ichki oqimini boshqaradi (<code>chiqar(tur=3)</code>)</td></tr>
+      <tr><td><b>Shtamp (stamp)</b></td><td>Butun yozuv uzatiladi, lekin bir maydoni ishlatiladi</td></tr>
+      <tr><td><b>Ma’lumot (data)</b></td><td>Faqat kerakli oddiy parametrlar uzatiladi — eng yaxshi</td></tr>
+    </tbody></table></div>
+    <div class="table-wrap"><div class="cap">11.5-jadval. Ichki birlik darajalari (yomondan yaxshiga)</div>
+    <table><thead><tr><th>Daraja</th><th>Belgisi</th></tr></thead><tbody>
+      <tr><td><b>Tasodifiy (coincidental)</b></td><td>«Utils» — hech narsa bilan bog‘liq bo‘lmagan funksiyalar uyumi</td></tr>
+      <tr><td><b>Mantiqiy (logical)</b></td><td>O‘xshash turdagi ishlar: barcha «chop etish»lar bitta modulda</td></tr>
+      <tr><td><b>Vaqtinchalik (temporal)</b></td><td>Bir vaqtda bajariladigan ishlar: «tizim ishga tushganda»</td></tr>
+      <tr><td><b>Protsedural / kommunikativ</b></td><td>Bir ketma-ketlik yoki bir ma’lumot ustida ishlaydi</td></tr>
+      <tr><td><b>Ketma-ket (sequential)</b></td><td>Bir qadam natijasi keyingisiga kirish bo‘ladi</td></tr>
+      <tr><td><b>Funksional (functional)</b></td><td>Barcha elementlar bitta aniq vazifaga xizmat qiladi — eng yaxshi</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="w-match" data-title="Holat va bog‘liqlik/ichki birlik turini juftlang"><script type="application/json">
+  [["Hisobot moduli buyurtmalar jadvalini to‘g‘ridan-to‘g‘ri o‘qiydi va unga ustun qo‘shadi","Umumiy (common) bog‘liqlik — umumiy MB orqali"],["<code>hisobla(talaba)</code> funksiyasiga butun talaba ob’ekti beriladi, lekin faqat GPA ishlatiladi","Shtamp (stamp) bog‘liqlik"],["<code>chiqar(rejim=2)</code> — rejimga qarab funksiya ichida butunlay boshqa ish bajariladi","Boshqaruv (control) bog‘liqlik"],["<code>helpers.py</code> faylida sana formati, SMS yuborish va PDF yaratish funksiyalari","Tasodifiy (coincidental) ichki birlik"],["<code>KontraktHisobi</code> moduli faqat kontrakt summasi, chegirma va qarzdorlikni hisoblaydi","Funksional (functional) ichki birlik"],["<code>narx(masofa, klass)</code> — faqat ikki son uzatiladi","Ma’lumot (data) bog‘liqlik — eng yaxshi"]]
+  </script></div>
+
+  <h3>Bog‘liqlik metrikalari: Ca, Ce va beqarorlik</h3>
+  <p>Bog‘liqlikni his-tuyg‘u bilan emas, raqam bilan baholash mumkin. R. Martin (Robert C. Martin) paket darajasidagi quyidagi metrikalarni taklif etgan:</p>
+  <ul>
+    <li><b>Ca</b> (afferent coupling, kiruvchi) — <b>shu modulga</b> nechta modul bog‘liq. Ca katta bo‘lsa, modul «mas’uliyatli»: uni o‘zgartirish ko‘p joyga ta’sir qiladi.</li>
+    <li><b>Ce</b> (efferent coupling, chiquvchi) — shu modul <b>nechta modulga</b> bog‘liq. Ce katta bo‘lsa, modul «qaram»: boshqalar o‘zgarsa, u ham o‘zgaradi.</li>
+    <li><b>Beqarorlik</b> (instability): <code>I = Ce / (Ca + Ce)</code>, 0 ≤ I ≤ 1. I ≈ 0 — <b>barqaror</b> modul (ko‘pchilik unga tayangan, o‘zi hech kimga tayanmaydi), I ≈ 1 — <b>beqaror</b> modul (o‘zgarishi oson va xavfsiz).</li>
+  </ul>
+  <div class="callout def"><span class="ct">Tamoyil</span><p><strong>Barqaror bog‘liqliklar tamoyili (SDP):</strong> bog‘liqlik barqarorlik yo‘nalishida bo‘lishi kerak — beqaror modul barqarorga tayanadi, aksincha emas. <strong>Aylanmas bog‘liqliklar tamoyili (ADP):</strong> modullar bog‘liqlik grafida <b>sikl bo‘lmasligi</b> kerak. Sikl bo‘lsa, sikldagi barcha modullar amalda bitta katta modulga aylanadi: ularni alohida test qilib, alohida reliz qilib bo‘lmaydi.</p></div>
+  <p>Quyidagi kod Bozor marketpleysi modullari uchun metrikalarni hisoblaydi va siklni qidiradi. Lug‘atdagi bog‘liqliklarni o‘zgartirib ko‘ring: masalan, <code>"Bildirishnoma": ["Buyurtma"]</code> qo‘shing va nima o‘zgarishini kuzating.</p>
+  <div class="w-py" data-title="Bog‘liqlik metrikalari kalkulyatori" data-desc="Lug‘at: «modul: [u bog‘liq bo‘lgan modullar]». Ishga tushiring, keyin bog‘liqliklarni o‘zgartirib qayta ishga tushiring.">
+  <script type="text/plain" class="kod">
+bog = {
+    "Katalog":       [],
+    "Foydalanuvchi": [],
+    "Savat":         ["Katalog", "Foydalanuvchi"],
+    "Buyurtma":      ["Savat", "Tolov", "Foydalanuvchi"],
+    "Tolov":         ["Bildirishnoma"],
+    "Bildirishnoma": ["Foydalanuvchi"],
+}
+
+print(f"{'Modul':<14}{'Ca':>4}{'Ce':>4}{'I':>7}")
+for m in bog:
+    ce = len(bog[m])
+    ca = sum(1 for x in bog if m in bog[x])
+    i = ce / (ca + ce) if ca + ce else 0
+    print(f"{m:<14}{ca:>4}{ce:>4}{i:>7.2f}")
+
+# Siklni chuqurlik bo'yicha qidirish (DFS)
+holat = {}
+def dfs(m, yol):
+    holat[m] = 1
+    for n in bog.get(m, []):
+        if holat.get(n) == 1:
+            p = yol + [m]
+            return p[p.index(n):] + [n]
+        if not holat.get(n):
+            r = dfs(n, yol + [m])
+            if r:
+                return r
+    holat[m] = 2
+    return None
+
+sikl = None
+for m in bog:
+    if not holat.get(m):
+        sikl = dfs(m, [])
+        if sikl:
+            break
+print()
+print("Sikl:", " -> ".join(sikl) if sikl else "yo'q, graf aylanmas (ADP bajarilgan)")
+  </script></div>
+
+  <h3>Konstruktor: Bozor modullari bog‘liqlik grafini tuzating</h3>
+  <p>Quyida Bozor marketpleysining yetti moduli va ular orasidagi bog‘liqliklar berilgan. Hozirgi holatda tuzilma «kasal»: grafda sikllar bor (qizil strelkalar) va yadro modul <b>Foydalanuvchi</b> boshqa modulga tayanib qolgan. Ro‘yxatdagi bog‘liqlikni bosib, uning holatini almashtiring: <b>A → B</b>, <b>B → A</b> yoki <b>o‘chirilgan</b>. Maqsad: barcha <b>majburiy</b> bog‘liqliklar saqlansin, sikl qolmasin, Foydalanuvchi modulining Ce = 0 bo‘lsin.</p>
+  <div class="card" id="m11-graf">
+    <style>
+      #m11-graf .m11-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+      #m11-graf svg{width:100%;height:auto;background:#0B1B33;border-radius:8px;border:1px solid var(--line)}
+      #m11-graf .m11-ed{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto}
+      #m11-graf .m11-ed button{display:flex;justify-content:space-between;gap:6px;text-align:left;border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 8px;font:500 .78rem var(--f-mono);cursor:pointer}
+      #m11-graf .m11-ed button.off{opacity:.5;border-style:dashed}
+      #m11-graf .m11-ed button.cyc{border-color:var(--bad);color:var(--bad)}
+      #m11-graf .m11-ed button i{font-style:normal;color:var(--accent-2)}
+      #m11-graf table{font:500 .78rem var(--f-mono);width:100%}
+      #m11-graf td,#m11-graf th{padding:3px 6px;text-align:center}
+      #m11-graf td:first-child,#m11-graf th:first-child{text-align:left}
+      #m11-graf .m11-out{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+      @media(max-width:760px){#m11-graf .m11-wrap{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-tarmoq: Bog‘liqlik grafi analizatori</h4>
+    <div class="m11-wrap">
+      <div>
+        <svg viewBox="0 0 640 330" class="m11-svg" role="img" aria-label="Modullar bog‘liqlik grafi">
+          <defs>
+            <marker id="m11-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+            <marker id="m11-amr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F87171"/></marker>
+          </defs>
+          <g class="m11-e"></g><g class="m11-n"></g>
+        </svg>
+        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Modul</th><th>Ca</th><th>Ce</th><th>I</th></tr></thead><tbody class="m11-tb"></tbody></table></div>
+      </div>
+      <div>
+        <div style="font-size:.82rem;color:var(--text-2);margin-bottom:6px">* — majburiy bog‘liqlik (o‘chirib bo‘lmaydi, faqat yo‘nalishini almashtirish mumkin)</div>
+        <div class="m11-ed"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m11-gchk" type="button">:ik-tekshir: Tuzilmani tekshirish</button><button class="btn sm m11-grs" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="m11-out">Bog‘liqlikni bosing — graf va metrikalar darhol yangilanadi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-graf'); if(!w) return;
+    var N={F:['Foydalanuvchi',320,295],K:['Katalog',95,205],S:['Savat',95,70],B:['Buyurtma',320,45],T:['To‘lov',545,70],Nb:['Bildirishnoma',545,205],Y:['Yetkazish',320,170]};
+    // [a, b, majburiy, boshlang'ich holat, to'g'ri yo'nalish (1: a->b, 2: b->a, 0: farqi yo'q), izoh]
+    var P=[
+      ['S','K',1,1,1,'Savat mahsulot narxini Katalogdan oladi; Katalog savat haqida bilmasligi kerak.'],
+      ['B','S',1,1,1,'Buyurtma savat tarkibidan yaratiladi.'],
+      ['B','T',1,1,1,'Buyurtma to‘lovni boshlaydi.'],
+      ['T','Nb',1,1,1,'To‘lov natijasi haqida xabar yuboriladi.'],
+      ['Nb','B',0,1,0,'Bildirishnoma buyurtma holatini o‘zi so‘rab olmasligi kerak — kerakli ma’lumot xabar ichida keladi.'],
+      ['B','Y',1,1,1,'Buyurtma yetkazib berishni rejalashtiradi.'],
+      ['Y','Nb',1,1,1,'Kuryer yo‘lga chiqqani haqida xabar.'],
+      ['F','B',1,1,2,'Yadro modul (Foydalanuvchi) buyurtmalarni bilmasligi kerak: Buyurtma → Foydalanuvchi.'],
+      ['S','F',1,1,1,'Savat foydalanuvchiga tegishli.'],
+      ['Nb','F',1,1,1,'Xabar uchun telefon raqami/e-pochta kerak.'],
+      ['K','F',0,0,1,'Katalog sotuvchi profilini ko‘rsatishi mumkin.'],
+      ['Y','F',0,0,1,'Yetkazish manzili foydalanuvchi profilidan olinadi.']
+    ];
+    var st=[];
+    function reset(){ st=P.map(function(p){return p[3];}); draw(); w.querySelector('.m11-out').innerHTML='Bog‘liqlikni bosing — graf va metrikalar darhol yangilanadi.'; }
+    function edges(){ var e=[]; P.forEach(function(p,i){ if(st[i]===1) e.push([p[0],p[1],i]); else if(st[i]===2) e.push([p[1],p[0],i]); }); return e; }
+    function reach(e,from,to){ var seen={},q=[from]; while(q.length){ var x=q.shift(); if(x===to) return true; if(seen[x]) continue; seen[x]=1; e.forEach(function(d){ if(d[0]===x) q.push(d[1]); }); } return false; }
+    function cyc(e){ var c={}; e.forEach(function(d){ if(reach(e,d[1],d[0])) c[d[2]]=1; }); return c; }
+    function draw(){
+      var e=edges(), c=cyc(e), ge=w.querySelector('.m11-e'), gn=w.querySelector('.m11-n'), h='';
+      e.forEach(function(d){ var a=N[d[0]],b=N[d[1]],dx=b[1]-a[1],dy=b[2]-a[2];
+        var k=Math.min(64/Math.max(Math.abs(dx),1e-9),22/Math.max(Math.abs(dy),1e-9),.45), sx=dx*k, sy=dy*k, red=c[d[2]];
+        h+='<line x1="'+(a[1]+sx)+'" y1="'+(a[2]+sy)+'" x2="'+(b[1]-sx)+'" y2="'+(b[2]-sy)+'" stroke="'+(red?'#F87171':'#FDE68A')+'" stroke-width="'+(red?2.4:1.6)+'" marker-end="url(#'+(red?'m11-amr':'m11-am')+')"/>'; });
+      ge.innerHTML=h; h='';
+      Object.keys(N).forEach(function(k){ var n=N[k], core=k==='F';
+        h+='<rect x="'+(n[1]-60)+'" y="'+(n[2]-18)+'" width="120" height="36" rx="4" fill="#0B1B33" stroke="'+(core?'#7DD3FC':'#EAF4FF')+'" stroke-width="'+(core?2:1.2)+'"/><text x="'+n[1]+'" y="'+(n[2]+5)+'" fill="'+(core?'#7DD3FC':'#EAF4FF')+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">'+n[0]+'</text>'; });
+      gn.innerHTML=h;
+      var tb='';
+      Object.keys(N).forEach(function(k){ var ca=0,ce=0; e.forEach(function(d){ if(d[0]===k) ce++; if(d[1]===k) ca++; }); var I=(ca+ce)?ce/(ca+ce):0;
+        tb+='<tr><td>'+N[k][0]+'</td><td>'+ca+'</td><td>'+ce+'</td><td style="color:'+(k==='F'&&ce>0?'var(--bad)':'inherit')+'">'+I.toFixed(2)+'</td></tr>'; });
+      w.querySelector('.m11-tb').innerHTML=tb;
+      var ed=w.querySelector('.m11-ed'); ed.innerHTML='';
+      P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button';
+        var t=st[i]===0?'— o‘chirilgan —':(st[i]===1?N[p[0]][0]+' → '+N[p[1]][0]:N[p[1]][0]+' → '+N[p[0]][0]);
+        b.innerHTML='<span>'+t+'</span><i>'+(p[2]?'*':'')+'</i>'; if(st[i]===0) b.classList.add('off'); if(c[i]) b.classList.add('cyc');
+        b.title=N[p[0]][0]+' – '+N[p[1]][0];
+        b.addEventListener('click',function(){ st[i]=(st[i]+1)%3; if(p[2]&&st[i]===0) st[i]=1; draw(); });
+        ed.appendChild(b); });
+    }
+    w.querySelector('.m11-gchk').addEventListener('click',function(){
+      var e=edges(), c=cyc(e), msg=[], ok=true, nc=Object.keys(c).length, ceF=0;
+      e.forEach(function(d){ if(d[0]==='F') ceF++; });
+      if(nc){ ok=false; msg.push(':ik-xato: Grafda sikl bor ('+nc+' ta qizil strelka). Sikldagi modullarni alohida test va reliz qilib bo‘lmaydi.'); }
+      if(ceF){ ok=false; msg.push(':ik-xato: Foydalanuvchi moduli Ce = '+ceF+'. Yadro modul eng barqaror bo‘lishi kerak (I = 0).'); }
+      P.forEach(function(p,i){ if(p[2]&&p[4]&&st[i]!==p[4]){ ok=false; msg.push(':ik-ogoh: '+N[p[0]][0]+' – '+N[p[1]][0]+': yo‘nalish noto‘g‘ri. '+p[5]); } });
+      if(st[4]!==0&&!c[4]) msg.push(':ik-info: Bildirishnoma – Buyurtma bog‘liqligi sikl hosil qilmasa ham ortiqcha: hodisa (xabar) ichida buyurtma ma’lumoti yuborilsa, bu strelka kerak emas.');
+      if(ok) msg.unshift(':ik-ok: <b>Tuzilma sog‘lom!</b> Sikl yo‘q, yadro barqaror, yo‘nalishlar mantiqiy. Metrikalar jadvaliga qarang: Buyurtma eng beqaror (I = 1) — u eng ko‘p o‘zgaradigan biznes jarayonni ifodalaydi, Foydalanuvchi esa eng barqaror (I = 0).');
+      w.querySelector('.m11-out').innerHTML=msg.join('<br>');
+    });
+    w.querySelector('.m11-grs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+  <div class="pyto"><p>Siklni buzishning ikki klassik usuli bor: (1) strelkani <b>teskari burish</b> — bog‘liqlikni inversiya qilish (Foydalanuvchi Buyurtmaga emas, Buyurtma Foydalanuvchiga tayanadi), (2) bog‘liqlikni <b>hodisa bilan almashtirish</b> — Bildirishnoma Buyurtmani so‘ramaydi, balki «BuyurtmaYetkazildi» xabarini oladi. Ikkinchi usul 12-ma’ruzaning asosiy mavzularidan biri.</p></div>
+</section>
+
+<section class="sec" data-toc="Tuzilma tamoyillari" data-sub="11.3-mavzu">
+  <h2>Dasturiy tuzilmani shakllantirish tamoyillari</h2>
+  <p class="lead-p">Yaxshi dasturiy tuzilma tasodifan paydo bo‘lmaydi. U o‘nlab yillik tajribadan kelib chiqqan bir nechta tamoyillarga tayanadi. Bu tamoyillar framework yoki dasturlash tiliga bog‘liq emas: ular Java’dagi korporativ tizimga ham, Python’dagi kichik Telegram-botga ham birdek tegishli.</p>
+
+  <h3>Asosiy tamoyillar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-kubik:</div><h4>Modullik</h4><p>Tizim mustaqil ishlab chiqiladigan, test qilinadigan va almashtiriladigan qismlarga bo‘linadi. Har modulning bitta aniq maqsadi bor.</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Axborotni yashirish</h4><p>D. Parnas (1972): modul tashqariga faqat interfeysini ochadi, o‘zgarishi mumkin bo‘lgan qarorlarni (ma’lumot formati, algoritm) ichida yashiradi.</p></div>
+    <div class="feature"><div class="ic">:ik-olcham:</div><h4>Abstraksiya</h4><p>Murakkablik darajalarga ajratiladi: yuqori daraja «nima» qilinishini, quyi daraja «qanday»ni biladi. <code>tolov.yech()</code> chaqiruvchisi Payme protokolini bilmaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-aralash:</div><h4>Mas’uliyatlarni ajratish (SoC)</h4><p>E. Dijkstra (1974) ilgari surgan g‘oya: har bir qism bitta tashvish bilan shug‘ullanadi — ko‘rinish, qoidalar, saqlash alohida.</p></div>
+    <div class="feature"><div class="ic">:ik-havola:</div><h4>Past bog‘liqlik, yuqori ichki birlik</h4><p>Modullar orasida strelka kam, modul ichida esa hamma narsa bir maqsadga xizmat qiladi.</p></div>
+    <div class="feature"><div class="ic">:ik-strelka:</div><h4>Bog‘liqlik yo‘nalishi</h4><p>Strelkalar aniq, beqarordan barqarorga, siklsiz. Biznes yadrosi texnik tafsilotlarga (MB, UI) bog‘liq bo‘lmaydi.</p></div>
+  </div>
+
+  <h3>SOLID — klass va modul darajasidagi beshta tamoyil</h3>
+  <p>R. Martin 2000-yillar boshida jamlagan SOLID tamoyillari obyektga yo‘naltirilgan loyihalashning «gigiyena qoidalari» hisoblanadi. Ular modul va xizmatlar darajasida ham ishlaydi.</p>
+  <div class="table-wrap"><div class="cap">11.6-jadval. SOLID tamoyillari axborot tizimi misolida</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Buzilishi (UniTizim)</th><th>To‘g‘ri yechim</th></tr></thead><tbody>
+    <tr><td><b>S</b> — yagona mas’uliyat (SRP)</td><td>Modulni o‘zgartirish uchun bitta sabab bo‘lsin</td><td><code>Talaba</code> klassi baho hisoblaydi, PDF chiqaradi va SMS yuboradi</td><td>Baholash, Hisobot, Bildirishnoma — alohida</td></tr>
+    <tr><td><b>O</b> — ochiq/yopiq (OCP)</td><td>Kengaytirishga ochiq, o‘zgartirishga yopiq</td><td>Yangi to‘lov tizimi uchun <code>if tur=="click" … elif …</code> ga yangi tarmoq qo‘shiladi</td><td><code>TolovProvayder</code> interfeysi + har tizim uchun yangi klass</td></tr>
+    <tr><td><b>L</b> — Liskov o‘rniga qo‘yish (LSP)</td><td>Voris ota klass o‘rnida xatosiz ishlashi kerak</td><td><code>OnlineFan(Fan)</code> «auditoriya» so‘ralsa xato tashlaydi</td><td>Umumiy xususiyatlar to‘g‘ri abstraksiyaga ajratiladi</td></tr>
+    <tr><td><b>I</b> — interfeyslarni ajratish (ISP)</td><td>Mijozni ishlatmaydigan metodlarga majburlamang</td><td>Mobil ilova uchun 60 metodli bitta «katta» API</td><td>Rolga mos kichik interfeyslar: <code>ITalabaKabinet</code>, <code>IDekanat</code></td></tr>
+    <tr><td><b>D</b> — bog‘liqlik inversiyasi (DIP)</td><td>Yuqori daraja abstraksiyaga tayanadi, aniq realizatsiyaga emas</td><td>Baholash xizmati to‘g‘ridan-to‘g‘ri <code>PostgresBaholarJadvali</code> ni chaqiradi</td><td>Xizmat <code>BaholarRepository</code> interfeysiga tayanadi, realizatsiya tashqaridan beriladi</td></tr>
+  </tbody></table></div>
+  <p>Bog‘liqlik inversiyasi qanday ishlashini Python’da ko‘ramiz (Java yoki C# da xuddi shu g‘oya <code>interface</code> bilan yoziladi). Baholash xizmati ma’lumot qayerda saqlanishini bilmaydi — unga «xotiradagi» yoki «PostgreSQL» repozitoriysini berish mumkin. Testlarda aynan shu usul bilan haqiqiy MB o‘rniga soxta (fake) repozitoriy ulanadi.</p>
+  <div class="w-py" data-title="Bog‘liqlik inversiyasi (DIP) amalda" data-desc="BaholashXizmati faqat «repozitoriy» abstraksiyasini biladi. Ishga tushiring, keyin XotiraRepo o‘rniga boshqa realizatsiya yozib ko‘ring.">
+  <script type="text/plain" class="kod">
+from abc import ABC, abstractmethod
+
+class BaholarRepo(ABC):                 # abstraksiya (interfeys)
+    @abstractmethod
+    def ballar(self, talaba_id): ...
+
+class XotiraRepo(BaholarRepo):          # realizatsiya 1: test uchun
+    def __init__(self, data):
+        self.data = data
+    def ballar(self, talaba_id):
+        return self.data.get(talaba_id, [])
+
+class BaholashXizmati:                  # biznes mantiq: MB haqida bilmaydi
+    def __init__(self, repo: BaholarRepo):
+        self.repo = repo
+    def ortacha(self, talaba_id):
+        b = self.repo.ballar(talaba_id)
+        return round(sum(b) / len(b), 1) if b else 0
+    def holat(self, talaba_id):
+        o = self.ortacha(talaba_id)
+        return "a'lo" if o >= 86 else "yaxshi" if o >= 71 else "qoniqarli" if o >= 55 else "qarzdor"
+
+repo = XotiraRepo({101: [92, 88, 79], 102: [54, 61, 40]})
+xizmat = BaholashXizmati(repo)          # bog'liqlik tashqaridan "in'ektsiya" qilinadi
+for t in (101, 102, 103):
+    print(t, xizmat.ortacha(t), xizmat.holat(t))
+  </script></div>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">DRY</h4><p style="margin:0;font-size:.92rem">«Don’t Repeat Yourself» — har bir bilim (qoida, formula) tizimda bitta joyda bo‘lsin. Hook’dagi chegirma muammosining davosi.</p></div>
+    <div class="card"><h4 style="margin-top:0">KISS</h4><p style="margin:0;font-size:.92rem">«Keep It Simple» — vazifani hal qiluvchi eng sodda tuzilmani tanlang. 300 foydalanuvchili klinikaga Kubernetes klasteri shart emas.</p></div>
+    <div class="card"><h4 style="margin-top:0">YAGNI</h4><p style="margin:0;font-size:.92rem">«You Aren’t Gonna Need It» — «kelajakda kerak bo‘lar» degan funksiyani hozir qurmang. Lekin tuzilmani o‘zgartirishga qulay qoldiring.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Konvey qonuni</span><p>M. Conway (1968): <b>tizim tuzilishi uni yaratgan tashkilotning aloqa tuzilishini takrorlaydi.</b> Agar loyihada uchta jamoa bo‘lsa, tizim ham amalda uch qismga bo‘linadi. Shuning uchun arxitektura va jamoa tuzilishi birga loyihalanadi: mikroxizmatlarga o‘tmoqchi bo‘lgan, lekin bitta jamoasi bor tashkilot ko‘pincha «taqsimlangan monolit» bilan qoladi.</p></div>
+
+  <h3>Arxitektura uslublari (andozalari)</h3>
+  <p>Tamoyillar «qanday fikrlash»ni, uslublar esa «qanday tayyor shakl»ni beradi. Quyida axborot tizimlarida eng ko‘p uchraydigan uslublar:</p>
+  <div class="tabs">
+    <div class="tab" data-label="Qatlamli">
+      <p><b>Qatlamli (layered, n-tier)</b> arxitektura — eng keng tarqalgan uslub. Tizim gorizontal qatlamlarga bo‘linadi: taqdimot → biznes mantiq → ma’lumotlarga kirish → MB. <b>Qat’iy</b> variantda har qatlam faqat bevosita pastdagi qatlamga murojaat qiladi. Afzalligi: tushunarli, jamoalar qatlam bo‘yicha ishlashi oson. Kamchiligi: kichik o‘zgarish ham barcha qatlamlardan «o‘tadi»; biznes mantiq ko‘pincha ma’lumotlar qatlamiga bog‘lanib qoladi.</p>
+      <p>Variantlari: <b>ikki zvenoli</b> (klient–server: «qalin» klient to‘g‘ridan-to‘g‘ri MB bilan), <b>uch zvenoli</b> (brauzer — ilova serveri — MB serveri). Zamonaviy talqinlari — <b>geksagonal (portlar va adapterlar)</b> va <b>«toza arxitektura» (clean architecture)</b>: biznes yadrosi markazda, MB va UI esa tashqi «adapterlar», bog‘liqliklar faqat ichkariga qaraydi.</p>
+    </div>
+    <div class="tab" data-label="MVC">
+      <p><b>MVC</b> (Model–View–Controller) 1970-yillar oxirida Smalltalk muhitida (T. Reenskaug) paydo bo‘lgan va hozir deyarli barcha veb-frameworklarda (Django, Laravel, Spring MVC, ASP.NET MVC, Ruby on Rails) asosiy andoza.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 620 200" role="img" aria-label="MVC sxemasi">
+          <defs><marker id="m11-mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs>
+          <rect width="620" height="200" fill="#0B1B33"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="12">
+            <rect x="20" y="75" width="110" height="44" fill="none" stroke="#AFC6E2"/><text x="75" y="102" fill="#AFC6E2" text-anchor="middle">Foydalanuvchi</text>
+            <rect x="230" y="20" width="160" height="50" fill="none" stroke="#FDE68A"/><text x="310" y="42" fill="#FDE68A" text-anchor="middle">Controller</text><text x="310" y="60" fill="#AFC6E2" text-anchor="middle" font-size="10">so‘rovni qabul qiladi</text>
+            <rect x="450" y="75" width="150" height="50" fill="none" stroke="#7DD3FC"/><text x="525" y="97" fill="#7DD3FC" text-anchor="middle">Model</text><text x="525" y="115" fill="#AFC6E2" text-anchor="middle" font-size="10">ma’lumot + qoidalar</text>
+            <rect x="230" y="130" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="310" y="152" fill="#EAF4FF" text-anchor="middle">View</text><text x="310" y="170" fill="#AFC6E2" text-anchor="middle" font-size="10">HTML / JSON ko‘rinish</text>
+            <path d="M130 88L228 50" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="138" y="60" fill="#FDE68A" font-size="10">1. GET /baholar</text>
+            <path d="M392 50L450 85" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="420" y="54" fill="#FDE68A" font-size="10">2. so‘raydi</text>
+            <path d="M310 72V128" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="316" y="104" fill="#FDE68A" font-size="10">3. ma’lumotni beradi</text>
+            <path d="M228 160L132 112" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="132" y="152" fill="#FDE68A" font-size="10">4. sahifa</text>
+          </g>
+        </svg>
+        <figcaption><b>11.2-rasm.</b> MVC: Controller so‘rovni qabul qiladi, Model’dan ma’lumot oladi va uni View orqali ko‘rsatadi</figcaption>
+      </figure>
+      <p>Muhim nozik jihat: MVC — <b>interfeysni tashkil etish</b> andozasi, butun tizim arxitekturasi emas. Katta tizimda MVC odatda qatlamli arxitekturaning taqdimot qismida ishlaydi. Variantlari: MVP (Presenter), MVVM (ViewModel — mobil va SPA ilovalarida keng tarqalgan).</p>
+    </div>
+    <div class="tab" data-label="Monolit va mikroxizmatlar">
+      <p><b>Monolit</b> — butun tizim bitta joylashtirish birligi. <b>Modulli monolit</b> — bitta dastur, lekin ichida qat’iy chegaralangan modullar (har modul o‘z jadvallariga ega, boshqasiga faqat interfeys orqali murojaat qiladi). <b>Mikroxizmatlar</b> — har bir biznes imkoniyat (Katalog, Buyurtma, To‘lov) alohida xizmat, o‘z MB bilan, mustaqil joylashtiriladi va tarmoq orqali muloqot qiladi.</p>
+      <div class="table-wrap"><table><thead><tr><th>Mezon</th><th>Monolit</th><th>Modulli monolit</th><th>Mikroxizmatlar</th></tr></thead><tbody>
+        <tr><td>Boshlash tezligi</td><td>Juda tez</td><td>Tez</td><td>Sekin (infratuzilma kerak)</td></tr>
+        <tr><td>Alohida masshtablash</td><td>Yo‘q (butunini ko‘paytirish)</td><td>Yo‘q</td><td>Ha, har xizmat alohida</td></tr>
+        <tr><td>Mustaqil reliz</td><td>Yo‘q</td><td>Qisman</td><td>Ha</td></tr>
+        <tr><td>Tranzaksiyalar</td><td>Oddiy (bitta MB)</td><td>Oddiy</td><td>Murakkab (taqsimlangan, saga)</td></tr>
+        <tr><td>Ekspluatatsiya murakkabligi</td><td>Past</td><td>Past</td><td>Yuqori (monitoring, tarmoq, versiyalar)</td></tr>
+        <tr><td>Mos jamoa</td><td>1 kichik jamoa</td><td>1–3 jamoa</td><td>Ko‘p mustaqil jamoalar</td></tr>
+      </tbody></table></div>
+      <p>Ko‘plab mutaxassislar (masalan, M. Fowler «MonolithFirst» yondashuvi) yangi tizimni <b>modulli monolit</b> sifatida boshlab, chegaralar barqarorlashgach, eng ko‘p yuklanadigan yoki tez o‘zgaradigan modullarni xizmatlarga ajratishni tavsiya qiladi.</p>
+    </div>
+    <div class="tab" data-label="Boshqa uslublar">
+      <ul>
+        <li><b>Hodisaga asoslangan (event-driven)</b> — komponentlar hodisalarni e’lon qiladi va ularga obuna bo‘ladi (Kafka, RabbitMQ). Bog‘liqlik past, lekin oqimni kuzatish qiyinroq.</li>
+        <li><b>Servisga yo‘naltirilgan (SOA)</b> — korporativ xizmatlar va umumiy xizmat shinasi (ESB). Mikroxizmatlarning «katta akasi».</li>
+        <li><b>Quvur va filtrlar (pipes and filters)</b> — ma’lumot ketma-ket ishlov beruvchilar orqali oqadi: ETL, hisobot generatsiyasi.</li>
+        <li><b>Serverless (FaaS)</b> — funksiyalar bulut provayderida hodisa bo‘yicha ishga tushadi; notekis yuklama uchun qulay, lekin provayderga bog‘lanish kuchli.</li>
+        <li><b>CQRS</b> — o‘qish va yozish modellari ajratiladi: yozish normallashgan MB’ga, o‘qish tezkor «vitrina»ga.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Simulyator: qaysi uslub mos keladi?</h3>
+  <p>Arxitektura uslubini tanlash — murosalar (trade-off) haqidagi qaror. Quyidagi yordamchi omillarni baholab, uslublarga <b>namunaviy</b> ball beradi (vaznlar o‘quv maqsadida soddalashtirilgan; real loyihada ular jamoa bilan kelishiladi). Avval keyslardan birini tanlang, so‘ng surgichlarni o‘zgartirib, natija qanday siljishini kuzating.</p>
+  <div class="card" id="m11-uslub">
+    <style>
+      #m11-uslub .m11-cs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m11-uslub .m11-cs button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font:600 .8rem var(--f-body);cursor:pointer}
+      #m11-uslub .m11-cs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m11-uslub .m11-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px}
+      #m11-uslub label{font-size:.84rem;color:var(--text-2);display:block}
+      #m11-uslub input[type=range]{width:100%;accent-color:var(--accent)}
+      #m11-uslub .v{font:700 .9rem var(--f-mono);color:var(--accent-2)}
+      #m11-uslub .m11-bars{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+      #m11-uslub .m11-b{display:flex;align-items:center;gap:8px;font:500 .82rem var(--f-mono)}
+      #m11-uslub .m11-b .nm{width:150px;flex:none}
+      #m11-uslub .m11-b .tr{flex:1;height:18px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+      #m11-uslub .m11-b .fl{height:100%;background:var(--accent);transition:width .3s}
+      #m11-uslub .m11-b.best .fl{background:var(--accent-2)}
+      #m11-uslub .m11-b .sc{width:40px;text-align:right}
+      #m11-uslub .m11-o{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+      @media(max-width:560px){#m11-uslub .m11-b .nm{width:100px;font-size:.72rem}}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Arxitektura uslubi tanlovchisi</h4>
+    <div class="m11-cs"></div>
+    <div class="m11-ctl"></div>
+    <div class="m11-bars"></div>
+    <div class="m11-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-uslub'); if(!w) return;
+    var F=[['jam','Jamoalar soni / hajmi'],['dom','Domen murakkabligi'],['yuk','Yuklama notekisligi (qismlar turlicha yuklanadi)'],['rel','Mustaqil tez reliz ehtiyoji'],['ops','DevOps yetukligi (CI/CD, monitoring)'],['vaqt','Muddat va byudjet tanqisligi']];
+    var C=[
+      ['Klinika (Shifo), 1 shahar',{jam:1,dom:2,yuk:1,rel:1,ops:1,vaqt:5}],
+      ['UniTizim, 1 universitet',{jam:2,dom:3,yuk:3,rel:2,ops:2,vaqt:3}],
+      ['Bozor marketpleysi, mamlakat',{jam:5,dom:4,yuk:5,rel:5,ops:4,vaqt:2}],
+      ['Yo‘lChipta startap, MVP',{jam:1,dom:2,yuk:2,rel:3,ops:2,vaqt:5}]
+    ];
+    var U=[
+      ['Qatlamli monolit',function(v){return 30+8*v.vaqt-6*v.jam-4*v.yuk-3*v.rel-2*v.dom+2*(5-v.ops)+10;}],
+      ['Modulli monolit',function(v){return 30+4*v.vaqt+4*v.dom-1*v.jam-1*v.yuk+1*v.rel;}],
+      ['Mikroxizmatlar',function(v){return 6*v.jam+3*v.dom+5*v.yuk+5*v.rel+6*v.ops-6*v.vaqt-15;}],
+      ['Serverless / hodisaga asoslangan',function(v){return 6*v.yuk+3*v.ops+2*v.rel-2*v.dom-2*v.jam+2*v.vaqt+5;}]
+    ];
+    var IZ=['Kichik jamoa va qisqa muddat uchun eng tez yo‘l. Xavfi — vaqt o‘tib «katta loy shar»ga aylanish; buni modullar chegarasini qat’iy saqlash bilan oldini oling.',
+            'Ko‘p tizimlar uchun oltin o‘rtalik: bitta joylashtirish, lekin modullar chegaralangan. Keyinchalik eng zarur modulni xizmatga ajratish oson.',
+            'Ko‘p mustaqil jamoa, qismlar turlicha yuklanadi, tez-tez reliz kerak va DevOps yetuk — mikroxizmatlar o‘zini oqlaydi. Narxi: taqsimlangan tranzaksiyalar, monitoring, tarmoq kechikishi.',
+            'Yuklama keskin o‘zgaradigan alohida funksiyalar (rasm qayta ishlash, bildirishnoma, hisobot) uchun qulay. Butun tizimni shunday qurish provayderga bog‘lanishni kuchaytiradi.'];
+    var v={jam:2,dom:3,yuk:3,rel:2,ops:2,vaqt:3}, cs=w.querySelector('.m11-cs'), ctl=w.querySelector('.m11-ctl');
+    C.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.textContent=c[0];
+      b.addEventListener('click',function(){ cs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); for(var k in c[1]) v[k]=c[1][k]; sync(); draw(); });
+      cs.appendChild(b); });
+    F.forEach(function(f){ var d=document.createElement('div'); d.innerHTML='<label>'+f[1]+': <span class="v" data-k="'+f[0]+'"></span></label><input type="range" min="1" max="5" data-k="'+f[0]+'">';
+      d.querySelector('input').addEventListener('input',function(e){ v[f[0]]=+e.target.value; cs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); draw(); }); ctl.appendChild(d); });
+    function sync(){ F.forEach(function(f){ ctl.querySelector('input[data-k="'+f[0]+'"]').value=v[f[0]]; }); }
+    function draw(){
+      F.forEach(function(f){ ctl.querySelector('.v[data-k="'+f[0]+'"]').textContent=v[f[0]]+' / 5'; });
+      var s=U.map(function(u){ return Math.max(0,Math.min(100,Math.round(u[1](v)))); }), best=s.indexOf(Math.max.apply(null,s)), h='';
+      U.forEach(function(u,i){ h+='<div class="m11-b'+(i===best?' best':'')+'"><span class="nm">'+u[0]+'</span><span class="tr"><span class="fl" style="display:block;width:'+s[i]+'%"></span></span><span class="sc">'+s[i]+'</span></div>'; });
+      w.querySelector('.m11-bars').innerHTML=h;
+      w.querySelector('.m11-o').innerHTML='<b>Tavsiya: '+U[best][0]+'.</b> '+IZ[best];
+    }
+    sync(); draw();
+  })();
+  </script>
+
+  <h3>Qarorni hujjatlashtirish: ADR</h3>
+  <p>Arxitektura qarori «nega shunday?» degan savolga javobsiz qolsa, ikki yildan keyin yangi jamoa uni tushunmasdan buzib yuboradi. Shuning uchun muhim qarorlar qisqa <b>ADR</b> (Architecture Decision Record — arxitektura qarori yozuvi) shaklida Git repozitoriysida saqlanadi (M. Nygard taklif etgan format):</p>
+  <pre class="code"><span class="code-cap">docs/adr/0003-modulli-monolit.md</span># ADR-0003: UniTizim modulli monolit sifatida quriladi
+Holat: Qabul qilingan (2026-10-12)
+
+## Kontekst
+- Jamoa: 6 dasturchi, 1 DevOps; muddat — 8 oy.
+- Cho‘qqi yuklama: sessiya kunlari baholar moduliga (10x).
+- Vazirlik tizimlari bilan integratsiya talab etiladi.
+
+## Qaror
+Bitta joylashtirish birligi; ichida 5 modul (Kontingent, O‘quv reja,
+Baholash, Kontrakt, Integratsiya). Har modul o‘z sxemasiga ega,
+boshqa modul jadvaliga to‘g‘ridan-to‘g‘ri SQL bilan kirish taqiqlanadi.
+Baholarni o‘qish uchun Redis kesh qo‘llaniladi.
+
+## Oqibatlar
++ Tez ishga tushirish, oddiy tranzaksiyalar, bitta CI/CD.
+- Baholash modulini alohida masshtablab bo‘lmaydi (kesh bilan yumshatiladi).
+- Kelajakda Baholash xizmatga ajratilishi mumkin: chegaralar shunga tayyor.</pre>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 11.3-mavzu"><script type="application/json">
+  [{"q":"Yangi to‘lov tizimini qo‘shish uchun mavjud kodga <code>elif</code> tarmog‘ini qo‘shish kerak bo‘lmoqda. Qaysi tamoyil buzilgan?","o":["Ochiq/yopiq tamoyili (OCP)","Liskov tamoyili (LSP)","YAGNI","Konvey qonuni"],"a":0,"e":"Kengaytirish mavjud kodni o‘zgartirishni talab qilyapti. Yechim — umumiy interfeys va har provayder uchun alohida realizatsiya."},
+   {"q":"MVC andozasida foydalanuvchi so‘rovini birinchi bo‘lib kim qabul qiladi?","o":["Controller","Model","View","Ma’lumotlar bazasi"],"a":0,"e":"Controller so‘rovni qabul qiladi, Model bilan ishlaydi va natijani View orqali ko‘rsatadi."},
+   {"q":"3 dasturchili jamoa 4 oyda klinika navbat tizimini yaratishi kerak. Eng asosli boshlang‘ich tanlov qaysi?","o":["Modulli (qatlamli) monolit","20 ta mikroxizmat va Kubernetes","Har bir ekran uchun alohida MB","Arxitekturasiz, tez yozish"],"a":0,"e":"Kichik jamoa va qisqa muddat — KISS. Modullar chegaralari kelajakda ajratishga imkon beradi."},
+   {"q":"Konvey qonuni nimani ta’kidlaydi?","o":["Tizim tuzilishi tashkilotning aloqa tuzilishini takrorlaydi","Har 18 oyda tranzistorlar soni ikki baravar oshadi","Xato qancha kech topilsa, shuncha qimmat","Kod qancha uzun bo‘lsa, shuncha yaxshi"],"a":0,"e":"Shuning uchun arxitektura va jamoalar tuzilishi birga loyihalanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <p class="lead-p">Quyidagi xatolar diplom loyihalarida ham, real startaplarda ham doimiy uchraydi. Ularni bilib olsangiz, arxitektura hujjatingiz himoyada savollarga bardosh beradi.</p>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Biznes qoidalarni kontroller yoki UI’da yozish</td><td>Qoidalar nusxalanadi, mobil va veb turlicha ishlaydi</td><td>Qoidalar faqat domen qatlamida, UI faqat ko‘rsatadi</td></tr>
+    <tr><td>Hamma modul bitta jadvallarga to‘g‘ridan-to‘g‘ri kiradi</td><td>Yashirin umumiy bog‘liqlik: bitta ustun o‘zgarsa, hisobotlar «sinadi»</td><td>Har jadval bitta modulga tegishli, boshqalar interfeys orqali</td></tr>
+    <tr><td>«Moda» uchun mikroxizmatlar</td><td>Taqsimlangan monolit: barcha xizmatlar birga reliz qilinadi, tarmoq xatolari ko‘payadi</td><td>Modulli monolitdan boshlash, ajratishni o‘lchanadigan sabab bilan qilish</td></tr>
+    <tr><td><code>utils</code>, <code>common</code>, <code>helpers</code> «axlat qutilari»</td><td>Tasodifiy ichki birlik; hamma unga bog‘liq bo‘lib qoladi</td><td>Funksiyani u xizmat qiladigan modulga ko‘chirish</td></tr>
+    <tr><td>Modullar orasida sikl</td><td>Alohida test va reliz imkonsiz, o‘zgarish «zanjir reaksiya» beradi</td><td>Bog‘liqlik inversiyasi yoki hodisalar bilan siklni buzish</td></tr>
+    <tr><td>Arxitektura qarorlari yozilmaydi</td><td>Yangi a’zolar sababini bilmay qarorni buzadi</td><td>Har muhim qaror uchun qisqa ADR</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Dasturiy tarkib: umumiy DT (tanlanadi) + maxsus DT (loyihalanadi).</li>
+    <li>Tipik qismlar: UI, API, domen, ma’lumotlarga kirish, integratsiya, fon vazifalari, kesib o‘tuvchi xizmatlar.</li>
+    <li>Bog‘liqlik — past, ichki birlik — yuqori; eng yaxshisi ma’lumot bog‘liqligi va funksional ichki birlik.</li>
+    <li><code>I = Ce / (Ca + Ce)</code>; strelkalar beqarordan barqarorga, siklsiz (SDP, ADP).</li>
+    <li>Tamoyillar: modullik, axborotni yashirish, SoC, SOLID, DRY/KISS/YAGNI; uslublar: qatlamli, MVC, modulli monolit, mikroxizmatlar.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Katalog, Savat, Buyurtma, To‘lov — alohida modullar; narx qoidasi faqat bitta joyda.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baholash moduli sessiyada 10 barobar yuklanadi — uni keshlash yoki keyinchalik alohida xizmatga ajratish rejasi.</div>
+    <div><span class="e">:ik-telefon:</span><b>Mobil bank</b>Mobil ilova bank yadrosiga emas, API shlyuzi orqali kichik interfeyslarga bog‘langan.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Beqarorlik I = 0 bo‘lgan modulga ko‘p modullar tayanadi va u o‘zi hech kimga bog‘liq emas.","a":true,"e":"Ce = 0 bo‘lsa, I = 0: modul barqaror, uni o‘zgartirish ehtiyotkorlik talab qiladi."},
+   {"s":"Ikki modul bitta MB jadvalini o‘qib-yozishi — eng zaif (yaxshi) bog‘liqlik turi.","a":false,"e":"Bu umumiy (common) bog‘liqlik — yashirin va kuchli. Eng yaxshisi — ma’lumot (data) bog‘liqligi."},
+   {"s":"MVC butun axborot tizimining yagona arxitekturasi bo‘lishi shart.","a":false,"e":"MVC — asosan taqdimot qismini tashkil etish andozasi; tizim darajasida qatlamli yoki boshqa uslub bilan birga ishlaydi."},
+   {"s":"Modulli monolitda har modul o‘z jadvallariga ega bo‘lib, boshqa modul jadvallariga to‘g‘ridan-to‘g‘ri kirmaydi.","a":true,"e":"Aynan shu qoida modulli monolitni kelajakda xizmatlarga ajratishga tayyor qiladi."},
+   {"s":"ADR — arxitektura qarorining konteksti, o‘zi va oqibatlari yozilgan qisqa hujjat.","a":true,"e":"ADR «nega shunday qaror qilingan?» savoliga javob beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Quyidagilardan qaysi biri maxsus (amaliy) dasturiy ta’minotga misol?","o":["Universitetning baholash moduli","PostgreSQL MBBT","Ubuntu operatsion tizimi","Nginx veb-serveri"],"a":0,"e":"Baholash moduli aynan shu tashkilot uchun loyihalanadi va yoziladi; qolganlari tayyor umumiy DT."},
+   {"q":"«Bitta vaqtga bitta bemor yozilishi mumkin» qoidasi qaysi qatlamda bo‘lishi kerak?","o":["Biznes mantiq (domen)","Taqdimot (UI)","API shlyuzi","Fon vazifasi"],"a":0,"e":"Bu biznes qoida. Uni MB darajasida unique cheklov bilan qo‘shimcha himoyalash ham mumkin, lekin qoida egasi — domen."},
+   {"q":"Komponent diagrammasida yarim aylana (socket) belgisi nimani bildiradi?","o":["Komponent talab qiladigan interfeysni","Komponent taqdim etadigan interfeysni","Ma’lumotlar bazasini","Serverni"],"a":0,"e":"Socket — required, lollipop — provided interfeys."},
+   {"q":"Modulga 3 ta modul bog‘liq (Ca=3), o‘zi 1 ta modulga bog‘liq (Ce=1). Beqarorlik I = ?","o":["0,25","0,75","0,33","3"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/(3+1) = 0,25 — nisbatan barqaror modul."},
+   {"q":"Qaysi bog‘liqlik turi eng yaxshi (eng zaif) hisoblanadi?","o":["Ma’lumot (data) bog‘liqligi","Ichki (content) bog‘liqlik","Umumiy (common) bog‘liqlik","Boshqaruv (control) bog‘liqligi"],"a":0,"e":"Modullar faqat kerakli oddiy parametrlar bilan almashadi."},
+   {"q":"<code>helpers.py</code> faylida bir-biriga aloqasiz funksiyalar to‘plangan. Bu qanday ichki birlik?","o":["Tasodifiy (coincidental)","Funksional","Ketma-ket","Kommunikativ"],"a":0,"e":"Elementlarni hech qanday umumiy maqsad birlashtirmaydi — eng yomon daraja."},
+   {"q":"Aylanmas bog‘liqliklar tamoyili (ADP) nimani talab qiladi?","o":["Modullar bog‘liqlik grafida sikl bo‘lmasligini","Har modulda kamida bitta sikl bo‘lishini","Modullar soni 5 tadan oshmasligini","Hamma modul bitta MB ishlatishini"],"a":0,"e":"Sikldagi modullar amalda bitta katta modulga aylanadi."},
+   {"q":"«Yuqori daraja modullar aniq realizatsiyaga emas, abstraksiyaga tayanishi kerak» — bu qaysi tamoyil?","o":["Bog‘liqlik inversiyasi (DIP)","Yagona mas’uliyat (SRP)","Interfeyslarni ajratish (ISP)","DRY"],"a":0,"e":"Masalan, xizmat Repository interfeysiga tayanadi, PostgreSQL realizatsiyasi esa tashqaridan beriladi."},
+   {"q":"Mikroxizmatlar uslubining asosiy kamchiligi qaysi?","o":["Ekspluatatsiya murakkabligi va taqsimlangan tranzaksiyalar","Alohida masshtablab bo‘lmasligi","Mustaqil reliz qilib bo‘lmasligi","Faqat bitta dasturlash tilida yozilishi"],"a":0,"e":"Har xizmatni monitoring qilish, versiyalash, tarmoq xatolarini boshqarish kerak; tranzaksiyalar bir nechta MB orasida tarqaladi."},
+   {"q":"«4+1» modelida komponent va paketlar tuzilishi qaysi ko‘rinishda tasvirlanadi?","o":["Ishlab chiqish (development)","Fizik","Jarayon","Ssenariylar"],"a":0,"e":"Ishlab chiqish ko‘rinishi kod tashkilotini — modul, paket, kutubxonalarni ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimining dasturiy tarkibi qanday qismlardan iborat?</summary><p>Umumiy (tizimli) DT — OT, MBBT, veb-server, vositachi dasturlar; maxsus DT — foydalanuvchi interfeyslari, biznes mantiq modullari, ma’lumotlarga kirish qatlami, integratsiya adapterlari, fon vazifalari va kesib o‘tuvchi xizmatlar.</p></details>
+    <details class="qa"><summary>Komponent va modulning farqi nimada?</summary><p>Modul — kodning mantiqiy guruhi (ishlab chiqish birligi); komponent — aniq interfeys orqali xizmat ko‘rsatadigan, mustaqil almashtiriladigan va ko‘pincha alohida joylashtiriladigan qism.</p></details>
+    <details class="qa"><summary>«4+1» ko‘rinishlar modelini tushuntiring.</summary><p>Mantiqiy (tushunchalar, Class), ishlab chiqish (modullar, Component), jarayon (parallellik, Activity/Sequence), fizik (serverlar, Deployment) va ularni bog‘lovchi ssenariylar (Use Case).</p></details>
+    <details class="qa"><summary>Dasturiy qismlar qanday usullarda bog‘lanadi?</summary><p>To‘g‘ridan-to‘g‘ri chaqiruv, tarmoq orqali sinxron so‘rov (REST, gRPC), asinxron xabar/hodisa, umumiy ma’lumotlar bazasi, fayl almashinuvi, meros va kompozitsiya.</p></details>
+    <details class="qa"><summary>Bog‘liqlik (coupling) va ichki birlik (cohesion) nima? Qaysi biri yuqori bo‘lishi kerak?</summary><p>Bog‘liqlik — modullarning bir-biriga tayanish darajasi (past bo‘lishi kerak); ichki birlik — modul elementlarining bir maqsadga xizmat qilish darajasi (yuqori bo‘lishi kerak).</p></details>
+    <details class="qa"><summary>Ca, Ce va beqarorlik metrikasini misol bilan hisoblang.</summary><p>Savat modulidan Katalog va Foydalanuvchiga bog‘liqlik bor (Ce = 2), Savatga Buyurtma bog‘liq (Ca = 1). I = 2/(1+2) ≈ 0,67 — nisbatan beqaror modul.</p></details>
+    <details class="qa"><summary>Bog‘liqlik graflaridagi siklni qanday buzish mumkin?</summary><p>Bog‘liqlikni inversiya qilish (interfeys kiritib, strelkani teskari burish), umumiy qismni alohida modulga ajratish yoki sinxron chaqiruvni hodisa (xabar) bilan almashtirish.</p></details>
+    <details class="qa"><summary>SOLID tamoyillarini qisqacha sanab bering.</summary><p>SRP — bitta o‘zgarish sababi; OCP — kengaytirishga ochiq, o‘zgartirishga yopiq; LSP — voris ota o‘rnida ishlaydi; ISP — kichik, mijozga mos interfeyslar; DIP — abstraksiyaga tayanish.</p></details>
+    <details class="qa"><summary>Monolit, modulli monolit va mikroxizmatlarni taqqoslang.</summary><p>Monolit — tez boshlanadi, lekin vaqt o‘tib chalkashadi; modulli monolit — bitta joylashtirish, qat’iy modul chegaralari; mikroxizmatlar — alohida masshtablash va reliz, lekin yuqori ekspluatatsiya murakkabligi va taqsimlangan tranzaksiyalar.</p></details>
+    <details class="qa"><summary>ADR nima va u nima uchun kerak?</summary><p>Architecture Decision Record — muhim arxitektura qarorining konteksti, o‘zi va oqibatlari yozilgan qisqa hujjat; qaror sababini kelajakdagi jamoaga yetkazadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining dasturiy tuzilishi va ma’lumotlar almashinuvini tashkil etishni o‘rganish»</b> (12 soat). Ushbu darsda mavzuning birinchi qismi — dasturiy tuzilma — bo‘yicha ishlaysiz; ma’lumotlar almashinuvi 12-ma’ruzada davom etadi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun maxsus dasturiy ta’minot tarkibini (11.1-jadval ustunlari bo‘yicha) tuzing: kamida 6 ta biznes modul, ularning mas’uliyati va «nimani bilmasligi».</li>
+    <li>PlantUML yoki draw.io’da <b>komponent diagrammasi</b> (taqdim etiladigan va talab qilinadigan interfeyslar bilan) va <b>joylashtirish diagrammasi</b>ni chizing.</li>
+    <li>Modullar bog‘liqlik jadvalini tuzib, har modul uchun Ca, Ce, I ni hisoblang (darsdagi Python kalkulyatoridan foydalanishingiz mumkin); sikl yo‘qligini ko‘rsating.</li>
+    <li>Arxitektura uslubini tanlab, uni bitta ADR hujjatida asoslang (kontekst, qaror, kamida 2 ta ijobiy va 2 ta salbiy oqibat).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: dasturiy tuzilma uchun tizim"><script type="application/json">
+  ["Universitet kutubxonasining elektron kitob berish tizimi","Talabalar turar joyi (yotoqxona) joylashtirish va to‘lov tizimi","Fitnes-klub abonementlari va mashg‘ulotlar jadvali tizimi","Dorixonalar tarmog‘ining dori qoldig‘ini kuzatish tizimi","Shahar taksi xizmatining buyurtma va dispetcherlik tizimi","Mehmonxona xonalarini bron qilish tizimi","Maktab elektron kundaligi va ota-onalar bilan aloqa tizimi","Kinoteatr chiptalarini onlayn sotish tizimi","Qurilish materiallari do‘koni ombor va savdo tizimi","Kommunal to‘lovlar va hisoblagich ko‘rsatkichlarini qabul qilish tizimi","Ishga yollash portali (vakansiya va rezyume) tizimi","Avtoservis ta’mirlash buyurtmalari va ehtiyot qismlar tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dasturiy tarkib to‘liq, mas’uliyatlar aniq ajratilgan</td><td>1</td></tr>
+    <tr><td>Komponent va joylashtirish diagrammalari UML notatsiyasiga mos</td><td>1,5</td></tr>
+    <tr><td>Bog‘liqlik metrikalari to‘g‘ri hisoblangan, sikl yo‘q yoki buzish usuli ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Arxitektura uslubi ADR’da asoslangan, murosalar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, til savodxonligi, manbalarga havola</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ikki qavat</b>Umumiy DT tanlanadi va sozlanadi, maxsus DT loyihalanadi.</div>
+    <div><b>Anatomiya</b>UI, API, domen, ma’lumotlarga kirish, integratsiya, fon vazifalari, kesib o‘tuvchi xizmatlar.</div>
+    <div><b>Ko‘rinishlar</b>«4+1»: mantiqiy, ishlab chiqish, jarayon, fizik + ssenariylar; Component va Deployment diagrammalari.</div>
+    <div><b>Bog‘liqlik sifati</b>Past coupling, yuqori cohesion; umumiy MB — yashirin kuchli bog‘liqlik.</div>
+    <div><b>Metrikalar</b>Ca, Ce, I = Ce/(Ca+Ce); strelkalar barqarorga qarab, sikllarsiz.</div>
+    <div><b>Tamoyillar</b>Modullik, axborotni yashirish, SoC, SOLID, DRY, KISS, YAGNI, Konvey qonuni.</div>
+    <div><b>Uslublar</b>Qatlamli, MVC, modulli monolit, mikroxizmatlar, hodisaga asoslangan — har biri murosa.</div>
+    <div><b>ADR</b>Qaror sababi yozilmasa, u ertaga buziladi.</div>
+  </div>
+</section>

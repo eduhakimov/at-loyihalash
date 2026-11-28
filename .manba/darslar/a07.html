@@ -1,0 +1,421 @@
+<!--meta
+{
+  "lead": "Funksional talablar «tizim nima qiladi?» degan savolga javob beradi. Lekin baholar e’lon qilingan kuni tizim qotib qolsa, eng to‘g‘ri funksiya ham hech kimga kerak emas. Bugun <b>nofunksional talablarni</b> — unumdorlik, ishonchlilik, xavfsizlik, foydalanish qulayligi va boshqalarni — ISO/IEC 25010 modeli asosida aniqlaysiz va ularni <b>o‘lchanadigan</b> qilib yozasiz: mavjudlik foizini daqiqalarga aylantirasiz, o‘rtacha emas, p95 javob vaqtini hisoblaysiz va cho‘qqi kun uchun serverlar sonini rejalaysiz.",
+  "goals": [
+    "ISO/IEC 25010 sifat modeli xarakteristikalarini sanab, har biriga axborot tizimidan misol keltira olasiz",
+    "noaniq sifat istagini Planguage (Scale, Meter, Must, Plan) shaklidagi o‘lchanadigan talabga aylantira olasiz",
+    "mavjudlik foizini ruxsat etilgan to‘xtash vaqtiga aylantirib, ketma-ket va parallel komponentlar mavjudligini hisoblay olasiz",
+    "javob vaqtini o‘rtacha qiymat bilan emas, persentil (p95) bilan baholay olasiz",
+    "cho‘qqi yuklama uchun RPS va zaxirali serverlar sonini hisoblay olasiz",
+    "o‘z loyihangiz uchun nofunksional talablar bo‘limini tuza olasiz"
+  ],
+  "z": "Sifat — raqamda",
+  "pyto": "Nofunksional talab arxitekturani belgilaydi: «99,9% mavjudlik» bitta serverli tizimda erishib bo‘lmaydigan va’da, «ma’lumotlar O‘zbekistonda saqlanadi» esa xosting tanlovini o‘zgartiradi. Shuning uchun NFR lar loyiha boshida, arxitekturadan <b>oldin</b> yoziladi."
+}
+-->
+<div class="hook"><b class="q">O‘rtacha javob vaqti 0,8 soniya — nega talabalar baribir shikoyat qilyapti?</b><p>Sessiya natijalari e’lon qilingan kun. Monitoring ekranida «o‘rtacha javob vaqti: 0,8 s» — hammasi joyida kabi ko‘rinadi. Lekin har yigirmanchi talaba sahifani 3–5 soniya kutyapti, ba’zilari esa «Server javob bermadi» xabarini ko‘ryapti. O‘rtacha qiymat bu «dum»ni yashiradi. Talab «tizim tez ishlasin» deb yozilgani uchun hech kim nimani o‘lchash kerakligini bilmagan. Bugun shu «tez»ni <b>p95 ≤ 2 s, 8 000 bir vaqtdagi foydalanuvchida</b> kabi raqamga aylantiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Nofunksional talab (NFR)","d":"Tizim funksiyalarini <b>qanchalik yaxshi</b> bajarishi kerakligini belgilovchi talab: tezlik, ishonchlilik, xavfsizlik, qulaylik, kengaytiriluvchanlik."},
+   {"t":"ISO/IEC 25010","d":"Dasturiy mahsulot sifati modeli. 2011-yilgi tahririda 8 ta xarakteristika; 2023-yilgi tahririda 9 ta (xavfsizlik-safety qo‘shilgan, ba’zi nomlar yangilangan)."},
+   {"t":"Mavjudlik (availability)","d":"Tizimning talab qilingan vaqtda ishlashga tayyor bo‘lish ulushi: 99,9% — oyiga taxminan 43 daqiqa to‘xtashga ruxsat."},
+   {"t":"Persentil (p95)","d":"So‘rovlarning 95% i shu qiymatdan tez bajariladi. O‘rtacha qiymatdan farqli o‘laroq, sekin «dum»ni ko‘rsatadi."},
+   {"t":"O‘tkazuvchanlik (throughput)","d":"Vaqt birligida qayta ishlanadigan so‘rovlar soni, ko‘pincha RPS (requests per second)."},
+   {"t":"SLA / SLO / SLI","d":"SLI — o‘lchanadigan ko‘rsatkich (p95), SLO — ichki maqsad (p95 ≤ 2 s), SLA — mijoz bilan shartnomaviy majburiyat va buzilganda oqibatlar."},
+   {"t":"RTO va RPO","d":"RTO — avariyadan keyin tiklanishgacha ruxsat etilgan vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotlarning maksimal «yoshi» (masalan, 15 daqiqa)."},
+   {"t":"Masshtablanuvchanlik (scalability)","d":"Yuklama oshganda resurs qo‘shib (gorizontal — server, vertikal — kuchliroq server) talab qilingan sifatni saqlash qobiliyati."},
+   {"t":"Planguage","d":"T. Gilb taklif qilgan sifat talablarini yozish usuli: Scale (o‘lchov birligi), Meter (o‘lchash usuli), Must (minimal chegara), Plan (maqsad)."},
+   {"t":"FURPS+","d":"Talablarni tasniflash modeli: Functionality, Usability, Reliability, Performance, Supportability va «+» — cheklovlar (dizayn, amalga oshirish, interfeys, fizik)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">7.1-jadval. ISO/IEC 25010 xarakteristikalari va o‘lchanadigan NFR misollari</div>
+  <table><thead><tr><th>Xarakteristika</th><th>Nimani anglatadi</th><th>O‘lchanadigan misol</th></tr></thead><tbody>
+    <tr><td>Funksional moslik</td><td>funksiyalar to‘liq, to‘g‘ri va o‘rinli</td><td>GPA hisobi nizomdagi formula bilan 100% mos (500 ta test holati)</td></tr>
+    <tr><td>Unumdorlik samaradorligi</td><td>vaqt, resurs, sig‘im</td><td>8 000 bir vaqtdagi foydalanuvchida baholar sahifasi p95 ≤ 2 s</td></tr>
+    <tr><td>Moslik (compatibility)</td><td>boshqa tizimlar bilan birga ishlash, o‘zaro almashinuv</td><td>to‘lov shlyuzi bilan almashinuv belgilangan API formatida, xatolar 0,1% dan kam</td></tr>
+    <tr><td>Foydalanish qulayligi (2023: o‘zaro ta’sir qobiliyati)</td><td>o‘rganish, ishlatish, xatodan himoya, qulaylik</td><td>yangi registrator 30 daqiqalik o‘qitishdan keyin bemorni 1 daqiqada yoza oladi</td></tr>
+    <tr><td>Ishonchlilik</td><td>yetuklik, mavjudlik, nosozlikka chidamlilik, tiklanish</td><td>oylik mavjudlik ≥ 99,5%; RTO ≤ 1 soat; RPO ≤ 15 daqiqa</td></tr>
+    <tr><td>Xavfsizlik (security)</td><td>maxfiylik, yaxlitlik, mualliflik, javobgarlik</td><td>tashxis faqat «shifokor» roliga; parollar xeshlangan; har bir o‘zgarish audit jurnalida</td></tr>
+    <tr><td>Qo‘llab-quvvatlanuvchanlik (maintainability)</td><td>modullilik, tahlil qilinuvchanlik, o‘zgartiriluvchanlik, testlanuvchanlik</td><td>yangi tarifni qo‘shish faqat sozlama orqali, 1 ish kunida; kod qamrovi ≥ 70%</td></tr>
+    <tr><td>Ko‘chiriluvchanlik (2023: moslashuvchanlik-flexibility)</td><td>boshqa muhitga o‘tkazish, o‘rnatish</td><td>tizim konteynerda, yangi serverga 2 soatda o‘rnatiladi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>2023-yilgi tahrirda «Usability» → «Interaction capability», «Portability» → «Flexibility» deb qayta nomlangan va alohida <b>Safety</b> (inson va atrof-muhit uchun xavfsizlik) xarakteristikasi qo‘shilgan. Amaliyotda ikkala tahrir ham uchraydi — hujjatda qaysi biriga tayanganingizni ko‘rsating.</p></div>
+
+  <div class="table-wrap"><div class="cap">7.2-jadval. «To‘qqizlar» narxi: mavjudlik va ruxsat etilgan to‘xtash vaqti</div>
+  <table><thead><tr><th>Mavjudlik</th><th>Yiliga</th><th>30 kunlik oyda</th><th>Odatda nima talab qiladi</th></tr></thead><tbody>
+    <tr><td>99%</td><td>≈ 3,65 kun</td><td>≈ 7,2 soat</td><td>bitta server, qo‘lda tiklash</td></tr>
+    <tr><td>99,5%</td><td>≈ 43,8 soat</td><td>≈ 3,6 soat</td><td>zaxira nusxalar, tez tiklash yo‘riqnomasi</td></tr>
+    <tr><td>99,9%</td><td>≈ 8,76 soat</td><td>≈ 43 daqiqa</td><td>ortiqcha (redundant) serverlar, monitoring, avtomatik qayta ishga tushirish</td></tr>
+    <tr><td>99,99%</td><td>≈ 53 daqiqa</td><td>≈ 4,3 daqiqa</td><td>bir necha ma’lumotlar markazi, avtomatik o‘tish (failover), navbatchi jamoa</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Tizim xavfsiz bo‘lishi kerak» — o‘lchanadigan nofunksional talab.","a":false,"e":"Nimadan, kimga qarshi, qanday tekshiriladi? Aniq mexanizm yoki o‘lchov kerak."},
+   {"s":"99,9% mavjudlik oyiga taxminan 43 daqiqa to‘xtashga ruxsat beradi.","a":true,"e":"0,001 × 30 × 24 × 60 = 43,2 daqiqa."},
+   {"s":"O‘rtacha javob vaqti yaxshi bo‘lsa, deyarli barcha foydalanuvchilar mamnun.","a":false,"e":"O‘rtacha sekin «dum»ni yashiradi; p95/p99 ni o‘lchang."},
+   {"s":"Nofunksional talablar arxitektura tanloviga kuchli ta’sir qiladi.","a":true,"e":"Masalan, yuqori mavjudlik — bir nechta server va failover; ma’lumot lokalizatsiyasi — xosting joyi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nofunksional talablar" data-sub="7-amaliy">
+  <h2>Nofunksional talablarni shakllantirish</h2>
+  <p class="lead-p">Running case: universitet AT ning «sessiya natijalari kuni» va klinika navbat tizimi. Uch qadam: noaniq istakni o‘lchovga aylantirish → mavjudlik va unumdorlikni hisoblash → NFR spetsifikatsiyasi.</p>
+
+  <h3>Namunaviy topshiriq 1. «Tez ishlasin» dan Planguage ga</h3>
+  <ol class="steps">
+    <li><div class="st-title">Nimaning «tezligi»?</div><p>Qaysi operatsiya: talabaning baholar sahifasini ochishi. Qaysi sharoitda: sessiya natijalari e’lon qilingan kunning cho‘qqi soati. Kim uchun: talaba (mobil internet).</p></li>
+    <li><div class="st-title">Scale (o‘lchov) va Meter (qanday o‘lchanadi)</div><p>Scale: so‘rov yuborilgandan sahifa ma’lumotlari to‘liq kelgunicha o‘tgan vaqtning 95-persentili, soniyada. Meter: server jurnallari va sintetik yuklama testi (8 000 virtual foydalanuvchi, 30 daqiqa).</p></li>
+    <li><div class="st-title">Must va Plan</div><p>Must (minimal qabul qilinadigan): p95 ≤ 3 s. Plan (maqsad): p95 ≤ 2 s. Wish (orzu): p95 ≤ 1 s. Shunda buyurtmachi va jamoa nima «muvaffaqiyat», nima «muvaffaqiyatsizlik» ekanini oldindan biladi.</p></li>
+    <li><div class="st-title">Yakuniy matn</div><p><b>NFR-PERF-01:</b> Sessiya natijalari e’lon qilingan kunda 8 000 bir vaqtdagi foydalanuvchi yuklamasida «Baholarim» sahifasi javob vaqtining 95-persentili 2 soniyadan oshmasligi kerak (minimal chegara — 3 s); yuklama testi bilan tekshiriladi.</p></li>
+  </ol>
+
+  <h3>Mavjudlik kalkulyatori: «to‘qqizlar» va arxitektura</h3>
+  <p>Yuqorida mavjudlik foizini tanlang — ruxsat etilgan to‘xtash vaqtini ko‘rasiz. Pastda tizim zanjirini yig‘ing: ketma-ket komponentlar mavjudligi ko‘paytiriladi, parallel nusxalar esa ishonchlilikni oshiradi: <code>1 − (1 − a)<sup>k</sup></code>. Ilova serverlari sonini va MB replikasini o‘zgartirib, 99,9% ga qanday yetish mumkinligini toping.</p>
+  <div class="card" id="a07-sla">
+    <style>
+      #a07-sla .a07-r{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+      #a07-sla select,#a07-sla input[type=number]{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font-family:var(--f-mono)}
+      #a07-sla .a07-big{font:700 1.15rem var(--f-mono);color:var(--accent-2)}
+      #a07-sla .a07-chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+      #a07-sla .a07-n{flex:1 1 150px;padding:10px;border:1.5px solid rgba(125,211,252,.5);border-radius:10px;background:rgba(125,211,252,.05);font-size:.86rem}
+      #a07-sla .a07-n b{display:block;font-family:var(--f-mono);color:var(--accent);margin-bottom:4px}
+      #a07-sla .a07-n label{display:flex;justify-content:space-between;gap:6px;margin:4px 0;color:var(--text-2)}
+      #a07-sla .a07-n input{width:76px}
+      #a07-sla .a07-ar{align-self:center;color:var(--accent-2);font:700 1.2rem var(--f-mono)}
+      #a07-sla .a07-res{padding:10px 14px;border-radius:12px;background:var(--surface-2);font:600 .92rem var(--f-mono)}
+      #a07-sla .a07-ok{color:var(--ok)} #a07-sla .a07-no{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-server: SLA va arxitektura</h4>
+    <div class="a07-r"><span>Mavjudlik:</span><select class="a07-a"><option>99</option><option>99.5</option><option selected>99.9</option><option>99.95</option><option>99.99</option><option>99.999</option></select><span class="a07-big"></span></div>
+    <div class="a07-chain">
+      <div class="a07-n"><b>Balanser</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="0" value="99.99"></label><label>nusxa<input type="number" min="1" max="4" class="a07-k" data-i="0" value="1"></label></div>
+      <div class="a07-ar">→</div>
+      <div class="a07-n"><b>Ilova serveri</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="1" value="99.5"></label><label>nusxa<input type="number" min="1" max="4" class="a07-k" data-i="1" value="1"></label></div>
+      <div class="a07-ar">→</div>
+      <div class="a07-n"><b>Ma’lumotlar bazasi</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="2" value="99.9"></label><label>nusxa<input type="number" min="1" max="4" class="a07-k" data-i="2" value="1"></label></div>
+    </div>
+    <div class="a07-r"><span>Maqsad (SLO):</span><input type="number" step="0.01" class="a07-slo" value="99.9" style="width:90px"><span>%</span></div>
+    <div class="a07-res" style="margin-top:10px"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-sla'); if(!w) return;
+    function fmt(min){ if(min>=1440) return (min/1440).toFixed(2)+' kun'; if(min>=60) return (min/60).toFixed(1)+' soat'; if(min>=1) return min.toFixed(1)+' daqiqa'; return (min*60).toFixed(0)+' soniya'; }
+    function top(){ var a=parseFloat(w.querySelector('.a07-a').value), q=(100-a)/100; w.querySelector('.a07-big').textContent='oyiga ≤ '+fmt(q*43200)+' · yiliga ≤ '+fmt(q*525600); }
+    function calc(){ var u=1, parts=[];
+      for(var i=0;i<3;i++){ var a=parseFloat(w.querySelector('.a07-x[data-i="'+i+'"]').value)/100, k=parseInt(w.querySelector('.a07-k[data-i="'+i+'"]').value,10)||1; if(!(a>0&&a<=1)) a=0.99; k=Math.max(1,Math.min(4,k)); var e=1-Math.pow(1-a,k); u*=e; parts.push((e*100).toFixed(4)+'%'); }
+      var slo=parseFloat(w.querySelector('.a07-slo').value), ok=u*100>=slo, down=(1-u)*43200;
+      w.querySelector('.a07-res').innerHTML='Bo‘g‘inlar: '+parts.join(' × ')+'<br>Umumiy mavjudlik: <span class="'+(ok?'a07-ok':'a07-no')+'">'+(u*100).toFixed(3)+'%</span> · oyiga to‘xtash ≈ '+fmt(down)+'<br>'+(ok?'SLO bajariladi. Endi narxni ham hisobga oling: har bir nusxa — qo‘shimcha server va xizmat.':'SLO bajarilmaydi. Eng zaif bo‘g‘inni toping va unga parallel nusxa qo‘shing.');
+    }
+    w.addEventListener('input',function(){ top(); calc(); }); w.addEventListener('change',function(){ top(); calc(); });
+    top(); calc();
+  })();
+  </script>
+
+  <h3>Javob vaqti simulyatori: o‘rtacha va p95</h3>
+  <p>Bitta server sekundiga taxminan 500 so‘rov ko‘tara oladi deylik. Yuklamani (bir vaqtdagi so‘rovlar intensivligini) oshiring va 400 ta so‘rov javob vaqtlari taqsimotini kuzating. O‘rtacha qiymat qanchalik «aldashini» ko‘ring. Model soddalashtirilgan (navbat nazariyasidagi M/M/1 ga o‘xshash) — real tizimda raqamlar boshqacha, lekin qonuniyat shu.</p>
+  <div class="card" id="a07-lat">
+    <style>
+      #a07-lat input[type=range]{width:100%;accent-color:#FDE68A}
+      #a07-lat svg{width:100%;height:auto;display:block;background:#0B1B33;border-radius:10px;margin-top:8px}
+      #a07-lat .a07-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+      #a07-lat .a07-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font:600 .85rem var(--f-mono)}
+      #a07-lat .a07-st b{display:block;font-size:1.1rem;color:var(--accent-2)}
+      #a07-lat .a07-v{padding:10px 14px;border-radius:12px;margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Persentillar laboratoriyasi</h4>
+    <div class="row"><span>Yuklama: <b class="a07-u" style="font-family:var(--f-mono);color:var(--accent-2)"></b> so‘rov/s (sig‘im 500)</span></div>
+    <input type="range" min="50" max="475" step="25" value="150" aria-label="yuklama">
+    <div class="a07-svg"></div>
+    <div class="a07-st"></div>
+    <div class="a07-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-lat'); if(!w) return;
+    var sl=w.querySelector('input[type=range]');
+    function rng(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; }
+    function calc(){
+      var lam=+sl.value, rho=lam/500, R=rng(12345), mean=300/(1-rho), v=[];
+      for(var i=0;i<400;i++){ var x=200-mean*Math.log(1-R()); v.push(Math.min(x,9999)); }
+      var s=v.slice().sort(function(a,b){return a-b;});
+      function p(q){ return s[Math.ceil(q*s.length)-1]; }
+      var avg=v.reduce(function(a,b){return a+b;},0)/v.length, p50=p(.5), p95=p(.95), p99=p(.99);
+      w.querySelector('.a07-u').textContent=lam+' ('+Math.round(rho*100)+'% band)';
+      var B=20, mx=6000, cnt=[]; for(var b=0;b<B;b++) cnt.push(0);
+      v.forEach(function(x){ var b=Math.min(B-1,Math.floor(x/mx*B)); cnt[b]++; });
+      var cm=Math.max.apply(null,cnt), W=700, H=200, bw=(W-40)/B;
+      var h='<svg viewBox="0 0 '+W+' '+(H+30)+'" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" font-size="11">';
+      cnt.forEach(function(c,i){ var bh=c/cm*(H-20); h+='<rect x="'+(20+i*bw+1)+'" y="'+(H-bh)+'" width="'+(bw-2)+'" height="'+bh+'" fill="rgba(125,211,252,.55)"/>'; });
+      function line(val,col,lab,dy){ var x=20+Math.min(val,mx)/mx*(W-40); h+='<line x1="'+x+'" y1="10" x2="'+x+'" y2="'+H+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(x+4)+'" y="'+(16+dy)+'" fill="'+col+'">'+lab+'</text>'; }
+      var x2=20+2000/mx*(W-40); h+='<rect x="'+x2+'" y="10" width="'+(W-20-x2)+'" height="'+(H-10)+'" fill="rgba(251,113,133,.07)"/><text x="'+(x2+4)+'" y="'+(H-6)+'" fill="#FB7185">SLO chegarasi: 2000 ms</text>';
+      line(avg,'#34D399','o‘rtacha',0); line(p95,'#FDE68A','p95',14); line(p99,'#FB7185','p99',28);
+      for(var t=0;t<=6;t++){ h+='<text x="'+(20+t/6*(W-40))+'" y="'+(H+18)+'" fill="#7690B2" text-anchor="middle">'+(t*1000)+'</text>'; }
+      h+='</svg>'; w.querySelector('.a07-svg').innerHTML=h;
+      w.querySelector('.a07-st').innerHTML='<div>o‘rtacha<b>'+Math.round(avg)+' ms</b></div><div>p50<b>'+Math.round(p50)+' ms</b></div><div>p95<b>'+Math.round(p95)+' ms</b></div><div>p99<b>'+Math.round(p99)+' ms</b></div>';
+      var ok=p95<=2000, vv=w.querySelector('.a07-v');
+      vv.style.background=ok?'rgba(52,211,153,.10)':'rgba(251,113,133,.12)';
+      vv.innerHTML=(ok?'<b>NFR bajarilmoqda:</b> p95 = '+Math.round(p95)+' ms ≤ 2000 ms.':'<b>NFR buzildi:</b> p95 = '+Math.round(p95)+' ms &gt; 2000 ms')+(avg<1000&&!ok?' Diqqat: o‘rtacha hali 1 soniyadan kam — faqat o‘rtachani kuzatgan jamoa muammoni ko‘rmaydi!':'')+(rho>=0.8?' Server bandligi 80% dan oshdi: kechikish keskin o‘smoqda — bu gorizontal masshtablash signali.':'');
+    }
+    sl.addEventListener('input',calc); calc();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Klinika uchun NFR spetsifikatsiyasi</h3>
+  <div class="table-wrap"><div class="cap">7.3-jadval. Klinika navbat tizimi nofunksional talablari (namuna)</div>
+  <table><thead><tr><th>ID</th><th>Xarakteristika</th><th>Talab</th><th>Tekshirish usuli</th></tr></thead><tbody>
+    <tr><td>NFR-PERF-01</td><td>Unumdorlik</td><td>Ish kuni 08:00–10:00 da 200 bir vaqtdagi foydalanuvchida bo‘sh vaqtlar ro‘yxati p95 ≤ 2 s</td><td>yuklama testi</td></tr>
+    <tr><td>NFR-REL-01</td><td>Ishonchlilik</td><td>Oylik mavjudlik (07:00–20:00 ish vaqtida) ≥ 99,5%</td><td>monitoring hisoboti</td></tr>
+    <tr><td>NFR-REL-02</td><td>Ishonchlilik</td><td>RPO ≤ 15 daqiqa, RTO ≤ 1 soat; zaxira nusxadan tiklash har chorakda sinab ko‘riladi</td><td>tiklash mashqi</td></tr>
+    <tr><td>NFR-SEC-01</td><td>Xavfsizlik</td><td>Tashxis va retsept maydonlari faqat «shifokor» roliga ko‘rinadi; har bir ko‘rish audit jurnaliga yoziladi</td><td>rollar bo‘yicha test, audit tekshiruvi</td></tr>
+    <tr><td>NFR-SEC-02</td><td>Xavfsizlik / cheklov</td><td>Shaxsga doir ma’lumotlar O‘zbekiston hududidagi serverlarda saqlanadi; uzatishda TLS 1.2 yoki yuqori</td><td>infratuzilma ko‘rigi</td></tr>
+    <tr><td>NFR-USE-01</td><td>Foydalanish qulayligi</td><td>Registrator 30 daqiqalik o‘qitishdan so‘ng telefon orqali bemorni o‘rtacha 60 soniyada yoza oladi</td><td>foydalanuvchi testi (5 registrator)</td></tr>
+    <tr><td>NFR-MNT-01</td><td>Qo‘llab-quvvatlanuvchanlik</td><td>Yangi shifokor va uning jadvali administrator panelida, dasturchisiz, 10 daqiqada qo‘shiladi</td><td>ko‘rik va namoyish</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Sifat raqamlarini his qiling"><script type="application/json">
+  [{"t":"Ketma-ket zanjir","task":"<p>Balanser 99,99%, ilova serveri 99,5%, MB 99,9% — barchasi bittadan, ketma-ket.</p>","predict":{"q":"Tizimning umumiy mavjudligi taxminan qancha?","o":["≈ 99,39%","≈ 99,99%","≈ 99,5%","≈ 99,9%"],"a":0},"result":"≈ <b>99,39%</b> (oyiga ≈ 4,4 soat to‘xtash).","why":"Ketma-ket bo‘g‘inlar ko‘paytiriladi: 0,9999 × 0,995 × 0,999 ≈ 0,9939. Zanjir eng zaif bo‘g‘indan ham pastroq.","more":"Ilova serverini 2 ta qilsangiz: 1 − 0,005² = 0,999975 va umumiy ≈ 99,89% bo‘ladi."},
+   {"t":"O‘rtacha aldaydi","task":"<p>10 ta so‘rov: to‘qqiztasi 0,3 s, bittasi 8 s.</p>","predict":{"q":"O‘rtacha javob vaqti?","o":["1,07 s","0,3 s","8 s","4,15 s"],"a":0},"result":"<b>1,07 s</b> — lekin har o‘ninchi foydalanuvchi 8 s kutdi.","why":"(9 × 0,3 + 8) / 10 = 1,07. O‘rtacha na tipik tajribani (0,3 s), na eng yomonini (8 s) ko‘rsatadi.","more":"Shuning uchun SLO lar persentillarda yoziladi: p50, p95, p99."},
+   {"t":"Must va Plan","task":"<p>NFR: «Must: p95 ≤ 3 s; Plan: p95 ≤ 2 s». Yuklama testi p95 = 2,6 s ko‘rsatdi.</p>","predict":{"q":"Tizim qabul qilinadimi?","o":["Ha, minimal chegara bajarilgan, lekin maqsadga yetilmagan","Yo‘q, chunki Plan bajarilmagan","Bu talab o‘lchanmaydi","Faqat p99 hal qiladi"],"a":0},"result":"<b>Qabul qilinadi</b>, yaxshilash vazifasi bilan.","why":"Must — qabul chegarasi; Plan — jamoaning maqsadi. Ikki daraja muzokara uchun aniq asos beradi.","more":"Planguage’ning qo‘shimcha maydonlari: Past (hozirgi holat), Wish (orzu), Fail (muvaffaqiyatsizlik chegarasi)."},
+   {"t":"NFR → arxitektura","task":"<p>Buyurtmachi: «Mavjudlik 99,99% bo‘lsin, lekin bitta server va bitta administrator bilan».</p>","predict":{"q":"Loyihachining to‘g‘ri javobi?","o":["Talab va cheklov ziddiyatini ko‘rsatib, narx/foyda variantlarini taklif qilish","Rozi bo‘lish","Talabni jimgina 99% ga o‘zgartirish","Savolni e’tiborsiz qoldirish"],"a":0},"result":"<b>Ziddiyatni ochiq ko‘rsatish</b> va variantlar.","why":"99,99% oyiga 4–5 daqiqa to‘xtash degani — bitta server yangilanishining o‘zi bundan uzoq davom etadi.","more":"Variantlar: (a) 99,5% bitta server bilan; (b) 99,9% — ikkita server va replika; (c) 99,99% — ko‘p zonali arxitektura va navbatchilik. Har biriga narx."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>ISO/IEC 25010: funksional moslik, unumdorlik, moslashuvchanlik, qulaylik, ishonchlilik, xavfsizlik, qo‘llab-quvvatlanuvchanlik, ko‘chiriluvchanlik (+ 2023 da safety).</li>
+    <li>NFR = xarakteristika + o‘lchov (Scale) + o‘lchash usuli (Meter) + chegara (Must/Plan) + sharoit.</li>
+    <li>99,9% ≈ oyiga 43 daqiqa; ketma-ket — ko‘paytma, parallel — 1 − (1 − a)<sup>k</sup>.</li>
+    <li>Javob vaqti — persentilda (p95), yuklama va sharoit bilan birga.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Natijalar kuni — yiliga bir necha marta bo‘ladigan cho‘qqi; NFR aynan shu kun uchun yoziladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Chegirmalar kunida yuklama oddiy kundan ko‘p marta oshadi — masshtablanuvchanlik talabi.</div>
+    <div><span class="e">:ik-qalqon:</span><b>Klinika</b>Tibbiy ma’lumot maxfiyligi va audit jurnali — xavfsizlik NFR lari, qonun bilan bog‘liq.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tasniflash, o‘lchanadiganlik, uchta hisob-kitob dasturi, SLA so‘rovi va artefakt.</p>
+
+  <div class="w-match" data-title="1. Xarakteristika va talab"><script type="application/json">
+  [["Funksional moslik","Stipendiya summasi nizomdagi formula bo‘yicha 100% to‘g‘ri hisoblanadi"],
+   ["Unumdorlik samaradorligi","Qidiruv natijalari 1 000 so‘rov/s da p95 ≤ 1 s"],
+   ["Moslik (compatibility)","Tizim davlat reyestri bilan belgilangan API orqali ma’lumot almashadi"],
+   ["Foydalanish qulayligi","Yangi foydalanuvchi buyurtmani yordam so‘ramasdan 3 daqiqada rasmiylashtiradi"],
+   ["Ishonchlilik","Oylik mavjudlik ≥ 99,9%, RTO ≤ 30 daqiqa"],
+   ["Xavfsizlik","5 marta noto‘g‘ri paroldan keyin akkaunt 15 daqiqaga bloklanadi"],
+   ["Qo‘llab-quvvatlanuvchanlik","Yangi to‘lov usuli bitta modulni o‘zgartirib qo‘shiladi"],
+   ["Ko‘chiriluvchanlik","Tizim konteynerda istalgan Linux serverga 2 soatda o‘rnatiladi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. O‘lchanadimi?"><script type="application/json">
+  [{"q":"Qaysi NFR o‘lchanadigan?","o":["To‘lov sahifasi 500 bir vaqtdagi foydalanuvchida p95 ≤ 1,5 s","Tizim juda tez ishlaydi","Sahifalar tez yuklanadi","Tizim yuklamaga chidamli"],"a":0,"e":"Operatsiya, sharoit, metrika va chegara aniq."},
+   {"q":"«Tizim xavfsiz bo‘lsin» o‘rniga qaysi talab yaxshiroq?","o":["Barcha parollar tuzli kriptografik xesh bilan saqlanadi; ochiq matnda saqlash taqiqlanadi","Tizim xakerlardan himoyalansin","Xavfsizlik yuqori bo‘lsin","Antivirus o‘rnatilsin"],"a":0,"e":"Aniq mexanizm, tekshirsa bo‘ladi (kod va MB ko‘rigi)."},
+   {"q":"RPO = 15 daqiqa nimani anglatadi?","o":["Avariyada oxirgi 15 daqiqadan ortiq ma’lumot yo‘qolmasligi kerak","Tizim 15 daqiqada tiklanadi","Har 15 daqiqada server qayta yuklanadi","Javob vaqti 15 daqiqa"],"a":0,"e":"RPO — ma’lumot yo‘qotish chegarasi; tiklanish vaqti — RTO."},
+   {"q":"Ketma-ket ulangan 99% va 99% li ikki komponentning umumiy mavjudligi?","o":["98,01%","99%","99,99%","198%"],"a":0,"e":"0,99 × 0,99 = 0,9801."},
+   {"q":"Bir xil 99% li ikkita parallel server (biri ishlasa yetarli) mavjudligi?","o":["99,99%","98,01%","99%","100%"],"a":0,"e":"1 − 0,01² = 0,9999."},
+   {"q":"«Ma’lumotlar O‘zbekiston hududidagi serverlarda saqlanadi» — bu…","o":["Cheklov (qonundan), xavfsizlik bilan bog‘liq NFR","Funksional talab","Unumdorlik talabi","Foydalanish qulayligi talabi"],"a":0,"e":"Yechim tanlovini cheklovchi majburiy talab."}]
+  </script></div>
+
+  <div class="w-tf" data-title="3. NFR haqida 6 ta fikr"><script type="application/json">
+  [{"s":"NFR har doim butun tizimga tegishli, alohida funksiyaga bog‘lanmaydi.","a":false,"e":"Ko‘pincha aniq operatsiyaga bog‘lanadi: «to‘lov sahifasi», «qidiruv»."},
+   {"s":"p99 har doim p95 dan katta yoki unga teng.","a":true,"e":"Persentil tartibiga ko‘ra."},
+   {"s":"SLA buzilganda shartnomada belgilangan oqibat (masalan, kompensatsiya) bo‘lishi mumkin.","a":true,"e":"SLA — mijoz bilan shartnoma; SLO — ichki maqsad."},
+   {"s":"Mavjudlikni oshirishning yagona yo‘li — kuchliroq server sotib olish.","a":false,"e":"Asosiy yo‘l — ortiqchalik (parallel nusxalar), monitoring va tez tiklash."},
+   {"s":"Foydalanish qulayligi ham o‘lchanadi: vazifani bajarish vaqti, xatolar soni, muvaffaqiyat ulushi.","a":true,"e":"Foydalanuvchi testlarida shu metrikalar yig‘iladi."},
+   {"s":"NFR larni loyiha oxirida, test bosqichida yozish mumkin.","a":false,"e":"NFR arxitekturani belgilaydi — ular arxitekturadan oldin yozilishi kerak."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. To‘qqizlarni daqiqaga aylantiring" data-desc="Mavjudlik foizi (masalan, 99.9) kiritiladi. 30 kunlik oy va 365 kunlik yil uchun ruxsat etilgan to‘xtash vaqtini daqiqada, 1 xona kasr bilan chiqaring: «Oyiga: X daqiqa», «Yiliga: Y daqiqa»." data-stdin="99.9">
+  <script type="text/plain" class="kod">
+a = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"99.9","out":"Oyiga: 43.2 daqiqa\nYiliga: 525.6 daqiqa"},{"in":"99","out":"Oyiga: 432.0 daqiqa\nYiliga: 5256.0 daqiqa"},{"in":"99.99","out":"Oyiga: 4.3 daqiqa\nYiliga: 52.6 daqiqa"},{"in":"95.5","out":"Oyiga: 1944.0 daqiqa\nYiliga: 23652.0 daqiqa"}]</script>
+  <script type="text/plain" class="yechim">
+a = float(input())
+q = (100 - a) / 100
+print(f"Oyiga: {q * 30 * 24 * 60:.1f} daqiqa")
+print(f"Yiliga: {q * 365 * 24 * 60:.1f} daqiqa")
+  </script></div>
+
+  <div class="w-py" data-title="5. p95 va SLO" data-desc="Birinchi qatorda SLO chegarasi (ms), ikkinchisida javob vaqtlari (ms, bo‘sh joy bilan). p95 ni «eng yaqin o‘rin» (nearest-rank) usulida toping: saralangan ro‘yxatda k = ⌈0,95·n⌉-element. Chiqish: «p95: X ms», «O‘rtacha: Y ms» (1 xona kasr) va «SLO bajarildi» yoki «SLO buzildi» (p95 ≤ chegara bo‘lsa bajarildi). Float yaxlitlash xatosidan qochish uchun k ni butun sonlar bilan hisoblang." data-stdin="2000\n300 450 500 520 610 700 800 900 1200 2500">
+  <script type="text/plain" class="kod">
+chegara = int(input())
+v = sorted(map(int, input().split()))
+n = len(v)
+# k = ceil(95 * n / 100) — butun sonlarda: -(-95 * n // 100)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2000\n300 450 500 520 610 700 800 900 1200 2500","out":"p95: 2500 ms\nO‘rtacha: 848.0 ms\nSLO buzildi","nom":"o‘rtacha yaxshi, dum yomon"},{"in":"1000\n100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000","out":"p95: 1900 ms\nO‘rtacha: 1050.0 ms\nSLO buzildi","nom":"20 ta qiymat"},{"in":"800\n780 120 560 340","out":"p95: 780 ms\nO‘rtacha: 450.0 ms\nSLO bajarildi","nom":"saralanmagan kiritish"},{"in":"1500\n900","out":"p95: 900 ms\nO‘rtacha: 900.0 ms\nSLO bajarildi","nom":"bitta qiymat"}]</script>
+  <script type="text/plain" class="yechim">
+chegara = int(input())
+v = sorted(map(int, input().split()))
+n = len(v)
+k = -(-95 * n // 100)
+p95 = v[k - 1]
+print(f"p95: {p95} ms")
+print(f"O‘rtacha: {sum(v) / n:.1f} ms")
+print("SLO bajarildi" if p95 <= chegara else "SLO buzildi")
+  </script></div>
+
+  <div class="w-py" data-title="6. Arxitektura mavjudligi" data-desc="Birinchi qatorda ketma-ket bo‘g‘inlar soni n. Keyin har qatorda: nom mavjudlik_foizi nusxalar_soni. Har bir bo‘g‘in mavjudligi 1 − (1 − a)^k, umumiy — ko‘paytma. Chiqish: «Umumiy: X%» (3 xona kasr) va «Oyiga to‘xtash: Y daqiqa» (30 kunlik oy, 1 xona kasr)." data-stdin="3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1">
+  <script type="text/plain" class="kod">
+n = int(input())
+umumiy = 1.0
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1","out":"Umumiy: 99.888%\nOyiga to‘xtash: 48.6 daqiqa"},{"in":"2\nilova 99.5 1\nbaza 99.9 1","out":"Umumiy: 99.401%\nOyiga to‘xtash: 259.0 daqiqa","nom":"zaxirasiz"},{"in":"3\nbalanser 99.99 2\nilova 99 2\nbaza 99.9 1","out":"Umumiy: 99.890%\nOyiga to‘xtash: 47.5 daqiqa","nom":"MB — eng zaif bo‘g‘in"},{"in":"1\nserver 98 1","out":"Umumiy: 98.000%\nOyiga to‘xtash: 864.0 daqiqa","nom":"bitta server"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+umumiy = 1.0
+for _ in range(n):
+    nom, foiz, k = input().split()
+    a = float(foiz) / 100
+    umumiy *= 1 - (1 - a) ** int(k)
+print(f"Umumiy: {umumiy * 100:.3f}%")
+print(f"Oyiga to‘xtash: {(1 - umumiy) * 30 * 24 * 60:.1f} daqiqa")
+  </script></div>
+
+  <div class="w-sql" data-title="7. Jurnallardan SLI: endpointlar bo‘yicha" data-rows="8" data-desc="sorov jadvalida server jurnali bor (ms — javob vaqti). Har bir endpoint uchun: endpoint, soni, ortacha (ROUND(AVG(ms))), sekin_foiz — 2000 ms dan sekin so‘rovlar ulushi foizda (ROUND(100.0 * ... / COUNT(*), 1)). endpoint bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE sorov (id INTEGER PRIMARY KEY, endpoint TEXT, ms INTEGER, status INTEGER);
+INSERT INTO sorov VALUES
+(1,'/baholar',420,200),(2,'/baholar',380,200),(3,'/baholar',2600,200),(4,'/baholar',510,200),(5,'/baholar',3900,504),
+(6,'/jadval',300,200),(7,'/jadval',280,200),(8,'/jadval',350,200),(9,'/jadval',2100,200),
+(10,'/kirish',150,200),(11,'/kirish',170,200),(12,'/kirish',140,401),(13,'/kirish',160,200),(14,'/kirish',155,200),
+(15,'/baholar',450,200),(16,'/baholar',470,200),(17,'/jadval',320,200);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT endpoint, ms FROM sorov ORDER BY ms DESC;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT endpoint,
+       COUNT(*) AS soni,
+       ROUND(AVG(ms)) AS ortacha,
+       ROUND(100.0 * SUM(ms > 2000) / COUNT(*), 1) AS sekin_foiz
+FROM sorov
+GROUP BY endpoint
+ORDER BY endpoint;
+  </script></div>
+
+  <h3>8. Loyiha artefakti: SRS ning «Nofunksional talablar» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Kamida 10 ta NFR, ISO/IEC 25010 ning kamida 6 ta xarakteristikasini qamragan</li>
+    <li data-pts="2">Har bir NFR: ID, sharoit, Scale, Meter, Must va Plan qiymatlari</li>
+    <li data-pts="1">Mavjudlik talabi to‘xtash daqiqalariga aylantirilgan, arxitektura bo‘g‘inlari hisob-kitobi</li>
+    <li data-pts="1">Cho‘qqi yuklama hisobi (RPS, serverlar soni) asoslangan</li>
+    <li data-pts="1">Qonundan kelib chiquvchi cheklovlar (shaxsga doir ma’lumotlar) alohida ko‘rsatilgan</li>
+    <li data-pts="1">Har bir NFR uchun tekshirish usuli (yuklama testi, audit, foydalanuvchi testi)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Misol</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Sifat sifatlari</td><td>«tez», «ishonchli», «xavfsiz», «qulay»</td><td>metrika + chegara + sharoit</td></tr>
+    <tr><td>O‘rtacha bilan o‘lchash</td><td>«o‘rtacha javob ≤ 1 s»</td><td>«p95 ≤ 2 s, p99 ≤ 4 s, N foydalanuvchida»</td></tr>
+    <tr><td>Sharoitsiz raqam</td><td>«javob ≤ 2 s»</td><td>qaysi operatsiya, qanday yuklama, qaysi tarmoq</td></tr>
+    <tr><td>Erishib bo‘lmaydigan va’da</td><td>«100% mavjudlik»</td><td>narx bilan asoslangan foiz va texnik xizmat oynalari</td></tr>
+    <tr><td>Tekshirish usuli yo‘q</td><td>NFR bor, lekin hech kim o‘lchamaydi</td><td>har bir NFR uchun Meter va mas’ul shaxs</td></tr>
+    <tr><td>Arxitekturadan keyin yozish</td><td>tizim qurildi, keyin «99,9% bo‘lsin» deyildi</td><td>NFR → arxitektura qarorlari, aksincha emas</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: natijalar kuni uchun sig‘im rejasi</h3>
+    <p>Kiritiladi (har biri alohida qatorda, butun son): cho‘qqidagi bir vaqtdagi foydalanuvchilar <code>U</code>, bitta foydalanuvchi daqiqasiga yuboradigan so‘rovlar <code>r</code>, bitta server ko‘taradigan RPS <code>c</code>, zaxira (headroom) foizi <code>h</code>. Kerakli RPS = <code>U·r/60</code>. Bitta server faqat <code>c·(100 − h)/100</code> RPS gacha yuklanadi. Serverlar soni = yuqoriga yaxlitlangan (kerakli RPS / samarali sig‘im) <b>+ 1</b> (bitta server ishdan chiqsa ham ishlash uchun, N+1). Chiqish: <code>RPS: X</code> (1 xona kasr) va <code>Serverlar: N</code>. Yaxlitlashni butun sonlarda bajaring. <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Sig‘im rejasi" data-stdin="8000\n6\n150\n30" data-rows="12">
+    <script type="text/plain" class="kod">
+u = int(input())
+r = int(input())
+c = int(input())
+h = int(input())
+    </script>
+    <script type="application/json" class="testlar">[{"in":"8000\n6\n150\n30","out":"RPS: 800.0\nServerlar: 9","nom":"universitet natijalar kuni"},{"in":"300\n10\n50\n20","out":"RPS: 50.0\nServerlar: 3","nom":"klinika ertalabki cho‘qqi"},{"in":"20000\n3\n200\n25","out":"RPS: 1000.0\nServerlar: 8","nom":"marketpleys chegirmalar kuni"},{"in":"60\n1\n10\n0","out":"RPS: 1.0\nServerlar: 2","nom":"kichik tizim: baribir N+1"}]</script>
+    <script type="text/plain" class="yechim">
+u = int(input())
+r = int(input())
+c = int(input())
+h = int(input())
+rps = u * r / 60
+kerak = u * r * 100
+bir = 60 * c * (100 - h)
+serverlar = (kerak + bir - 1) // bir + 1
+print(f"RPS: {rps:.1f}")
+print("Serverlar:", serverlar)
+    </script></div>
+    <p style="margin-top:10px"><b>Muhokama uchun:</b> natijani yuqoridagi persentillar laboratoriyasi bilan solishtiring — nega serverlarni 100% gacha yuklash mumkin emas? Bandlik oshgan sari navbatdagi kutish vaqti chiziqli emas, keskin o‘sadi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Funksional va nofunksional talab farqi?","o":["FR — tizim nima qiladi; NFR — buni qanchalik yaxshi (tez, ishonchli, xavfsiz) qiladi","FR — muhim, NFR — ixtiyoriy","FR — foydalanuvchi uchun, NFR — faqat dasturchi uchun","Farqi yo‘q"],"a":0,"e":"NFR sifat xususiyatlari va cheklovlarni belgilaydi."},
+   {"q":"99,9% mavjudlikda 30 kunlik oyda ruxsat etilgan to‘xtash vaqti?","o":["≈ 43 daqiqa","≈ 4 daqiqa","≈ 7 soat","≈ 1 kun"],"a":0,"e":"0,001 × 43 200 daqiqa = 43,2 daqiqa."},
+   {"q":"Planguage’dagi «Meter» nima?","o":["Qiymatni qanday o‘lchash usuli (test, monitoring)","O‘lchov birligi","Minimal chegara","Maqsad qiymat"],"a":0,"e":"Scale — nima o‘lchanadi, Meter — qanday o‘lchanadi."},
+   {"q":"Nega javob vaqti talablari persentilda yoziladi?","o":["O‘rtacha sekin so‘rovlar «dumi»ni yashiradi","Persentil hisoblash osonroq","Standart shuni talab qiladi","O‘rtachani o‘lchab bo‘lmaydi"],"a":0,"e":"p95/p99 eng yomon tajribali foydalanuvchilarni ko‘rsatadi."},
+   {"q":"Ikki parallel ilova serveri (har biri 99,5%) zanjirda qanday mavjudlik beradi?","o":["99,9975%","99,5%","99%","100%"],"a":0,"e":"1 − 0,005² = 0,999975."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Nofunksional talab nima? Funksional talabdan farqini misolda ko‘rsating.</summary><p>Tizim funksiyalarini qanchalik yaxshi bajarishini belgilovchi talab. FR: «tizim baholarni ko‘rsatadi»; NFR: «8 000 foydalanuvchida baholar sahifasi p95 ≤ 2 s».</p></details>
+    <details class="qa"><summary>ISO/IEC 25010 xarakteristikalarini sanang.</summary><p>Funksional moslik, unumdorlik samaradorligi, moslashuvchanlik (compatibility), foydalanish qulayligi, ishonchlilik, xavfsizlik, qo‘llab-quvvatlanuvchanlik, ko‘chiriluvchanlik; 2023-tahrirda safety qo‘shilgan va ayrim nomlar yangilangan.</p></details>
+    <details class="qa"><summary>Planguage bo‘yicha NFR qanday yoziladi?</summary><p>Scale (o‘lchov), Meter (o‘lchash usuli), Must (minimal chegara), Plan (maqsad), kerak bo‘lsa Past va Wish qiymatlari bilan.</p></details>
+    <details class="qa"><summary>SLI, SLO va SLA farqi nimada?</summary><p>SLI — o‘lchanadigan ko‘rsatkich; SLO — shu ko‘rsatkich uchun ichki maqsad; SLA — mijoz bilan shartnomaviy majburiyat va buzilish oqibatlari.</p></details>
+    <details class="qa"><summary>RTO va RPO ni tushuntiring.</summary><p>RTO — avariyadan keyin xizmat tiklanishigacha ruxsat etilgan vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotlarning maksimal vaqt oralig‘i.</p></details>
+    <details class="qa"><summary>Ketma-ket va parallel komponentlar mavjudligi qanday hisoblanadi?</summary><p>Ketma-ket: A = A₁ · A₂ · …; k ta parallel nusxa: A = 1 − (1 − a)<sup>k</sup>.</p></details>
+    <details class="qa"><summary>Nega serverlarni 100% bandlikkacha yuklab bo‘lmaydi?</summary><p>Bandlik oshgan sari navbat va kutish vaqti keskin (nochiziqli) o‘sadi; shuningdek, bitta server ishdan chiqqanda zaxira sig‘im kerak.</p></details>
+    <details class="qa"><summary>Qonundan kelib chiquvchi NFR ga misol keltiring.</summary><p>Shaxsga doir ma’lumotlarni O‘zbekiston hududidagi serverlarda saqlash; tibbiy ma’lumotlarga kirishni rollar bo‘yicha cheklash va audit jurnalini yuritish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlariga qo‘yiladigan funksional va nofunksional talablarni shakllantirish»</b> (10 soat). Bu amaliyotda uning nofunksional qismini yakunlaysiz: variantingiz uchun kamida 10 ta Planguage shaklidagi NFR, mavjudlik va sig‘im hisob-kitoblari, cheklovlar ro‘yxati; so‘ng 6-amaliyotdagi FR lar bilan birlashtirib, to‘liq SRS loyihasini topshirasiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet AT: sessiya natijalari kuni (8 000 bir vaqtdagi foydalanuvchi).",
+   "Marketpleys: chegirmalar kuni, to‘lov va katalog sahifalari.",
+   "Avtovokzal chipta tizimi: bayram arafasidagi sotuv cho‘qqisi.",
+   "Klinika navbat tizimi: ertalabki yozilish cho‘qqisi va tibbiy ma’lumot maxfiyligi.",
+   "Bank mobil ilovasi: o‘tkazmalar, 24/7 mavjudlik va firibgarlikdan himoya.",
+   "Davlat xizmatlari portali: ariza topshirish muddati oxirgi kuni.",
+   "Shahar transport kartasi: validator oflayn rejimi va tranzaksiyalarni sinxronlash.",
+   "Ovqat yetkazish: tushlik vaqtidagi cho‘qqi va kuryer joylashuvini yangilash.",
+   "Maktab elektron kundaligi: chorak yakuni va ota-onalar bildirishnomalari.",
+   "Onlayn imtihon platformasi: 2 000 talaba bir vaqtda test topshiradi.",
+   "Mehmonxona bron tizimi: mavsum boshlanishi va xalqaro to‘lovlar.",
+   "Kommunal to‘lovlar tizimi: oy boshidagi to‘lov cho‘qqisi va hisob-kitob aniqligi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 10 ta o‘lchanadigan NFR (Scale, Meter, Must, Plan, sharoit), 6+ xarakteristika</td><td>2</td></tr>
+    <tr><td>Mavjudlik va sig‘im hisob-kitoblari, arxitekturaga ta’siri asoslangan</td><td>1</td></tr>
+    <tr><td>Cheklovlar va xavfsizlik talablari (qonunchilik bilan bog‘liq) to‘g‘ri ajratilgan</td><td>1</td></tr>
+    <tr><td>FR va NFR birlashtirilgan SRS: ID lar, kuzatuvchanlik, tekshirish usullari</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>NFR = qanchalik yaxshi</b>Funksiya bor, lekin sekin, ishonchsiz yoki xavfli bo‘lsa — tizim ishlamaydi.</div>
+    <div><b>ISO/IEC 25010</b>Sakkiz (2023 da to‘qqiz) xarakteristika — NFR larni unutmaslik uchun nazorat ro‘yxati.</div>
+    <div><b>Raqam + sharoit</b>Scale, Meter, Must, Plan va yuklama/vaqt sharoiti.</div>
+    <div><b>To‘qqizlar narxi</b>99,9% ≈ oyiga 43 daqiqa; har bir «to‘qqiz» arxitekturani qimmatlashtiradi.</div>
+    <div><b>Zanjir va parallel</b>Ketma-ket — ko‘paytma; parallel nusxalar ishonchlilikni oshiradi.</div>
+    <div><b>Persentil</b>O‘rtacha aldaydi — p95/p99 ni o‘lchang.</div>
+    <div><b>NFR → arxitektura</b>Sifat talablari arxitekturadan oldin yoziladi va uni belgilaydi.</div>
+  </div>
+</section>

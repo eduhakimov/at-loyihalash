@@ -1,0 +1,450 @@
+<!--meta
+{
+  "lead": "Talablar buyurtmachining boshida tayyor turmaydi — ularni <b>qazib olish</b> kerak. Bugun klinika onlayn navbat tizimi loyihasida manfaatdor tomonlarni aniqlaysiz va ularni kuch–qiziqish matritsasiga joylaysiz, bosh shifokor bilan intervyu simulyatorida savol berish san’atini sinaysiz, xom eslatmalarni talablar darajalari bo‘yicha ajratasiz va MoSCoW bilan birinchi reliz rejasini tuzasiz.",
+  "goals": [
+    "loyiha manfaatdor tomonlarini to‘liq aniqlab, ularni kuch–qiziqish matritsasi bo‘yicha tasniflay olasiz",
+    "intervyu, anketa, kuzatish, hujjatlar tahlili, seminar va prototiplash usullarini vaziyatga qarab tanlay olasiz",
+    "ochiq, yopiq va yo‘naltiruvchi savollarni farqlab, samarali intervyu savollarini tuza olasiz",
+    "talablarni biznes, foydalanuvchi, funksional, nofunksional talablar va cheklovlarga ajrata olasiz",
+    "talab matnidagi noaniq so‘zlarni avtomatik aniqlovchi oddiy dastur yoza olasiz",
+    "MoSCoW usuli bilan talablarni ustuvorlashtirib, sig‘imga mos reliz tarkibini hisoblay olasiz"
+  ],
+  "z": "So‘ra, tingla, yoz",
+  "pyto": "Eng xavfli talab — <b>hech kim aytmagan</b> talab. U odatda intervyu qilinmagan manfaatdor tomonda yoki «hamma biladi-ku» deb tilga olinmagan istisno holatda yashirinadi. Shuning uchun «kim bilan gaplashmadik?» degan savol «nima deb so‘radik?» savolidan muhimroq."
+}
+-->
+<div class="hook"><b class="q">Nega «mukammal ishlaydigan» navbat tizimidan registratorlar voz kechdi?</b><p>Klinika uchun chiroyli onlayn navbat tizimi qilindi. Bosh shifokor mamnun, dasturchilar g‘ururlanadi. Bir oydan keyin ma’lum bo‘ldiki, bemorlarning katta qismi — keksalar, ular registraturaga qo‘ng‘iroq qilishadi. Registratorlar uchun esa telefondagi bemorni tizimga tez yozish ekrani yo‘q edi: ular yana qog‘oz jurnalga qaytishdi. Nima uchun? Chunki talablar faqat bosh shifokordan yig‘ilgan, <b>registratorlar va keksa bemorlar bilan hech kim gaplashmagan</b>. Bugun aynan shu xatoning oldini olishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Talab (requirement)","d":"Tizim bajarishi kerak bo‘lgan imkoniyat yoki u qanoatlantirishi kerak bo‘lgan shart. Yaxshi talab tekshirib bo‘ladigan bo‘ladi."},
+   {"t":"Manfaatdor tomon (stakeholder)","d":"Tizimga ta’sir qiladigan yoki undan ta’sirlanadigan shaxs, guruh yoki tashkilot: buyurtmachi, foydalanuvchi, nazorat organi, xizmat ko‘rsatuvchi."},
+   {"t":"Talablarni aniqlash (elicitation)","d":"Manfaatdor tomonlardan va hujjatlardan talablarni yig‘ish jarayoni: intervyu, kuzatish, anketa, seminar, prototip."},
+   {"t":"Biznes talab","d":"Tashkilot darajasidagi maqsad: «kelmagan bemorlar ulushini 25% dan 10% gacha kamaytirish»."},
+   {"t":"Foydalanuvchi talabi","d":"Foydalanuvchi tizim yordamida bajarishi kerak bo‘lgan ish: «bemor uydan turib qabulga yozila oladi»."},
+   {"t":"Cheklov (constraint)","d":"Yechimni tanlashni cheklovchi shart: qonun talabi, byudjet, mavjud server, muddat, majburiy integratsiya."},
+   {"t":"Ochiq / yopiq savol","d":"Ochiq: «Hozir bu ish qanday bajariladi?» — hikoya beradi. Yopiq: «Sizga SMS kerakmi?» — faqat ha/yo‘q."},
+   {"t":"Kuch–qiziqish matritsasi","d":"Manfaatdor tomonlarni ta’sir kuchi va qiziqish darajasi bo‘yicha to‘rt guruhga ajratish: yaqindan boshqarish, qoniqtirib turish, xabardor qilish, kuzatish."},
+   {"t":"MoSCoW","d":"Ustuvorlashtirish usuli: Must (albatta), Should (kerak), Could (bo‘lsa yaxshi), Won’t (bu safar emas)."},
+   {"t":"Kuzatuvchanlik (traceability)","d":"Har bir talabning manbasi (kim aytgan) va undan keyingi artefaktlar (dizayn, test) bilan bog‘lanishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Talablar darajalari (klinika navbat tizimi misolida)</div>
+  <table><thead><tr><th>Daraja</th><th>Kim aytadi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Biznes talab</b></td><td>rahbariyat, buyurtmachi</td><td>Kelmagan bemorlar ulushini 6 oyda 25% dan 10% ga kamaytirish</td></tr>
+    <tr><td><b>Foydalanuvchi talabi</b></td><td>foydalanuvchilar</td><td>Bemor telefonidan bo‘sh vaqtni tanlab, qabulga yozila oladi</td></tr>
+    <tr><td><b>Funksional talab</b></td><td>tahlilchi (yuqoridagilardan chiqaradi)</td><td>Tizim qabuldan 24 soat oldin bemorga SMS eslatma yuborishi shart</td></tr>
+    <tr><td><b>Nofunksional talab</b></td><td>tahlilchi, arxitektor, IT bo‘lim</td><td>Bo‘sh vaqtlar ro‘yxati 2 soniyadan kam vaqtda ochilishi kerak</td></tr>
+    <tr><td><b>Cheklov</b></td><td>qonun, tashkilot siyosati</td><td>Bemorlarning shaxsga doir ma’lumotlari O‘zbekiston hududidagi serverlarda saqlanadi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>O‘zbekistonning «Shaxsga doir ma’lumotlar to‘g‘risida»gi qonuniga kiritilgan o‘zgartishlarga ko‘ra, fuqarolarning shaxsga doir ma’lumotlari mamlakat hududidagi texnik vositalarda qayta ishlanishi va saqlanishi talab etiladi. Bunday talab — <b>cheklov</b>: u arxitektura va xosting tanlovini oldindan belgilaydi.</p></div>
+
+  <div class="table-wrap"><div class="cap">5.2-jadval. Talablarni aniqlash usullari</div>
+  <table><thead><tr><th>Usul</th><th>Qachon yaxshi</th><th>Xavfi</th></tr></thead><tbody>
+    <tr><td>Intervyu</td><td>asosiy manfaatdor tomonlar, chuqur tushunish</td><td>suhbatdosh «nima qilishi»ni emas, «nima qilaman deb o‘ylashi»ni aytadi</td></tr>
+    <tr><td>Kuzatish (shadowing)</td><td>murakkab kundalik ish, yashirin qadamlar</td><td>ko‘p vaqt oladi; kuzatilayotgan odam o‘zini boshqacha tutadi</td></tr>
+    <tr><td>Anketa (so‘rovnoma)</td><td>ko‘p foydalanuvchi (500 bemor), statistik fikr</td><td>yangi g‘oya bermaydi, savollar sifatiga bog‘liq</td></tr>
+    <tr><td>Hujjatlar tahlili</td><td>reglament, buyruqlar, eski tizim hisobotlari</td><td>hujjat eskirgan bo‘lishi mumkin</td></tr>
+    <tr><td>Seminar (workshop, JAD)</td><td>turli tomonlarning qarama-qarshi talablarini kelishtirish</td><td>kuchli rahbar boshqalarni «bosib» qo‘yadi</td></tr>
+    <tr><td>Prototiplash</td><td>interfeys, noaniq g‘oyalar («ko‘rsam bilaman»)</td><td>buyurtmachi prototipni tayyor tizim deb o‘ylaydi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Kelmagan bemorlarni 10% gacha kamaytirish» — funksional talab.","a":false,"e":"Bu — <b>biznes talab</b> (maqsad). Undan funksional talablar (SMS eslatma, bekor qilish tugmasi) kelib chiqadi."},
+   {"s":"Anketa yangi, kutilmagan talablarni topishda eng kuchli usul.","a":false,"e":"Anketa oldindan o‘ylangan savollarga javob oladi. Kutilmagan talablar ko‘pincha kuzatish va ochiq intervyuda chiqadi."},
+   {"s":"Nazorat organi tizimdan foydalanmasa ham manfaatdor tomon bo‘lishi mumkin.","a":true,"e":"U qoidalar orqali tizimga kuchli ta’sir qiladi."},
+   {"s":"Har bir talab uchun «kim aytgan» ma’lumotini saqlash ortiqcha byurokratiya.","a":false,"e":"Manba ma’lum bo‘lmasa, talab o‘zgarganda kim bilan kelishishni bilmaysiz — bu kuzatuvchanlikning boshi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Talablarni aniqlash" data-sub="5-amaliy">
+  <h2>Tizimga qo‘yiladigan talablarni aniqlash</h2>
+  <p class="lead-p">Running case: tuman oilaviy poliklinikasi uchun onlayn navbat tizimi. To‘rt bosqich: manfaatdor tomonlar → intervyu → talablarni darajalarga ajratish → ustuvorlashtirish.</p>
+
+  <h3>Namunaviy topshiriq 1. Manfaatdor tomonlar reyestri</h3>
+  <ol class="steps">
+    <li><div class="st-title">«Kim?» savolini besh yo‘nalishda bering</div><p>Kim <b>pul to‘laydi</b> (bosh shifokor, boshqarma)? Kim <b>ishlatadi</b> (bemor, registrator, shifokor)? Kim <b>xizmat ko‘rsatadi</b> (IT bo‘lim, SMS-provayder)? Kim <b>nazorat qiladi</b> (sog‘liqni saqlash boshqarmasi, shaxsiy ma’lumotlar nazorati)? Kimga <b>ta’sir qiladi</b> (navbatda turadigan bemorlar, qo‘shni dorixona)?</p></li>
+    <li><div class="st-title">Har biriga ikki baho qo‘ying</div><p>Ta’sir kuchi (loyihani to‘xtata oladimi?) va qiziqish (natija unga qanchalik muhim?). Baholar subyektiv — shuning uchun ularni jamoada muhokama qiling.</p></li>
+    <li><div class="st-title">Matritsaga joylang va strategiya tanlang</div><p>Yuqori kuch + yuqori qiziqish — <b>yaqindan boshqarish</b> (har hafta uchrashuv). Yuqori kuch + past qiziqish — <b>qoniqtirib turish</b> (muhim qarorlar bo‘yicha xabar). Past kuch + yuqori qiziqish — <b>xabardor qilish</b> (demo, so‘rovnoma). Past/past — <b>kuzatish</b>.</p></li>
+    <li><div class="st-title">Aniqlash usulini biriktiring</div><p>Bosh shifokor — intervyu; registratorlar — kuzatish (bir kun ish joyida); bemorlar — anketa va prototip sinovi; boshqarma — hujjatlar tahlili (hisobot shakllari).</p></li>
+  </ol>
+
+  <h3>Kuch–qiziqish matritsasi</h3>
+  <p>Kartochkani tanlang va mos kvadrantni bosing. So‘ng «Tekshirish».</p>
+  <div class="card" id="a05-grid">
+    <style>
+      #a05-grid .a05-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a05-grid .a05-m{display:grid;grid-template-columns:28px 1fr 1fr;grid-template-rows:1fr 1fr 24px;gap:6px}
+      #a05-grid .a05-ax{font:600 .72rem var(--f-mono);color:var(--muted);display:flex;align-items:center;justify-content:center}
+      #a05-grid .a05-ax.v{writing-mode:vertical-rl;transform:rotate(180deg);grid-row:1/3}
+      #a05-grid .a05-ax.h{grid-column:2/4}
+      #a05-grid .a05-q{min-height:110px;padding:8px;border:1.5px solid rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a05-grid .a05-q.hot{border-color:rgba(253,230,138,.7);background:rgba(253,230,138,.06)}
+      #a05-grid .a05-q:hover{border-color:var(--accent-2)}
+      #a05-grid .a05-q h5{margin:0 0 6px;font:600 .78rem var(--f-mono);color:var(--accent)}
+      #a05-grid .a05-c{display:inline-block;margin:3px 0;padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.84rem;text-align:left;cursor:pointer}
+      #a05-grid .a05-q .a05-c{display:block;width:100%}
+      #a05-grid .a05-c.sel{outline:2px solid var(--accent-2);outline-offset:1px}
+      #a05-grid .a05-c.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a05-grid .a05-c.bad{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a05-grid .a05-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a05-grid .a05-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-odamlar: Manfaatdor tomonlar xaritasi</h4>
+    <div class="a05-pool"></div>
+    <div class="a05-m">
+      <div class="a05-ax v">TA’SIR KUCHI →</div>
+      <div class="a05-q hot" data-q="1"><h5>Qoniqtirib turish</h5></div>
+      <div class="a05-q hot" data-q="0"><h5>Yaqindan boshqarish</h5></div>
+      <div class="a05-q" data-q="3"><h5>Kuzatish</h5></div>
+      <div class="a05-q" data-q="2"><h5>Xabardor qilish</h5></div>
+      <div class="a05-ax h">QIZIQISH →</div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a05-chk" type="button">Tekshirish</button><button class="btn sm a05-rst" type="button">↻ Qaytadan</button><span class="a05-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a05-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-grid'); if(!w) return;
+    var Q=['Yaqindan boshqarish','Qoniqtirib turish','Xabardor qilish','Kuzatish'];
+    var IT=[
+      ['Bosh shifokor (buyurtmachi, byudjet egasi)',0,'Loyihani to‘xtata oladi va natijaga eng ko‘p qiziqadi.'],
+      ['IT bo‘lim boshlig‘i (qabul qiladi, xizmat ko‘rsatadi)',0,'Texnik qabul uning imzosiga bog‘liq; tizim bilan har kuni ishlaydi.'],
+      ['Viloyat sog‘liqni saqlash boshqarmasi',1,'Hisobot shakllari va qoidalarni belgilaydi, lekin loyiha tafsilotlariga qiziqmaydi.'],
+      ['Shaxsga doir ma’lumotlar bo‘yicha nazorat organi',1,'Talablari majburiy (cheklov), lekin loyihaning kundalik ishiga aralashmaydi.'],
+      ['Bemorlar',2,'Natijaga juda qiziqadi, lekin loyiha qarorlariga bevosita ta’sir qila olmaydi.'],
+      ['Registratorlar',2,'Har kuni ishlatadi, tizim ularning ishini o‘zgartiradi; qaror qabul qilmaydi.'],
+      ['SMS-provayder',3,'Xizmat ko‘rsatadi, loyiha natijasiga ham, qarorlarga ham kam ta’sir.'],
+      ['Klinika yonidagi dorixona',3,'Bilvosita ta’sirlanadi (bemor oqimi), qiziqishi va kuchi past.']
+    ];
+    var place={}, sel=null;
+    var pool=w.querySelector('.a05-pool'), fb=w.querySelector('.a05-fb'), sc=w.querySelector('.a05-sc'), qs=w.querySelectorAll('.a05-q');
+    function chip(i){ var b=document.createElement('button'); b.type='button'; b.className='a05-c'+(sel===i?' sel':''); b.textContent=IT[i][0]; b.dataset.i=i; return b; }
+    function render(){
+      pool.innerHTML=''; var left=0;
+      IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hamma kartochka joylandi — «Tekshirish»ni bosing.</span>';
+      qs.forEach(function(q){ var k=+q.dataset.q; q.querySelectorAll('.a05-c').forEach(function(x){x.remove();});
+        IT.forEach(function(it,i){ if(place[i]===k){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; q.appendChild(c); } }); });
+    }
+    qs.forEach(function(q){ q.onclick=function(){ if(sel==null){ fb.textContent='Avval kartochkani tanlang.'; return; } place[sel]=+q.dataset.q; sel=null; fb.textContent=''; render(); }; });
+    w.querySelector('.a05-chk').onclick=function(){ var ok=0,n=0,msg=[];
+      IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+Q[it[1]]+': '+it[2]); });
+      w.querySelectorAll('.a05-q .a05-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+IT.length;
+      fb.innerHTML= ok===IT.length ? 'To‘g‘ri! Endi har bir guruh uchun aloqa strategiyasini yozing: kim bilan har hafta, kim bilan faqat muhim bosqichlarda uchrashasiz?' : (n<IT.length?'Joylanmagan: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+    };
+    w.querySelector('.a05-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Intervyu simulyatori: bosh shifokor bilan 20 daqiqa</h3>
+  <p>Sizda faqat <b>6 ta savol</b> berishga vaqt bor. Yashirin 8 ta talab bor. Savollarni tanlang — bosh shifokor javob beradi, siz esa topilgan talablarni ko‘rasiz. Yopiq va yo‘naltiruvchi savollar vaqtni yeydi, lekin kam ma’lumot beradi.</p>
+  <div class="card" id="a05-iv">
+    <style>
+      #a05-iv .a05-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#a05-iv .a05-g{grid-template-columns:1fr}}
+      #a05-iv .a05-ql button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.88rem;cursor:pointer}
+      #a05-iv .a05-ql button:hover:not(:disabled){border-color:var(--accent-2)}
+      #a05-iv .a05-ql button:disabled{opacity:.45;cursor:default}
+      #a05-iv .a05-chat{max-height:340px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.12);font-size:.88rem}
+      #a05-iv .a05-chat p{margin:6px 0;padding:7px 10px;border-radius:9px}
+      #a05-iv .a05-chat .s{background:rgba(125,211,252,.12)}
+      #a05-iv .a05-chat .j{background:rgba(253,230,138,.10)}
+      #a05-iv .a05-chat .t{font:600 .78rem var(--f-mono);color:var(--ok);background:none;padding:0 10px}
+      #a05-iv .a05-chat .x{font:600 .78rem var(--f-mono);color:var(--warn);background:none;padding:0 10px}
+      #a05-iv .a05-top{font:600 .9rem var(--f-mono);color:var(--accent-2);margin-bottom:6px}
+      #a05-iv .a05-res{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+      #a05-iv .a05-res:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-mikrofon: Intervyu</h4>
+    <div class="a05-top"></div>
+    <div class="a05-g"><div class="a05-ql"></div><div class="a05-chat"><p style="color:var(--muted)">Savol tanlang…</p></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a05-end" type="button">Intervyuni yakunlash</button><button class="btn sm a05-again" type="button">↻ Qaytadan</button></div>
+    <div class="a05-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-iv'); if(!w) return;
+    var R=['Bemor internet (sayt yoki bot) orqali qabulga yozila oladi','Qabuldan oldin bemorga SMS eslatma yuboriladi','Bitta shifokorga bir vaqtga bitta bemor, qabul 15 daqiqalik slot','Registrator shifokor jadvalini o‘zgartira oladi va yozilganlarni ko‘chiradi','Viloyat boshqarmasiga oylik qabullar hisoboti','Bemor shaxsga doir ma’lumotlari himoyalanadi, kirish rollar bo‘yicha','Internet uzilsa ham registratura ishlashda davom etadi','Telefon qilgan (keksa) bemorni registrator tez yoza oladi'];
+    var Q=[
+      ['Hozir bemorlar qabulga qanday yoziladi? Kuningiz qanday o‘tadi, aytib bering.','ochiq','Ertalab 7 dan navbat. Keksalar asosan registraturaga qo‘ng‘iroq qiladi, yoshlar esa «internetdan yozilsak bo‘lmaydimi?» deb so‘raydi. Har bir qabulga 15 daqiqa ajratamiz.',[0,7,2]],
+      ['Sizga onlayn yozilish kerak, shunday emasmi?','yo‘naltiruvchi','Ha, albatta kerak.',[0]],
+      ['Hozirgi ishda sizni eng ko‘p nima bezovta qiladi?','ochiq','Yozilganlarning har to‘rtinchisi kelmaydi — shifokor bo‘sh o‘tiradi. Ba’zan esa bitta vaqtga ikki kishini yozib qo‘yishadi, janjal chiqadi.',[1,2]],
+      ['Tizim interfeysi qaysi rangda bo‘lsin?','keraksiz','Bilmadim… ko‘k bo‘lsa kerak. Bu sizning ishingiz-ku.',[]],
+      ['Qabullar bo‘yicha kimlar hisobot so‘raydi va qanday shaklda?','ochiq','Viloyat boshqarmasi har oy shifokorlar bo‘yicha qabullar soni va kelmaganlarni so‘raydi, o‘z shakli bor.',[4]],
+      ['Internet yoki elektr uzilsa, hozir nima qilasiz?','istisno holat','O‘tgan qishda ikki kun internet bo‘lmadi. Registratura qog‘ozga yozdi, keyin hammasini qayta kiritdik. Tizim bunda ham ishlasin.',[6]],
+      ['Bemorlar haqida qanday ma’lumot yig‘asiz va uni kim ko‘ra oladi?','ochiq','Pasport, telefon, tashxis. Tashxisni faqat shifokor ko‘rishi kerak, registrator emas. Ma’lumot sizib chiqsa, javobgarlik bizda.',[5]],
+      ['Shifokor kasal bo‘lib qolsa yoki ta’tilga chiqsa, yozilgan bemorlar bilan nima bo‘ladi?','istisno holat','Registrator hammaga qo‘ng‘iroq qilib, boshqa kunga yoki boshqa shifokorga ko‘chiradi. Jadvalni u o‘zgartiradi.',[3]],
+      ['Tizim React’da yozilsinmi yoki Angular’da?','keraksiz','Men shifokorman, bu so‘zlarni birinchi eshityapman.',[]],
+      ['Tez ishlaydigan tizim kerak, to‘g‘rimi?','yo‘naltiruvchi','To‘g‘ri, tez bo‘lsin.',[]]
+    ];
+    var LIM=6, asked=[], found={};
+    var ql=w.querySelector('.a05-ql'), chat=w.querySelector('.a05-chat'), top=w.querySelector('.a05-top'), res=w.querySelector('.a05-res');
+    function head(){ var n=Object.keys(found).length; top.textContent='Savollar: '+asked.length+' / '+LIM+' · Topilgan talablar: '+n+' / '+R.length; }
+    function build(){ asked=[]; found={}; res.textContent=''; chat.innerHTML='<p style="color:var(--muted)">Savol tanlang…</p>'; ql.innerHTML='';
+      Q.forEach(function(q,i){ var b=document.createElement('button'); b.type='button'; b.textContent=q[0]; b.onclick=function(){ ask(i,b); }; ql.appendChild(b); }); head(); }
+    function ask(i,b){ if(asked.length>=LIM){ return; } if(!asked.length) chat.innerHTML=''; asked.push(i); b.disabled=true; var q=Q[i];
+      var h='<p class="s"><b>Siz:</b> '+q[0]+'</p><p class="j"><b>Bosh shifokor:</b> '+q[2]+'</p>', nw=[];
+      q[3].forEach(function(r){ if(!found[r]){ found[r]=1; nw.push(R[r]); } });
+      h+= nw.length ? '<p class="t">+ yangi talab: '+nw.join('; ')+'</p>' : '<p class="x">Yangi talab topilmadi ('+q[1]+' savol)</p>';
+      chat.insertAdjacentHTML('beforeend',h); chat.scrollTop=chat.scrollHeight; head();
+      if(asked.length>=LIM){ ql.querySelectorAll('button').forEach(function(x){x.disabled=true;}); fin(); } }
+    function fin(){ var n=Object.keys(found).length, miss=R.filter(function(r,i){return !found[i];});
+      var bad=asked.filter(function(i){return Q[i][1]==='yo‘naltiruvchi'||Q[i][1]==='keraksiz';}).length;
+      res.innerHTML='<b>Natija: '+n+' / '+R.length+' talab.</b> '+(n===R.length?'A’lo — siz ochiq va istisno holat savollaridan to‘g‘ri foydalandingiz.':'')+(bad?'<br>Samarasiz savollar: '+bad+' ta. Yo‘naltiruvchi savol javobni oldindan «tiqishtiradi», keraksiz savol esa suhbatdosh vaqtini yeydi.':'')+(miss.length?'<br><b>Topilmagan talablar:</b><br>• '+miss.join('<br>• ')+'<br>Bularni boshqa manfaatdor tomonlar (registrator, boshqarma) bilan suhbatda yoki kuzatish orqali topish mumkin edi.':''); }
+    w.querySelector('.a05-end').onclick=function(){ ql.querySelectorAll('button').forEach(function(x){x.disabled=true;}); fin(); };
+    w.querySelector('.a05-again').onclick=build;
+    build();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Xom eslatmadan talablar ro‘yxatiga</h3>
+  <p>Intervyudan keyin sizda shunday eslatma bor: <i>«Kelmaganlar ko‘p, 25% atrofida, yarim yil ichida kamida 10% ga tushirish kerak. Eslatma SMS bo‘lsin. Tashxisni registrator ko‘rmasin. Bayramda yuklama ikki baravar oshadi. Viloyatga oylik hisobot».</i></p>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Eslatmadan ajratilgan talablar</div>
+  <table><thead><tr><th>ID</th><th>Talab</th><th>Daraja</th><th>Manba</th></tr></thead><tbody>
+    <tr><td>BT-01</td><td>Kelmagan bemorlar ulushini 6 oyda 25% dan 10% gacha kamaytirish</td><td>biznes</td><td>bosh shifokor</td></tr>
+    <tr><td>FT-01</td><td>Tizim qabuldan 24 soat oldin bemorga SMS eslatma yuborishi shart</td><td>funksional</td><td>bosh shifokor</td></tr>
+    <tr><td>FT-02</td><td>Bemor SMS dagi havola orqali qabulni bekor qila olishi kerak</td><td>funksional</td><td>BT-01 dan kelib chiqqan</td></tr>
+    <tr><td>NT-01</td><td>Tashxis maydoni faqat «shifokor» roliga ko‘rinadi</td><td>nofunksional (xavfsizlik)</td><td>bosh shifokor</td></tr>
+    <tr><td>NT-02</td><td>Tizim odatiy yuklamaning 2 baravariga ham javob vaqtini saqlashi kerak</td><td>nofunksional (unumdorlik)</td><td>bosh shifokor</td></tr>
+    <tr><td>FT-03</td><td>Tizim boshqarma shaklida oylik qabullar hisobotini chiqaradi</td><td>funksional</td><td>boshqarma (hujjat tahlili)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>FT-02 ni hech kim aytmagan — u <b>biznes talabdan mantiqan chiqarilgan</b>. Bunday talablarni albatta manfaatdor tomon bilan tasdiqlang: «Bemor SMS orqali bekor qilsa, bo‘shagan vaqt boshqaga beriladimi?» — yangi savol, yangi talab.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Talablarni aniqlash amaliyoti"><script type="application/json">
+  [{"t":"Yo‘naltiruvchi savol","task":"<p>Tahlilchi so‘radi: «Sizga mobil ilova kerak, shunday emasmi?» Bosh shifokor: «Ha».</p>","predict":{"q":"Bu javob qanchalik ishonchli talab?","o":["Ishonchsiz: savol javobni o‘zi aytib qo‘ygan","To‘liq ishonchli","Bu biznes talab","Bu cheklov"],"a":0},"result":"<b>Ishonchsiz.</b>","why":"Yo‘naltiruvchi savolga ko‘pchilik «ha» deydi. Haqiqiy ehtiyoj (balki telefon orqali yozilish yetarlidir) noma’lum qoldi.","more":"Yaxshiroq: «Bemorlar siz bilan hozir qanday bog‘lanadi? Qaysi usul ularga qulay?»"},
+   {"t":"Kuzatish kuchi","task":"<p>Registrator intervyuda «bemorni yozish 1 daqiqa oladi» dedi. Kuzatishda esa har yozishda u 3 ta turli daftarni tekshirib, 4 daqiqa sarflagani ko‘rindi.</p>","predict":{"q":"Qaysi ma’lumotga tayanish kerak?","o":["Kuzatish natijasiga — haqiqiy jarayon shu","Intervyuga — u o‘z ishini yaxshi biladi","O‘rtachasiga — 2,5 daqiqa","Hech qaysisiga"],"a":0},"result":"<b>Kuzatish</b>.","why":"Odamlar odatiy ishni soddalashtirib aytadi; yashirin qadamlar (3 ta daftar) faqat kuzatishda ko‘rinadi.","more":"Bu yashirin qadamlar — yangi talablar: «tizim bemor tarixini bitta ekranda ko‘rsatsin»."},
+   {"t":"Unutilgan tomon","task":"<p>Loyiha jamoasi bosh shifokor, shifokorlar va IT bo‘lim bilan gaplashdi. Tizim ishga tushdi va bir oydan keyin boshqarma hisobot shaklini qabul qilmadi.</p>","predict":{"q":"Qaysi xato qilingan?","o":["Manfaatdor tomon (boshqarma) aniqlanmagan, hujjat tahlili qilinmagan","Dastur sekin","Server kuchsiz","Bemorlar norozi"],"a":0},"result":"<b>Manfaatdor tomon tushib qolgan.</b>","why":"Boshqarma tizimdan foydalanmaydi, lekin qoidalari majburiy — «qoniqtirib turish» guruhi.","more":"Reyestrni besh yo‘nalish (to‘laydi, ishlatadi, xizmat qiladi, nazorat qiladi, ta’sirlanadi) bo‘yicha tekshiring."},
+   {"t":"MoSCoW","task":"<p>Birinchi reliz sig‘imi — 20 birlik. Must talablar yig‘indisi 24 birlik chiqdi.</p>","predict":{"q":"To‘g‘ri harakat qaysi?","o":["Must ro‘yxatini buyurtmachi bilan qayta ko‘rib chiqish yoki sig‘imni oshirish","Ba’zi Must larni jimgina tashlab yuborish","Should larni olib, Must larni keyinga qoldirish","Hech narsa qilmaslik"],"a":0},"result":"<b>Qayta kelishish.</b>","why":"Must — «busiz reliz ma’nosiz» degani. Agar ular sig‘imga sig‘masa, yo Must emas, yo reja noreal.","more":"Amaliyotda Must ulushi umumiy hajmning taxminan 60% idan oshmasligi tavsiya qilinadi, aks holda xavf uchun zaxira qolmaydi."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Manfaatdor tomonlar: kim to‘laydi, ishlatadi, xizmat qiladi, nazorat qiladi, ta’sirlanadi.</li>
+    <li>Kuch–qiziqish: yaqindan boshqarish, qoniqtirib turish, xabardor qilish, kuzatish.</li>
+    <li>Ochiq va istisno holat savollari eng ko‘p talab beradi; yo‘naltiruvchi savol — eng kam.</li>
+    <li>Darajalar: biznes → foydalanuvchi → funksional + nofunksional; alohida — cheklovlar.</li>
+    <li>MoSCoW: Must sig‘imga sig‘masa — reja noreal; har bir talabning manbasi yoziladi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baholash tizimi uchun nafaqat dekanat, balki o‘qituvchi va talabaning ham kundalik ishini kuzating.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Sotuvchilar uchun anketa (minglab respondent) + 10 ta faol sotuvchi bilan chuqur intervyu.</div>
+    <div><span class="e">:ik-bino:</span><b>Davlat xizmati</b>Me’yoriy hujjatlar tahlili — majburiy cheklovlarning asosiy manbai.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: usul tanlash, daraja aniqlash, talablarni aniqlash jarayoni, noaniqlik detektori, kuzatuvchanlik so‘rovi va artefakt.</p>
+
+  <div class="w-match" data-title="1. Vaziyat va aniqlash usuli"><script type="application/json">
+  [["500 ta bemorning qulay qabul vaqti haqidagi fikrini bilish","Anketa (so‘rovnoma)"],
+   ["Registrator ishidagi yashirin qadamlarni topish","Kuzatish (shadowing)"],
+   ["Boshqarmaning oylik hisobot shaklini aniqlash","Hujjatlar tahlili"],
+   ["Bosh shifokorning maqsad va muammolarini chuqur tushunish","Intervyu"],
+   ["Shifokorlar va registratorlarning qarama-qarshi talablarini kelishtirish","Seminar (workshop)"],
+   ["«Ko‘rsam bilaman» degan buyurtmachiga ekranlarni tasdiqlatish","Prototiplash"],
+   ["Boshqa klinikalarning onlayn navbat xizmatlari qanday ishlashini o‘rganish","Raqobatchilar tahlili (benchmarking)"],
+   ["Yangi g‘oyalarni tez yig‘ish uchun jamoa bilan erkin muhokama","Aqliy hujum (brainstorming)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Talab darajasini aniqlang"><script type="application/json">
+  [{"q":"«Klinika registraturasidagi navbatni 30 daqiqadan 10 daqiqagacha qisqartirish»","o":["Biznes talab","Funksional talab","Cheklov","Nofunksional talab"],"a":0,"e":"Tashkilot maqsadi — biznes talab."},
+   {"q":"«Shifokor o‘zining ertangi qabullar ro‘yxatini ko‘ra oladi»","o":["Foydalanuvchi talabi","Biznes talab","Cheklov","Nofunksional talab"],"a":0,"e":"Foydalanuvchi bajaradigan ish."},
+   {"q":"«Tizim bemor yozilganda bo‘sh slotni band qiladi va boshqalarga ko‘rsatmaydi»","o":["Funksional talab","Biznes talab","Cheklov","Foydalanuvchi talabi"],"a":0,"e":"Tizim xatti-harakati — funksional talab."},
+   {"q":"«Tizim klinikaning mavjud Windows Server’ida ishlashi kerak»","o":["Cheklov","Funksional talab","Biznes talab","Foydalanuvchi talabi"],"a":0,"e":"Yechim tanlovini cheklovchi shart."},
+   {"q":"«Qabul jadvali 200 ta bir vaqtdagi foydalanuvchida 2 soniyada ochiladi»","o":["Nofunksional talab","Funksional talab","Biznes talab","Cheklov"],"a":0,"e":"Sifat xususiyati (unumdorlik)."},
+   {"q":"«Bemorlar ma’lumotlari O‘zbekiston hududidagi serverlarda saqlanadi»","o":["Cheklov (qonun talabi)","Funksional talab","Foydalanuvchi talabi","Biznes talab"],"a":0,"e":"Qonunchilikdan kelib chiquvchi majburiy cheklov."}]
+  </script></div>
+
+  <div class="w-tf" data-title="3. Intervyu savollari"><script type="application/json">
+  [{"s":"«Hozir bu ishni qanday bajarasiz, ko‘rsatib bera olasizmi?» — yaxshi ochiq savol.","a":true,"e":"Jarayon haqida hikoya va namoyish beradi."},
+   {"s":"«Tizim tez ishlashi kerak, to‘g‘rimi?» — nofunksional talabni aniqlashning yaxshi usuli.","a":false,"e":"Yo‘naltiruvchi va noaniq. Yaxshiroq: «Bemor qancha kutsa, norozi bo‘ladi? Eng gavjum soat qachon?»"},
+   {"s":"Istisno holatlar haqidagi savollar («agar … bo‘lmasa-chi?») yashirin talablarni ochadi.","a":true,"e":"Internet uzilishi, shifokor ta’tili kabi holatlar."},
+   {"s":"Intervyuda texnologiya tanlovini buyurtmachidan so‘rash kerak.","a":false,"e":"Buyurtmachi muammo va maqsadni biladi; texnologiya — loyihachi qarori (agar cheklov bo‘lmasa)."},
+   {"s":"Intervyudan keyin qisqa xulosani suhbatdoshga yuborib tasdiqlatish foydali.","a":true,"e":"Noto‘g‘ri tushunilgan joylar erta aniqlanadi."},
+   {"s":"Bitta asosiy manfaatdor tomon bilan intervyu yetarli.","a":false,"e":"Turli rollar turli talablar beradi; foydalanuvchilar ham, nazoratchilar ham kerak."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Talablar muhandisligi jarayoni"><script type="application/json">
+  ["Manfaatdor tomonlarni aniqlash va reyestr tuzish",
+   "Talablarni aniqlash (intervyu, kuzatish, hujjatlar)",
+   "Tahlil: ziddiyatlarni topish, darajalarga ajratish, ustuvorlashtirish",
+   "Spetsifikatsiya: talablarni hujjatda rasmiylashtirish",
+   "Validatsiya: manfaatdor tomonlar bilan tekshirish va tasdiqlash",
+   "Boshqarish: o‘zgarishlarni nazorat qilish va kuzatuvchanlik"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Noaniq so‘zlar detektori" data-desc="Bitta talab matni kiritiladi. Quyidagi noaniq so‘zlardan qaysilari matnda alohida so‘z sifatida uchrashini toping (katta-kichik harf farq qilmaydi): tez, qulay, oson, yaxshi, ko‘p, zamonaviy, chiroyli, optimal, tushunarli, moslashuvchan. Topilganlarni shu ro‘yxatdagi tartibda «Noaniq so‘zlar: a, b» ko‘rinishida chiqaring; hech biri bo‘lmasa — «Noaniq so‘z yo‘q». «tezlik» yoki «ko‘proq» kabi so‘zlar hisoblanmaydi." data-stdin="Tizim tez va qulay ishlashi kerak.">
+  <script type="text/plain" class="kod">
+import re
+NOANIQ = ["tez", "qulay", "oson", "yaxshi", "ko‘p", "zamonaviy", "chiroyli", "optimal", "tushunarli", "moslashuvchan"]
+matn = input().lower()
+sozlar = re.findall(r"[a-z‘’]+", matn)   # matnni so‘zlarga ajratadi
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Tizim tez va qulay ishlashi kerak.","out":"Noaniq so‘zlar: tez, qulay"},{"in":"Tizim bemorga qabul vaqtini SMS orqali 24 soat oldin yuborishi shart.","out":"Noaniq so‘z yo‘q","nom":"yaxshi talab"},{"in":"Interfeys zamonaviy, chiroyli va tushunarli bo‘lsin, ko‘p foydalanuvchiga xizmat qilsin.","out":"Noaniq so‘zlar: ko‘p, zamonaviy, chiroyli, tushunarli","nom":"ro‘yxat tartibi"},{"in":"Hisobot tezlik bilan emas, OPTIMAL tarzda tuzilsin.","out":"Noaniq so‘zlar: optimal","nom":"tezlik hisoblanmaydi, katta harf"},{"in":"Ko‘proq ma’lumot ko‘rsatilsin.","out":"Noaniq so‘z yo‘q","nom":"ko‘proq ≠ ko‘p"}]</script>
+  <script type="text/plain" class="yechim">
+import re
+NOANIQ = ["tez", "qulay", "oson", "yaxshi", "ko‘p", "zamonaviy", "chiroyli", "optimal", "tushunarli", "moslashuvchan"]
+matn = input().lower()
+sozlar = re.findall(r"[a-z‘’]+", matn)
+topildi = [s for s in NOANIQ if s in sozlar]
+if topildi:
+    print("Noaniq so‘zlar:", ", ".join(topildi))
+else:
+    print("Noaniq so‘z yo‘q")
+  </script></div>
+
+  <div class="w-sql" data-title="6. Kuzatuvchanlik: kim bilan gaplashmadik?" data-rows="7" data-desc="tomon jadvalida manfaatdor tomonlar, talab jadvalida talablar va ularning manbasi (tomon_id) bor. Har bir manfaatdor tomon uchun undan kelgan talablar sonini chiqaring — talab bermaganlar ham (0 bilan) ko‘rinsin. Ustunlar: nom, soni. Avval soni bo‘yicha kamayish, keyin nom bo‘yicha.">
+  <script type="text/plain" class="baza">
+CREATE TABLE tomon (id INTEGER PRIMARY KEY, nom TEXT, guruh TEXT);
+CREATE TABLE talab (id TEXT PRIMARY KEY, matn TEXT, tomon_id INTEGER);
+INSERT INTO tomon VALUES (1,'Bosh shifokor','yaqindan boshqarish'),(2,'Registratorlar','xabardor qilish'),(3,'Bemorlar','xabardor qilish'),(4,'IT bo‘lim','yaqindan boshqarish'),(5,'Viloyat boshqarmasi','qoniqtirib turish');
+INSERT INTO talab VALUES
+('BT-01','Kelmaganlarni 10% gacha kamaytirish',1),('FT-01','24 soat oldin SMS eslatma',1),('FT-02','SMS orqali bekor qilish',1),
+('FT-04','Telefon orqali tez yozish ekrani',2),('NT-01','Tashxis faqat shifokorga ko‘rinadi',1),('NT-03','Kunlik zaxira nusxa',4),
+('FT-05','Shifokor jadvalini o‘zgartirish',2),('NT-04','Bir vaqtda 200 foydalanuvchi',4),('FT-06','Bot orqali yozilish',3);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM talab;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT t.nom, COUNT(q.id) AS soni
+FROM tomon t LEFT JOIN talab q ON q.tomon_id = t.id
+GROUP BY t.id, t.nom
+ORDER BY soni DESC, t.nom;
+  </script></div>
+
+  <h3>7. Loyiha artefakti: talablarni aniqlash paketi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Manfaatdor tomonlar reyestri (kamida 8 ta) va kuch–qiziqish matritsasi</li>
+    <li data-pts="1">Har bir guruh uchun aloqa strategiyasi va aniqlash usuli</li>
+    <li data-pts="2">Kamida 10 ta ochiq va 3 ta istisno holat savolidan iborat intervyu rejasi</li>
+    <li data-pts="2">Kamida 15 ta talab: ID, matn, daraja, manba bilan jadval</li>
+    <li data-pts="1">MoSCoW ustuvorliklari va birinchi reliz tarkibi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat buyurtmachi bilan gaplashish</td><td>haqiqiy foydalanuvchi tizimni rad etadi</td><td>har bir rol vakilidan kamida bittasi bilan suhbat yoki kuzatish</td></tr>
+    <tr><td>Yo‘naltiruvchi savollar</td><td>«ha» javoblari, haqiqiy ehtiyoj noma’lum</td><td>ochiq savol: «qanday?», «nega?», «oxirgi marta qanday bo‘lgan?»</td></tr>
+    <tr><td>Yechimni talab deb yozish («mobil ilova bo‘lsin»)</td><td>muqobil, arzonroq yechimlar ko‘rilmaydi</td><td>ehtiyojni yozing: «bemor uydan turib yozila oladi»</td></tr>
+    <tr><td>Biznes talabni o‘lchovsiz qoldirish</td><td>loyiha muvaffaqiyatini baholab bo‘lmaydi</td><td>raqam va muddat: «6 oyda 25% → 10%»</td></tr>
+    <tr><td>Manbasiz talablar</td><td>o‘zgarishni kim bilan kelishish noma’lum</td><td>har bir talabga manba va sana</td></tr>
+    <tr><td>Hamma narsa Must</td><td>ustuvorlik ma’nosini yo‘qotadi, reja buziladi</td><td>Must ni «busiz reliz ma’nosiz» testi bilan tekshiring</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: MoSCoW reliz rejalashtiruvchisi</h3>
+    <p>Birinchi qatorda reliz sig‘imi (birlikda), ikkinchisida talablar soni <code>n</code>, keyin har qatorda: <code>ID ustuvorlik hajm</code> (ustuvorlik: M, S, C yoki W). Qoida: barcha M albatta kiradi — agar ularning yig‘indisi sig‘imdan oshsa, <code>Xato: Must talablar sig‘imdan oshdi</code> chiqaring. Aks holda M lardan keyin S lar, so‘ng C lar <b>berilish tartibida</b>, sig‘imga sig‘sa qo‘shiladi; W lar hech qachon kirmaydi. Chiqish: <code>Reliz: ID ID …</code> (qo‘shilish tartibida) va <code>Band: X / sig‘im</code>. <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="MoSCoW reliz" data-stdin="20\n6\nT1 M 5\nT2 S 6\nT3 M 4\nT4 C 3\nT5 W 2\nT6 S 8" data-rows="18">
+    <script type="text/plain" class="kod">
+sigim = int(input())
+n = int(input())
+t = []
+for _ in range(n):
+    i, p, e = input().split()
+    t.append((i, p, int(e)))
+# M larni tekshiring, keyin S va C larni qo‘shing
+    </script>
+    <script type="application/json" class="testlar">[{"in":"20\n6\nT1 M 5\nT2 S 6\nT3 M 4\nT4 C 3\nT5 W 2\nT6 S 8","out":"Reliz: T1 T3 T2 T4\nBand: 18 / 20"},{"in":"10\n3\nA M 6\nB M 5\nC S 1","out":"Xato: Must talablar sig‘imdan oshdi","nom":"Must sig‘maydi"},{"in":"15\n5\nR1 C 2\nR2 M 7\nR3 S 5\nR4 S 4\nR5 C 1","out":"Reliz: R2 R3 R1 R5\nBand: 15 / 15","nom":"S sig‘madi, C sig‘di"},{"in":"8\n2\nX W 1\nY M 8","out":"Reliz: Y\nBand: 8 / 8","nom":"W kirmaydi"}]</script>
+    <script type="text/plain" class="yechim">
+sigim = int(input())
+n = int(input())
+t = []
+for _ in range(n):
+    i, p, e = input().split()
+    t.append((i, p, int(e)))
+must = sum(e for i, p, e in t if p == "M")
+if must > sigim:
+    print("Xato: Must talablar sig‘imdan oshdi")
+else:
+    band = must
+    reliz = [i for i, p, e in t if p == "M"]
+    for tur in ("S", "C"):
+        for i, p, e in t:
+            if p == tur and band + e <= sigim:
+                reliz.append(i)
+                band += e
+    print("Reliz:", " ".join(reliz))
+    print(f"Band: {band} / {sigim}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kuch–qiziqish matritsasida «yuqori kuch, past qiziqish» guruhiga qanday strategiya qo‘llanadi?","o":["Qoniqtirib turish","Yaqindan boshqarish","Xabardor qilish","E’tiborsiz qoldirish"],"a":0,"e":"Ular loyihani to‘xtata oladi, lekin tafsilotlarga qiziqmaydi — muhim qarorlarda xabardor qiling."},
+   {"q":"Qaysi savol eng ko‘p yangi talab beradi?","o":["«Shifokor ta’tilga chiqsa, yozilganlar bilan nima bo‘ladi?»","«Sizga SMS kerakmi?»","«Tizim ko‘k bo‘lsinmi?»","«Tez ishlasin, to‘g‘rimi?»"],"a":0,"e":"Istisno holat haqidagi ochiq savol."},
+   {"q":"«Mobil ilova bo‘lsin» degan iborani qanday qayta yozish kerak?","o":["«Bemor uydan turib qabulga yozila oladi»","«React Native ilova»","«Chiroyli ilova bo‘lsin»","O‘zgartirish shart emas"],"a":0,"e":"Yechim emas, ehtiyoj yoziladi."},
+   {"q":"Talab manbasini yozish nimaga kerak?","o":["O‘zgarish va ziddiyatlarni kim bilan hal qilishni bilish, kuzatuvchanlik uchun","Hujjat uzunroq bo‘lishi uchun","Faqat audit uchun","Kerak emas"],"a":0,"e":"Kuzatuvchanlikning birinchi bo‘g‘ini."},
+   {"q":"MoSCoW da «W» nimani bildiradi?","o":["Won’t — bu relizda bo‘lmaydi (lekin keyin bo‘lishi mumkin)","Want — xohish","Wait — kutish","Weak — zaif"],"a":0,"e":"Won’t have (this time) — ataylab chiqarib qo‘yilgan talab."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Manfaatdor tomonlarni aniqlashda qaysi besh savol yordam beradi?</summary><p>Kim to‘laydi, kim ishlatadi, kim xizmat ko‘rsatadi, kim nazorat qiladi, kimga tizim ta’sir qiladi.</p></details>
+    <details class="qa"><summary>Kuch–qiziqish matritsasining to‘rt guruhi va strategiyalarini ayting.</summary><p>Yaqindan boshqarish (yuqori/yuqori), qoniqtirib turish (yuqori kuch, past qiziqish), xabardor qilish (past kuch, yuqori qiziqish), kuzatish (past/past).</p></details>
+    <details class="qa"><summary>Talablar qaysi darajalarga bo‘linadi?</summary><p>Biznes talablar, foydalanuvchi talablari, funksional va nofunksional (tizim) talablar; alohida — cheklovlar.</p></details>
+    <details class="qa"><summary>Intervyu va kuzatish usullarining farqi nima?</summary><p>Intervyu odam nima deyishini, kuzatish esa amalda nima qilishini ko‘rsatadi; kuzatish yashirin qadamlarni ochadi.</p></details>
+    <details class="qa"><summary>Ochiq, yopiq va yo‘naltiruvchi savollarga misol keltiring.</summary><p>Ochiq: «Bemorlar hozir qanday yoziladi?»; yopiq: «SMS yuborasizmi?»; yo‘naltiruvchi: «Mobil ilova kerak, shunday emasmi?».</p></details>
+    <details class="qa"><summary>Prototiplashning xavfi nimada?</summary><p>Buyurtmachi prototipni deyarli tayyor tizim deb o‘ylab, muddat va narxni noto‘g‘ri baholashi mumkin.</p></details>
+    <details class="qa"><summary>MoSCoW usuli qanday ishlaydi?</summary><p>Talablar Must, Should, Could, Won’t guruhlariga ajratiladi; relizga avval barcha Must, keyin sig‘imga qarab Should va Could kiradi.</p></details>
+    <details class="qa"><summary>Nega shaxsga doir ma’lumotlarni saqlash joyi haqidagi talab cheklov hisoblanadi?</summary><p>U qonundan kelib chiqadi va arxitektura (xosting, server joylashuvi) tanlovini majburiy ravishda cheklaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlariga qo‘yiladigan funksional va nofunksional talablarni shakllantirish»</b> (10 soat). Bu amaliyotda uning birinchi qismi — <b>talablarni aniqlash</b>: variantingiz bo‘yicha manfaatdor tomonlar reyestri va matritsasi, intervyu rejasi, kamida bitta real (yoki rolli) intervyu bayoni va undan ajratilgan kamida 15 ta talab (darajasi va manbasi bilan), MoSCoW ustuvorliklari.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Klinika onlayn navbat tizimi (bosh shifokor, registrator, bemor, boshqarma).",
+   "Avtovokzal chipta tizimi (kassir, yo‘lovchi, haydovchi, korxona rahbari).",
+   "Universitet yotoqxona joylarini taqsimlash (talaba, yotoqxona mudiri, dekanat, buxgalteriya).",
+   "Marketpleys sotuvchi kabineti (sotuvchi, moderator, ombor, moliya bo‘limi).",
+   "Maktab elektron kundaligi (o‘qituvchi, ota-ona, o‘quvchi, direktor, tuman bo‘limi).",
+   "Restoran stol bron qilish va yetkazib berish (mijoz, ofitsiant, oshpaz, kuryer).",
+   "Kutubxona elektron katalogi (kitobxon, kutubxonachi, fakultet, ta’minotchi).",
+   "Fitnes-klub a’zolik tizimi (mijoz, murabbiy, administrator, egasi).",
+   "Uy-joy mulkdorlari shirkati to‘lovlari (aholi, rais, buxgalter, kommunal xizmatlar).",
+   "Avtomaktab o‘quv jarayoni (o‘quvchi, instruktor, direktor, imtihon markazi).",
+   "Dorixona tarmog‘i buyurtma va bron tizimi (xaridor, farmatsevt, ombor, ta’minotchi).",
+   "Shahar velosiped ijarasi xizmati (foydalanuvchi, texnik, operator, hokimlik)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Manfaatdor tomonlar reyestri to‘liq, matritsa va strategiyalar asoslangan</td><td>1</td></tr>
+    <tr><td>Intervyu rejasi (ochiq va istisno holat savollari) va intervyu bayoni</td><td>1</td></tr>
+    <tr><td>Kamida 15 ta talab: to‘g‘ri daraja, aniq matn, manba</td><td>2</td></tr>
+    <tr><td>MoSCoW ustuvorliklari va birinchi reliz tarkibi asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kim bilan gaplashmadik?</b>Unutilgan manfaatdor tomon — eng qimmat xato manbai.</div>
+    <div><b>Matritsa</b>Kuch va qiziqish bo‘yicha to‘rt guruh, har biriga o‘z aloqa strategiyasi.</div>
+    <div><b>Usullar aralashmasi</b>Intervyu + kuzatish + hujjatlar + anketa + prototip: har biri boshqa narsani ochadi.</div>
+    <div><b>Savol sifati</b>Ochiq va istisno holat savollari; yo‘naltiruvchi savollardan qoching.</div>
+    <div><b>Darajalar</b>Biznes → foydalanuvchi → funksional/nofunksional; alohida — cheklovlar.</div>
+    <div><b>Ehtiyoj, yechim emas</b>«Mobil ilova bo‘lsin» emas, «bemor uydan yozila oladi».</div>
+    <div><b>Manba va ustuvorlik</b>Har bir talabda manba bor; MoSCoW bilan reliz real bo‘ladi.</div>
+  </div>
+</section>

@@ -1,0 +1,459 @@
+<!--meta
+{
+  "lead": "Bugun siz har kuni ishlatadigan tizimlarga <b>loyihachi ko‘zi</b> bilan qaraysiz: HEMIS, Uzum Market, klinikaga onlayn navbat va avtovokzal chiptasi. Har biri uchun «AT pasporti»ni to‘ldirasiz — kirish, qayta ishlash, saqlash, chiqish va teskari aloqa, beshta tarkibiy qism, foydalanuvchilar va axborot mahsulotlari. Bu pasport semestr oxiridagi loyihangizning birinchi sahifasi bo‘ladi.",
+  "goals": [
+    "real axborot tizimini «ma’lumot → qayta ishlash → axborot» zanjiri bo‘yicha tahlil qila olasiz",
+    "tizimning kirish, qayta ishlash, saqlash, chiqish va teskari aloqa elementlarini ajrata olasiz",
+    "har qanday AT ning beshta tarkibiy qismini (apparat, dastur, ma’lumot, odamlar, tartib-qoidalar) misol bilan ko‘rsata olasiz",
+    "SQL so‘rovi yordamida xom ma’lumotdan boshqaruv uchun axborot mahsuloti hosil qila olasiz",
+    "tanlangan tizim uchun «AT pasporti» artefaktini to‘ldirib, uni guruhda himoya qila olasiz"
+  ],
+  "z": "Har ilova ortida tizim bor",
+  "pyto": "Magistr sifatida tizimni «tugmalar to‘plami» deb emas, <b>tashkilot maqsadiga xizmat qiladigan mexanizm</b> deb ko‘ring. Har bir misolda o‘zingizdan so‘rang: bu tizim kimning qaysi qarorini yengillashtiradi va u bo‘lmasa, o‘sha qaror qanday qabul qilinardi?"
+}
+-->
+<div class="hook"><b class="q">Telefoningizda nechta axborot tizimi bor?</b><p>Ko‘pchilik «besh-oltita ilova» deydi. Aslida har bir ilova — aysbergning uchi. Uzum’da «Buyurtma berish»ni bosganingizda ombor qoldig‘i kamayadi, kuryerga topshiriq tushadi, sotuvchining hisobiga pul yoziladi, soliq uchun chek shakllanadi. HEMIS’da o‘qituvchi bitta baho qo‘yganda reyting, stipendiya va dekanat hisoboti o‘zgaradi. Ilova — bu faqat <b>interfeys</b>; tizim esa odamlar, qoidalar, ma’lumotlar va serverlardan iborat butun «zavod». Bugun shu zavodlarning chizmasini chizamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bu amaliyotda ishlatiladigan 8 ta atama. Kartani bosishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Axborot tizimi (information system)","d":"Tashkilot maqsadlari uchun ma’lumotlarni yig‘ish, saqlash, qayta ishlash va yetkazishni ta’minlovchi <b>odamlar, jarayonlar, ma’lumotlar va texnologiyalar</b> majmui."},
+   {"t":"Ma’lumot (data)","d":"Qayta ishlanmagan faktlar: «87», «AT-21», «2026-03-02». O‘zicha ma’no bermaydi."},
+   {"t":"Axborot (information)","d":"Kontekstga qo‘yilgan, qaror qabul qilish uchun foydali ko‘rinishga keltirilgan ma’lumot: «AT-21 guruhining o‘rtacha bali 74,3»."},
+   {"t":"IPO modeli (Input–Process–Output)","d":"Tizimni kirish → qayta ishlash → chiqish zanjiri sifatida tasvirlash. AT uchun unga <b>saqlash</b> va <b>teskari aloqa</b> qo‘shiladi."},
+   {"t":"Teskari aloqa (feedback)","d":"Chiqish natijasini baholab, kirish yoki jarayonni tuzatishga qaytaruvchi aloqa: «kelmaganlar ko‘p → SMS eslatma yoqildi»."},
+   {"t":"Axborot mahsuloti","d":"Tizim foydalanuvchiga beradigan tayyor natija: transkript, chek, chipta, hisobot, bildirishnoma."},
+   {"t":"Foydalanuvchi roli (actor)","d":"Tizim bilan ishlovchi shaxs yoki tashqi tizim toifasi: talaba, kassir, sotuvchi, to‘lov shlyuzi."},
+   {"t":"AT pasporti","d":"Shu kursdagi o‘quv artefakti: tizimning maqsadi, foydalanuvchilari, IPO elementlari, tarkibiy qismlari va axborot mahsulotlari bir sahifada."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimi</strong> — muayyan tashkilot yoki faoliyat maqsadlariga erishish uchun ma’lumotlarni yig‘ish, saqlash, qayta ishlash va tegishli shaxslarga yetkazishni ta’minlovchi o‘zaro bog‘liq <b>apparat vositalari, dasturiy ta’minot, ma’lumotlar, odamlar va tartib-qoidalar</b> majmui. Kalit so‘z — <b>maqsad</b>: kalkulyator ham hisoblaydi, lekin u tashkilotning jarayoniga xizmat qilmaydi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 280" role="img" aria-label="Axborot tizimining IPO modeli">
+      <defs>
+        <pattern id="a01-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a01-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="280" fill="#0B1B33"/><rect width="720" height="280" fill="url(#a01-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <rect x="20" y="70" width="150" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="95" y="100" fill="#7DD3FC" text-anchor="middle" font-weight="600">KIRISH</text>
+        <text x="95" y="122" fill="#AFC6E2" text-anchor="middle" font-size="11">baho, buyurtma,</text>
+        <text x="95" y="138" fill="#AFC6E2" text-anchor="middle" font-size="11">yozilish so‘rovi</text>
+        <rect x="285" y="60" width="150" height="100" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="360" y="92" fill="#FDE68A" text-anchor="middle" font-weight="600">QAYTA ISHLASH</text>
+        <text x="360" y="116" fill="#AFC6E2" text-anchor="middle" font-size="11">hisoblash, tekshirish,</text>
+        <text x="360" y="132" fill="#AFC6E2" text-anchor="middle" font-size="11">saralash, birlashtirish</text>
+        <rect x="550" y="70" width="150" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
+        <text x="625" y="100" fill="#7DD3FC" text-anchor="middle" font-weight="600">CHIQISH</text>
+        <text x="625" y="122" fill="#AFC6E2" text-anchor="middle" font-size="11">transkript, chek,</text>
+        <text x="625" y="138" fill="#AFC6E2" text-anchor="middle" font-size="11">chipta, hisobot</text>
+        <path d="M285 200h150v40h-150z" fill="none" stroke="#EAF4FF" stroke-dasharray="5 4"/>
+        <text x="360" y="225" fill="#EAF4FF" text-anchor="middle">SAQLASH (baza)</text>
+        <path d="M172 110H282" stroke="#FDE68A" stroke-width="2" marker-end="url(#a01-ar)"/>
+        <path d="M437 110H547" stroke="#FDE68A" stroke-width="2" marker-end="url(#a01-ar)"/>
+        <path d="M345 162V197M375 197V162" stroke="#EAF4FF" stroke-width="1.5" marker-end="url(#a01-ar)"/>
+        <path d="M625 68V30H95V67" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a01-ar)"/>
+        <text x="360" y="24" fill="#34D399" text-anchor="middle" font-size="12">TESKARI ALOQA: natija baholanadi → kirish/jarayon tuzatiladi</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Axborot tizimining kengaytirilgan IPO modeli: beshta element har qanday AT da bor</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">1.1-jadval. AT ning beshta tarkibiy qismi (HEMIS misolida)</div>
+  <table><thead><tr><th>Qism</th><th>Mazmuni</th><th>HEMIS’da</th></tr></thead><tbody>
+    <tr><td><b>Apparat</b> (hardware)</td><td>serverlar, tarmoq, foydalanuvchi qurilmalari</td><td>ma’lumotlar markazidagi serverlar, dekanat kompyuterlari, talaba smartfoni</td></tr>
+    <tr><td><b>Dastur</b> (software)</td><td>amaliy dastur, OT, MBBT, brauzer</td><td>veb-ilova, mobil ilova, ma’lumotlar bazasini boshqarish tizimi</td></tr>
+    <tr><td><b>Ma’lumot</b> (data)</td><td>tizimda saqlanadigan faktlar</td><td>talabalar kontingenti, o‘quv rejalar, baholar, davomat</td></tr>
+    <tr><td><b>Odamlar</b> (people)</td><td>foydalanuvchilar va xizmat ko‘rsatuvchilar</td><td>talaba, o‘qituvchi, dekanat, tizim administratori</td></tr>
+    <tr><td><b>Tartib-qoidalar</b> (procedures)</td><td>reglament, yo‘riqnoma, me’yoriy hujjatlar</td><td>baholash nizomi, baho qo‘yish muddati, qayta topshirish tartibi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Excel faylidagi talabalar ro‘yxati o‘zi — to‘liq axborot tizimi.","a":false,"e":"Bu faqat <b>ma’lumot</b> va dastur. Jarayon, rollar va qoidalar bo‘lmasa, tizim emas — faqat jadval."},
+   {"s":"«Baho qo‘yish muddati — imtihondan keyin 3 ish kuni» qoidasi AT ning tarkibiy qismidir.","a":true,"e":"Bu — <b>tartib-qoida</b> (procedure). Usiz tizim to‘g‘ri ishlasa ham, jarayon buziladi."},
+   {"s":"Teskari aloqa — bu foydalanuvchining sharh qoldirishi, boshqa hech narsa emas.","a":false,"e":"Teskari aloqa — chiqish natijasiga qarab tizimni boshqarish: hisobot → qaror → kirish yoki jarayonga tuzatish."},
+   {"s":"Bir xil ma’lumot turli foydalanuvchiga turli axborot bo‘lishi mumkin.","a":true,"e":"Ball 54 talaba uchun «qayta topshiraman», dekanat uchun «qarzdorlar ro‘yxatiga kiradi» degan axborot."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AT misollari" data-sub="1-amaliy">
+  <h2>Axborot tizimlariga misollarni o‘rganish</h2>
+  <p class="lead-p">Amaliyot artefakti — <b>«AT pasporti»</b>. Avval uning shablonini ko‘ramiz, keyin ikkita namunani birgalikda to‘ldiramiz, so‘ng konstruktorda o‘zingiz yig‘asiz.</p>
+
+  <div class="table-wrap"><div class="cap">1.2-jadval. «AT pasporti» shabloni (bir sahifa)</div>
+  <table><thead><tr><th>№</th><th>Bo‘lim</th><th>Nimani yozasiz</th></tr></thead><tbody>
+    <tr><td>1</td><td>Nomi va egasi</td><td>tizim nomi, qaysi tashkilotniki, qaysi sohada</td></tr>
+    <tr><td>2</td><td>Maqsadi</td><td>bir gap: kimning qaysi muammosini hal qiladi</td></tr>
+    <tr><td>3</td><td>Foydalanuvchi rollari</td><td>3–6 ta rol va har birining asosiy ishi</td></tr>
+    <tr><td>4</td><td>IPO + saqlash + teskari aloqa</td><td>har biriga 2–3 ta aniq misol</td></tr>
+    <tr><td>5</td><td>Tarkibiy qismlar</td><td>apparat, dastur, ma’lumot, odamlar, tartib-qoidalar</td></tr>
+    <tr><td>6</td><td>Axborot mahsulotlari</td><td>tizim kimga qanday tayyor natija beradi</td></tr>
+    <tr><td>7</td><td>Tashqi aloqalar</td><td>qaysi boshqa tizimlar bilan ma’lumot almashadi</td></tr>
+    <tr><td>8</td><td>Zaif nuqta va taklif</td><td>bitta muammo va uni loyihada qanday hal qilish mumkin</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 1. HEMIS — universitet axborot tizimi</h3>
+  <p><b>Shart:</b> o‘zingiz har kuni ishlatadigan oliy ta’lim boshqaruv tizimi uchun pasportning 1–6-bo‘limlarini to‘ldiring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Maqsadni bir gapda yozing</div><p>«HEMIS — OTMda talabalar kontingenti, o‘quv jarayoni va o‘zlashtirish ma’lumotlarini yagona bazada yuritib, talaba, o‘qituvchi va ma’muriyatga o‘z vaqtida axborot beradigan tizim». Diqqat: maqsad <b>funksiyalar ro‘yxati emas</b>, balki tashkilot uchun foyda.</p></li>
+    <li><div class="st-title">Rollarni ajrating</div><p>Talaba (baholar, dars jadvali, to‘lov holati), o‘qituvchi (baho va davomat kiritish), dekanat (buyruqlar, qarzdorlar), o‘quv-uslubiy boshqarma (o‘quv reja), administrator (kirish huquqlari). Har bir rol — keyinchalik Use Case diagrammasidagi aktyor.</p></li>
+    <li><div class="st-title">IPO elementlarini toping</div><p>Kirish: joriy baho, davomat belgisi, buyruq. Qayta ishlash: reyting va GPA hisoblash, qarzdorlikni aniqlash. Saqlash: kontingent, baholar arxivi. Chiqish: transkript, qaydnoma, hisobot. Teskari aloqa: past o‘zlashtirish hisobotiga ko‘ra kurator choralar ko‘radi.</p></li>
+    <li><div class="st-title">Tarkibiy qismlarni tekshiring</div><p>1.1-jadvaldagi beshta qism to‘liqmi? Ko‘p talabalar «tartib-qoidalar»ni unutadi — vaholanki baholash nizomi o‘zgarsa, tizim ham o‘zgaradi.</p></li>
+    <li><div class="st-title">Axborot mahsulotlarini sanang</div><p>Transkript, akademik ma’lumotnoma, imtihon qaydnomasi, davomat hisoboti, stipendiya ro‘yxati. Har biri — kimdir qabul qiladigan qaror uchun asos.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Uzum Market — bitta buyurtmaning sayohati</h3>
+  <p><b>Shart:</b> xaridor bitta mahsulot buyurtma qildi. Ma’lumot qaysi bo‘g‘inlardan o‘tadi va har bir bo‘g‘inda qanday <b>axborot mahsuloti</b> tug‘iladi?</p>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Buyurtma ma’lumotining yo‘li</div>
+  <table><thead><tr><th>Bo‘g‘in</th><th>Kirish ma’lumoti</th><th>Qayta ishlash</th><th>Chiqish (axborot)</th><th>Kim foydalanadi</th></tr></thead><tbody>
+    <tr><td>Savatcha</td><td>mahsulot, soni, manzil</td><td>narx va yetkazish muddatini hisoblash</td><td>yakuniy summa</td><td>xaridor</td></tr>
+    <tr><td>To‘lov</td><td>karta ma’lumoti (to‘lov tizimida)</td><td>avtorizatsiya, summani band qilish</td><td>to‘lov tasdig‘i</td><td>xaridor, sotuvchi</td></tr>
+    <tr><td>Ombor</td><td>tasdiqlangan buyurtma</td><td>qoldiqni kamaytirish, yig‘ish varag‘i</td><td>jo‘natishga tayyor posilka</td><td>ombor xodimi</td></tr>
+    <tr><td>Logistika</td><td>posilka, manzil</td><td>marshrut va topshirish punktini tanlash</td><td>kuzatuv statusi</td><td>kuryer, xaridor</td></tr>
+    <tr><td>Hisob-kitob</td><td>yetkazilgan buyurtma</td><td>komissiyani ayirish, soliq</td><td>sotuvchiga to‘lov, chek</td><td>sotuvchi, buxgalteriya</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>Har bir qatorning «Kim foydalanadi» ustuni — kelajakdagi <b>talablar manbai</b>. Masalan, sotuvchi «pul qachon tushadi?» deb so‘raydi — bu tizimda <i>to‘lov jadvali hisoboti</i> bo‘lishi kerak degani.</p></div>
+
+  <h3>Konstruktor: IPO elementlarini joylang</h3>
+  <p>Tizimni tanlang. Kartochkani bosing, keyin uni mos ustunga bosing. Xato joylagan kartochkani bosib qaytarib olishingiz mumkin. «Tekshirish» har bir kartochka uchun izoh beradi.</p>
+  <div class="card" id="a01-ipo">
+    <style>
+      #a01-ipo .a01-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a01-ipo .a01-tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a01-ipo .a01-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a01-ipo .a01-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+      #a01-ipo .a01-bin{min-height:120px;padding:8px;border:1.5px solid rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a01-ipo .a01-bin:hover{border-color:var(--accent-2)}
+      #a01-ipo .a01-bin h5{margin:0 0 6px;font:600 .82rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+      #a01-ipo .a01-c{display:inline-block;margin:3px 0;padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.84rem;text-align:left;cursor:pointer;line-height:1.3}
+      #a01-ipo .a01-bin .a01-c{display:block;width:100%}
+      #a01-ipo .a01-c.sel{outline:2px solid var(--accent-2);outline-offset:1px}
+      #a01-ipo .a01-c.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #a01-ipo .a01-c.bad{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a01-ipo .a01-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a01-ipo .a01-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: IPO konstruktori</h4>
+    <div class="a01-tabs"></div>
+    <div class="a01-pool"></div>
+    <div class="a01-bins"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a01-chk" type="button">Tekshirish</button><button class="btn sm a01-rst" type="button">↻ Qaytadan</button><span class="a01-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a01-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-ipo'); if(!w) return;
+    var BINS=['Kirish','Qayta ishlash','Saqlash','Chiqish','Teskari aloqa'];
+    var SETS=[
+      {nom:'HEMIS',items:[
+        ['O‘qituvchi kiritgan joriy baho',0,'Tizimga tashqaridan kelayotgan fakt.'],
+        ['Davomat belgisi «sababsiz»',0,'O‘qituvchi kiritadigan xom ma’lumot.'],
+        ['GPA va reytingni hisoblash',1,'Ma’lumot ustida bajariladigan amal.'],
+        ['Akademik qarzdorlarni aniqlash',1,'Qoidaga ko‘ra filtrlash — qayta ishlash.'],
+        ['Baholar arxivi (barcha yillar)',2,'Uzoq muddat saqlanadigan ma’lumotlar.'],
+        ['Talaba transkripti (PDF)',3,'Foydalanuvchiga beriladigan tayyor axborot mahsuloti.'],
+        ['Rektoratga semestr yakuni hisoboti',3,'Boshqaruv uchun chiqish.'],
+        ['Qarzdorlar hisobotiga ko‘ra kurator qo‘shimcha dars belgilaydi',4,'Chiqish asosida jarayon tuzatildi — teskari aloqa.']]},
+      {nom:'Uzum Market',items:[
+        ['Xaridor savatchaga qo‘shgan mahsulot',0,'Foydalanuvchi kiritgan ma’lumot.'],
+        ['Yetkazish manzili',0,'Kirish ma’lumoti.'],
+        ['Chegirma va yetkazish narxini hisoblash',1,'Qoidalar bo‘yicha hisob-kitob.'],
+        ['Ombor qoldig‘ini kamaytirish',1,'Holatni o‘zgartiruvchi amal.'],
+        ['Mahsulotlar katalogi va qoldiqlar',2,'Doimiy saqlanadigan ma’lumotlar.'],
+        ['Buyurtma kuzatuv statusi',3,'Xaridorga yetkaziladigan axborot.'],
+        ['Sotuvchiga kunlik savdo hisoboti',3,'Sotuvchi uchun axborot mahsuloti.'],
+        ['Ko‘p qaytarilgan mahsulot kartochkasi vaqtincha yashiriladi',4,'Natija tahlili asosida tizim o‘zgardi — teskari aloqa.']]},
+      {nom:'Klinika navbati',items:[
+        ['Bemorning yozilish so‘rovi (shifokor, vaqt)',0,'Kirish ma’lumoti.'],
+        ['Shifokorning ish jadvali',0,'Tizimga kiritiladigan reja — kirish.'],
+        ['Bo‘sh vaqtlarni hisoblash',1,'Jadval va band qilinganlarni solishtirish.'],
+        ['Bir vaqtga ikki bemor yozilishini taqiqlash',1,'Tekshiruv qoidasi — qayta ishlash.'],
+        ['Bemorlar va qabullar tarixi',2,'Saqlanadigan ma’lumotlar.'],
+        ['SMS: «Ertaga 10:30 da qabul»',3,'Bemorga yetkaziladigan axborot.'],
+        ['Bosh shifokorga «kelmaganlar» hisoboti',3,'Boshqaruv hisobotidir.'],
+        ['Kelmaganlar ko‘pligi uchun qabuldan 2 soat oldin qo‘shimcha eslatma yoqildi',4,'Hisobot → qaror → jarayon o‘zgardi.']]},
+      {nom:'Avtobus chiptasi',items:[
+        ['Yo‘nalish va sana tanlovi',0,'Yo‘lovchi kiritadigan ma’lumot.'],
+        ['Yo‘lovchi pasport ma’lumotlari',0,'Kirish ma’lumoti (shaxsga doir).'],
+        ['Bo‘sh o‘rindiqlarni aniqlash',1,'Qayta ishlash.'],
+        ['Chipta narxini masofa bo‘yicha hisoblash',1,'Tarif qoidasi bo‘yicha hisob.'],
+        ['Reyslar jadvali va sotilgan o‘rinlar',2,'Saqlanadigan ma’lumot.'],
+        ['QR-kodli elektron chipta',3,'Yo‘lovchiga axborot mahsuloti.'],
+        ['Haydovchi uchun yo‘lovchilar ro‘yxati',3,'Chiqish hujjati.'],
+        ['To‘lib ketadigan reyslarga qo‘shimcha avtobus qo‘yildi',4,'Sotuv statistikasi asosida jadval o‘zgardi.']]}
+    ];
+    var cur=0, place={}, sel=null;
+    var tabs=w.querySelector('.a01-tabs'), pool=w.querySelector('.a01-pool'), bins=w.querySelector('.a01-bins'), fb=w.querySelector('.a01-fb'), sc=w.querySelector('.a01-sc');
+    function chip(i){ var it=SETS[cur].items[i]; var b=document.createElement('button'); b.type='button'; b.className='a01-c'+(sel===i?' sel':''); b.textContent=it[0]; b.dataset.i=i; return b; }
+    function render(){
+      tabs.innerHTML=''; SETS.forEach(function(s,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=s.nom; b.onclick=function(){ cur=k; place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
+      pool.innerHTML=''; var its=SETS[cur].items, left=0;
+      its.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
+      if(!left){ pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hamma kartochka joylandi — «Tekshirish»ni bosing.</span>'; }
+      bins.innerHTML='';
+      BINS.forEach(function(nm,bi){ var d=document.createElement('div'); d.className='a01-bin'; d.innerHTML='<h5>'+nm+'</h5>';
+        its.forEach(function(it,i){ if(place[i]===bi){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval yuqoridagi kartochkalardan birini tanlang.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
+        bins.appendChild(d); });
+    }
+    w.querySelector('.a01-chk').onclick=function(){
+      var its=SETS[cur].items, ok=0, n=0, msg=[];
+      its.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+BINS[it[1]]+': '+it[2]); });
+      bins.querySelectorAll('.a01-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===its[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+its.length;
+      if(ok===its.length){ fb.innerHTML=':ik-kubok: Ajoyib! «'+SETS[cur].nom+'» tizimining barcha elementlari to‘g‘ri. Endi boshqa tizimni tanlab ko‘ring.'; }
+      else { fb.innerHTML=(n<its.length?'Joylanmagan kartochkalar: '+(its.length-n)+' ta.<br>':'')+msg.join('<br>'); }
+    };
+    w.querySelector('.a01-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Ma’lumotdan axborotga: bitta SQL so‘rov</h3>
+  <p>Axborot tizimining asosiy ishi — xom ma’lumotdan qaror uchun axborot yasash. Quyida HEMIS’ga o‘xshash kichik baza bor. Avval <code>SELECT * FROM baho;</code> ni bajaring — bu <b>ma’lumot</b>. Keyin tayyor so‘rovni ishga tushiring — bu dekanat uchun <b>axborot</b>.</p>
+  <div class="w-sql" data-title="Ma’lumot va axborot farqi" data-rows="6" data-desc="So‘rovni bajarib ko‘ring, keyin WHERE shartini o‘zgartirib, boshqa fan bo‘yicha qarzdorlarni toping.">
+  <script type="text/plain" class="baza">
+CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT, guruh TEXT);
+CREATE TABLE baho (talaba_id INTEGER, fan TEXT, ball INTEGER);
+INSERT INTO talaba VALUES (1,'Aliyev Sardor','AT-21'),(2,'Karimova Madina','AT-21'),(3,'Yo‘ldoshev Bekzod','AT-21'),(4,'Rahimova Nilufar','KI-22'),(5,'Tursunov Jasur','KI-22'),(6,'Ergasheva Dilnoza','KI-22');
+INSERT INTO baho VALUES (1,'Ma’lumotlar bazasi',87),(1,'Tizim tahlili',72),(2,'Ma’lumotlar bazasi',91),(2,'Tizim tahlili',95),(3,'Ma’lumotlar bazasi',48),(3,'Tizim tahlili',61),(4,'Ma’lumotlar bazasi',76),(4,'Tizim tahlili',52),(5,'Ma’lumotlar bazasi',55),(5,'Tizim tahlili',68),(6,'Ma’lumotlar bazasi',83),(6,'Tizim tahlili',79);
+  </script>
+  <script type="text/plain" class="kod">
+-- Dekanat uchun axborot: 55 baldan past olgan (qarzdor) talabalar
+SELECT t.guruh, t.fio, b.fan, b.ball
+FROM baho b JOIN talaba t ON t.id = b.talaba_id
+WHERE b.ball < 55
+ORDER BY t.guruh, t.fio;
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Tizimni tushunganingizni sinang"><script type="application/json">
+  [{"t":"Elektr uzildi","task":"<p>Klinikada elektr uzildi, serverlar ishlamayapti. Lekin qabulxona xodimi qog‘oz jurnalga bemorlarni yozishda davom etyapti.</p>","predict":{"q":"Bu vaqtda axborot tizimi bormi?","o":["Ha — odamlar, tartib-qoida va ma’lumot ishlayapti","Yo‘q — kompyutersiz AT bo‘lmaydi","Faqat server qayta yoqilganda paydo bo‘ladi","Bu savolning ma’nosi yo‘q"],"a":0},"result":"<b>Ha</b>, qo‘lda yuritiladigan (manual) axborot tizimi ishlayapti.","why":"AT ta’rifida «kompyuter» majburiy emas: ma’lumot yig‘ilyapti, saqlanyapti va kimgadir xizmat qilyapti. Avtomatlashtirilgan AT — shu tizimning kompyuterlashgan shakli.","more":"Loyihada bu holat <b>zaxira tartibi</b> (fallback procedure) sifatida yoziladi: server qayta tiklangach, qog‘oz yozuvlar qanday kiritiladi?"},
+   {"t":"Bitta raqam — ikki axborot","task":"<p>HEMIS’da talabaning «Tizim tahlili» fanidan bali 54.</p>","predict":{"q":"Dekanat uchun bu raqam qanday axborotga aylanadi?","o":["Talaba akademik qarzdorlar ro‘yxatiga tushadi","Talaba stipendiya oladi","Hech qanday axborot emas","Talaba a’lochi"],"a":0},"result":"Qarzdorlar ro‘yxati — dekanatning <b>qarori uchun</b> axborot.","why":"Ma’lumot (54) + qoida (o‘tish chegarasi 55) + kontekst (dekanat vazifasi) = axborot. Qoida — tartib-qoidalar qismidan keladi.","more":"Shuning uchun loyihalashda <b>qoidalar</b> (biznes-qoidalar) alohida hujjatlanadi: chegara o‘zgarsa, kod emas, sozlama o‘zgarishi kerak."},
+   {"t":"Telegram-bot do‘koni","task":"<p>Kichik do‘kon buyurtmalarni Telegram-bot orqali qabul qiladi, egasi ularni Google Sheets jadvaliga ko‘chiradi va har kecha qoldiqni sanaydi.</p>","predict":{"q":"Bu tizimning eng zaif tarkibiy qismi qaysi?","o":["Tartib-qoida va odam: qo‘lda ko‘chirish xatoga moyil","Apparat: telefon kuchsiz","Dastur: Telegram ishonchsiz","Hech qaysi — tizim mukammal"],"a":0},"result":"Zaif bo‘g‘in — <b>qo‘lda ko‘chirish</b> jarayoni.","why":"Ma’lumot ikki marta kiritiladi; xato, kechikish va qoldiq nomuvofiqligi shu yerda tug‘iladi.","more":"Loyihachi taklifi: bot buyurtmani to‘g‘ridan-to‘g‘ri jadvalga yozsin (integratsiya) — bu 12-ma’ruzadagi ma’lumotlar almashinuvi mavzusi."},
+   {"t":"Teskari aloqa qayerda?","task":"<p>Avtovokzal tizimi har oy «yo‘nalishlar bo‘yicha band o‘rinlar foizi» hisobotini chiqaradi, lekin uni hech kim o‘qimaydi.</p>","predict":{"q":"IPO modelining qaysi elementi amalda ishlamayapti?","o":["Teskari aloqa","Kirish","Saqlash","Qayta ishlash"],"a":0},"result":"<b>Teskari aloqa</b> uzilgan.","why":"Hisobot (chiqish) bor, lekin u qarorga va jarayon o‘zgarishiga olib kelmayapti. Bunday hisobotlar — tizimdagi «o‘lik yuk».","more":"Har bir hisobot uchun loyihada yoziladi: <i>kim o‘qiydi, qanday qaror qabul qiladi?</i> Javob bo‘lmasa, hisobotni yaratmaslik arzonroq."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>AT = apparat + dastur + <b>ma’lumot + odamlar + tartib-qoidalar</b>, tashkilot maqsadi uchun.</li>
+    <li>Kengaytirilgan IPO: kirish → qayta ishlash → chiqish, plyus saqlash va teskari aloqa.</li>
+    <li>Ma’lumot + qoida + kontekst = axborot. Bitta raqam turli rollar uchun turli axborot.</li>
+    <li>Har bir hisobot uchun «kim, qaysi qarorni qabul qiladi?» savoliga javob bo‘lishi kerak.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>HEMIS’da bitta baho reyting, stipendiya va dekanat hisobotiga zanjir bo‘lib ta’sir qiladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>Bitta buyurtma omborga, logistikaga va hisob-kitobga ma’lumot oqimini boshlaydi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Transport</b>Chipta sotuvi statistikasi qo‘shimcha reys qo‘yish qaroriga aylanadi — teskari aloqa.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. 1–6-topshiriqlar avtomatik tekshiriladi, 7-si — sizning birinchi loyiha artefaktingiz.</p>
+
+  <div class="w-match" data-title="1. Tizim va uning asosiy vazifasi"><script type="application/json">
+  [["HEMIS","OTMda kontingent, o‘quv jarayoni va baholarni yuritish"],
+   ["my.gov.uz","fuqarolarga davlat xizmatlarini onlayn ko‘rsatish"],
+   ["Uzum Market","sotuvchi va xaridorni bog‘lovchi marketpleys"],
+   ["Payme / Click","to‘lovlarni qabul qilish va o‘tkazish"],
+   ["Soliq xizmatining shaxsiy kabineti","soliq hisobotlari va to‘lovlarini yuritish"],
+   ["Elektron kundalik","maktabda baho, davomat va uy vazifasini ota-onaga yetkazish"],
+   ["Klinika navbat tizimi","shifokor qabuliga yozish va qabullar jadvalini yuritish"],
+   ["Avtovokzal chipta tizimi","reyslar bo‘yicha o‘rindiq sotish va yo‘lovchilarni hisobga olish"]]
+  </script></div>
+
+  <div class="w-tf" data-title="2. Bu axborot tizimimi?"><script type="application/json">
+  [{"s":"Oddiy kalkulyator ilovasi — axborot tizimi.","a":false,"e":"U hisoblaydi, lekin ma’lumot saqlamaydi, tashkilot jarayoniga xizmat qilmaydi va rollar yo‘q."},
+   {"s":"Kutubxonadagi kartoteka (qog‘oz kartochkalar va kutubxonachi) — axborot tizimi.","a":true,"e":"Qo‘lda yuritiladigan AT: ma’lumot, qoidalar, odamlar va maqsad bor."},
+   {"s":"Bir kishi o‘zi uchun yuritadigan xarajatlar jadvali — kichik shaxsiy AT bo‘lishi mumkin.","a":true,"e":"Shaxsiy darajadagi AT: maqsad (byudjetni nazorat qilish) va qoida (har kuni yozish) bor."},
+   {"s":"Dekanat binosidagi printer — axborot tizimi.","a":false,"e":"Printer — AT ning apparat qismi, o‘zi tizim emas."},
+   {"s":"Universitetning baholash nizomi AT ga aloqasi yo‘q hujjat.","a":false,"e":"Nizom — tartib-qoidalar qismi; tizimdagi hisob-kitoblar unga asoslanadi."},
+   {"s":"Bitta tashkilotda bir nechta AT bo‘lishi va ular o‘zaro ma’lumot almashishi mumkin.","a":true,"e":"Masalan, universitetda HEMIS, kutubxona tizimi va buxgalteriya tizimi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Tarkibiy qismni aniqlang"><script type="application/json">
+  [{"q":"«Imtihon qaydnomasi imtihondan keyin 3 ish kuni ichida yopiladi» — bu qaysi qism?","o":["Tartib-qoidalar","Ma’lumot","Dastur","Apparat"],"a":0,"e":"Bu — reglament, ya’ni tartib-qoida."},
+   {"q":"Avtovokzal kassasidagi chipta printeri qaysi qismga kiradi?","o":["Apparat","Dastur","Odamlar","Ma’lumot"],"a":0,"e":"Fizik qurilma — apparat (hardware)."},
+   {"q":"Klinikadagi «Bemorlar» jadvalidagi yozuvlar — bu…","o":["Ma’lumot","Dastur","Tartib-qoida","Apparat"],"a":0,"e":"Saqlanadigan faktlar — ma’lumot."},
+   {"q":"Uzum’dagi sotuvchining shaxsiy kabineti (veb-ilova) — bu…","o":["Dastur","Apparat","Tartib-qoida","Odamlar"],"a":0,"e":"Amaliy dasturiy ta’minot."},
+   {"q":"Dekanat inspektori qaysi qismga kiradi?","o":["Odamlar","Tartib-qoidalar","Ma’lumot","Dastur"],"a":0,"e":"Tizim foydalanuvchisi — odamlar (people)."},
+   {"q":"Qaysi qism eng ko‘p unutiladi va keyinchalik eng qimmat o‘zgarishlarga sabab bo‘ladi?","o":["Tartib-qoidalar (biznes-qoidalar)","Apparat","Brauzer","Monitor"],"a":0,"e":"Qoidalar kodga «qattiq» yozib qo‘yilsa, nizom o‘zgarganda dasturni qayta yozishga to‘g‘ri keladi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Uzum buyurtmasining ma’lumot oqimi"><script type="application/json">
+  ["Xaridor mahsulotni savatchaga qo‘shadi va manzilni tanlaydi",
+   "Tizim yakuniy summa va yetkazish muddatini hisoblaydi",
+   "To‘lov tizimi to‘lovni tasdiqlaydi",
+   "Ombor tizimi qoldiqni kamaytirib, yig‘ish varag‘ini chiqaradi",
+   "Logistika posilkani topshirish punktiga jo‘natadi va status yangilanadi",
+   "Xaridor buyurtmani qabul qiladi, status «yetkazildi» bo‘ladi",
+   "Hisob-kitob moduli komissiyani ayirib, sotuvchiga to‘lovni hisoblaydi"]
+  </script></div>
+
+  <div class="w-sql" data-title="5. HEMIS: guruhlar bo‘yicha o‘rtacha ball" data-rows="6" data-desc="Har bir guruhning o‘rtacha balini toping. Ustunlar: guruh, ortacha (ROUND(..., 1) bilan bir xonagacha). Guruh nomi bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT, guruh TEXT);
+CREATE TABLE baho (talaba_id INTEGER, fan TEXT, ball INTEGER);
+INSERT INTO talaba VALUES (1,'Aliyev Sardor','AT-21'),(2,'Karimova Madina','AT-21'),(3,'Yo‘ldoshev Bekzod','AT-21'),(4,'Rahimova Nilufar','KI-22'),(5,'Tursunov Jasur','KI-22'),(6,'Ergasheva Dilnoza','KI-22'),(7,'Qodirov Otabek','DI-23'),(8,'Sobirova Kamola','DI-23');
+INSERT INTO baho VALUES (1,'Ma’lumotlar bazasi',87),(1,'Tizim tahlili',72),(2,'Ma’lumotlar bazasi',91),(2,'Tizim tahlili',95),(3,'Ma’lumotlar bazasi',48),(3,'Tizim tahlili',61),(4,'Ma’lumotlar bazasi',76),(4,'Tizim tahlili',52),(5,'Ma’lumotlar bazasi',55),(5,'Tizim tahlili',68),(6,'Ma’lumotlar bazasi',83),(6,'Tizim tahlili',79),(7,'Ma’lumotlar bazasi',64),(7,'Tizim tahlili',70),(8,'Ma’lumotlar bazasi',99),(8,'Tizim tahlili',88);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM baho LIMIT 5;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT t.guruh, ROUND(AVG(b.ball), 1) AS ortacha
+FROM talaba t JOIN baho b ON b.talaba_id = t.id
+GROUP BY t.guruh
+ORDER BY t.guruh;
+  </script></div>
+
+  <div class="w-sql" data-title="6. Uzum: viloyatlar bo‘yicha savdo" data-rows="6" data-desc="Faqat holati 'yetkazildi' bo‘lgan buyurtmalar bo‘yicha har bir viloyat uchun: viloyat, soni (COUNT), jami (SUM(summa)). Jami summa bo‘yicha kamayish tartibida chiqaring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE buyurtma (id INTEGER PRIMARY KEY, viloyat TEXT, summa INTEGER, holat TEXT);
+INSERT INTO buyurtma VALUES
+(1,'Andijon',185000,'yetkazildi'),(2,'Toshkent',420000,'yetkazildi'),(3,'Andijon',96000,'bekor'),
+(4,'Farg‘ona',150000,'yetkazildi'),(5,'Toshkent',75000,'yo‘lda'),(6,'Andijon',310000,'yetkazildi'),
+(7,'Namangan',220000,'yetkazildi'),(8,'Farg‘ona',64000,'yetkazildi'),(9,'Toshkent',130000,'yetkazildi'),
+(10,'Namangan',45000,'bekor'),(11,'Andijon',58000,'yetkazildi'),(12,'Farg‘ona',99000,'yo‘lda');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT viloyat, holat, summa FROM buyurtma;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT viloyat, COUNT(*) AS soni, SUM(summa) AS jami
+FROM buyurtma
+WHERE holat = 'yetkazildi'
+GROUP BY viloyat
+ORDER BY jami DESC;
+  </script></div>
+
+  <h3>7. Loyiha artefakti: o‘z tizimingiz pasporti</h3>
+  <p>Variantdagi (pastdagi «Mustaqil ish» bo‘limi) yoki o‘zingiz tanlagan tizim uchun «AT pasporti»ni 1.2-jadval shabloni bo‘yicha to‘ldiring. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Nomi, egasi, sohasi va bir gaplik maqsad yozildi</li>
+    <li data-pts="1">Kamida 4 ta foydalanuvchi roli va ularning asosiy ishi</li>
+    <li data-pts="2">Kirish, qayta ishlash, saqlash, chiqish va teskari aloqaning har biriga kamida 2 ta misol</li>
+    <li data-pts="2">Beshta tarkibiy qism to‘liq (tartib-qoidalar unutilmagan)</li>
+    <li data-pts="1">Kamida 3 ta axborot mahsuloti va uni kim qanday qarorda ishlatishi</li>
+    <li data-pts="1">Tashqi tizimlar bilan aloqalar (to‘lov, SMS, davlat reyestrlari)</li>
+    <li data-pts="2">Bitta zaif nuqta va uni yangi loyihada hal qilish taklifi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«AT — bu dastur/sayt»</td><td>odamlar, ma’lumot va qoidalar tushib qoladi</td><td>beshta qismni sanab, har biriga misol keltiring</td></tr>
+    <tr><td>Maqsad o‘rniga funksiyalar ro‘yxati</td><td>«baho qo‘yish, jadval ko‘rish…» — bu nima, lekin nega emas</td><td>«…tufayli dekanat qarzdorlarni kunida aniqlaydi» kabi foyda</td></tr>
+    <tr><td>Chiqish = ekrandagi har narsa</td><td>axborot mahsuloti aniq iste’molchiga ega bo‘lishi kerak</td><td>har bir chiqish uchun «kim va qaysi qaror» yozing</td></tr>
+    <tr><td>Teskari aloqani foydalanuvchi sharhi deb tushunish</td><td>bu boshqaruv sikli, reyting yulduzchalari emas</td><td>hisobot → qaror → kirish/jarayon o‘zgarishi zanjirini ko‘rsating</td></tr>
+    <tr><td>Tashqi tizimlarni unutish</td><td>to‘lov, SMS, davlat reyestrlari bilan integratsiya — eng xavfli joy</td><td>pasportda alohida «tashqi aloqalar» bandi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Real tizimlarni o‘rganayotganda <b>shaxsga doir ma’lumotlar</b>ni (boshqa talabalarning baholari, bemorlar ismlari) skrinshot qilib hisobotga qo‘ymang. Misollar uchun o‘ylab topilgan ma’lumotlardan foydalaning.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: klinika bosh shifokoriga axborot mahsuloti</h3>
+    <p>Klinika navbat tizimida qabullar «keldi», «kelmadi» yoki «bekor» holatida saqlanadi. Bosh shifokor SMS eslatmani qaysi shifokorlar bemorlari uchun birinchi yoqishni hal qilmoqchi. Unga quyidagi hisobotni tayyorlang: <b>fio</b>, <b>yozilgan</b> (bekor qilinganlardan tashqari qabullar soni), <b>kelmagan</b> (holati «kelmadi»), <b>foiz</b> (kelmaganlar foizi, <code>ROUND(100.0 * kelmagan / yozilgan)</code>). Faqat kamida 3 ta yozilgan shifokorlar; foiz bo‘yicha kamayish tartibida. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> SQLite’da <code>SUM(holat = 'kelmadi')</code> shart bajarilgan qatorlarni sanaydi. Filtrni guruhlashdan oldin (<code>WHERE</code>) va keyin (<code>HAVING</code>) qo‘yishni farqlang. Bu hisobot — teskari aloqaning boshlanishi.</p>
+    <div class="w-sql" data-title="Kelmaganlar hisoboti" data-rows="8">
+    <script type="text/plain" class="baza">
+CREATE TABLE shifokor (id INTEGER PRIMARY KEY, fio TEXT, mutaxassislik TEXT);
+CREATE TABLE qabul (id INTEGER PRIMARY KEY, shifokor_id INTEGER, sana TEXT, vaqt TEXT, holat TEXT);
+INSERT INTO shifokor VALUES (1,'Karimova Gulnora','terapevt'),(2,'Toshmatov Akmal','stomatolog'),(3,'Yusupova Lola','pediatr'),(4,'Rahimov Anvar','kardiolog');
+INSERT INTO qabul VALUES
+(1,1,'2026-03-02','09:00','keldi'),(2,1,'2026-03-02','09:30','kelmadi'),(3,1,'2026-03-02','10:00','keldi'),(4,1,'2026-03-03','09:00','kelmadi'),(5,1,'2026-03-03','09:30','keldi'),(6,1,'2026-03-03','10:00','bekor'),
+(7,2,'2026-03-02','11:00','keldi'),(8,2,'2026-03-02','11:30','keldi'),(9,2,'2026-03-03','11:00','kelmadi'),(10,2,'2026-03-03','11:30','keldi'),(11,2,'2026-03-03','12:00','bekor'),
+(12,3,'2026-03-02','14:00','keldi'),(13,3,'2026-03-02','14:30','keldi'),(14,3,'2026-03-03','14:00','keldi'),
+(15,4,'2026-03-02','15:00','kelmadi'),(16,4,'2026-03-03','15:00','keldi'),(17,4,'2026-03-03','15:30','bekor');
+    </script>
+    <script type="text/plain" class="kod">
+SELECT * FROM qabul;
+    </script>
+    <script type="text/plain" class="yechim">
+SELECT s.fio,
+       COUNT(*) AS yozilgan,
+       SUM(q.holat = 'kelmadi') AS kelmagan,
+       ROUND(100.0 * SUM(q.holat = 'kelmadi') / COUNT(*)) AS foiz
+FROM shifokor s JOIN qabul q ON q.shifokor_id = s.id
+WHERE q.holat <> 'bekor'
+GROUP BY s.id, s.fio
+HAVING COUNT(*) >= 3
+ORDER BY foiz DESC;
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi to‘plam AT ning beshta tarkibiy qismini to‘liq ifodalaydi?","o":["Apparat, dastur, ma’lumot, odamlar, tartib-qoidalar","Server, baza, sayt, ilova, tarmoq","Kirish, chiqish, saqlash, jarayon, hisobot","Talaba, o‘qituvchi, dekanat, rektor, vazirlik"],"a":0,"e":"Klassik besh qism: hardware, software, data, people, procedures."},
+   {"q":"«AT-21 guruhida 3 ta qarzdor bor» — bu…","o":["Axborot","Xom ma’lumot","Tartib-qoida","Apparat"],"a":0,"e":"Ma’lumot qoida va kontekst bilan qayta ishlanib, qaror uchun axborotga aylangan."},
+   {"q":"Avtovokzal tizimida «to‘lib ketadigan reyslarga qo‘shimcha avtobus qo‘yish» — IPO modelining qaysi elementi?","o":["Teskari aloqa","Kirish","Saqlash","Chiqish"],"a":0,"e":"Chiqish (statistika) asosida jarayon o‘zgardi."},
+   {"q":"AT pasportidagi «maqsad» bandi uchun eng yaxshi variant qaysi?","o":["Bemorlarning navbatda kutish vaqtini qisqartirib, shifokor ish vaqtidan to‘liq foydalanish","Onlayn yozilish, SMS va hisobot funksiyalari","React va PostgreSQL’da yozilgan ilova","Klinikaning rasmiy sayti"],"a":0,"e":"Maqsad — tashkilot uchun foyda, funksiyalar yoki texnologiya emas."},
+   {"q":"Nega loyihachi har bir hisobot uchun «kim, qaysi qarorni qabul qiladi?» deb so‘raydi?","o":["Iste’molchisiz hisobot — keraksiz xarajat; teskari aloqa bo‘lmaydi","Hisobotlar soni ko‘p bo‘lishi kerakligi uchun","Bu faqat dizayn uchun kerak","Shunchaki an’ana"],"a":0,"e":"Har bir chiqish ishlab chiqish va qo‘llab-quvvatlash narxiga ega. Qarorga xizmat qilmasa — yaratmaslik kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimi oddiy dasturdan nimasi bilan farq qiladi?</summary><p>AT tashkilot maqsadiga xizmat qiladi va dasturdan tashqari ma’lumotlar, odamlar, tartib-qoidalar va apparat vositalarini o‘z ichiga oladi. Dastur — uning bir qismi.</p></details>
+    <details class="qa"><summary>Ma’lumot va axborot farqini misol bilan tushuntiring.</summary><p>«54» — ma’lumot. «Sardor «Tizim tahlili»dan qarzdor, qayta topshirishi kerak» — o‘tish chegarasi qoidasi va kontekst qo‘shilgan axborot.</p></details>
+    <details class="qa"><summary>Kengaytirilgan IPO modelining elementlarini sanang.</summary><p>Kirish, qayta ishlash, chiqish, saqlash va teskari aloqa.</p></details>
+    <details class="qa"><summary>Teskari aloqaga Uzum Market misolini keltiring.</summary><p>Qaytarishlar statistikasi asosida sifatsiz mahsulot kartochkasini yashirish yoki sotuvchiga ogohlantirish yuborish.</p></details>
+    <details class="qa"><summary>«Tartib-qoidalar» qismiga HEMIS’dan uchta misol keltiring.</summary><p>Baholash nizomi (o‘tish chegarasi), baho qo‘yish muddati, qayta topshirish va akademik ta’til tartibi.</p></details>
+    <details class="qa"><summary>Qo‘lda yuritiladigan AT bo‘lishi mumkinmi?</summary><p>Ha: qog‘oz jurnal, kartoteka va xodim. Avtomatlashtirish — shu tizimni kompyuter yordamida bajarish.</p></details>
+    <details class="qa"><summary>Axborot mahsuloti nima? Avtovokzal tizimidan ikkita misol keltiring.</summary><p>Foydalanuvchiga beriladigan tayyor natija: QR-kodli elektron chipta, haydovchi uchun yo‘lovchilar ro‘yxati, oylik band o‘rinlar hisoboti.</p></details>
+    <details class="qa"><summary>AT pasportida nega «tashqi aloqalar» alohida band qilingan?</summary><p>Integratsiyalar (to‘lov, SMS, davlat reyestrlari) — ko‘p nosozlik va xavfsizlik muammolari manbai; ularni erta ko‘rish loyiha xavfini kamaytiradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlari tushunchasi, turlari va qo‘llanish sohalarini o‘rganish»</b> (10 soat). Bu amaliyotda uning birinchi qismini bajarasiz: variantingizdagi tashkilot uchun <b>to‘liq AT pasporti</b> (1.2-jadvaldagi 8 band), kengaytirilgan IPO sxemasi (draw.io yoki qo‘lda chizilgan) va bitta «ma’lumot → axborot» misoli tayyorlaysiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Viloyat avtovokzalining onlayn chipta sotish tizimi: reyslar, o‘rindiqlar, qaytarish tartibi.",
+   "Shahar oilaviy poliklinikasining onlayn navbat tizimi: shifokorlar jadvali, yozilish, SMS eslatma.",
+   "Universitet axborot-resurs markazining elektron katalogi va kitob berish tizimi.",
+   "Marketpleysdagi sotuvchi kabineti: tovar kartochkalari, qoldiq, buyurtmalar, to‘lovlar.",
+   "Bank mobil ilovasi: kartalar, o‘tkazmalar, kommunal to‘lovlar, bildirishnomalar.",
+   "Davlat xizmatlari portalidagi bitta xizmat (masalan, ma’lumotnoma olish) — so‘rovdan natijagacha.",
+   "Shahar jamoat transporti kartasi tizimi: to‘ldirish, validator, yo‘l haqi hisobi.",
+   "Ovqat yetkazib berish xizmati: restoran, kuryer, mijoz va to‘lov.",
+   "Maktab elektron kundaligi: baho, davomat, uy vazifasi, ota-onaga xabar.",
+   "Dorixonalar tarmog‘ining ombor va savdo hisobi tizimi.",
+   "Mehmonxonani onlayn bron qilish tizimi: xonalar, sanalar, to‘lov, check-in.",
+   "Avtomaktabning o‘quv jarayonini boshqarish tizimi: guruhlar, amaliy haydash jadvali, imtihonlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Pasportning 8 ta bandi to‘liq va aniq; maqsad foyda tilida yozilgan</td><td>2</td></tr>
+    <tr><td>IPO sxemasi: beshta element, har biriga real misollar, teskari aloqa ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Beshta tarkibiy qism va tashqi aloqalar to‘g‘ri ajratilgan</td><td>1</td></tr>
+    <tr><td>«Ma’lumot → axborot» misoli va asoslangan takomillashtirish taklifi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ilova — aysberg uchi</b>Har bir ilova ortida odamlar, qoidalar, ma’lumotlar va serverlardan iborat tizim bor.</div>
+    <div><b>Besh qism</b>Apparat, dastur, ma’lumot, odamlar, tartib-qoidalar — birortasi tushib qolsa, tizim ishlamaydi.</div>
+    <div><b>Kengaytirilgan IPO</b>Kirish → qayta ishlash → chiqish + saqlash + teskari aloqa.</div>
+    <div><b>Ma’lumot ≠ axborot</b>Axborot = ma’lumot + qoida + kontekst; u aniq qarorga xizmat qiladi.</div>
+    <div><b>Teskari aloqa</b>Hisobot qarorga aylanmasa, tizim boshqaruv vositasi emas, arxiv bo‘lib qoladi.</div>
+    <div><b>Tashqi aloqalar</b>To‘lov, SMS, reyestrlar bilan integratsiya — xavf manbai, pasportda alohida yoziladi.</div>
+    <div><b>Birinchi artefakt</b>AT pasporti — semestr loyihangizning birinchi sahifasi.</div>
+  </div>
+</section>

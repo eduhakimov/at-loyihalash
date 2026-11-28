@@ -1,0 +1,521 @@
+<!--meta
+{
+  "lead": "Hech kim ko‘p qavatli uyni chizmasiz qurmaydi. Axborot tizimi esa ko‘pincha «yozib ko‘ramiz, keyin tuzatamiz» degan tamoyil bilan quriladi — va sessiya natijalari e’lon qilinadigan kuni yiqiladi. Bu darsda <b>axborot tizimini loyihalash</b> nima ekanini, u tahlildan nimasi bilan farq qilishini, fan sizga qanday kompetensiyalar berishini va loyihalashdagi xato nega eng qimmat xato ekanini real keyslar va interaktiv hisob-kitoblar bilan ko‘rib chiqamiz.",
+  "goals": [
+    "axborot tizimi va uni loyihalash tushunchalarini aniq ta’riflab, tahlil («nima?») va loyihalash («qanday?») ni farqlay olasiz",
+    "loyihalashning konseptual, mantiqiy va fizik darajalarini universitet axborot tizimi misolida tushuntira olasiz",
+    "fanning maqsadi, vazifalari va semestr davomida tayyorlanadigan loyiha artefaktlarini sanab bera olasiz",
+    "loyiha jamoasidagi asosiy rollarni (biznes-tahlilchi, arxitektor, UX dizayner, QA va boshqalar) va ularning natijalarini bog‘lay olasiz",
+    "xatoni topish bosqichiga qarab uni tuzatish narxi qanday o‘sishini hisoblab, loyihalashning iqtisodiy ahamiyatini asoslay olasiz",
+    "loyihalashda ishlatiladigan asosiy hujjatlar (texnik topshiriq, SRS, arxitektura hujjati) va CASE vositalarini ayta olasiz"
+  ],
+  "z": "Avval chizma, keyin g‘isht",
+  "pyto": "Magistratura darajasida asosiy savol «qanday kod yozaman?» emas, balki <b>«qaysi qaror nimaga olib keladi?»</b>. Har bir mavzuda o‘zingizga savol bering: bu qaror tizim yuklamasi, narxi, xavfsizligi va kelajakdagi o‘zgarishlarga qanday ta’sir qiladi?"
+}
+-->
+<div class="hook"><b class="q">Nega 20 000 talabali universitet tizimi baholar e’lon qilinadigan kuni «qotib qoladi»?</b><p>Tasavvur qiling: sessiya yakunlandi, hamma talaba bir vaqtda telefonidan baholarini ko‘rishga kiradi. Tizim odatdagi kunda 300 ta foydalanuvchini bemalol ko‘taradi, lekin bugun 8 000 kishi bir daqiqada kirdi. Sahifa ochilmaydi, o‘qituvchilar baho qo‘ya olmaydi, dekanat telefoni uzilmaydi. Dasturchilar «kod to‘g‘ri ishlayapti» deydi — va ular haq. Muammo kodda emas, <b>loyihada</b>: hech kim cho‘qqi yuklamani (peak load) talab sifatida yozmagan, arxitektura uni hisobga olmagan. Bugun shunday xatolar qayerda tug‘ilishini va ularni qog‘ozda, arzon narxda qanday ushlab qolishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring. Bu atamalar butun kurs davomida ishlatiladi.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Axborot tizimi (information system)","d":"Ma’lumotlarni yig‘ish, saqlash, qayta ishlash va tarqatish orqali tashkilot maqsadlariga xizmat qiluvchi <b>odamlar, jarayonlar, ma’lumotlar va texnologiyalar</b> majmui."},
+   {"t":"Loyihalash (design)","d":"Talablarni qanoatlantiradigan tizim tuzilishini — arxitektura, ma’lumotlar, interfeys, komponentlar va ularning o‘zaro aloqasini — modellar va hujjatlar ko‘rinishida aniqlash jarayoni."},
+   {"t":"Tizim tahlili (system analysis)","d":"Predmet sohasini o‘rganib, tizim <b>nima</b> qilishi kerakligini aniqlash: muammolar, jarayonlar, ma’lumotlar va talablar."},
+   {"t":"Manfaatdor tomon (stakeholder)","d":"Tizimdan foyda yoki zarar ko‘radigan, unga ta’sir qiladigan har qanday shaxs yoki guruh: talaba, o‘qituvchi, dekanat, IT bo‘lim, vazirlik."},
+   {"t":"Talab (requirement)","d":"Tizim bajarishi kerak bo‘lgan funksiya yoki u ega bo‘lishi kerak bo‘lgan xususiyat (masalan, «baholar 2 soniyada ochilsin»)."},
+   {"t":"Model","d":"Real tizimning muayyan maqsad uchun soddalashtirilgan tasviri: diagramma, sxema, formula. Model ortiqcha tafsilotlarni ataylab tashlab yuboradi."},
+   {"t":"Arxitektura (architecture)","d":"Tizimning asosiy qismlari, ular orasidagi aloqalar va bu tuzilishni belgilovchi muhim qarorlar majmui."},
+   {"t":"Loyiha artefakti (artifact)","d":"Loyihalash jarayonida yaratiladigan har qanday natija: talablar spetsifikatsiyasi, UML diagramma, ER-model, API tavsifi, test rejasi."},
+   {"t":"CASE vositasi","d":"Computer-Aided Software Engineering — tizimni modellashtirish va loyihalashni avtomatlashtiruvchi dastur: Visual Paradigm, Enterprise Architect, StarUML, draw.io."},
+   {"t":"Hayotiy sikl (life cycle, SDLC)","d":"Tizimning g‘oya paydo bo‘lishidan to foydalanishdan chiqarilgunigacha bo‘lgan barcha bosqichlari: tahlil, loyihalash, ishlab chiqish, joriy etish, kuzatish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyihalash tushunchasi" data-sub="1.1-mavzu">
+  <h2>Axborot tizimlarini loyihalash tushunchasi</h2>
+  <p class="lead-p">Avval «axborot tizimi» nima ekanini aniqlab olaylik. Ko‘pchilik uni «dastur» yoki «sayt» deb o‘ylaydi. Aslida dastur — tizimning faqat bir qismi. HEMIS kabi universitet tizimidan dekanat xodimi, baho qo‘yish tartibi (reglament) va talabalar bazasini olib tashlasangiz, qolgan kod hech narsa qilmaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimi (AT)</strong> — muayyan tashkilot yoki faoliyat maqsadlariga erishish uchun ma’lumotlarni yig‘ish, saqlash, qayta ishlash va tegishli shaxslarga yetkazishni ta’minlovchi o‘zaro bog‘liq <b>odamlar, jarayonlar, ma’lumotlar, dasturiy va texnik vositalar</b> majmui.</p></div>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimini loyihalash</strong> — talablar asosida kelajakdagi tizimning tuzilishi (arxitekturasi), ma’lumotlar modeli, jarayonlari, interfeyslari, komponentlari va ularni joylashtirish muhitini aniqlab, bu qarorlarni <b>modellar va loyiha hujjatlari</b> ko‘rinishida qayd etish jarayoni. Loyihalash natijasi — dasturchi, ma’lumotlar bazasi mutaxassisi va tizim administratori bir xil tushunadigan «chizma».</p></div>
+
+  <h3>Qurilish o‘xshatmasi: bino va axborot tizimi</h3>
+  <p>Fanning vizual uslubi bejiz arxitektor chizmasi (blueprint) emas. Bino qurilishi bilan axborot tizimi yaratilishi o‘rtasida deyarli har bir bosqichning o‘xshashi bor:</p>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Bino loyihasi va axborot tizimi loyihasi</div>
+  <table><thead><tr><th>Qurilishda</th><th>Axborot tizimida</th><th>Nima uchun kerak</th></tr></thead><tbody>
+    <tr><td>Buyurtmachi bilan suhbat: «necha xona, necha qavat?»</td><td>Talablarni yig‘ish (intervyu, so‘rovnoma)</td><td>Nima qurilishini aniqlash</td></tr>
+    <tr><td>Eskiz (qo‘lda chizilgan tasvir)</td><td>Konseptual model, kontekst diagramma</td><td>G‘oyani tez kelishib olish</td></tr>
+    <tr><td>Qavat rejasi, fasad</td><td>Arxitektura diagrammasi, komponentlar</td><td>Asosiy qismlar va ularning joylashuvi</td></tr>
+    <tr><td>Elektr, suv, gaz sxemalari</td><td>Ma’lumotlar oqimi, integratsiya, API</td><td>Qismlar orasida nima «oqadi»</td></tr>
+    <tr><td>Qurilish normalari (SNiP, ShNK)</td><td>Standartlar: ISO/IEC 25010, ISO/IEC/IEEE 29148, GOST 34</td><td>Sifat va xavfsizlik minimal darajasi</td></tr>
+    <tr><td>Smeta (xarajatlar hisobi)</td><td>Mehnat sig‘imi va narx bahosi (FP, COCOMO)</td><td>Byudjet va muddat</td></tr>
+    <tr><td>Texnik nazorat, qabul komissiyasi</td><td>Testlash, qabul sinovlari (UAT)</td><td>Loyiha bajarilganini tasdiqlash</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Farqi ham bor</span><p>Binoning «talablari» qurilgandan keyin kam o‘zgaradi, axborot tizimi esa yashagan sari o‘zgaradi: yangi qonun, yangi to‘lov tizimi, yangi fakultet. Shuning uchun AT loyihasining asosiy sifatlaridan biri — <b>o‘zgarishga moslashuvchanlik</b> (modifiability). Yaxshi loyiha «abadiy to‘g‘ri» emas, balki <b>arzon o‘zgartiriladigan</b> bo‘ladi.</p></div>
+
+  <h3>Tahlil va loyihalash: «nima?» va «qanday?»</h3>
+  <p>Kursda ikki so‘z doim yonma-yon keladi. <b>Tahlil</b> (analysis) muammo maydonida ishlaydi: foydalanuvchi kim, qanday jarayon bor, qanday ma’lumot kerak, tizim <b>nima</b> qilishi lozim. <b>Loyihalash</b> (design) yechim maydonida ishlaydi: tizim buni <b>qanday</b> bajaradi — qaysi qatlamlar, qaysi jadvallar, qaysi protokollar. Tahlil natijasi — talablar va predmet sohasi modeli; loyihalash natijasi — arxitektura va texnik spetsifikatsiya.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Tahlil — muammo maydoni</h4><ul>
+      <li>Talaba bahoni qachon va qayerda ko‘rishi kerak?</li>
+      <li>Kim bahoni o‘zgartirishga haqli?</li>
+      <li>Semestrda nechta baho kiritiladi, cho‘qqi yuklama qachon?</li>
+      <li>Natija: talablar, jarayon modeli, lug‘at</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Loyihalash — yechim maydoni</h4><ul>
+      <li>Baholar alohida xizmatda (service) saqlanadimi?</li>
+      <li>O‘zgartirishlar jurnali (audit log) qanday tuziladi?</li>
+      <li>Cho‘qqi yuklamada kesh (cache) va navbat ishlatiladimi?</li>
+      <li>Natija: arxitektura, ER-sxema, API, joylashtirish sxemasi</li></ul></div>
+  </div>
+
+  <div class="card" id="m01-nq">
+    <style>
+      #m01-nq .m01-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--surface)}
+      #m01-nq .m01-row .tx{flex:1;font-size:.92rem}
+      #m01-nq .m01-row .tx small{display:block;color:var(--text-2);margin-top:3px}
+      #m01-nq .m01-bt{display:flex;gap:4px;flex-wrap:wrap}
+      #m01-nq .m01-bt button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:8px;padding:5px 10px;font:600 .78rem var(--f-mono);cursor:pointer}
+      #m01-nq .m01-bt button.on{background:var(--accent);color:var(--bg);border-style:solid;border-color:var(--accent)}
+      #m01-nq .m01-bt button.on.l{background:var(--accent-2);border-color:var(--accent-2)}
+      #m01-nq .m01-row.ok{border-color:var(--ok)} #m01-nq .m01-row.no{border-color:var(--bad)}
+      #m01-nq .m01-res{margin-top:10px;font-size:.93rem}
+      @media(max-width:640px){#m01-nq .m01-row{flex-direction:column;align-items:flex-start}}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Saralovchi: tahlilmi yoki loyihalashmi?</h4>
+    <p style="margin-top:0;font-size:.9rem">Klinikada navbatga yozilish tizimi yaratilyapti. Har bir ish qaysi faoliyatga tegishli: <b>Tahlil (nima?)</b> yoki <b>Loyihalash (qanday?)</b>. Hammasini belgilab, <b>Tekshirish</b>ni bosing.</p>
+    <div class="m01-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m01-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m01-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m01-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-nq'); if(!w) return;
+    var S=[
+      ['Registratura kuniga nechta bemorni qabul qilishini va eng band soatlarni aniqlash','T','Bu mavjud holatni o‘rganish — yuklama haqidagi ma’lumot keyinchalik talabga aylanadi.'],
+      ['Navbatlar uchun <code>appointments</code> jadvali va (doctor_id, sana) indeksini belgilash','L','Jadval va indeks — yechimning fizik tuzilishi.'],
+      ['Bemor qabulni qachongacha bekor qila olishi haqidagi qoidani klinika rahbari bilan kelishish','T','Bu biznes-qoida: tizim NIMA qilishi kerakligi.'],
+      ['Mobil ilova va server o‘rtasida REST API va JSON formatini tanlash','L','Aloqa protokoli — QANDAY degan savolga javob.'],
+      ['Shifokorlar ekranda qaysi ma’lumotni ko‘rishni xohlashini intervyu orqali bilish','T','Ehtiyojni aniqlash — tahlilning klassik usuli.'],
+      ['Tizimni uch qatlamli (taqdimot, biznes mantiq, ma’lumotlar) qilib qurishga qaror qilish','L','Arxitektura qarori.'],
+      ['Hozirgi qog‘oz jurnal bilan ishlashdagi «tiqilinch» joylarni topish (AS-IS)','T','Mavjud jarayon tahlili.'],
+      ['SMS-eslatma uchun tashqi provayder bilan integratsiya modulini ajratish','L','Komponent va integratsiya loyihasi.'],
+      ['Tizim bir vaqtda 300 ta foydalanuvchiga xizmat ko‘rsatishi kerakligini aniqlash','T','Bu nofunksional talab — u tahlil natijasi. Uni QANDAY ta’minlash esa loyihalash ishi.'],
+      ['Foydalanuvchi parollarini bcrypt bilan xeshlab saqlashga qaror qilish','L','Xavfsizlik mexanizmini tanlash — loyiha qarori.']
+    ];
+    var list=w.querySelector('.m01-list'), ch={};
+    function build(){
+      list.innerHTML=''; ch={}; w.querySelector('.m01-res').textContent='';
+      S.forEach(function(s,i){
+        var d=document.createElement('div'); d.className='m01-row';
+        d.innerHTML='<div class="tx">'+(i+1)+'. '+s[0]+'</div><div class="m01-bt"><button type="button" data-v="T">Tahlil</button><button type="button" data-v="L" class="lb">Loyihalash</button></div>';
+        d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+          d.querySelectorAll('button').forEach(function(x){x.classList.remove('on','l');});
+          b.classList.add('on'); if(b.getAttribute('data-v')==='L') b.classList.add('l');
+          ch[i]=b.getAttribute('data-v'); d.classList.remove('ok','no'); var sm=d.querySelector('small'); if(sm) sm.remove(); }); });
+        list.appendChild(d);
+      });
+    }
+    w.querySelector('.m01-chk').addEventListener('click',function(){
+      var ok=0, rows=list.querySelectorAll('.m01-row'), n=0;
+      S.forEach(function(s,i){ var d=rows[i]; if(!ch[i]) return; n++; var g=ch[i]===s[1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
+        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+(s[1]==='T'?'Tahlil':'Loyihalash')+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
+      var r=w.querySelector('.m01-res');
+      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' ta band belgilanmagan.'; return; }
+      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'Ajoyib! «Nima» va «qanday»ni aniq ajratyapsiz.':(ok>=6?'Yaxshi. Xato belgilangan bandlardagi izohni o‘qing: farq ko‘pincha «qoida/ehtiyoj» va «mexanizm» orasida.':'Qoidani eslang: tahlil — muammo va ehtiyoj, loyihalash — texnik yechim.'));
+    });
+    w.querySelector('.m01-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <h3>Loyihalashning uch darajasi</h3>
+  <p>Yirik tizim bir vaqtda barcha tafsilotlari bilan loyihalanmaydi. Ma’lumotlar bazasi nazariyasidan kelgan, lekin butun AT uchun ham qo‘llaniladigan uch darajali yondashuv bor: abstraktdan aniqqa qarab harakat qilinadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Loyihalashning uch darajasi">
+      <defs>
+        <pattern id="m01-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m01-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect x="0" y="0" width="720" height="300" fill="#0B1B33"/><rect x="0" y="0" width="720" height="300" fill="url(#m01-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <rect x="20" y="20" width="210" height="260" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="125" y="44" fill="#7DD3FC" text-anchor="middle" font-weight="600">KONSEPTUAL</text>
+        <text x="125" y="64" fill="#AFC6E2" text-anchor="middle" font-size="11">biznes tilida: nima bor?</text>
+        <rect x="45" y="90" width="70" height="34" fill="none" stroke="#EAF4FF"/><text x="80" y="112" fill="#EAF4FF" text-anchor="middle">Talaba</text>
+        <rect x="140" y="90" width="70" height="34" fill="none" stroke="#EAF4FF"/><text x="175" y="112" fill="#EAF4FF" text-anchor="middle">Fan</text>
+        <rect x="92" y="180" width="70" height="34" fill="none" stroke="#EAF4FF"/><text x="127" y="202" fill="#EAF4FF" text-anchor="middle">Baho</text>
+        <path d="M80 124L120 180M175 124L135 180" stroke="#EAF4FF" fill="none"/>
+        <text x="125" y="250" fill="#AFC6E2" text-anchor="middle" font-size="11">texnologiyadan mustaqil</text>
+        <rect x="255" y="20" width="210" height="260" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="360" y="44" fill="#7DD3FC" text-anchor="middle" font-weight="600">MANTIQIY</text>
+        <text x="360" y="64" fill="#AFC6E2" text-anchor="middle" font-size="11">tuzilma: qanday tashkil?</text>
+        <text x="275" y="100" fill="#EAF4FF" font-size="12">baho(</text>
+        <text x="290" y="120" fill="#FDE68A" font-size="12">talaba_id FK,</text>
+        <text x="290" y="140" fill="#FDE68A" font-size="12">fan_id FK,</text>
+        <text x="290" y="160" fill="#EAF4FF" font-size="12">ball 0..100,</text>
+        <text x="290" y="180" fill="#EAF4FF" font-size="12">sana)</text>
+        <text x="275" y="214" fill="#AFC6E2" font-size="11">3NF, kalitlar,</text>
+        <text x="275" y="232" fill="#AFC6E2" font-size="11">modullar, interfeyslar</text>
+        <text x="360" y="262" fill="#AFC6E2" text-anchor="middle" font-size="11">DBMSdan mustaqil</text>
+        <rect x="490" y="20" width="210" height="260" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="595" y="44" fill="#7DD3FC" text-anchor="middle" font-weight="600">FIZIK</text>
+        <text x="595" y="64" fill="#AFC6E2" text-anchor="middle" font-size="11">amalga oshirish</text>
+        <text x="505" y="100" fill="#EAF4FF" font-size="12">PostgreSQL 16</text>
+        <text x="505" y="122" fill="#EAF4FF" font-size="12">INDEX (fan_id,sana)</text>
+        <text x="505" y="144" fill="#EAF4FF" font-size="12">partition: semestr</text>
+        <text x="505" y="166" fill="#EAF4FF" font-size="12">Redis kesh</text>
+        <text x="505" y="188" fill="#EAF4FF" font-size="12">2 ta app-server</text>
+        <text x="505" y="210" fill="#EAF4FF" font-size="12">Nginx balanser</text>
+        <text x="595" y="262" fill="#AFC6E2" text-anchor="middle" font-size="11">aniq texnologiya</text>
+        <path d="M232 150H252" stroke="#FDE68A" stroke-width="2" marker-end="url(#m01-ar)"/>
+        <path d="M467 150H487" stroke="#FDE68A" stroke-width="2" marker-end="url(#m01-ar)"/>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Universitet axborot tizimi misolida loyihalash darajalari: abstrakt tushunchalardan aniq texnologiyalargacha</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Darajalar bo‘yicha savollar va natijalar</div>
+  <table><thead><tr><th>Daraja</th><th>Asosiy savol</th><th>Kim tushunadi</th><th>Namunaviy artefakt</th></tr></thead><tbody>
+    <tr><td><b>Konseptual</b></td><td>Predmet sohasida qanday ob’ektlar va jarayonlar bor?</td><td>Buyurtmachi, foydalanuvchi, tahlilchi</td><td>Kontekst diagramma, Use Case, konseptual ER-model</td></tr>
+    <tr><td><b>Mantiqiy</b></td><td>Ular qanday tuzilma va qoidalar bilan tashkil etiladi?</td><td>Tahlilchi, arxitektor, dasturchi</td><td>Class diagramma, normallashgan sxema, modullar va interfeyslar</td></tr>
+    <tr><td><b>Fizik</b></td><td>Qaysi texnologiyada, qaysi serverda, qanday parametrlar bilan?</td><td>Dasturchi, DBA, DevOps</td><td>SQL DDL, Deployment diagramma, konfiguratsiya</td></tr>
+  </tbody></table></div>
+
+  <h3>Loyihalash ob’ektlari: aynan nima loyihalanadi?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-baza:</div><h4>Ma’lumotlar</h4><p>Ob’ektlar, atributlar, bog‘lanishlar, cheklovlar, saqlash va arxivlash siyosati.</p></div>
+    <div class="feature"><div class="ic">:ik-takror:</div><h4>Jarayonlar</h4><p>Biznes jarayonlari va tizim funksiyalari: kim, qachon, nima qiladi.</p></div>
+    <div class="feature"><div class="ic">:ik-kubik:</div><h4>Dasturiy arxitektura</h4><p>Qatlamlar, modullar, xizmatlar, ularning mas’uliyati va aloqalari.</p></div>
+    <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>Interfeys</h4><p>Ekranlar, navigatsiya, formalar, xabarlar — foydalanuvchi tajribasi (UX).</p></div>
+    <div class="feature"><div class="ic">:ik-havola:</div><h4>Integratsiya</h4><p>Tashqi tizimlar bilan almashinuv: to‘lov, SMS, davlat xizmatlari, API.</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Xavfsizlik va infratuzilma</h4><p>Rollar, shifrlash, zaxira nusxa, serverlar, tarmoq, masshtablash.</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"Axborot tizimi — bu faqat dasturiy ta’minot va server.","a":false,"e":"AT tarkibiga odamlar, jarayonlar (reglamentlar) va ma’lumotlar ham kiradi. Dasturning o‘zi tizim emas."},
+   {"s":"Tahlil tizim NIMA qilishini, loyihalash esa buni QANDAY amalga oshirishini aniqlaydi.","a":true,"e":"Tahlil — muammo maydoni, loyihalash — yechim maydoni."},
+   {"s":"Konseptual model aniq DBMS (masalan, PostgreSQL) ga bog‘liq bo‘ladi.","a":false,"e":"Konseptual model texnologiyadan mustaqil. Aniq DBMS faqat fizik darajada tanlanadi."},
+   {"s":"Yaxshi loyiha o‘zgarishlarni arzon kiritish imkonini beradi.","a":true,"e":"AT doimo o‘zgaradi, shuning uchun moslashuvchanlik (modifiability) asosiy sifat hisoblanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maqsad va vazifalar" data-sub="1.2-mavzu">
+  <h2>Fanning maqsadi va asosiy vazifalari</h2>
+  <p class="lead-p">Bu fan sizni «diagramma chizuvchi» emas, balki <b>yechim muallifi</b> qilib tayyorlaydi: buyurtmachining tartibsiz istaklaridan boshlab, dasturchilar jamoasi ishlay oladigan aniq loyihagacha bo‘lgan yo‘lni bosib o‘tasiz.</p>
+
+  <div class="callout info"><span class="ct">Fan dasturidan</span><p>Fanning maqsadi — axborot tizimlarini loyihalashning nazariy asoslari, tamoyillari, usullari va hayotiy sikl bosqichlarini chuqur o‘rgatish; funksional va nofunksional talablarni aniqlash, tahlil qilish va hujjatlashtirish ko‘nikmalarini shakllantirish; UML, BPMN va boshqa vositalar bilan tizim tuzilishi va biznes jarayonlarini loyihalash; ma’lumotlar bazasi, arxitektura, interfeys va integratsiyani loyihalash; testlash, joriy etish, xavfsizlik va sifatni baholash hamda CASE vositalari yordamida loyihani ishlab chiqish, asoslash va taqdim etishga tayyorlash.</p></div>
+
+  <h3>Vazifalar — kompetensiyalar — natijalar</h3>
+  <p>Fan dasturida 11 ta ta’lim natijasi (TN) belgilangan. Ularni amaliy tilga o‘girsak, semestr oxirida siz quyidagilarni qila olishingiz kerak:</p>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Fan vazifalari va siz tayyorlaydigan artefaktlar</div>
+  <table><thead><tr><th>Vazifa</th><th>Nimani o‘rganasiz</th><th>Semestr loyihasidagi artefakt</th></tr></thead><tbody>
+    <tr><td>Predmet sohasini o‘rganish</td><td>Manfaatdor tomonlar, AS-IS jarayonlar, muammolar</td><td>Loyiha pasporti, stakeholder xaritasi</td></tr>
+    <tr><td>Talablarni boshqarish</td><td>Funksional va nofunksional talablar, ustuvorlashtirish (MoSCoW)</td><td>Talablar spetsifikatsiyasi (SRS)</td></tr>
+    <tr><td>Modellashtirish</td><td>DFD, IDEF0, BPMN, UML (Use Case, Activity, Sequence, Class, State)</td><td>Diagrammalar to‘plami</td></tr>
+    <tr><td>Ma’lumotlarni loyihalash</td><td>ER-model, normallashtirish, kalitlar, cheklovlar, SQL DDL</td><td>Ma’lumotlar bazasi sxemasi</td></tr>
+    <tr><td>Arxitektura va integratsiya</td><td>Qatlamli arxitektura, MVC, mikroxizmatlar, API, xabar navbatlari</td><td>Arxitektura hujjati</td></tr>
+    <tr><td>Interfeys loyihasi</td><td>UX tamoyillari, maketlar (wireframe), foydalanuvchanlik</td><td>Ekranlar maketi</td></tr>
+    <tr><td>Sifat va xavfsizlik</td><td>Tahdidlar modeli, testlash turlari, sifat metrikalari</td><td>Xavfsizlik va test rejasi</td></tr>
+    <tr><td>Joriy etish va taqdimot</td><td>Joriy etish strategiyalari, kuzatish, rivojlantirish</td><td>Yakuniy loyiha himoyasi</td></tr>
+  </tbody></table></div>
+
+  <h3>Kurs xaritasi: g‘oyadan himoyagacha</h3>
+  <p>15 ta ma’ruza va 21 ta amaliy mashg‘ulot bitta katta loyihaning bosqichlari kabi ketma-ket joylashgan. Xaritadagi bloklarni bosib, har bir bosqichda qaysi darslar bo‘lishini va qanday natija tayyorlanishini ko‘ring.</p>
+  <div class="card" id="m01-yol">
+    <style>
+      #m01-yol .m01-pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+      #m01-yol .m01-st{flex:1 1 140px;min-width:120px;border:1.5px solid var(--accent);border-radius:6px;padding:8px 10px;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(var(--accent-rgb),.07) 13px 14px);color:var(--text);cursor:pointer;text-align:left;font:600 .85rem var(--f-display);position:relative}
+      #m01-yol .m01-st small{display:block;font:500 .72rem var(--f-mono);color:var(--text-2);margin-top:2px}
+      #m01-yol .m01-st.on{background:rgba(var(--accent-rgb),.18);box-shadow:0 0 0 2px var(--accent-2) inset}
+      #m01-yol .m01-st .nr{font:700 .72rem var(--f-mono);color:var(--accent-2)}
+      #m01-yol .m01-det{margin-top:12px;border:1px dashed var(--line-2);border-radius:8px;padding:10px 14px;min-height:90px}
+      #m01-yol .m01-det h5{margin:0 0 6px;font:700 1rem var(--f-display);color:var(--accent-2)}
+      #m01-yol .m01-det p{margin:4px 0;font-size:.9rem}
+      #m01-yol .m01-prog{height:6px;border-radius:3px;background:var(--surface-2);margin-top:10px;overflow:hidden}
+      #m01-yol .m01-prog div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: Loyiha konveyeri: 6 bosqich</h4>
+    <div class="m01-pipe"></div>
+    <div class="m01-prog"><div style="width:0"></div></div>
+    <div class="m01-det"><p>Blokni tanlang.</p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-yol'); if(!w) return;
+    var B=[
+      ['Asoslar','M1–M3 · A1–A4','1–3-ma’ruzalar: fanga kirish, AT turlari, yaratish bosqichlari va hayotiy sikl modellari.','1–4-amaliy: AT misollari, turlari, tarkibiy qismlari va yaratish bosqichlari rejasi.','Loyiha pasporti: domen, maqsad, chegaralar, manfaatdor tomonlar, hayotiy sikl modeli.'],
+      ['Talablar va tahlil','M4–M6 · A5–A8','4–6-ma’ruzalar: talablarni aniqlash, tahlil usullari (DFD, IDEF0), modellashtirish asoslari.','5–8-amaliy: talablarni yig‘ish, funksional va nofunksional talablar, oddiy model.','Talablar spetsifikatsiyasi (SRS) va AS-IS / TO-BE modellari.'],
+      ['UML modellar','M7 · A9–A12','7-ma’ruza: UML tili, diagramma turlari, tizimni UML bilan tasvirlash.','9–12-amaliy: Use Case, Activity, Sequence va Class diagrammalari.','To‘rt turdagi UML diagrammalar to‘plami (o‘zaro mos).'],
+      ['Ma’lumotlar va interfeys','M8–M10 · A13–A16','8–10-ma’ruzalar: ma’lumotlar bazasini loyihalash, jadvallar va bog‘lanishlar, foydalanuvchi interfeysi.','13–16-amaliy: MB tuzilishi, jadvallar, bog‘lanishlar (SQL), interfeys maketi.','ER-model, SQL DDL skripti, asosiy ekranlar maketi.'],
+      ['Arxitektura va integratsiya','M11–M12 · A17–A18','11–12-ma’ruzalar: dasturiy tuzilma, ma’lumotlar almashinuvi.','17–18-amaliy: dasturiy tuzilma, ma’lumot almashinuvini tashkil etish.','Arxitektura hujjati (komponentlar, joylashtirish) va API spetsifikatsiyasi.'],
+      ['Sifat va ekspluatatsiya','M13–M15 · A19–A21','13–15-ma’ruzalar: xavfsizlik, testlash va baholash, joriy etish va takomillashtirish.','19–21-amaliy: xavfsizlikni tashkil etish, testlash, kichik AT loyihasini taqdim etish.','Xavfsizlik modeli, test rejasi va yakuniy loyiha himoyasi.']
+    ];
+    var pipe=w.querySelector('.m01-pipe'), det=w.querySelector('.m01-det'), seen={};
+    B.forEach(function(b,i){
+      var e=document.createElement('button'); e.type='button'; e.className='m01-st';
+      e.innerHTML='<span class="nr">'+(i+1)+'-bosqich</span><br>'+b[0]+'<small>'+b[1]+'</small>';
+      e.addEventListener('click',function(){
+        pipe.querySelectorAll('.m01-st').forEach(function(x){x.classList.remove('on');}); e.classList.add('on'); seen[i]=1;
+        det.innerHTML='<h5>'+(i+1)+'. '+b[0]+'</h5><p><b>Ma’ruzalar:</b> '+b[2]+'</p><p><b>Amaliyot:</b> '+b[3]+'</p><p><b>:ik-hujjat: Natija (artefakt):</b> '+b[4]+'</p>';
+        var n=Object.keys(seen).length; w.querySelector('.m01-prog div').style.width=(n*100/B.length)+'%';
+        if(n===B.length) det.innerHTML+='<p style="color:var(--ok)">:ik-ok: Barcha bosqichlarni ko‘rdingiz. Har bir bosqich natijasi keyingisining kirishi bo‘ladi — shuning uchun hech bir bosqichni «keyinga» qoldirmang.</p>';
+      });
+      pipe.appendChild(e);
+    });
+  })();
+  </script>
+
+  <h3>Semestr davomidagi to‘rtta keys</h3>
+  <p>Darslarda misollar to‘rtta real hayotga yaqin tizim atrofida aylanadi. Amaliy mashg‘ulotlarda ulardan birini (yoki o‘qituvchi bilan kelishilgan o‘z mavzuingizni) tanlab, semestr oxirigacha <b>bitta loyiha</b>ni bosqichma-bosqich quriladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-talaba: UniTizim — universitet AT</h4><p style="margin:0">HEMIS’ga o‘xshash tizim: talabalar, guruhlar, fanlar, o‘quv reja, baholar, davomat, kontrakt to‘lovlari. Qiyinligi: cho‘qqi yuklama (sessiya), rollar ko‘pligi, vazirlik tizimlari bilan integratsiya.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-savat: Bozor — elektron savdo</h4><p style="margin:0">Uzum Market kabi marketpleys: sotuvchilar, mahsulot katalogi, savat, buyurtma, to‘lov (Payme/Click), yetkazib berish. Qiyinligi: ombor qoldig‘i, chegirmalar, «qora juma» yuklamasi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-yurak: Shifo — klinika navbati</h4><p style="margin:0">Shifokorga onlayn yozilish, jadval, tibbiy karta, SMS-eslatma. Qiyinligi: shaxsga doir va tibbiy ma’lumotlar maxfiyligi, ikki bemorning bitta vaqtga yozilib qolishi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-avtobus: Yo‘lChipta — avtobus chiptasi</h4><p style="margin:0">Shaharlararo reyslar, o‘rindiqni tanlash, onlayn to‘lov, QR-chipta, haydovchi ilovasi. Qiyinligi: bir o‘rindiqni bir vaqtda ikki kishi sotib olmasligi (parallel tranzaksiyalar).</p></div>
+  </div>
+
+  <h3>Loyiha jamoasidagi rollar</h3>
+  <p>Kichik startapda bularning hammasini bir-ikki kishi bajaradi, yirik loyihada esa har biri alohida mutaxassis. Magistr sifatida siz kamida ikki-uchta rolni yaxshi bilishingiz va qolganlari bilan bir tilda gaplasha olishingiz kerak.</p>
+  <div class="table-wrap"><div class="cap">1.4-jadval. Rollar va ularning asosiy natijalari</div>
+  <table><thead><tr><th>Rol</th><th>Asosiy savoli</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>Biznes-tahlilchi (BA)</td><td>Biznesga aslida nima kerak?</td><td>Biznes talablari, jarayon modellari (BPMN)</td></tr>
+    <tr><td>Tizim tahlilchisi</td><td>Tizim nima qilishi kerak?</td><td>SRS, Use Case, ma’lumotlar modeli</td></tr>
+    <tr><td>Dasturiy arxitektor</td><td>Tizim qanday qismlardan iborat bo‘ladi?</td><td>Arxitektura hujjati, texnologiyalar tanlovi</td></tr>
+    <tr><td>UX/UI dizayner</td><td>Foydalanuvchi uchun qanday qulay qilamiz?</td><td>Prototip, maketlar, dizayn tizimi</td></tr>
+    <tr><td>Ma’lumotlar bazasi mutaxassisi (DBA)</td><td>Ma’lumot qanday saqlanadi va himoyalanadi?</td><td>Fizik sxema, indekslar, zaxira nusxa rejasi</td></tr>
+    <tr><td>QA muhandisi</td><td>Tizim talablarga mosmi?</td><td>Test rejasi, test holatlari, xatolar hisoboti</td></tr>
+    <tr><td>DevOps muhandisi</td><td>Tizim qanday ishga tushadi va kuzatiladi?</td><td>CI/CD, infratuzilma, monitoring</td></tr>
+    <tr><td>Loyiha menejeri (PM)</td><td>Muddat, byudjet va risklar nazoratdami?</td><td>Reja (Gantt), risklar reyestri, hisobotlar</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Rol va uning natijasini juftlang"><script type="application/json">
+  [["Biznes-tahlilchi","BPMN jarayon modeli"],["Dasturiy arxitektor","Komponent va joylashtirish diagrammasi"],["UX dizayner","Interfeys prototipi"],["QA muhandisi","Test holatlari to‘plami"],["DBA","Indekslar va zaxira nusxa rejasi"],["Loyiha menejeri","Risklar reyestri va Gantt jadvali"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Amaliy ahamiyati" data-sub="1.3-mavzu">
+  <h2>Axborot tizimlarini loyihalashning amaliy ahamiyati</h2>
+  <p class="lead-p">«Loyihalashga vaqt sarflagandan ko‘ra, tezroq kod yozish kerak» degan fikr ko‘p eshitiladi. Bu fikr kichik, bir martalik dasturlar uchun to‘g‘ri bo‘lishi mumkin. Ammo minglab foydalanuvchili, yillab ishlaydigan tizimda loyihasizlik qarzga olingan vaqt kabi — u foizi bilan qaytariladi.</p>
+
+  <h3>Xato qancha kech topilsa, shuncha qimmat</h3>
+  <p>Dasturiy injiniringda keng tarqalgan kuzatuv (B. Boehm va boshqalarning tadqiqotlari): talablar yoki loyihadagi xato qanchalik kech topilsa, uni tuzatish shunchalik qimmatga tushadi. Talab bosqichida bu — hujjatdagi bitta gapni o‘zgartirish. Ekspluatatsiyada esa — kodni, ma’lumotlar bazasi sxemasini, testlarni, hujjatlarni o‘zgartirish, migratsiya va foydalanuvchilarni qayta o‘qitish. Koeffitsientlar turli tadqiqotlarda turlicha (ba’zida 10–100 marta va undan ko‘p), shuning uchun quyidagi simulyatordagi raqamlar <b>namunaviy</b>.</p>
+
+  <div class="card" id="m01-narx">
+    <style>
+      #m01-narx .m01-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+      #m01-narx label{font-size:.85rem;color:var(--text-2);display:block}
+      #m01-narx input[type=range]{width:100%;accent-color:var(--accent)}
+      #m01-narx .v{font:700 .95rem var(--f-mono);color:var(--accent-2)}
+      #m01-narx .m01-ph{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #m01-narx .m01-ph button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 10px;font:600 .8rem var(--f-body);cursor:pointer}
+      #m01-narx .m01-ph button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m01-narx .m01-bars{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+      #m01-narx .m01-b{display:flex;align-items:center;gap:8px;font:500 .8rem var(--f-mono)}
+      #m01-narx .m01-b .nm{width:120px;flex:none;color:var(--text-2)}
+      #m01-narx .m01-b .tr{flex:1;background:var(--surface-2);border-radius:4px;height:18px;overflow:hidden}
+      #m01-narx .m01-b .fl{height:100%;background:var(--accent);transition:width .35s}
+      #m01-narx .m01-b.cur .fl{background:var(--accent-2)}
+      #m01-narx .m01-b .sm{width:140px;flex:none;text-align:right}
+      #m01-narx .m01-out{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+      @media(max-width:600px){#m01-narx .m01-b .nm{width:80px}#m01-narx .m01-b .sm{width:96px;font-size:.7rem}}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Simulyator: xatoni tuzatish narxi</h4>
+    <p style="margin-top:0;font-size:.9rem">Bozor (marketpleys) loyihasining talablarida bir nechta noaniqlik bor. Ular qaysi bosqichda topilishini tanlang va narx qanday o‘zgarishini kuzating.</p>
+    <div class="m01-ctl">
+      <div><label>Talablardagi xatolar soni: <span class="v m01-nv">12</span></label><input type="range" class="m01-n" min="1" max="60" value="12"></div>
+      <div><label>Talab bosqichida bitta xatoni tuzatish: <span class="v m01-hv">2</span> soat</label><input type="range" class="m01-h" min="1" max="8" value="2"></div>
+      <div><label>Mutaxassis soatbay narxi: <span class="v m01-rv">90 000</span> so‘m</label><input type="range" class="m01-r" min="40000" max="250000" step="10000" value="90000"></div>
+    </div>
+    <div class="m01-ph"></div>
+    <div class="m01-bars"></div>
+    <div class="m01-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-narx'); if(!w) return;
+    var P=[['Talablar',1,'Hujjatdagi gapni to‘g‘rilash va buyurtmachi bilan qayta kelishish.'],['Loyihalash',5,'Diagrammalar, ER-model va interfeys maketlarini qayta chizish.'],['Kodlash',10,'Yozilgan modullarni qayta yozish, bog‘liq kodni o‘zgartirish.'],['Testlash',25,'Kod + testlar + hujjat o‘zgaradi, regressiya testlari qayta o‘tkaziladi.'],['Ekspluatatsiya',100,'Ma’lumotlar migratsiyasi, avariya holatlari, foydalanuvchilarni qayta o‘qitish, obro‘ yo‘qotilishi.']];
+    var cur=3, ph=w.querySelector('.m01-ph'), bars=w.querySelector('.m01-bars');
+    function fmt(x){ return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.textContent='Topildi: '+p[0]; b.addEventListener('click',function(){cur=i; draw();}); ph.appendChild(b); });
+    function draw(){
+      var n=+w.querySelector('.m01-n').value, h=+w.querySelector('.m01-h').value, r=+w.querySelector('.m01-r').value;
+      w.querySelector('.m01-nv').textContent=n; w.querySelector('.m01-hv').textContent=h; w.querySelector('.m01-rv').textContent=fmt(r);
+      ph.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===cur); });
+      var max=n*h*P[P.length-1][1]*r; bars.innerHTML='';
+      P.forEach(function(p,i){ var s=n*h*p[1]*r; var d=document.createElement('div'); d.className='m01-b'+(i===cur?' cur':'');
+        d.innerHTML='<span class="nm">'+p[0]+' ×'+p[1]+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.max(0.6,s*100/max)+'%"></span></span><span class="sm">'+(Math.round(s/1e5)/10).toFixed(1)+' mln</span>';
+        bars.appendChild(d); });
+      var hrs=n*h*P[cur][1], sum=hrs*r, base=n*h*r;
+      w.querySelector('.m01-out').innerHTML='<b>'+P[cur][0]+'</b> bosqichida topilsa: '+fmt(hrs)+' soat mehnat ≈ <b>'+fmt(sum)+' so‘m</b>. '+P[cur][2]+(cur>0?'<br>Agar shu xatolar talab bosqichida ushlanganida, '+fmt(sum-base)+' so‘m tejalardi. Umumiy mehnat hajmi — taxminan '+fmt(hrs/160)+' kishi-oy (oyiga 160 soat hisobida).':'<br>Eng arzon variant: muammo hali qog‘ozda.');
+    }
+    w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',draw); });
+    draw();
+  })();
+  </script>
+  <div class="pyto"><p>Simulyatorda «Ekspluatatsiya» ni tanlab, xatolar sonini 30 ga qo‘ying. Ko‘rinib turibdiki, talablarni tahlil qilishga bir-ikki hafta ko‘proq vaqt ajratish deyarli har doim o‘zini oqlaydi. Loyihalash — xarajat emas, <b>sug‘urta</b>.</p></div>
+
+  <h3>Loyihasizlik qanday tugaydi: mashhur saboqlar</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: Denver aeroporti</h4><p style="margin:0;font-size:.92rem">AQShdagi Denver aeroportining avtomatlashtirilgan bagaj tizimi juda murakkab loyihalangan va muddatida ishga tushmagan; aeroport ochilishi bir yildan ortiq kechikkan, tizim keyinroq butunlay voz kechilgan. Saboq: murakkablik va risklarni loyiha boshida baholash kerak.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: HealthCare.gov (2013)</h4><p style="margin:0;font-size:.92rem">AQShning tibbiy sug‘urta portali ishga tushgan kunlari yuklamaga dosh berolmagan, juda kam foydalanuvchi ro‘yxatdan o‘ta olgan. Saboq: nofunksional talablar (yuklama, unumdorlik) va integratsiya testlari loyihaning ajralmas qismi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: NHS NPfIT (Buyuk Britaniya)</h4><p style="margin:0;font-size:.92rem">Sog‘liqni saqlash uchun yagona milliy AT dasturi milliardlab funt sarflanganiga qaramay, 2011-yilda tugatilgan. Saboq: foydalanuvchilarni (shifokorlarni) jalb qilmasdan «yuqoridan» loyihalangan tizim qabul qilinmaydi.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Mahalliy kontekst</span><p>O‘zbekistonda ham yirik davlat tizimlari ishlaydi: Yagona interaktiv davlat xizmatlari portali (my.gov.uz), oliy ta’limdagi HEMIS, soliq xizmatlari, bank ilovalari. Ularning har birida cho‘qqi yuklama (soliq deklaratsiyasi muddati, qabul kampaniyasi), ko‘plab idoralar tizimlari bilan integratsiya va shaxsga doir ma’lumotlarni himoyalash talablari bor. O‘zbekiston qonunchiligiga ko‘ra fuqarolarning shaxsga doir ma’lumotlari mamlakat hududidagi serverlarda saqlanishi talab etiladi — bu talab arxitektura va joylashtirish (hosting) qaroriga bevosita ta’sir qiladi.</p></div>
+
+  <h3>Loyihalash beradigan aniq foydalar</h3>
+  <div class="table-wrap"><div class="cap">1.5-jadval. Loyihalashning amaliy foydalari</div>
+  <table><thead><tr><th>Foyda</th><th>Mazmuni</th><th>Misol (Shifo klinikasi)</th></tr></thead><tbody>
+    <tr><td>Risklarni kamaytirish</td><td>Muammolar kod yozilishidan oldin, qog‘ozda topiladi</td><td>Ikki bemor bitta vaqtga yozilib qolishi loyihada «unique (doctor_id, vaqt)» cheklovi bilan oldi olinadi</td></tr>
+    <tr><td>Kommunikatsiya</td><td>Buyurtmachi, dasturchi va testchi bitta modelga qaraydi</td><td>Use Case diagrammasi bo‘yicha bosh shifokor bilan kelishiladi</td></tr>
+    <tr><td>Rejalashtirish</td><td>Modullar aniq bo‘lsa, muddat va narxni baholash mumkin</td><td>8 ta modul × o‘rtacha 3 hafta → jamoa va byudjet</td></tr>
+    <tr><td>Parallel ishlash</td><td>Interfeyslar kelishilgach, jamoalar mustaqil ishlaydi</td><td>Mobil ilova va server API kontrakti bo‘yicha bir vaqtda yoziladi</td></tr>
+    <tr><td>Qo‘llab-quvvatlash</td><td>Yangi xodim tizimni hujjatdan tushunadi</td><td>2 yildan keyin yangi dasturchi arxitektura hujjatini o‘qib kiradi</td></tr>
+    <tr><td>Qonunchilikka moslik</td><td>Ma’lumotlarni himoyalash talablari arxitekturaga kiritiladi</td><td>Tibbiy ma’lumotlar shifrlanadi, kirishlar jurnalga yoziladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Loyiha hujjatlari va CASE vositalari</h3>
+  <p>Loyiha natijalari standart hujjatlarda qayd etiladi. MDH mamlakatlarida an’anaviy ravishda <b>GOST 34</b> seriyasi (masalan, GOST 34.602 — avtomatlashtirilgan tizim yaratishga texnik topshiriq) ishlatilgan, xalqaro amaliyotda esa <b>ISO/IEC/IEEE 29148</b> (talablar muhandisligi, avvalgi IEEE 830 o‘rniga) va <b>ISO/IEC/IEEE 42010</b> (arxitekturani tavsiflash) keng qo‘llaniladi.</p>
+  <div class="tabs">
+    <div class="tab" data-label="Hujjatlar">
+      <ul>
+        <li><b>Texnik topshiriq (TT)</b> — buyurtmachi va ishlab chiquvchi o‘rtasidagi asosiy kelishuv: maqsad, talablar, bosqichlar, qabul tartibi.</li>
+        <li><b>Talablar spetsifikatsiyasi (SRS)</b> — funksional va nofunksional talablarning batafsil, tekshiriladigan ro‘yxati.</li>
+        <li><b>Arxitektura hujjati (SAD)</b> — komponentlar, ularning aloqalari, texnologiyalar va muhim qarorlar sabablari.</li>
+        <li><b>Ma’lumotlar bazasi sxemasi</b> — ER-diagramma va SQL DDL.</li>
+        <li><b>Test rejasi</b> — nima, qanday va qachon testlanadi, qabul mezonlari.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="CASE vositalari">
+      <div class="table-wrap"><table><thead><tr><th>Vosita</th><th>Nimaga qulay</th></tr></thead><tbody>
+        <tr><td>Visual Paradigm</td><td>UML, BPMN, ERD, talablar; kod generatsiyasi</td></tr>
+        <tr><td>Sparx Enterprise Architect</td><td>Yirik korporativ modellar, talablar izi (traceability)</td></tr>
+        <tr><td>StarUML</td><td>Yengil UML muharriri</td></tr>
+        <tr><td>draw.io (diagrams.net)</td><td>Bepul onlayn diagrammalar, tez eskizlar</td></tr>
+        <tr><td>PlantUML, Mermaid</td><td>Diagrammani matn (kod) sifatida yozish — Git’da saqlash qulay</td></tr>
+        <tr><td>Camunda Modeler, Bizagi</td><td>BPMN jarayonlari</td></tr>
+        <tr><td>Figma</td><td>Interfeys maketlari va prototiplar</td></tr>
+        <tr><td>dbdiagram.io, MySQL Workbench, pgModeler</td><td>Ma’lumotlar bazasi sxemasi</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="tab" data-label="Matn sifatida diagramma">
+      <p>Zamonaviy amaliyotda diagrammalar ko‘pincha <b>kod sifatida</b> yoziladi va loyiha repozitoriysida saqlanadi. Masalan, PlantUML’da UniTizim’ning kichik Use Case diagrammasi:</p>
+      <pre class="code"><span class="code-cap">PlantUML</span>@startuml
+actor Talaba
+actor "O‘qituvchi" as Oqituvchi
+Talaba --> (Baholarni ko‘rish)
+Oqituvchi --> (Baho qo‘yish)
+(Baho qo‘yish) .> (Tizimga kirish) : include
+@enduml</pre>
+      <p>Afzalligi: diagramma o‘zgarishlari Git tarixida ko‘rinadi, kod sharhi (code review) jarayonida tekshiriladi.</p>
+    </div>
+  </div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 1.3-mavzu"><script type="application/json">
+  [{"q":"Qaysi bosqichda topilgan talab xatosini tuzatish odatda eng arzon?","o":["Talablarni aniqlash bosqichida","Kodlash bosqichida","Testlash bosqichida","Ekspluatatsiya bosqichida"],"a":0,"e":"Bu bosqichda xato faqat hujjatda — kod, ma’lumot va foydalanuvchilarga hali ta’sir qilmagan."},
+   {"q":"HealthCare.gov (2013) muammosining asosiy saboqlaridan biri qaysi?","o":["Yuklama va integratsiya kabi nofunksional talablarni loyihada hisobga olish zarur","Dizayn rangi noto‘g‘ri tanlangan","Dasturchilar kam bo‘lgan","Sayt faqat mobil uchun yozilgan"],"a":0,"e":"Portal ishga tushganda yuklama va tizimlar integratsiyasi muammolari yuzaga chiqqan."},
+   {"q":"Talablarni muhandislik qilish bo‘yicha zamonaviy xalqaro standart qaysi?","o":["ISO/IEC/IEEE 29148","ISO 9001","IEEE 754","ISO/IEC 27001"],"a":0,"e":"29148 avvalgi IEEE 830 o‘rnini egallagan. ISO 27001 — xavfsizlikni boshqarish, IEEE 754 — suzuvchi nuqtali sonlar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <p class="lead-p">Quyidagi noto‘g‘ri tasavvurlar hatto tajribali dasturchilarda ham uchraydi. Ularni bilib olsangiz, keyingi darslar ancha oson kechadi.</p>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Nima uchun xavfli</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>«Loyihalash — bu diagramma chizish»</td><td>Diagrammalar chiroyli, lekin qarorlar asoslanmagan</td><td>Diagramma — qarorni ifodalash vositasi; muhimi qaror va uning sababi</td></tr>
+    <tr><td>«Avval kod, hujjat keyin»</td><td>Hujjat hech qachon yozilmaydi, bilim bir odam boshida qoladi</td><td>Minimal, lekin yetarli hujjat — kod bilan birga</td></tr>
+    <tr><td>«Agile = hujjatsiz ishlash»</td><td>Arxitektura qarorlari tasodifiy bo‘ladi</td><td>Agile ham loyihalaydi, faqat iterativ va kichik qadamlar bilan</td></tr>
+    <tr><td>«Foydalanuvchi nima xohlashini biz bilamiz»</td><td>Tizim qabul qilinmaydi (NPfIT saboqi)</td><td>Foydalanuvchilarni tahlil va prototiplashga jalb qilish</td></tr>
+    <tr><td>«Nofunksional talablar keyin qo‘shiladi»</td><td>Unumdorlik va xavfsizlik arxitekturaga «yopishtirilmaydi»</td><td>Ularni boshidan o‘lchanadigan talab sifatida yozish</td></tr>
+    <tr><td>«Eng mashhur texnologiya — eng to‘g‘ri tanlov»</td><td>Kichik tizimga mikroxizmatlar ortiqcha murakkablik olib keladi</td><td>Texnologiyani talab va jamoa imkoniyatidan kelib chiqib tanlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>AT = odamlar + jarayonlar + ma’lumotlar + dasturiy va texnik vositalar.</li>
+    <li>Tahlil — <b>nima?</b> (muammo maydoni); loyihalash — <b>qanday?</b> (yechim maydoni).</li>
+    <li>Uch daraja: konseptual → mantiqiy → fizik.</li>
+    <li>Loyihalash ob’ektlari: ma’lumotlar, jarayonlar, arxitektura, interfeys, integratsiya, xavfsizlik.</li>
+    <li>Xato qancha kech topilsa, shuncha qimmat — loyihalash risklarga qarshi sug‘urta.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baholar kuni tizim qotmasligi uchun cho‘qqi yuklama talab sifatida yozilishi va arxitekturada hisobga olinishi kerak.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>«Qora juma» chegirmalari kuni minglab buyurtma — navbatlar, kesh va zaxira serverlar oldindan loyihalanadi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Chipta tizimi</b>Bitta o‘rindiqni ikki kishiga sotmaslik — ma’lumotlar bazasi darajasidagi loyiha qarori.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Fizik darajada aniq DBMS, server va indekslar tanlanadi.","a":true,"e":"Fizik model — amalga oshirish darajasi."},
+   {"s":"Agile metodologiyasida loyihalash umuman bo‘lmaydi.","a":false,"e":"Agile’da ham loyihalanadi, lekin iterativ — har iteratsiyada kerakli darajada."},
+   {"s":"Arxitektor tizimning asosiy qismlari va ular orasidagi aloqalar haqida qaror qabul qiladi.","a":true,"e":"Arxitektura — muhim, o‘zgartirish qimmat bo‘lgan qarorlar majmui."},
+   {"s":"PlantUML yordamida diagrammani matn ko‘rinishida yozib, Git’da saqlash mumkin.","a":true,"e":"«Diagramma kod sifatida» yondashuvi zamonaviy jamoalarda keng tarqalgan."},
+   {"s":"Shaxsga doir ma’lumotlarni saqlash joyi haqidagi qonun talablari arxitekturaga ta’sir qilmaydi.","a":false,"e":"Ta’sir qiladi: hosting, zaxira nusxa va bulut xizmatlarini tanlash shu talabga bog‘liq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Axborot tizimining tarkibiga nimalar kiradi?","o":["Odamlar, jarayonlar, ma’lumotlar, dasturiy va texnik vositalar","Faqat dasturiy ta’minot","Faqat server va tarmoq","Faqat ma’lumotlar bazasi"],"a":0,"e":"AT — ijtimoiy-texnik tizim: texnologiyadan tashqari odamlar va jarayonlar ham uning qismi."},
+   {"q":"«Tizim NIMA qilishi kerak?» degan savolga qaysi faoliyat javob beradi?","o":["Tahlil","Loyihalash","Kodlash","Joylashtirish"],"a":0,"e":"Tahlil — muammo maydoni, «nima?» savoli."},
+   {"q":"Konseptual modelning asosiy xususiyati qaysi?","o":["Texnologiyadan mustaqil, biznes tilida","Aniq SQL buyruqlaridan iborat","Server konfiguratsiyasini ko‘rsatadi","Faqat dasturchilar uchun tushunarli"],"a":0,"e":"Konseptual model buyurtmachi ham tushunadigan darajada abstrakt."},
+   {"q":"Indekslar, bo‘limlash (partition) va aniq DBMS versiyasi qaysi darajada tanlanadi?","o":["Fizik","Konseptual","Mantiqiy","Biznes"],"a":0,"e":"Bular amalga oshirish tafsilotlari — fizik daraja."},
+   {"q":"Arxitektura deganda nima tushuniladi?","o":["Tizimning asosiy qismlari, ular orasidagi aloqalar va muhim qarorlar majmui","Interfeys ranglari","Dasturlash tili sintaksisi","Ma’lumotlar bazasidagi yozuvlar soni"],"a":0,"e":"Arxitektura — o‘zgartirish eng qimmat bo‘lgan tuzilmaviy qarorlar."},
+   {"q":"Xato topilgan bosqichga qarab uni tuzatish narxi haqida qaysi fikr to‘g‘ri?","o":["Qancha kech topilsa, shuncha qimmat","Bosqichga bog‘liq emas","Ekspluatatsiyada eng arzon","Faqat testlashda qimmat"],"a":0,"e":"Kech topilgan xato kod, ma’lumot, test va hujjatlarni o‘zgartirishni talab qiladi."},
+   {"q":"Interfeys prototipi qaysi rolning asosiy natijasi?","o":["UX/UI dizayner","DBA","DevOps muhandisi","Loyiha menejeri"],"a":0,"e":"Prototip va maketlar — UX dizayner ishi."},
+   {"q":"GOST 34.602 hujjati nimaga bag‘ishlangan?","o":["Avtomatlashtirilgan tizim yaratishga texnik topshiriqqa","Ma’lumotlarni shifrlashga","Dasturlash tili sintaksisiga","Tarmoq kabellariga"],"a":0,"e":"GOST 34.602 — texnik topshiriq (TT) tarkibi va mazmuni."},
+   {"q":"Qaysi vosita diagrammani matn (kod) ko‘rinishida yozish imkonini beradi?","o":["PlantUML","Figma","Microsoft Paint","Excel"],"a":0,"e":"PlantUML va Mermaid — «diagram as code»."},
+   {"q":"NHS NPfIT loyihasining asosiy saboqlaridan biri qaysi?","o":["Foydalanuvchilarni loyihalashga jalb qilmaslik tizimni qabul qilinmaydigan qiladi","Server kam bo‘lgan","Loyiha juda kichik bo‘lgan","Faqat bitta dasturchi ishlagan"],"a":0,"e":"Yuqoridan loyihalangan, foydalanuvchi ehtiyojini hisobga olmagan tizim muvaffaqiyatsiz bo‘lgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimi nima? Uning tarkibiy elementlarini ayting.</summary><p>Tashkilot maqsadlari uchun ma’lumotlarni yig‘ish, saqlash, qayta ishlash va yetkazishni ta’minlovchi majmua: odamlar, jarayonlar, ma’lumotlar, dasturiy va texnik vositalar.</p></details>
+    <details class="qa"><summary>Axborot tizimini loyihalash deganda nima tushuniladi?</summary><p>Talablar asosida tizimning arxitekturasi, ma’lumotlar modeli, jarayonlari, interfeyslari va joylashtirish muhitini aniqlash va ularni modellar hamda hujjatlarda qayd etish.</p></details>
+    <details class="qa"><summary>Tahlil va loyihalashning farqi nimada? Misol keltiring.</summary><p>Tahlil — «nima?» (bemor qabulni 2 soat oldin bekor qila oladi), loyihalash — «qanday?» (bekor qilish API orqali, holat <code>cancelled</code> ga o‘tadi, SMS yuboriladi).</p></details>
+    <details class="qa"><summary>Loyihalashning konseptual, mantiqiy va fizik darajalarini tushuntiring.</summary><p>Konseptual — biznes tushunchalari va aloqalar; mantiqiy — tuzilma, kalitlar, modullar (texnologiyadan mustaqil); fizik — aniq DBMS, indekslar, serverlar.</p></details>
+    <details class="qa"><summary>Loyihalash ob’ektlarini sanab bering.</summary><p>Ma’lumotlar, jarayonlar va funksiyalar, dasturiy arxitektura, foydalanuvchi interfeysi, integratsiya, xavfsizlik va infratuzilma.</p></details>
+    <details class="qa"><summary>Fanning asosiy vazifalari qaysilar?</summary><p>Predmet sohasini o‘rganish, talablarni boshqarish, modellashtirish (UML, BPMN), MB, arxitektura va interfeysni loyihalash, xavfsizlik va testlash, joriy etish va loyihani taqdim etish.</p></details>
+    <details class="qa"><summary>Loyiha jamoasidagi kamida 5 ta rol va ularning natijalarini ayting.</summary><p>Biznes-tahlilchi — BPMN modellari; tizim tahlilchisi — SRS; arxitektor — arxitektura hujjati; UX dizayner — prototip; QA — test rejasi; DBA — fizik sxema; PM — reja va risklar.</p></details>
+    <details class="qa"><summary>Nima uchun kech topilgan xato qimmatroq?</summary><p>Unga bog‘liq artefaktlar ko‘payadi: kod, testlar, ma’lumotlar, hujjatlar, foydalanuvchilar odatlari — hammasini o‘zgartirish kerak bo‘ladi.</p></details>
+    <details class="qa"><summary>Loyiha hujjatlaridan qaysilarini bilasiz?</summary><p>Texnik topshiriq (GOST 34.602), talablar spetsifikatsiyasi (ISO/IEC/IEEE 29148), arxitektura hujjati (ISO/IEC/IEEE 42010 yondashuvi), MB sxemasi, test rejasi.</p></details>
+    <details class="qa"><summary>CASE vositalari nima va ularga misollar keltiring.</summary><p>Modellashtirish va loyihalashni avtomatlashtiruvchi dasturlar: Visual Paradigm, Enterprise Architect, StarUML, draw.io, PlantUML, Camunda Modeler.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlari tushunchasi, turlari va qo‘llanish sohalarini o‘rganish»</b> (10 soat). Ushbu darsda mavzuning birinchi qismi — AT tushunchasi va loyihalash zarurati — bo‘yicha ishlaysiz; turlar va qo‘llanish sohalari 2-ma’ruzada davom etadi.</p>
+  <ol class="num-list">
+    <li>O‘zingiz foydalanadigan bitta real axborot tizimini (HEMIS, my.gov.uz, bank ilovasi, Uzum va h.k.) tanlab, uning odamlar, jarayonlar, ma’lumotlar va texnologiyalar tarkibini jadvalda tavsiflang.</li>
+    <li>Variantingizdagi domen uchun 1–2 sahifalik <b>loyiha pasporti</b> tayyorlang: maqsad, chegaralar (nima kiradi / kirmaydi), kamida 5 ta manfaatdor tomon, 5 ta asosiy funksiya, 3 ta nofunksional talab, 3 ta risk.</li>
+    <li>draw.io yoki PlantUML’da tizimning konseptual darajadagi eskizini (asosiy ob’ektlar va aloqalar) chizing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha pasporti uchun domen"><script type="application/json">
+  ["Universitet kutubxonasining elektron kitob berish tizimi","Talabalar turar joyi (yotoqxona) joylashtirish va to‘lov tizimi","Fitnes-klub abonementlari va mashg‘ulotlar jadvali tizimi","Dorixonalar tarmog‘ining dori qoldig‘ini kuzatish tizimi","Shahar taksi xizmatining buyurtma va dispetcherlik tizimi","Mehmonxona xonalarini bron qilish tizimi","Maktab elektron kundaligi va ota-onalar bilan aloqa tizimi","Kinoteatr chiptalarini onlayn sotish tizimi","Qurilish materiallari do‘koni ombor va savdo tizimi","Kommunal to‘lovlar va hisoblagich ko‘rsatkichlarini qabul qilish tizimi","Ishga yollash portali (vakansiya va rezyume) tizimi","Avtoservis ta’mirlash buyurtmalari va ehtiyot qismlar tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Real AT tarkibi to‘g‘ri va to‘liq tavsiflangan (4 ta tarkibiy qism)</td><td>1</td></tr>
+    <tr><td>Loyiha pasporti: maqsad va chegaralar aniq, manfaatdor tomonlar to‘liq</td><td>1,5</td></tr>
+    <tr><td>Funksiyalar va nofunksional talablar o‘lchanadigan, aniq ifodalangan</td><td>1</td></tr>
+    <tr><td>Risklar va konseptual eskiz mantiqan asoslangan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, til savodxonligi, manbalarga havola</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>AT — ijtimoiy-texnik tizim</b>Odamlar, jarayonlar, ma’lumotlar va texnologiyalar birgalikda ishlaydi.</div>
+    <div><b>Loyihalash</b>Talablardan arxitektura, ma’lumotlar, interfeys va integratsiya qarorlarigacha — modellar va hujjatlarda.</div>
+    <div><b>Nima va qanday</b>Tahlil muammoni, loyihalash yechimni tavsiflaydi.</div>
+    <div><b>Uch daraja</b>Konseptual → mantiqiy → fizik: abstraktdan aniqqa.</div>
+    <div><b>Kurs = loyiha</b>Semestr davomida bitta tizim uchun pasportdan himoyagacha artefaktlar tayyorlanadi.</div>
+    <div><b>Rollar</b>BA, tahlilchi, arxitektor, UX, DBA, QA, DevOps, PM — har birining o‘z natijasi bor.</div>
+    <div><b>Xato narxi</b>Talab bosqichida ushlangan xato ekspluatatsiyadagidan o‘nlab-yuzlab marta arzon.</div>
+    <div><b>Standart va vositalar</b>GOST 34, ISO/IEC/IEEE 29148 va 42010; Visual Paradigm, EA, draw.io, PlantUML.</div>
+  </div>
+</section>

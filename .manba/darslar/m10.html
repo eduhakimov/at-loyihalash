@@ -1,0 +1,485 @@
+<!--meta
+{
+  "lead": "Foydalanuvchi uchun interfeys — bu tizimning o‘zi. Ma’lumotlar bazasi qanchalik mukammal bo‘lmasin, agar registrator bemorni yozish uchun yetti oynadan o‘tsa yoki bemor «to‘lash» tugmasini topa olmasa, tizim muvaffaqiyatsiz deb baholanadi. Bu darsda foydalanuvchi interfeysi nima ekanini, unga qo‘yiladigan talablarni (ISO 9241-11, Nilsen evristikalari, WCAG) va qulay interfeysni loyihalash jarayonini <b>evristik audit</b>, <b>kontrast tekshiruvchi</b>, <b>Fitts qonuni kalkulyatori</b> va SUS hisoblagichi bilan o‘rganasiz.",
+  "goals": [
+    "foydalanuvchi interfeysi (UI) va foydalanuvchi tajribasi (UX) tushunchalarini farqlab, interfeys turlari va o‘zaro ta’sir uslublarini ayta olasiz",
+    "ISO 9241-11 bo‘yicha foydalanuvchanlik (samaradorlik, unumdorlik, qoniqish) mezonlarini tushuntira olasiz",
+    "Nilsenning 10 evristikasi va Shneydermanning «oltin qoidalari» asosida interfeysni audit qila olasiz",
+    "WCAG kirish imkoniyati talablarini, jumladan rang kontrasti mezonini qo‘llay olasiz",
+    "foydalanuvchini tadqiq qilishdan prototip va testlashgacha bo‘lgan loyihalash jarayonini bajara olasiz",
+    "Fitts va Hik qonunlari hamda SUS so‘rovnomasi yordamida interfeys yechimlarini miqdoriy baholay olasiz"
+  ],
+  "z": "Tugma ham — loyiha qarori",
+  "pyto": "Interfeysni loyihalayotganda eng xavfli ibora — «menga tushunarli». Siz tizimni ichidan bilasiz, foydalanuvchi esa uni birinchi marta, shoshib, telefon ekranida va ehtimol bir qo‘lda ko‘radi. Dizayn bahsini «menga yoqadi» bilan emas, <b>foydalanuvchi testi va o‘lchov</b> bilan yeching."
+}
+-->
+<div class="hook"><b class="q">Nima uchun ikki tizim bir xil funksiyalarga ega bo‘lsa ham, odamlar faqat bittasidan foydalanadi?</b><p>Ikki klinikaning ilovasi ham qabulga yozish, bekor qilish va eslatma yuborishni biladi. Birinchisida bemor shifokorni tanlaydi, bo‘sh vaqtga bosadi — va 20 soniyada tayyor. Ikkinchisida avval ro‘yxatdan o‘tish, keyin «Xizmat turi kodi»ni kiritish, so‘ng sana maydoniga «KK.OO.YYYY» formatida yozish kerak; xato qilsangiz, «Validation error 422» chiqadi va kiritilgan hamma narsa o‘chadi. Funksional talablar bir xil — farq <b>interfeys loyihasida</b>. Bugun interfeysni didga emas, standartlar, qonuniyatlar va o‘lchovlarga tayanib loyihalashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Foydalanuvchi interfeysi (UI)","d":"Inson va tizim o‘zaro ta’sir qiladigan vositalar majmui: ekranlar, boshqaruv elementlari, xabarlar, ovoz, klaviatura buyruqlari."},
+   {"t":"Foydalanuvchi tajribasi (UX)","d":"Foydalanuvchining mahsulot bilan ishlash jarayonidagi barcha idroki va javob reaksiyalari: foydalanishdan oldin, davomida va keyin."},
+   {"t":"Foydalanuvchanlik (usability)","d":"ISO 9241-11: muayyan foydalanuvchilar muayyan maqsadlarga muayyan sharoitda samarali, unumli va qoniqish bilan erisha olish darajasi."},
+   {"t":"Evristika (heuristic)","d":"Interfeysni baholash uchun umumiy tajriba qoidasi. Eng mashhuri — Yakob Nilsenning 10 ta evristikasi."},
+   {"t":"Wireframe (sxematik maket)","d":"Ekran tuzilishining rangsiz, soddalashtirilgan sxemasi: bloklar, navigatsiya, elementlar joylashuvi."},
+   {"t":"Prototip","d":"Interfeysning bosiladigan, sinov uchun mo‘ljallangan modeli: qog‘oz eskizdan Figma’dagi interaktiv maketgacha."},
+   {"t":"Persona","d":"Tadqiqot asosida yaratilgan tipik foydalanuvchining umumlashgan obrazi: maqsadlari, ko‘nikmalari, qiyinchiliklari."},
+   {"t":"Kirish imkoniyati (accessibility)","d":"Interfeysdan imkoniyati cheklangan odamlar ham foydalana olishi. Asosiy standart — W3C WCAG."},
+   {"t":"Fitts qonuni","d":"Nishonga ko‘rsatish vaqti masofa ortishi va nishon o‘lchami kichrayishi bilan logarifmik o‘sadi: MT = a + b·log₂(D/W + 1)."},
+   {"t":"SUS (System Usability Scale)","d":"10 savollik standart so‘rovnoma; natija 0–100 ball. Ko‘plab tadqiqotlarda o‘rtacha natija taxminan 68 ball."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="UI tushunchasi" data-sub="10.1-mavzu">
+  <h2>Foydalanuvchi interfeysi tushunchasi</h2>
+  <p class="lead-p">Avtomobilda rul, pedallar va spidometr — interfeys; dvigatel — «biznes mantiq». Haydovchi dvigatel qanday ishlashini bilmasligi mumkin, lekin rul unga qanday javob berishini darhol his qiladi. Axborot tizimida ham foydalanuvchi faqat interfeys orqali tizim haqida xulosa chiqaradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Foydalanuvchi interfeysi</strong> — axborot tizimining foydalanuvchi bilan o‘zaro ta’sirini ta’minlovchi apparat va dasturiy vositalar, qoidalar va ko‘rinishlar majmui: ma’lumotni taqdim etish (chiqarish) va foydalanuvchi buyruqlarini qabul qilish (kiritish) usullari.</p></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">UI — «nima ko‘rinadi va bosiladi»</h4><ul>
+      <li>Ekranlar, formalar, tugmalar, menyular, ikonkalar</li>
+      <li>Ranglar, shriftlar, joylashuv (layout)</li>
+      <li>Xabarlar, xatolar matni, animatsiyalar</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">UX — «qanday his qilinadi»</h4><ul>
+      <li>Maqsadga qanchalik tez va oson erishildi</li>
+      <li>Xatodan keyin qanday tiklandi, ishonch paydo bo‘ldimi</li>
+      <li>Qo‘llab-quvvatlash, SMS, hatto klinikadagi navbat ham UX qismi</li></ul></div>
+  </div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>«User experience» atamasini 1990-yillarda Apple’da ishlagan kognitiv olim Donald Norman ommalashtirgan. Uning «The Design of Everyday Things» kitobidagi g‘oyalar — affordans (element o‘zi qanday ishlatilishini «aytadi»), qayta aloqa (feedback), xaritalash (mapping) — bugungi interfeys loyihalashning asosi.</p></div>
+
+  <h3>Interfeys turlari</h3>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Axborot tizimlari interfeyslari turlari</div>
+  <table><thead><tr><th>Turi</th><th>Xususiyati</th><th>Misol</th><th>Qachon mos</th></tr></thead><tbody>
+    <tr><td>Buyruq satri (CLI)</td><td>Matnli buyruqlar, tez, lekin o‘rganish kerak</td><td>Server administratori uchun <code>psql</code>, <code>kubectl</code></td><td>Mutaxassislar, avtomatlashtirish</td></tr>
+    <tr><td>Grafik (GUI, desktop)</td><td>Oynalar, menyular, sichqoncha</td><td>Buxgalteriya dasturi, kassa terminali</td><td>Kun bo‘yi ishlaydigan xodimlar</td></tr>
+    <tr><td>Veb-interfeys</td><td>Brauzerda, o‘rnatish kerak emas</td><td>HEMIS, my.gov.uz</td><td>Ko‘p turli foydalanuvchilar</td></tr>
+    <tr><td>Mobil</td><td>Sensorli ekran, kichik o‘lcham, bir qo‘lda</td><td>Payme, Click, Uzum ilovalari</td><td>Ommaviy mijozlar, tezkor amallar</td></tr>
+    <tr><td>Suhbat (conversational)</td><td>Chat-bot, tabiiy til</td><td>Telegram-botlar orqali navbatga yozilish</td><td>Oddiy, ketma-ket ssenariylar</td></tr>
+    <tr><td>Ovozli</td><td>Nutqni tanish va sintez</td><td>Call-markaz IVR menyusi, ovozli yordamchilar</td><td>Qo‘llar band, ko‘rish cheklangan</td></tr>
+    <tr><td>Dasturiy interfeys (API)</td><td>Mashina uchun interfeys</td><td>To‘lov tizimi API</td><td>Tizimlar integratsiyasi (12-ma’ruza)</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘zaro ta’sir uslublari (Shneyderman bo‘yicha)</h3>
+  <p>Ben Shneyderman «Designing the User Interface» kitobida (fan dasturidagi 8-adabiyot) o‘zaro ta’sirning beshta asosiy uslubini ajratadi. Bitta tizimda ular aralash ishlatiladi.</p>
+  <div class="w-match" data-title="Uslub va misol"><script type="application/json">
+  [["To‘g‘ridan-to‘g‘ri manipulyatsiya (direct manipulation)","Kalendarda qabulni sichqoncha bilan boshqa vaqtga sudrash"],["Menyudan tanlash (menu selection)","Shifokor mutaxassisligini ro‘yxatdan tanlash"],["Formani to‘ldirish (form fill-in)","Bemorning F.I.Sh., telefon va tug‘ilgan sanasini kiritish"],["Buyruq tili (command language)","Administratorning terminalda zaxira nusxa buyrug‘i"],["Tabiiy til (natural language)","Botga «ertaga terapevtga yozib qo‘y» deb yozish"]]
+  </script></div>
+
+  <h3>Interfeys — tizim loyihasining qatlami</h3>
+  <p>Jesse Jeyms Garret UX’ni beshta qatlam bilan tasvirlaydi: abstraktdan aniqqa. Bu qatlamlar oldingi darslarimiz bilan bevosita bog‘langan.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Garret bo‘yicha UX qatlamlari">
+      <defs><pattern id="m10-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="270" fill="#0B1B33"/><rect width="720" height="270" fill="url(#m10-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="40" y="20" width="640" height="38" fill="none" stroke="#FDE68A" stroke-width="1.6"/><text x="56" y="44" fill="#FDE68A" font-weight="600">5. Sirt (surface)</text><text x="300" y="44" fill="#EAF4FF">ranglar, shriftlar, ikonkalar</text>
+        <rect x="70" y="68" width="580" height="38" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="86" y="92" fill="#7DD3FC" font-weight="600">4. Skelet (skeleton)</text><text x="300" y="92" fill="#EAF4FF">wireframe, elementlar joylashuvi</text>
+        <rect x="100" y="116" width="520" height="38" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="116" y="140" fill="#7DD3FC" font-weight="600">3. Tuzilma (structure)</text><text x="330" y="140" fill="#EAF4FF">navigatsiya, user flow</text>
+        <rect x="130" y="164" width="460" height="38" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="146" y="188" fill="#7DD3FC" font-weight="600">2. Ko‘lam (scope)</text><text x="340" y="188" fill="#EAF4FF">funksional talablar</text>
+        <rect x="160" y="212" width="400" height="38" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="176" y="236" fill="#7DD3FC" font-weight="600">1. Strategiya</text><text x="340" y="236" fill="#EAF4FF">maqsad va ehtiyoj</text>
+        <text x="690" y="140" fill="#AFC6E2" font-size="10.5" text-anchor="end" transform="rotate(-90 690 140)">aniq ↑</text>
+      </g>
+    </svg>
+    <figcaption><b>10.1-rasm.</b> J. J. Garret bo‘yicha UX qatlamlari: strategiya va ko‘lam (4-ma’ruza: talablar), tuzilma (Use Case, Activity), skelet va sirt (bugungi mavzu)</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 10.1-mavzu"><script type="application/json">
+  [{"s":"UX faqat ekran dizayni va ranglarni anglatadi.","a":false,"e":"UX — butun tajriba: maqsadga erishish, xatolardan tiklanish, ishonch, hatto qo‘llab-quvvatlash xizmati."},
+   {"s":"Telegram-bot ham foydalanuvchi interfeysi hisoblanadi.","a":true,"e":"Bu suhbat (conversational) interfeysi: tabiiy til va tugmali menyu aralashmasi."},
+   {"s":"Kun bo‘yi ishlaydigan registrator uchun klaviatura yorliqlari (shortcut) foydali bo‘lishi mumkin.","a":true,"e":"Tajribali foydalanuvchilar uchun tezlashtiruvchilar — Shneyderman va Nilsen tavsiyalaridan biri."},
+   {"s":"Garret modelida «sirt» qatlami birinchi bo‘lib loyihalanadi.","a":false,"e":"Aksincha: strategiyadan boshlanadi, sirt (vizual dizayn) — oxirgi qatlam."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Interfeys talablari" data-sub="10.2-mavzu">
+  <h2>Interfeysga qo‘yiladigan asosiy talablar</h2>
+  <p class="lead-p">«Interfeys qulay bo‘lsin» — talab emas, istak. 4-ma’ruzada o‘rganganimizdek, talab <b>tekshiriladigan</b> bo‘lishi kerak. Interfeys uchun buni standartlar va o‘lchanadigan mezonlar ta’minlaydi.</p>
+
+  <h3>Foydalanuvchanlik: ISO 9241-11</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-maqsad:</div><h4>Samaradorlik (effectiveness)</h4><p>Foydalanuvchi maqsadga erishdimi? <b>O‘lchov:</b> vazifani muvaffaqiyatli bajarganlar ulushi, xatolar soni.</p></div>
+    <div class="feature"><div class="ic">:ik-vaqt:</div><h4>Unumdorlik (efficiency)</h4><p>Qancha kuch sarfladi? <b>O‘lchov:</b> vazifa vaqti, bosishlar soni, kognitiv yuk.</p></div>
+    <div class="feature"><div class="ic">:ik-layk:</div><h4>Qoniqish (satisfaction)</h4><p>Foydalanuvchi o‘zini qanday his qildi? <b>O‘lchov:</b> SUS, NPS, intervyu.</p></div>
+  </div>
+  <p>Bu mezonlar <b>foydalanish konteksti</b>da (kim, qanday vazifa, qaysi qurilma va sharoitda) o‘lchanadi. «Shifo» klinikasi uchun interfeys talablariga misollar:</p>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Tekshiriladigan interfeys talablari</div>
+  <table><thead><tr><th>ID</th><th>Talab</th><th>Mezon turi</th></tr></thead><tbody>
+    <tr><td>UI-01</td><td>Yangi bemorlarning kamida 90% i ko‘rsatmasiz, birinchi urinishda qabulga yozila oladi</td><td>Samaradorlik</td></tr>
+    <tr><td>UI-02</td><td>Registrator telefon qo‘ng‘irog‘i bo‘yicha qabulni o‘rtacha 60 soniyadan kam vaqtda rasmiylashtiradi</td><td>Unumdorlik</td></tr>
+    <tr><td>UI-03</td><td>Pilot sinovida SUS bahosi kamida 75</td><td>Qoniqish</td></tr>
+    <tr><td>UI-04</td><td>Barcha matnlar WCAG 2.2 AA kontrast talabiga javob beradi</td><td>Kirish imkoniyati</td></tr>
+    <tr><td>UI-05</td><td>Interfeys o‘zbek (lotin va kirill) hamda rus tillarida; sana KK.OO.YYYY formatida</td><td>Lokalizatsiya</td></tr>
+    <tr><td>UI-06</td><td>Har qanday amalga javob 1 soniyadan kechiksa, jarayon indikatori ko‘rsatiladi</td><td>Qayta aloqa</td></tr>
+  </tbody></table></div>
+
+  <h3>Nilsenning 10 evristikasi</h3>
+  <p>Yakob Nilsen 1990-yillarda shakllantirgan bu qoidalar hamon evristik auditning asosiy vositasi. Ular dizaynning «grammatikasi».</p>
+  <div class="table-wrap"><div class="cap">10.3-jadval. Nilsen evristikalari</div>
+  <table><thead><tr><th>№</th><th>Evristika</th><th>Mazmuni va misol</th></tr></thead><tbody>
+    <tr><td>1</td><td>Tizim holatining ko‘rinishi</td><td>Foydalanuvchi doimo nima bo‘layotganini bilsin: «To‘lov tekshirilmoqda…», yuklanish indikatori</td></tr>
+    <tr><td>2</td><td>Tizim va real dunyo mosligi</td><td>Foydalanuvchi tilida gapirish: «Slot ID» emas, «Qabul vaqti»</td></tr>
+    <tr><td>3</td><td>Foydalanuvchi nazorati va erkinligi</td><td>«Bekor qilish», «Orqaga», «Qaytarish» — xato bosishdan chiqish yo‘li</td></tr>
+    <tr><td>4</td><td>Izchillik va standartlar</td><td>Bir xil amal — bir xil nom va joy; platforma odatlariga amal qilish</td></tr>
+    <tr><td>5</td><td>Xatolarning oldini olish</td><td>Sana uchun kalendar tanlagich, band vaqtlarni nofaol qilish</td></tr>
+    <tr><td>6</td><td>Eslab qolish emas, tanib olish</td><td>Shifokor kodini yodlatmasdan, ro‘yxatda rasm va ism bilan ko‘rsatish</td></tr>
+    <tr><td>7</td><td>Moslashuvchanlik va samaradorlik</td><td>Tajribalilar uchun yorliqlar, oxirgi tanlovlar, qidiruv</td></tr>
+    <tr><td>8</td><td>Estetik va minimalistik dizayn</td><td>Keraksiz ma’lumot muhimini «bo‘g‘ib» qo‘ymasin</td></tr>
+    <tr><td>9</td><td>Xatolarni tanish, tashxislash va tiklashga yordam</td><td>«Xato 422» emas, «Telefon raqami 9 xonali bo‘lishi kerak: 90 123 45 67»</td></tr>
+    <tr><td>10</td><td>Yordam va hujjatlar</td><td>Kontekstli maslahatlar, qisqa FAQ</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Shneydermanning 8 «oltin qoidasi»</span><p>Izchillikka intiling; universal foydalanuvchanlikni ta’minlang; ma’lumotli qayta aloqa bering; dialoglarni yakunlanadigan qilib loyihalang; xatolarning oldini oling; amallarni oson bekor qilish imkonini bering; boshqaruvni foydalanuvchiga bering; qisqa muddatli xotira yukini kamaytiring. Ko‘rib turganingizdek, ular Nilsen evristikalari bilan ko‘p jihatdan mos keladi.</p></div>
+
+  <p>Endi evristik audit qiling. Quyida klinika ilovasining «Qabulga yozilish» ekrani maketi berilgan. Raqamlangan 7 ta muammoning har biri qaysi evristikani buzayotganini tanlang.</p>
+  <div class="card" id="m10-evr">
+    <style>
+      #m10-evr .m10-g{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:14px;align-items:start}
+      @media(max-width:700px){#m10-evr .m10-g{grid-template-columns:1fr}}
+      #m10-evr .m10-ph{border:2px solid var(--line-2);border-radius:22px;padding:14px 12px;background:#F5F7FB;color:#1F2937;font:400 .82rem var(--f-body)}
+      #m10-evr .m10-ph h6{margin:0 0 8px;font:700 .95rem var(--f-body);color:#111827}
+      #m10-evr .m10-f{margin-bottom:8px;position:relative}
+      #m10-evr .m10-f label{display:block;font-size:.72rem;color:#6B7280}
+      #m10-evr .m10-f .in{border:1px solid #CBD5E1;border-radius:6px;padding:5px 7px;background:#fff;color:#9CA3AF}
+      #m10-evr .m10-n{position:absolute;right:-6px;top:-6px;background:#F59E0B;color:#111;border-radius:50%;width:20px;height:20px;font:700 .72rem var(--f-mono);display:flex;align-items:center;justify-content:center}
+      #m10-evr .m10-err{background:#FEE2E2;color:#B91C1C;border-radius:6px;padding:5px 7px;font:600 .72rem var(--f-mono)}
+      #m10-evr .m10-btns{display:flex;gap:6px;margin-top:6px}
+      #m10-evr .m10-btns span{background:#2563EB;color:#fff;border-radius:6px;padding:5px 10px;font-weight:600;font-size:.75rem}
+      #m10-evr .m10-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;background:var(--surface);font-size:.86rem}
+      #m10-evr .m10-q b{font-family:var(--f-mono);color:var(--accent-2)}
+      #m10-evr .m10-q .tx{flex:1 1 200px}
+      #m10-evr .m10-q select{background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:4px 6px;font-size:.8rem;max-width:100%}
+      #m10-evr .m10-q.ok{border-color:var(--ok)} #m10-evr .m10-q.no{border-color:var(--bad)}
+      #m10-evr .m10-q small{flex-basis:100%;color:var(--text-2)}
+      #m10-evr .m10-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Evristik audit: «Qabulga yozilish» ekrani</h4>
+    <div class="m10-g">
+      <div class="m10-ph">
+        <h6>Qabulga yozilish</h6>
+        <div class="m10-f"><label>Shifokor kodi (oldingi sahifadan)</label><div class="in">masalan, D-0417</div><span class="m10-n">1</span></div>
+        <div class="m10-f"><label>Slot ID</label><div class="in">________</div><span class="m10-n">2</span></div>
+        <div class="m10-f"><label>Sana</label><div class="in">matn maydoni (format ko‘rsatilmagan)</div><span class="m10-n">3</span></div>
+        <div class="m10-f"><div class="m10-err">Error 0x80042: validation failed</div><span class="m10-n">4</span></div>
+        <div class="m10-f"><div class="m10-btns"><span>Submit</span><span>OK</span><span>Yuborish</span></div><span class="m10-n">5</span></div>
+        <div class="m10-f" style="margin-top:12px"><label>Bosilgandan keyin: ekran 6 soniya o‘zgarmaydi</label><span class="m10-n">6</span></div>
+        <div class="m10-f"><label>Ekranda «Orqaga» yoki «Bekor qilish» yo‘q</label><span class="m10-n">7</span></div>
+      </div>
+      <div class="m10-list"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m10-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m10-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m10-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-evr'); if(!w) return;
+    var H=['Tizim holatining ko‘rinishi','Tizim va real dunyo mosligi','Foydalanuvchi nazorati va erkinligi','Izchillik va standartlar','Xatolarning oldini olish','Eslab qolish emas, tanib olish','Moslashuvchanlik va samaradorlik','Estetik va minimalistik dizayn','Xatolarni tashxislash va tiklashga yordam','Yordam va hujjatlar'];
+    var Q=[['Shifokor kodini oldingi sahifadan eslab kelish kerak',5,'Shifokorni ro‘yxatda rasm, ism va mutaxassisligi bilan ko‘rsating — foydalanuvchi tanib oladi.'],
+      ['«Slot ID» degan maydon',1,'Bu dasturchining ichki atamasi. Foydalanuvchi tilida: «Qabul vaqti».'],
+      ['Sana erkin matn sifatida kiritiladi, format ko‘rsatilmagan',4,'Kalendar tanlagich va faqat bo‘sh kunlarni faol qilish xatoni umuman imkonsiz qiladi.'],
+      ['«Error 0x80042: validation failed»',8,'Xabar nima noto‘g‘ri ekanini va qanday tuzatishni aytishi kerak: «Sana o‘tib ketgan, boshqa kunni tanlang».'],
+      ['Uch tugma: «Submit», «OK», «Yuborish»',3,'Bir xil amal — bitta nom, bitta til, bitta joy.'],
+      ['Bosilgandan keyin 6 soniya hech narsa o‘zgarmaydi',0,'Jarayon indikatori yoki «Yuborilmoqda…» bo‘lmasa, foydalanuvchi qayta bosadi va ikkita qabul yaratadi.'],
+      ['Ortga qaytish yoki bekor qilish imkoni yo‘q',2,'Foydalanuvchi xato ochgan ekrandan oson chiqa olishi kerak.']];
+    var list=w.querySelector('.m10-list'), res=w.querySelector('.m10-res');
+    function build(){ list.innerHTML=''; res.textContent='';
+      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='m10-q';
+        d.innerHTML='<b>'+(i+1)+'</b><span class="tx">'+q[0]+'</span><select><option value="-1">— evristikani tanlang —</option>'+H.map(function(h,j){return '<option value="'+j+'">'+(j+1)+'. '+h+'</option>';}).join('')+'</select>';
+        d.querySelector('select').addEventListener('change',function(){ d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); });
+        list.appendChild(d); }); }
+    w.querySelector('.m10-chk').addEventListener('click',function(){
+      var rows=list.querySelectorAll('.m10-q'), ok=0, n=0;
+      Q.forEach(function(q,i){ var v=+rows[i].querySelector('select').value; if(v<0) return; n++; var g=v===q[1]; if(g) ok++; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g);
+        var s=rows[i].querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+(q[1]+1)+'. '+H[q[1]]+'. ')+q[2]; rows[i].appendChild(m); });
+      if(n<Q.length){ res.innerHTML='Hali '+(Q.length-n)+' ta muammo baholanmagan.'; return; }
+      res.innerHTML='Natija: <b>'+ok+' / 7</b>. '+(ok>=6?'Ajoyib audit! Real auditda har bir muammoga og‘irlik darajasi (0–4) ham beriladi.':'Ba’zi muammolar bir nechta evristikaga tegishli bo‘lishi mumkin, lekin har birining asosiy sababini toping.');
+    });
+    w.querySelector('.m10-rs').addEventListener('click',build); build();
+  })();
+  </script>
+
+  <h3>Kirish imkoniyati (accessibility) va kontrast</h3>
+  <p>W3C’ning <b>WCAG 2.2</b> (Web Content Accessibility Guidelines) standarti to‘rt tamoyilga asoslanadi — <b>POUR</b>: idrok qilinadigan (Perceivable), boshqariladigan (Operable), tushunarli (Understandable), mustahkam (Robust). Ko‘p davlat va korporativ tizimlarda AA darajasi talab qilinadi. Eng ko‘p buziladigan talablardan biri — matn va fon kontrasti.</p>
+  <div class="table-wrap"><div class="cap">10.4-jadval. WCAG kontrast mezonlari</div>
+  <table><thead><tr><th>Element</th><th>AA darajasi</th><th>AAA darajasi</th></tr></thead><tbody>
+    <tr><td>Oddiy matn</td><td>≥ 4,5 : 1</td><td>≥ 7 : 1</td></tr>
+    <tr><td>Yirik matn (taxminan 18pt yoki 14pt qalin)</td><td>≥ 3 : 1</td><td>≥ 4,5 : 1</td></tr>
+    <tr><td>Interfeys komponentlari va grafik elementlar chegarasi</td><td>≥ 3 : 1</td><td>—</td></tr>
+  </tbody></table></div>
+  <p>Kontrast nisbati ranglarning nisbiy yorqinligidan hisoblanadi: <code>(L1 + 0,05) / (L2 + 0,05)</code>, bu yerda L1 — yorqinroq rang. Tekshiruvchida ranglarni tanlang:</p>
+  <div class="card" id="m10-kon">
+    <style>
+      #m10-kon .m10-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.9rem}
+      #m10-kon input[type=color]{width:48px;height:32px;border:1px solid var(--line-2);border-radius:6px;background:none;cursor:pointer}
+      #m10-kon .m10-pre{margin-top:10px;border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+      #m10-kon .m10-pre .b{font-size:1.4rem;font-weight:700}
+      #m10-kon .m10-pre .s{font-size:.9rem}
+      #m10-kon .m10-r{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;font:600 .82rem var(--f-mono)}
+      #m10-kon .m10-r span{border-radius:6px;padding:4px 8px;border:1px solid var(--line-2)}
+      #m10-kon .m10-r .p{border-color:var(--ok);color:var(--ok)} #m10-kon .m10-r .f{border-color:var(--bad);color:var(--bad)}
+      #m10-kon .m10-ps button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:4px 8px;font:600 .74rem var(--f-mono);cursor:pointer;margin:2px}
+    </style>
+    <h4 style="margin-top:0">:ik-koz: WCAG kontrast tekshiruvchisi</h4>
+    <div class="m10-row"><label>Matn rangi <input type="color" class="m10-fg" value="#9CA3AF"></label><label>Fon rangi <input type="color" class="m10-bg" value="#FFFFFF"></label><span>Nisbat: <b class="m10-v">—</b></span></div>
+    <div class="m10-ps" style="margin-top:8px">Tayyor juftliklar: </div>
+    <div class="m10-pre"><div class="b">Qabulga yozilish</div><div class="s">Shifokor: Karimova N. · Terapevt · 28-noyabr, 10:20 — bo‘sh</div></div>
+    <div class="m10-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-kon'); if(!w) return;
+    var fg=w.querySelector('.m10-fg'), bg=w.querySelector('.m10-bg');
+    var PS=[['kulrang placeholder','#9CA3AF','#FFFFFF'],['ko‘k tugma','#FFFFFF','#2563EB'],['sariq ustida oq','#FFFFFF','#FACC15'],['blueprint','#FDE68A','#0B1B33'],['qora-oq','#111827','#FFFFFF']];
+    function lum(h){ var c=[1,3,5].map(function(i){ var v=parseInt(h.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+    function upd(){
+      var a=lum(fg.value), b=lum(bg.value), r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+      var p=w.querySelector('.m10-pre'); p.style.color=fg.value; p.style.background=bg.value;
+      w.querySelector('.m10-v').textContent=r.toFixed(2)+' : 1';
+      var T=[['AA oddiy matn',4.5],['AA yirik matn',3],['AAA oddiy matn',7],['AAA yirik matn',4.5]];
+      w.querySelector('.m10-r').innerHTML=T.map(function(t){ var ok=r>=t[1]; return '<span class="'+(ok?'p':'f')+'">'+(ok?'✓ ':'✗ ')+t[0]+' (≥ '+t[1]+')</span>'; }).join('');
+    }
+    PS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.textContent=p[0]; b.addEventListener('click',function(){ fg.value=p[1]; bg.value=p[2]; upd(); }); w.querySelector('.m10-ps').appendChild(b); });
+    fg.addEventListener('input',upd); bg.addEventListener('input',upd); upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Faqat rang bilan ma’no bermang</span><p>Band vaqtlarni faqat qizil, bo‘shlarini faqat yashil bilan ko‘rsatsangiz, rang ko‘rishda nuqsoni bor foydalanuvchilar (ayniqsa, qizil-yashil farqlash muammosi erkaklar orasida ancha keng tarqalgan) farqni ko‘rmaydi. Rang + matn yoki ikonka: «band», «bo‘sh».</p></div>
+
+  <h3>Boshqa muhim talablar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Javob vaqti</h4><p style="margin:0">Nilsenning klassik chegaralari: ~0,1 s — «bir zumda»; ~1 s — fikr uzilmaydi; ~10 s — e’tibor saqlanish chegarasi. 1 s dan uzoq amalga indikator, 10 s dan uzoqqa — progress va bekor qilish imkoni.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Lokalizatsiya</h4><p style="margin:0">O‘zbek lotin va kirill, rus tillari; matn uzunligi tillarda farq qiladi (tugmalar «cho‘zilishi» kerak); sana, vaqt, valyuta formati: 28.11.2026, 120 000 so‘m.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-telefon: Moslashuvchan dizayn</h4><p style="margin:0">Mobil birinchi (mobile first): bosiladigan nishonlar barmoq uchun yetarli o‘lchamda (Apple tavsiyasi ~44 pt, Material Design ~48 dp), bir qo‘lda ishlash zonasi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Xavfsiz interfeys</h4><p style="margin:0">Parolni ko‘rsatish/yashirish, qaytarib bo‘lmaydigan amallarni tasdiqlash, shaxsiy ma’lumotlarni yashirish (90 *** ** 67) — 13-ma’ruzaga ko‘prik.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Qulay interfeys loyihalash" data-sub="10.3-mavzu">
+  <h2>Qulay va tushunarli interfeysni loyihalash</h2>
+  <p class="lead-p">Qulay interfeys ilhom bilan emas, <b>jarayon</b> bilan yaratiladi. Bu jarayon ISO 9241-210 standartida «inson markazli loyihalash» (human-centred design) deb ataladi va takrorlanuvchi siklga asoslanadi: tushunish → loyihalash → sinash → yaxshilash.</p>
+
+  <ol class="steps">
+    <li><div class="st-title">Foydalanuvchilarni tadqiq qilish</div><p>Intervyu, kuzatuv (registrator yonida bir kun o‘tirish), mavjud tizim statistikasi. Savol: kim, qanday vazifa bilan, qaysi qurilmada, qanday sharoitda ishlaydi?</p></li>
+    <li><div class="st-title">Personalar va ssenariylar</div><p>Masalan: <b>Dilnoza, 34 yosh</b> — ikki farzandli ona, ilovadan avtobusda, bir qo‘lda foydalanadi; <b>Malika opa, 52 yosh</b> — registrator, kun bo‘yi telefon va klaviatura bilan ishlaydi. Ularning ehtiyojlari turlicha: biri uchun tezkor mobil oqim, ikkinchisi uchun klaviatura yorliqlari.</p></li>
+    <li><div class="st-title">Axborot arxitekturasi va user flow</div><p>Navigatsiya tuzilmasi, ekranlar orasidagi o‘tishlar, har bir pretsedent uchun qadamlar soni. Bu bosqich Use Case va Activity diagrammalariga tayanadi.</p></li>
+    <li><div class="st-title">Wireframe</div><p>Rangsiz bloklar: nima qayerda joylashadi. Arzon, tez o‘zgartiriladi — qog‘ozda yoki Figma, Balsamiq, Penpot’da.</p></li>
+    <li><div class="st-title">Mockup va dizayn tizimi</div><p>Ranglar, shriftlar, komponentlar kutubxonasi (tugmalar, maydonlar, xabarlar). Dizayn tizimi izchillikni (4-evristika) avtomatik ta’minlaydi.</p></li>
+    <li><div class="st-title">Interaktiv prototip</div><p>Bosiladigan maket — kod yozmasdan real ssenariyni sinash imkoni.</p></li>
+    <li><div class="st-title">Foydalanuvchanlik testi</div><p>Haqiqiy foydalanuvchiga vazifa beriladi («ertaga terapevtga yoziling»), u ovoz chiqarib fikrlaydi (think aloud), kuzatuvchi aralashmaydi. Nilsenning mashhur kuzatuvi: birinchi 5 ta foydalanuvchi asosiy muammolarning katta qismini ochib beradi — shuning uchun bitta katta test emas, bir nechta kichik iteratsiya foydaliroq.</p></li>
+    <li><div class="st-title">Takrorlash va o‘lchash</div><p>Topilgan muammolar tuzatiladi, mezonlar (10.2-jadval) qayta o‘lchanadi; tizim ishga tushgach — analitika va A/B testlar.</p></li>
+  </ol>
+
+  <h3>Loyihalash qonuniyatlari</h3>
+  <p>Interfeys dizaynida eksperimental psixologiyadan kelgan bir nechta miqdoriy qonuniyat ishlatiladi. Ular «menga yoqadi» bahsini raqamlarga aylantiradi.</p>
+  <div class="table-wrap"><div class="cap">10.5-jadval. Asosiy qonuniyatlar</div>
+  <table><thead><tr><th>Qonuniyat</th><th>Mazmuni</th><th>Interfeysdagi xulosa</th></tr></thead><tbody>
+    <tr><td><b>Fitts qonuni</b> (P. Fitts, 1954)</td><td>Nishonga yetish vaqti: <code>MT = a + b · log₂(D/W + 1)</code>; D — masofa, W — nishon kengligi</td><td>Asosiy tugmalar katta va qo‘l ostida; xavfli tugmalar uzoqroqda</td></tr>
+    <tr><td><b>Hik–Xayman qonuni</b></td><td>Tanlov vaqti variantlar soni bilan logarifmik o‘sadi: <code>T = b · log₂(n + 1)</code></td><td>Menyuni guruhlash, eng ko‘p ishlatiladiganlarini oldinga chiqarish</td></tr>
+    <tr><td><b>Ishchi xotira chegarasi</b></td><td>Inson qisqa muddatda cheklangan miqdordagi elementni eslab qoladi</td><td>Kodlarni yodlatmaslik, bosqichlarni bo‘lish, ma’lumotni ekranda saqlash</td></tr>
+    <tr><td><b>Geshtalt tamoyillari</b></td><td>Yaqinlik, o‘xshashlik, yopiqlik: ko‘z elementlarni guruhlab qabul qiladi</td><td>Bog‘liq maydonlar yonma-yon, bir xil vazifali elementlar bir xil ko‘rinishda</td></tr>
+    <tr><td><b>Yakob qonuni</b> (Nilsen)</td><td>Foydalanuvchilar ko‘p vaqtini boshqa saytlarda o‘tkazadi</td><td>Odatiy naqshlardan foydalaning: savatcha o‘ng yuqorida, logotip — bosh sahifaga</td></tr>
+  </tbody></table></div>
+
+  <p>Fitts qonunini simulyatorda sinang. Konstantalar (a = 50 ms, b = 150 ms) namunaviy — real qiymatlar qurilma va foydalanuvchiga bog‘liq, lekin tendensiya har doim bir xil.</p>
+  <div class="card" id="m10-fitts">
+    <style>
+      #m10-fitts svg{width:100%;height:auto;display:block;border-radius:8px}
+      #m10-fitts .m10-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;margin-top:10px}
+      #m10-fitts label{font-size:.86rem;color:var(--text-2);display:block}
+      #m10-fitts input[type=range]{width:100%;accent-color:var(--accent)}
+      #m10-fitts .v{font:700 .92rem var(--f-mono);color:var(--accent-2)}
+      #m10-fitts .m10-ps{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+      #m10-fitts .m10-ps button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 9px;font:600 .76rem var(--f-body);cursor:pointer}
+      #m10-fitts .m10-out{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Fitts qonuni kalkulyatori</h4>
+    <svg class="m10-svg" viewBox="0 0 700 140" role="img" aria-label="Fitts qonuni sxemasi"></svg>
+    <div class="m10-ctl">
+      <div><label>Masofa D: <span class="v m10-dv"></span> px</label><input type="range" class="m10-d" min="40" max="640" value="400"></div>
+      <div><label>Nishon kengligi W: <span class="v m10-wv"></span> px</label><input type="range" class="m10-w" min="8" max="160" value="32"></div>
+    </div>
+    <div class="m10-ps"></div>
+    <div class="m10-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-fitts'); if(!w) return;
+    var d=w.querySelector('.m10-d'), ww=w.querySelector('.m10-w'), svg=w.querySelector('.m10-svg'), prev=null;
+    var PS=[['A: kichik «Saqlash» ekran burchagida',620,24],['B: katta tugma kursor yaqinida',160,96],['Mobil: 44 pt tugma pastda',220,88],['Mayda havola matn ichida',300,10]];
+    function mt(D,W){ var id=Math.log(D/W+1)/Math.LN2; return [id,50+150*id]; }
+    function upd(save){
+      var D=+d.value, W=+ww.value, r=mt(D,W);
+      w.querySelector('.m10-dv').textContent=D; w.querySelector('.m10-wv').textContent=W;
+      var x0=30, x1=Math.min(30+D,660), h='<defs><pattern id="m10-gf" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern><marker id="m10-af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs><rect width="700" height="140" fill="#0B1B33"/><rect width="700" height="140" fill="url(#m10-gf)"/>';
+      h+='<circle cx="'+x0+'" cy="70" r="7" fill="#7DD3FC"/><text x="'+x0+'" y="100" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">kursor</text>';
+      h+='<path d="M'+(x0+9)+' 70H'+(x1-W/2-4)+'" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m10-af)"/><text x="'+((x0+x1)/2)+'" y="60" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">D = '+D+'</text>';
+      h+='<rect x="'+(x1-W/2)+'" y="'+(70-Math.min(W,110)/2)+'" width="'+W+'" height="'+Math.min(W,110)+'" rx="6" fill="#4ADE80" fill-opacity=".25" stroke="#4ADE80" stroke-width="2"/><text x="'+x1+'" y="132" fill="#4ADE80" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">W = '+W+'</text>';
+      svg.innerHTML=h;
+      var s='Qiyinlik indeksi ID = log₂('+D+'/'+W+' + 1) = <b>'+r[0].toFixed(2)+' bit</b>; taxminiy vaqt MT ≈ <b>'+Math.round(r[1])+' ms</b>.';
+      if(prev){ var df=prev[1]-r[1]; s+='<br>Oldingi variant: '+Math.round(prev[1])+' ms. Farq: <b>'+(df>=0?'−':'+')+Math.abs(Math.round(df))+' ms</b> bir bosishda; registrator kuniga 400 marta bossa — '+Math.abs(Math.round(df*400/1000))+' soniya '+(df>=0?'tejaladi':'yo‘qotiladi')+'.'; }
+      w.querySelector('.m10-out').innerHTML=s;
+      if(save) prev=r;
+    }
+    PS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.textContent=p[0]; b.addEventListener('click',function(){ prev=mt(+d.value,+ww.value); d.value=p[1]; ww.value=p[2]; upd(false); }); w.querySelector('.m10-ps').appendChild(b); });
+    d.addEventListener('input',function(){upd(false);}); ww.addEventListener('input',function(){upd(false);});
+    upd(false);
+  })();
+  </script>
+  <div class="pyto"><p>Avval A variantni, keyin B ni bosing. Bir bosishdagi farq yuzlab millisekund, lekin kun bo‘yi ishlaydigan registrator uchun bu daqiqalarga aylanadi. Desktop’da ekran chetidagi va burchagidagi elementlar «cheksiz chuqur» nishon: kursor chetdan o‘tib ketmaydi — shuning uchun menyular ko‘pincha ekran chetiga joylashtiriladi.</p></div>
+
+  <h3>Formalarni loyihalash qoidalari</h3>
+  <p>Axborot tizimlarida foydalanuvchi vaqtining katta qismi formalarda o‘tadi: ro‘yxatdan o‘tish, ariza, baho kiritish, buyurtma. Quyidagi qoidalar ko‘plab tadqiqot va qo‘llanmalarda (Baymard instituti, GOV.UK dizayn tizimi va boshqalar) takrorlanadi:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Qiling</h4><ul>
+      <li>Yorliq (label) maydon tepasida, doimo ko‘rinib tursin</li>
+      <li>Faqat kerakli maydonlar; ixtiyoriylarini belgilang</li>
+      <li>Mos klaviatura: telefon uchun raqamli, email uchun @ bilan</li>
+      <li>Xatoni maydon yonida, aniq va tuzatish yo‘li bilan ko‘rsating</li>
+      <li>Kiritilgan ma’lumotni xatodan keyin saqlab qoling</li>
+      <li>Uzun formani mantiqiy qadamlarga bo‘ling va jarayonni ko‘rsating</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Qilmang</h4><ul>
+      <li>Placeholder’ni yorliq o‘rniga ishlatish (yozilganda yo‘qoladi)</li>
+      <li>«Tozalash» tugmasini «Yuborish» yoniga qo‘yish</li>
+      <li>Ism yoki manzilni qat’iy format bilan cheklash</li>
+      <li>Xatoni faqat sahifa tepasida, umumiy matn bilan berish</li>
+      <li>Ma’lum ma’lumotni qayta so‘rash (tizimda bor telefon)</li>
+      <li>Rangni yagona signal sifatida ishlatish</li></ul></div>
+  </div>
+
+  <h3>Natijani o‘lchash: SUS</h3>
+  <p><b>System Usability Scale</b> (J. Brooke, 1986) — 10 ta fikrga 1 dan 5 gacha (mutlaqo qo‘shilmayman … to‘liq qo‘shilaman) javob beriladigan so‘rovnoma. Toq raqamli savollar ijobiy («Tizimdan foydalanish oson»), juft raqamlilar salbiy («Tizim keraksiz murakkab») ifodalangan. Hisoblash: toq savollar uchun <code>javob − 1</code>, juftlar uchun <code>5 − javob</code>, yig‘indi <code>× 2,5</code> → 0–100 ball.</p>
+  <div class="w-py" data-title="Mini-topshiriq: SUS kalkulyatori" data-desc="Bitta qatorda bo‘sh joy bilan ajratilgan 10 ta javob (1–5) kiritiladi. Ikki qator chiqaring: «SUS: 75.0» (1 xona) va «Baho: o‘rtachadan yuqori» (ball ≥ 68 bo‘lsa) yoki «Baho: o‘rtachadan past»." data-stdin="4 2 4 2 4 2 4 2 4 2">
+  <script type="text/plain" class="kod">
+javoblar = list(map(int, input().split()))
+# 1-, 3-, 5-, 7-, 9-savollar indeksi: 0, 2, 4, 6, 8
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4 2 4 2 4 2 4 2 4 2","out":"SUS: 75.0\nBaho: o‘rtachadan yuqori","nom":"yaxshi tizim"},{"in":"5 1 5 1 5 1 5 1 5 1","out":"SUS: 100.0\nBaho: o‘rtachadan yuqori","nom":"ideal"},{"in":"3 3 3 3 3 3 3 3 3 3","out":"SUS: 50.0\nBaho: o‘rtachadan past","nom":"neytral"},{"in":"4 2 3 2 4 3 4 2 3 3","out":"SUS: 65.0\nBaho: o‘rtachadan past","nom":"aralash"}]</script>
+  <script type="text/plain" class="yechim">
+javoblar = list(map(int, input().split()))
+jami = 0
+for i, j in enumerate(javoblar):
+    if i % 2 == 0:
+        jami += j - 1
+    else:
+        jami += 5 - j
+sus = jami * 2.5
+print(f"SUS: {sus:.1f}")
+if sus >= 68:
+    print("Baho: o‘rtachadan yuqori")
+else:
+    print("Baho: o‘rtachadan past")
+  </script></div>
+
+  <div class="w-order" data-title="Inson markazli loyihalash siklini tartiblang"><script type="application/json">
+  ["Foydalanuvchilarni tadqiq qilish (intervyu, kuzatuv)","Personalar va foydalanish ssenariylarini yozish","Axborot arxitekturasi va user flow","Wireframe chizish","Mockup va dizayn tizimi","Interaktiv prototip","5 ta foydalanuvchi bilan foydalanuvchanlik testi","Muammolarni tuzatib, mezonlarni qayta o‘lchash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Interfeysni ma’lumotlar bazasi jadvali kabi qurish (har ustun — maydon)</td><td>Foydalanuvchi vazifasi o‘rniga tizim tuzilishi ko‘rinadi</td><td>Ekranlarni pretsedent va ssenariy asosida loyihalash</td></tr>
+    <tr><td>«Qulay bo‘lsin» kabi o‘lchab bo‘lmaydigan talablar</td><td>Qabul qilishda bahs, tekshiruv imkonsiz</td><td>Vazifa vaqti, muvaffaqiyat ulushi, SUS kabi mezonlar</td></tr>
+    <tr><td>Faqat ishlab chiquvchilar testlaydi</td><td>«Menga tushunarli» tuzog‘i</td><td>Real foydalanuvchilar bilan kichik testlar</td></tr>
+    <tr><td>Texnik xato xabarlari («Exception», «422»)</td><td>Foydalanuvchi nima qilishni bilmaydi</td><td>Sabab + tuzatish yo‘li, foydalanuvchi tilida</td></tr>
+    <tr><td>Kontrast va klaviatura bilan boshqarishni unutish</td><td>Ko‘rish qobiliyati past va keksa foydalanuvchilar chetda qoladi</td><td>WCAG AA, fokus holati, alt-matnlar</td></tr>
+    <tr><td>Har ekranda yangi uslub</td><td>Izchillik yo‘q, o‘rganish qiyin</td><td>Dizayn tizimi va komponentlar kutubxonasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>UI — o‘zaro ta’sir vositalari; UX — butun tajriba. Interfeys turlari: CLI, GUI, veb, mobil, suhbat, ovozli.</li>
+    <li>ISO 9241-11: samaradorlik, unumdorlik, qoniqish — foydalanish kontekstida o‘lchanadi.</li>
+    <li>Nilsenning 10 evristikasi — audit vositasi; WCAG AA: oddiy matn kontrasti ≥ 4,5 : 1.</li>
+    <li>Jarayon: tadqiqot → persona → user flow → wireframe → mockup → prototip → test → takrorlash.</li>
+    <li>Fitts: katta va yaqin nishon tezroq; Hik: kamroq variant — tezroq tanlov; SUS ≈ 68 — o‘rtacha.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-pul:</span><b>To‘lov ilovalari</b>Payme va Click’da asosiy amallar bosh ekranda, katta tugmalar bilan — Fitts va Hik qonunlarining amaliy ko‘rinishi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>O‘qituvchi uchun baho kiritish jadvalida Tab bilan katakdan katakka o‘tish — tajribalilar uchun tezlashtiruvchi.</div>
+    <div><span class="e">:ik-bino:</span><b>Davlat xizmatlari</b>my.gov.uz kabi portallarda ko‘p qadamli arizalarda jarayon indikatori va qoralamani saqlash muhim.</div>
+  </div>
+  <div class="w-match" data-title="Muammo va buzilgan evristika"><script type="application/json">
+  [["Tugma bosilgandan keyin hech qanday javob yo‘q","Tizim holatining ko‘rinishi"],["«Transaction rollback» degan xabar bemorga ko‘rsatiladi","Tizim va real dunyo mosligi"],["O‘chirilgan qabulni qaytarib bo‘lmaydi","Foydalanuvchi nazorati va erkinligi"],["Bir ekranda «Saqlash», boshqasida «Save»","Izchillik va standartlar"],["Band vaqtni ham tanlash mumkin, xato keyin chiqadi","Xatolarning oldini olish"],["Mijoz raqamini boshqa oynadan ko‘chirib yozish kerak","Eslab qolish emas, tanib olish"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Fitts qonuniga ko‘ra nishon kattalashsa va yaqinlashsa, unga yetish vaqti kamayadi.","a":true,"e":"MT log₂(D/W + 1) ga bog‘liq: D kamayishi va W ortishi ID ni kamaytiradi."},
+   {"s":"WCAG AA bo‘yicha oddiy matn uchun 3 : 1 kontrast yetarli.","a":false,"e":"Oddiy matn uchun ≥ 4,5 : 1; 3 : 1 — yirik matn va grafik elementlar uchun."},
+   {"s":"Placeholder matni maydon yorlig‘ini to‘liq almashtira oladi.","a":false,"e":"Yozish boshlanganda placeholder yo‘qoladi — foydalanuvchi nima kiritayotganini unutadi."},
+   {"s":"SUS so‘rovnomasida juft raqamli savollar salbiy ifodalangan.","a":true,"e":"Shuning uchun ular 5 − javob formulasi bilan hisoblanadi."},
+   {"s":"Foydalanuvchanlik testida kuzatuvchi foydalanuvchiga to‘g‘ri tugmani ko‘rsatib turishi kerak.","a":false,"e":"Kuzatuvchi aralashmaydi; aks holda real muammolar yashirinib qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="10-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"UI va UX ning farqi qaysi javobda to‘g‘ri?","o":["UI — o‘zaro ta’sir vositalari, UX — foydalanuvchining butun tajribasi","UI va UX sinonim","UX — faqat ranglar va shriftlar","UI — faqat mobil ilovalar uchun"],"a":0,"e":"UI — UX ning bir qismi."},
+   {"q":"ISO 9241-11 bo‘yicha foydalanuvchanlikning uch komponenti?","o":["Samaradorlik, unumdorlik, qoniqish","Tezlik, xavfsizlik, narx","Rang, shrift, joylashuv","Ishonchlilik, masshtablanuvchanlik, unumdorlik"],"a":0,"e":"Ular foydalanish kontekstida o‘lchanadi."},
+   {"q":"Kalendarda qabulni sichqoncha bilan sudrash — qaysi o‘zaro ta’sir uslubi?","o":["To‘g‘ridan-to‘g‘ri manipulyatsiya","Buyruq tili","Formani to‘ldirish","Tabiiy til"],"a":0,"e":"Ob’ekt bilan bevosita, ko‘rinadigan harakat."},
+   {"q":"«Error 0x80042» xabari asosan qaysi evristikani buzadi?","o":["Xatolarni tashxislash va tiklashga yordam","Estetik dizayn","Moslashuvchanlik","Yordam va hujjatlar"],"a":0,"e":"Xabar sababni va tuzatish yo‘lini foydalanuvchi tilida aytishi kerak."},
+   {"q":"Band vaqtlarni kalendarda nofaol qilish qaysi evristikaga mos?","o":["Xatolarning oldini olish","Tizim holatining ko‘rinishi","Izchillik","Yordam"],"a":0,"e":"Xato imkoniyatini yo‘qotish — eng yaxshi xato xabari."},
+   {"q":"WCAG AA bo‘yicha oddiy matn uchun minimal kontrast?","o":["4,5 : 1","3 : 1","7 : 1","2 : 1"],"a":0,"e":"7 : 1 — AAA daraja, 3 : 1 — yirik matn."},
+   {"q":"Fitts qonunidagi D va W nimani bildiradi?","o":["Nishongacha masofa va nishon kengligi","Ekran kengligi va balandligi","Vaqt va tezlik","Variantlar soni va vaqt"],"a":0,"e":"MT = a + b · log₂(D/W + 1)."},
+   {"q":"Hik–Xayman qonuniga ko‘ra menyuda variantlar ko‘paysa nima bo‘ladi?","o":["Tanlov vaqti logarifmik o‘sadi","Tanlov vaqti kamayadi","Hech narsa o‘zgarmaydi","Vaqt chiziqli kamayadi"],"a":0,"e":"T = b · log₂(n + 1)."},
+   {"q":"Wireframe nima?","o":["Ekran tuzilishining rangsiz soddalashtirilgan sxemasi","Yakuniy rangli dizayn","Dastur kodi","Ma’lumotlar bazasi sxemasi"],"a":0,"e":"Wireframe — skelet qatlami."},
+   {"q":"SUS javoblari: hammasi 3. Natija qancha?","o":["50","30","75","0"],"a":0,"e":"Toq: 5 × 2 = 10, juft: 5 × 2 = 10; 20 × 2,5 = 50."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Foydalanuvchi interfeysi nima? UI va UX qanday farqlanadi?</summary><p>UI — inson va tizim o‘zaro ta’sirini ta’minlovchi vositalar majmui; UX — mahsulot bilan ishlashdagi butun tajriba va idrok. UI — UX ning bir qismi.</p></details>
+    <details class="qa"><summary>Interfeys turlarini misollar bilan sanang.</summary><p>Buyruq satri (psql), grafik desktop (kassa dasturi), veb (HEMIS), mobil (Payme), suhbat (Telegram-bot), ovozli (IVR), dasturiy (API).</p></details>
+    <details class="qa"><summary>Shneyderman bo‘yicha o‘zaro ta’sir uslublari qaysilar?</summary><p>To‘g‘ridan-to‘g‘ri manipulyatsiya, menyudan tanlash, formani to‘ldirish, buyruq tili, tabiiy til.</p></details>
+    <details class="qa"><summary>ISO 9241-11 bo‘yicha foydalanuvchanlik qanday o‘lchanadi?</summary><p>Samaradorlik (muvaffaqiyat ulushi, xatolar), unumdorlik (vaqt, harakatlar soni), qoniqish (SUS kabi so‘rovnomalar) — muayyan foydalanish kontekstida.</p></details>
+    <details class="qa"><summary>Nilsenning kamida 6 ta evristikasini misol bilan ayting.</summary><p>Holat ko‘rinishi (indikator), real dunyo mosligi («Qabul vaqti»), nazorat va erkinlik («Bekor qilish»), izchillik (bir xil tugma nomlari), xatolarning oldini olish (kalendar), tanib olish (ro‘yxat bilan tanlash).</p></details>
+    <details class="qa"><summary>WCAG ning POUR tamoyillari va kontrast talablari qanday?</summary><p>Idrok qilinadigan, boshqariladigan, tushunarli, mustahkam. AA: oddiy matn ≥ 4,5 : 1, yirik matn va grafik elementlar ≥ 3 : 1.</p></details>
+    <details class="qa"><summary>Inson markazli loyihalash jarayoni bosqichlarini sanang.</summary><p>Tadqiqot, personalar va ssenariylar, axborot arxitekturasi, wireframe, mockup, prototip, foydalanuvchanlik testi, takrorlash.</p></details>
+    <details class="qa"><summary>Fitts va Hik qonunlari interfeys loyihasida qanday qo‘llaniladi?</summary><p>Fitts: ko‘p ishlatiladigan tugmalar katta va yaqin, xavflilari uzoqroq. Hik: variantlarni guruhlash va kamaytirish, eng kerakli amallarni oldinga chiqarish.</p></details>
+    <details class="qa"><summary>Formalarni loyihalashning asosiy qoidalari qaysilar?</summary><p>Yorliq tepada, faqat kerakli maydonlar, mos klaviatura, maydon yonida aniq xato xabari, ma’lumotni saqlab qolish, uzun formani qadamlarga bo‘lish.</p></details>
+    <details class="qa"><summary>SUS qanday hisoblanadi va natija qanday talqin qilinadi?</summary><p>Toq savollar: javob − 1, juft: 5 − javob, yig‘indi × 2,5 → 0–100. Taxminan 68 — o‘rtacha; undan yuqori — o‘rtachadan yaxshi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimining foydalanuvchi interfeysini loyihalash bo‘yicha amaliy topshiriq bajarish»</b> (10 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun 2 ta persona yozing (maqsad, qurilma, sharoit, qiyinchiliklar) va har biri uchun asosiy ssenariyni (user flow) chizing.</li>
+    <li>Kamida 5 ta asosiy ekran uchun <b>wireframe</b> va ulardan bittasi uchun rangli mockup tayyorlang (Figma, Penpot yoki qog‘oz + rasm).</li>
+    <li>Interfeys uchun 10.2-jadval kabi kamida 6 ta o‘lchanadigan talab yozing (samaradorlik, unumdorlik, qoniqish, kirish imkoniyati, lokalizatsiya, javob vaqti).</li>
+    <li>O‘xshash mavjud ilova yoki saytni Nilsen evristikalari bo‘yicha audit qiling: kamida 6 ta muammo, har biri uchun evristika, og‘irlik darajasi (0–4) va tavsiya.</li>
+    <li>Prototipingizni 3–5 ta tanishingiz bilan sinab, SUS ballini hisoblang va topilgan muammolarni yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: interfeysi loyihalanadigan tizim"><script type="application/json">
+  ["Universitet kutubxonasi mobil ilovasi (kitob qidirish, bron, muddatni uzaytirish)","Talabalar turar joyiga ariza berish veb-portali","Poliklinikaga onlayn yozilish mobil ilovasi","Avtovokzal kassiri uchun chipta sotish desktop interfeysi","Onlayn oziq-ovqat yetkazib berish ilovasi (mijoz qismi)","Mehmonxona administratori uchun bron boshqaruvi paneli","O‘qituvchining elektron jurnalga baho kiritish ekrani","Fitnes-klub a’zolari uchun mashg‘ulotga yozilish ilovasi","Kinoteatr chiptalarini sotib olish va joy tanlash ekrani","Kommunal xizmatlarga murojaat yuborish Telegram-boti","Dorixonada dori qoldig‘ini qidirish veb-sahifasi","Avtoservisga yozilish va ta’mir holatini kuzatish ilovasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Personalar va user flow tadqiqotga asoslangan, ssenariy aniq</td><td>1</td></tr>
+    <tr><td>Wireframe va mockup: tuzilma mantiqiy, evristikalarga mos, izchil</td><td>1,5</td></tr>
+    <tr><td>Interfeys talablari o‘lchanadigan va tekshiriladigan</td><td>1</td></tr>
+    <tr><td>Evristik audit to‘liq: muammo, evristika, og‘irlik, tavsiya</td><td>1</td></tr>
+    <tr><td>Foydalanuvchi testi va SUS natijasi tahlil qilingan</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Interfeys = tizim</b>Foydalanuvchi tizim haqida faqat interfeys orqali xulosa chiqaradi.</div>
+    <div><b>UI ⊂ UX</b>Ekranlar va tugmalar — butun tajribaning bir qismi.</div>
+    <div><b>O‘lchanadigan talablar</b>Samaradorlik, unumdorlik, qoniqish; vaqt, muvaffaqiyat ulushi, SUS.</div>
+    <div><b>Evristikalar</b>Nilsenning 10 qoidasi — tez va arzon audit vositasi.</div>
+    <div><b>Hamma uchun</b>WCAG AA: kontrast ≥ 4,5 : 1, rang yagona signal emas, klaviatura bilan boshqaruv.</div>
+    <div><b>Jarayon</b>Tadqiqot → persona → wireframe → prototip → test → takrorlash.</div>
+    <div><b>Qonuniyatlar</b>Fitts, Hik, Geshtalt — dizayn bahsini raqamlarga aylantiradi.</div>
+    <div><b>Formalar</b>Yorliq tepada, aniq xatolar, ma’lumotni saqlash, qadamlarga bo‘lish.</div>
+  </div>
+</section>

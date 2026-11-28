@@ -1,0 +1,486 @@
+<!--meta
+{
+  "lead": "Payme ilovasi, HEMIS, do‘kondagi kassa apparati, bankning kredit skoringi va rektorning KPI paneli — bularning hammasi axborot tizimi. Lekin ularni bir xil usulda loyihalab bo‘lmaydi: kassa soniyasiga yuzlab tranzaksiyani xatosiz yozishi kerak, KPI paneli esa millionlab yozuvlarni tahlil qilib, bitta grafik chiqaradi. Bu darsda AT nima ekanini tizim nazariyasi nuqtai nazaridan, uning vazifalarini, turlarini va tarkibiy qismlarini (ta’minot turlarini) o‘rganamiz — chunki tizim turi loyiha qarorlarining yarmini oldindan belgilab beradi.",
+  "goals": [
+    "ma’lumot, axborot va bilim tushunchalarini farqlab, AT ularni qanday o‘zgartirishini misolda ko‘rsata olasiz",
+    "axborot tizimining asosiy vazifalarini (yig‘ish, saqlash, qayta ishlash, uzatish, taqdim etish, himoyalash) sanab, real tizimda topa olasiz",
+    "AT larni boshqaruv darajasi, funksional soha, avtomatlashtirish darajasi, arxitektura va masshtab bo‘yicha tasniflay olasiz",
+    "TPS, MIS, DSS, EIS hamda OLTP va OLAP tizimlarining loyiha talablaridagi farqini tushuntira olasiz",
+    "AT ning funksional va ta’minlovchi qismlarini (axborot, texnik, dasturiy, matematik, tashkiliy, huquqiy, lingvistik, ergonomik ta’minot) aniqlay olasiz",
+    "tizimdagi nosozlik qaysi ta’minot turidagi kamchilikdan kelib chiqqanini tashxislay olasiz"
+  ],
+  "z": "Tur — loyihaning yarmi",
+  "pyto": "Yangi loyiha boshlanganda birinchi savollardan biri: <b>bu qanday turdagi tizim?</b> Tranzaksion tizimga ishonchlilik va tezlik, tahliliy tizimga katta hajmli so‘rovlar, rahbariyat paneliga esa soddalik va vizualizatsiya kerak. Turni noto‘g‘ri aniqlash — noto‘g‘ri arxitektura."
+}
+-->
+<div class="hook"><b class="q">Nega bank kassasining dasturi va bankning tahlil bo‘limi dasturi bitta ma’lumotlar bazasidan foydalanmaydi?</b><p>Kassir kuniga yuzlab to‘lovni bir necha soniyada o‘tkazadi — har biri kichik, lekin xatosiz bo‘lishi shart. Tahlilchi esa kechqurun «oxirgi 3 yilda qaysi tumanda kredit qaytarilishi yomonlashgan?» degan so‘rov yuboradi — u millionlab yozuvlarni varaqlaydi. Agar ikkalasi bitta bazada ishlasa, tahlilchining so‘rovi kassa navbatini to‘xtatib qo‘yadi. Shuning uchun yirik tashkilotlarda <b>tranzaksion</b> va <b>tahliliy</b> tizimlar alohida loyihalanadi. Bu farqni tushunish uchun AT turlarini bilish kerak.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Kartani bosishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumot (data)","d":"Qayta ishlanmagan faktlar va qiymatlar: «85», «2026-01-14», «Aliyev». Kontekstsiz ma’noga ega emas."},
+   {"t":"Axborot (information)","d":"Kontekst berilgan, qayta ishlangan ma’lumot: «Aliyev Ma’lumotlar bazasi fanidan 85 ball oldi»."},
+   {"t":"Bilim (knowledge)","d":"Axborotdan chiqarilgan qonuniyat va xulosa: «Davomati 80% dan past talabalar odatda 60 balldan kam oladi»."},
+   {"t":"TPS (Transaction Processing System)","d":"Kundalik operatsiyalarni (to‘lov, buyurtma, chipta) qayd etuvchi tranzaksion tizim. Asosiy talab — ishonchlilik va tezlik."},
+   {"t":"MIS (Management Information System)","d":"O‘rta bo‘g‘in rahbarlari uchun davriy va standart hisobotlar tayyorlovchi boshqaruv axborot tizimi."},
+   {"t":"DSS (Decision Support System)","d":"Qaror qabul qilishni qo‘llab-quvvatlovchi tizim: modellar, «agar … bo‘lsa?» tahlili, optimallashtirish."},
+   {"t":"ERP","d":"Enterprise Resource Planning — korxonaning moliya, ombor, xarid, ishlab chiqarish va kadrlar jarayonlarini yagona bazada birlashtiruvchi tizim."},
+   {"t":"OLTP va OLAP","d":"OLTP — ko‘p sonli qisqa tranzaksiyalar (yozish). OLAP — katta hajmdagi ma’lumotlarni ko‘p o‘lchovli tahlil qilish (o‘qish)."},
+   {"t":"Ta’minot turi","d":"AT ning ishlashini ta’minlovchi qism: axborot, texnik, dasturiy, matematik, tashkiliy, huquqiy, lingvistik, ergonomik ta’minot."},
+   {"t":"Emerjentlik (emergence)","d":"Tizimning qismlarida alohida bo‘lmagan, faqat ular birlashganda paydo bo‘ladigan xossasi. Masalan, «onlayn navbat» na serverda, na odamda alohida mavjud emas."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AT tushunchasi" data-sub="2.1-mavzu">
+  <h2>Axborot tizimi tushunchasi va vazifalari</h2>
+  <p class="lead-p">«Tizim» so‘zi biz uchun shunchalik odatiy bo‘lib qolganki, uning mazmuni haqida o‘ylamaymiz. Loyihalovchi uchun esa tizim nazariyasining bir necha tushunchasi juda amaliy: ular tizim chegarasini, kirish va chiqishlarini va qismlar o‘zaro qanday bog‘lanishini aniq belgilashga yordam beradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Tizim</strong> — umumiy maqsadga erishish uchun o‘zaro bog‘langan va tashqi muhit bilan aloqada bo‘lgan elementlar majmui. <strong>Axborot tizimi</strong> — asosiy «xomashyosi» va mahsuloti axborot bo‘lgan tizim: u ma’lumotlarni qabul qiladi, saqlaydi, qayta ishlaydi va foydalanuvchilarga qaror qabul qilish yoki faoliyat yuritish uchun axborot yetkazadi.</p></div>
+
+  <h3>Tizimning to‘rt xossasi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Maqsadga yo‘nalganlik</h4><p style="margin:0">Har bir tizim muayyan maqsad uchun yaratiladi. Shifo klinikasi tizimining maqsadi — «bemor shifokorga navbatsiz va o‘z vaqtida kirsin». Maqsadga xizmat qilmaydigan funksiya — ortiqcha xarajat.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-pazl: Yaxlitlik va emerjentlik</h4><p style="margin:0">Tizim qismlari yig‘indisidan ko‘proq. Onlayn navbat imkoniyati na serverda, na ilovada, na registratorda alohida yo‘q — u faqat hammasi birga ishlaganda paydo bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kubik:  Tuzilma (struktura)</h4><p style="margin:0">Elementlar va ular orasidagi barqaror aloqalar. Tizimni quyi tizimlarga bo‘lish mumkin: «Registratura», «Shifokor kabineti», «Kassa», «Hisobotlar».</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Muhit bilan aloqa</h4><p style="margin:0">Tizim yopiq emas: u bemorlar, sug‘urta kompaniyasi, SMS-provayder, soliq tizimi bilan axborot almashadi. Tizim <b>chegarasi</b>ni aniqlash — tahlilning birinchi qadamlaridan biri.</p></div>
+  </div>
+
+  <h3>Ma’lumot, axborot, bilim, qaror</h3>
+  <p>Axborot tizimi «xom» ma’lumotni qiymatli narsaga aylantiradi. Bu zanjir ko‘pincha <b>DIKW piramidasi</b> (Data – Information – Knowledge – Wisdom) shaklida tasvirlanadi. Har bir pog‘onada hajm kamayadi, qiymat esa oshadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 260" role="img" aria-label="DIKW piramidasi">
+      <rect width="720" height="260" fill="#0B1B33"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <polygon points="230,240 490,240 445,185 275,185" fill="rgba(125,211,252,.10)" stroke="#7DD3FC"/>
+        <text x="360" y="218" fill="#EAF4FF" text-anchor="middle">MA’LUMOT: 85, 72, 91, «MB», 14.01</text>
+        <polygon points="275,180 445,180 405,130 315,130" fill="rgba(125,211,252,.18)" stroke="#7DD3FC"/>
+        <text x="360" y="160" fill="#EAF4FF" text-anchor="middle">AXBOROT: o‘rtacha 82,7</text>
+        <polygon points="315,125 405,125 380,80 340,80" fill="rgba(253,230,138,.18)" stroke="#FDE68A"/>
+        <text x="360" y="107" fill="#FDE68A" text-anchor="middle" font-size="12">BILIM</text>
+        <polygon points="340,75 380,75 360,25" fill="rgba(253,230,138,.35)" stroke="#FDE68A"/>
+        <text x="360" y="64" fill="#0B1B33" text-anchor="middle" font-size="10" font-weight="700">QAROR</text>
+        <path d="M520 235V40" stroke="#FDE68A" stroke-width="2" marker-end="url(#m02-ar)"/>
+        <text x="535" y="140" fill="#FDE68A" font-size="12">qiymat oshadi</text>
+        <path d="M200 40V235" stroke="#7DD3FC" stroke-width="2" marker-end="url(#m02-ar2)"/>
+        <text x="40" y="140" fill="#7DD3FC" font-size="12">hajm oshadi</text>
+      </g>
+      <defs>
+        <marker id="m02-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+        <marker id="m02-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7DD3FC"/></marker>
+      </defs>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> DIKW piramidasi: ma’lumotdan qarorga. Pastda hajm katta, yuqorida qiymat yuqori</figcaption>
+  </figure>
+
+  <p>Quyidagi simulyatorda Bozor marketpleysining bir haftalik buyurtmalari ustida bu zanjirni o‘zingiz bosib o‘ting.</p>
+  <div class="card" id="m02-dikw">
+    <style>
+      #m02-dikw .m02-steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+      #m02-dikw .m02-steps button{flex:1 1 120px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--text-2);border-radius:6px;padding:7px 8px;font:700 .8rem var(--f-mono);cursor:pointer}
+      #m02-dikw .m02-steps button.on{border-color:var(--accent-2);color:var(--accent-2);background:rgba(253,230,138,.08)}
+      #m02-dikw .m02-steps button.done{border-color:var(--accent);color:var(--accent)}
+      #m02-dikw .m02-view{border:1px dashed var(--line-2);border-radius:8px;padding:10px;min-height:150px;overflow-x:auto}
+      #m02-dikw table{border-collapse:collapse;font:500 .78rem var(--f-mono);width:100%}
+      #m02-dikw td,#m02-dikw th{border:1px solid var(--line);padding:3px 6px;text-align:left}
+      #m02-dikw th{color:var(--accent)}
+      #m02-dikw .m02-bar{display:flex;align-items:center;gap:8px;margin:4px 0;font:500 .8rem var(--f-mono)}
+      #m02-dikw .m02-bar .nm{width:110px}
+      #m02-dikw .m02-bar .f{height:16px;background:var(--accent);border-radius:3px}
+      #m02-dikw .m02-bar .f.we{background:var(--accent-2)}
+      #m02-dikw .m02-note{margin-top:8px;font-size:.9rem;color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Simulyator: ma’lumotdan qarorgacha</h4>
+    <div class="m02-steps"><button type="button" data-s="0">1. Ma’lumot</button><button type="button" data-s="1">2. Axborot</button><button type="button" data-s="2">3. Bilim</button><button type="button" data-s="3">4. Qaror</button></div>
+    <div class="m02-view"></div>
+    <div class="m02-note"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-dikw'); if(!w) return;
+    var K=['Elektronika','Kiyim','Oziq-ovqat','Kitoblar'], D=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+    var base={'Elektronika':[14,12,15,13,18,31,34],'Kiyim':[22,20,24,21,26,30,28],'Oziq-ovqat':[40,38,41,39,44,47,45],'Kitoblar':[6,7,5,6,7,8,9]};
+    var avg={'Elektronika':2150000,'Kiyim':310000,'Oziq-ovqat':95000,'Kitoblar':70000};
+    var rows=[], seed=7; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+    D.forEach(function(d,di){ K.forEach(function(k){ for(var i=0;i<Math.min(2,base[k][di]);i++){ rows.push([1000+rows.length, d, k, Math.round(avg[k]*(0.6+rnd()*0.8)/1000)*1000]); } }); });
+    function fmt(x){ return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+    var view=w.querySelector('.m02-view'), note=w.querySelector('.m02-note'), btns=w.querySelectorAll('.m02-steps button');
+    function show(s){
+      btns.forEach(function(b,i){ b.classList.toggle('on',i===s); b.classList.toggle('done',i<s); });
+      if(s===0){
+        var h='<table><tr><th>buyurtma_id</th><th>kun</th><th>kategoriya</th><th>summa</th></tr>';
+        rows.slice(0,12).forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+fmt(r[3])+'</td></tr>'; });
+        view.innerHTML=h+'<tr><td colspan="4">… yana bir necha yuz qator</td></tr></table>';
+        note.innerHTML='Bu — <b>ma’lumot</b>: OLTP bazasidagi alohida yozuvlar. Har biri to‘g‘ri, lekin rahbar uchun hali hech narsa demaydi.';
+      } else if(s===1){
+        var h2='', mx=0, tot={}; K.forEach(function(k){ var t=0; base[k].forEach(function(n){ t+=n*avg[k]; }); tot[k]=t; mx=Math.max(mx,t); });
+        K.forEach(function(k){ h2+='<div class="m02-bar"><span class="nm">'+k+'</span><span class="f" style="width:'+(tot[k]*300/mx)+'px"></span><span>'+fmt(tot[k]/1e6)+' mln so‘m</span></div>'; });
+        view.innerHTML='<b>Haftalik tushum kategoriyalar bo‘yicha</b>'+h2;
+        note.innerHTML='<b>Axborot</b>: ma’lumot guruhlandi (GROUP BY) va yig‘ildi (SUM). Endi kontekst bor: qaysi kategoriya qancha pul keltirdi.';
+      } else if(s===2){
+        var h3='<b>Elektronika: kunlar bo‘yicha buyurtmalar soni</b>';
+        base['Elektronika'].forEach(function(n,i){ h3+='<div class="m02-bar"><span class="nm">'+D[i]+'</span><span class="f'+(i>=5?' we':'')+'" style="width:'+(n*8)+'px"></span><span>'+n+'</span></div>'; });
+        view.innerHTML=h3;
+        note.innerHTML='<b>Bilim</b>: qonuniyat topildi — elektronika buyurtmalari dam olish kunlari ish kunlariga nisbatan <b>taxminan 2 baravar</b> ko‘p, boshqa kategoriyalarda o‘sish sezilarli emas. Bu xulosa bir necha hafta ma’lumotida takrorlansa, unga tayanish mumkin.';
+      } else {
+        view.innerHTML='<ul><li>Juma kuni kechqurun elektronika omboriga qo‘shimcha xodim chaqirish.</li><li>Shanba–yakshanba uchun yetkazib berish kuryerlari sonini oshirish.</li><li>Elektronika aksiyalarini ish kunlariga ko‘chirib, yuklamani tekislash.</li><li><b>Loyiha xulosasi:</b> AT haftalik cho‘qqi yuklamani ko‘tarishi kerak — bu nofunksional talab sifatida yozilishi lozim.</li></ul>';
+        note.innerHTML='<b>Qaror (donolik)</b>: bilim harakatga aylandi. Bu zanjirdagi 2-bosqichni MIS, 3-bosqichni DSS/BI, 4-bosqichni rahbar va EIS qo‘llab-quvvatlaydi.';
+      }
+    }
+    btns.forEach(function(b,i){ b.addEventListener('click',function(){ show(i); }); });
+    show(0);
+  })();
+  </script>
+
+  <h3>Axborot tizimining vazifalari</h3>
+  <p>Har qanday AT — kichik telegram-botdan davlat portaligacha — quyidagi vazifalarning barchasini yoki ko‘pchiligini bajaradi. Loyihalashda har biri uchun alohida savol beriladi: <b>qanday, qayerda, qanchalik tez va qanchalik xavfsiz?</b></p>
+  <div class="table-wrap"><div class="cap">2.1-jadval. AT vazifalari va loyiha savollari (Yo‘lChipta misolida)</div>
+  <table><thead><tr><th>Vazifa</th><th>Mazmuni</th><th>Loyihalashdagi savol</th></tr></thead><tbody>
+    <tr><td><b>Yig‘ish</b></td><td>Ma’lumotni manbadan olish</td><td>Yo‘lovchi ma’lumoti qo‘lda kiritiladimi yoki OneID/MyID orqali olinadimi?</td></tr>
+    <tr><td><b>Ro‘yxatga olish va tekshirish</b></td><td>Formatni va to‘g‘riligini nazorat qilish</td><td>Pasport seriyasi formati, bo‘sh maydonlar, takroriy chipta tekshiruvi</td></tr>
+    <tr><td><b>Saqlash</b></td><td>Uzoq muddatli saqlash va arxivlash</td><td>Chipta tarixi necha yil saqlanadi? Qaysi DBMS? Zaxira nusxa qachon?</td></tr>
+    <tr><td><b>Qayta ishlash</b></td><td>Hisoblash, saralash, birlashtirish</td><td>Narx hisoblash qoidalari, chegirmalar, o‘rindiqni band qilish algoritmi</td></tr>
+    <tr><td><b>Uzatish</b></td><td>Qismlar va tashqi tizimlar o‘rtasida almashinuv</td><td>To‘lov tizimi bilan qanday protokol? Haydovchi ilovasiga oflayn rejim kerakmi?</td></tr>
+    <tr><td><b>Taqdim etish</b></td><td>Foydalanuvchiga qulay shaklda ko‘rsatish</td><td>QR-chipta, sxemadagi o‘rindiqlar, kassir uchun hisobot</td></tr>
+    <tr><td><b>Himoyalash</b></td><td>Maxfiylik, yaxlitlik, mavjudlik</td><td>Kim yo‘lovchilar ro‘yxatini ko‘ra oladi? To‘lov ma’lumotlari qanday himoyalanadi?</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 720 200" role="img" aria-label="AT ning umumlashgan modeli">
+      <rect width="720" height="200" fill="#0B1B33"/>
+      <defs><marker id="m02-a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7DD3FC"/></marker></defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#EAF4FF">
+        <rect x="20" y="70" width="120" height="50" fill="none" stroke="#7DD3FC"/><text x="80" y="100" text-anchor="middle">KIRISH</text>
+        <rect x="230" y="55" width="260" height="80" fill="rgba(125,211,252,.08)" stroke="#7DD3FC" stroke-width="2"/><text x="360" y="88" text-anchor="middle">QAYTA ISHLASH</text><text x="360" y="110" text-anchor="middle" font-size="11" fill="#AFC6E2">qoidalar, algoritmlar</text>
+        <rect x="580" y="70" width="120" height="50" fill="none" stroke="#7DD3FC"/><text x="640" y="100" text-anchor="middle">CHIQISH</text>
+        <rect x="290" y="160" width="140" height="32" fill="none" stroke="#FDE68A"/><text x="360" y="181" text-anchor="middle" fill="#FDE68A">SAQLASH (MB)</text>
+        <path d="M140 95H226" stroke="#7DD3FC" stroke-width="2" marker-end="url(#m02-a3)"/>
+        <path d="M490 95H576" stroke="#7DD3FC" stroke-width="2" marker-end="url(#m02-a3)"/>
+        <path d="M345 135V156M375 156V139" stroke="#FDE68A" stroke-width="2"/>
+        <path d="M640 70V25H80V66" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#m02-a3)"/>
+        <text x="360" y="18" text-anchor="middle" fill="#FDE68A" font-size="12">teskari aloqa (feedback): natijaga qarab kirish va qoidalar tuzatiladi</text>
+      </g>
+    </svg>
+    <figcaption><b>2.2-rasm.</b> AT ning umumlashgan modeli: kirish → qayta ishlash ↔ saqlash → chiqish + teskari aloqa</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.1-mavzu"><script type="application/json">
+  [{"s":"«85» soni o‘zi axborot hisoblanadi.","a":false,"e":"Kontekstsiz u faqat ma’lumot. «Aliyev MB fanidan 85 ball oldi» — axborot."},
+   {"s":"Emerjentlik — tizimning qismlarida alohida bo‘lmagan, birlashganda paydo bo‘ladigan xossasi.","a":true,"e":"Masalan, onlayn navbat imkoniyati."},
+   {"s":"Tizim chegarasini aniqlash tahlilning muhim qadamlaridan biri.","a":true,"e":"Chegara nima tizim ichida, nima tashqi muhit ekanini belgilaydi — integratsiya hajmi ham shunga bog‘liq."},
+   {"s":"Himoyalash AT vazifalariga kirmaydi, u faqat administrator ishi.","a":false,"e":"Maxfiylik, yaxlitlik va mavjudlik tizim loyihasiga kiritilishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AT turlari" data-sub="2.2-mavzu">
+  <h2>Axborot tizimlarining asosiy turlari</h2>
+  <p class="lead-p">AT larni bir nechta mezon bo‘yicha tasniflash mumkin va bitta tizim bir vaqtda bir nechta sinfga kiradi. Masalan, Uzum’ning sotuvchilar paneli — funksiyasi bo‘yicha savdo tizimi, boshqaruv darajasi bo‘yicha MIS, arxitekturasi bo‘yicha bulutli veb-tizim. Har bir mezon loyihaning boshqa tomoniga ta’sir qiladi.</p>
+
+  <h3>1. Boshqaruv darajasi bo‘yicha</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Boshqaruv darajalari piramidasi">
+      <rect width="720" height="270" fill="#0B1B33"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <polygon points="60,250 400,250 355,190 105,190" fill="rgba(125,211,252,.10)" stroke="#7DD3FC"/>
+        <text x="230" y="226" fill="#EAF4FF" text-anchor="middle">TPS — operatsion daraja</text>
+        <polygon points="110,185 350,185 310,135 150,135" fill="rgba(125,211,252,.18)" stroke="#7DD3FC"/>
+        <text x="230" y="166" fill="#EAF4FF" text-anchor="middle">MIS — o‘rta bo‘g‘in</text>
+        <polygon points="155,130 305,130 270,85 190,85" fill="rgba(253,230,138,.15)" stroke="#FDE68A"/>
+        <text x="230" y="113" fill="#FDE68A" text-anchor="middle">DSS / BI</text>
+        <polygon points="195,80 265,80 230,30" fill="rgba(253,230,138,.32)" stroke="#FDE68A"/>
+        <text x="230" y="70" fill="#FDE68A" text-anchor="middle" font-size="11">EIS</text>
+        <g fill="#AFC6E2" font-size="12">
+          <text x="430" y="50">top: strategik qarorlar, KPI paneli</text>
+          <text x="430" y="110">tahlilchilar: modellar, «agar…bo‘lsa?»</text>
+          <text x="430" y="165">menejerlar: davriy hisobotlar</text>
+          <text x="430" y="225">xodimlar: kundalik operatsiyalar</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>2.3-rasm.</b> Boshqaruv darajalari bo‘yicha AT: pastda ma’lumot ko‘p va tuzilmali, yuqorida qisqa va yig‘ilgan</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Boshqaruv darajasi bo‘yicha AT va ularning loyiha talablari</div>
+  <table><thead><tr><th>Tur</th><th>Foydalanuvchi</th><th>Misol</th><th>Loyihadagi ustuvor talab</th></tr></thead><tbody>
+    <tr><td><b>TPS</b> (tranzaksion)</td><td>Kassir, registrator, operator</td><td>POS-kassa, chipta sotish, bank to‘lovi</td><td>Ishonchlilik, ACID tranzaksiyalar, tezkorlik, yuqori mavjudlik</td></tr>
+    <tr><td><b>MIS</b> (boshqaruv)</td><td>Bo‘lim boshlig‘i, dekan</td><td>Oylik davomat va sotuv hisobotlari</td><td>To‘g‘ri yig‘ma hisob, standart shakllar, jadval bo‘yicha generatsiya</td></tr>
+    <tr><td><b>DSS</b> (qaror qo‘llab-quvvatlash)</td><td>Tahlilchi, rejalashtiruvchi</td><td>Kredit skoringi, ombor joyini tanlash modeli</td><td>Modellar, ssenariy tahlili, ma’lumotlar sifati, interaktivlik</td></tr>
+    <tr><td><b>EIS / ESS</b> (rahbariyat)</td><td>Rektor, bosh direktor</td><td>KPI paneli (dashboard)</td><td>Soddalik, vizualizatsiya, «bir qarashda» tushunarli, mobil kirish</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m02-cls">
+    <style>
+      #m02-cls .m02-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border:1px dashed var(--line-2);border-radius:8px}
+      #m02-cls .m02-chip{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:6px;padding:6px 9px;font:500 .84rem var(--f-body);cursor:pointer;text-align:left}
+      #m02-cls .m02-chip.sel{outline:2px solid var(--accent-2)}
+      #m02-cls .m02-chip.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #m02-cls .m02-chip.no{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #m02-cls .m02-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+      #m02-cls .m02-bin{border:1.5px solid var(--accent);border-radius:8px;padding:8px;min-height:110px;cursor:pointer;background:rgba(var(--accent-rgb),.04)}
+      #m02-cls .m02-bin h5{margin:0 0 6px;font:700 .9rem var(--f-display);color:var(--accent)}
+      #m02-cls .m02-bin .m02-chip{display:block;width:100%;margin-bottom:4px;font-size:.78rem}
+      #m02-cls .m02-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Tasniflagich: tizimni o‘z darajasiga joylang</h4>
+    <p style="margin-top:0;font-size:.9rem">Kartani bosing (tanlanadi), keyin mos ustunni bosing. Xato joylagan bo‘lsangiz, kartani qayta bosib boshqa ustunga ko‘chiring. Barchasini joylagach — <b>Tekshirish</b>.</p>
+    <div class="m02-pool"></div>
+    <div class="m02-bins"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m02-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m02-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m02-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-cls'); if(!w) return;
+    var BIN=['TPS','MIS','DSS','EIS'];
+    var IT=[
+      ['Supermarket kassasidagi POS tizimi','TPS'],['Avtobus chiptasini sotish va o‘rindiqni band qilish','TPS'],['Bankomatdan naqd pul yechish','TPS'],
+      ['Dekanatga har oy yuboriladigan guruhlar davomati hisoboti','MIS'],['Do‘kon menejeri uchun haftalik sotuv va qoldiq hisoboti','MIS'],['Klinika bo‘limlari bo‘yicha oylik qabul statistikasi','MIS'],
+      ['Bank kredit skoringi: risk balli va «berish / bermaslik» tavsiyasi','DSS'],['Yangi ombor joyini tanlash uchun «agar … bo‘lsa?» modeli','DSS'],['Shifokorlar ish jadvalini optimallashtirish modeli','DSS'],
+      ['Rektor uchun universitetning asosiy KPI paneli','EIS'],['Bosh direktor planshetidagi kompaniya ko‘rsatkichlari paneli','EIS']
+    ];
+    var pool=w.querySelector('.m02-pool'), bins=w.querySelector('.m02-bins'), sel=null, chips=[];
+    function mk(){
+      pool.innerHTML=''; bins.innerHTML=''; sel=null; chips=[]; w.querySelector('.m02-res').textContent='';
+      BIN.forEach(function(b){ var d=document.createElement('div'); d.className='m02-bin'; d.setAttribute('data-b',b); d.innerHTML='<h5>'+b+'</h5>'; d.addEventListener('click',function(e){ if(e.target.classList.contains('m02-chip')) return; if(sel){ d.appendChild(sel); sel.classList.remove('sel','ok','no'); sel.setAttribute('data-in',b); sel=null; } }); bins.appendChild(d); });
+      var ord=IT.map(function(x,i){return i;}).sort(function(){return Math.random()-.5;});
+      ord.forEach(function(i){ var c=document.createElement('button'); c.type='button'; c.className='m02-chip'; c.textContent=IT[i][0]; c.setAttribute('data-k',IT[i][1]);
+        c.addEventListener('click',function(e){ e.stopPropagation(); if(sel) sel.classList.remove('sel'); sel=(sel===c?null:c); if(sel) c.classList.add('sel'); });
+        pool.appendChild(c); chips.push(c); });
+    }
+    w.querySelector('.m02-chk').addEventListener('click',function(){
+      var ok=0, left=0; chips.forEach(function(c){ var b=c.getAttribute('data-in'); if(!b){ left++; return; } var g=b===c.getAttribute('data-k'); if(g) ok++; c.classList.toggle('ok',g); c.classList.toggle('no',!g); });
+      var r=w.querySelector('.m02-res');
+      r.innerHTML=(left?'Joylanmagan kartalar: '+left+'. ':'')+'To‘g‘ri: <b>'+ok+' / '+chips.length+'</b>. '+(ok===chips.length?':ik-kubok: A’lo! Endi har bir tur uchun loyihadagi ustuvor talabni eslang: TPS — ishonchlilik, MIS — standart hisobot, DSS — model, EIS — soddalik.':'Maslahat: kundalik bitta operatsiya — TPS; davriy standart hisobot — MIS; model va tavsiya — DSS; strategik «bir qarashda» panel — EIS.');
+    });
+    w.querySelector('.m02-rs').addEventListener('click',mk);
+    mk();
+  })();
+  </script>
+
+  <h3>2. Ma’lumotlarni qayta ishlash xarakteri bo‘yicha: OLTP va OLAP</h3>
+  <p>Kirishdagi bank misoli aynan shu farq haqida edi. Magistr darajasida bu farqni arxitektura tilida bilish shart:</p>
+  <div class="table-wrap"><div class="cap">2.3-jadval. OLTP va OLAP tizimlarining loyiha farqlari</div>
+  <table><thead><tr><th>Xususiyat</th><th>OLTP (tranzaksion)</th><th>OLAP (tahliliy)</th></tr></thead><tbody>
+    <tr><td>Asosiy amal</td><td>INSERT, UPDATE — qisqa tranzaksiyalar</td><td>Murakkab SELECT, agregatsiya</td></tr>
+    <tr><td>Bitta so‘rovdagi yozuvlar</td><td>Bir nechta</td><td>Millionlab</td></tr>
+    <tr><td>Sxema</td><td>Normallashgan (3NF) — takrorlanishsiz</td><td>Denormallashgan: «yulduz» (star) yoki «qor parchasi» sxemasi</td></tr>
+    <tr><td>Ma’lumot</td><td>Joriy holat</td><td>Tarixiy, vaqt bo‘yicha yig‘ilgan</td></tr>
+    <tr><td>Asosiy metrika</td><td>Soniyadagi tranzaksiyalar (TPS), javob vaqti</td><td>So‘rov bajarilish vaqti, ma’lumot yangiligi</td></tr>
+    <tr><td>Misol</td><td>Chipta sotish, to‘lov, baho kiritish</td><td>Ma’lumotlar ombori (data warehouse), BI-panellar</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Loyiha qarori</span><p>OLTP bazasidan ma’lumotlar ma’lum davriylikda (masalan, har tunda) <b>ETL</b> (Extract – Transform – Load) jarayoni orqali tahliliy omborga ko‘chiriladi. Natijada tahlilchining og‘ir so‘rovi kassaga xalaqit bermaydi. Kichik tizimda esa buning o‘rniga OLTP bazaning faqat o‘qish uchun nusxasi (read replica) yetarli bo‘lishi mumkin.</p></div>
+
+  <h3>3. Funksional soha bo‘yicha</h3>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Funksional sinflar</div>
+  <table><thead><tr><th>Sinf</th><th>Nima qiladi</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td><b>ERP</b></td><td>Korxona resurslarini yagona bazada boshqarish</td><td>SAP S/4HANA, Odoo, 1C:ERP</td></tr>
+    <tr><td><b>CRM</b></td><td>Mijozlar bilan munosabatlar, savdo voronkasi</td><td>Bitrix24, amoCRM, Salesforce</td></tr>
+    <tr><td><b>SCM</b></td><td>Ta’minot zanjiri: xarid, ombor, logistika</td><td>Marketpleys ombor tizimlari</td></tr>
+    <tr><td><b>HRM</b></td><td>Kadrlar, ish haqi, ta’tillar</td><td>1C:ZUP, davlat kadrlar portallari</td></tr>
+    <tr><td><b>LMS</b></td><td>O‘quv kurslari, topshiriqlar, baholash</td><td>Moodle, Google Classroom</td></tr>
+    <tr><td><b>ECM / EDMS</b></td><td>Elektron hujjat aylanishi</td><td>Davlat idoralaridagi elektron hujjat almashinuvi tizimlari</td></tr>
+    <tr><td><b>GIS</b></td><td>Fazoviy (xarita) ma’lumotlar</td><td>Kadastr xaritalari, taksi va yetkazib berish xaritalari</td></tr>
+    <tr><td><b>Ta’lim boshqaruvi</b></td><td>Talaba kontingenti, o‘quv jarayoni</td><td>HEMIS (OTMlar uchun)</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Tizimni funksional sinfi bilan juftlang"><script type="application/json">
+  [["Moodle","LMS"],["amoCRM","CRM"],["SAP S/4HANA","ERP"],["Kadastr xaritasi","GIS"],["Ombor va yetkazib berish zanjiri tizimi","SCM"],["Ish haqi va ta’tillar hisobi","HRM"]]
+  </script></div>
+
+  <h3>4. Boshqa tasnif mezonlari</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Avtomatlashtirish darajasi">
+      <ul>
+        <li><b>Qo‘lda ishlaydigan</b> — qog‘oz jurnallar, kartotekalar (bugun ham ko‘p tizimlarning AS-IS holati).</li>
+        <li><b>Avtomatlashtirilgan</b> — inson va kompyuter birgalikda: kompyuter hisoblaydi va saqlaydi, inson qaror qabul qiladi. Ko‘pchilik AT shunday.</li>
+        <li><b>Avtomatik</b> — inson ishtirokisiz: avtomatik to‘lov yechish, sensorlardan ma’lumot yig‘ish, turniket.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Arxitektura">
+      <ul>
+        <li><b>Lokal (desktop)</b> — bitta kompyuterda: kichik do‘kon hisobi.</li>
+        <li><b>Fayl-server</b> — ma’lumot umumiy papkada, qayta ishlash har bir kompyuterda (eskirgan yondashuv).</li>
+        <li><b>Mijoz-server</b> — server ma’lumotni boshqaradi, mijoz dastur so‘rov yuboradi.</li>
+        <li><b>Ko‘p qatlamli veb</b> — brauzer → ilova serveri → MB serveri; HEMIS, my.gov.uz.</li>
+        <li><b>Bulutli va mikroxizmatli</b> — mustaqil xizmatlar, gorizontal masshtablash; yirik marketpleyslar.</li>
+        <li><b>Mobil</b> — mobil ilova + server API; Payme, Click, taksi ilovalari.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Masshtab">
+      <ul>
+        <li><b>Shaxsiy</b> — bitta foydalanuvchi: shaxsiy moliya ilovasi.</li>
+        <li><b>Guruh (bo‘lim)</b> — bir bo‘lim xodimlari: kafedra jadvali.</li>
+        <li><b>Korporativ</b> — butun tashkilot: universitet, bank.</li>
+        <li><b>Tarmoq / davlat miqyosidagi</b> — ko‘plab tashkilotlar: barcha OTMlar uchun HEMIS, davlat xizmatlari portali.</li>
+      </ul>
+      <p>Masshtab oshgan sari integratsiya, xavfsizlik, yuklama va boshqaruv talablari keskin kuchayadi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Tarkibiy qismlar" data-sub="2.3-mavzu">
+  <h2>Axborot tizimlarining tarkibiy qismlari</h2>
+  <p class="lead-p">AT tarkibini ikki xil «kesimda» ko‘rish mumkin: <b>funksional</b> (tizim nima qiladi — quyi tizimlar) va <b>ta’minlovchi</b> (tizimning ishlashini nima ta’minlaydi — ta’minot turlari). Birinchisi foydalanuvchi uchun ko‘rinadi, ikkinchisi — loyiha jamoasining asosiy ish maydoni.</p>
+
+  <h3>Funksional qism: quyi tizimlar</h3>
+  <p>Funksional quyi tizimlar odatda tashkilotning faoliyat yo‘nalishlariga mos keladi. UniTizim uchun: <b>Kontingent</b> (talabalar, guruhlar, buyruqlar), <b>O‘quv jarayoni</b> (o‘quv reja, dars jadvali), <b>Baholash</b> (baholar, davomat, qaydnomalar), <b>Moliya</b> (kontrakt, to‘lovlar, stipendiya), <b>Kadrlar</b> (o‘qituvchilar, yuklama), <b>Hisobotlar</b>.</p>
+
+  <h3>Ta’minlovchi qism: sakkiz ta’minot turi</h3>
+  <p>Bu tasnif MDH loyihalash an’anasidan kelgan (GOST 34 bilan bog‘liq) va texnik topshiriqlarda bo‘lim sarlavhalari sifatida hamon ishlatiladi. Xalqaro adabiyotda esa ko‘pincha beshta komponent aytiladi: apparat ta’minot, dasturiy ta’minot, ma’lumotlar, odamlar va jarayonlar (protseduralar). Ikki yondashuv bir-birini to‘ldiradi.</p>
+  <div class="table-wrap"><div class="cap">2.5-jadval. Ta’minot turlari (Shifo klinikasi misolida)</div>
+  <table><thead><tr><th>Ta’minot</th><th>Tarkibi</th><th>Shifo misoli</th></tr></thead><tbody>
+    <tr><td><b>Axborot</b></td><td>Ma’lumotlar bazasi, klassifikatorlar, ma’lumotnomalar, hujjat shakllari</td><td>Bemorlar bazasi, XKT-10 tashxis kodlari, xizmatlar narxnomasi</td></tr>
+    <tr><td><b>Texnik</b></td><td>Kompyuterlar, serverlar, tarmoq, printerlar, skanerlar</td><td>Registratura kompyuterlari, server, navbat tablosi</td></tr>
+    <tr><td><b>Dasturiy</b></td><td>Tizimli va amaliy dasturlar, DBMS, ilovalar</td><td>OT, PostgreSQL, veb-ilova, mobil ilova</td></tr>
+    <tr><td><b>Matematik</b></td><td>Modellar, algoritmlar, hisoblash usullari</td><td>Navbat taqsimlash algoritmi, yuklama prognozi</td></tr>
+    <tr><td><b>Tashkiliy</b></td><td>Tuzilma, lavozim yo‘riqnomalari, reglamentlar</td><td>Kim navbatni bekor qiladi, kim hisobotni tasdiqlaydi</td></tr>
+    <tr><td><b>Huquqiy</b></td><td>Qonunlar, buyruqlar, shartnomalar, litsenziyalar</td><td>Shaxsga doir ma’lumotlar to‘g‘risidagi qonun, bemor roziligi</td></tr>
+    <tr><td><b>Lingvistik</b></td><td>Atamalar lug‘ati, tillar, kodlash tizimlari</td><td>Yagona atamalar: «bemor», «qabul», «tashxis»; o‘zbek/rus interfeysi</td></tr>
+    <tr><td><b>Ergonomik</b></td><td>Inson va texnika o‘zaro ta’sirining qulayligi</td><td>Registrator ekrani tartibi, shrift, ish o‘rni</td></tr>
+  </tbody></table></div>
+
+  <p>Endi bilimni sinab ko‘ramiz. Real loyihalarda tizim «ishlamay qoldi» degan shikoyat kelganda, birinchi vazifa — muammo qaysi ta’minot turida ekanini aniqlash. Har bir hodisa uchun sababchi ta’minotni tanlang.</p>
+  <div class="card" id="m02-diag">
+    <style>
+      #m02-diag .m02-inc{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:var(--surface)}
+      #m02-diag .m02-inc p{margin:0 0 6px;font-size:.92rem}
+      #m02-diag select{background:var(--bg-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px;font:500 .85rem var(--f-body);max-width:100%}
+      #m02-diag .m02-inc.ok{border-left-color:var(--ok)} #m02-diag .m02-inc.no{border-left-color:var(--bad)}
+      #m02-diag .m02-inc small{display:block;margin-top:5px;color:var(--text-2)}
+      #m02-diag .m02-sc{font:700 1rem var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Tashxis: qaysi ta’minot «kasal»?</h4>
+    <div class="m02-list"></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary m02-chk" type="button">:ik-tekshir: Tekshirish</button><span class="m02-sc"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-diag'); if(!w) return;
+    var T=['Axborot','Texnik','Dasturiy','Matematik','Tashkiliy','Huquqiy','Lingvistik','Ergonomik'];
+    var C=[
+      ['Registraturadagi kompyuterlar eskirgan: sahifa 20 soniyada ochiladi, printer qabul talonini chiqarmaydi.','Texnik','Muammo apparatda — kompyuter va printer.'],
+      ['Bir bo‘limda «bemor», boshqasida «mijoz», uchinchisida «pasiyent» deyiladi — hisobotlarni birlashtirib bo‘lmaydi.','Lingvistik','Yagona atamalar lug‘ati (glossariy) yo‘q.'],
+      ['Navbat taqsimlash algoritmi shifokorlarning haqiqiy qabul davomiyligini hisobga olmaydi, shuning uchun navbat doim cho‘ziladi.','Matematik','Model va algoritm noto‘g‘ri.'],
+      ['Kim navbatni bekor qilishi va kim kunlik hisobotni tasdiqlashi hech qayerda yozilmagan.','Tashkiliy','Reglament va lavozim yo‘riqnomalari yo‘q.'],
+      ['Bemorning tibbiy ma’lumotlarini sug‘urta kompaniyasiga berish tartibi va bemor roziligi rasmiylashtirilmagan.','Huquqiy','Qonuniy asos va rozilik hujjatlari yo‘q.'],
+      ['Tashxislar uchun XKT-10 ma’lumotnomasi bazada yo‘q — har bir shifokor tashxisni erkin matn bilan yozadi.','Axborot','Klassifikator va ma’lumotnoma — axborot ta’minotining qismi.'],
+      ['Mobil ilova yangilangandan keyin eski Android versiyalarida ishga tushmay qoldi.','Dasturiy','Ilovaning o‘zi (dasturiy ta’minot) xato.'],
+      ['Registrator ekranida tugmalar juda kichik va bir-biriga yaqin; kun oxirida noto‘g‘ri shifokorni tanlash holatlari ko‘payadi.','Ergonomik','Inson va tizim o‘zaro ta’sirining qulayligi buzilgan.']
+    ];
+    var list=w.querySelector('.m02-list');
+    C.forEach(function(c,i){ var d=document.createElement('div'); d.className='m02-inc';
+      var o='<option value="">— ta’minotni tanlang —</option>'; T.forEach(function(t){ o+='<option>'+t+'</option>'; });
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+c[0]+'</p><select>'+o+'</select>'; list.appendChild(d); });
+    w.querySelector('.m02-chk').addEventListener('click',function(){
+      var ok=0; list.querySelectorAll('.m02-inc').forEach(function(d,i){ var v=d.querySelector('select').value, g=v===C[i][1]; if(g) ok++;
+        d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.textContent=(g?'To‘g‘ri. ':'To‘g‘ri javob: '+C[i][1]+'. ')+C[i][2]; d.appendChild(m); });
+      w.querySelector('.m02-sc').textContent=ok+' / '+C.length;
+    });
+  })();
+  </script>
+
+  <h3>Komponentlar o‘zaro bog‘liq</h3>
+  <p>Bitta ta’minotdagi o‘zgarish boshqalarini ham o‘zgartiradi. Masalan, Shifo klinikasi onlayn navbatni joriy etsa: <b>dasturiy</b> (yangi modul), <b>texnik</b> (navbat tablosi), <b>tashkiliy</b> (registratorning yangi vazifalari), <b>huquqiy</b> (onlayn rozilik shakli), <b>axborot</b> (jadval va slotlar ma’lumotnomasi) va <b>ergonomik</b> (keksa bemorlar uchun yirik shrift) ta’minot birdaniga o‘zgaradi. Loyiha rejasida faqat dasturni hisobga olish — eng ko‘p uchraydigan xato.</p>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>«Inson omili» ham tizim qismi. Eng yaxshi dasturiy ta’minot ham xodimlar o‘qitilmasa yoki eski qog‘oz jarayon parallel davom etsa, natija bermaydi. Shuning uchun joriy etish rejasida (15-ma’ruza) o‘qitish va reglamentlarni yangilash albatta bo‘ladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Ma’lumot va axborotni farqlamaslik</td><td>Tizim ma’lumot yig‘adi, lekin foydali hisobot bermaydi</td><td>Har bir yig‘iladigan ma’lumot qaysi qaror uchun kerakligini aniqlash</td></tr>
+    <tr><td>Tahliliy so‘rovlarni tranzaksion bazada ishlatish</td><td>Cho‘qqi vaqtida kassa va formalar sekinlashadi</td><td>OLAP uchun alohida ombor yoki o‘qish nusxasi (replica)</td></tr>
+    <tr><td>Tizimni bitta sinfga «tiqish»</td><td>Muhim talablar unutiladi</td><td>Bir nechta mezon bo‘yicha tasniflash</td></tr>
+    <tr><td>Faqat dasturiy ta’minotni loyihalash</td><td>Reglament, huquqiy asos, o‘qitish yo‘q — tizim ishlatilmaydi</td><td>Barcha ta’minot turlarini rejaga kiritish</td></tr>
+    <tr><td>Yagona atamalar lug‘atini tuzmaslik</td><td>Turli bo‘limlar ma’lumotlari mos kelmaydi</td><td>Loyiha boshida glossariy tuzish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ma’lumot → axborot → bilim → qaror: AT qiymatni oshiradi.</li>
+    <li>Vazifalar: yig‘ish, tekshirish, saqlash, qayta ishlash, uzatish, taqdim etish, himoyalash.</li>
+    <li>Darajalar: TPS (operatsiya), MIS (hisobot), DSS (model), EIS (strategiya).</li>
+    <li>OLTP — ko‘p qisqa yozuv, 3NF; OLAP — katta tahliliy o‘qish, yulduz sxema.</li>
+    <li>8 ta ta’minot: axborot, texnik, dasturiy, matematik, tashkiliy, huquqiy, lingvistik, ergonomik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-pul:</span><b>Payme / Click</b>To‘lov — klassik TPS: har bir tranzaksiya ishonchli va tez bo‘lishi kerak.</div>
+    <div><span class="e">:ik-grafik:</span><b>Rektor paneli</b>EIS: millionlab yozuvdan bir necha raqam — kontingent, o‘zlashtirish, moliya.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank skoringi</b>DSS: model arizachining qaytarish ehtimolini baholaydi, qarorni xodim qabul qiladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"MIS asosan davriy standart hisobotlar tayyorlaydi.","a":true,"e":"O‘rta bo‘g‘in rahbarlari uchun."},
+   {"s":"OLAP tizimlarida sxema odatda 3NF gacha qat’iy normallashtiriladi.","a":false,"e":"OLAP odatda denormallashgan «yulduz» sxemadan foydalanadi — so‘rovlar tezroq bo‘ladi."},
+   {"s":"XKT-10 kodlari ma’lumotnomasi axborot ta’minotiga kiradi.","a":true,"e":"Klassifikator va ma’lumotnomalar — axborot ta’minoti."},
+   {"s":"Lavozim yo‘riqnomalari huquqiy ta’minotga kiradi.","a":false,"e":"Lavozim yo‘riqnomalari va reglamentlar — tashkiliy ta’minot. Huquqiy — qonunlar, shartnomalar."},
+   {"s":"Bitta tizim bir vaqtda ham ERP, ham korporativ, ham veb-tizim bo‘lishi mumkin.","a":true,"e":"Tasniflash mezonlari turlicha, ular bir-birini istisno qilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Quyidagilardan qaysi biri axborot (ma’lumot emas)?","o":["«Guruh o‘rtacha bali 82,7 ga teng»","«82»","«2026-01-14»","«Aliyev»"],"a":0,"e":"Kontekst berilgan va qayta ishlangan natija — axborot."},
+   {"q":"Kundalik operatsiyalarni qayd etuvchi tizim qaysi?","o":["TPS","EIS","DSS","OLAP"],"a":0,"e":"Transaction Processing System."},
+   {"q":"Kredit skoringi qaysi turdagi tizimga yaqin?","o":["DSS","TPS","Fayl-server","LMS"],"a":0,"e":"Model asosida qaror qabul qilishni qo‘llab-quvvatlaydi."},
+   {"q":"OLTP tizimining asosiy metrikasi qaysi?","o":["Soniyadagi tranzaksiyalar soni va javob vaqti","Hisobotdagi grafiklar soni","Ma’lumotlar omboridagi o‘lchovlar soni","Foydalanuvchi interfeysining rangi"],"a":0,"e":"OLTP — ko‘p sonli qisqa tranzaksiyalar."},
+   {"q":"OLAP uchun qaysi sxema xos?","o":["Yulduz (star) sxemasi","Qat’iy 3NF","Fayl-server","Ierarxik katalog"],"a":0,"e":"Faktlar jadvali va o‘lchov jadvallari — tahliliy so‘rovlar uchun qulay."},
+   {"q":"Moodle qaysi funksional sinfga kiradi?","o":["LMS","CRM","GIS","SCM"],"a":0,"e":"Learning Management System."},
+   {"q":"Navbat taqsimlash algoritmi qaysi ta’minot turiga kiradi?","o":["Matematik","Tashkiliy","Huquqiy","Lingvistik"],"a":0,"e":"Modellar va algoritmlar — matematik ta’minot."},
+   {"q":"Shaxsga doir ma’lumotlar to‘g‘risidagi qonun va bemor roziligi shakli qaysi ta’minotga kiradi?","o":["Huquqiy","Texnik","Ergonomik","Dasturiy"],"a":0,"e":"Qonunlar, shartnomalar, roziliklar — huquqiy ta’minot."},
+   {"q":"Emerjentlik nima?","o":["Qismlarda alohida bo‘lmagan, birlashganda paydo bo‘ladigan xossa","Tizimning favqulodda to‘xtashi","Zaxira nusxa olish","Ma’lumotlarni shifrlash"],"a":0,"e":"Tizim — qismlar yig‘indisidan ko‘proq."},
+   {"q":"OLTP bazasidan tahliliy omborga ma’lumot ko‘chirish jarayoni qanday ataladi?","o":["ETL","CRUD","DNS","MVC"],"a":0,"e":"Extract – Transform – Load."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tizim va axborot tizimi tushunchalarini ta’riflang.</summary><p>Tizim — umumiy maqsad uchun o‘zaro bog‘langan va muhit bilan aloqadagi elementlar majmui. AT — xomashyosi va mahsuloti axborot bo‘lgan, ma’lumotlarni yig‘ib, saqlab, qayta ishlab, foydalanuvchiga yetkazuvchi tizim.</p></details>
+    <details class="qa"><summary>Ma’lumot, axborot va bilimning farqini misol bilan tushuntiring.</summary><p>«85» — ma’lumot; «Aliyev MB fanidan 85 ball oldi» — axborot; «davomati past talabalar odatda past ball oladi» — bilim.</p></details>
+    <details class="qa"><summary>Tizimning qanday xossalarini bilasiz?</summary><p>Maqsadga yo‘nalganlik, yaxlitlik va emerjentlik, tuzilma, muhit bilan aloqa (chegara, kirish va chiqishlar).</p></details>
+    <details class="qa"><summary>AT ning asosiy vazifalarini sanab bering.</summary><p>Yig‘ish, ro‘yxatga olish va tekshirish, saqlash, qayta ishlash, uzatish, taqdim etish, himoyalash.</p></details>
+    <details class="qa"><summary>TPS, MIS, DSS va EIS ning farqi nimada?</summary><p>TPS — kundalik tranzaksiyalar; MIS — davriy hisobotlar; DSS — modellar asosida qaror qabul qilishni qo‘llab-quvvatlash; EIS — rahbariyat uchun strategik ko‘rsatkichlar.</p></details>
+    <details class="qa"><summary>OLTP va OLAP tizimlari loyihasi nimasi bilan farq qiladi?</summary><p>OLTP — qisqa yozuv tranzaksiyalari, normallashgan sxema, javob vaqti; OLAP — katta tahliliy o‘qishlar, denormallashgan yulduz sxema, tarixiy ma’lumot, ETL.</p></details>
+    <details class="qa"><summary>Funksional soha bo‘yicha AT sinflarini misollar bilan ayting.</summary><p>ERP (SAP, 1C:ERP), CRM (amoCRM, Bitrix24), SCM, HRM, LMS (Moodle), ECM, GIS.</p></details>
+    <details class="qa"><summary>Arxitektura bo‘yicha AT qanday turlarga bo‘linadi?</summary><p>Lokal, fayl-server, mijoz-server, ko‘p qatlamli veb, bulutli/mikroxizmatli, mobil.</p></details>
+    <details class="qa"><summary>Ta’minot turlarini sanab, har biriga misol keltiring.</summary><p>Axborot (MB, klassifikatorlar), texnik (serverlar), dasturiy (DBMS, ilova), matematik (algoritmlar), tashkiliy (reglamentlar), huquqiy (qonunlar), lingvistik (atamalar lug‘ati), ergonomik (ish o‘rni va ekran qulayligi).</p></details>
+    <details class="qa"><summary>Nima uchun yangi modul joriy etilganda bir nechta ta’minot turi o‘zgaradi?</summary><p>Ta’minot turlari o‘zaro bog‘liq: yangi dastur yangi texnika, reglament, huquqiy hujjat, ma’lumotnoma va o‘qitishni talab qiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlari tushunchasi, turlari va qo‘llanish sohalarini o‘rganish»</b> (10 soat). Bu darsda mavzuning ikkinchi qismi — turlar va qo‘llanish sohalari — bo‘yicha tahliliy ish bajarasiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi sohada amalda ishlayotgan kamida <b>3 ta</b> axborot tizimini toping (rasmiy sayt, yangiliklar, ilova do‘koni).</li>
+    <li>Har birini 5 ta mezon bo‘yicha tasniflang: boshqaruv darajasi, funksional sinf, avtomatlashtirish darajasi, arxitektura, masshtab. Natijani jadvalda bering.</li>
+    <li>Bittasi uchun sakkiz ta’minot turi jadvalini to‘ldiring va eng zaif ta’minotni asoslab ko‘rsating.</li>
+    <li>Shu tizim OLTP, OLAP yoki ikkalasini ham talab qiladimi — 5–7 gap bilan asoslang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: soha"><script type="application/json">
+  ["Bank va mikromoliya xizmatlari","Soliq va bojxona xizmatlari","Logistika va yuk tashish","Qishloq xo‘jaligi va fermer xo‘jaliklari","Energetika (elektr va gaz ta’minoti)","Turizm va mehmonxona biznesi","Sog‘liqni saqlash (poliklinika va shifoxonalar)","Oliy ta’lim","Shahar jamoat transporti","Chakana savdo va marketpleyslar","Sanoat korxonasi (ishlab chiqarish)","Davlat xizmatlari va hokimiyatlar"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>3 ta real tizim topilgan, manbalar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>5 mezon bo‘yicha tasnif to‘g‘ri va asoslangan</td><td>1,5</td></tr>
+    <tr><td>Ta’minot turlari jadvali to‘liq, zaif ta’minot asoslangan</td><td>1,5</td></tr>
+    <tr><td>OLTP/OLAP xulosasi mantiqiy</td><td>0,5</td></tr>
+    <tr><td>Rasmiylashtirish va savodxonlik</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tizim xossalari</b>Maqsad, yaxlitlik va emerjentlik, tuzilma, muhit bilan aloqa.</div>
+    <div><b>DIKW</b>Ma’lumot → axborot → bilim → qaror; AT har pog‘onada qiymat qo‘shadi.</div>
+    <div><b>7 vazifa</b>Yig‘ish, tekshirish, saqlash, qayta ishlash, uzatish, taqdim etish, himoyalash.</div>
+    <div><b>Darajalar</b>TPS, MIS, DSS, EIS — har birining o‘z ustuvor talabi bor.</div>
+    <div><b>OLTP va OLAP</b>Yozish va tahlil ajratiladi: 3NF va yulduz sxema, ETL.</div>
+    <div><b>Ko‘p mezonli tasnif</b>Funksiya, avtomatlashtirish, arxitektura, masshtab — bir tizim bir nechta sinfda.</div>
+    <div><b>8 ta’minot</b>Axborot, texnik, dasturiy, matematik, tashkiliy, huquqiy, lingvistik, ergonomik.</div>
+    <div><b>Bog‘liqlik</b>Bitta ta’minotdagi o‘zgarish boshqalarini ham o‘zgartiradi — rejaga hammasini kiriting.</div>
+  </div>
+</section>

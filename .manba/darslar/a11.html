@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "Use Case (9-amaliy) «kim nima qiladi»ni, Activity (10-amaliy) «qaysi tartibda»ni ko‘rsatdi. Bugun eng nozik savolga javob beramiz: <b>qaysi ob’ekt kimga qaysi xabarni qachon yuboradi?</b> Uzum Market’da «Buyurtma berish» tugmasi bosilganda tizim ichida bo‘ladigan suhbatni — savatcha, kontroller, ombor, Payme/Click shlyuzi va bildirishnoma xizmati o‘rtasidagi xabarlarni — sequence diagrammasida chizasiz, tekshirasiz va undan bo‘lajak klasslarning metodlarini chiqarib olasiz.",
+  "goals": [
+    "use case ssenariysi va activity diagrammasidan sequence diagrammasining ishtirokchilari (lifeline) va xabarlarini ajrata olasiz",
+    "sinxron, asinxron, javob (return) va yaratish (create) xabarlarini to‘g‘ri belgi bilan chiza olasiz",
+    "alt, opt, loop va par fragmentlarini qachon ishlatishni farqlab, shartlarni (guard) to‘g‘ri yoza olasiz",
+    "boundary–control–entity (BCE) andozasi bo‘yicha xabarlar oqimini qatlamlarga taqsimlay olasiz",
+    "diagrammaning izchilligini (har bir sinxron chaqiruvga javob, qatlam sakrashlari yo‘qligi) tekshira olasiz",
+    "sequence diagrammasidagi xabarlardan class diagrammasi uchun metodlar ro‘yxatini hosil qila olasiz"
+  ],
+  "z": "Kim kimga, qachon, nima deydi",
+  "pyto": "Sequence diagrammani chizishdan oldin bitta savolga javob bering: <b>bu diagramma qaysi use case’ning qaysi ssenariysi?</b> Bitta diagramma — bitta ssenariy. «Hamma narsani bitta diagrammaga» joylashtirishga urinish — magistrlar ham tez-tez tushadigan tuzoq."
+}
+-->
+<div class="hook"><b class="q">«Buyurtma berish» tugmasini bosganingizdan keyingi 2 soniyada nima bo‘ladi?</b><p>Siz uchun bu — bitta bosish va «Buyurtma qabul qilindi» degan yozuv. Tizim ichida esa butun bir suhbat kechadi: savatcha ekrani kontrollerdan buyurtma yaratishni so‘raydi, kontroller ombordan tovarni band qilishni so‘raydi, keyin Payme yoki Click shlyuzidan pulni yechishni so‘raydi, javobni kutadi, muvaffaqiyatli bo‘lsa bildirishnoma xizmatiga «SMS yubor» deb aytadi va hech kimni kutmasdan sizga raqamni qaytaradi. Agar to‘lov rad etilsa — ombordagi zaxira bekor qilinishi kerak, aks holda tovar «osilib» qoladi. Bunday xatolar kodda emas, <b>xabarlar ketma-ketligini noto‘g‘ri o‘ylashda</b> tug‘iladi. Sequence diagrammasi aynan shu suhbatni qog‘ozda «o‘ynab ko‘rish» vositasi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bu amaliyotda ishlatiladigan 8 ta atama. Kartani bosishdan oldin ta’rifni o‘zingiz aytib ko‘ring.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Sequence diagrammasi (ketma-ketlik diagrammasi)","d":"UML’ning o‘zaro ta’sir (interaction) diagrammasi: ishtirokchilar o‘rtasidagi xabarlarni <b>vaqt bo‘yicha yuqoridan pastga</b> tartiblab ko‘rsatadi."},
+   {"t":"Hayot chizig‘i (lifeline)","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
+   {"t":"Faollik bloki (activation, execution specification)","d":"Hayot chizig‘idagi ingichka to‘rtburchak: ob’ekt shu vaqt oralig‘ida ish bajaryapti yoki chaqirgan metodining javobini kutyapti."},
+   {"t":"Sinxron xabar (synchronous)","d":"To‘ldirilgan uchli uzluksiz strelka. Yuboruvchi javob kelguncha <b>kutadi</b>: <code>tolovSorash(summa)</code>."},
+   {"t":"Asinxron xabar (asynchronous)","d":"Ochiq uchli uzluksiz strelka. Yuboruvchi kutmaydi, ishini davom ettiradi: <code>smsYubor(tel)</code> navbatga tashlanadi."},
+   {"t":"Javob xabari (return / reply)","d":"Uzuq chiziqli ochiq strelka: sinxron chaqiruv natijasi qaytadi. Ko‘pincha faqat qiymat yoziladi: <code>tasdiq_id</code>."},
+   {"t":"Birlashgan fragment (combined fragment)","d":"Xabarlar guruhini o‘rab turuvchi ramka: <b>alt</b> (if–else), <b>opt</b> (faqat if), <b>loop</b> (takror), <b>par</b> (parallel). Shart — kvadrat qavsda: <code>[to‘lov ok]</code>."},
+   {"t":"BCE andozasi (Boundary–Control–Entity)","d":"Ob’ektlarni uch rolga ajratish: <b>Boundary</b> — interfeys yoki tashqi tizim chegarasi, <b>Control</b> — ssenariyni boshqaruvchi mantiq, <b>Entity</b> — saqlanadigan ma’lumot ob’ekti."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Sequence diagrammasi</strong> — bitta ssenariy doirasida ishtirokchilar o‘rtasida almashinadigan xabarlarni ularning vaqt bo‘yicha tartibi bilan tasvirlaydigan UML o‘zaro ta’sir diagrammasi. Gorizontal o‘q — <b>kim</b> (ishtirokchilar), vertikal o‘q — <b>qachon</b> (vaqt yuqoridan pastga oqadi). Diagramma tizimning dinamik xulq-atvorini ko‘rsatadi va 7-ma’ruzada ko‘rgan to‘rt qadamlik yo‘lning ikkinchi qadami: Use Case → <b>Sequence</b> → Class → State.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 340" role="img" aria-label="Klinika navbatiga yozilish sequence diagrammasi">
+      <defs>
+        <pattern id="a11-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="a11-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+        <marker id="a11-fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#AFC6E2" stroke-width="1.5"/></marker>
+      </defs>
+      <rect width="720" height="340" fill="#0B1B33"/><rect width="720" height="340" fill="url(#a11-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <circle cx="90" cy="18" r="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <path d="M90 24V38M80 30H100M90 38L82 48M90 38L98 48" stroke="#7DD3FC" stroke-width="1.5" fill="none"/>
+        <text x="90" y="62" fill="#7DD3FC" text-anchor="middle">Bemor</text>
+        <rect x="195" y="30" width="130" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="260" y="52" fill="#7DD3FC" text-anchor="middle">:YozilishUI</text>
+        <rect x="375" y="30" width="150" height="34" rx="3" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="450" y="52" fill="#FDE68A" text-anchor="middle">:NavbatController</text>
+        <rect x="570" y="30" width="120" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="630" y="52" fill="#7DD3FC" text-anchor="middle">:Jadval</text>
+        <path d="M90 68V325M260 64V325M450 64V325M630 64V325" stroke="#AFC6E2" stroke-opacity=".55" stroke-dasharray="5 5"/>
+        <rect x="253" y="78" width="14" height="230" fill="#13284A" stroke="#7DD3FC"/>
+        <rect x="443" y="108" width="14" height="182" fill="#13284A" stroke="#FDE68A"/>
+        <rect x="623" y="138" width="14" height="36" fill="#13284A" stroke="#7DD3FC"/>
+        <rect x="623" y="220" width="14" height="30" fill="#13284A" stroke="#7DD3FC"/>
+        <path d="M92 84H250" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
+        <text x="170" y="78" fill="#EAF4FF" text-anchor="middle" font-size="11">1: yozil(shifokor, sana)</text>
+        <path d="M268 114H440" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
+        <text x="355" y="108" fill="#EAF4FF" text-anchor="middle" font-size="11">2: bandQil(slot)</text>
+        <path d="M458 144H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
+        <text x="540" y="138" fill="#EAF4FF" text-anchor="middle" font-size="11">3: bandmi(slot)</text>
+        <path d="M622 170H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
+        <text x="540" y="164" fill="#AFC6E2" text-anchor="middle" font-size="11">false</text>
+        <rect x="235" y="188" width="465" height="125" fill="none" stroke="#34D399" stroke-width="1.4"/>
+        <path d="M235 188H275V200L267 207H235" fill="#0B1B33" stroke="#34D399" stroke-width="1.4"/>
+        <text x="252" y="202" fill="#34D399" font-weight="600" font-size="11">alt</text>
+        <text x="290" y="203" fill="#34D399" font-size="11">[slot bo‘sh]</text>
+        <path d="M458 226H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
+        <text x="540" y="220" fill="#EAF4FF" text-anchor="middle" font-size="11">4: saqla(qabul)</text>
+        <path d="M622 248H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
+        <text x="540" y="243" fill="#AFC6E2" text-anchor="middle" font-size="11">qabul_id</text>
+        <path d="M235 262H700" stroke="#34D399" stroke-dasharray="7 5"/>
+        <text x="290" y="277" fill="#34D399" font-size="11">[else]</text>
+        <path d="M442 290H270" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
+        <text x="355" y="285" fill="#AFC6E2" text-anchor="middle" font-size="11">«vaqt band»</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Klinikaga yozilish: aktyor, uchta hayot chizig‘i, faollik bloklari, sinxron va javob xabarlari hamda <code>alt</code> fragmenti</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">11.1-jadval. Sequence diagrammasi belgilari</div>
+  <table><thead><tr><th>Element</th><th>Belgisi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td><b>Hayot chizig‘i</b></td><td>to‘rtburchak (yoki aktyor odamchasi) + pastga uzuq chiziq</td><td>har bir ishtirokchi uchun bittadan; nom <code>nom:Klass</code> yoki <code>:Klass</code></td></tr>
+    <tr><td><b>Faollik bloki</b></td><td>chiziq ustidagi ingichka to‘rtburchak</td><td>ob’ekt metod bajarayotgan yoki javob kutayotgan oraliq</td></tr>
+    <tr><td><b>Sinxron xabar</b></td><td>uzluksiz chiziq, <b>to‘ldirilgan</b> uch</td><td>natija kerak va kutiladi: <code>zaxiralash()</code>, <code>tolovSorash()</code></td></tr>
+    <tr><td><b>Asinxron xabar</b></td><td>uzluksiz chiziq, <b>ochiq</b> uch</td><td>«yubor va unut»: SMS, push, navbatga hodisa (event)</td></tr>
+    <tr><td><b>Javob</b></td><td>uzuq chiziq, ochiq uch</td><td>sinxron chaqiruv natijasi; aniqlik qo‘shmasa tushirib qoldirish mumkin</td></tr>
+    <tr><td><b>Yaratish (create)</b></td><td>uzuq chiziq «create» bilan yangi lifeline boshiga</td><td>ssenariy davomida ob’ekt tug‘iladi: <code>b1:Buyurtma</code></td></tr>
+    <tr><td><b>Yo‘q qilish</b></td><td>hayot chizig‘i oxiridagi katta <b>X</b></td><td>ob’ekt ssenariy ichida yo‘qoladi (vaqtinchalik savat, sessiya)</td></tr>
+    <tr><td><b>Fragmentlar</b></td><td>ramka, chap burchakda operator</td><td><code>alt</code> — tanlov, <code>opt</code> — ixtiyoriy, <code>loop</code> — takror, <code>par</code> — parallel, <code>ref</code> — boshqa diagrammaga havola</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">BCE andozasi</span><p>Sequence diagrammasini tartibli saqlashning eng oson yo‘li — ishtirokchilarni chapdan o‘ngga uch rol bo‘yicha joylash: aktyor → <b>Boundary</b> (ekran, API, tashqi shlyuz adapteri) → <b>Control</b> (ssenariyni boshqaruvchi kontroller yoki servis) → <b>Entity</b> (Buyurtma, Qabul, Baho kabi ma’lumot ob’ektlari yoki ularning repozitoriysi). Qoida: <b>aktyor faqat boundary bilan gaplashadi</b>, boundary entity’ga to‘g‘ridan-to‘g‘ri bormaydi — hammasi control orqali. Bu keyinchalik 11-ma’ruzadagi qatlamli arxitekturaga to‘g‘ridan-to‘g‘ri aylanadi.</p></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Sequence diagrammasida vaqt chapdan o‘ngga oqadi.","a":false,"e":"Vaqt <b>yuqoridan pastga</b> oqadi. Gorizontal o‘qda ishtirokchilar turadi."},
+   {"s":"SMS yuborish xizmatiga xabar odatda asinxron (ochiq uchli strelka) bilan chiziladi.","a":true,"e":"Buyurtma SMS yetib borishini kutib turmaydi — xabar navbatga tashlanadi va jarayon davom etadi."},
+   {"s":"Bitta sequence diagrammasi bitta use case’ning barcha muqobil ssenariylarini qamrab olishi shart.","a":false,"e":"Odatda bitta diagramma — asosiy ssenariy; muhim muqobillar <code>alt</code>/<code>opt</code> bilan yoki alohida diagrammada beriladi."},
+   {"s":"Sinxron xabar nomi keyinchalik qabul qiluvchi klassning metodiga aylanadi.","a":true,"e":"<code>:OmborServis</code> ga kelgan <code>zaxiralash(tovarlar)</code> — class diagrammasida <code>OmborServis.zaxiralash()</code> metodi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sequence diagrammasi" data-sub="11-amaliy">
+  <h2>Sequence diagrammasini yaratish</h2>
+  <p class="lead-p">Amaliyot artefakti — loyihangizning <b>«O‘zaro ta’sir modeli»</b> bo‘limi: kamida bitta use case uchun asosiy ssenariyning sequence diagrammasi, bitta <code>alt</code> fragment va undan chiqarilgan metodlar ro‘yxati. Avval ikkita namunani birgalikda chizamiz, so‘ng konstruktorda o‘zingiz yig‘asiz.</p>
+
+  <div class="table-wrap"><div class="cap">11.2-jadval. Use case’dan sequence diagrammasiga: 6 qadamlik retsept</div>
+  <table><thead><tr><th>№</th><th>Qadam</th><th>Manba</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>1</td><td>Ssenariyni tanlash</td><td>use case spetsifikatsiyasi (9-amaliy)</td><td>«UC-03 Buyurtma berish, asosiy oqim»</td></tr>
+    <tr><td>2</td><td>Ishtirokchilarni ajratish</td><td>ssenariydagi otlar + BCE</td><td>aktyor, boundary, control, entity/servislar</td></tr>
+    <tr><td>3</td><td>Xabarlarni yozish</td><td>ssenariy qadamlari, activity harakatlari (10-amaliy)</td><td>«kim → kimga : nima» ro‘yxati</td></tr>
+    <tr><td>4</td><td>Xabar turini tanlash</td><td>javob kerakmi? kutish shartmi?</td><td>sinxron / asinxron / javob</td></tr>
+    <tr><td>5</td><td>Fragmentlarni qo‘shish</td><td>activity’dagi qaror va sikllar</td><td><code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></td></tr>
+    <tr><td>6</td><td>Izchillikni tekshirish</td><td>class diagrammasi, use case</td><td>har bir xabar — metod; har bir sinxron chaqiruvga javob</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 1. Uzum Market — «Buyurtma berish»</h3>
+  <p><b>Shart:</b> UC «Buyurtma berish»ning asosiy oqimi: xaridor savatchada «Rasmiylashtirish»ni bosadi; tizim buyurtma yaratadi, tovarlarni omborda band qiladi, to‘lov shlyuzi (Payme/Click) orqali pulni yechadi, xaridorga SMS yuboradi va buyurtma raqamini ko‘rsatadi. Muqobil oqim: to‘lov rad etilsa — zaxira bekor qilinadi va xaridorga xabar chiqadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ishtirokchilarni BCE bo‘yicha joylang</div><p>Chapdan o‘ngga: <b>Xaridor</b> (aktyor) → <code>:SavatchaUI</code> (boundary) → <code>:BuyurtmaController</code> (control) → <code>:OmborServis</code>, <code>:ToluvShlyuzi</code>, <code>:BildirishnomaServis</code>. To‘lov shlyuzi — tashqi tizim, uning adapteri ham boundary hisoblanadi, lekin u bilan faqat kontroller gaplashadi.</p></li>
+    <li><div class="st-title">Birinchi xabar — aktyordan</div><p><code>1: rasmiylashtirish()</code> — Xaridor → SavatchaUI. Aktyorning xabari har doim interfeysga keladi; xaridor ombor servisini «chaqira olmaydi».</p></li>
+    <li><div class="st-title">Kontroller ssenariyni boshqaradi</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller. Keyin kontroller navbat bilan: <code>3: zaxiralash(tovarlar)</code> → Ombor, javob <code>zaxira_ok</code>; <code>4: tolovSorash(summa)</code> → Shlyuz, javob <code>tasdiq_id</code>. Ikkalasi ham sinxron: natijasiz keyingi qadamga o‘tib bo‘lmaydi.</p></li>
+    <li><div class="st-title">Kutmaydigan ishni asinxron qiling</div><p><code>5: smsYubor(buyurtma)</code> → BildirishnomaServis — ochiq uchli strelka. SMS bir necha soniya kechiksa ham, xaridor raqamni darhol ko‘rishi kerak. Asinxron xabarga javob strelkasi chizilmaydi.</p></li>
+    <li><div class="st-title">alt fragmenti: to‘lov natijasi</div><p>4-xabardan keyingi qismni <code>alt</code> ramkasiga oling: <code>[tasdiqlandi]</code> — SMS va raqam; <code>[rad etildi]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → Ombor va UI’ga «To‘lov o‘tmadi». Ikkinchi bo‘limni unutish — real loyihalarda «osilib qolgan zaxira» xatosining sababi.</p></li>
+    <li><div class="st-title">Javoblarni zanjir bo‘ylab qaytaring</div><p><code>buyurtma_raqami</code> Controller → UI, so‘ng UI xaridorga «Buyurtma №… qabul qilindi» ko‘rsatadi. Har bir faollik bloki o‘z javobi bilan yopiladi.</p></li>
+  </ol>
+
+  <pre class="code"><span class="code-cap">PlantUML matni (diagrams.net yoki planttext.com’da chizib ko‘ring)</span>@startuml
+actor Xaridor
+boundary ":SavatchaUI" as UI
+control ":BuyurtmaController" as C
+participant ":OmborServis" as O
+participant ":ToluvShlyuzi" as T
+participant ":BildirishnomaServis" as B
+Xaridor -&gt; UI : rasmiylashtirish()
+UI -&gt; C : buyurtmaYarat(savat)
+C -&gt; O : zaxiralash(tovarlar)
+O --&gt; C : zaxira_ok
+C -&gt; T : tolovSorash(summa)
+T --&gt; C : natija
+alt natija = tasdiqlandi
+  C -&gt;&gt; B : smsYubor(buyurtma)
+  C --&gt; UI : buyurtma_raqami
+else natija = rad etildi
+  C -&gt; O : zaxiraniBekorQil(tovarlar)
+  C --&gt; UI : "To‘lov o‘tmadi"
+end
+UI --&gt; Xaridor : natija ekrani
+@enduml</pre>
+  <div class="callout tip"><span class="ct">Loyihachi maslahati</span><p>PlantUML’da <code>-&gt;</code> — sinxron, <code>-&gt;&gt;</code> — asinxron (ochiq uch), <code>--&gt;</code> — javob. Matn ko‘rinishidagi diagramma Git’da saqlanadi va o‘zgarishlarni solishtirish oson — magistrlik loyihangizda diagrammalarni shu tarzda versiyalash tavsiya etiladi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. HEMIS — o‘qituvchi baho qo‘yadi (loop va opt)</h3>
+  <p><b>Shart:</b> o‘qituvchi qaydnomani ochadi, guruhdagi har bir talaba uchun ball kiritadi va «Saqlash»ni bosadi. Tizim har bir ballni 0–100 oralig‘ida tekshiradi, saqlaydi; agar ball 55 dan past bo‘lsa — dekanatga asinxron xabar yuboradi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ishtirokchilar</div><p><b>O‘qituvchi</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code> (entity ombori) va <code>:DekanatXabar</code>.</p></li>
+    <li><div class="st-title">loop fragmenti</div><p><code>loop [har bir talaba uchun]</code> ichida: <code>bahoSaqla(talaba_id, ball)</code> UI → Controller, <code>tekshir(ball)</code> — kontrollerning <b>o‘ziga xabar</b> (self-message: strelka o‘z hayot chizig‘iga qaytadi), <code>saqla(baho)</code> → Repo va javob.</p></li>
+    <li><div class="st-title">opt fragmenti loop ichida</div><p><code>opt [ball &lt; 55]</code>: <code>qarzdorXabari(talaba_id)</code> → DekanatXabar, asinxron. <code>opt</code> — else bo‘limi yo‘q <code>alt</code>; shart bajarilmasa hech narsa bo‘lmaydi.</p></li>
+    <li><div class="st-title">Optimallashtirish haqida o‘ylang</div><p>30 talaba — loop ichida 30 ta <code>saqla()</code>. Loyihachi bu yerda savol qo‘yadi: hammasini bitta <code>saqlaRoyxat(baholar)</code> chaqiruvi bilan yuborsa bo‘lmaydimi? Sequence diagramma unumdorlik muammosini kod yozilmasdan oldin ko‘rsatadi.</p></li>
+  </ol>
+
+  <h3>Konstruktor: xabarlarni tartib bilan joylang</h3>
+  <p>Ssenariyni tanlang. Pastdagi kartochkalarni <b>vaqt tartibida</b> bosing — har biri diagrammaga keyingi strelka bo‘lib tushadi. Kartochkalar orasida <b>chalg‘ituvchilar</b> bor: qatlam sakrashi, asinxron xabarga javob va boshqalar. «Tekshirish» har bir strelkaga izoh beradi, «Ijro» xabarlarni birma-bir «o‘ynab» beradi.</p>
+  <div class="card" id="a11-seq">
+    <style>
+      #a11-seq .a11-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a11-seq .a11-tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a11-seq .a11-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin:10px 0}
+      #a11-seq .a11-c{padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:.8rem var(--f-mono);text-align:left;cursor:pointer;line-height:1.35}
+      #a11-seq .a11-c:hover{border-color:var(--accent-2)}
+      #a11-seq .a11-c i{font-style:normal;color:var(--muted)}
+      #a11-seq .a11-svg{width:100%;overflow-x:auto;border-radius:10px;background:#0B1B33}
+      #a11-seq .a11-svg svg{display:block;min-width:620px;width:100%}
+      #a11-seq .a11-svg g.a11-m.on line,#a11-seq .a11-svg g.a11-m.on path{stroke:#34D399}
+      #a11-seq .a11-svg g.a11-m.on text{fill:#34D399}
+      #a11-seq .a11-svg g.a11-m.dim{opacity:.18}
+      #a11-seq .a11-svg g.a11-m.bad line{stroke:#FB7185}
+      #a11-seq .a11-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem;line-height:1.5}
+      #a11-seq .a11-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Sequence diagramma konstruktori</h4>
+    <div class="a11-tabs"></div>
+    <div class="a11-svg"></div>
+    <div class="a11-pool"></div>
+    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a11-play" type="button">:ik-ijro: Ijro</button><button class="btn sm a11-undo" type="button">← Oxirgisini olish</button><button class="btn sm a11-rst" type="button">:ik-takror: Qaytadan</button><span class="a11-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a11-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-seq'); if(!w) return;
+    var SETS=[
+      {nom:'Uzum: buyurtma berish',
+       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Bildirishnoma'],
+       E:[[0,1,'s','rasmiylashtirish()','Aktyor faqat boundary (UI) bilan gaplashadi — ssenariy shu yerdan boshlanadi.'],
+          [1,2,'s','buyurtmaYarat(savat)','UI mantiq bajarmaydi, ishni kontrollerga topshiradi.'],
+          [2,3,'s','zaxiralash(tovarlar)','Avval tovar band qilinadi, aks holda pul yechilib, tovar tugab qolishi mumkin.'],
+          [3,2,'r','zaxira_ok','Sinxron chaqiruvga javob: zaxira muvaffaqiyatli.'],
+          [2,4,'s','tolovSorash(summa)','To‘lov zaxiradan keyin; natija kutiladi — sinxron.'],
+          [4,2,'r','tasdiq_id','Shlyuz tranzaksiya identifikatorini qaytaradi.'],
+          [2,5,'a','smsYubor(buyurtma)','SMS’ni kutish shart emas — asinxron, javobsiz.'],
+          [2,1,'r','buyurtma_raqami','Kontroller UI’ning 2-chaqiruviga javob beradi.'],
+          [1,0,'r','«Buyurtma qabul qilindi»','UI natijani xaridorga ko‘rsatadi — birinchi chaqiruv yopildi.']],
+       D:[[0,3,'s','zaxiralash()','Qatlam sakrashi: aktyor ombor servisini bevosita chaqira olmaydi (BCE buziladi).'],
+          [1,4,'s','tolovSorash(summa)','UI to‘lov shlyuziga to‘g‘ridan-to‘g‘ri bormaydi — to‘lov mantiqi kontrollerda.'],
+          [5,2,'r','yuborildi','Asinxron xabarga javob strelkasi chizilmaydi: kontroller uni kutmaydi.'],
+          [4,0,'r','chek','Shlyuz aktyor bilan diagrammada bevosita gaplashmaydi; natija kontroller orqali qaytadi.']]},
+      {nom:'Klinika: qabulga yozilish',
+       L:['Bemor',':YozilishUI',':NavbatCtrl',':JadvalRepo',':SMSShlyuz'],
+       E:[[0,1,'s','shifokorTanla(id, sana)','Aktyor interfeys bilan boshlaydi.'],
+          [1,2,'s','boshVaqtlar(id, sana)','UI bo‘sh vaqtlarni kontrollerdan so‘raydi.'],
+          [2,3,'s','topBoshSlot(id, sana)','Kontroller ma’lumotni ombordan (entity) oladi.'],
+          [3,2,'r','slotlar[]','Bo‘sh slotlar ro‘yxati qaytadi.'],
+          [2,1,'r','slotlar[]','Kontroller UI’ga javob beradi, UI ularni ko‘rsatadi.'],
+          [0,1,'s','slotTanla(10:30)','Bemor vaqtni tanlaydi — ikkinchi o‘zaro ta’sir.'],
+          [1,2,'s','bandQil(slot)','Band qilish mantiqi kontrollerda (ikki bemor bir vaqtga yozilmasligi kerak).'],
+          [2,3,'s','saqla(qabul)','Qabul yozuvi saqlanadi.'],
+          [3,2,'r','qabul_id','Yaratilgan qabul identifikatori.'],
+          [2,4,'a','sms(tel, matn)','Eslatma SMS — asinxron.'],
+          [2,1,'r','tasdiq','UI’ga tasdiq qaytadi.']],
+       D:[[1,3,'s','saqla(qabul)','UI entity omboriga to‘g‘ridan-to‘g‘ri yozmaydi — tekshiruvlar kontrollerda.'],
+          [4,2,'r','ok','SMS shlyuziga asinxron xabar yuborilgan — javob kutilmaydi.'],
+          [0,2,'s','bandQil(slot)','Aktyor kontrollerni bevosita chaqirmaydi.']]}
+    ];
+    var cur=0, placed=[], timer=null, checked=null;
+    var tabs=w.querySelector('.a11-tabs'), box=w.querySelector('.a11-svg'), pool=w.querySelector('.a11-pool'), fb=w.querySelector('.a11-fb'), sc=w.querySelector('.a11-sc');
+    var TUR={s:'sinxron',a:'asinxron',r:'javob'};
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function card(id){ var S=SETS[cur]; return id.charAt(0)==='e'? S.E[+id.slice(1)] : S.D[+id.slice(1)]; }
+    function order(){ var S=SETS[cur], ids=[]; S.E.forEach(function(x,i){ ids.push('e'+i); }); S.D.forEach(function(x,i){ ids.splice((i*3+2)%(ids.length+1),0,'d'+i); });
+      var r=[], k=0; for(var i=0;i<ids.length;i++){ k=(k+5)%ids.length; while(r.indexOf(ids[k])>=0) k=(k+1)%ids.length; r.push(ids[k]); } return r; }
+    function draw(){
+      var S=SETS[cur], n=S.L.length, W=760, x0=70, step=(W-140)/(n-1), H=90+Math.max(placed.length,3)*34+20;
+      var X=S.L.map(function(_,i){ return x0+i*step; });
+      var s='<svg viewBox="0 0 '+W+' '+H+'" font-family="IBM Plex Mono, monospace" font-size="10.5">';
+      s+='<defs><marker id="a11-ka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>';
+      s+='<marker id="a11-ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#AFC6E2" stroke-width="1.5"/></marker></defs>';
+      S.L.forEach(function(nm,i){ var bw=Math.min(step-8,118);
+        s+='<rect x="'+(X[i]-bw/2)+'" y="14" width="'+bw+'" height="30" rx="3" fill="#0B1B33" stroke="'+(i===0?'#7DD3FC':'#FDE68A')+'" stroke-width="1.4"/>';
+        s+='<text x="'+X[i]+'" y="33" fill="#EAF4FF" text-anchor="middle">'+esc(nm)+'</text>';
+        s+='<line x1="'+X[i]+'" y1="44" x2="'+X[i]+'" y2="'+(H-8)+'" stroke="#AFC6E2" stroke-opacity=".5" stroke-dasharray="5 5"/>'; });
+      placed.forEach(function(id,k){ var c=card(id), y=78+k*34, a=X[c[0]], b=X[c[1]], d=a<b?-1:1;
+        var st=c[2]==='r'?'stroke="#AFC6E2" stroke-dasharray="6 4" marker-end="url(#a11-ko)"':(c[2]==='a'?'stroke="#FDE68A" marker-end="url(#a11-ko)"':'stroke="#FDE68A" marker-end="url(#a11-ka)"');
+        var cls='a11-m'+(checked&&checked[k]===false?' bad':'');
+        s+='<g class="'+cls+'" data-k="'+k+'"><line x1="'+a+'" y1="'+y+'" x2="'+(b+d*2)+'" y2="'+y+'" stroke-width="1.6" '+st+'/>';
+        s+='<text x="'+((a+b)/2)+'" y="'+(y-6)+'" fill="'+(c[2]==='r'?'#AFC6E2':'#EAF4FF')+'" text-anchor="middle">'+(k+1)+': '+esc(c[3])+'</text></g>'; });
+      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Pastdagi kartochkalarni vaqt tartibida bosing</text>';
+      box.innerHTML=s+'</svg>';
+    }
+    function render(){
+      tabs.innerHTML=''; SETS.forEach(function(S,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(i===cur?' on':''); b.textContent=S.nom; b.onclick=function(){ stop(); cur=i; placed=[]; checked=null; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
+      pool.innerHTML=''; var S=SETS[cur], left=0;
+      order().forEach(function(id){ if(placed.indexOf(id)>=0) return; left++; var c=card(id), b=document.createElement('button'); b.type='button'; b.className='a11-c';
+        b.innerHTML=esc(S.L[c[0]])+' → '+esc(S.L[c[1]])+' : <b>'+esc(c[3])+'</b> <i>('+TUR[c[2]]+')</i>';
+        b.onclick=function(){ stop(); placed.push(id); checked=null; render(); }; pool.appendChild(b); });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Kartochkalar tugadi. «Tekshirish»ni bosing.</span>';
+      draw();
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    w.querySelector('.a11-chk').onclick=function(){
+      stop(); var S=SETS[cur], ok=0, msg=[], nE=S.E.length, usedD=0; checked=[];
+      placed.forEach(function(id,k){ var c=card(id);
+        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'» — chalg‘ituvchi: '+c[4]); return; }
+        var j=+id.slice(1);
+        var good=(k<nE && S.E[k][0]===c[0] && S.E[k][1]===c[1] && S.E[k][3]===c[3]);
+        checked.push(good);
+        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'» to‘g‘ri xabar, lekin o‘rni noto‘g‘ri: u '+(j+1)+'-bo‘lishi kerak. '+c[4]); } });
+      var miss=nE-placed.filter(function(id){ return id.charAt(0)==='e'; }).length;
+      sc.textContent=ok+' / '+nE; draw();
+      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Ajoyib! Ssenariy to‘liq va izchil: har bir sinxron chaqiruv javob bilan yopilgan, qatlam sakrashlari yo‘q. Endi «Ijro»ni bosib, faollik qanday zanjir bo‘lib o‘tishini kuzating.'; }
+      else { fb.innerHTML=(miss?'Yetishmayotgan to‘g‘ri xabarlar: '+miss+' ta.<br>':'')+msg.join('<br>'); }
+    };
+    w.querySelector('.a11-play').onclick=function(){
+      stop(); if(!placed.length){ fb.textContent='Avval diagrammaga xabarlar qo‘shing.'; return; }
+      var k=0, S=SETS[cur];
+      function step(){ var gs=box.querySelectorAll('g.a11-m');
+        gs.forEach(function(g,i){ g.classList.remove('on','dim'); if(i>k) g.classList.add('dim'); if(i===k) g.classList.add('on'); });
+        var c=card(placed[k]); fb.innerHTML='<b>'+(k+1)+'.</b> '+esc(S.L[c[0]])+' → '+esc(S.L[c[1]])+': '+esc(c[3])+' ('+TUR[c[2]]+'). '+esc(c[4]);
+        k++; if(k>=gs.length){ stop(); setTimeout(function(){ gs.forEach(function(g){ g.classList.remove('on','dim'); }); },1400); } }
+      step(); timer=setInterval(step,1500);
+    };
+    w.querySelector('.a11-undo').onclick=function(){ stop(); placed.pop(); checked=null; fb.textContent=''; render(); };
+    w.querySelector('.a11-rst').onclick=function(){ stop(); placed=[]; checked=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Xabarlar mantiqini sinang"><script type="application/json">
+  [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"Xaridor nimani his qiladi?","o":["«Buyurtma berish» tugmasidan keyin ekran 10 soniyagacha «qotib» qoladi","Hech narsa — SMS fon rejimida ketadi","Buyurtma ikki marta yaratiladi","SMS umuman yuborilmaydi"],"a":0},"result":"Ekran <b>kutib qoladi</b>: kontroller SMS javobini kutmaguncha UI’ga raqamni qaytarmaydi.","why":"Sinxron xabar — yuboruvchining faollik bloki javob kelguncha davom etadi. Tashqi sekin xizmat butun zanjirni to‘xtatadi.","more":"Yechim — asinxron xabar (navbat, event). Bu 12-ma’ruzadagi ma’lumotlar almashinuvi usullarining amaliy sababi."},
+   {"t":"alt’ning unutilgan bo‘limi","task":"<p>Diagrammada <code>alt [to‘lov ok]</code> bor, lekin <code>[else]</code> bo‘limi chizilmagan. Dasturchi diagramma bo‘yicha kod yozdi.</p>","predict":{"q":"To‘lov rad etilganda ombordagi zaxira bilan nima bo‘ladi?","o":["Band holatda qoladi — tovar sotuvdan «yo‘qoladi»","Avtomatik bekor bo‘ladi","Xaridorga yetkaziladi","Ombor o‘zi tozalaydi"],"a":0},"result":"Zaxira <b>osilib qoladi</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"Bunday xatoni testlash bosqichida (14-ma’ruza) «salbiy ssenariy» testlari ushlaydi — lekin diagrammada ushlash ancha arzon."},
+   {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"Eng katta muammo nima?","o":["Biznes-qoidalar (limit, chegirma, tekshiruv) UI’ga tarqalib ketadi","Diagramma chiroyli chiqmaydi","Ombor servisi ishlamaydi","Strelka uzun bo‘lib qoladi"],"a":0},"result":"Mantiq <b>tarqalib ketadi</b> — mobil ilova, veb va kassa uni har biri alohida takrorlaydi.","why":"BCE qoidasi: boundary faqat control bilan gaplashadi. Kontroller — ssenariy qoidalarining yagona joyi.","more":"Bu 11-ma’ruzadagi «past bog‘liqlik, yuqori ichki birlik» tamoyilining diagrammadagi ko‘rinishi."},
+   {"t":"loop ichidagi chaqiruv","task":"<p>HEMIS diagrammasida <code>loop [har bir talaba]</code> ichida <code>saqla(baho)</code> — ma’lumotlar bazasiga alohida so‘rov. Guruhda 30 talaba, fakultetda bir vaqtda 200 o‘qituvchi.</p>","predict":{"q":"Loyihachi diagrammadan qanday xulosa qiladi?","o":["Bazaga so‘rovlar soni juda ko‘p — paketli saqlash (bitta chaqiruv) kerak","Muammo yo‘q, loop chiroyli","Talabalarni kamaytirish kerak","loop’ni alt bilan almashtirish kerak"],"a":0},"result":"30 × 200 = <b>6000</b> ta so‘rov bir vaqtda — paketli <code>saqlaRoyxat(baholar)</code> yaxshiroq.","why":"Sequence diagramma xabarlar sonini ko‘rinadigan qiladi; loop ichidagi tashqi chaqiruv — unumdorlik xavfining belgisi.","more":"Bu nofunksional talablar (7-amaliy) bilan bog‘lanadi: «sessiya yakunida qaydnoma 2 soniyada saqlansin»."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Bitta diagramma — bitta use case’ning bitta ssenariysi; vaqt yuqoridan pastga.</li>
+    <li>Sinxron — to‘ldirilgan uch, kutadi; asinxron — ochiq uch, kutmaydi; javob — uzuq chiziq.</li>
+    <li>alt = if–else, opt = if, loop = takror, par = parallel; shart kvadrat qavsda.</li>
+    <li>BCE: aktyor → boundary → control → entity; qatlam sakrashi — xato belgisi.</li>
+    <li>Qabul qiluvchiga kelgan har bir xabar — class diagrammasida uning metodi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>To‘lov rad etilganda zaxirani bekor qilish — alt’ning else bo‘limi; uni unutish tovarni «yo‘qotadi».</div>
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Ikki bemor bir vaqtga yozilmasligi uchun «band qilish» kontrollerda, bitta joyda tekshiriladi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Qaydnomani saqlashdagi loop diagrammada ko‘rinadi — unumdorlik muammosi kod yozilmasdan oldin topiladi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. 1–6-topshiriqlar avtomatik tekshiriladi, 7-si — loyihangizning o‘zaro ta’sir modeli.</p>
+
+  <div class="w-match" data-title="1. Belgi va ma’nosi"><script type="application/json">
+  [["Uzluksiz chiziq, to‘ldirilgan uch","sinxron xabar: yuboruvchi javobni kutadi"],
+   ["Uzluksiz chiziq, ochiq uch","asinxron xabar: yuboruvchi kutmaydi"],
+   ["Uzuq chiziq, ochiq uch","javob (return) xabari"],
+   ["Hayot chizig‘idagi ingichka to‘rtburchak","faollik bloki — ob’ekt ish bajaryapti"],
+   ["Hayot chizig‘i oxiridagi X","ob’ektning yo‘q qilinishi"],
+   ["O‘z hayot chizig‘iga qaytuvchi strelka","o‘ziga xabar (self-message): ichki metod"],
+   ["Ramka «ref»","boshqa sequence diagrammasiga havola"],
+   ["Ramka «par»","bir vaqtda bajariladigan xabarlar guruhlari"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qaysi fragment kerak?"><script type="application/json">
+  [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"Har bir element uchun takrorlanadi — loop."},
+   {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"Faqat bitta shartli bo‘lim, else yo‘q — opt."},
+   {"q":"Klinika: tahlil natijasi tayyor bo‘lganda bemorga ham SMS, ham shifokorga push-bildirishnoma bir vaqtda yuboriladi.","o":["par","loop","opt","alt"],"a":0,"e":"Ikki mustaqil oqim parallel — par."},
+   {"q":"HEMIS: ball ≥ 55 bo‘lsa «o‘tdi» holati, aks holda qarzdorlar ro‘yxatiga qo‘shiladi.","o":["alt","opt","par","loop"],"a":0,"e":"Ikki muqobil yo‘l — alt (if–else)."},
+   {"q":"«To‘lovni amalga oshirish» jarayoni boshqa diagrammada batafsil chizilgan, bu yerda faqat unga ishora qilish kerak.","o":["ref","alt","par","opt"],"a":0,"e":"ref — interaction use: boshqa diagrammani qayta ishlatish."},
+   {"q":"Kuryer ilovasi buyurtma holatini har 30 soniyada server’dan so‘raydi, buyurtma yetkazilguncha.","o":["loop","par","alt","opt"],"a":0,"e":"Shart bajarilguncha takror — loop [holat ≠ yetkazildi]."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. Use case’dan sequence’ga: qadamlar tartibi"><script type="application/json">
+  ["Use case’ni va uning bitta ssenariysini tanlash",
+   "Ssenariydan ishtirokchilarni ajratib, BCE bo‘yicha chapdan o‘ngga joylash",
+   "Aktyorning birinchi xabarini boundary’ga chizish",
+   "Ssenariy qadamlarini xabarlar sifatida vaqt tartibida qo‘shish",
+   "Har bir xabar uchun sinxron yoki asinxron turini tanlash va javoblarni qo‘yish",
+   "Qarorlar va takrorlarni alt, opt, loop fragmentlari bilan o‘rash",
+   "Xabarlarni class diagrammasidagi metodlar bilan solishtirib, izchillikni tekshirish"]
+  </script></div>
+
+  <div class="w-tf" data-title="4. Bu diagrammada xato bormi?"><script type="application/json">
+  [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
+   {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
+   {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
+   {"s":"Bitta xabar nomi diagrammada <code>tolovSorash()</code>, class diagrammasida esa <code>payRequest()</code> — muammo emas.","a":false,"e":"Modellar izchil bo‘lishi kerak: bitta metod — bitta nom. Aks holda kuzatuvchanlik (traceability) yo‘qoladi."},
+   {"s":"Sequence diagrammasi aktyorning qaysi tugmani bosganini emas, tizim qismlari o‘rtasidagi xabarlarni ko‘rsatadi.","a":true,"e":"Diagramma — ob’ektlar suhbati; tugma va ekran dizayni — 16-amaliydagi interfeys mavzusi."},
+   {"s":"Ob’ekt ssenariy davomida yaratilsa, uning hayot chizig‘i diagramma yuqorisidan emas, «create» xabari kelgan joydan boshlanadi.","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Xabarlar statistikasi" data-desc="Birinchi qatorda xabarlar soni n, keyingi n qatorda xabarlar: «kimdan;kimga;tur;nom» (tur: sync, async yoki return). Uch qator chiqaring: «sync: X», «async: Y», «return: Z»." data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <script type="text/plain" class="kod">
+n = int(input())
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+    # turlarni sanang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"faqat asinxron"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+son = {"sync": 0, "async": 0, "return": 0}
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+    son[tur] += 1
+for t in ("sync", "async", "return"):
+    print(f"{t}: {son[t]}")
+  </script></div>
+
+  <div class="w-py" data-title="6. Izchillik tekshiruvchisi: har bir chaqiruvga javob" data-desc="Format 5-topshiriqdagidek. Sinxron chaqiruvlar stek kabi ishlaydi: A→B sync stekka tushadi; return faqat stek tepasidagi chaqiruvga teskari yo‘nalishda (B→A) bo‘lishi mumkin. async e’tiborsiz qoldiriladi. Kutilmagan return uchrasa «Xato: kutilmagan javob B->A» deb chiqaring va to‘xtating. Oxirida javobsiz chaqiruvlar qolsa, har birini chaqiruv tartibida «Javobsiz: A->B» deb chiqaring. Hammasi to‘g‘ri bo‘lsa — «Izchil»." data-stdin="4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <script type="text/plain" class="kod">
+n = int(input())
+stek = []
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"birinchi chaqiruv yopilmagan"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"tartib buzilgan"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async e’tiborsiz"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"asinxronga javob"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+stek = []
+xato = False
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+    if xato:
+        continue
+    if tur == "sync":
+        stek.append((kimdan, kimga))
+    elif tur == "return":
+        if stek and stek[-1] == (kimga, kimdan):
+            stek.pop()
+        else:
+            print(f"Xato: kutilmagan javob {kimdan}->{kimga}")
+            xato = True
+if not xato:
+    if stek:
+        for a, b in stek:
+            print(f"Javobsiz: {a}->{b}")
+    else:
+        print("Izchil")
+  </script></div>
+
+  <h3>7. Loyiha artefakti: o‘zaro ta’sir modeli</h3>
+  <p>9-amaliyda tanlagan tizimingizning eng muhim use case’i (yoki «Mustaqil ish» variantingiz) uchun sequence diagrammasini draw.io, PlantUML yoki StarUML’da chizing. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Diagramma nomida use case va ssenariy ko‘rsatilgan («UC-03, asosiy oqim»)</li>
+    <li data-pts="1">Ishtirokchilar BCE bo‘yicha joylangan, aktyor faqat boundary bilan gaplashadi</li>
+    <li data-pts="2">Kamida 8 ta xabar; har biriga mos tur (sinxron/asinxron), sinxronlarga javob</li>
+    <li data-pts="2">Kamida bitta <code>alt</code> (muvaffaqiyatsiz holat bilan) va bitta <code>opt</code> yoki <code>loop</code></li>
+    <li data-pts="1">Faollik bloklari chizilgan, ichma-ich chaqiruvlar to‘g‘ri joylashgan</li>
+    <li data-pts="1">Tashqi tizim (to‘lov, SMS, davlat reyestri) alohida hayot chizig‘ida</li>
+    <li data-pts="2">Xabarlardan «Klass → metodlar» jadvali tuzildi (12-amaliy uchun tayyorgarlik)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bitta diagrammada butun tizim</td><td>o‘qib bo‘lmaydi, xabarlar 50 tadan oshadi</td><td>bitta ssenariy; murakkab qismni <code>ref</code> bilan ajrating</td></tr>
+    <tr><td>Aktyor ichki servislarni chaqiradi</td><td>BCE buziladi, mantiq interfeysga tarqaladi</td><td>aktyor → boundary → control</td></tr>
+    <tr><td>Hamma xabar sinxron</td><td>sekin tashqi xizmat butun jarayonni to‘xtatadi</td><td>«natija hozir kerakmi?» deb so‘rang; kerak bo‘lmasa — asinxron</td></tr>
+    <tr><td>Asinxron xabarga javob strelkasi</td><td>semantik ziddiyat: yuboruvchi kutmaydi</td><td>javobni olib tashlang yoki alohida callback xabari qiling</td></tr>
+    <tr><td>Faqat «baxtli yo‘l»</td><td>xato holatlari kodda ham unutiladi</td><td><code>alt</code> bilan rad etish, vaqt tugashi, ma’lumot topilmasligi</td></tr>
+    <tr><td>Xabar nomi — jumla («buyurtmani yaratib bering»)</td><td>metodga aylanmaydi</td><td>fe’l + parametr: <code>buyurtmaYarat(savat)</code></td></tr>
+    <tr><td>Class diagrammasi bilan nomuvofiqlik</td><td>modellar bir-biriga zid, kuzatuvchanlik yo‘q</td><td>har bir xabar qabul qiluvchi klassning metodi bo‘lsin</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Diagrammadagi xabarlarda <b>maxfiy ma’lumotlarni</b> parametr sifatida ko‘rsatishda ehtiyot bo‘ling: <code>tolovSorash(kartaRaqami, CVV)</code> kabi xabar xavfsizlik nuqtai nazaridan noto‘g‘ri loyihani ko‘rsatadi — karta ma’lumotlari to‘lov tizimi tomonida qoladi, sizning tizimingizga faqat token keladi (13-ma’ruza).</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: sequence diagrammasidan class diagrammasiga</h3>
+    <p>Sequence diagrammaning eng qimmatli «yon mahsuloti» — klasslar uchun metodlar ro‘yxati. Dastur yozing: xabarlar 5-topshiriqdagi formatda kiritiladi. <b>sync</b> va <b>async</b> xabarlar qabul qiluvchi (kimga) ishtirokchining metodiga aylanadi, <b>return</b> esa metod emas. Ishtirokchi nomi oldidagi <code>:</code> belgisini olib tashlang. Har bir klass uchun bitta qator chiqaring: <code>Klass: metod1, metod2</code> — klasslar alifbo tartibida, metodlar birinchi uchragan tartibda, takrorlanmasdan. Hech qanday metod olmagan ishtirokchi (masalan, aktyor) chiqmaydi. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> lug‘at (<code>dict</code>) — klass nomi → metodlar ro‘yxati; takrorni <code>if m not in ...</code> bilan tekshiring; <code>sorted()</code> bilan alifbo tartibi. Natija 12-amaliydagi class diagrammasining «operatsiyalar» bo‘limiga to‘g‘ridan-to‘g‘ri tushadi.</p>
+    <div class="w-py" data-title="Metodlar chiqaruvchi" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+metodlar = {}
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+    # sync va async xabarlarni kimga.lstrip(":") klassiga qo‘shing
+    </script>
+    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return metod emas"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+metodlar = {}
+for _ in range(n):
+    kimdan, kimga, tur, nom = input().split(";")
+    if tur in ("sync", "async"):
+        klass = kimga.lstrip(":")
+        royxat = metodlar.setdefault(klass, [])
+        if nom not in royxat:
+            royxat.append(nom)
+for klass in sorted(metodlar):
+    print(f"{klass}: {', '.join(metodlar[klass])}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Sequence diagrammasining vertikal o‘qi nimani bildiradi?","o":["Vaqt — yuqoridan pastga","Ishtirokchilar ro‘yxatini","Ma’lumotlar hajmini","Qatlamlar ierarxiyasini"],"a":0,"e":"Gorizontal — kim, vertikal — qachon."},
+   {"q":"«Yubor va kutma» xabari qanday chiziladi?","o":["Uzluksiz chiziq, ochiq uch","Uzluksiz chiziq, to‘ldirilgan uch","Uzuq chiziq, ochiq uch","Ikki tomonlama strelka"],"a":0,"e":"Asinxron xabar — ochiq uch; to‘ldirilgan uch — sinxron, uzuq chiziq — javob."},
+   {"q":"BCE andozasi bo‘yicha qaysi xabar <b>to‘g‘ri</b>?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Yo‘lovchi → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary faqat control bilan gaplashadi; aktyor faqat boundary bilan."},
+   {"q":"Muvaffaqiyatli va rad etilgan to‘lov uchun ikki xil xabarlar oqimini qaysi fragment ko‘rsatadi?","o":["alt","opt","loop","par"],"a":0,"e":"Bir-birini istisno qiluvchi ikki bo‘lim — alt."},
+   {"q":"<code>:OmborServis</code> hayot chizig‘iga <code>zaxiralash(tovarlar)</code> sinxron xabari keladi. Class diagrammasida bu nima bo‘ladi?","o":["OmborServis klassining <code>zaxiralash()</code> metodi","BuyurtmaController klassining atributi","OmborServis klassining atributi","Alohida «zaxiralash» klassi"],"a":0,"e":"Xabar qabul qiluvchining operatsiyasiga aylanadi — sequence va class diagrammalarining izchilligi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sequence diagrammasi Use Case va Activity diagrammalaridan nimasi bilan farq qiladi?</summary><p>Use Case — kim tizimdan nima oladi; Activity — harakatlar oqimi va qarorlar; Sequence — aniq ob’ektlar o‘rtasidagi xabarlar va ularning vaqt tartibi. U «kim kimga qaysi metodni chaqiradi» degan savolga javob beradi.</p></details>
+    <details class="qa"><summary>Sinxron va asinxron xabarni qanday tanlaysiz?</summary><p>Agar yuboruvchiga natija keyingi qadam uchun hozir kerak bo‘lsa — sinxron (zaxira, to‘lov). Natija shart bo‘lmasa yoki xizmat sekin/ishonchsiz bo‘lsa — asinxron (SMS, push, log, analitika).</p></details>
+    <details class="qa"><summary>Faollik bloki nimani ko‘rsatadi va qachon ichma-ich chiziladi?</summary><p>Ob’ekt ish bajarayotgan yoki chaqiruv javobini kutayotgan vaqtni. O‘ziga xabar (self-message) yoki rekursiv chaqiruvda asosiy blok ustiga ikkinchi blok qo‘yiladi.</p></details>
+    <details class="qa"><summary>alt va opt fragmentlarining farqi nima?</summary><p>alt — bir nechta bir-birini istisno qiluvchi bo‘lim (if–else if–else); opt — bitta shartli bo‘lim, shart bajarilmasa hech narsa bo‘lmaydi (faqat if).</p></details>
+    <details class="qa"><summary>BCE andozasidagi uch rolni Uzum misolida ko‘rsating.</summary><p>Boundary — <code>:SavatchaUI</code> va to‘lov shlyuzi adapteri; Control — <code>:BuyurtmaController</code>; Entity — <code>Buyurtma</code>, <code>Tovar</code>, <code>Zaxira</code> ob’ektlari yoki ularning servis/repozitoriysi.</p></details>
+    <details class="qa"><summary>Sequence diagrammasi qanday qilib class diagrammasini to‘ldiradi?</summary><p>Har bir hayot chizig‘i — klass (yoki uning nusxasi), unga kelgan har bir xabar — shu klassning metodi, parametrlar — metod parametrlari, javob qiymatlari — qaytariladigan tur.</p></details>
+    <details class="qa"><summary>Nega bitta diagrammada faqat bitta ssenariy tasvirlanadi?</summary><p>Aks holda xabarlar soni keskin oshadi, fragmentlar ichma-ich bo‘lib ketadi va diagramma o‘qib bo‘lmas holga keladi. Murakkab qismlar <code>ref</code> orqali alohida diagrammaga chiqariladi.</p></details>
+    <details class="qa"><summary>Diagrammada unumdorlik muammosini qanday ko‘rish mumkin?</summary><p>loop ichidagi tashqi chaqiruvlar (bazaga, tarmoqqa), sekin tashqi xizmatlarga sinxron xabarlar, keraksiz ko‘p qatlamli «estafeta» — barchasi strelkalar sonida ko‘rinadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«UML diagrammalarining asosiy turlarini o‘rganish va amaliy misollar tayyorlash»</b> (10 soat). Bu amaliyotda uning o‘zaro ta’sir diagrammalari qismini bajarasiz: variantingizdagi use case uchun <b>asosiy ssenariyning sequence diagrammasi</b> (kamida 8 xabar, bitta <code>alt</code>, bitta <code>opt</code> yoki <code>loop</code>), muqobil ssenariy uchun ikkinchi diagramma yoki <code>alt</code> bo‘limi va xabarlardan chiqarilgan «Klass → metodlar» jadvali.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: «Onlayn chipta sotib olish» — reys tanlash, o‘rindiqni band qilish, to‘lov (rad etilishi bilan), QR-chipta yuborish.",
+   "Klinika: «Qabulni bekor qilish» — bemor qabulni bekor qiladi, slot bo‘shatiladi, navbatdagi kutayotgan bemorga SMS ketadi.",
+   "HEMIS: «Qayta topshirishga ariza» — talaba ariza beradi, dekanat tasdiqlaydi, to‘lov kvitansiyasi yaratiladi.",
+   "Uzum: «Tovarni qaytarish» — xaridor so‘rov yuboradi, sotuvchi tasdiqlaydi, pul qaytariladi (Payme/Click), ombor qoldig‘i tiklanadi.",
+   "Bank ilovasi: «Karta orqali o‘tkazma» — qabul qiluvchini tekshirish, SMS-kod (loop: 3 urinish), o‘tkazma va bildirishnoma.",
+   "Kutubxona: «Kitobni bron qilish» — katalogdan qidirish, nusxa bandmi tekshirish (alt), bron va eslatma.",
+   "Ovqat yetkazish: «Buyurtma berish» — restoran tasdig‘i, kuryer tayinlash (par: restoranga va kuryerga xabar), holat kuzatuvi.",
+   "Mehmonxona: «Xona bron qilish» — sanalar bo‘yicha bo‘sh xona, oldindan to‘lov, bekor qilish siyosati (opt).",
+   "Davlat xizmatlari portali: «Ma’lumotnoma olish» — OneID orqali kirish, reyestrga so‘rov, PDF yaratish va yuborish.",
+   "Avtomaktab: «Amaliy haydashga yozilish» — instruktor jadvali, mashina bandligi, to‘qnashuv bo‘lsa boshqa vaqt taklifi (alt).",
+   "Dorixona tarmog‘i: «Retsept bo‘yicha sotuv» — retsept tekshiruvi, qoldiq (bir nechta filial, loop), chek va soliqqa ma’lumot.",
+   "Jamoat transporti kartasi: «Kartani onlayn to‘ldirish» — karta raqamini tekshirish, to‘lov, balansni yangilash, validatorlarga sinxronlash (asinxron)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ssenariy aniq, ishtirokchilar BCE bo‘yicha to‘g‘ri, aktyor faqat boundary bilan gaplashadi</td><td>1</td></tr>
+    <tr><td>Xabar turlari (sinxron/asinxron/javob) va faollik bloklari to‘g‘ri; nomlar metod shaklida</td><td>2</td></tr>
+    <tr><td>Fragmentlar (alt, opt/loop) to‘g‘ri shartlar bilan, muvaffaqiyatsiz holat ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>«Klass → metodlar» jadvali diagramma bilan izchil, use case bilan kuzatuvchanlik bor</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bitta ssenariy</b>Sequence diagramma — bitta use case’ning bitta ssenariysi; vaqt yuqoridan pastga oqadi.</div>
+    <div><b>Uch xil strelka</b>Sinxron kutadi, asinxron kutmaydi, javob — uzuq chiziq; asinxronga javob chizilmaydi.</div>
+    <div><b>Fragmentlar</b>alt, opt, loop, par — activity’dagi qaror va sikllarning xabarlardagi ko‘rinishi.</div>
+    <div><b>BCE</b>Aktyor → boundary → control → entity; qatlam sakrashi — loyihadagi xato belgisi.</div>
+    <div><b>Baxtsiz yo‘l ham</b>Rad etilgan to‘lov, band vaqt, topilmagan ma’lumot — alt bilan ko‘rsatilmasa, kodda ham bo‘lmaydi.</div>
+    <div><b>Unumdorlik ko‘rinadi</b>loop ichidagi tashqi chaqiruvlar va sekin xizmatga sinxron xabarlar diagrammada darhol ko‘zga tashlanadi.</div>
+    <div><b>Class’ga ko‘prik</b>Qabul qilingan har bir xabar — klass metodi; 12-amaliyda shu ro‘yxatdan class diagrammasini quramiz.</div>
+  </div>
+</section>

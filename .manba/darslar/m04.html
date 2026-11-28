@@ -1,0 +1,474 @@
+<!--meta
+{
+  "lead": "«Tizim tez va qulay bo‘lsin» — deyarli har bir buyurtmachi shunday deydi. Lekin «tez» qancha? 1 soniyami yoki 10? Kim uchun «qulay»: 20 yoshli talaba uchunmi yoki 60 yoshli bemor uchunmi? Loyihalardagi eng qimmat xatolar aynan shunday noaniq gaplardan boshlanadi. Bu darsda talablar nima ekanini, ularning darajalarini, funksional va nofunksional talablarni ISO/IEC 25010 sifat modeli bo‘yicha qanday ajratishni hamda talablarni yig‘ish, yozish (user story, qabul mezonlari) va ustuvorlashtirish (MoSCoW) usullarini interaktiv vositalar bilan o‘rganasiz.",
+  "goals": [
+    "talab tushunchasini ta’riflab, biznes, foydalanuvchi va tizim talablari darajalarini farqlay olasiz",
+    "yaxshi talabning xususiyatlarini (bir ma’noli, tekshirib bo‘ladigan, atomar, izlanuvchan va h.k.) qo‘llab, noaniq talablarni qayta yoza olasiz",
+    "funksional va nofunksional talablarni ajratib, nofunksional talabni ISO/IEC 25010 xarakteristikasiga bog‘lay olasiz",
+    "nofunksional talablarni o‘lchanadigan ko‘rinishda (raqam, birlik, sharoit) shakllantira olasiz",
+    "talablarni yig‘ish usullarini (intervyu, so‘rovnoma, kuzatish, seminar, prototiplash) vaziyatga qarab tanlay olasiz",
+    "user story va Given/When/Then qabul mezonlarini yozib, talablarni MoSCoW usulida ustuvorlashtira olasiz"
+  ],
+  "z": "O‘lchab bo‘lmasa — talab emas",
+  "pyto": "Har bir talabni yozib bo‘lgach, o‘zingizga bitta savol bering: <b>«Testchi buni qanday tekshiradi?»</b> Agar javob «ko‘z bilan qarab, yoqsa — o‘tdi» bo‘lsa, demak bu hali talab emas, balki istak."
+}
+-->
+<div class="hook"><b class="q">«Qidiruv qulay bo‘lsin» degan bitta gap loyihaga necha oy qo‘shadi?</b><p>Bozor marketpleysi buyurtmachisi texnik topshiriqqa shunday yozdi: «Qidiruv qulay va tez bo‘lishi kerak». Dasturchilar nom bo‘yicha oddiy qidiruv qildi — 0,3 soniyada ishlaydi. Topshirish kuni buyurtmachi norozi: «Men xatolarni tuzatadigan («ayfon» → iPhone), kategoriya va narx bo‘yicha filtrlaydigan, kirill va lotinda ishlaydigan qidiruvni nazarda tutgandim!» Endi qidiruv modulini qaytadan loyihalash kerak — yana 3 oy. Kim aybdor? Hech kim yolg‘on gapirmagan. Muammo shundaki, <b>talab yozilmagan, faqat istak aytilgan</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval ta’rifni o‘zingiz ayting, keyin kartani oching.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Talab (requirement)","d":"Foydalanuvchi muammosini hal qilish yoki maqsadga erishish uchun tizim bajarishi kerak bo‘lgan funksiya yoki u ega bo‘lishi kerak bo‘lgan xususiyat; shartnoma yoki standartni bajarish uchun zarur shart."},
+   {"t":"Biznes talabi","d":"Tashkilot darajasidagi maqsad: «registraturadagi kutish vaqtini 40 daqiqadan 10 daqiqagacha qisqartirish»."},
+   {"t":"Foydalanuvchi talabi","d":"Foydalanuvchi tizim yordamida bajara olishi kerak bo‘lgan vazifa: «bemor shifokorga onlayn yozila oladi»."},
+   {"t":"Funksional talab","d":"Tizim NIMA qilishi kerakligi: kirish, ishlov, chiqish, xatti-harakat. «Tizim to‘lovdan keyin QR-chipta yaratadi»."},
+   {"t":"Nofunksional talab","d":"Tizim QANDAY darajada ishlashi kerakligi — sifat atributi: unumdorlik, ishonchlilik, xavfsizlik, foydalanuvchanlik va h.k."},
+   {"t":"Cheklov (constraint)","d":"Loyiha qarorlarini cheklovchi shart: «ma’lumotlar O‘zbekiston hududidagi serverlarda saqlanadi», «PostgreSQL ishlatiladi»."},
+   {"t":"User story","d":"Talabni foydalanuvchi nomidan qisqa yozish shakli: «[Rol] sifatida men [harakat] qilishni xohlayman, toki [foyda]»."},
+   {"t":"Qabul mezoni (acceptance criteria)","d":"Talab bajarilganini tekshirish shartlari. Ko‘pincha Given/When/Then (Berilgan/Qachon/Unda) shaklida yoziladi."},
+   {"t":"MoSCoW","d":"Ustuvorlashtirish usuli: Must (shart), Should (kerak), Could (bo‘lsa yaxshi), Won’t (bu safar emas)."},
+   {"t":"Izlanuvchanlik matritsasi (RTM)","d":"Requirements Traceability Matrix — har bir talabni uning manbai, loyiha elementlari va testlari bilan bog‘lovchi jadval."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Talablar mazmuni" data-sub="4.1-mavzu">
+  <h2>Tizim talablarining mazmuni va ahamiyati</h2>
+  <p class="lead-p">Talablar — buyurtmachi bilan ishlab chiquvchi o‘rtasidagi «shartnoma tili». Loyiha qabul qilinayotganda savol «chiroyli chiqdimi?» emas, balki «har bir talab bajarildimi?» bo‘ladi. Shuning uchun talab aniq, tekshiriladigan va hamma bir xil tushunadigan bo‘lishi kerak.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Talab</strong> (IEEE va ISO/IEC/IEEE 29148 ta’riflari mazmuni bo‘yicha) — (1) foydalanuvchi muammosini hal qilishi yoki maqsadga erishishi uchun zarur bo‘lgan shart yoki imkoniyat; (2) tizim shartnoma, standart yoki boshqa rasmiy hujjatni bajarishi uchun ega bo‘lishi kerak bo‘lgan shart yoki imkoniyat; (3) shunday shart yoki imkoniyatning hujjatlashtirilgan ifodasi.</p></div>
+
+  <h3>Talablar darajalari</h3>
+  <p>Talablar bir xil emas: ba’zilari strategik maqsadni, ba’zilari esa tugmaning xatti-harakatini tavsiflaydi. K. Wiegers va boshqa mualliflar ularni darajalarga ajratadi. Yuqoridagi daraja quyidagisining <b>sababi</b>, quyidagi esa yuqoridagisini amalga oshirish <b>usuli</b>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 280" role="img" aria-label="Talablar darajalari">
+      <rect width="720" height="280" fill="#0B1B33"/>
+      <defs><marker id="m04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="20" y="20" width="200" height="60" fill="rgba(253,230,138,.12)" stroke="#FDE68A"/><text x="120" y="45" fill="#FDE68A" text-anchor="middle" font-weight="600">BIZNES TALABLARI</text><text x="120" y="64" fill="#AFC6E2" text-anchor="middle" font-size="11">nega? (tashkilot)</text>
+        <rect x="20" y="110" width="200" height="60" fill="rgba(125,211,252,.12)" stroke="#7DD3FC"/><text x="120" y="135" fill="#7DD3FC" text-anchor="middle" font-weight="600">FOYDALANUVCHI</text><text x="120" y="154" fill="#AFC6E2" text-anchor="middle" font-size="11">nima qila oladi?</text>
+        <rect x="20" y="200" width="200" height="60" fill="rgba(125,211,252,.22)" stroke="#7DD3FC"/><text x="120" y="225" fill="#7DD3FC" text-anchor="middle" font-weight="600">TIZIM TALABLARI</text><text x="120" y="244" fill="#AFC6E2" text-anchor="middle" font-size="11">F + NF (batafsil)</text>
+        <path d="M120 82V106M120 172V196" stroke="#FDE68A" stroke-width="2" marker-end="url(#m04-ar)"/>
+        <g fill="#EAF4FF" font-size="12">
+          <text x="245" y="45">Kutish vaqtini 40 daq. dan 10 daq. gacha qisqartirish;</text>
+          <text x="245" y="63">registratura yuklamasini 50% kamaytirish.</text>
+          <text x="245" y="135">Bemor shifokor va bo‘sh vaqtni tanlab onlayn yoziladi;</text>
+          <text x="245" y="153">registrator kunlik jadvalni ko‘radi.</text>
+          <text x="245" y="217">F: tizim tanlangan vaqtni band qiladi va SMS yuboradi.</text>
+          <text x="245" y="235">NF: bo‘sh vaqtlar ro‘yxati 95% hollarda &lt; 2 s ochiladi.</text>
+          <text x="245" y="253">Cheklov: ma’lumotlar O‘zbekistondagi serverda.</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> Talablar darajalari (Shifo klinikasi): yuqoridan pastga — sabab va usul</figcaption>
+  </figure>
+  <p>Bulardan tashqari loyihada yana uch tur ma’lumot talab bilan yonma-yon yuradi: <b>biznes-qoidalar</b> («qabulni 2 soat oldin bekor qilish mumkin»), <b>tashqi interfeyslar</b> («to‘lov Click Merchant API orqali») va <b>cheklovlar</b> («ochiq kodli DBMS»). Ularni ham hujjatda alohida qayd etish kerak.</p>
+
+  <h3>Nega talablar shunchalik muhim?</h3>
+  <ul>
+    <li><b>Ko‘plab tadqiqotlar</b> (masalan, Standish Group hisobotlari) loyihalar muvaffaqiyatsizligining asosiy sabablari qatorida noto‘liq, noaniq va tez-tez o‘zgaruvchan talablarni, foydalanuvchilarning kam jalb qilinishini ko‘rsatadi.</li>
+    <li>1-ma’ruzadagi simulyatorni eslang: talabdagi xatoni kech topish uni ko‘p marta qimmatlashtiradi.</li>
+    <li>Talablar — rejalashtirish, narxlash, testlash va qabul qilishning asosi. Talab bo‘lmasa, test ham bo‘lmaydi.</li>
+  </ul>
+
+  <h3>Yaxshi talabning xususiyatlari</h3>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Yaxshi talab mezonlari (ISO/IEC/IEEE 29148 asosida)</div>
+  <table><thead><tr><th>Xususiyat</th><th>Yomon</th><th>Yaxshi</th></tr></thead><tbody>
+    <tr><td><b>Bir ma’noli</b></td><td>«Hisobot tez shakllansin»</td><td>«Oylik hisobot 10 000 yozuvgacha 5 soniyadan kam vaqtda shakllanadi»</td></tr>
+    <tr><td><b>Tekshirib bo‘ladigan</b></td><td>«Interfeys qulay bo‘lsin»</td><td>«Yangi foydalanuvchi 5 ta topshiriqdan 4 tasini yo‘riqnomasiz bajaradi (foydalanuvchanlik testi)»</td></tr>
+    <tr><td><b>Atomar (yagona)</b></td><td>«Talaba baholarni ko‘radi va eksport qiladi»</td><td>Ikki alohida talab: ko‘rish; PDF ga eksport</td></tr>
+    <tr><td><b>To‘liq</b></td><td>«Chipta qaytariladi»</td><td>«…reysdan 3 soat oldingacha, 10% ushlab qolinib, pul 3 ish kunida qaytariladi»</td></tr>
+    <tr><td><b>Bajarib bo‘ladigan</b></td><td>«Tizim hech qachon to‘xtamaydi»</td><td>«Yillik mavjudlik ≥ 99,5%»</td></tr>
+    <tr><td><b>Zarur</b></td><td>«Bosh sahifada ob-havo vidjeti» (hech kim so‘ramagan)</td><td>Har bir talabning manbai (manfaatdor tomon) bor</td></tr>
+    <tr><td><b>Izlanuvchan</b></td><td>Raqamsiz, manbasiz gap</td><td>«FR-07 (manba: bosh shifokor, 12.09 intervyu)»</td></tr>
+    <tr><td><b>Izchil</b></td><td>Bir joyda «24 soat oldin», boshqasida «2 soat oldin»</td><td>Bir-biriga zid talablar yo‘q</td></tr>
+  </tbody></table></div>
+
+  <p>Quyidagi vosita — talablar uchun soddalashtirilgan «linter». U noaniq so‘zlarni topadi, o‘lchov birligi borligini va talab atomar ekanini tekshiradi. Tayyor misollarni bosing yoki o‘zingiz yozing, keyin yaxshilangan variantni kiriting.</p>
+  <div class="card" id="m04-lint">
+    <style>
+      #m04-lint textarea{width:100%;min-height:74px;background:var(--bg-2);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font:500 .92rem var(--f-body);resize:vertical;box-sizing:border-box}
+      #m04-lint .m04-ex{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #m04-lint .m04-ex button{border:1px dashed var(--line-2);background:transparent;color:var(--text-2);border-radius:6px;padding:4px 8px;font:500 .78rem var(--f-body);cursor:pointer}
+      #m04-lint .m04-ex button:hover{border-color:var(--accent);color:var(--accent)}
+      #m04-lint .m04-hl{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.95rem;line-height:1.7}
+      #m04-lint mark{background:rgba(251,113,133,.25);color:var(--text);border-bottom:2px solid var(--bad);padding:0 2px;border-radius:2px}
+      #m04-lint mark.u{background:rgba(52,211,153,.2);border-bottom-color:var(--ok)}
+      #m04-lint .m04-ck{margin-top:8px;display:grid;gap:4px}
+      #m04-lint .m04-ck div{font-size:.88rem;padding:4px 8px;border-radius:6px;background:var(--surface)}
+      #m04-lint .m04-ck .y{border-left:3px solid var(--ok)} #m04-lint .m04-ck .n{border-left:3px solid var(--bad)} #m04-lint .m04-ck .w{border-left:3px solid var(--warn)}
+      #m04-lint .m04-score{font:700 1.1rem var(--f-mono);color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Talab sifati tekshirgichi</h4>
+    <div class="m04-ex"></div>
+    <textarea class="m04-in" placeholder="Talabni shu yerga yozing…">Tizim tez va qulay ishlashi kerak.</textarea>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary m04-go" type="button">:ik-tekshir: Tahlil qilish</button><span class="m04-score"></span></div>
+    <div class="m04-hl"></div>
+    <div class="m04-ck"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-lint'); if(!w) return;
+    var STEM=['tez','tezkor','qulay','oson','sodda','yaxshi','chiroyli','zamonaviy','tushunarli','ishonchli','xavfsiz','samarali','optimal','maqbul','katta','kichik','ko‘p','kam','yetarli','moslashuvchan','intuitiv','kuchli','barqaror','universal'];
+    var NUMOK=['kam','ko‘p','katta','kichik','tez'];
+    var SUF=['','roq','ligi','lik','gina','dir','lar','li','ligini','ligida'];
+    var PHR=['imkon qadar','iloji boricha','va hokazo','va boshqalar','va h.k.','va/yoki','kerak bo‘lsa','zarur hollarda','odatda','bir nechta','foydalanuvchiga do‘stona','eng yaxshi','minimal darajada','maksimal darajada','har qanday','qisqa vaqtda','tez orada','user-friendly'];
+    var UNIT=/\d+([.,]\d+)?\s*(%|foiz|soniya|sekund|s\b|ms|millisekund|daqiqa|soat|kun|hafta|oy|yil|foydalanuvchi|so‘rov|ta|mb|gb|kb|marta|qadam|bosish|ball|so‘m|belgi|yozuv|tranzaksiya|tps|rps)/i;
+    var ACT=/(tizim|foydalanuvchi|xaridor|talaba|o‘qituvchi|admin|administrator|bemor|shifokor|registrator|sotuvchi|kassir|yo‘lovchi|haydovchi|menejer|dekan|ilova|server)/i;
+    var EX=[['Noaniq','Tizim tez va qulay ishlashi kerak.'],['«va hokazo»','Qidiruv imkon qadar yaxshi natija berishi, filtrlar va hokazo bo‘lishi lozim.'],['Ikki talab birda','Talaba baholarini ko‘ra olishi va ularni PDF ga eksport qila olishi kerak.'],['Xavfsizlik','Sayt xavfsiz bo‘lsin.'],['Yaxshi namuna','Talaba joriy semestr baholarini mobil ilovada 95% so‘rovlarda 2 soniyadan kam vaqtda ko‘ra oladi.']];
+    var ex=w.querySelector('.m04-ex'), ta=w.querySelector('.m04-in');
+    EX.forEach(function(e){ var b=document.createElement('button'); b.type='button'; b.textContent=e[0]; b.addEventListener('click',function(){ ta.value=e[1]; run(); }); ex.appendChild(b); });
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function run(){
+      var t=ta.value, lo=t.toLowerCase(), R=[], m;
+      PHR.forEach(function(p){ var i=lo.indexOf(p); while(i>=0){ R.push([i,i+p.length,p]); i=lo.indexOf(p,i+1); } });
+      var re=/[a-zA-Zʻ‘’ʼ'\-]+/g;
+      while((m=re.exec(lo))){ var wd=m[0].replace(/[’ʼ']/g,'‘'); STEM.forEach(function(s){ if(wd.indexOf(s)===0 && SUF.indexOf(wd.slice(s.length))>=0){ if(NUMOK.indexOf(s)>=0 && /\d/.test(lo.slice(Math.max(0,m.index-22),m.index))) return; R.push([m.index,m.index+m[0].length,s]); } }); }
+      R.sort(function(a,b){return a[0]-b[0];}); var C=[], last=-1; R.forEach(function(r){ if(r[0]>=last){ C.push(r); last=r[1]; } });
+      var h='', p=0; C.forEach(function(r){ h+=esc(t.slice(p,r[0]))+'<mark>'+esc(t.slice(r[0],r[1]))+'</mark>'; p=r[1]; }); h+=esc(t.slice(p));
+      var um=t.match(UNIT); if(um){ h=h.replace(esc(um[0]),'<mark class="u">'+esc(um[0])+'</mark>'); }
+      w.querySelector('.m04-hl').innerHTML=h||'<i>Bo‘sh</i>';
+      var ck=[], sc=100;
+      if(C.length){ ck.push(['n','Noaniq so‘zlar: «'+C.map(function(r){return t.slice(r[0],r[1]);}).join('», «')+'». Ularni o‘lchanadigan shart bilan almashtiring.']); sc-=Math.min(50,C.length*18); } else ck.push(['y','Noaniq so‘zlar topilmadi.']);
+      if(um) ck.push(['y','O‘lchov birligi bor: «'+um[0]+'» — talabni tekshirsa bo‘ladi.']); else { ck.push(['n','Raqam va o‘lchov birligi yo‘q. Sifat talabi bo‘lsa: qancha? qaysi sharoitda? (masalan, «95% so‘rovlarda 2 soniyadan kam»).']); sc-=25; }
+      if(ACT.test(t)) ck.push(['y','Sub’ekt ko‘rsatilgan (kim yoki nima bajaradi).']); else { ck.push(['w','Kim bajarishi aniq emas: «Tizim …» yoki «Talaba …» deb boshlang.']); sc-=10; }
+      var vaN=(lo.match(/\sva\s/g)||[]).length, fe=(lo.match(/(oladi|olishi|qiladi|beradi|yuboradi|ko‘radi|kerak|lozim|shart)/g)||[]).length;
+      if(vaN>0 && fe>=2){ ck.push(['w','«va» bilan bog‘langan bir nechta harakat bor — balki bu ikki alohida talabdir (atomarlik).']); sc-=15; } else ck.push(['y','Talab atomar ko‘rinadi.']);
+      if(t.trim().length<25){ ck.push(['w','Juda qisqa — kontekst (sharoit, chegara qiymatlar) yetishmasligi mumkin.']); sc-=10; }
+      sc=Math.max(0,sc);
+      w.querySelector('.m04-ck').innerHTML=ck.map(function(c){ return '<div class="'+c[0]+'">'+(c[0]==='y'?':ik-ok: ':(c[0]==='n'?':ik-yoq: ':':ik-ogoh: '))+c[1]+'</div>'; }).join('');
+      w.querySelector('.m04-score').textContent='Sifat: '+sc+'/100';
+    }
+    w.querySelector('.m04-go').addEventListener('click',run);
+    run();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Bu linter — soddalashtirilgan o‘quv vositasi: u so‘zlarni qidiradi, ma’noni tushunmaydi. «Xavfsiz» so‘zi ba’zan to‘g‘ri kontekstda ham ishlatiladi. Haqiqiy loyihada talablar <b>tekshiruv (review)</b> va <b>inspeksiya</b> jarayonida jamoa bilan o‘qib chiqiladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Funksional va nofunksional" data-sub="4.2-mavzu">
+  <h2>Funksional va nofunksional talablar</h2>
+  <p class="lead-p">Funksional talab tizimning <b>xatti-harakati</b>ni, nofunksional talab esa uning <b>sifati</b>ni belgilaydi. Ikkita taksi ilovasi bir xil funksiyalarga ega bo‘lishi mumkin — buyurtma, xarita, to‘lov. Lekin biri 2 soniyada mashina topadi va hech qachon «qotmaydi», boshqasi 30 soniya o‘ylaydi. Farq — nofunksional talablarda.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Funksional talablar (FR)</h4>
+      <p style="margin-top:0">Tizim <b>nima qiladi</b>: qanday kirishni qabul qiladi, qanday qayta ishlaydi, qanday natija beradi, qanday holatlarda qanday reaksiya qiladi.</p>
+      <ul style="margin:0"><li>Yo‘lovchi reyslarni shahar va sana bo‘yicha qidiradi.</li><li>Tizim to‘lov tasdiqlangach QR-chipta yaratadi.</li><li>Reys bekor qilinsa, tizim barcha yo‘lovchilarga SMS yuboradi.</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Nofunksional talablar (NFR)</h4>
+      <p style="margin-top:0">Tizim <b>qanchalik yaxshi</b> ishlaydi: tezlik, ishonchlilik, xavfsizlik, qulaylik, moslashuvchanlik. Ko‘pincha «sifat atributlari» deyiladi.</p>
+      <ul style="margin:0"><li>Qidiruv natijasi 95% so‘rovlarda 1,5 s dan tez.</li><li>Tizim 2 000 ta bir vaqtdagi foydalanuvchini ko‘taradi.</li><li>Yo‘lovchi pasport ma’lumotlari shifrlangan holda saqlanadi.</li></ul></div>
+  </div>
+
+  <h3>ISO/IEC 25010 sifat modeli</h3>
+  <p>Nofunksional talablarni tizimli yozish uchun sifat modeli ishlatiladi. Eng ko‘p tarqalgan — <b>ISO/IEC 25010:2011</b> (SQuaRE oilasi) mahsulot sifati modeli: 8 ta xarakteristika va ularning sub-xarakteristikalari. (Standartning 2023-yilgi tahririda ba’zi nomlar va tarkib yangilangan, lekin asosiy g‘oya o‘zgarmagan.) Oldingi avlodda <b>FURPS+</b> modeli (Functionality, Usability, Reliability, Performance, Supportability + cheklovlar) mashhur bo‘lgan.</p>
+  <div class="table-wrap"><div class="cap">4.2-jadval. ISO/IEC 25010:2011 xarakteristikalari va o‘lchanadigan talab namunalari</div>
+  <table><thead><tr><th>Xarakteristika</th><th>Sub-xarakteristikalar (asosiylari)</th><th>O‘lchanadigan talab namunasi</th></tr></thead><tbody>
+    <tr><td><b>Funksional moslik</b></td><td>to‘liqlik, to‘g‘rilik, maqsadga muvofiqlik</td><td>Narx hisoblash 100% test holatlarida to‘g‘ri natija beradi</td></tr>
+    <tr><td><b>Unumdorlik</b> (performance efficiency)</td><td>vaqt bo‘yicha xatti-harakat, resurslardan foydalanish, sig‘im</td><td>500 bir vaqtdagi foydalanuvchida sahifa 95% hollarda &lt; 2 s</td></tr>
+    <tr><td><b>Moslik</b> (compatibility)</td><td>birga mavjud bo‘lish, o‘zaro ishlash (interoperability)</td><td>Buyurtmalar hamkor yetkazib berish xizmatiga JSON API orqali uzatiladi</td></tr>
+    <tr><td><b>Foydalanuvchanlik</b> (usability)</td><td>o‘rganuvchanlik, ishlatish qulayligi, xatodan himoya, foydalanish imkoniyati (accessibility)</td><td>Yangi foydalanuvchi birinchi buyurtmani yo‘riqnomasiz 3 daqiqada beradi</td></tr>
+    <tr><td><b>Ishonchlilik</b> (reliability)</td><td>yetuklik, mavjudlik, nosozlikka chidamlilik, tiklanuvchanlik</td><td>Yillik mavjudlik ≥ 99,9%; nosozlikdan keyin tiklanish ≤ 15 daqiqa</td></tr>
+    <tr><td><b>Xavfsizlik</b> (security)</td><td>maxfiylik, yaxlitlik, rad etib bo‘lmaslik, hisobdorlik, autentiklik</td><td>Baho o‘zgartirilganda kim, qachon, eski va yangi qiymat jurnalga yoziladi</td></tr>
+    <tr><td><b>Qo‘llab-quvvatlanuvchanlik</b> (maintainability)</td><td>modullilik, qayta foydalanish, tahlil qilinuvchanlik, o‘zgartiriluvchanlik, testlanuvchanlik</td><td>Yangi to‘lov provayderini qo‘shish mavjud modullar kodini o‘zgartirmasdan, ≤ 5 kishi-kun</td></tr>
+    <tr><td><b>Ko‘chiriluvchanlik</b> (portability)</td><td>moslashuvchanlik, o‘rnatiluvchanlik, almashtiriluvchanlik</td><td>Ilova Android 9+ va iOS 15+ da ishlaydi; server Docker konteynerida o‘rnatiladi</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m04-fn">
+    <style>
+      #m04-fn .m04-r{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:var(--surface);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      #m04-fn .m04-r .tx{flex:1 1 300px;font-size:.9rem}
+      #m04-fn .m04-r .tx small{display:block;color:var(--text-2);margin-top:3px}
+      #m04-fn .m04-r button{border:1px solid var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:4px 10px;font:700 .78rem var(--f-mono);cursor:pointer}
+      #m04-fn .m04-r button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m04-fn .m04-r button.on.nf{background:var(--accent-2);border-color:var(--accent-2)}
+      #m04-fn select{background:var(--bg-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:4px 6px;font:500 .8rem var(--f-body)}
+      #m04-fn select[disabled]{opacity:.35}
+      #m04-fn .m04-r.ok{border-color:var(--ok)} #m04-fn .m04-r.no{border-color:var(--bad)}
+      #m04-fn .m04-out{margin-top:8px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Klassifikator: FR yoki NFR? (Bozor marketpleysi)</h4>
+    <p style="margin-top:0;font-size:.9rem">Har bir talab uchun <b>FR</b> yoki <b>NFR</b> ni tanlang. NFR bo‘lsa, ISO/IEC 25010 xarakteristikasini ham belgilang.</p>
+    <div class="m04-list"></div>
+    <div class="row"><button class="btn sm primary m04-chk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="m04-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-fn'); if(!w) return;
+    var Q=['Unumdorlik','Moslik','Foydalanuvchanlik','Ishonchlilik','Xavfsizlik','Qo‘llab-quvvatlanuvchanlik','Ko‘chiriluvchanlik'];
+    var R=[
+      ['Xaridor mahsulotni savatga qo‘sha oladi va savatdagi miqdorni o‘zgartira oladi.','F','','Tizim xatti-harakati — funksional.'],
+      ['Katalog sahifasi 95% so‘rovlarda 1,5 soniyadan tez yuklanadi.','NF','Unumdorlik','Vaqt bo‘yicha xatti-harakat.'],
+      ['Tizim yillik 99,9% vaqt mavjud bo‘ladi.','NF','Ishonchlilik','Mavjudlik — ishonchlilikning sub-xarakteristikasi (25010:2011).'],
+      ['Karta raqami tizimda saqlanmaydi, faqat to‘lov provayderining tokeni saqlanadi.','NF','Xavfsizlik','Maxfiylik talabi.'],
+      ['Sotuvchi o‘z mahsulotlari bo‘yicha oylik savdo hisobotini Excel faylida yuklab oladi.','F','','Aniq funksiya — hisobot yaratish va eksport.'],
+      ['Yangi foydalanuvchi birinchi buyurtmani yo‘riqnomasiz 3 daqiqada bera oladi.','NF','Foydalanuvchanlik','O‘rganuvchanlik va ishlatish qulayligi.'],
+      ['Mobil ilova Android 9+ va iOS 15+ qurilmalarida ishlaydi.','NF','Ko‘chiriluvchanlik','Turli muhitlarga moslashuvchanlik.'],
+      ['Yangi to‘lov provayderini qo‘shish mavjud modullar kodini o‘zgartirishni talab qilmaydi.','NF','Qo‘llab-quvvatlanuvchanlik','O‘zgartiriluvchanlik va modullilik.'],
+      ['Buyurtmalar hamkor yetkazib berish xizmatlari tizimlari bilan kelishilgan JSON API orqali almashinadi.','NF','Moslik','Boshqa tizimlar bilan o‘zaro ishlash (interoperability).'],
+      ['To‘lov tasdiqlangach tizim xaridorga buyurtma raqami bilan SMS yuboradi.','F','','Tizimning reaksiyasi — funksional.'],
+      ['Administrator qoidabuzar mahsulotni bloklay oladi.','F','','Rolga bog‘liq funksiya.']
+    ];
+    var list=w.querySelector('.m04-list'), st=[];
+    R.forEach(function(r,i){ st[i]={t:'',q:''}; var d=document.createElement('div'); d.className='m04-r';
+      var o='<option value="">xarakteristika…</option>'; Q.forEach(function(q){o+='<option>'+q+'</option>';});
+      d.innerHTML='<div class="tx">'+(i+1)+'. '+r[0]+'</div><button type="button" data-t="F">FR</button><button type="button" data-t="NF">NFR</button><select disabled>'+o+'</select>';
+      var sel=d.querySelector('select');
+      d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on','nf');}); b.classList.add('on'); var t=b.getAttribute('data-t'); if(t==='NF') b.classList.add('nf'); st[i].t=t; sel.disabled=(t!=='NF'); if(t!=='NF'){ sel.value=''; st[i].q=''; } d.classList.remove('ok','no'); }); });
+      sel.addEventListener('change',function(){ st[i].q=sel.value; d.classList.remove('ok','no'); });
+      list.appendChild(d); });
+    w.querySelector('.m04-chk').addEventListener('click',function(){
+      var ok=0, half=0; list.querySelectorAll('.m04-r').forEach(function(d,i){ var r=R[i], s=st[i], g=(s.t===r[1]&&(r[1]==='F'||s.q===r[2])), hg=(s.t===r[1]);
+        if(g) ok++; else if(hg) half++;
+        d.classList.toggle('ok',g); d.classList.toggle('no',!g); var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small');
+        m.textContent=(g?'To‘g‘ri. ':'Javob: '+(r[1]==='F'?'FR':'NFR — '+r[2])+'. ')+r[3]; d.querySelector('.tx').appendChild(m); });
+      w.querySelector('.m04-out').innerHTML='To‘liq to‘g‘ri: <b>'+ok+' / '+R.length+'</b>'+(half?' (yana '+half+' tasida turi to‘g‘ri, xarakteristika xato)':'')+'.';
+    });
+  })();
+  </script>
+
+  <h3>Nofunksional talabni o‘lchanadigan qilish</h3>
+  <p>NFR ning eng katta muammosi — noaniqlik. Uni o‘lchanadigan qilish uchun <b>sifat atributi ssenariysi</b> (SEI/Carnegie Mellon yondashuvi) qo‘llaniladi: <b>manba → stimul → muhit → artefakt → javob → javob o‘lchovi</b>.</p>
+  <div class="table-wrap"><div class="cap">4.3-jadval. Sifat atributi ssenariysi: UniTizim, sessiya natijalari kuni</div>
+  <table><thead><tr><th>Element</th><th>Qiymat</th></tr></thead><tbody>
+    <tr><td>Manba</td><td>Talabalar (mobil ilova va brauzer)</td></tr>
+    <tr><td>Stimul</td><td>Baholarni ko‘rish so‘rovi</td></tr>
+    <tr><td>Muhit</td><td>Cho‘qqi yuklama: natijalar e’lon qilingandan keyingi birinchi soat, 8 000 ta bir vaqtdagi foydalanuvchi</td></tr>
+    <tr><td>Artefakt</td><td>Baholar xizmati va ma’lumotlar bazasi</td></tr>
+    <tr><td>Javob</td><td>Baholar sahifasi ko‘rsatiladi, baho kiritish funksiyasi ishlashda davom etadi</td></tr>
+    <tr><td>Javob o‘lchovi</td><td>95% so‘rovlar 2 soniyadan tez; xatolik ulushi &lt; 0,1%</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Yodda tuting</span><p>«95% so‘rovlarda» (95-persentil, p95) deb yozish — o‘rtacha qiymatdan ko‘ra halolroq: o‘rtacha 1 soniya bo‘lsa ham, har 20-foydalanuvchi 10 soniya kutayotgan bo‘lishi mumkin.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.2-mavzu"><script type="application/json">
+  [{"s":"«Tizim qabul bekor qilinganda shifokorga bildirishnoma yuboradi» — funksional talab.","a":true,"e":"Tizimning ma’lum hodisaga reaksiyasi."},
+   {"s":"Mavjudlik (availability) ISO/IEC 25010:2011 da xavfsizlik xarakteristikasiga kiradi.","a":false,"e":"Mavjudlik — ishonchlilikning sub-xarakteristikasi."},
+   {"s":"«Ilova chiroyli bo‘lsin» — yaxshi yozilgan nofunksional talab.","a":false,"e":"O‘lchab va tekshirib bo‘lmaydi. Masalan, dizayn tizimiga moslik yoki foydalanuvchanlik testi natijasi bilan almashtiring."},
+   {"s":"«Ma’lumotlar O‘zbekiston hududidagi serverlarda saqlanadi» — cheklov.","a":true,"e":"Loyiha qarorlarini (hosting tanlovini) cheklaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Aniqlash usullari" data-sub="4.3-mavzu">
+  <h2>Talablarni aniqlash va shakllantirish usullari</h2>
+  <p class="lead-p">Talablar «yotgan joyidan olinmaydi», ular <b>aniqlanadi</b> (elicitation): manfaatdor tomonlar bilan suhbatlar, kuzatishlar va prototiplar orqali. Ko‘p hollarda odamlar nima xohlashini aniq bilmaydi yoki o‘zi uchun aniq bo‘lgan narsani aytishni unutadi.</p>
+
+  <h3>Talablar muhandisligi jarayoni</h3>
+  <div class="w-order" data-title="Jarayon bosqichlarini tartiblang" data-desc="Talablar muhandisligi bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring."><script type="application/json">
+  ["Manfaatdor tomonlarni aniqlash","Talablarni yig‘ish (elicitation)","Tahlil: ziddiyatlar, bo‘shliqlar, ustuvorlik","Spetsifikatsiya: SRS, user story, qabul mezonlari","Validatsiya: buyurtmachi bilan tekshirish va tasdiqlash","O‘zgarishlarni boshqarish va izlanuvchanlik"]
+  </script></div>
+
+  <h3>Manfaatdor tomonlar</h3>
+  <p>Talab manbai — odamlar. Birorta guruhni unutsangiz, uning talablari ham unutiladi. Yo‘lChipta uchun: yo‘lovchilar (yoshlar, keksalar, nogironligi bo‘lgan shaxslar), kassirlar, haydovchilar, dispetcherlar, tashuvchi kompaniya rahbari, buxgalteriya, to‘lov provayderi, transport sohasidagi nazorat organlari, IT-qo‘llab-quvvatlash. Ular ko‘pincha <b>ta’sir / qiziqish</b> matritsasi bilan guruhlanadi: yuqori ta’sir va yuqori qiziqishli tomonlar bilan eng yaqin ishlanadi.</p>
+
+  <h3>Talablarni yig‘ish usullari</h3>
+  <div class="table-wrap"><div class="cap">4.4-jadval. Elicitation usullari</div>
+  <table><thead><tr><th>Usul</th><th>Afzalligi</th><th>Kamchiligi</th><th>Qachon</th></tr></thead><tbody>
+    <tr><td><b>Intervyu</b></td><td>Chuqur, aniqlashtiruvchi savollar berish mumkin</td><td>Ko‘p vaqt, bitta odamning fikri</td><td>Asosiy manfaatdorlar, rahbarlar</td></tr>
+    <tr><td><b>So‘rovnoma</b></td><td>Ko‘p odamdan tez, statistik ma’lumot</td><td>Chuqurlik yo‘q, savol sifatiga bog‘liq</td><td>Minglab talaba yoki yo‘lovchi</td></tr>
+    <tr><td><b>Kuzatish</b> (shadowing)</td><td>Haqiqiy ish ko‘rinadi, «yashirin» qadamlar topiladi</td><td>Kuzatilayotgan odam o‘zini boshqacha tutishi mumkin</td><td>Registratura, kassa, ombor</td></tr>
+    <tr><td><b>Seminar</b> (workshop, JAD)</td><td>Turli tomonlar birga kelishadi, ziddiyatlar shu yerda hal bo‘ladi</td><td>Tashkil qilish qiyin, moderator kerak</td><td>Murakkab jarayonlar, ko‘p bo‘limli tashkilot</td></tr>
+    <tr><td><b>Hujjatlar tahlili</b></td><td>Rasmiy qoidalar, shakllar, qonunlar</td><td>Hujjat eskirgan bo‘lishi mumkin</td><td>Davlat, bank, tibbiyot</td></tr>
+    <tr><td><b>Prototiplash</b></td><td>«Ko‘rganda tushunadi»: interfeys talablari aniqlashadi</td><td>Buyurtmachi prototipni tayyor tizim deb o‘ylashi mumkin</td><td>Interfeysi muhim tizimlar, noaniq talablar</td></tr>
+    <tr><td><b>Aqliy hujum</b> (brainstorming)</td><td>Yangi g‘oyalar</td><td>Tartibsiz, saralash kerak</td><td>Yangi mahsulot g‘oyasi</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Vaziyat va usulni juftlang"><script type="application/json">
+  [["Minglab yo‘lovchidan qaysi to‘lov usuli qulayligini bilish","So‘rovnoma"],["Registrator aslida qanday ishlashini, qanday «aylanma yo‘llar» borligini ko‘rish","Kuzatish"],["Dekanat, buxgalteriya va IT bo‘limining zid talablarini kelishtirish","Seminar (JAD)"],["Tibbiy ma’lumotlarni saqlash bo‘yicha qonun talablarini aniqlash","Hujjatlar tahlili"],["Buyurtmachi «ko‘rsangiz tushunasiz» desa","Prototiplash"],["Bosh shifokorning maqsad va muammolarini chuqur tushunish","Intervyu"]]
+  </script></div>
+
+  <h3>User story va qabul mezonlari</h3>
+  <p>Agile jamoalarda funksional talablar ko‘pincha <b>user story</b> ko‘rinishida yoziladi. Yaxshi story <b>INVEST</b> mezonlariga javob beradi: Independent (mustaqil), Negotiable (muhokama qilinadigan), Valuable (qiymatli), Estimable (baholanadigan), Small (kichik), Testable (tekshiriladigan).</p>
+  <pre class="code"><span class="code-cap">User story + Gherkin qabul mezonlari</span><span class="tc"># US-12: Chiptani qaytarish</span>
+<span class="tb">Yo‘lovchi sifatida</span> men sotib olgan chiptamni qaytarishni xohlayman,
+<span class="tb">toki</span> rejam o‘zgarsa pulimni yo‘qotmay.
+
+<span class="tc">Ssenariy 1: o‘z vaqtida qaytarish</span>
+  <span class="ts">Berilgan</span> (Given)  reysgacha 5 soat qolgan va chipta to‘langan
+  <span class="ts">Qachon</span>   (When)   yo‘lovchi «Chiptani qaytarish» tugmasini bosadi
+  <span class="ts">Unda</span>    (Then)   chipta holati «qaytarilgan» bo‘ladi,
+                   o‘rindiq sotuvga qaytadi va 90% summa 3 ish kunida qaytariladi
+
+<span class="tc">Ssenariy 2: kech qaytarish</span>
+  <span class="ts">Berilgan</span> reysgacha 2 soat qolgan
+  <span class="ts">Qachon</span>   yo‘lovchi qaytarishga urinadi
+  <span class="ts">Unda</span>    tizim «Qaytarish muddati o‘tgan (3 soat)» xabarini ko‘rsatadi</pre>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Given/When/Then shakli <b>Gherkin</b> tili deyiladi. Cucumber, Behave (Python), SpecFlow kabi vositalar bu matnni bevosita avtomatik testga aylantira oladi — talab va test bitta hujjatga aylanadi.</p></div>
+
+  <h3>Talablarni ustuvorlashtirish: MoSCoW</h3>
+  <p>Byudjet va vaqt cheklangan, talablar esa doim ko‘p. <b>MoSCoW</b> usuli (DSDM metodologiyasidan) har bir talabni to‘rt guruhga ajratadi: <b>Must</b> — bo‘lmasa reliz ma’nosiz; <b>Should</b> — muhim, lekin vaqtincha aylanib o‘tish mumkin; <b>Could</b> — bo‘lsa yaxshi; <b>Won’t (this time)</b> — bu relizda emas. DSDM tavsiyasiga ko‘ra Must talablar reliz mehnat hajmining taxminan 60 foizidan oshmasligi kerak — qolgani xavf uchun zaxira.</p>
+  <div class="card" id="m04-msc">
+    <style>
+      #m04-msc .m04-it{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;background:var(--surface)}
+      #m04-msc .m04-it .nm{flex:1 1 260px;font-size:.9rem}
+      #m04-msc .m04-it .nm small{display:block;color:var(--text-2)}
+      #m04-msc .m04-it .sp{font:700 .78rem var(--f-mono);color:var(--text-2);width:48px}
+      #m04-msc .m04-it button{width:34px;border:1px solid var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:4px 0;font:700 .8rem var(--f-mono);cursor:pointer}
+      #m04-msc .m04-it button.on[data-v=M]{background:#FB7185;color:#0B1B33;border-color:#FB7185}
+      #m04-msc .m04-it button.on[data-v=S]{background:#FDE68A;color:#0B1B33;border-color:#FDE68A}
+      #m04-msc .m04-it button.on[data-v=C]{background:#7DD3FC;color:#0B1B33;border-color:#7DD3FC}
+      #m04-msc .m04-it button.on[data-v=W]{background:#7690B2;color:#0B1B33;border-color:#7690B2}
+      #m04-msc .m04-it.ok{border-color:var(--ok)} #m04-msc .m04-it.no{border-color:var(--bad)}
+      #m04-msc .m04-cap{position:relative;height:26px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:10px;display:flex}
+      #m04-msc .m04-cap div{height:100%;transition:width .3s;font:700 .72rem var(--f-mono);color:#0B1B33;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      #m04-msc .m04-cap .ln{position:absolute;top:0;bottom:0;width:2px;background:var(--text)}
+      #m04-msc .m04-info{font:500 .85rem var(--f-mono);margin-top:6px;color:var(--text-2)}
+      #m04-msc .m04-out{margin-top:8px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-royxat: Reliz 1.0 rejalashtiruvchi: Yo‘lChipta MVP</h4>
+    <p style="margin-top:0;font-size:.9rem">Jamoaning birinchi reliz uchun sig‘imi — <b>48 story point (SP)</b>. Har bir talabga M / S / C / W belgisini qo‘ying. Shkala Must (qizil) va Should (sariq) yuklamasini ko‘rsatadi; oq chiziq — sig‘imning 60 foizi.</p>
+    <div class="m04-list"></div>
+    <div class="m04-cap"><div class="m" style="background:#FB7185;width:0"></div><div class="s" style="background:#FDE68A;width:0"></div><span class="ln" style="left:60%"></span></div>
+    <div class="m04-info"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary m04-chk" type="button">:ik-tekshir: Ekspert bahosi bilan solishtirish</button></div>
+    <div class="m04-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-msc'); if(!w) return;
+    var CAP=48;
+    var I=[['Reyslarni shahar va sana bo‘yicha qidirish',5,'M','Qidiruvsiz chipta sotib bo‘lmaydi.'],['Onlayn to‘lov (Payme / Click)',8,'M','MVP ning asosiy qiymati — onlayn sotib olish.'],['To‘lovdan keyin QR-chipta olish',5,'M','Yo‘lovchi chiptasiz avtobusga chiqa olmaydi.'],['Haydovchi ilovasida QR-chiptani skanerlash',5,'M','Chiptani tekshirish imkoni bo‘lmasa, tizim ishlamaydi.'],['Admin: reyslar jadvalini kiritish',5,'M','Reyslar bo‘lmasa, sotadigan narsa yo‘q.'],['O‘rindiqni avtobus sxemasidan tanlash',8,'S','Muhim, lekin vaqtincha o‘rindiq avtomatik berilishi mumkin.'],['Chiptani qaytarish va pulni qaytarish',5,'S','Muhim; birinchi oylarda qo‘lda (kassa orqali) bajarish mumkin.'],['O‘zbek va rus tilidagi interfeys',3,'S','Auditoriya uchun muhim, lekin birinchi haftalarda bitta til bilan boshlash mumkin.'],['Reysdan 2 soat oldin SMS-eslatma',3,'C','Foydali, lekin usiz ham tizim ishlaydi.'],['Bonus ballar dasturi',8,'C','Sodiqlik dasturi — keyingi relizlar uchun yaxshi g‘oya.'],['Ovozli yordamchi orqali chipta sotib olish',13,'W','Qimmat va MVP maqsadiga bog‘liq emas.']];
+    var list=w.querySelector('.m04-list'), v=[];
+    I.forEach(function(it,i){ v[i]=''; var d=document.createElement('div'); d.className='m04-it';
+      d.innerHTML='<div class="nm">'+it[0]+'</div><span class="sp">'+it[1]+' SP</span><button type="button" data-v="M">M</button><button type="button" data-v="S">S</button><button type="button" data-v="C">C</button><button type="button" data-v="W">W</button>';
+      d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); v[i]=b.getAttribute('data-v'); d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); bar(); }); });
+      list.appendChild(d); });
+    function sum(k){ var s=0; I.forEach(function(it,i){ if(v[i]===k) s+=it[1]; }); return s; }
+    function bar(){
+      var m=sum('M'), s=sum('S'), c=sum('C');
+      w.querySelector('.m04-cap .m').style.width=Math.min(100,m*100/CAP)+'%'; w.querySelector('.m04-cap .m').textContent=m?'M '+m:'';
+      w.querySelector('.m04-cap .s').style.width=Math.max(0,Math.min(100-m*100/CAP,s*100/CAP))+'%'; w.querySelector('.m04-cap .s').textContent=s?'S '+s:'';
+      var msg='Must: '+m+' SP ('+Math.round(m*100/CAP)+'%), Should: '+s+' SP, Could: '+c+' SP. Sig‘im: '+CAP+' SP.';
+      if(m>CAP) msg+=' Must sig‘imdan oshdi — reliz bajarilmaydi!'; else if(m>CAP*0.6) msg+=' Must 60% dan ko‘p — zaxira juda kam.'; if(m+s>CAP) msg+=' Must + Should sig‘imga sig‘maydi: Should ning bir qismi keyingi relizga o‘tadi.';
+      w.querySelector('.m04-info').textContent=msg;
+    }
+    w.querySelector('.m04-chk').addEventListener('click',function(){
+      var ok=0; list.querySelectorAll('.m04-it').forEach(function(d,i){ var g=v[i]===I[i][2]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var e=document.createElement('small'); e.textContent=(g?'Mos. ':'Ekspert: '+I[i][2]+'. ')+I[i][3]; d.querySelector('.nm').appendChild(e); });
+      w.querySelector('.m04-out').innerHTML='Ekspert bahosi bilan moslik: <b>'+ok+' / '+I.length+'</b>. Ekspert variantida Must = 28 SP (58%), Should = 16 SP — jami 44 SP, sig‘imga sig‘adi; Could bandlar vaqt qolsa olinadi. Ustuvorlik — muhokama mavzusi: farqli javobingizni argument bilan himoya qila olsangiz, u ham to‘g‘ri bo‘lishi mumkin.';
+    });
+    bar();
+  })();
+  </script>
+  <p>Boshqa mashhur usullar: <b>Kano modeli</b> (asosiy, kutilgan va «hayratlantiruvchi» xususiyatlar), <b>qiymat / murakkablik matritsasi</b>, juft taqqoslash va 100 ballni taqsimlash.</p>
+
+  <h3>Talablarni hujjatlashtirish: SRS va izlanuvchanlik</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: SRS tuzilmasi (namuna)</h4><ol style="margin:0;font-size:.9rem">
+      <li>Kirish: maqsad, ko‘lam, atamalar, havolalar</li>
+      <li>Umumiy tavsif: mahsulot konteksti, foydalanuvchilar, cheklovlar, farazlar</li>
+      <li>Funksional talablar (ID, tavsif, manba, ustuvorlik, qabul mezoni)</li>
+      <li>Tashqi interfeyslar: foydalanuvchi, apparat, dasturiy, aloqa</li>
+      <li>Nofunksional talablar (ISO/IEC 25010 bo‘yicha)</li>
+      <li>Ilovalar: modellar, glossariy</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">:ik-havola: Izlanuvchanlik matritsasi (parcha)</h4>
+      <div class="table-wrap" style="margin:0"><table><thead><tr><th>Talab</th><th>Manba</th><th>Loyiha</th><th>Test</th></tr></thead><tbody>
+        <tr><td>FR-03 QR-chipta</td><td>Tashuvchi rahbari</td><td>TicketService, UC-04</td><td>TC-11, TC-12</td></tr>
+        <tr><td>NFR-02 p95 &lt; 1,5 s</td><td>Seminar 14.10</td><td>Kesh, indeks</td><td>Yuklama testi LT-1</td></tr>
+        <tr><td>FR-09 Qaytarish</td><td>US-12</td><td>RefundService</td><td>TC-30…TC-33</td></tr>
+      </tbody></table></div>
+      <p style="margin:6px 0 0;font-size:.88rem">Talab o‘zgarsa, matritsa qaysi kod va testlarni yangilash kerakligini ko‘rsatadi.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Misol</th><th>Tuzatish</th></tr></thead><tbody>
+    <tr><td>Yechimni talab sifatida yozish</td><td>«Tizim MongoDB ishlatishi kerak» (aslida asos yo‘q)</td><td>Ehtiyojni yozing; texnologiya — loyiha qarori yoki asoslangan cheklov</td></tr>
+    <tr><td>O‘lchovsiz NFR</td><td>«Tizim tez ishlashi kerak»</td><td>«p95 javob vaqti &lt; 2 s, 500 ta bir vaqtdagi foydalanuvchida»</td></tr>
+    <tr><td>Bir talabda bir nechta talab</td><td>«Ko‘radi, tahrirlaydi va eksport qiladi»</td><td>Har birini alohida ID bilan</td></tr>
+    <tr><td>Faqat «baxtli yo‘l»</td><td>To‘lov muvaffaqiyatsiz bo‘lsa nima bo‘lishi yozilmagan</td><td>Xato va istisno ssenariylarini ham yozing</td></tr>
+    <tr><td>Hammasi «Must»</td><td>50 ta talabning 48 tasi M</td><td>Sig‘imga qarab ustuvorlashtiring; Must ≤ ~60%</td></tr>
+    <tr><td>Manfaatdorlardan birini unutish</td><td>Haydovchi ilovasi talablari umuman yig‘ilmagan</td><td>Stakeholder ro‘yxati va matritsasi bilan boshlang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Darajalar: biznes → foydalanuvchi → tizim (FR + NFR); yonida biznes-qoidalar, interfeyslar, cheklovlar.</li>
+    <li>Yaxshi talab: bir ma’noli, tekshiriladigan, atomar, to‘liq, bajariladigan, zarur, izlanuvchan, izchil.</li>
+    <li>FR — nima qiladi; NFR — qanchalik yaxshi; ISO/IEC 25010: 8 xarakteristika.</li>
+    <li>NFR = raqam + birlik + sharoit (p95, bir vaqtdagi foydalanuvchilar).</li>
+    <li>Usullar: intervyu, so‘rovnoma, kuzatish, seminar, hujjatlar, prototip; shakllar: user story + Given/When/Then; MoSCoW.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-taqiq:</span><b>«Tez ishlasin»</b>Bu istak. Talab: «reyslar ro‘yxati p95 &lt; 1,5 s, 2 000 foydalanuvchida».</div>
+    <div><span class="e">:ik-qalqon:</span><b>«Xavfsiz bo‘lsin»</b>Talab: «parollar bcrypt bilan, 5 ta xato urinishdan keyin 15 daqiqaga blok».</div>
+    <div><span class="e">:ik-talaba:</span><b>User story</b>«Talaba sifatida men baholarim e’lon qilinganda bildirishnoma olishni xohlayman, toki ularni o‘z vaqtida bilay».</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Biznes talabi tizimning qaysi tugmasi qanday ishlashini belgilaydi.","a":false,"e":"Biznes talabi — tashkilot darajasidagi maqsad; tugmaning xatti-harakati — tizim talabi."},
+   {"s":"INVEST mezonidagi «T» harfi «Testable» — tekshiriladigan degani.","a":true,"e":"Har bir story qabul mezonlari bilan tekshirilishi kerak."},
+   {"s":"Prototiplash interfeys talablari noaniq bo‘lganda ayniqsa foydali.","a":true,"e":"Foydalanuvchi ko‘rib, aniq fikr bildiradi."},
+   {"s":"MoSCoW dagi «W» — «Want», ya’ni eng ko‘p xohlangan talablar.","a":false,"e":"Won’t (this time) — bu relizda bajarilmaydigan talablar."},
+   {"s":"Izlanuvchanlik matritsasi talab o‘zgarganda qaysi testlarni yangilash kerakligini ko‘rsatadi.","a":true,"e":"RTM talab, loyiha elementi va testlarni bog‘laydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Registraturadagi kutish vaqtini 4 baravar qisqartirish» — bu qaysi darajadagi talab?","o":["Biznes talabi","Tizim talabi","Cheklov","Qabul mezoni"],"a":0,"e":"Tashkilot maqsadi."},
+   {"q":"Qaysi biri funksional talab?","o":["Tizim chipta qaytarilganda o‘rindiqni sotuvga qaytaradi","Sahifa 2 soniyada ochiladi","Tizim 99,9% mavjud","Ilova iOS 15+ da ishlaydi"],"a":0,"e":"Tizimning xatti-harakati."},
+   {"q":"«Yillik mavjudlik ≥ 99,9%» ISO/IEC 25010:2011 ning qaysi xarakteristikasiga tegishli?","o":["Ishonchlilik","Unumdorlik","Ko‘chiriluvchanlik","Foydalanuvchanlik"],"a":0,"e":"Mavjudlik — ishonchlilik sub-xarakteristikasi."},
+   {"q":"Qaysi talab eng yaxshi yozilgan?","o":["Hisobot 10 000 yozuvgacha 5 soniyadan kam vaqtda shakllanadi","Hisobot tez shakllanadi","Hisobot imkon qadar tez bo‘lsin","Hisobot va hokazolar qulay bo‘lsin"],"a":0,"e":"Bir ma’noli va o‘lchanadigan."},
+   {"q":"Registrator aslida qanday ishlashini ko‘rish uchun eng mos usul?","o":["Kuzatish","So‘rovnoma","Aqliy hujum","Hujjatlar tahlili"],"a":0,"e":"Kuzatish «yashirin» qadamlarni ko‘rsatadi."},
+   {"q":"User story ning to‘g‘ri shakli qaysi?","o":["[Rol] sifatida men [harakat]ni xohlayman, toki [foyda]","Tizim [funksiya]ni bajaradi","Agar [shart] bo‘lsa, [natija]","[Modul] → [modul]"],"a":0,"e":"Rol, maqsad va foyda."},
+   {"q":"Given/When/Then shaklidagi qabul mezonlari tili qanday ataladi?","o":["Gherkin","UML","BPMN","SQL"],"a":0,"e":"Cucumber va Behave vositalari ishlatadi."},
+   {"q":"DSDM tavsiyasiga ko‘ra Must talablar reliz hajmining qancha qismidan oshmasligi kerak?","o":["Taxminan 60%","100%","10%","90%"],"a":0,"e":"Qolgani xavf uchun zaxira."},
+   {"q":"«Ma’lumotlar O‘zbekiston hududidagi serverlarda saqlanadi» — bu…","o":["Cheklov","Funksional talab","User story","Biznes maqsadi"],"a":0,"e":"Loyiha qarorini cheklaydigan shart."},
+   {"q":"Sifat atributi ssenariysida «javob o‘lchovi» qaysi?","o":["95% so‘rovlar 2 soniyadan tez","Talabalar","Cho‘qqi yuklama","Baholar xizmati"],"a":0,"e":"Manba — talabalar, muhit — cho‘qqi yuklama, artefakt — xizmat."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Talab nima? Uni istakdan nima ajratib turadi?</summary><p>Foydalanuvchi muammosini hal qilish yoki shartnoma/standartni bajarish uchun zarur shart yoki imkoniyatning hujjatlashtirilgan ifodasi. Talab tekshirib bo‘ladigan va bir ma’noli bo‘ladi, istak esa noaniq.</p></details>
+    <details class="qa"><summary>Talablar darajalarini misol bilan tushuntiring.</summary><p>Biznes (kutishni qisqartirish) → foydalanuvchi (bemor onlayn yoziladi) → tizim (FR: vaqtni band qiladi; NFR: ro‘yxat 2 s da ochiladi).</p></details>
+    <details class="qa"><summary>Yaxshi talabning kamida 6 ta xususiyatini ayting.</summary><p>Bir ma’noli, tekshirib bo‘ladigan, atomar, to‘liq, bajarib bo‘ladigan, zarur, izlanuvchan, izchil.</p></details>
+    <details class="qa"><summary>Funksional va nofunksional talablarning farqi nimada?</summary><p>FR — tizim nima qiladi (xatti-harakat); NFR — qanchalik yaxshi qiladi (sifat atributlari: tezlik, ishonchlilik, xavfsizlik va h.k.).</p></details>
+    <details class="qa"><summary>ISO/IEC 25010:2011 ning 8 xarakteristikasini sanab bering.</summary><p>Funksional moslik, unumdorlik, moslik, foydalanuvchanlik, ishonchlilik, xavfsizlik, qo‘llab-quvvatlanuvchanlik, ko‘chiriluvchanlik.</p></details>
+    <details class="qa"><summary>Nofunksional talabni qanday qilib o‘lchanadigan qilish mumkin?</summary><p>Sifat atributi ssenariysi: manba, stimul, muhit, artefakt, javob, javob o‘lchovi; raqam, birlik va sharoitni ko‘rsatish (masalan, p95 &lt; 2 s, 500 foydalanuvchida).</p></details>
+    <details class="qa"><summary>Talablarni yig‘ish usullarini va ularning qo‘llanish sharoitlarini ayting.</summary><p>Intervyu (chuqur), so‘rovnoma (ko‘p odam), kuzatish (haqiqiy jarayon), seminar (ziddiyatlarni hal qilish), hujjatlar (rasmiy qoidalar), prototip (interfeys).</p></details>
+    <details class="qa"><summary>User story va qabul mezonlari qanday yoziladi?</summary><p>«[Rol] sifatida men [harakat]ni xohlayman, toki [foyda]»; qabul mezonlari — Given/When/Then (Berilgan/Qachon/Unda).</p></details>
+    <details class="qa"><summary>MoSCoW usulini tushuntiring.</summary><p>Must — shart, Should — muhim, Could — bo‘lsa yaxshi, Won’t — bu safar emas. Must ~60% dan oshmasligi tavsiya etiladi.</p></details>
+    <details class="qa"><summary>Izlanuvchanlik matritsasi nima uchun kerak?</summary><p>Talabni manbasi, loyiha elementlari va testlari bilan bog‘laydi; o‘zgarish ta’sirini baholash va qamrovni tekshirish imkonini beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlariga qo‘yiladigan funksional va nofunksional talablarni shakllantirish»</b> (10 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun kamida 8 ta manfaatdor tomonni aniqlang va ularni ta’sir/qiziqish matritsasiga joylang.</li>
+    <li>Kamida <b>10 ta funksional talab</b>ni user story ko‘rinishida yozing; ulardan 3 tasiga Given/When/Then qabul mezonlarini (shu jumladan bitta xato ssenariysi) qo‘shing.</li>
+    <li>Kamida <b>6 ta nofunksional talab</b> yozing — har biri ISO/IEC 25010 xarakteristikasiga bog‘langan va o‘lchanadigan bo‘lsin; bittasini to‘liq sifat atributi ssenariysi shaklida bering.</li>
+    <li>Barcha talablarni MoSCoW bo‘yicha ustuvorlashtiring (story point bilan) va 5 ta talab uchun izlanuvchanlik matritsasini tuzing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tizim"><script type="application/json">
+  ["Universitet kutubxonasining elektron kitob berish tizimi","Talabalar yotoqxonasini taqsimlash tizimi","Fitnes-klub abonement va mashg‘ulotlar tizimi","Dorixona tarmog‘ining onlayn buyurtma tizimi","Shahar taksi xizmati ilovasi","Mehmonxona bron qilish tizimi","Maktab elektron kundaligi","Kinoteatr chiptalarini onlayn sotish tizimi","Avtoservis buyurtmalari tizimi","Kommunal to‘lovlar portali","Ishga yollash portali","Oziq-ovqat yetkazib berish xizmati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Manfaatdor tomonlar to‘liq, matritsa to‘g‘ri</td><td>0,5</td></tr>
+    <tr><td>10 ta FR user story shaklida, INVEST ga mos, qabul mezonlari to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>6 ta NFR o‘lchanadigan va 25010 ga to‘g‘ri bog‘langan</td><td>1,5</td></tr>
+    <tr><td>MoSCoW va izlanuvchanlik matritsasi mantiqiy</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish va savodxonlik</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Talab ≠ istak</b>Talab bir ma’noli, tekshiriladigan va hujjatlashtirilgan bo‘ladi.</div>
+    <div><b>Darajalar</b>Biznes → foydalanuvchi → tizim; yonida biznes-qoidalar, interfeyslar, cheklovlar.</div>
+    <div><b>Sifat mezonlari</b>Bir ma’noli, atomar, to‘liq, bajariladigan, zarur, izlanuvchan, izchil.</div>
+    <div><b>FR va NFR</b>Nima qiladi va qanchalik yaxshi qiladi.</div>
+    <div><b>ISO/IEC 25010</b>8 xarakteristika — NFR ni tizimli yozish uchun karkas.</div>
+    <div><b>O‘lchov</b>Raqam + birlik + sharoit; p95 o‘rtachadan halolroq.</div>
+    <div><b>Aniqlash</b>Intervyu, so‘rovnoma, kuzatish, seminar, hujjatlar, prototip — vaziyatga qarab.</div>
+    <div><b>Shakl va ustuvorlik</b>User story + Given/When/Then; MoSCoW; izlanuvchanlik matritsasi.</div>
+  </div>
+</section>

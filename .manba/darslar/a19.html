@@ -1,0 +1,637 @@
+<!--meta
+{
+  "lead": "Klinika tizimida tashxislar, HEMIS’da baholar, marketpleysda karta to‘lovlari — bular hujumchi uchun eng qimmat ma’lumotlar. Bugun xavfsizlikni loyiha bosqichida tashkil etasiz: STRIDE bilan tahdidlarni modellash, rollar asosidagi kirish nazorati (RBAC) matritsasi, parollarni to‘g‘ri saqlash, SQL in’eksiyadan himoya, bloklash siyosati va o‘zgarmas audit jurnali.",
+  "goals": [
+    "tizim ma’lumot oqimlari bo‘yicha STRIDE tahdid modelini tuza olasiz",
+    "har bir tahdid uchun mos himoya chorasini tanlab, xavfni baholay olasiz",
+    "eng kam imtiyoz tamoyili asosida RBAC matritsasini loyihalay olasiz",
+    "parol siyosatini va parolni tuz bilan sekin xeshlab saqlashni (PBKDF2) amalga oshira olasiz",
+    "parametrlangan so‘rov bilan SQL in’eksiyani yo‘q qila olasiz",
+    "kirishni bloklash va audit jurnalini (trigger bilan) loyihalay olasiz"
+  ],
+  "z": "Xavfsizlik — chizmada boshlanadi",
+  "pyto": "Xavfsizlikni loyihaning oxiriga «qo‘shib qo‘yish» — tayyor uyga poydevor quyishga o‘xshaydi. Har bir talab, diagramma va jadval uchun bitta savol bering: <b>«Buni kim, qanday qilib suiiste’mol qilishi mumkin?»</b> Javoblar — xavfsizlik talablari."
+}
+-->
+<div class="hook"><b class="q">Talaba o‘z bahosini qanday qilib «5» ga aylantirdi?</b><p>Universitetning eski baholar tizimida o‘qituvchi sahifasi manzili <code>/baho/tahrir?id=1520</code> edi. Bir talaba o‘z bahosi sahifasini ochib, manzildagi raqamni o‘zgartirib ko‘rdi — sahifa ochildi va «Saqlash» ishladi. Tizim faqat «tizimga kirganmi?» deb tekshirgan, «bu baho shu foydalanuvchiga tegishlimi va unga tahrir huquqi bormi?» deb emas. Bu xato kodda emas, <b>loyihada</b> edi: kirish nazorati qoidalari hech qayerda yozilmagan. Bugun shunday qoidalarni chizma bosqichida yozamiz va sinaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Axborot tizimi xavfsizligini tashkil etishda ishlatiladigan 8 ta atama.</p>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"CIA uchligi (Confidentiality, Integrity, Availability)","d":"Xavfsizlikning uch maqsadi: <b>maxfiylik</b> (tashxisni begona ko‘rmasin), <b>yaxlitlik</b> (bahoni ruxsatsiz o‘zgartirib bo‘lmasin), <b>foydalanish imkoniyati</b> (tizim imtihon kuni ishlasin)."},
+   {"t":"Autentifikatsiya va avtorizatsiya","d":"Autentifikatsiya — «Siz kimsiz?» (parol, SMS kod, ERI). Avtorizatsiya — «Sizga nima mumkin?» (rol va qoidalar). Hook’dagi xato — avtorizatsiya yo‘qligi."},
+   {"t":"STRIDE","d":"Tahdidlarni toifalash modeli: Spoofing (o‘zini boshqa qilib ko‘rsatish), Tampering (o‘zgartirish), Repudiation (inkor etish), Information disclosure (sizib chiqish), Denial of service (xizmatni to‘xtatish), Elevation of privilege (huquqni oshirish)."},
+   {"t":"RBAC (Role-Based Access Control)","d":"Huquqlar foydalanuvchiga emas, <b>rol</b>ga beriladi (bemor, shifokor, registrator); foydalanuvchi rolga biriktiriladi. Qo‘shimcha shartlar (faqat o‘z kartasi) — atributga asoslangan qoidalar (ABAC)."},
+   {"t":"Eng kam imtiyoz (least privilege)","d":"Har bir foydalanuvchi va dastur qismi faqat o‘z vazifasi uchun zarur minimal huquqqa ega bo‘ladi. Registrator tashxisni o‘qimaydi."},
+   {"t":"Xesh va tuz (hash + salt)","d":"Parol saqlanmaydi — undan bir tomonlama xesh saqlanadi. Tuz — har bir foydalanuvchi uchun tasodifiy qo‘shimcha; bir xil parollar har xil xeshga aylanadi. Sekin funksiyalar: PBKDF2, bcrypt, Argon2."},
+   {"t":"SQL in’eksiya (SQL injection)","d":"Foydalanuvchi kiritgan matn SQL so‘rovning bir qismi bo‘lib qolishi: <code>sardor' --</code> parol tekshiruvini «o‘chiradi». Himoya — parametrlangan so‘rovlar."},
+   {"t":"Audit jurnali (audit log)","d":"Kim, qachon, nimani, qaysi qiymatdan qaysiga o‘zgartirganining o‘zgarmas yozuvi. Inkor etish (repudiation) tahdidiga qarshi asosiy chora."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimi xavfsizligini tashkil etish</strong> — himoya qilinadigan aktivlarni (ma’lumotlar, xizmatlar) aniqlash, ularga tahdidlarni modellash, xavfni baholash va tahdidlarni kamaytiruvchi texnik (autentifikatsiya, kirish nazorati, shifrlash, audit) hamda tashkiliy (siyosat, rollar, tartib-qoidalar) choralarni loyiha talablariga aylantirish jarayoni. O‘zbekistonda shaxsga doir ma’lumotlarni qayta ishlash alohida qonun bilan tartibga solinadi — tibbiy va ta’lim tizimlarida bu talablar loyihaga albatta kiritiladi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Ko‘p qatlamli himoya (defense in depth)">
+      <defs><pattern id="a19-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="260" fill="#0B1B33"/><rect width="720" height="260" fill="url(#a19-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11">
+        <rect x="20" y="14" width="430" height="232" rx="12" fill="none" stroke="#7DD3FC" stroke-opacity=".5"/>
+        <rect x="45" y="40" width="380" height="186" rx="12" fill="none" stroke="#7DD3FC" stroke-opacity=".65"/>
+        <rect x="70" y="66" width="330" height="140" rx="12" fill="none" stroke="#7DD3FC" stroke-opacity=".8"/>
+        <rect x="95" y="92" width="280" height="94" rx="12" fill="none" stroke="#FDE68A"/>
+        <rect x="160" y="116" width="150" height="46" rx="8" fill="#FDE68A" fill-opacity=".12" stroke="#FDE68A" stroke-width="1.8"/>
+        <text x="235" y="138" fill="#FDE68A" text-anchor="middle" font-weight="600">MA’LUMOTLAR</text><text x="235" y="154" fill="#AFC6E2" text-anchor="middle" font-size="9">tashxis, baho, karta</text>
+        <text x="30" y="30" fill="#7DD3FC">tarmoq: TLS, faervol, rate limit</text>
+        <text x="55" y="56" fill="#7DD3FC">kirish: parol + 2FA, bloklash</text>
+        <text x="80" y="82" fill="#7DD3FC">ilova: RBAC, validatsiya, parametrlangan SQL</text>
+        <text x="105" y="108" fill="#FDE68A" font-size="10">baza: shifrlash, minimal huquqli DB foydalanuvchi</text>
+        <text x="470" y="40" fill="#EAF4FF">Har qatlam alohida to‘siq:</text>
+        <text x="470" y="62" fill="#AFC6E2">biri yiqilsa, keyingisi ushlaydi.</text>
+        <text x="470" y="100" fill="#34D399">+ audit jurnali (hamma qatlam)</text>
+        <text x="470" y="122" fill="#34D399">+ zaxira nusxa (availability)</text>
+        <text x="470" y="144" fill="#34D399">+ tashkiliy choralar: siyosat,</text>
+        <text x="470" y="160" fill="#34D399">  o‘qitish, rollarni qayta ko‘rish</text>
+        <text x="470" y="200" fill="#FB7185">Eng zaif bo‘g‘in ko‘pincha —</text>
+        <text x="470" y="216" fill="#FB7185">odam va noto‘g‘ri sozlama</text>
+      </g>
+    </svg>
+    <figcaption><b>19.1-rasm.</b> Ko‘p qatlamli himoya: ma’lumotgacha bo‘lgan har bir qatlamda o‘z nazorati</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">19.1-jadval. STRIDE: tahdid, buziladigan xossa va odatiy chora</div>
+  <table><thead><tr><th>Tahdid</th><th>Buziladi</th><th>Klinika misoli</th><th>Odatiy chora</th></tr></thead><tbody>
+    <tr><td><b>S</b>poofing</td><td>autentifikatsiya</td><td>o‘g‘irlangan parol bilan shifokor nomidan kirish</td><td>kuchli parol, 2FA, bloklash</td></tr>
+    <tr><td><b>T</b>ampering</td><td>yaxlitlik</td><td>tashxis yoki baho yozuvini o‘zgartirish</td><td>avtorizatsiya, parametrlangan SQL, imzo, audit</td></tr>
+    <tr><td><b>R</b>epudiation</td><td>javobgarlik</td><td>«Men bu retseptni yozmaganman»</td><td>o‘zgarmas audit jurnali, vaqt belgisi</td></tr>
+    <tr><td><b>I</b>nformation disclosure</td><td>maxfiylik</td><td>bemorlar ro‘yxati ochiq API orqali sizib chiqdi</td><td>RBAC, shifrlash (TLS, bazada), minimal javob</td></tr>
+    <tr><td><b>D</b>enial of service</td><td>foydalanish imkoniyati</td><td>yozilish sahifasiga ommaviy so‘rovlar</td><td>rate limit, kesh, masshtablash</td></tr>
+    <tr><td><b>E</b>levation of privilege</td><td>avtorizatsiya</td><td>bemor manzildagi id ni o‘zgartirib boshqa kartani ochadi</td><td>har so‘rovda server tomonida huquq + egalik tekshiruvi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Tizimga kirgan foydalanuvchi uchun huquqni tekshirish shart emas — autentifikatsiya yetarli.","a":false,"e":"Hook’dagi xato aynan shu: autentifikatsiya «kim»ni aniqlaydi, «nima mumkin»ni emas."},
+   {"s":"Parollarni shifrlab (qaytariladigan usulda) saqlash eng to‘g‘ri yo‘l.","a":false,"e":"Shifr kaliti o‘g‘irlansa, hamma parol ochiladi. Parol tuz bilan sekin bir tomonlama xeshlanadi."},
+   {"s":"Frontendda tugmani yashirish kirish nazoratining yetarli usuli emas.","a":true,"e":"Hujumchi API ga to‘g‘ridan-to‘g‘ri so‘rov yuboradi. Huquq har doim serverda tekshiriladi."},
+   {"s":"Audit jurnali STRIDE dagi «Repudiation» tahdidiga qarshi chora.","a":true,"e":"Kim, qachon, nima qilgani o‘zgarmas yozilsa, harakatni inkor etish qiyinlashadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlikni tashkil etish" data-sub="19-amaliy">
+  <h2>Axborot tizimi xavfsizligini tashkil etish</h2>
+  <p class="lead-p">Ish rejasi: <b>1)</b> aktivlar va ma’lumot oqimlari, <b>2)</b> STRIDE tahdid modeli va xavfni baholash, <b>3)</b> kirish nazorati matritsasi, <b>4)</b> autentifikatsiya va parol saqlash, <b>5)</b> kod darajasidagi himoya (in’eksiya), <b>6)</b> audit. Har biri loyiha hujjatining «Xavfsizlik» bo‘limiga tushadi.</p>
+
+  <h3>Namunaviy topshiriq 1. Klinika: tahdid modeli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Aktivlarni sanang va baholang</div><p>Tibbiy karta va tashxislar (maxfiylik — juda yuqori), qabullar jadvali (foydalanish imkoniyati — yuqori), foydalanuvchi hisoblari (yaxlitlik — yuqori), statistik hisobotlar (o‘rta).</p></li>
+    <li><div class="st-title">DFD chizing va ishonch chegaralarini belgilang</div><p>Bemor brauzeri → (internet, <b>ishonch chegarasi</b>) → API → baza; API → SMS-shlyuz (tashqi). Tahdidlar asosan chegarani kesib o‘tgan oqimlarda bo‘ladi.</p></li>
+    <li><div class="st-title">Har bir oqim va elementga STRIDE savollari</div><p>«Bemorni boshqa odam deb ko‘rsatish mumkinmi (S)? So‘rovdagi id ni o‘zgartirsa (E)? Javobda ortiqcha maydonlar bormi (I)?»</p></li>
+    <li><div class="st-title">Xavfni baholang</div><p>Soddalashtirilgan shkala: <b>Xavf = Ehtimollik (1–5) × Ta’sir (1–5)</b>. 15 dan yuqori — birinchi navbatda. Har bir tahdidga chora va mas’ul yoziladi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">19.2-jadval. Tahdidlar reyestri (parcha)</div>
+  <table><thead><tr><th>№</th><th>Tahdid</th><th>STRIDE</th><th>E×T</th><th>Chora</th></tr></thead><tbody>
+    <tr><td>T1</td><td>Bemor URL’dagi karta id sini o‘zgartirib, boshqa bemor kartasini ochadi</td><td>E, I</td><td>4×5 = 20</td><td>serverda egalik tekshiruvi; id lar taxmin qilinmaydigan (UUID)</td></tr>
+    <tr><td>T2</td><td>Registrator parolini fishing orqali o‘g‘irlash</td><td>S</td><td>3×4 = 12</td><td>2FA, xodimlarni o‘qitish, g‘ayrioddiy kirish haqida ogohlantirish</td></tr>
+    <tr><td>T3</td><td>Shifokor tashxisni o‘zgartirib, keyin inkor etadi</td><td>T, R</td><td>2×4 = 8</td><td>audit jurnali (eski/yangi qiymat, kim, qachon)</td></tr>
+    <tr><td>T4</td><td>Yozilish formasiga bot hujumi — barcha vaqtlarni band qilish</td><td>D</td><td>3×3 = 9</td><td>rate limit, CAPTCHA, bitta telefon — cheklangan bron</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: STRIDE tasniflagichi</h3>
+  <p>Tahdid kartochkasini tanlang va uni mos STRIDE toifasiga bosing. «Tekshirish» har bir kartochka uchun to‘g‘ri toifa va tavsiya etiladigan chorani ko‘rsatadi.</p>
+  <div class="card" id="a19-str">
+    <style>
+      #a19-str .a19-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a19-str .a19-tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a19-str .a19-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
+      #a19-str .a19-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+      #a19-str .a19-bin{min-height:110px;padding:8px;border:1.5px solid rgba(125,211,252,.45);border-radius:10px;background:rgba(125,211,252,.04);cursor:pointer}
+      #a19-str .a19-bin h5{margin:0 0 6px;font:600 .8rem var(--f-mono);color:var(--accent)}
+      #a19-str .a19-bin h5 b{font-size:1.1rem;color:var(--accent-2)}
+      #a19-str .a19-c{display:inline-block;margin:3px 0;padding:5px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.82rem;text-align:left;cursor:pointer;line-height:1.3}
+      #a19-str .a19-bin .a19-c{display:block;width:100%}
+      #a19-str .a19-c.sel{outline:2px solid var(--accent-2)}
+      #a19-str .a19-c.ok{border-color:var(--ok)} #a19-str .a19-c.bad{border-color:var(--bad)}
+      #a19-str .a19-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
+      #a19-str .a19-fb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: STRIDE tasniflagichi</h4>
+    <div class="a19-tabs"></div>
+    <div class="a19-pool"></div>
+    <div class="a19-bins"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a19-chk" type="button">Tekshirish</button><button class="btn sm a19-rst" type="button">↻ Qaytadan</button><span class="a19-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a19-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a19-str'); if(!w) return;
+    var B=[['S','Spoofing'],['T','Tampering'],['R','Repudiation'],['I','Information disclosure'],['D','Denial of service'],['E','Elevation of privilege']];
+    var SETS=[
+      {nom:'Klinika',it:[
+        ['Kimdir shifokorning o‘g‘irlangan paroli bilan tizimga kiradi',0,'2FA, g‘ayrioddiy kirishni aniqlash, bloklash.'],
+        ['Tashxis yozuvi bazada to‘g‘ridan-to‘g‘ri o‘zgartiriladi',1,'Bazaga minimal huquqli kirish, audit trigger, yaxlitlik nazorati.'],
+        ['Shifokor «bu retseptni men yozmaganman» deydi, jurnal yo‘q',2,'O‘zgarmas audit jurnali: kim, qachon, nima.'],
+        ['API javobida bemorning to‘liq tibbiy tarixi keraksiz qaytadi',3,'Minimal javob (faqat kerakli maydonlar), RBAC.'],
+        ['Bot barcha bo‘sh vaqtlarni soxta bemorlar nomiga band qiladi',4,'Rate limit, CAPTCHA, bitta raqamga cheklov.'],
+        ['Bemor so‘rovdagi rol=shifokor parametrini o‘zgartirib tashxis yozadi',5,'Rol faqat serverdagi sessiyadan olinadi, mijozdan emas.']]},
+      {nom:'HEMIS',it:[
+        ['Talaba o‘qituvchining login sahifasiga o‘xshash soxta sayt yasaydi',0,'Fishingga qarshi o‘qitish, 2FA, rasmiy domen.'],
+        ['Baho so‘rov parametrida o‘zgartirilib serverga yuboriladi',1,'Server tomonida huquq va qiymat tekshiruvi.'],
+        ['O‘qituvchi bahoni o‘zgartirganini inkor etadi',2,'Audit jurnali eski va yangi qiymat bilan.'],
+        ['Barcha talabalarning telefon raqamlari ochiq eksport faylida',3,'Eksportga rol cheklovi, shaxsiy ma’lumotlarni niqoblash.'],
+        ['Imtihon natijalari e’lon qilingan kuni sayt yuklamadan yiqiladi',4,'Kesh, masshtablash, navbat.'],
+        ['Talaba URL’dagi id ni o‘zgartirib o‘qituvchi tahrir sahifasini ochadi',5,'Har so‘rovda rol va egalik tekshiruvi.']]}
+    ];
+    var cur=0, place={}, sel=null;
+    var tabs=w.querySelector('.a19-tabs'), pool=w.querySelector('.a19-pool'), bins=w.querySelector('.a19-bins'), fb=w.querySelector('.a19-fb'), sc=w.querySelector('.a19-sc');
+    function chip(i){ var b=document.createElement('button'); b.type='button'; b.className='a19-c'+(sel===i?' sel':''); b.textContent=SETS[cur].it[i][0]; b.dataset.i=i; return b; }
+    function render(){
+      tabs.innerHTML=''; SETS.forEach(function(s,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=s.nom; b.onclick=function(){ cur=k; place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
+      pool.innerHTML=''; var left=0;
+      SETS[cur].it.forEach(function(x,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Hammasi joylandi — «Tekshirish»ni bosing.</span>';
+      bins.innerHTML='';
+      B.forEach(function(b,bi){ var d=document.createElement('div'); d.className='a19-bin'; d.innerHTML='<h5><b>'+b[0]+'</b> '+b[1]+'</h5>';
+        SETS[cur].it.forEach(function(x,i){ if(place[i]===bi){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
+        d.onclick=function(){ if(sel==null){ fb.textContent='Avval tahdid kartochkasini tanlang.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
+        bins.appendChild(d); });
+    }
+    w.querySelector('.a19-chk').onclick=function(){
+      var it=SETS[cur].it, ok=0, m=[];
+      it.forEach(function(x,i){ var g=place[i]===x[1]; if(g) ok++; m.push((g?'✓ ':'✗ ')+B[x[1]][0]+' — «'+x[0]+'». Chora: '+x[2]); });
+      bins.querySelectorAll('.a19-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===it[i][1]?'ok':'bad'); });
+      sc.textContent=ok+' / '+it.length; fb.innerHTML=(ok===it.length?':ik-kubok: Barchasi to‘g‘ri! Choralarni tahdidlar reyestriga ko‘chiring.<br>':'')+m.join('<br>');
+    };
+    w.querySelector('.a19-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
+    render();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Kirish nazorati matritsasi (RBAC)</h3>
+  <p>Matritsa — rollar va amallar kesishmasi. Har bir katakda: ruxsat yo‘q, ruxsat bor yoki <b>shartli</b> ruxsat (faqat o‘ziniki, faqat o‘z bemorlari). Shartli ruxsatlar eng ko‘p xato qilinadigan joy — ular alohida yoziladi va testlanadi.</p>
+  <div class="card" id="a19-rbac">
+    <style>
+      #a19-rbac table{width:100%;border-collapse:collapse;font-size:.82rem}
+      #a19-rbac th,#a19-rbac td{border:1px solid var(--line-2);padding:5px;text-align:center}
+      #a19-rbac th{font:600 .76rem var(--f-mono);color:var(--accent)}
+      #a19-rbac td:first-child{text-align:left}
+      #a19-rbac button.cell{width:100%;min-height:34px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .78rem var(--f-mono);cursor:pointer}
+      #a19-rbac button.cell.v1{background:rgba(52,211,153,.18);border-color:var(--ok)}
+      #a19-rbac button.cell.v2{background:rgba(253,230,138,.18);border-color:#FDE68A}
+      #a19-rbac td.ok{outline:2px solid var(--ok)} #a19-rbac td.bad{outline:2px solid var(--bad)}
+      #a19-rbac .a19-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
+      #a19-rbac .a19-fb:empty{display:none}
+      #a19-rbac .a19-wr{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-kalit: RBAC matritsa quruvchisi — klinika</h4>
+    <p style="font-size:.88rem;margin-top:0">Katakni bosib holatni almashtiring: <b>—</b> (yo‘q) → <b>HA</b> (ruxsat) → <b>O‘ZI</b> (shartli: faqat o‘ziga / o‘z bemorlariga tegishli). Eng kam imtiyoz tamoyiliga amal qiling.</p>
+    <div class="a19-wr"><div class="table-wrap"><table class="a19-t"></table></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a19-chk2" type="button">Siyosat bo‘yicha tekshirish</button><span class="a19-sc2" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="a19-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a19-rbac'); if(!w) return;
+    var R=['Bemor','Registrator','Shifokor','Bosh shifokor','Administrator'];
+    var A=['Qabulga yozilish','Qabullar jadvalini ko‘rish','Tibbiy kartani o‘qish','Tashxis yozish','Statistik hisobot','Rollarni berish'];
+    var V=['—','HA','O‘ZI'];
+    // to‘g‘ri siyosat [rol][amal]
+    var P=[[2,2,2,0,0,0],[1,1,0,0,0,0],[0,2,2,2,0,0],[0,1,1,0,1,0],[0,0,0,0,0,1]];
+    var WHY={
+      '0,0':'Bemor faqat o‘zi (yoki oila a’zosi) uchun yoziladi.','0,1':'Bemor faqat o‘z qabullarini ko‘radi.','0,2':'Faqat o‘z kartasi.',
+      '1,0':'Registrator istalgan bemorni yozadi.','1,1':'Registrator butun jadvalni boshqaradi.','1,2':'Registratorga tashxis kerak emas — eng kam imtiyoz.',
+      '2,1':'Shifokor faqat o‘z qabullarini ko‘radi.','2,2':'Faqat o‘z bemorlari (davolash munosabati bor).','2,3':'Faqat o‘z bemorlariga.',
+      '3,1':'Bosh shifokor butun jadvalni nazorat qiladi.','3,2':'Klinik nazorat uchun (har bir o‘qish auditda).','3,3':'Bosh shifokor odatda tashxis yozmaydi — rollar ajratilgan.','3,4':'Boshqaruv hisobotlari.',
+      '4,2':'Administrator texnik xodim: tibbiy ma’lumotni ko‘rmaydi.','4,5':'Rollarni faqat administrator beradi (va bu ham auditda).','4,3':'Administrator tashxis yozmaydi.'};
+    var S=R.map(function(){ return A.map(function(){ return 0; }); });
+    var t=w.querySelector('.a19-t');
+    function draw(){
+      var h='<tr><th>Rol \\ amal</th>'+A.map(function(a){ return '<th>'+a+'</th>'; }).join('')+'</tr>';
+      R.forEach(function(r,i){ h+='<tr><td><b>'+r+'</b></td>'+A.map(function(a,j){ return '<td data-i="'+i+'" data-j="'+j+'"><button type="button" class="cell v'+S[i][j]+'" aria-label="'+r+': '+a+'">'+V[S[i][j]]+'</button></td>'; }).join('')+'</tr>'; });
+      t.innerHTML=h;
+      t.querySelectorAll('button.cell').forEach(function(b){ b.onclick=function(){ var td=b.parentNode, i=+td.dataset.i, j=+td.dataset.j; S[i][j]=(S[i][j]+1)%3; draw(); }; });
+    }
+    w.querySelector('.a19-chk2').onclick=function(){
+      var ok=0, n=0, m=[];
+      R.forEach(function(r,i){ A.forEach(function(a,j){ n++; var g=S[i][j]===P[i][j]; if(g) ok++; else { var kind=S[i][j]>P[i][j]||(P[i][j]===2&&S[i][j]===1)?'ortiqcha huquq':'yetishmayotgan huquq'; if(P[i][j]===1&&S[i][j]===2) kind='ortiqcha cheklov'; m.push('✗ '+r+' / '+a+': '+kind+' (kerak: '+V[P[i][j]]+'). '+(WHY[i+','+j]||'')); } }); });
+      t.querySelectorAll('td[data-i]').forEach(function(td){ var i=+td.dataset.i, j=+td.dataset.j; td.classList.remove('ok','bad'); td.classList.add(S[i][j]===P[i][j]?'ok':'bad'); });
+      w.querySelector('.a19-sc2').textContent=ok+' / '+n;
+      w.querySelector('.a19-fb').innerHTML= ok===n ? ':ik-kubok: Matritsa siyosatga to‘liq mos! Endi har bir «O‘ZI» katagi uchun test yozing (bemor A bemor B kartasini ocholmasligi kerak).' : m.join('<br>');
+    };
+    draw();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Parolni saqlash: noto‘g‘ridan to‘g‘riga</h3>
+  <div class="table-wrap"><div class="cap">19.3-jadval. Parol saqlash usullari</div>
+  <table><thead><tr><th>Usul</th><th>Bazada nima turadi</th><th>Baza o‘g‘irlansa</th></tr></thead><tbody>
+    <tr><td>Ochiq matn</td><td><code>Bahor2026!</code></td><td>hamma parol darhol ma’lum</td></tr>
+    <tr><td>Shifrlangan</td><td>shifrmatn</td><td>kalit ham o‘g‘irlansa — hammasi ochiladi</td></tr>
+    <tr><td>Tez xesh (MD5, SHA-256), tuzsiz</td><td>xesh</td><td>tayyor jadvallar va GPU bilan tez topiladi; bir xil parollar bir xil xesh</td></tr>
+    <tr><td><b>Sekin xesh + tuz</b> (PBKDF2, bcrypt, Argon2)</td><td>algoritm, iteratsiya, tuz, xesh</td><td>har bir parolni alohida, juda sekin taxmin qilish kerak</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="Tuz va iteratsiyaning ta’siri" data-desc="Ishga tushiring: bir xil parol ikki xil tuz bilan butunlay boshqa xesh beradi. Iteratsiyalar sonini oshirib, vaqt qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+import hashlib, os, time
+
+parol = "Bahor2026!"
+for _ in range(2):
+    tuz = os.urandom(16)
+    x = hashlib.pbkdf2_hmac("sha256", parol.encode(), tuz, 50_000)
+    print("tuz:", tuz.hex()[:12], "… xesh:", x.hex()[:24], "…")
+
+for n in (1_000, 20_000, 100_000):
+    t = time.time()
+    hashlib.pbkdf2_hmac("sha256", parol.encode(), b"tuz1234567890abc", n)
+    print(f"{n:>7} iteratsiya: {1000 * (time.time() - t):.1f} ms")
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Hujumchi nima qiladi?"><script type="application/json">
+  [{"t":"Kommentariya bilan kirish","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"Nima bo‘ladi?","o":["Parolsiz sardor sifatida kiradi","Sintaksis xatosi","Kirish rad etiladi","Barcha foydalanuvchilar o‘chadi"],"a":0},"result":"Parol tekshiruvi izohga aylanadi — <b>parolsiz kirish</b>.","why":"So‘rov <code>WHERE login = 'sardor' --' AND …</code> bo‘ladi; <code>--</code> dan keyingi hamma narsa izoh.","more":"Himoya: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — kiritilgan matn hech qachon SQL kod bo‘lmaydi."},
+   {"t":"Bir xil xeshlar","task":"<p>Baza sizib chiqdi. 40 ta foydalanuvchining <code>parol_xesh</code> qiymati bir xil — tuzsiz SHA-256.</p>","predict":{"q":"Hujumchi buni qanday ishlatadi?","o":["Bitta parolni topsa — 40 ta hisob ochiladi; ehtimol bu juda oddiy parol","Hech narsa qila olmaydi","Faqat bitta hisobni ochadi","Xeshlarni qayta tiklay olmaydi"],"a":0},"result":"Bir martalik taxmin — 40 ta hisob.","why":"Tuzsiz xeshda bir xil parol bir xil xesh beradi va mashhur parollarning tayyor xesh jadvallari mavjud.","more":"Har bir foydalanuvchiga tasodifiy tuz + sekin funksiya."},
+   {"t":"Frontenddagi yashirin tugma","task":"<p>Bemor sahifasida «Tashxis yozish» tugmasi CSS bilan yashirilgan. API <code>POST /tashxislar</code> faqat tokenni tekshiradi.</p>","predict":{"q":"Bemor tashxis yoza oladimi?","o":["Ha — so‘rovni to‘g‘ridan-to‘g‘ri yuborib","Yo‘q — tugma ko‘rinmaydi","Faqat administrator ruxsati bilan","Brauzer bunga yo‘l qo‘ymaydi"],"a":0},"result":"<b>Ha</b>, huquqni oshirish (Elevation of privilege).","why":"Interfeys — xavfsizlik chegarasi emas. Har bir API so‘rovida server rol va egalikni tekshirishi kerak.","more":"RBAC matritsasidagi har bir katak — server tomonidagi test-keys."},
+   {"t":"Cheksiz urinish","task":"<p>Login formasida urinishlar soni cheklanmagan, xato javob darhol qaytadi.</p>","predict":{"q":"Eng katta xavf?","o":["Parolni avtomatik ravishda tanlash (brute force)","Hech qanday xavf yo‘q","Faqat server sekinlashadi","Foydalanuvchi parolini unutadi"],"a":0},"result":"Lug‘at va brute-force hujumlari.","why":"Bot soniyasiga minglab parolni sinab ko‘radi; ko‘p foydalanuvchilarning paroli mashhur ro‘yxatlarda bor.","more":"Ketma-ket xatolardan keyin vaqtinchalik bloklash, kechikish, 2FA (bugungi 6-topshiriq)."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>CIA: maxfiylik, yaxlitlik, foydalanish imkoniyati — har bir aktiv uchun baholanadi.</li>
+    <li>STRIDE har bir ma’lumot oqimi va ishonch chegarasi bo‘yicha qo‘llanadi; xavf = ehtimollik × ta’sir.</li>
+    <li>Autentifikatsiya ≠ avtorizatsiya; huquq va egalik har doim serverda tekshiriladi.</li>
+    <li>Parol: tuz + sekin xesh. SQL: faqat parametrlangan so‘rovlar.</li>
+    <li>Audit jurnali — inkorga qarshi; bloklash va 2FA — o‘g‘irlangan parolga qarshi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Klinika</b>Tibbiy ma’lumot — shaxsga doir ma’lumotlarning eng sezgir turi: kim qaysi kartani ochgani auditda saqlanadi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Bahoni faqat fan o‘qituvchisi va belgilangan muddatda o‘zgartira oladi — rol + shart + audit.</div>
+    <div><span class="e">:ik-pul:</span><b>To‘lovlar</b>Karta ma’lumotlari odatda marketpleysda umuman saqlanmaydi: ular to‘lov provayderi tomonida qoladi — eng yaxshi himoya.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 3–7-topshiriqlar xavfsizlik mexanizmlarining kichik, lekin real ishlaydigan modellari.</p>
+
+  <div class="w-match" data-title="1. Tahdid va chora"><script type="application/json">
+  [["Login formasiga parollarni avtomatik tanlash","Ketma-ket xatolardan keyin bloklash, 2FA"],
+   ["Login maydoniga sardor' -- kiritish","Parametrlangan SQL so‘rovlari"],
+   ["Bemor URL’dagi id ni o‘zgartirib boshqa kartani ochadi","Serverda egalik tekshiruvi"],
+   ["Wi-Fi tarmoqda trafikni tinglash","TLS (HTTPS)"],
+   ["Xodim «men bu bahoni o‘zgartirmaganman» deydi","O‘zgarmas audit jurnali"],
+   ["Baza nusxasi o‘g‘irlanib, parollar ochildi","Tuz + sekin xesh (PBKDF2, bcrypt, Argon2)"],
+   ["Ishdan ketgan xodim hisobi faol qolgan","Hisoblarni o‘z vaqtida o‘chirish tartibi, rollarni davriy qayta ko‘rish"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Xavfsizlik qarorlari"><script type="application/json">
+  [{"q":"HEMIS: o‘qituvchi bahoni faqat imtihondan keyin 3 kun ichida o‘zgartira oladi. Bu qanday nazorat?","o":["Shartli (atribut va vaqtga asoslangan) avtorizatsiya","Autentifikatsiya","Shifrlash","Zaxira nusxa"],"a":0,"e":"Rol + shart (vaqt, fan egaligi) — RBAC ustiga ABAC qoidasi."},
+   {"q":"Ilova bazaga qaysi foydalanuvchi bilan ulanishi kerak?","o":["Faqat kerakli jadvallarga kerakli amallar huquqi bor alohida foydalanuvchi","Baza superfoydalanuvchisi (root)","Har bir foydalanuvchining shaxsiy DB hisobi","Parolsiz foydalanuvchi"],"a":0,"e":"Eng kam imtiyoz: in’eksiya bo‘lsa ham zarar cheklanadi."},
+   {"q":"Qaysi xato xabari xavfsizroq?","o":["«Login yoki parol noto‘g‘ri»","«Bunday login yo‘q»","«Parol noto‘g‘ri, login to‘g‘ri»","«SQL xato: near Brien»"],"a":0,"e":"Qaysi biri xatoligini aytmaslik — loginlarni terib chiqishni qiyinlashtiradi; texnik tafsilot oshkor qilinmaydi."},
+   {"q":"Tibbiy kartani o‘qish ham auditga yozilishi kerakmi?","o":["Ha — maxfiy ma’lumotga kirish ham nazorat qilinadi","Yo‘q — faqat o‘zgartirish yoziladi","Faqat administrator uchun","Faqat tunda"],"a":0,"e":"Sezgir ma’lumotlarda «kim ko‘rdi» savoli «kim o‘zgartirdi» kabi muhim."},
+   {"q":"Xavf = Ehtimollik × Ta’sir. E = 2, T = 5 va E = 4, T = 3 tahdidlardan qaysi biri birinchi navbatda?","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","Ikkalasi teng","Hech qaysi"],"a":0,"e":"12 > 10. Lekin ta’siri halokatli (5) tahdidlar alohida ko‘rib chiqiladi — shkala qaror uchun yordamchi."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Parol siyosati tekshiruvchisi" data-desc="Login va parol kiritiladi. Shu tartibda tekshiring: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf; kamida bitta kichik harf; login (katta-kichik harfsiz) parol ichida bo‘lmasin; parol (kichik harflarda) sizib chiqqanlar ro‘yxatida bo‘lmasin: 12345678, qwerty123, password, parol123, 1234567890. Buzilishlar bo‘lsa «ZAIF: …» ( «; » bilan), aks holda «QABUL»." data-stdin="sardor\nqwerty123">
+  <script type="text/plain" class="kod">
+login = input().strip()
+parol = input()
+SIZIB_CHIQQAN = {"12345678", "qwerty123", "password", "parol123", "1234567890"}
+xato = []
+  </script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nToshkent2026bahor","out":"QABUL"},{"in":"sardor\nqwerty123","out":"ZAIF: kamida 12 belgi; kamida bitta katta harf; sizib chiqqan parollar ro‘yxatida"},{"in":"madina\nMadina2026Andijon","out":"ZAIF: login parol ichida bo‘lmasin","nom":"login parolda"},{"in":"aziz\nkuchliparol","out":"ZAIF: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf"},{"in":"bek\nUzumMarket!2026","out":"QABUL"}]</script>
+  <script type="text/plain" class="yechim">
+login = input().strip()
+parol = input()
+SIZIB_CHIQQAN = {"12345678", "qwerty123", "password", "parol123", "1234567890"}
+xato = []
+if len(parol) < 12:
+    xato.append("kamida 12 belgi")
+if not any(c.isdigit() for c in parol):
+    xato.append("kamida bitta raqam")
+if not any(c.isupper() for c in parol):
+    xato.append("kamida bitta katta harf")
+if not any(c.islower() for c in parol):
+    xato.append("kamida bitta kichik harf")
+if login.lower() in parol.lower():
+    xato.append("login parol ichida bo‘lmasin")
+if parol.lower() in SIZIB_CHIQQAN:
+    xato.append("sizib chiqqan parollar ro‘yxatida")
+if xato:
+    print("ZAIF: " + "; ".join(xato))
+else:
+    print("QABUL")
+  </script></div>
+
+  <div class="w-py" data-title="4. PBKDF2: parol xeshi" data-desc="Parol, tuz (hex satr) va iteratsiyalar soni kiritiladi. hashlib.pbkdf2_hmac('sha256', …) bilan xesh hisoblab, hex ko‘rinishining birinchi 32 belgisini chiqaring. Tuzni bytes.fromhex() bilan o‘giring." data-stdin="Parol2026!\na1b2c3d4e5f60718\n1000">
+  <script type="text/plain" class="kod">
+import hashlib
+parol = input()
+tuz = input().strip()
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Parol2026!\na1b2c3d4e5f60718\n1000","out":"121a7bf0a9867f8c25a171a0b88ec17d"},{"in":"Parol2026!\n00112233445566778899aabbccddeeff\n1000","out":"54554c43e6825ab00e3b365a6a0686d8","nom":"boshqa tuz — boshqa xesh"},{"in":"parol2026!\na1b2c3d4e5f60718\n1000","out":"33aecf633d7f009552b8c9f3c33cc679","nom":"bitta harf farqi"},{"in":"Toshkent2026bahor\nffeeddccbbaa9988\n5000","out":"4d4b4aa674b260b11939a0d9c447c31a"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+parol = input()
+tuz = input().strip()
+n = int(input())
+x = hashlib.pbkdf2_hmac("sha256", parol.encode(), bytes.fromhex(tuz), n)
+print(x.hex()[:32])
+  </script></div>
+
+  <div class="w-py" data-title="5. SQL in’eksiyani yoping" data-desc="Kodda kirish so‘rovi f-satr bilan yig‘ilgan — login sifatida «sardor' --» kiritilsa, parolsiz kirish mumkin. So‘rovni parametrlangan (? belgilari) ko‘rinishga o‘tkazing. Kiritish: login, parol. Chiqish: «Xush kelibsiz, F.I.Sh.» yoki «Login yoki parol noto‘g‘ri»." data-stdin="sardor' --\nnimadir">
+  <script type="text/plain" class="kod">
+import sqlite3, hashlib
+def xesh(p):
+    return hashlib.sha256(p.encode()).hexdigest()   # o‘quv misoli; real tizimda PBKDF2 + tuz
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE foydalanuvchi (login TEXT PRIMARY KEY, parol_xesh TEXT, fio TEXT)")
+con.executemany("INSERT INTO foydalanuvchi VALUES (?, ?, ?)",
+                [("sardor", xesh("Bahor2026!"), "Aliyev Sardor"),
+                 ("madina", xesh("Kuz2026!"), "Karimova Madina")])
+login = input()
+parol = input()
+sql = f"SELECT fio FROM foydalanuvchi WHERE login = '{login}' AND parol_xesh = '{xesh(parol)}'"
+qator = con.execute(sql).fetchone()
+if qator:
+    print("Xush kelibsiz,", qator[0])
+else:
+    print("Login yoki parol noto‘g‘ri")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nBahor2026!","out":"Xush kelibsiz, Aliyev Sardor","nom":"to‘g‘ri kirish"},{"in":"sardor' --\nnimadir","out":"Login yoki parol noto‘g‘ri","nom":"izoh bilan in’eksiya"},{"in":"' OR '1'='1' --\nx","out":"Login yoki parol noto‘g‘ri","nom":"OR 1=1 in’eksiya"},{"in":"madina\nKuz2026","out":"Login yoki parol noto‘g‘ri","nom":"noto‘g‘ri parol"},{"in":"O'Brien\nx","out":"Login yoki parol noto‘g‘ri","nom":"apostrofli login xato bermasin"}]</script>
+  <script type="text/plain" class="yechim">
+import sqlite3, hashlib
+def xesh(p):
+    return hashlib.sha256(p.encode()).hexdigest()
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE foydalanuvchi (login TEXT PRIMARY KEY, parol_xesh TEXT, fio TEXT)")
+con.executemany("INSERT INTO foydalanuvchi VALUES (?, ?, ?)",
+                [("sardor", xesh("Bahor2026!"), "Aliyev Sardor"),
+                 ("madina", xesh("Kuz2026!"), "Karimova Madina")])
+login = input()
+parol = input()
+qator = con.execute("SELECT fio FROM foydalanuvchi WHERE login = ? AND parol_xesh = ?",
+                    (login, xesh(parol))).fetchone()
+if qator:
+    print("Xush kelibsiz,", qator[0])
+else:
+    print("Login yoki parol noto‘g‘ri")
+  </script></div>
+
+  <div class="w-py" data-title="6. Kirishni vaqtincha bloklash" data-desc="Bitta foydalanuvchining urinishlari: n va n qator «vaqt natija» (vaqt — daqiqada, o‘sib boradi; natija ok yoki xato). Qoida: ketma-ket 3-xato — «BLOKLANDI», blok shu vaqtdan 15 daqiqa davom etadi (vaqt &lt; xato_vaqti + 15 bo‘lsa «BLOK», urinish hisobga olinmaydi). Blokdan keyin hisoblagich noldan boshlanadi; muvaffaqiyatli kirish ham uni nollaydi. Boshqa hollarda «KIRDI» yoki «XATO»." data-stdin="7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato">
+  <script type="text/plain" class="kod">
+n = int(input())
+ketma = 0
+blok_gacha = -1
+for _ in range(n):
+    vaqt, natija = input().split()
+    vaqt = int(vaqt)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nBLOK\nKIRDI\nXATO"},{"in":"4\n0 xato\n1 ok\n2 xato\n3 xato","out":"XATO\nKIRDI\nXATO\nXATO","nom":"muvaffaqiyat nollaydi"},{"in":"5\n10 xato\n10 xato\n11 xato\n25 ok\n26 ok","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nKIRDI","nom":"blok chegarasi 26"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ketma = 0
+blok_gacha = -1
+for _ in range(n):
+    vaqt, natija = input().split()
+    vaqt = int(vaqt)
+    if vaqt < blok_gacha:
+        print("BLOK")
+        continue
+    if natija == "ok":
+        ketma = 0
+        print("KIRDI")
+    else:
+        ketma += 1
+        if ketma >= 3:
+            blok_gacha = vaqt + 15
+            ketma = 0
+            print("BLOKLANDI")
+        else:
+            print("XATO")
+  </script></div>
+
+  <div class="w-sql" data-title="7. Audit jurnali: trigger" data-rows="12" data-tekshir="SELECT baho_id, eski, yangi, kim FROM baho_audit ORDER BY baho_id" data-desc="baho jadvalidagi ball o‘zgarganda baho_audit ga (baho_id, eski, yangi, kim) yozuvchi AFTER UPDATE triggerini yarating; ball o‘zgarmasa yozilmasin (WHEN OLD.ball &lt;&gt; NEW.ball). kim — NEW.ozgartirgan ustunidan. So‘ng berilgan ikkita UPDATE ni bajaring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE baho (id INTEGER PRIMARY KEY, talaba TEXT, fan TEXT, ball INTEGER, ozgartirgan TEXT);
+CREATE TABLE baho_audit (id INTEGER PRIMARY KEY, baho_id INTEGER, eski INTEGER, yangi INTEGER, kim TEXT, vaqt TEXT DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO baho VALUES (1,'Aliyev S.','Tizim tahlili',72,NULL),(2,'Karimova M.','Tizim tahlili',91,NULL),(3,'Yo‘ldoshev B.','Tizim tahlili',48,NULL);
+  </script>
+  <script type="text/plain" class="kod">
+-- CREATE TRIGGER baho_audit_tr AFTER UPDATE OF ball ON baho
+-- WHEN ...
+-- BEGIN
+--   INSERT INTO baho_audit (...) VALUES (...);
+-- END;
+
+UPDATE baho SET ball = 56, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 3;
+UPDATE baho SET ball = 91, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 2;
+  </script>
+  <script type="text/plain" class="yechim">
+CREATE TRIGGER baho_audit_tr AFTER UPDATE OF ball ON baho
+WHEN OLD.ball <> NEW.ball
+BEGIN
+  INSERT INTO baho_audit (baho_id, eski, yangi, kim)
+  VALUES (NEW.id, OLD.ball, NEW.ball, NEW.ozgartirgan);
+END;
+
+UPDATE baho SET ball = 56, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 3;
+UPDATE baho SET ball = 91, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 2;
+  </script></div>
+
+  <h3>8. Loyiha artefakti: «Xavfsizlik» bo‘limi</h3>
+  <ul class="checklist">
+    <li data-pts="1">Aktivlar ro‘yxati va CIA bo‘yicha muhimligi</li>
+    <li data-pts="2">Ishonch chegaralari belgilangan DFD va STRIDE tahdidlar reyestri (kamida 8 tahdid, E×T bilan)</li>
+    <li data-pts="2">RBAC matritsasi (rollar × amallar, shartli ruxsatlar alohida)</li>
+    <li data-pts="1">Autentifikatsiya siyosati: parol talablari, xeshlash algoritmi, bloklash, 2FA</li>
+    <li data-pts="1">Kod darajasidagi qoidalar: parametrlangan SQL, validatsiya, xato xabarlari</li>
+    <li data-pts="1">Audit: nimalar, qanday maydonlar bilan, qancha muddat saqlanadi</li>
+    <li data-pts="1">Shaxsga doir ma’lumotlar bilan ishlash tartibi (yig‘ish, saqlash, o‘chirish)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat autentifikatsiya, avtorizatsiyasiz</td><td>kirgan har kim hamma narsani qila oladi</td><td>har bir so‘rovda rol + egalik</td></tr>
+    <tr><td>Huquqni frontendda tekshirish</td><td>API ga to‘g‘ridan-to‘g‘ri so‘rov bilan chetlab o‘tiladi</td><td>server tomonida tekshirish</td></tr>
+    <tr><td>Satrlarni ulab SQL yig‘ish</td><td>SQL in’eksiya</td><td>parametrlangan so‘rov, ORM</td></tr>
+    <tr><td>Parol MD5/SHA-256 bilan, tuzsiz</td><td>sizib chiqsa tez tiklanadi</td><td>PBKDF2 / bcrypt / Argon2 + tuz</td></tr>
+    <tr><td>Xato xabarida stack trace va SQL</td><td>hujumchiga tizim tuzilishi oshkor bo‘ladi</td><td>foydalanuvchiga umumiy xabar, tafsilot — jurnalga</td></tr>
+    <tr><td>Hamma xodimga «admin»</td><td>bitta o‘g‘irlangan parol — butun tizim</td><td>eng kam imtiyoz, rollarni davriy qayta ko‘rish</td></tr>
+    <tr><td>Audit jurnalini ilova o‘zi o‘chira oladi</td><td>izlarni yo‘qotish mumkin</td><td>faqat qo‘shish (append-only), alohida huquq</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt: RBAC tekshiruvi" data-desc="Kiritish: k va k qator «rol ruxsat1,ruxsat2» (admin uchun «*» — hammasi), so‘ng m va m qator «rol amal». Har bir so‘rov uchun «RUXSAT» yoki «RAD». Noma’lum rol — «RAD». Kodda 3 ta xato bor: ruxsatlar to‘g‘ri ajratilmayapti, «*» hisobga olinmagan va noma’lum rolda dastur yiqiladi." data-stdin="3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish">
+  <script type="text/plain" class="kod">
+k = int(input())
+rollar = {}
+for _ in range(k):
+    rol, ruxsatlar = input().split()
+    rollar[rol] = ruxsatlar
+m = int(input())
+for _ in range(m):
+    rol, amal = input().split()
+    if amal in rollar[rol]:
+        print("RUXSAT")
+    else:
+        print("RAD")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish","out":"RAD\nRUXSAT\nRUXSAT\nRAD"},{"in":"1\nbemor karta_oqish\n2\nbemor karta\nbemor oqish","out":"RAD\nRAD","nom":"qism-satr ruxsat emas!"},{"in":"2\nregistrator qabul_yaratish\nadmin *\n2\nregistrator qabul_yaratish\nadmin tashxis_yozish","out":"RUXSAT\nRUXSAT"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+rollar = {}
+for _ in range(k):
+    rol, ruxsatlar = input().split()
+    rollar[rol] = set(ruxsatlar.split(","))
+m = int(input())
+for _ in range(m):
+    rol, amal = input().split()
+    r = rollar.get(rol, set())
+    if "*" in r or amal in r:
+        print("RUXSAT")
+    else:
+        print("RAD")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: klinika kirish nazorati moduli</h3>
+    <p>Autentifikatsiya, bloklash, RBAC, egalik sharti va audit — bitta modulda. <span class="xp">+90 XP</span></p>
+    <ul>
+      <li>1-qator: <code>tuz_hex iteratsiya</code>. Keyin k va k qator <code>login rol xesh</code> (xesh — PBKDF2-SHA256 ning hex ko‘rinishidagi birinchi 32 belgi).</li>
+      <li>Keyin m va m qator so‘rov: <code>login parol amal resurs_egasi</code>.</li>
+      <li>Huquqlar: bemor — <code>karta_oqish</code> (faqat resurs_egasi = login bo‘lsa); shifokor — <code>karta_oqish</code>, <code>tashxis_yozish</code>; registrator — <code>qabul_yaratish</code>; admin — <code>rol_berish</code>.</li>
+      <li>Tekshirish tartibi va javoblar: login yo‘q — <code>RAD: foydalanuvchi yo‘q</code>; ketma-ket 3 ta noto‘g‘ri paroldan keyin — <code>RAD: bloklangan</code> (bu modelda blok doimiy); parol noto‘g‘ri — <code>RAD: parol</code> (hisoblagich +1, to‘g‘ri parol uni nollaydi); huquq yo‘q — <code>RAD: huquq</code>; aks holda — <code>RUXSAT</code>.</li>
+      <li>Oxirida: <code>Audit: X ruxsat, Y rad</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Kirish nazorati moduli" data-rows="20" data-stdin="a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor">
+    <script type="text/plain" class="kod">
+import hashlib
+tuz, n = input().split()
+n = int(n)
+k = int(input())
+foyd = {}
+for _ in range(k):
+    login, rol, xesh = input().split()
+    foyd[login] = (rol, xesh)
+HUQUQ = {"bemor": {"karta_oqish"}, "shifokor": {"karta_oqish", "tashxis_yozish"},
+         "registrator": {"qabul_yaratish"}, "admin": {"rol_berish"}}
+m = int(input())
+# so‘rovlarni qayta ishlang
+    </script>
+    <script type="application/json" class="testlar">[
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor","out":"RUXSAT\nRAD: huquq\nRUXSAT\nRAD: huquq\nRUXSAT\nRAD: foydalanuvchi yo‘q\nAudit: 3 ruxsat, 3 rad","nom":"rollar va egalik"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor parol1 karta_oqish sardor\nsardor parol2 karta_oqish sardor\nsardor Bahor2026!x karta_oqish sardor\nsardor a karta_oqish sardor\nsardor b karta_oqish sardor\nsardor c karta_oqish sardor","out":"RAD: parol\nRAD: parol\nRUXSAT\nRAD: parol\nRAD: parol\nRAD: parol\nAudit: 1 ruxsat, 5 rad","nom":"to‘g‘ri parol hisoblagichni nollaydi"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n5\ndr_karimova x tashxis_yozish sardor\ndr_karimova y tashxis_yozish sardor\ndr_karimova z tashxis_yozish sardor\ndr_karimova Shifo2026!z tashxis_yozish sardor\nreg_ali Navbat2026!q qabul_yaratish sardor","out":"RAD: parol\nRAD: parol\nRAD: parol\nRAD: bloklangan\nRUXSAT\nAudit: 1 ruxsat, 4 rad","nom":"bloklangan — to‘g‘ri parol ham yordam bermaydi"}
+    ]</script>
+    <script type="text/plain" class="yechim">
+import hashlib
+tuz, n = input().split()
+n = int(n)
+k = int(input())
+foyd = {}
+for _ in range(k):
+    login, rol, xesh = input().split()
+    foyd[login] = (rol, xesh)
+HUQUQ = {"bemor": {"karta_oqish"}, "shifokor": {"karta_oqish", "tashxis_yozish"},
+         "registrator": {"qabul_yaratish"}, "admin": {"rol_berish"}}
+xato_soni = {}
+ruxsat = rad = 0
+m = int(input())
+for _ in range(m):
+    login, parol, amal, egasi = input().split()
+    if login not in foyd:
+        javob = "RAD: foydalanuvchi yo‘q"
+    elif xato_soni.get(login, 0) >= 3:
+        javob = "RAD: bloklangan"
+    else:
+        rol, xesh = foyd[login]
+        h = hashlib.pbkdf2_hmac("sha256", parol.encode(), bytes.fromhex(tuz), n).hex()[:32]
+        if h != xesh:
+            xato_soni[login] = xato_soni.get(login, 0) + 1
+            javob = "RAD: parol"
+        else:
+            xato_soni[login] = 0
+            if amal not in HUQUQ.get(rol, set()) or (rol == "bemor" and egasi != login):
+                javob = "RAD: huquq"
+            else:
+                javob = "RUXSAT"
+    if javob == "RUXSAT":
+        ruxsat += 1
+    else:
+        rad += 1
+    print(javob)
+print(f"Audit: {ruxsat} ruxsat, {rad} rad")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Bemor URL’dagi id ni o‘zgartirib boshqa bemor kartasini ochdi. STRIDE bo‘yicha bu asosan…","o":["Elevation of privilege va Information disclosure","Denial of service","Repudiation","Tampering"],"a":0,"e":"Huquqi bo‘lmagan resursga kirish va maxfiy ma’lumotning oshkor bo‘lishi."},
+   {"q":"Parol saqlashning to‘g‘ri usuli?","o":["Tuz + sekin xesh funksiyasi (PBKDF2, bcrypt, Argon2)","AES bilan shifrlash","MD5","Base64"],"a":0,"e":"Bir tomonlama, har foydalanuvchiga alohida tuz, sekin."},
+   {"q":"SQL in’eksiyadan asosiy himoya?","o":["Parametrlangan so‘rovlar","Kiritishdan apostroflarni o‘chirish","Faqat HTTPS","Uzun parollar"],"a":0,"e":"Ma’lumot va kod alohida uzatiladi; filtrlash — qo‘shimcha, lekin ishonchsiz chora."},
+   {"q":"Eng kam imtiyoz tamoyiliga mos qaror?","o":["Registrator tashxislarni ko‘ra olmaydi","Barcha xodimlar administrator","Bemor boshqa bemorlarni ko‘radi","Ilova bazaga root sifatida ulanadi"],"a":0,"e":"Vazifaga kerak bo‘lmagan huquq berilmaydi."},
+   {"q":"«Repudiation» tahdidiga qarshi asosiy chora?","o":["O‘zgarmas audit jurnali","Rate limit","Kesh","Kontrastli dizayn"],"a":0,"e":"Kim, qachon, nima qilganini isbotlash imkonini beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>CIA uchligini klinika tizimi misolida tushuntiring.</summary><p>Maxfiylik — tashxisni faqat davolovchi shifokor ko‘radi; yaxlitlik — retseptni ruxsatsiz o‘zgartirib bo‘lmaydi; foydalanish imkoniyati — yozilish tizimi ish vaqtida ishlaydi.</p></details>
+    <details class="qa"><summary>Autentifikatsiya va avtorizatsiya farqi nimada?</summary><p>Autentifikatsiya — shaxsni tasdiqlash (kimsiz?); avtorizatsiya — unga ruxsat etilgan amallarni aniqlash (nima mumkin?).</p></details>
+    <details class="qa"><summary>STRIDE toifalarini sanang va har biriga bitta chora ayting.</summary><p>Spoofing — 2FA; Tampering — imzo/huquq; Repudiation — audit; Information disclosure — RBAC/shifrlash; Denial of service — rate limit; Elevation of privilege — serverda huquq tekshiruvi.</p></details>
+    <details class="qa"><summary>Xavf qanday baholanadi va ustuvorlik qanday belgilanadi?</summary><p>Ehtimollik va ta’sir (masalan, 1–5) ko‘paytmasi; eng yuqori xavflilar birinchi tuzatiladi, halokatli ta’sirli tahdidlar alohida ko‘riladi.</p></details>
+    <details class="qa"><summary>RBAC matritsasidagi «shartli ruxsat» nima?</summary><p>Rolga amal faqat qo‘shimcha shart bajarilganda ruxsat etiladi: faqat o‘z kartasi, faqat o‘z bemorlari, faqat belgilangan muddatda.</p></details>
+    <details class="qa"><summary>Nega parol uchun sekin xesh funksiyasi kerak?</summary><p>Baza sizib chiqqanda har bir taxminni hisoblash qimmat bo‘lishi uchun: foydalanuvchi uchun 50–100 ms sezilmaydi, hujumchi uchun milliardlab taxmin juda sekinlashadi.</p></details>
+    <details class="qa"><summary>Parametrlangan so‘rov in’eksiyadan qanday himoya qiladi?</summary><p>So‘rov matni va qiymatlar MBBT ga alohida uzatiladi; qiymat hech qachon SQL sintaksisi sifatida talqin qilinmaydi.</p></details>
+    <details class="qa"><summary>Audit jurnalida qanday ma’lumotlar bo‘lishi kerak?</summary><p>Kim (foydalanuvchi, rol), qachon, qayerdan, qaysi amal, qaysi ob’ekt, eski va yangi qiymat, natija. Jurnal faqat qo‘shishga ruxsat etilgan bo‘lishi kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarida xavfsizlik, testlash va tizim sifatini baholash usullarini tahlil qilish»</b> (12 soat). Bu amaliyotda uning birinchi qismini — <b>xavfsizlik</b>ni bajarasiz (testlash va sifat — 20-amaliyotda). Variantingiz uchun: aktivlar va CIA bahosi, ishonch chegaralari bilan DFD, STRIDE tahdidlar reyestri (kamida 8 tahdid, E×T va chora), RBAC matritsasi, autentifikatsiya va audit siyosatini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Avtovokzal: kassir, dispetcher, yo‘lovchi, haydovchi; to‘lov va chipta qaytarish.",
+   "Poliklinika: bemor, registrator, shifokor, laborant, bosh shifokor; tibbiy karta.",
+   "Marketpleys: xaridor, sotuvchi, moderator, kuryer, qo‘llab-quvvatlash xodimi.",
+   "HEMIS’ga o‘xshash tizim: talaba, o‘qituvchi, dekanat, buxgalteriya, administrator.",
+   "Kutubxona: o‘quvchi, kutubxonachi, mudir; jarima va shaxsiy ma’lumotlar.",
+   "Mehmonxona: mehmon, administrator, tozalovchi, buxgalter; pasport ma’lumotlari.",
+   "Ovqat yetkazish: mijoz, restoran, kuryer, operator; manzillar va to‘lovlar.",
+   "Avtomaktab: o‘quvchi, instruktor, imtihon komissiyasi, kassir.",
+   "Dorixonalar tarmog‘i: farmatsevt, omborchi, menejer; retseptli dorilar nazorati.",
+   "Fitnes-klub: a’zo, murabbiy, administrator; turniket va biometrik ma’lumot (shartli).",
+   "Transport kartasi: yo‘lovchi, kassir, nazoratchi, tahlilchi; safarlar tarixi maxfiyligi.",
+   "Konferensiya: ishtirokchi, ma’ruzachi, taqrizchi, tashkilotchi; anonim taqriz."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Aktivlar, CIA bahosi va ishonch chegarali DFD</td><td>1</td></tr>
+    <tr><td>STRIDE reyestri: kamida 8 tahdid, E×T, aniq chora</td><td>2</td></tr>
+    <tr><td>RBAC matritsasi eng kam imtiyoz bo‘yicha, shartli ruxsatlar bilan</td><td>1</td></tr>
+    <tr><td>Autentifikatsiya, parol saqlash, bloklash va audit siyosati</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Chizmadan boshlang</b>Xavfsizlik talablari loyiha bosqichida yoziladi — keyin qo‘shish ancha qimmat.</div>
+    <div><b>CIA va STRIDE</b>Aktivlar uchun maqsadlar, oqimlar uchun tahdidlar; xavf = ehtimollik × ta’sir.</div>
+    <div><b>Kim va nima</b>Autentifikatsiya ≠ avtorizatsiya; huquq va egalik serverda tekshiriladi.</div>
+    <div><b>RBAC + shart</b>Rollar matritsasi, eng kam imtiyoz, «faqat o‘ziniki» qoidalari.</div>
+    <div><b>Parol</b>Tuz + sekin xesh, siyosat, bloklash, 2FA.</div>
+    <div><b>Kod gigiyenasi</b>Parametrlangan SQL, validatsiya, tafsilotsiz xato xabarlari.</div>
+    <div><b>Audit</b>Kim, qachon, nima — o‘zgarmas jurnalda; maxfiy ma’lumotni o‘qish ham yoziladi.</div>
+  </div>
+</section>

@@ -1,0 +1,567 @@
+<!--meta
+{
+  "lead": "Toshkentdagi musiqachi Vena’da yozilgan notani o‘qiy oladi, chunki nota yozuvi — xalqaro til. Dasturiy ta’minot dunyosida bunday til <b>UML</b>: Andijondagi tahlilchi chizgan diagrammani Bangalordagi dasturchi ham, Berlindagi arxitektor ham bir xil tushunadi. Bu darsda UML’ning asosiy tushunchalari, 14 turdagi diagrammasi va «Shifo» klinikasi tizimini UML bilan uchidan-uchigacha tasvirlashni Use Case konstruktori va holatlar mashinasi simulyatorida o‘rganasiz.",
+  "goals": [
+    "UML tilining maqsadi, tarixi, standart holati va «til, lekin metod emas» ekanini tushuntira olasiz",
+    "UML’ning qurilish bloklari — narsalar, munosabatlar, diagrammalar va kengaytirish mexanizmlarini ajrata olasiz",
+    "assotsiatsiya, agregatsiya, kompozitsiya, umumlashtirish, realizatsiya va bog‘liqlik belgilarini o‘qiy va chiza olasiz",
+    "UML 2.5 dagi 14 diagramma turini strukturaviy va xulq-atvor guruhlariga ajratib, har birining vazifasini ayta olasiz",
+    "savolga qarab mos diagrammani tanlab, Use Case, Sequence, Class va State diagrammalarini bitta tizim uchun izchil qura olasiz",
+    "diagrammalar o‘rtasidagi izchillik (traceability) qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Dasturchilarning nota yozuvi",
+  "pyto": "UML’ni «hamma 14 diagrammani chizish majburiyati» deb tushunmang. Martin Fauler ta’kidlaganidek, amaliyotda diagrammalarning kichik bir qismi ko‘p ishlatiladi. Asosiy savol: <b>bu diagramma jamoaga qaysi qarorni qabul qilishga yordam beradi?</b>"
+}
+-->
+<div class="hook"><b class="q">Nima uchun 50 sahifalik matnli texnik topshiriqni hech kim oxirigacha o‘qimaydi, bitta diagrammaga esa hamma qaraydi?</b><p>«Bemor mobil ilova orqali qabulga yoziladi, registrator esa telefon orqali murojaat qilgan bemorni yozadi; ikkala holatda ham tizim bo‘sh vaqtni tekshiradi va SMS yuboradi, lekin agar…» — uchinchi abzasga kelib, o‘quvchi kim nima qilayotganini unutadi. Xuddi shu mazmunni Use Case diagrammasi 10 soniyada ko‘rsatadi, Sequence diagrammasi esa ilova, server va SMS-xizmat orasidagi har bir xabarni tartib bilan beradi. Lekin bu faqat diagramma <b>standart tilda</b> chizilganda ishlaydi: har kim o‘zicha strelka va to‘rtburchak chizsa, rasm yana tushunarsiz bo‘lib qoladi. Bugun shu standart til — UML bilan tanishamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"UML (Unified Modeling Language)","d":"Dasturiy tizimlarni vizuallashtirish, spetsifikatsiyalash, qurish va hujjatlashtirish uchun yagona modellashtirish tili. OMG standarti, ISO/IEC 19505 sifatida ham qabul qilingan."},
+   {"t":"OMG (Object Management Group)","d":"UML, BPMN, SysML kabi modellashtirish standartlarini ishlab chiquvchi va qo‘llab-quvvatlovchi xalqaro notijorat konsorsium."},
+   {"t":"Aktyor (actor)","d":"Tizim bilan o‘zaro ta’sirda bo‘ladigan tashqi rol: inson (Bemor), boshqa tizim (SMS-xizmat) yoki vaqt (taymer). Aktyor — aniq shaxs emas, rol."},
+   {"t":"Pretsedent (use case)","d":"Aktyorga qiymat beradigan, tizim bajaradigan yaxlit harakatlar ketma-ketligi: «Qabulga yozilish», «Chipta sotib olish»."},
+   {"t":"Klass (class)","d":"Bir xil atributlar, operatsiyalar va munosabatlarga ega ob’ektlar to‘plamining tavsifi: Bemor, Qabul, Shifokor."},
+   {"t":"Assotsiatsiya (association)","d":"Ikki klass ob’ektlari o‘rtasidagi tuzilmaviy bog‘lanish. Ko‘plik (multiplicity) bilan: Bemor 1 — 0..* Qabul."},
+   {"t":"Umumlashtirish (generalization)","d":"«Turi» (is-a) munosabati: Shifokor — Xodim turi. Ichi bo‘sh uchburchakli strelka bilan ota-klassga yo‘naltiriladi."},
+   {"t":"Kompozitsiya (composition)","d":"Kuchli «qism-butun» munosabati: butun yo‘q qilinsa, qismlar ham yo‘qoladi (Buyurtma va uning qatorlari). To‘ldirilgan romb."},
+   {"t":"Stereotip (stereotype)","d":"UML elementining ma’nosini kengaytiruvchi belgi: «interface», «entity», «controller», «device». Guillemet qavslarda yoziladi."},
+   {"t":"Hayot chizig‘i (lifeline)","d":"Sequence diagrammada ob’ekt yoki ishtirokchining vaqt bo‘yicha mavjudligini ko‘rsatuvchi vertikal shtrix chiziq."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="UML asosiy tushunchalari" data-sub="7.1-mavzu">
+  <h2>UML tili va uning asosiy tushunchalari</h2>
+  <p class="lead-p">1990-yillarning boshida ob’ektga yo‘naltirilgan modellashtirishning o‘nlab metodlari bor edi va har biri o‘z belgilarini ishlatardi — bu davr «metodlar urushi» deb ataladi. Bir kompaniyada chizilgan diagrammani boshqasida tushunish qiyin edi. UML shu tartibsizlikka yakun yasadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>UML (Unified Modeling Language — unifikatsiyalangan modellashtirish tili)</strong> — dasturiy tizimlar artefaktlarini vizuallashtirish, spetsifikatsiyalash, qurish va hujjatlashtirish uchun mo‘ljallangan grafik modellashtirish tili. U tizimning tuzilishini (statik) va xulq-atvorini (dinamik) yagona belgilar va qoidalar bilan tasvirlaydi.</p></div>
+
+  <h3>Qisqacha tarix</h3>
+  <div class="table-wrap"><div class="cap">7.1-jadval. UML rivojlanishining asosiy bosqichlari</div>
+  <table><thead><tr><th>Yil</th><th>Voqea</th></tr></thead><tbody>
+    <tr><td>1994–1995</td><td>Grady Booch (Booch metodi) va James Rumbaugh (OMT) Rational Software kompaniyasida metodlarini birlashtira boshlaydi; Ivar Jacobson (OOSE, use case g‘oyasi muallifi) qo‘shiladi. Uchalasi «uch do‘st» (three amigos) deb ataladi.</td></tr>
+    <tr><td>1997</td><td>UML 1.1 OMG tomonidan standart sifatida qabul qilinadi.</td></tr>
+    <tr><td>2005</td><td>UML 2.0: diagrammalar kengaytiriladi (Timing, Interaction overview, Composite structure), Sequence diagrammaga kombinatsiyalangan fragmentlar (alt, loop, opt) qo‘shiladi.</td></tr>
+    <tr><td>2005, 2012</td><td>UML ISO/IEC 19501, keyinroq ISO/IEC 19505 xalqaro standarti sifatida nashr etiladi.</td></tr>
+    <tr><td>2017</td><td>UML 2.5.1 — hozirgi amaldagi versiya; spetsifikatsiya soddalashtirilgan va bitta hujjatga birlashtirilgan.</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Muhim farq</span><p>UML — bu <b>til</b>, metodologiya emas. U «qanday chizish»ni belgilaydi, lekin «qaysi tartibda, kim va qachon» chizishini aytmaydi. Jarayonni metodologiyalar belgilaydi: RUP (Rational Unified Process), ICONIX, Agile yondashuvlarida UML eskizlari. Xuddi o‘zbek tili grammatikasi roman yozishni o‘rgatmagani kabi.</p></div>
+
+  <h3>UML’ning qurilish bloklari</h3>
+  <p>UML lug‘ati uch turdagi bloklardan iborat: <b>narsalar</b> (things), <b>munosabatlar</b> (relationships) va ularni guruhlab ko‘rsatuvchi <b>diagrammalar</b>. Bunga qo‘shimcha ravishda tilni kengaytirish mexanizmlari bor.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Narsalar (things)</h4><ul>
+      <li><b>Strukturaviy:</b> klass, interfeys, komponent, tugun (node), pretsedent, aktyor.</li>
+      <li><b>Xulq-atvor:</b> o‘zaro ta’sir (xabarlar almashinuvi), holatlar mashinasi, faoliyat.</li>
+      <li><b>Guruhlovchi:</b> paket (package).</li>
+      <li><b>Izohlovchi:</b> izoh (note) — burchagi bukilgan varaq.</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Kengaytirish mexanizmlari</h4><ul>
+      <li><b>Stereotip:</b> «entity», «boundary», «control», «device» — elementga yangi ma’no beradi.</li>
+      <li><b>Belgilangan qiymat (tagged value):</b> {version = 2.1}, {author = Aziz}.</li>
+      <li><b>Cheklov (constraint):</b> jingalak qavsda: {ball &gt;= 0 and ball &lt;= 100}; rasmiy cheklovlar uchun OCL tili.</li>
+      <li><b>Profil:</b> stereotiplar to‘plami, masalan, SysML — muhandislik tizimlari uchun UML profili.</li></ul></div>
+  </div>
+
+  <h3>To‘rtta asosiy munosabat va ularning belgilari</h3>
+  <p>UML’dagi barcha bog‘lanishlar to‘rt turga asoslanadi. Agregatsiya va kompozitsiya — assotsiatsiyaning maxsus turlari. Belgini noto‘g‘ri tanlash ma’noni butunlay o‘zgartiradi: masalan, «Shifokor — Xodim» o‘rtasida assotsiatsiya chizsangiz, «shifokor xodim bilan ishlaydi» degan ma’no chiqadi, umumlashtirish esa «shifokor — xodimning turi» deydi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="UML munosabatlari belgilari">
+      <defs>
+        <pattern id="m07-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m07-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L11 6L0 12" fill="none" stroke="#FDE68A" stroke-width="1.5"/></marker>
+        <marker id="m07-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L13 7L0 14z" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.5"/></marker>
+        <marker id="m07-dia" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="16" markerHeight="10" orient="auto"><path d="M1 6L10 1L19 6L10 11z" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.5"/></marker>
+        <marker id="m07-diaf" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="16" markerHeight="10" orient="auto"><path d="M1 6L10 1L19 6L10 11z" fill="#FDE68A" stroke="#FDE68A" stroke-width="1.5"/></marker>
+      </defs>
+      <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#m07-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <text x="20" y="38" fill="#7DD3FC" font-weight="600">Assotsiatsiya</text>
+        <path d="M200 34H330" stroke="#FDE68A" stroke-width="1.6"/><text x="196" y="28" fill="#EAF4FF" font-size="11" text-anchor="end">1</text><text x="334" y="28" fill="#EAF4FF" font-size="11">0..*</text>
+        <text x="370" y="38" fill="#AFC6E2" font-size="11">Bemor — Qabul: «bog‘langan»</text>
+        <text x="20" y="88" fill="#7DD3FC" font-weight="600">Agregatsiya</text>
+        <path d="M200 84H330" stroke="#FDE68A" stroke-width="1.6" marker-start="url(#m07-dia)"/>
+        <text x="370" y="88" fill="#AFC6E2" font-size="11">Kafedra ◇— O‘qituvchi: qism mustaqil yashaydi</text>
+        <text x="20" y="138" fill="#7DD3FC" font-weight="600">Kompozitsiya</text>
+        <path d="M200 134H330" stroke="#FDE68A" stroke-width="1.6" marker-start="url(#m07-diaf)"/>
+        <text x="370" y="138" fill="#AFC6E2" font-size="11">Buyurtma ◆— Buyurtma qatori: butun bilan o‘ladi</text>
+        <text x="20" y="188" fill="#7DD3FC" font-weight="600">Umumlashtirish</text>
+        <path d="M200 184H330" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m07-tri)"/>
+        <text x="370" y="188" fill="#AFC6E2" font-size="11">Shifokor —▷ Xodim: «is-a», merosxo‘rlik</text>
+        <text x="20" y="238" fill="#7DD3FC" font-weight="600">Realizatsiya</text>
+        <path d="M200 234H330" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m07-tri)"/>
+        <text x="370" y="238" fill="#AFC6E2" font-size="11">PaymeTolov ··▷ «interface» TolovXizmati</text>
+        <text x="20" y="288" fill="#7DD3FC" font-weight="600">Bog‘liqlik</text>
+        <path d="M200 284H330" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m07-open)"/>
+        <text x="370" y="288" fill="#AFC6E2" font-size="11">HisobotXizmati ··&gt; Sana: «ishlatadi»</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> UML munosabatlari: assotsiatsiya va uning maxsus turlari (agregatsiya, kompozitsiya), umumlashtirish, realizatsiya, bog‘liqlik</figcaption>
+  </figure>
+
+  <h3>Klass belgisi: ko‘rinish va ko‘plik</h3>
+  <p>Klass uch bo‘limli to‘rtburchak bilan chiziladi: nomi, atributlari, operatsiyalari. Har bir a’zo oldidagi belgi uning <b>ko‘rinish darajasi</b>ni (visibility) bildiradi.</p>
+  <div class="grid c2">
+    <div class="table-wrap"><div class="cap">7.2-jadval. Ko‘rinish darajalari</div>
+    <table><thead><tr><th>Belgi</th><th>Daraja</th><th>Ma’nosi</th></tr></thead><tbody>
+      <tr><td><code>+</code></td><td>public</td><td>hamma uchun ochiq</td></tr>
+      <tr><td><code>-</code></td><td>private</td><td>faqat klass ichida</td></tr>
+      <tr><td><code>#</code></td><td>protected</td><td>klass va merosxo‘rlar</td></tr>
+      <tr><td><code>~</code></td><td>package</td><td>bitta paket ichida</td></tr>
+    </tbody></table></div>
+    <div class="table-wrap"><div class="cap">7.3-jadval. Ko‘plik (multiplicity)</div>
+    <table><thead><tr><th>Yozuv</th><th>Ma’nosi</th><th>Misol</th></tr></thead><tbody>
+      <tr><td><code>1</code></td><td>aynan bitta</td><td>qabulning shifokori</td></tr>
+      <tr><td><code>0..1</code></td><td>bitta yoki yo‘q</td><td>qabul tashxisi (hali qo‘yilmagan)</td></tr>
+      <tr><td><code>*</code> yoki <code>0..*</code></td><td>istalgancha</td><td>bemorning qabullari</td></tr>
+      <tr><td><code>1..*</code></td><td>kamida bitta</td><td>buyurtmadagi mahsulotlar</td></tr>
+    </tbody></table></div>
+  </div>
+  <pre class="code"><span class="code-cap">PlantUML: Qabul klassi</span>@startuml
+class Qabul {
+  - id : int
+  - vaqt : DateTime
+  - holat : QabulHolati
+  + tasdiqlash() : void
+  + bekorQilish(sabab : String) : bool
+}
+class Bemor
+class Shifokor
+Bemor "1" -- "0..*" Qabul
+Shifokor "1" -- "0..*" Qabul
+@enduml</pre>
+
+  <div class="w-match" data-title="Belgi va uning ma’nosi"><script type="application/json">
+  [["Ichi bo‘sh uchburchakli uzluksiz chiziq","Umumlashtirish (merosxo‘rlik)"],["Ichi bo‘sh uchburchakli shtrix chiziq","Realizatsiya (interfeysni amalga oshirish)"],["To‘ldirilgan romb","Kompozitsiya"],["Ichi bo‘sh romb","Agregatsiya"],["Ochiq strelkali shtrix chiziq","Bog‘liqlik"],["«entity» yozuvi","Stereotip"],["{ball &gt;= 0}","Cheklov"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.1-mavzu"><script type="application/json">
+  [{"s":"UML qaysi tartibda va kim diagramma chizishini belgilovchi metodologiyadir.","a":false,"e":"UML — til. Jarayonni RUP, ICONIX yoki Agile kabi metodologiyalar belgilaydi."},
+   {"s":"Kompozitsiyada butun yo‘q qilinsa, uning qismlari ham yo‘q qilinadi.","a":true,"e":"Masalan, buyurtma o‘chirilsa, uning qatorlari ham mavjud bo‘lmaydi."},
+   {"s":"<code>#</code> belgisi private (yopiq) a’zoni bildiradi.","a":false,"e":"<code>#</code> — protected, private esa <code>-</code>."},
+   {"s":"UML 2.5.1 — 2017-yilda chiqarilgan versiya.","a":true,"e":"Hozirgi amaldagi versiya — UML 2.5.1 (2017)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Diagramma turlari" data-sub="7.2-mavzu">
+  <h2>UML diagrammalarining asosiy turlari</h2>
+  <p class="lead-p">UML 2.5 da <b>14 turdagi</b> diagramma bor. Ular ikki katta guruhga bo‘linadi: <b>strukturaviy</b> (tizim nimalardan iborat) va <b>xulq-atvor</b> (tizim qanday ishlaydi). Xulq-atvor guruhi ichida xabar almashinuviga bag‘ishlangan to‘rtta <b>o‘zaro ta’sir</b> (interaction) diagrammasi alohida ajratiladi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="UML diagrammalari ierarxiyasi">
+      <defs><pattern id="m07-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#m07-grid2)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11">
+        <rect x="300" y="12" width="120" height="30" fill="none" stroke="#FDE68A" stroke-width="1.6"/><text x="360" y="32" fill="#FDE68A" text-anchor="middle" font-size="12">Diagramma</text>
+        <path d="M360 42V58H160V72M360 58H540V72" stroke="#FDE68A" fill="none"/>
+        <rect x="70" y="72" width="180" height="30" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="160" y="92" fill="#7DD3FC" text-anchor="middle" font-size="12">Strukturaviy (7)</text>
+        <rect x="450" y="72" width="180" height="30" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="540" y="92" fill="#7DD3FC" text-anchor="middle" font-size="12">Xulq-atvor (7)</text>
+        <g fill="#EAF4FF">
+          <text x="30" y="128">• Class</text><text x="30" y="148">• Object</text><text x="30" y="168">• Package</text><text x="30" y="188">• Component</text>
+          <text x="160" y="128">• Composite structure</text><text x="160" y="148">• Deployment</text><text x="160" y="168">• Profile</text>
+          <text x="400" y="128">• Use Case</text><text x="400" y="148">• Activity</text><text x="400" y="168">• State machine</text>
+        </g>
+        <rect x="540" y="115" width="170" height="160" fill="none" stroke="#FDE68A" stroke-dasharray="5 4"/>
+        <text x="625" y="133" fill="#FDE68A" text-anchor="middle">O‘zaro ta’sir (4)</text>
+        <g fill="#EAF4FF"><text x="552" y="160">• Sequence</text><text x="552" y="184">• Communication</text><text x="552" y="208">• Timing</text><text x="552" y="232">• Interaction</text><text x="562" y="250">overview</text></g>
+        <text x="30" y="240" fill="#AFC6E2">statik: nima bor?</text>
+        <text x="400" y="240" fill="#AFC6E2">dinamik: qanday ishlaydi?</text>
+      </g>
+    </svg>
+    <figcaption><b>7.2-rasm.</b> UML 2.5 diagrammalarining tasnifi: 7 ta strukturaviy va 7 ta xulq-atvor (shundan 4 tasi o‘zaro ta’sir) diagrammasi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">7.4-jadval. UML diagrammalari va ular javob beradigan savollar</div>
+  <table><thead><tr><th>Diagramma</th><th>Guruh</th><th>Qaysi savolga javob beradi</th><th>Uzum Market misoli</th></tr></thead><tbody>
+    <tr><td><b>Class</b></td><td>Strukturaviy</td><td>Qanday tushunchalar (klasslar), atributlar va bog‘lanishlar bor?</td><td>Mahsulot, Sotuvchi, Buyurtma, BuyurtmaQatori</td></tr>
+    <tr><td>Object</td><td>Strukturaviy</td><td>Ma’lum bir lahzada aniq ob’ektlar qanday bog‘langan?</td><td>buyurtma#1042 ning uchta qatori</td></tr>
+    <tr><td>Package</td><td>Strukturaviy</td><td>Model qanday modullarga bo‘lingan va ular qanday bog‘liq?</td><td>katalog, savat, to‘lov, yetkazish paketlari</td></tr>
+    <tr><td><b>Component</b></td><td>Strukturaviy</td><td>Dasturiy komponentlar va ularning interfeyslari qanday?</td><td>Katalog xizmati, To‘lov xizmati, API Gateway</td></tr>
+    <tr><td>Composite structure</td><td>Strukturaviy</td><td>Klass ichki qismlari va portlari qanday tashkil etilgan?</td><td>Buyurtma xizmatining ichki qismlari</td></tr>
+    <tr><td><b>Deployment</b></td><td>Strukturaviy</td><td>Dastur qaysi serverlar va qurilmalarda ishlaydi?</td><td>Kubernetes klasteri, PostgreSQL, mobil qurilma</td></tr>
+    <tr><td>Profile</td><td>Strukturaviy</td><td>UML qanday stereotiplar bilan kengaytirilgan?</td><td>«microservice», «queue» stereotiplari</td></tr>
+    <tr><td><b>Use Case</b></td><td>Xulq-atvor</td><td>Kim tizimdan qanday foyda oladi?</td><td>Xaridor: buyurtma berish; Sotuvchi: mahsulot qo‘shish</td></tr>
+    <tr><td><b>Activity</b></td><td>Xulq-atvor</td><td>Jarayon qanday qadamlar, shartlar va parallel tarmoqlardan iborat?</td><td>Buyurtmani rasmiylashtirish jarayoni</td></tr>
+    <tr><td><b>State machine</b></td><td>Xulq-atvor</td><td>Ob’ekt qanday holatlardan o‘tadi va nima uni o‘zgartiradi?</td><td>Buyurtma: yaratildi → to‘landi → yo‘lda → yetkazildi</td></tr>
+    <tr><td><b>Sequence</b></td><td>O‘zaro ta’sir</td><td>Ishtirokchilar qaysi tartibda qanday xabar almashadi?</td><td>Ilova → API → To‘lov xizmati → Bank</td></tr>
+    <tr><td>Communication</td><td>O‘zaro ta’sir</td><td>Qaysi ob’ektlar bir-biri bilan bog‘lanib xabar almashadi?</td><td>Xuddi shu ssenariy, lekin bog‘lanishlar ustuvor</td></tr>
+    <tr><td>Timing</td><td>O‘zaro ta’sir</td><td>Holatlar vaqt o‘qida aniq qachon o‘zgaradi?</td><td>To‘lov sessiyasi 15 daqiqada yopiladi</td></tr>
+    <tr><td>Interaction overview</td><td>O‘zaro ta’sir</td><td>Bir nechta o‘zaro ta’sirlar qanday ketma-ketlikda bog‘lanadi?</td><td>Kirish → savat → to‘lov ssenariylari xaritasi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Amaliyotda</span><p>Yuqorida qalin yozilgan 7 ta diagramma (Class, Component, Deployment, Use Case, Activity, State machine, Sequence) real loyihalarning asosiy qismini qoplaydi. Fauler UML’dan foydalanishning uch rejimini ajratadi: <b>eskiz</b> (sketch — doskada fikr almashish), <b>chizma</b> (blueprint — dasturchilar uchun batafsil loyiha) va <b>dasturlash tili</b> (modeldan kod generatsiyasi). Ko‘p jamoalar UML’ni asosan eskiz sifatida ishlatadi.</p></div>
+
+  <p>Endi o‘zingizni sinang: 14 diagrammaning har birini guruhiga joylashtiring. O‘zaro ta’sir diagrammalari ham xulq-atvor guruhiga kiradi, lekin bu mashqda ularni alohida belgilang.</p>
+  <div class="card" id="m07-sort">
+    <style>
+      #m07-sort .m07-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+      #m07-sort .m07-c{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.9rem}
+      #m07-sort .m07-c b{font-family:var(--f-mono);font-size:.86rem}
+      #m07-sort .m07-c .bt{display:flex;gap:4px;flex-wrap:wrap}
+      #m07-sort .m07-c button{border:1px dashed var(--line-2);background:transparent;color:var(--text);border-radius:6px;padding:3px 8px;font:600 .72rem var(--f-mono);cursor:pointer}
+      #m07-sort .m07-c button.on{background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+      #m07-sort .m07-c.ok{border-color:var(--ok)} #m07-sort .m07-c.no{border-color:var(--bad)}
+      #m07-sort .m07-c small{color:var(--text-2)}
+      #m07-sort .m07-res{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-royxat: Saralovchi: 14 diagramma — 3 savat</h4>
+    <div class="m07-g"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m07-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m07-rs" type="button">:ik-takror: Qayta</button></div>
+    <div class="m07-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-sort'); if(!w) return;
+    var D=[['Class','S'],['Use Case','X'],['Sequence','O'],['Deployment','S'],['Activity','X'],['Component','S'],['State machine','X'],['Object','S'],['Communication','O'],['Package','S'],['Timing','O'],['Composite structure','S'],['Interaction overview','O'],['Profile','S']];
+    var N={S:'Strukturaviy',X:'Xulq-atvor',O:'O‘zaro ta’sir'}, ch={}, g=w.querySelector('.m07-g'), res=w.querySelector('.m07-res');
+    function build(){ g.innerHTML=''; ch={}; res.textContent='';
+      D.forEach(function(d,i){ var c=document.createElement('div'); c.className='m07-c'; c.innerHTML='<b>'+d[0]+'</b><span class="bt"></span>';
+        var bt=c.querySelector('.bt');
+        ['S','X','O'].forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.textContent=N[k]; b.addEventListener('click',function(){ bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=k; c.classList.remove('ok','no'); var s=c.querySelector('small'); if(s) s.remove(); }); bt.appendChild(b); });
+        g.appendChild(c); }); }
+    w.querySelector('.m07-chk').addEventListener('click',function(){
+      var n=Object.keys(ch).length; if(n<D.length){ res.innerHTML='Hali '+(D.length-n)+' ta diagramma joylashtirilmagan.'; return; }
+      var ok=0, cs=g.querySelectorAll('.m07-c');
+      D.forEach(function(d,i){ var t=ch[i]===d[1]; if(t) ok++; cs[i].classList.toggle('ok',t); cs[i].classList.toggle('no',!t); var s=cs[i].querySelector('small'); if(s) s.remove(); if(!t){ var m=document.createElement('small'); m.innerHTML=':ik-xato: To‘g‘risi: '+N[d[1]]; cs[i].appendChild(m);} });
+      res.innerHTML='Natija: <b>'+ok+' / 14</b>. '+(ok===14?'A’lo! Strukturaviy — 7, xulq-atvor — 3 + 4 ta o‘zaro ta’sir.':'Maslahat: «Bu diagrammada vaqt yoki ketma-ketlik bormi?» deb so‘rang. Bor bo‘lsa — xulq-atvor; xabarlar almashinuvi bo‘lsa — o‘zaro ta’sir.');
+    });
+    w.querySelector('.m07-rs').addEventListener('click',build); build();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Qaysi diagrammani chizasiz?"><script type="application/json">
+  [{"q":"Avtovokzal rahbari «kassir, yo‘lovchi va tashuvchi tizimdan nimalar oladi?» deb so‘rayapti. Qaysi diagramma?","o":["Use Case","Deployment","Class","Timing"],"a":0,"e":"Aktyorlar va ular oladigan qiymat — Use Case diagrammasi."},
+   {"q":"DevOps muhandisi «baza qaysi serverda, ilova nechta nusxada ishlaydi?» deb so‘rayapti.","o":["Deployment","Sequence","Activity","Object"],"a":0,"e":"Fizik tugunlar va artefaktlarning joylashuvi — Deployment."},
+   {"q":"To‘lov paytida ilova, server, Payme va bank orasidagi xabarlar tartibini ko‘rsatish kerak.","o":["Sequence","Class","Package","Use Case"],"a":0,"e":"Xabarlarning vaqt bo‘yicha tartibi — Sequence."},
+   {"q":"«Chipta» ob’ekti band qilingan, sotilgan, qaytarilgan holatlardan qanday o‘tadi?","o":["State machine","Component","Communication","Profile"],"a":0,"e":"Bitta ob’ektning holatlari va o‘tishlari — State machine."},
+   {"q":"Talabaning stipendiya olish jarayoni bir necha bo‘lim orqali parallel tasdiqlanadi.","o":["Activity","Object","Deployment","Class"],"a":0,"e":"Qadamlar, shartlar va parallel tarmoqlar (fork/join) — Activity."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="UML bilan tasvirlash" data-sub="7.3-mavzu">
+  <h2>Axborot tizimlarini UML yordamida tasvirlash</h2>
+  <p class="lead-p">Alohida diagrammalarni bilish — bu harflarni bilish. Endi ulardan «gap tuzamiz»: «Shifo» klinikasining navbat tizimini to‘rtta o‘zaro bog‘liq diagramma bilan tasvirlaymiz. Qoidamiz: <b>ssenariydan tuzilmaga</b> — avval kim nima qiladi (Use Case), keyin qanday ketma-ketlikda (Sequence), keyin qanday ob’ektlar kerak (Class) va ular qanday holatlardan o‘tadi (State).</p>
+
+  <h3>1-qadam. Use Case: kim tizimdan nima oladi?</h3>
+  <p>Use Case diagrammasi tizim chegarasini (to‘rtburchak), aktyorlarni (odamcha belgisi) va pretsedentlarni (ellips) ko‘rsatadi. Aktyor va pretsedent orasidagi chiziq — <b>assotsiatsiya</b>: aktyor shu pretsedentda ishtirok etadi. Klinika talablari quyidagicha:</p>
+  <div class="callout note"><span class="ct">Talablar (intervyudan)</span><p>1) Bemor mobil ilova orqali qabulga yoziladi va qabulni bekor qila oladi. 2) Registrator telefon orqali murojaat qilgan bemorni qabulga yozadi va kerak bo‘lsa bekor qiladi. 3) Shifokor o‘z ish jadvalini ko‘radi va qabul natijasini (tashxis, tavsiyalar) kiritadi. 4) Eslatmalar tashqi SMS-xizmati orqali yuboriladi.</p></div>
+  <p>Konstruktorda avval aktyorni, keyin pretsedentni bosing — ular orasida chiziq paydo bo‘ladi (qayta bosish chiziqni o‘chiradi). Talablarga mos barcha bog‘lanishlarni chizib, tekshiring.</p>
+
+  <div class="card" id="m07-uc">
+    <style>
+      #m07-uc svg{width:100%;height:auto;display:block;border-radius:8px;user-select:none}
+      #m07-uc .m07-hit{cursor:pointer}
+      #m07-uc .m07-res{margin-top:10px;font-size:.92rem}
+      #m07-uc .m07-hint{font-size:.85rem;color:var(--text-2);margin:6px 0 0}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Use Case konstruktori: «Shifo» navbat tizimi</h4>
+    <svg class="m07-svg" viewBox="0 0 680 370" role="img" aria-label="Use Case konstruktori"></svg>
+    <p class="m07-hint">Tanlangan aktyor sariq rangda yonadi. Chiziqlar soni: <b class="m07-cnt">0</b></p>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary m07-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m07-rs" type="button">:ik-takror: Tozalash</button></div>
+    <div class="m07-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-uc'); if(!w) return;
+    var A=[['Bemor',60,95],['Registrator',60,265],['Shifokor',620,95],['SMS-xizmat',620,265]];
+    var U=[['Qabulga yozilish',340,78],['Qabulni bekor qilish',340,138],['Ish jadvalini ko‘rish',340,198],['Qabul natijasini kiritish',340,258],['Eslatma yuborish',340,318]];
+    var NEED={'0-0':1,'0-1':1,'1-0':1,'1-1':1,'2-2':1,'2-3':1,'3-4':1};
+    var WHY={'0-2':'Talablarda bemor shifokor jadvalini ko‘rishi aytilmagan (bo‘sh slotlar «Qabulga yozilish» ichida ko‘rsatiladi).','0-3':'Natijani faqat shifokor kiritadi.','0-4':'Bemor eslatmani oladi, lekin yuborishni SMS-xizmat bajaradi. Odatda eslatmani qabul qiluvchi bemor bu pretsedentga ulanmaydi — bu jamoada kelishiladigan masala.','1-2':'Talablarda registratorning bu funksiyasi aytilmagan.','1-3':'Tibbiy natijani registrator kiritmaydi.','1-4':'Eslatmani tashqi SMS-xizmat yuboradi.','2-0':'Shifokor bemorni yozmaydi.','2-1':'Shifokor bekor qilmaydi.','2-4':'Eslatmani SMS-xizmat yuboradi.','3-0':'SMS-xizmat faqat eslatmada ishtirok etadi.','3-1':'SMS-xizmat faqat eslatmada ishtirok etadi.','3-2':'SMS-xizmat faqat eslatmada ishtirok etadi.','3-3':'SMS-xizmat faqat eslatmada ishtirok etadi.'};
+    var L={}, selA=-1, checked=false, svg=w.querySelector('.m07-svg'), res=w.querySelector('.m07-res');
+    function lc(k){ if(!checked) return '#FDE68A'; return NEED[k]?'#4ADE80':'#F87171'; }
+    function draw(){
+      var h='<defs><pattern id="m07-gu" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs><rect width="680" height="370" fill="#0B1B33"/><rect width="680" height="370" fill="url(#m07-gu)"/>';
+      h+='<rect x="190" y="30" width="300" height="320" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="200" y="48" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12">Shifo navbat tizimi</text>';
+      Object.keys(L).forEach(function(k){ var p=k.split('-'), a=A[+p[0]], u=U[+p[1]], ux=a[1]<340?u[1]-92:u[1]+92; h+='<path d="M'+(a[1]<340?a[1]+18:a[1]-18)+' '+(a[2]+8)+'L'+ux+' '+u[2]+'" stroke="'+lc(k)+'" stroke-width="2"/>'; });
+      if(checked){ Object.keys(NEED).forEach(function(k){ if(!L[k]){ var p=k.split('-'), a=A[+p[0]], u=U[+p[1]], ux=a[1]<340?u[1]-92:u[1]+92; h+='<path d="M'+(a[1]<340?a[1]+18:a[1]-18)+' '+(a[2]+8)+'L'+ux+' '+u[2]+'" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="5 4"/>'; } }); }
+      U.forEach(function(u,i){ h+='<g class="m07-hit" data-u="'+i+'"><ellipse cx="'+u[1]+'" cy="'+u[2]+'" rx="92" ry="22" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/><text x="'+u[1]+'" y="'+(u[2]+4)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="11.5" text-anchor="middle">'+u[0]+'</text></g>'; });
+      A.forEach(function(a,i){ var c=i===selA?'#FDE68A':'#7DD3FC', x=a[1], y=a[2];
+        h+='<g class="m07-hit" data-a="'+i+'"><rect x="'+(x-45)+'" y="'+(y-30)+'" width="90" height="88" fill="transparent"/><circle cx="'+x+'" cy="'+(y-16)+'" r="9" fill="none" stroke="'+c+'" stroke-width="2"/><path d="M'+x+' '+(y-7)+'V'+(y+18)+'M'+(x-14)+' '+(y+2)+'H'+(x+14)+'M'+x+' '+(y+18)+'L'+(x-11)+' '+(y+34)+'M'+x+' '+(y+18)+'L'+(x+11)+' '+(y+34)+'" stroke="'+c+'" stroke-width="2" fill="none"/><text x="'+x+'" y="'+(y+52)+'" fill="'+c+'" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">'+a[0]+'</text></g>'; });
+      svg.innerHTML=h;
+      w.querySelector('.m07-cnt').textContent=Object.keys(L).length;
+      svg.querySelectorAll('[data-a]').forEach(function(g){ g.addEventListener('click',function(){ selA=+g.getAttribute('data-a'); draw(); }); });
+      svg.querySelectorAll('[data-u]').forEach(function(g){ g.addEventListener('click',function(){ if(selA<0){ res.innerHTML='Avval aktyorni tanlang.'; return; } var k=selA+'-'+g.getAttribute('data-u'); if(L[k]) delete L[k]; else L[k]=1; checked=false; res.textContent=''; draw(); }); });
+    }
+    w.querySelector('.m07-chk').addEventListener('click',function(){
+      checked=true; draw();
+      var ok=0, miss=[], extra=[];
+      Object.keys(NEED).forEach(function(k){ if(L[k]) ok++; else { var p=k.split('-'); miss.push(A[+p[0]][0]+' — '+U[+p[1]][0]); } });
+      Object.keys(L).forEach(function(k){ if(!NEED[k]){ var p=k.split('-'); extra.push('<b>'+A[+p[0]][0]+' — '+U[+p[1]][0]+'</b>: '+(WHY[k]||'talablarda yo‘q.')); } });
+      var s='To‘g‘ri bog‘lanishlar: <b>'+ok+' / 7</b>, ortiqcha: <b>'+extra.length+'</b>.';
+      if(miss.length) s+='<br>:ik-ogoh: Tushib qolgan (yashil shtrix bilan ko‘rsatildi): '+miss.join('; ')+'.';
+      if(extra.length) s+='<br>:ik-xato: Ortiqcha: '+extra.join(' ');
+      if(ok===7&&!extra.length) s+='<br>:ik-ok: Diagramma talablarga to‘liq mos. E’tibor bering: «Bemor» va «Registrator» bir xil pretsedentlarda ishtirok etadi — buni umumlashtirish bilan soddalashtirish mumkin (pastda).';
+      res.innerHTML=s;
+    });
+    w.querySelector('.m07-rs').addEventListener('click',function(){ L={}; selA=-1; checked=false; res.textContent=''; draw(); });
+    draw();
+  })();
+  </script>
+
+  <h3>«include», «extend» va umumlashtirish</h3>
+  <p>Pretsedentlar orasida ham munosabatlar bor. Ular eng ko‘p chalkashtiriladigan UML mavzularidan biri, shuning uchun farqni aniq eslab qoling.</p>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Pretsedentlar orasidagi munosabatlar</div>
+  <table><thead><tr><th>Munosabat</th><th>Belgi</th><th>Ma’nosi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>«include»</b></td><td>shtrix strelka, asosiydan qo‘shiladiganga</td><td>Asosiy pretsedent bajarilganda qo‘shilgan pretsedent <b>har doim</b> bajariladi. Umumiy qismni ajratish uchun.</td><td>«Qabulga yozilish» ··&gt; «Bemorni identifikatsiya qilish»</td></tr>
+    <tr><td><b>«extend»</b></td><td>shtrix strelka, kengaytiruvchidan asosiyga</td><td>Kengaytiruvchi pretsedent <b>faqat shart bajarilganda</b> (kengaytirish nuqtasida) qo‘shiladi.</td><td>«Onlayn to‘lov» ··&gt; «Qabulga yozilish» [pullik xizmat bo‘lsa]</td></tr>
+    <tr><td><b>Umumlashtirish</b></td><td>ichi bo‘sh uchburchak</td><td>Aktyor yoki pretsedentning xususiy turi; merosxo‘r ota-element munosabatlarini meros oladi.</td><td>«Registrator» va «Bemor» → umumiy «Navbatga yozuvchi» aktyori</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: strelka yo‘nalishi</span><p>«include» strelkasi <b>asosiy</b> pretsedentdan chiqadi (u qo‘shilganni «chaqiradi»), «extend» esa <b>kengaytiruvchidan</b> asosiyga qaraydi (asosiy pretsedent kengaytiruvchi haqida bilmaydi). Use Case diagrammasini funksional dekompozitsiyaga aylantirmang: «Tugmani bosish», «Formani to‘ldirish» — pretsedent emas, ular aktyorga mustaqil qiymat bermaydi.</p></div>
+
+  <h3>2-qadam. Sequence: qanday ketma-ketlikda?</h3>
+  <p>«Qabulga yozilish» pretsedentining asosiy ssenariysini Sequence diagrammasi bilan ko‘rsatamiz. Ishtirokchilar gorizontal joylashadi, vaqt yuqoridan pastga oqadi. Uzluksiz strelka — chaqiruv (sinxron xabar), shtrix strelka — javob, ochiq uchli strelka — asinxron xabar.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 420" role="img" aria-label="Qabulga yozilish Sequence diagrammasi">
+      <defs>
+        <pattern id="m07-grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m07-sf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+        <marker id="m07-so" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L11 6L0 12" fill="none" stroke="#FDE68A" stroke-width="1.5"/></marker>
+      </defs>
+      <rect width="720" height="420" fill="#0B1B33"/><rect width="720" height="420" fill="url(#m07-grid3)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="11">
+        <circle cx="60" cy="22" r="7" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><path d="M60 29V44M50 35H70M60 44L52 54M60 44L68 54" stroke="#7DD3FC" stroke-width="1.6" fill="none"/><text x="60" y="68" fill="#7DD3FC" text-anchor="middle">Bemor</text>
+        <rect x="160" y="20" width="120" height="30" fill="none" stroke="#7DD3FC"/><text x="220" y="40" fill="#7DD3FC" text-anchor="middle">:MobilIlova</text>
+        <rect x="320" y="20" width="120" height="30" fill="none" stroke="#7DD3FC"/><text x="380" y="40" fill="#7DD3FC" text-anchor="middle">:NavbatAPI</text>
+        <rect x="480" y="20" width="90" height="30" fill="none" stroke="#7DD3FC"/><text x="525" y="40" fill="#7DD3FC" text-anchor="middle">:MB</text>
+        <rect x="600" y="20" width="110" height="30" fill="none" stroke="#7DD3FC"/><text x="655" y="40" fill="#7DD3FC" text-anchor="middle">:SMSxizmat</text>
+        <path d="M60 74V410M220 50V410M380 50V410M525 50V410M655 50V410" stroke="#AFC6E2" stroke-dasharray="4 4"/>
+        <rect x="214" y="88" width="12" height="300" fill="#0B1B33" stroke="#7DD3FC"/>
+        <rect x="374" y="112" width="12" height="260" fill="#0B1B33" stroke="#7DD3FC"/>
+        <path d="M60 92H212" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="70" y="86" fill="#EAF4FF">1: shifokor, sanani tanlash</text>
+        <path d="M226 116H372" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="232" y="110" fill="#EAF4FF">2: GET /slots</text>
+        <path d="M386 140H523" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="392" y="134" fill="#EAF4FF">3: bo‘sh slotlar</text>
+        <path d="M523 162H388" stroke="#FDE68A" stroke-dasharray="5 4" marker-end="url(#m07-so)"/><text x="400" y="176" fill="#AFC6E2">4: ro‘yxat</text>
+        <path d="M372 186H228" stroke="#FDE68A" stroke-dasharray="5 4" marker-end="url(#m07-so)"/><text x="240" y="200" fill="#AFC6E2">5: slotlar (JSON)</text>
+        <path d="M60 216H212" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="70" y="210" fill="#EAF4FF">6: slotni tasdiqlash</text>
+        <path d="M226 240H372" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="232" y="234" fill="#EAF4FF">7: POST /qabul</text>
+        <rect x="300" y="250" width="410" height="114" fill="none" stroke="#FDE68A" stroke-dasharray="3 3"/>
+        <path d="M300 250H340V262L332 268H300z" fill="#0B1B33" stroke="#FDE68A"/><text x="304" y="263" fill="#FDE68A">alt</text>
+        <text x="346" y="264" fill="#FDE68A">[slot bo‘sh]</text>
+        <path d="M386 282H523" stroke="#FDE68A" marker-end="url(#m07-sf)"/><text x="392" y="278" fill="#EAF4FF">8: INSERT qabul</text>
+        <path d="M386 304H653" stroke="#FDE68A" marker-end="url(#m07-so)"/><text x="540" y="300" fill="#EAF4FF">9: eslatma (async)</text>
+        <path d="M300 318H710" stroke="#FDE68A" stroke-dasharray="6 4"/><text x="306" y="332" fill="#FDE68A">[slot band]</text>
+        <path d="M372 350H228" stroke="#FDE68A" stroke-dasharray="5 4" marker-end="url(#m07-so)"/><text x="232" y="346" fill="#AFC6E2">10: 409 Conflict</text>
+        <path d="M372 384H228" stroke="#FDE68A" stroke-dasharray="5 4" marker-end="url(#m07-so)"/><text x="240" y="380" fill="#AFC6E2">11: natija</text>
+        <path d="M212 400H62" stroke="#FDE68A" stroke-dasharray="5 4" marker-end="url(#m07-so)"/><text x="80" y="396" fill="#AFC6E2">12: talon / xabar</text>
+      </g>
+    </svg>
+    <figcaption><b>7.3-rasm.</b> «Qabulga yozilish» Sequence diagrammasi: faollik to‘rtburchaklari, sinxron va asinxron xabarlar, <code>alt</code> fragmenti</figcaption>
+  </figure>
+  <div class="callout tip"><span class="ct">Kombinatsiyalangan fragmentlar</span><p><code>alt</code> — muqobil tarmoqlar (if/else), <code>opt</code> — ixtiyoriy qism (faqat if), <code>loop</code> — takrorlash, <code>par</code> — parallel bajarish, <code>ref</code> — boshqa diagrammaga havola. Bu fragmentlar Sequence diagrammani psevdokod kabi aniq qiladi, lekin ularni haddan tashqari ko‘paytirsangiz, kodni rasm bilan yozgan bo‘lasiz — algoritm tafsilotlari Activity diagrammaga yoki kodga tegishli.</p></div>
+
+  <div class="w-order" data-title="AvtoBilet: xabarlarni tartiblang" data-desc="Yo‘lovchi mobil ilovada avtobus chiptasini sotib olmoqda. Sequence diagrammadagi xabarlarni vaqt bo‘yicha to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Yo‘lovchi → Ilova: reys va o‘rindiqni tanlash","Ilova → ChiptaAPI: POST /bron (o‘rindiqni 10 daqiqaga band qilish)","ChiptaAPI → MB: o‘rindiq holatini «band» ga o‘zgartirish","ChiptaAPI → Ilova: bron raqami va to‘lov havolasi","Ilova → To‘lov tizimi: to‘lovni amalga oshirish","To‘lov tizimi → ChiptaAPI: to‘lov tasdig‘i (webhook)","ChiptaAPI → MB: o‘rindiq holatini «sotilgan» ga o‘zgartirish","ChiptaAPI → Ilova: elektron chipta (QR-kod)"]
+  </script></div>
+
+  <h3>3-qadam. Class: qanday ob’ektlar kerak?</h3>
+  <p>Sequence diagrammalaridagi ishtirokchilar va xabarlar klasslar hamda ularning operatsiyalariga aylanadi. Tahlil darajasidagi (domen) Class diagramma predmet sohasi tushunchalarini ko‘rsatadi:</p>
+  <pre class="code"><span class="code-cap">PlantUML: domen modeli</span>@startuml
+abstract class Xodim { - fish : String  - telefon : String }
+class Shifokor { - mutaxassislik : String  + jadvalniKorish() }
+class Registrator
+class Bemor { - fish : String  - telefon : String  - tugilganSana : Date }
+class Qabul { - vaqt : DateTime  - holat : QabulHolati
+              + tasdiqlash()  + bekorQilish(sabab)  + yakunlash(natija) }
+class QabulNatijasi { - tashxis : String  - tavsiya : String }
+enum QabulHolati { YARATILGAN  TASDIQLANGAN  JARAYONDA  YAKUNLANGAN  BEKOR  KELMADI }
+Xodim &lt;|-- Shifokor
+Xodim &lt;|-- Registrator
+Bemor "1" -- "0..*" Qabul
+Shifokor "1" -- "0..*" Qabul
+Qabul "1" *-- "0..1" QabulNatijasi
+@enduml</pre>
+  <p>E’tibor bering: <code>Qabul *-- QabulNatijasi</code> — kompozitsiya, chunki natija qabulsiz mavjud bo‘lmaydi. <code>Xodim</code> esa abstrakt klass: tizimda «shunchaki xodim» bo‘lmaydi, faqat uning turlari bor.</p>
+
+  <h3>4-qadam. State machine: ob’ekt qanday holatlardan o‘tadi?</h3>
+  <p><code>QabulHolati</code> ro‘yxati qaysi o‘tishlar mumkinligini aytmaydi. Buni holatlar mashinasi aniqlaydi: <b>hodisa [shart] / harakat</b>. Quyidagi simulyatorda qabulni boshqaring: ruxsat etilmagan hodisalar rad etiladi — dasturchi aynan shu qoidalarni kodga ko‘chiradi.</p>
+
+  <div class="card" id="m07-st">
+    <style>
+      #m07-st svg{width:100%;height:auto;display:block;border-radius:8px}
+      #m07-st .m07-ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #m07-st .m07-ev button{border:1.5px solid var(--accent);background:transparent;color:var(--text);border-radius:6px;padding:6px 10px;font:600 .8rem var(--f-mono);cursor:pointer}
+      #m07-st .m07-ev button:hover{background:rgba(var(--accent-rgb),.15)}
+      #m07-st label{font-size:.88rem;color:var(--text-2)}
+      #m07-st input[type=range]{accent-color:var(--accent);vertical-align:middle}
+      #m07-st .m07-log{margin-top:10px;font:500 .8rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:150px;overflow:auto}
+      #m07-st .m07-log div{padding:2px 0} #m07-st .m07-log .x{color:var(--bad)} #m07-st .m07-log .k{color:var(--ok)}
+    </style>
+    <h4 style="margin-top:0">:ik-takror: Simulyator: «Qabul» holatlar mashinasi</h4>
+    <svg class="m07-svg" viewBox="0 0 700 250" role="img" aria-label="Qabul holatlari"></svg>
+    <div style="margin-top:8px"><label>Qabulgacha qolgan vaqt: <b class="m07-hv">5</b> soat <input type="range" class="m07-h" min="0" max="24" value="5"></label></div>
+    <div class="m07-ev"></div>
+    <div class="m07-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-st'); if(!w) return;
+    var ST={Y:['Yaratilgan',30,105],T:['Tasdiqlangan',210,105],J:['Jarayonda',390,105],K:['Yakunlangan',560,105],B:['Bekor qilingan',210,195],N:['Kelmadi',390,20]};
+    var TR=[['Y','T','tasdiqlash'],['Y','B','bekor qilish'],['T','B','bekor qilish [≥ 2 soat]'],['T','J','bemor keldi'],['T','N','vaqt o‘tdi'],['J','K','yakunlash / natijani saqlash']];
+    var EV=[['tasdiqlash','tasdiqlash'],['bekor','bekor qilish'],['keldi','bemor keldi'],['otdi','vaqt o‘tdi'],['yakun','yakunlash']];
+    var cur='Y', svg=w.querySelector('.m07-svg'), log=w.querySelector('.m07-log'), hr=w.querySelector('.m07-h');
+    function draw(){
+      var h='<defs><pattern id="m07-gs" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern><marker id="m07-sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs><rect width="700" height="250" fill="#0B1B33"/><rect width="700" height="250" fill="url(#m07-gs)"/>';
+      h+='<g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#EAF4FF">';
+      h+='<circle cx="12" cy="125" r="6" fill="#FDE68A"/><path d="M18 125H28" stroke="#FDE68A" marker-end="url(#m07-sa)"/>';
+      h+='<path d="M140 125H208" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="146" y="118">tasdiqlash</text>';
+      h+='<path d="M85 145V215H208" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="90" y="240">bekor qilish</text>';
+      h+='<path d="M265 145V193" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="270" y="175">bekor [≥2 soat]</text>';
+      h+='<path d="M320 125H388" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="324" y="118">bemor keldi</text>';
+      h+='<path d="M300 105V40H388" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="306" y="34">vaqt o‘tdi</text>';
+      h+='<path d="M500 125H558" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="503" y="146">yakunlash</text>';
+      h+='</g>';
+      Object.keys(ST).forEach(function(k){ var s=ST[k], on=k===cur, fin=(k==='K'||k==='B'||k==='N');
+        h+='<rect x="'+s[1]+'" y="'+s[2]+'" width="110" height="40" rx="12" fill="'+(on?'#FDE68A':'#0B1B33')+'" stroke="'+(on?'#FDE68A':'#7DD3FC')+'" stroke-width="'+(fin?3:1.6)+'"/><text x="'+(s[1]+55)+'" y="'+(s[2]+25)+'" fill="'+(on?'#0B1B33':'#EAF4FF')+'" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle" font-weight="'+(on?700:400)+'">'+s[0]+'</text>'; });
+      svg.innerHTML=h;
+    }
+    function add(t,c){ var d=document.createElement('div'); if(c) d.className=c; d.innerHTML=t; log.insertBefore(d,log.firstChild); }
+    function fire(e,name){
+      var h=+hr.value, from=ST[cur][0], to=null, why='';
+      if(e==='tasdiqlash'&&cur==='Y') to='T';
+      else if(e==='bekor'&&cur==='Y') to='B';
+      else if(e==='bekor'&&cur==='T'){ if(h>=2) to='B'; else why='shart bajarilmadi: qabulgacha '+h+' soat qoldi, kamida 2 soat bo‘lishi kerak'; }
+      else if(e==='keldi'&&cur==='T') to='T2J';
+      else if(e==='otdi'&&cur==='T') to='N';
+      else if(e==='yakun'&&cur==='J') to='K';
+      if(to==='T2J') to='J';
+      if(to){ cur=to; add(':ik-ok: '+from+' --['+name+']--> '+ST[to][0]+(to==='K'?' / natija saqlandi':'')+(to==='B'?' / slot bo‘shatildi, SMS yuborildi':''),'k'); }
+      else add(':ik-xato: «'+name+'» hodisasi «'+from+'» holatida '+(why||'ruxsat etilmagan — bunday o‘tish diagrammada yo‘q')+'.','x');
+      if(cur==='K'||cur==='B'||cur==='N') add('Yakuniy holat. Yangi qabul uchun «Qayta boshlash»ni bosing.');
+      draw();
+    }
+    var ev=w.querySelector('.m07-ev');
+    EV.forEach(function(e){ var b=document.createElement('button'); b.type='button'; b.textContent=e[1]; b.addEventListener('click',function(){ fire(e[0],e[1]); }); ev.appendChild(b); });
+    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Qayta boshlash'; r.addEventListener('click',function(){ cur='Y'; log.innerHTML=''; add('Yangi qabul yaratildi.'); draw(); }); ev.appendChild(r);
+    hr.addEventListener('input',function(){ w.querySelector('.m07-hv').textContent=hr.value; });
+    add('Yangi qabul yaratildi. Hodisalarni ketma-ket yuboring: masalan, «yakunlash»ni hozir bosib ko‘ring.'); draw();
+  })();
+  </script>
+
+  <h3>Diagrammalar izchilligi (traceability)</h3>
+  <p>To‘rtta diagramma bir-biriga zid bo‘lmasligi kerak. CASE vositalari bu tekshiruvlarning bir qismini avtomatik bajaradi, qolganini tahlilchi ko‘rib chiqadi.</p>
+  <div class="table-wrap"><div class="cap">7.6-jadval. Diagrammalar orasidagi izchillik qoidalari</div>
+  <table><thead><tr><th>Qayerdan</th><th>Qayerga</th><th>Qoida</th></tr></thead><tbody>
+    <tr><td>Use Case</td><td>Sequence / Activity</td><td>Har bir muhim pretsedent kamida bitta ssenariy diagrammasi bilan tavsiflanadi</td></tr>
+    <tr><td>Sequence</td><td>Class</td><td>Har bir xabar qabul qiluvchi klassning operatsiyasiga mos keladi; ishtirokchi turi Class diagrammada mavjud</td></tr>
+    <tr><td>Class</td><td>State machine</td><td>Holatlar mashinasi faqat murakkab hayotiy siklli klasslar uchun quriladi; hodisalar klass operatsiyalariga mos</td></tr>
+    <tr><td>Class</td><td>ER / MB sxemasi</td><td>Saqlanadigan klasslar jadvallarga, assotsiatsiyalar tashqi kalitlarga aylanadi (8–9-ma’ruzalar)</td></tr>
+    <tr><td>Component</td><td>Deployment</td><td>Har bir komponent artefakti kamida bitta tugunga joylashtirilgan</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.3-mavzu"><script type="application/json">
+  [{"s":"«include» munosabatida qo‘shilgan pretsedent faqat ma’lum shart bajarilganda ishlaydi.","a":false,"e":"Bu «extend» ta’rifi. «include» — har doim bajariladigan umumiy qism."},
+   {"s":"Sequence diagrammada shtrix chiziqli strelka odatda javob (return) xabarini bildiradi.","a":true,"e":"Uzluksiz to‘ldirilgan strelka — sinxron chaqiruv, shtrix — javob, ochiq uchli — asinxron xabar."},
+   {"s":"Holatlar mashinasida o‘tish yozuvi «hodisa [shart] / harakat» shaklida bo‘ladi.","a":true,"e":"Masalan: bekor qilish [qabulgacha ≥ 2 soat] / slotni bo‘shatish."},
+   {"s":"«Tugmani bosish» — Use Case diagrammasi uchun yaxshi pretsedent.","a":false,"e":"Pretsedent aktyorga yaxlit qiymat berishi kerak; tugma bosish — interfeys darajasidagi qadam."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Use Case’ni funksional dekompozitsiyaga aylantirish (30 ta mayda ellips)</td><td>Diagramma menyu xaritasiga aylanadi, qiymat ko‘rinmaydi</td><td>Har bir pretsedent aktyorga yaxlit natija beradi; 5–15 ta pretsedent yetarli</td></tr>
+    <tr><td>«include» va «extend» strelkalarini teskari chizish</td><td>Ma’no o‘zgaradi: majburiy qism ixtiyoriy bo‘lib qoladi</td><td>include: asosiy → qo‘shiluvchi; extend: kengaytiruvchi → asosiy</td></tr>
+    <tr><td>Assotsiatsiya o‘rniga umumlashtirish (yoki aksincha)</td><td>«Shifokor xodim bilan bog‘langan» kabi ma’nosiz model</td><td>«... turimi?» (is-a) — umumlashtirish; «... ga egami / bilan ishlaydimi?» — assotsiatsiya</td></tr>
+    <tr><td>Ko‘plikni ko‘rsatmaslik</td><td>Ma’lumotlar bazasida 1:N yoki M:N qarorini noto‘g‘ri qabul qilish</td><td>Har bir assotsiatsiya uchida ko‘plik yoziladi</td></tr>
+    <tr><td>Sequence diagrammaga butun algoritmni chizish</td><td>O‘qib bo‘lmaydigan «rasmdagi kod»</td><td>Asosiy ssenariy + muhim alt/opt; qolgani Activity yoki kodda</td></tr>
+    <tr><td>Diagrammalarni bir-biridan mustaqil chizish</td><td>Sequence’dagi xabarga mos operatsiya Class’da yo‘q</td><td>Izchillik jadvali va CASE vositasining tekshiruvlari</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>UML — OMG va ISO standartidagi modellashtirish <b>tili</b>, metod emas; hozirgi versiya 2.5.1.</li>
+    <li>Qurilish bloklari: narsalar, munosabatlar, diagrammalar + stereotip, belgilangan qiymat, cheklov.</li>
+    <li>Munosabatlar: assotsiatsiya (◇ agregatsiya, ◆ kompozitsiya), umumlashtirish, realizatsiya, bog‘liqlik.</li>
+    <li>14 diagramma: 7 strukturaviy + 7 xulq-atvor (shundan 4 tasi o‘zaro ta’sir).</li>
+    <li>Tasvirlash tartibi: Use Case → Sequence/Activity → Class → State; izchillikni tekshirish.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>«Baho» ob’ekti uchun holatlar mashinasi: kiritildi → tasdiqlandi → apellyatsiyada → o‘zgartirildi. Har bir o‘tish audit jurnaliga yoziladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>To‘lov Sequence diagrammasi Payme/Click webhook kelmasa nima bo‘lishini (alt fragment) oldindan ko‘rsatadi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Avtovokzal</b>Deployment diagramma: kassa terminallari, markaziy server va zaxira serveri qaysi tarmoqda.</div>
+  </div>
+  <div class="w-match" data-title="Diagramma va uning elementi"><script type="application/json">
+  [["Use Case","Aktyor, pretsedent, tizim chegarasi"],["Sequence","Hayot chizig‘i, faollik to‘rtburchagi, xabar"],["Class","Atribut, operatsiya, ko‘plik"],["State machine","Holat, o‘tish, hodisa [shart] / harakat"],["Activity","Harakat, qaror tuguni, fork/join, yo‘lak (swimlane)"],["Deployment","Tugun (node), artefakt, aloqa yo‘li"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Aktyor — aniq bir shaxs, masalan, registrator Malika Karimova.","a":false,"e":"Aktyor — rol. Bitta odam bir nechta rol o‘ynashi, bitta rolni ko‘p odam bajarishi mumkin."},
+   {"s":"Tashqi tizim (masalan, SMS-xizmat) ham aktyor bo‘lishi mumkin.","a":true,"e":"Tizim bilan o‘zaro ta’sirda bo‘ladigan har qanday tashqi rol aktyor hisoblanadi."},
+   {"s":"Deployment diagramma xulq-atvor diagrammalari guruhiga kiradi.","a":false,"e":"Deployment — strukturaviy diagramma: fizik tugunlar va artefaktlar."},
+   {"s":"Agregatsiyada qism butundan mustaqil yashay oladi.","a":true,"e":"Kafedra yopilsa, o‘qituvchi boshqa kafedraga o‘tishi mumkin — agregatsiya."},
+   {"s":"Sequence va Communication diagrammalari bir xil ma’lumotni turlicha ta’kidlab ko‘rsatishi mumkin.","a":true,"e":"Sequence — vaqt tartibini, Communication — ob’ektlar orasidagi bog‘lanishlarni ta’kidlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"UML standartini qaysi tashkilot qo‘llab-quvvatlaydi?","o":["OMG (Object Management Group)","W3C","IEEE Computer Society","Apple"],"a":0,"e":"UML — OMG standarti; ISO/IEC 19505 sifatida ham nashr etilgan."},
+   {"q":"UML haqida qaysi fikr to‘g‘ri?","o":["Bu modellashtirish tili, ishlab chiqish metodologiyasi emas","Bu dasturlash tili","Bu faqat ma’lumotlar bazasini loyihalash usuli","Bu loyiha boshqaruvi standarti"],"a":0,"e":"Jarayonni RUP, Agile kabi metodologiyalar belgilaydi."},
+   {"q":"UML 2.5 da nechta diagramma turi bor?","o":["14","9","7","21"],"a":0,"e":"7 strukturaviy va 7 xulq-atvor diagrammasi."},
+   {"q":"Qaysi diagramma strukturaviy guruhga kiradi?","o":["Component","Sequence","Activity","Use Case"],"a":0,"e":"Component — dasturiy komponentlar tuzilmasi."},
+   {"q":"«Buyurtma» o‘chirilsa, «Buyurtma qatori» ham yo‘qoladi. Bu qaysi munosabat?","o":["Kompozitsiya","Agregatsiya","Bog‘liqlik","Realizatsiya"],"a":0,"e":"Qismning hayoti butunga bog‘liq — kompozitsiya (to‘ldirilgan romb)."},
+   {"q":"Klass a’zosi oldidagi <code>-</code> belgisi nimani bildiradi?","o":["private","public","protected","package"],"a":0,"e":"+ public, - private, # protected, ~ package."},
+   {"q":"«Onlayn to‘lov» faqat pullik xizmatda «Qabulga yozilish»ga qo‘shiladi. Qaysi munosabat?","o":["«extend»","«include»","Umumlashtirish","Kompozitsiya"],"a":0,"e":"Shartli kengaytirish — «extend»."},
+   {"q":"Sequence diagrammadagi <code>alt</code> fragmenti nimani ifodalaydi?","o":["Muqobil tarmoqlarni (if/else)","Takrorlashni","Parallel bajarishni","Boshqa diagrammaga havolani"],"a":0,"e":"loop — takrorlash, par — parallel, ref — havola."},
+   {"q":"Holatlar mashinasidagi «bekor qilish [≥ 2 soat] / slotni bo‘shatish» yozuvida «[≥ 2 soat]» nima?","o":["Shart (guard)","Hodisa","Harakat","Holat nomi"],"a":0,"e":"Shart bajarilgandagina o‘tish sodir bo‘ladi."},
+   {"q":"Sequence diagrammadagi xabar Class diagrammada nimaga mos kelishi kerak?","o":["Qabul qiluvchi klassning operatsiyasiga","Atributga","Paketga","Tugunga"],"a":0,"e":"Bu diagrammalar izchilligining asosiy qoidasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>UML nima va u qanday maqsadlarda ishlatiladi?</summary><p>Dasturiy tizimlarni vizuallashtirish, spetsifikatsiyalash, qurish va hujjatlashtirish uchun yagona grafik modellashtirish tili. Jamoalar orasida umumiy til, loyiha qarorlarini ifodalash va hujjatlashtirish uchun ishlatiladi.</p></details>
+    <details class="qa"><summary>UML qanday paydo bo‘lgan? «Uch do‘st» kimlar?</summary><p>1990-yillardagi «metodlar urushi»dan keyin Booch, Rumbaugh (OMT) va Jacobson (OOSE) metodlari Rational kompaniyasida birlashtirildi; 1997-yilda OMG UML 1.1 ni standart sifatida qabul qildi.</p></details>
+    <details class="qa"><summary>Nima uchun UML metodologiya emas?</summary><p>U belgilar va qoidalarni belgilaydi, lekin ish tartibi, rollar va bosqichlarni emas. Bular RUP, ICONIX, Agile kabi metodologiyalarda.</p></details>
+    <details class="qa"><summary>UML qurilish bloklarini sanab bering.</summary><p>Narsalar (strukturaviy, xulq-atvor, guruhlovchi, izohlovchi), munosabatlar (assotsiatsiya, umumlashtirish, realizatsiya, bog‘liqlik), diagrammalar; kengaytirish mexanizmlari — stereotip, belgilangan qiymat, cheklov.</p></details>
+    <details class="qa"><summary>Agregatsiya va kompozitsiya qanday farqlanadi?</summary><p>Agregatsiyada qism butundan mustaqil yashaydi (ichi bo‘sh romb), kompozitsiyada qismning hayoti butunga bog‘liq (to‘ldirilgan romb).</p></details>
+    <details class="qa"><summary>UML diagrammalari qanday guruhlarga bo‘linadi?</summary><p>Strukturaviy (Class, Object, Package, Component, Composite structure, Deployment, Profile) va xulq-atvor (Use Case, Activity, State machine hamda o‘zaro ta’sir: Sequence, Communication, Timing, Interaction overview).</p></details>
+    <details class="qa"><summary>«include» va «extend» munosabatlarining farqi nimada?</summary><p>«include» — har doim bajariladigan umumiy qism, strelka asosiydan; «extend» — shart bilan qo‘shiladigan xulq-atvor, strelka kengaytiruvchidan asosiyga.</p></details>
+    <details class="qa"><summary>Sequence diagrammaning asosiy elementlari qaysilar?</summary><p>Ishtirokchilar va hayot chiziqlari, faollik to‘rtburchaklari, sinxron/asinxron xabarlar va javoblar, kombinatsiyalangan fragmentlar (alt, opt, loop, par, ref).</p></details>
+    <details class="qa"><summary>Tizimni UML bilan tasvirlashda diagrammalar qanday tartibda quriladi?</summary><p>Odatda Use Case → Sequence/Activity → Class → State machine, so‘ng Component va Deployment; har qadamda diagrammalar izchilligi tekshiriladi.</p></details>
+    <details class="qa"><summary>Diagrammalar izchilligiga misollar keltiring.</summary><p>Sequence’dagi har bir xabar Class’dagi operatsiyaga mos; holatlar mashinasidagi hodisalar klass operatsiyalari; saqlanadigan klasslar MB jadvallariga aylanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«UML diagrammalarining asosiy turlarini o‘rganish va amaliy misollar tayyorlash»</b> (10 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun <b>Use Case</b> diagrammasini chizing: kamida 3 ta aktyor (bittasi tashqi tizim), 6–10 ta pretsedent, kamida bitta «include» va bitta «extend».</li>
+    <li>Eng muhim pretsedent uchun <b>Sequence</b> diagrammasi: kamida 4 ishtirokchi, bitta <code>alt</code> yoki <code>opt</code> fragmenti.</li>
+    <li>Domen <b>Class</b> diagrammasi: 6–8 klass, ko‘pliklar, kamida bitta umumlashtirish va bitta kompozitsiya.</li>
+    <li>Asosiy ob’ekt uchun <b>State machine</b>: kamida 5 holat, shartli o‘tish va yakuniy holat.</li>
+    <li>To‘rt diagramma o‘rtasidagi izchillikni 7.6-jadval ko‘rinishida tekshirib, natijasini yozing. Diagrammalarni PlantUML, StarUML yoki draw.io’da tayyorlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: UML bilan tasvirlanadigan tizim"><script type="application/json">
+  ["Universitet elektron kutubxonasi (kitob bron qilish, qaytarish, jarima)","Talabalar turar joyiga joylashtirish va to‘lov tizimi","Shahar avtobus chiptalarini mobil ilova orqali sotish tizimi","Onlayn oziq-ovqat yetkazib berish xizmati (mijoz, oshxona, kuryer)","Poliklinikada laboratoriya tahlillariga yozilish va natija olish tizimi","Mehmonxona xonalarini bron qilish va ro‘yxatdan o‘tkazish tizimi","Universitet magistratura qabul komissiyasi tizimi","Avtoservisda ta’mirlash buyurtmalari va ehtiyot qismlar tizimi","Fitnes-klub abonementlari va guruh mashg‘ulotlari tizimi","Kinoteatr chiptalarini onlayn sotish tizimi","Ijaraga elektr samokat berish tizimi","Kommunal xizmatlarga murojaatlarni qabul qilish va bajarish tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Use Case: aktyorlar, chegaralar, include/extend to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Sequence: ishtirokchilar, xabar turlari, fragment to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Class: ko‘pliklar, umumlashtirish, kompozitsiya to‘g‘ri</td><td>1</td></tr>
+    <tr><td>State machine: holatlar, hodisa [shart] / harakat yozuvlari to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Diagrammalar izchilligi tekshirilgan, rasmiylashtirish sifatli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>UML — umumiy til</b>OMG va ISO standarti; metod emas, balki belgilar va qoidalar tizimi.</div>
+    <div><b>Qurilish bloklari</b>Narsalar, munosabatlar, diagrammalar va kengaytirish mexanizmlari.</div>
+    <div><b>Munosabatlar</b>Assotsiatsiya (agregatsiya, kompozitsiya), umumlashtirish, realizatsiya, bog‘liqlik.</div>
+    <div><b>14 diagramma</b>7 strukturaviy, 7 xulq-atvor; 4 tasi o‘zaro ta’sir diagrammasi.</div>
+    <div><b>Kerakligini chizing</b>Diagramma aniq savolga javob berishi kerak; eskiz, chizma va kod generatsiyasi rejimlari.</div>
+    <div><b>Use Case</b>Aktyor — rol; pretsedent — yaxlit qiymat; include majburiy, extend shartli.</div>
+    <div><b>Sequence va State</b>Xabarlar tartibi va ob’ekt holatlari: hodisa [shart] / harakat.</div>
+    <div><b>Izchillik</b>Use Case → Sequence → Class → State: har bir diagramma boshqasini tasdiqlashi kerak.</div>
+  </div>
+</section>

@@ -1,0 +1,553 @@
+<!--meta
+{
+  "lead": "«Menda ishlayapti» — dasturchining eng mashhur gapi. Lekin foydalanuvchi uchun muhimi tizim <b>uning</b> qurilmasida, <b>uning</b> ma’lumotlari bilan va sessiya kunidagi yuklamada ishlashi. Bu darsda axborot tizimini testlash tushunchasini (verifikatsiya va validatsiya, xato–nuqson–nosozlik), testlash darajalari, turlari va jarayon bosqichlarini, test holatlarini loyihalash usullarini (ekvivalentlik sinflari, chegaraviy qiymatlar), nuqsonlar hayotiy siklini va tizim sifatini ISO/IEC 25010 modeli hamda metrikalar bilan baholashni test-dizayner va kalkulyatorlar yordamida o‘rganamiz.",
+  "goals": [
+    "testlash, verifikatsiya va validatsiya tushunchalarini, xato, nuqson va nosozlik farqini aniq ta’riflay olasiz",
+    "testlashning yetti tamoyilini va test holati (test case) tarkibini tushuntira olasiz",
+    "modulli, integratsion, tizimli va qabul testlash darajalarini V-model bo‘yicha loyiha artefaktlariga bog‘lay olasiz",
+    "funksional va nofunksional test turlarini, regressiya va tutun (smoke) testlarini farqlay olasiz",
+    "ekvivalentlik sinflari va chegaraviy qiymatlar usuli bilan minimal, lekin kuchli test to‘plamini loyihalay olasiz",
+    "nuqson hisobotini yozib, uning hayotiy sikli, jiddiylik va ustuvorligini belgilay olasiz",
+    "ISO/IEC 25010 sifat modeli va metrikalar (nuqson zichligi, DRE, qamrov, mavjudlik) asosida tizim sifatini baholay olasiz"
+  ],
+  "z": "Ishonch — isbot bilan",
+  "pyto": "Testchining asosiy savoli «ishlayaptimi?» emas, <b>«qanday qilib buzaman?»</b>. Yaxshi test — nuqson topadigan test. Agar barcha testlaringiz doim yashil bo‘lsa, ehtimol ular yetarlicha «yovuz» emas."
+}
+-->
+<div class="hook"><b class="q">Nega 86 ball olgan talabaga «4» chiqdi?</b><p>UniTizim’ning yangi versiyasi chiqdi. Dasturchilar baholash modulini o‘zgartirib, 30 ta test yozishdi: 50, 60, 75, 90, 95 ball… hammasi yashil. Sessiya kuni dekanatga shikoyatlar yog‘ildi: aynan <b>86</b> ball olganlar «a’lo» o‘rniga «yaxshi» olgan. Kodda <code>ball &gt; 86</code> yozilgan edi, to‘g‘risi <code>ball &gt;= 86</code>. 30 ta testning birortasi ham chegarani tekshirmagan. Muammo testlar sonida emas, ularni <b>loyihalash usulida</b> edi. Bugun kam, lekin aqlli testlar bilan ko‘p nuqson topishni va tizim sifatini raqamlar bilan baholashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Testlash (testing)","d":"Tizim yoki uning qismlarini rejalashtirilgan sharoitda ishlatib, haqiqiy natijani kutilgan natija bilan solishtirish orqali nuqsonlarni topish va sifat haqida ma’lumot olish jarayoni."},
+   {"t":"Verifikatsiya (verification)","d":"«Tizimni to‘g‘ri quryapmizmi?» — mahsulot spetsifikatsiya va talablarga mosligini tekshirish."},
+   {"t":"Validatsiya (validation)","d":"«To‘g‘ri tizimni quryapmizmi?» — mahsulot foydalanuvchining real ehtiyojini qondirishini tekshirish."},
+   {"t":"Xato (error, mistake)","d":"Insonning noto‘g‘ri harakati: dasturchi chegarani noto‘g‘ri tushundi, tahlilchi talabni noaniq yozdi."},
+   {"t":"Nuqson (defect, bug)","d":"Xato natijasida kod yoki hujjatda paydo bo‘lgan kamchilik: <code>&gt;</code> o‘rniga <code>&gt;=</code> bo‘lishi kerak edi."},
+   {"t":"Nosozlik (failure)","d":"Nuqsonli kod ishlaganda tizimning kutilgan xatti-harakatdan chetga chiqishi: 86 ballga «4» chiqishi."},
+   {"t":"Test holati (test case)","d":"Dastlabki shartlar, kiritiladigan ma’lumotlar, bajarish qadamlari va kutilgan natijadan iborat aniq tekshiruv."},
+   {"t":"Regressiya testi","d":"O‘zgartirishdan keyin ilgari ishlagan funksiyalar buzilmaganini tekshirish uchun testlarni qayta o‘tkazish."},
+   {"t":"Chegaraviy qiymatlar tahlili","d":"Test qiymatlarini ekvivalentlik sinflari chegaralarida va ularning yonida tanlash usuli — nuqsonlar ko‘pincha aynan chegarada bo‘ladi."},
+   {"t":"Sifat (quality)","d":"Tizimning belgilangan va nazarda tutilgan ehtiyojlarni qondirish darajasi; ISO/IEC 25010 bo‘yicha xarakteristikalar to‘plami bilan baholanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Testlash tushunchasi" data-sub="14.1-mavzu">
+  <h2>Axborot tizimini testlash tushunchasi</h2>
+  <p class="lead-p">Testlash — dasturni «bir marta ishga tushirib ko‘rish» emas. Bu loyiha boshidan oxirigacha davom etadigan, o‘z rejasi, usullari va natijalari bo‘lgan muhandislik faoliyati. Xalqaro miqyosda u <b>ISO/IEC/IEEE 29119</b> standartlar seriyasi va ISTQB (International Software Testing Qualifications Board) atamalari bilan tartibga solingan.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot tizimini testlash</strong> — tizim va unga oid artefaktlarni (talablar, loyiha, kod, hujjatlar) rejalashtirilgan tarzda tekshirish va baholash orqali ularning belgilangan talablarga mosligini aniqlash, nuqsonlarni topish, sifat haqida ishonchli ma’lumot berish va xavflarni kamaytirish jarayoni.</p></div>
+
+  <h3>Verifikatsiya va validatsiya</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Verifikatsiya: tizimni to‘g‘ri quryapmizmi?</h4><ul style="margin:0">
+      <li>Spetsifikatsiyaga moslik: «86–100 ball → 5» talabi bajarilganmi?</li>
+      <li>Usullar: hujjatlar ko‘rigi, kod tahlili, modulli va integratsion testlar</li>
+      <li>Savolni loyiha jamoasi beradi</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Validatsiya: to‘g‘ri tizimni quryapmizmi?</h4><ul style="margin:0">
+      <li>Real ehtiyojga moslik: dekanat xodimi qaydnomani 2 daqiqada yopa oladimi?</li>
+      <li>Usullar: prototipni ko‘rsatish, qabul testlari, beta-test, foydalanuvchanlik testi</li>
+      <li>Savolni foydalanuvchi va buyurtmachi beradi</li></ul></div>
+  </div>
+  <p>Talab noto‘g‘ri yozilgan bo‘lsa, tizim verifikatsiyadan muvaffaqiyatli o‘tib, validatsiyada «yiqilishi» mumkin: hamma narsa spetsifikatsiya bo‘yicha qilingan, lekin foydalanuvchiga kerak narsa emas.</p>
+
+  <h3>Xato → nuqson → nosozlik</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 720 170" role="img" aria-label="Xato, nuqson va nosozlik zanjiri">
+      <defs>
+        <pattern id="m14-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+        <marker id="m14-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
+      </defs>
+      <rect width="720" height="170" fill="#0B1B33"/><rect width="720" height="170" fill="url(#m14-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="20" y="35" width="190" height="90" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="115" y="58" fill="#7DD3FC" text-anchor="middle" font-weight="600">XATO (error)</text>
+        <text x="115" y="80" fill="#EAF4FF" text-anchor="middle" font-size="11">dasturchi «86 dan katta»</text><text x="115" y="96" fill="#EAF4FF" text-anchor="middle" font-size="11">deb tushundi</text>
+        <text x="115" y="116" fill="#AFC6E2" text-anchor="middle" font-size="10">inson harakati</text>
+        <rect x="265" y="35" width="190" height="90" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="360" y="58" fill="#FDE68A" text-anchor="middle" font-weight="600">NUQSON (defect)</text>
+        <text x="360" y="84" fill="#EAF4FF" text-anchor="middle" font-size="12">if ball &gt; 86:</text>
+        <text x="360" y="116" fill="#AFC6E2" text-anchor="middle" font-size="10">kod yoki hujjatda</text>
+        <rect x="510" y="35" width="190" height="90" fill="none" stroke="#F87171" stroke-width="1.5"/>
+        <text x="605" y="58" fill="#F87171" text-anchor="middle" font-weight="600">NOSOZLIK (failure)</text>
+        <text x="605" y="80" fill="#EAF4FF" text-anchor="middle" font-size="11">86 ball → «4»</text><text x="605" y="96" fill="#EAF4FF" text-anchor="middle" font-size="11">ekranda chiqdi</text>
+        <text x="605" y="116" fill="#AFC6E2" text-anchor="middle" font-size="10">ishlash paytida ko‘rinadi</text>
+        <path d="M212 80H262M457 80H507" stroke="#FDE68A" stroke-width="2" marker-end="url(#m14-ar)"/>
+        <text x="360" y="155" fill="#AFC6E2" text-anchor="middle" font-size="11">Nuqson kod hech qachon ishlamasa, nosozlik ham bo‘lmaydi — lekin nuqson baribir mavjud</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> Inson xatosi nuqson yaratadi, nuqsonli kod ishlaganda nosozlik kuzatiladi</figcaption>
+  </figure>
+
+  <h3>Testlashning yetti tamoyili</h3>
+  <p>ISTQB o‘quv dasturida jamlangan tamoyillar testlashdan nima kutish mumkin va nima kutib bo‘lmasligini aniq ko‘rsatadi:</p>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Testlashning yetti tamoyili</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Amaliy xulosa</th></tr></thead><tbody>
+    <tr><td>1. Testlash nuqsonlar borligini ko‘rsatadi</td><td>Testlar nuqson yo‘qligini isbotlay olmaydi</td><td>«Testdan o‘tdi» ≠ «nuqsonsiz»</td></tr>
+    <tr><td>2. To‘liq testlash imkonsiz</td><td>Barcha kirish kombinatsiyalarini tekshirib bo‘lmaydi</td><td>Risk va test loyihalash usullari bo‘yicha tanlash</td></tr>
+    <tr><td>3. Erta testlash vaqt va pulni tejaydi</td><td>Talab va loyihani ham test qilish mumkin</td><td>SRS ko‘rigi, prototip — kod yozilishidan oldin</td></tr>
+    <tr><td>4. Nuqsonlar to‘planib uchraydi</td><td>Ko‘p nuqson kichik sonli modullarda bo‘ladi</td><td>Murakkab va tez o‘zgaradigan modullarga ko‘proq test</td></tr>
+    <tr><td>5. Pestitsid paradoksi</td><td>Bir xil testlar vaqt o‘tib yangi nuqson topmaydi</td><td>Testlarni muntazam yangilash va to‘ldirish</td></tr>
+    <tr><td>6. Testlash kontekstga bog‘liq</td><td>Bank va o‘yin ilovasi turlicha testlanadi</td><td>Test strategiyasi domen va risklarga moslanadi</td></tr>
+    <tr><td>7. «Nuqson yo‘qligi» adashuvi</td><td>Nuqsonsiz, lekin keraksiz tizim — muvaffaqiyatsizlik</td><td>Validatsiya va foydalanuvchini jalb qilish</td></tr>
+  </tbody></table></div>
+
+  <h3>Test holati (test case) tarkibi</h3>
+  <p>Test holati — testlashning «atomi». U shunchalik aniq yozilishi kerakki, uni boshqa odam ham aynan takrorlay olsin.</p>
+  <pre class="code"><span class="code-cap">TC-BAH-014</span>Nomi        : Chegaraviy ball 86 «a’lo» (5) baho beradi
+Talab        : SRS-FR-031 (ball → baho jadvali)
+Dastlabki shart: O‘qituvchi tizimga kirgan, KI-21 guruhi qaydnomasi ochiq
+Qadamlar     : 1) Talaba Karimova M. uchun ball maydoniga 86 kiriting
+               2) «Saqlash» tugmasini bosing
+Kutilgan natija: Baho ustunida «5 (a’lo)», qaydnoma jami qayta hisoblangan
+Haqiqiy natija : «4 (yaxshi)»                     → Holat: MUVAFFAQIYATSIZ
+Ustuvorlik   : Yuqori        Muhit: test.unitizim.uz, Chrome 130
+Bog‘liq nuqson : BUG-2291</pre>
+  <div class="callout tip"><span class="ct">Iz qoldirish (traceability)</span><p>Har bir test holati talabga bog‘lanadi (<code>SRS-FR-031</code>). Natijada <b>talablar–testlar matritsasi</b> hosil bo‘ladi: qaysi talab qaysi testlar bilan qamralgani va qaysilari umuman tekshirilmagani ko‘rinadi. Bu — 4-ma’ruzada yozgan talablaringizning «tekshiriladigan» bo‘lishi nima uchun muhimligining javobi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 14.1-mavzu"><script type="application/json">
+  [{"s":"Barcha testlar muvaffaqiyatli o‘tgan bo‘lsa, tizimda nuqson yo‘qligi isbotlangan bo‘ladi.","a":false,"e":"1-tamoyil: testlash nuqsonlar borligini ko‘rsatadi, yo‘qligini isbotlamaydi."},
+   {"s":"Validatsiya «to‘g‘ri tizimni quryapmizmi?» degan savolga javob beradi.","a":true,"e":"Validatsiya — real ehtiyojga moslik; verifikatsiya — spetsifikatsiyaga moslik."},
+   {"s":"Nuqson — bu tizim ishlaganda ekranda ko‘ringan noto‘g‘ri natija.","a":false,"e":"Bu nosozlik (failure). Nuqson — kod yoki hujjatdagi kamchilikning o‘zi."},
+   {"s":"Talablar hujjatini ham test qilish (ko‘rib chiqish) mumkin va foydali.","a":true,"e":"3-tamoyil: erta testlash. Talablardagi nuqson eng arzon tuzatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Turlari va bosqichlari" data-sub="14.2-mavzu">
+  <h2>Testlashning asosiy turlari va bosqichlari</h2>
+  <p class="lead-p">Testlarni uch o‘q bo‘yicha tasniflash qulay: <b>daraja</b> (nimani test qilamiz — modulni, ularning aloqasini, butun tizimni?), <b>tur</b> (qaysi xususiyatni — funksiyanimi, tezlikni, xavfsizlikni?) va <b>usul</b> (ichki tuzilishni bilamizmi — «qora quti» yoki «oq quti»?).</p>
+
+  <h3>Testlash darajalari va V-model</h3>
+  <p>3-ma’ruzada ko‘rgan V-model har bir ishlab chiqish bosqichiga mos testlash darajasini qo‘yadi: chap qanotda yaratilgan artefakt o‘ng qanotdagi test uchun asos bo‘ladi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="V-model va testlash darajalari">
+      <defs><marker id="m14-av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs>
+      <rect width="720" height="300" fill="#0B1B33"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12">
+        <rect x="20" y="20" width="200" height="40" fill="none" stroke="#7DD3FC"/><text x="120" y="45" fill="#7DD3FC" text-anchor="middle">Biznes talablari</text>
+        <rect x="70" y="85" width="200" height="40" fill="none" stroke="#7DD3FC"/><text x="170" y="110" fill="#7DD3FC" text-anchor="middle">Tizim talablari (SRS)</text>
+        <rect x="120" y="150" width="200" height="40" fill="none" stroke="#7DD3FC"/><text x="220" y="175" fill="#7DD3FC" text-anchor="middle">Arxitektura loyihasi</text>
+        <rect x="170" y="215" width="200" height="40" fill="none" stroke="#7DD3FC"/><text x="270" y="240" fill="#7DD3FC" text-anchor="middle">Modullar loyihasi</text>
+        <rect x="500" y="20" width="200" height="40" fill="none" stroke="#FDE68A"/><text x="600" y="45" fill="#FDE68A" text-anchor="middle">Qabul testi (UAT)</text>
+        <rect x="450" y="85" width="200" height="40" fill="none" stroke="#FDE68A"/><text x="550" y="110" fill="#FDE68A" text-anchor="middle">Tizimli test</text>
+        <rect x="400" y="150" width="200" height="40" fill="none" stroke="#FDE68A"/><text x="500" y="175" fill="#FDE68A" text-anchor="middle">Integratsion test</text>
+        <rect x="300" y="262" width="120" height="30" fill="none" stroke="#EAF4FF"/><text x="360" y="282" fill="#EAF4FF" text-anchor="middle">Kodlash</text>
+        <rect x="430" y="215" width="200" height="40" fill="none" stroke="#FDE68A"/><text x="530" y="240" fill="#FDE68A" text-anchor="middle">Modulli test</text>
+        <path d="M222 40H498M272 105H448M322 170H398M372 235H428" stroke="#AFC6E2" stroke-dasharray="4 3" marker-end="url(#m14-av)"/>
+        <text x="360" y="34" fill="#AFC6E2" text-anchor="middle" font-size="10">asos bo‘ladi</text>
+      </g>
+    </svg>
+    <figcaption><b>14.2-rasm.</b> V-model: har bir loyiha bosqichi o‘zining testlash darajasiga asos (test bazasi) beradi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">14.2-jadval. Testlash darajalari</div>
+  <table><thead><tr><th>Daraja</th><th>Ob’ekt</th><th>Test bazasi</th><th>Kim bajaradi</th><th>Misol (Bozor)</th></tr></thead><tbody>
+    <tr><td><b>Modulli</b> (unit)</td><td>Alohida funksiya, klass</td><td>Modul loyihasi, kod</td><td>Dasturchi (avtomatik)</td><td><code>chegirma_hisobla()</code> 15 xil kirish bilan</td></tr>
+    <tr><td><b>Integratsion</b></td><td>Modullar va xizmatlar o‘rtasidagi interfeyslar</td><td>Arxitektura, API kontraktlari</td><td>Dasturchi, QA</td><td>Buyurtma → Ombor API, to‘lov provayderi «sandbox»i bilan</td></tr>
+    <tr><td><b>Tizimli</b></td><td>Butun tizim, to‘liq ssenariylar</td><td>SRS, Use Case</td><td>Mustaqil QA jamoasi</td><td>«Katalogdan tanlab, to‘lab, chek olish» ssenariysi + yuklama testi</td></tr>
+    <tr><td><b>Qabul</b> (UAT)</td><td>Tizim real biznes jarayonlarida</td><td>Biznes talablari, shartnoma</td><td>Buyurtmachi, foydalanuvchilar</td><td>Sotuvchilar bir hafta pilot rejimda ishlaydi, qabul dalolatnomasi</td></tr>
+  </tbody></table></div>
+
+  <h3>Testlash turlari</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Funksional">
+      <p><b>Funksional testlash</b> tizim <b>nima</b> qilishini tekshiradi: funksional talablar, biznes qoidalar, Use Case ssenariylari. «Talaba qaydnomani ko‘ra oladimi?», «chegirma to‘g‘ri hisoblanadimi?», «band o‘rindiqni ikkinchi marta sotib bo‘lmaydimi?».</p>
+    </div>
+    <div class="tab" data-label="Nofunksional">
+      <div class="table-wrap"><table><thead><tr><th>Tur</th><th>Savol</th><th>Vosita (misol)</th></tr></thead><tbody>
+        <tr><td>Unumdorlik / yuklama</td><td>8 000 talaba bir vaqtda kirsa, javob 2 s dan oshmaydimi?</td><td>JMeter, k6, Locust</td></tr>
+        <tr><td>Stress</td><td>Qaysi yuklamada tizim «sinadi» va qanday tiklanadi?</td><td>JMeter, k6</td></tr>
+        <tr><td>Xavfsizlik</td><td>OWASP Top 10 zaifliklari bormi?</td><td>OWASP ZAP, Burp Suite</td></tr>
+        <tr><td>Foydalanuvchanlik</td><td>Yangi foydalanuvchi vazifani yordamsiz bajara oladimi?</td><td>Kuzatuv sessiyalari, SUS so‘rovnomasi</td></tr>
+        <tr><td>Moslik</td><td>Turli brauzer, Android/iOS, ekran o‘lchamlarida ishlaydimi?</td><td>BrowserStack, real qurilmalar</td></tr>
+        <tr><td>Ishonchlilik va tiklanish</td><td>Server o‘chsa, ma’lumot yo‘qolmaydimi, RTO bajariladimi?</td><td>Chaos-testlar, tiklash mashqlari</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="tab" data-label="O‘zgarishlarga bog‘liq">
+      <ul>
+        <li><b>Qayta test</b> (re-test, tasdiqlash testi) — tuzatilgan nuqson haqiqatan tuzatilganini tekshirish.</li>
+        <li><b>Regressiya testi</b> — o‘zgarish ilgari ishlagan narsani buzmaganini tekshirish. Avtomatlashtirishning asosiy nomzodi.</li>
+        <li><b>Tutun testi</b> (smoke) — yangi versiya umuman «tirikmi»: ochiladi, kirish ishlaydi, asosiy sahifalar yuklanadi. Chuqur testdan oldin 5–10 daqiqalik tekshiruv.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Qora va oq quti">
+      <p><b>Qora quti</b> (black-box) — ichki tuzilish bilinmaydi, testlar spetsifikatsiyadan olinadi: ekvivalentlik sinflari, chegaraviy qiymatlar, qarorlar jadvali, holatlar o‘tishi, Use Case asosidagi testlar.</p>
+      <p><b>Oq quti</b> (white-box) — kod tuzilishi asosida: operatorlar qamrovi (statement coverage), tarmoqlar qamrovi (branch coverage) — har bir <code>if</code> ning ham «ha», ham «yo‘q» yo‘li bajarilganmi?</p>
+      <p><b>Statik testlash</b> — kodni ishga tushirmasdan: hujjat va kod ko‘rigi (review), statik analizatorlar (SonarQube, linterlar).</p>
+    </div>
+  </div>
+  <div class="callout info"><span class="ct">Test piramidasi</span><p>M. Cohn tomonidan ommalashtirilgan tavsiya: avtomatik testlarning <b>asosiy qismi — tez va arzon modulli testlar</b>, o‘rtada kamroq integratsion/API testlar, tepada esa oz sonli sekin va mo‘rt UI (end-to-end) testlar. Teskari piramida («muzqaymoq») — asosan qo‘lda va UI orqali testlash — sekin, qimmat va regressiyani ushlay olmaydi.</p></div>
+
+  <h3>Testlash jarayoni bosqichlari</h3>
+  <div class="w-order" data-title="Testlash jarayoni bosqichlarini tartiblang" data-desc="ISTQB/ISO 29119 dagi asosiy faoliyatlar ketma-ketligi."><script type="application/json">
+  ["Rejalashtirish: maqsad, qamrov, risklar, resurslar, tugatish mezonlari (test rejasi)","Tahlil: test bazasini (SRS, Use Case) o‘rganib, nimani test qilishni aniqlash","Loyihalash: test holatlari va test ma’lumotlarini usullar yordamida yaratish","Tayyorlash: test muhiti, ma’lumotlar, avtomatik skriptlar","Bajarish: testlarni o‘tkazish, natijalarni qayd etish, nuqson hisobotlari","Yakunlash: tugatish mezonlarini tekshirish, test hisoboti, saboqlar"]
+  </script></div>
+  <p>Tugatish mezonlari (exit criteria) oldindan yoziladi, masalan: «yuqori ustuvorlikdagi testlarning 100% i bajarilgan, kritik va yuqori jiddiylikdagi ochiq nuqsonlar yo‘q, talablar qamrovi ≥ 95%».</p>
+
+  <h3>Test loyihalash: ekvivalentlik sinflari va chegaraviy qiymatlar</h3>
+  <p>To‘liq testlash imkonsiz (2-tamoyil), shuning uchun kirish qiymatlari <b>ekvivalentlik sinflari</b>ga bo‘linadi: bir sinf ichidagi qiymatlar tizim tomonidan bir xil qayta ishlanadi, demak, har sinfdan bitta vakil yetarli. Nuqsonlar ko‘pincha sinflar <b>chegarasida</b> yashaydi (hook’dagi 86!), shuning uchun har bir chegara va uning qo‘shnisi alohida tekshiriladi.</p>
+  <div class="table-wrap"><div class="cap">14.3-jadval. Spetsifikatsiya: reyting bali → baho (ball — 0 dan 100 gacha butun son)</div>
+  <table><thead><tr><th>Ball</th><th>Baho</th><th>Sinf</th></tr></thead><tbody>
+    <tr><td>&lt; 0</td><td>xato</td><td>S1 — noto‘g‘ri</td></tr>
+    <tr><td>0 – 54</td><td>2 (qoniqarsiz)</td><td>S2</td></tr>
+    <tr><td>55 – 70</td><td>3 (qoniqarli)</td><td>S3</td></tr>
+    <tr><td>71 – 85</td><td>4 (yaxshi)</td><td>S4</td></tr>
+    <tr><td>86 – 100</td><td>5 (a’lo)</td><td>S5</td></tr>
+    <tr><td>&gt; 100</td><td>xato</td><td>S6 — noto‘g‘ri</td></tr>
+    <tr><td>butun son emas (70.5, «abc»)</td><td>xato</td><td>S7 — noto‘g‘ri</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m14-test">
+    <style>
+      #m14-test input[type=text]{width:100%;box-sizing:border-box;background:#0B1B33;color:#EAF4FF;border:1px solid var(--line-2);border-radius:8px;padding:9px 12px;font:600 .95rem var(--f-mono)}
+      #m14-test .m14-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+      #m14-test .m14-k div{border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px}
+      #m14-test .m14-k b{display:block;font:700 1.15rem var(--f-mono);color:var(--accent-2)}
+      #m14-test .m14-k span{font-size:.76rem;color:var(--text-2)}
+      #m14-test table{font:500 .8rem var(--f-mono);width:100%}
+      #m14-test td,#m14-test th{padding:3px 6px;text-align:center}
+      #m14-test tr.f td{color:var(--bad)}
+      #m14-test .m14-ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+      #m14-test .m14-ch span{font:600 .74rem var(--f-mono);padding:3px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--text-2)}
+      #m14-test .m14-ch span.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m14-test .m14-o{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Test-dizayner: baholash moduli</h4>
+    <p style="margin-top:0;font-size:.88rem">Baholash modulining yangi versiyasida <b>uchta yashirin nuqson</b> bor. Test qiymatlarini vergul bilan yozing (masalan, <code>50, 86, 101</code>) va <b>Testlarni bajarish</b>ni bosing. Maqsad: <b>imkon qadar kam test</b> bilan barcha 7 sinfni, 10 chegarani qamrab olish va 3 nuqsonni topish.</p>
+    <input type="text" class="m14-in" value="50, 60, 75, 90, 95" spellcheck="false">
+    <div class="row" style="margin-top:8px"><button class="btn sm primary m14-run" type="button">:ik-ijro: Testlarni bajarish</button></div>
+    <div class="m14-k">
+      <div><b class="m14-n">0</b><span>testlar soni</span></div>
+      <div><b class="m14-s">0/7</b><span>sinflar qamrovi</span></div>
+      <div><b class="m14-c">0/10</b><span>chegaralar qamrovi</span></div>
+      <div><b class="m14-b">0/3</b><span>topilgan nuqsonlar</span></div>
+    </div>
+    <div class="m14-ch"></div>
+    <div class="m14-tab"></div>
+    <div class="m14-o">Boshlang‘ich qiymatlar — hook’dagi dasturchilarning «chiroyli» testlari. Ular nimani topadi?</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-test'); if(!w) return;
+    var CH=[-1,0,54,55,70,71,85,86,100,101];
+    function butun(t){ return /^-?\d+$/.test(t); }
+    function sinf(t){ if(!butun(t)) return 'S7'; var b=+t; return b<0?'S1':b<=54?'S2':b<=70?'S3':b<=85?'S4':b<=100?'S5':'S6'; }
+    function kutilgan(t){ var s=sinf(t); return {S1:'xato',S2:'2',S3:'3',S4:'4',S5:'5',S6:'xato',S7:'xato'}[s]; }
+    function haqiqiy(t){ var b=parseFloat(t); if(isNaN(b)||b<0) return 'xato'; if(b>86) return '5'; if(b>=71) return '4'; if(b>=55) return '3'; return '2'; }
+    function nuqson(t,e,h){ if(e===h) return null; if(butun(t)&&+t===86) return 'N1'; if(butun(t)&&+t>100) return 'N2'; if(!butun(t)) return 'N3'; return 'N?'; }
+    var NQ={N1:'N1: 86 ball «4» beradi (shart > 86 o‘rniga >= 86 bo‘lishi kerak)',N2:'N2: 100 dan katta ball qabul qilinadi (yuqori chegara tekshirilmaydi)',N3:'N3: kasr ball (masalan, 70.5) qabul qilinadi — butun son tekshiruvi yo‘q'};
+    function run(){
+      var tk=w.querySelector('.m14-in').value.split(/[,;\s]+/).filter(function(x){return x.length;});
+      var ss={}, cc={}, bb={}, h='<div class="table-wrap"><table><thead><tr><th>Kirish</th><th>Sinf</th><th>Kutilgan</th><th>Haqiqiy</th><th>Natija</th></tr></thead><tbody>';
+      tk.forEach(function(t){ var s=sinf(t), e=kutilgan(t), a=haqiqiy(t), n=nuqson(t,e,a); ss[s]=1; if(butun(t)&&CH.indexOf(+t)>=0) cc[+t]=1; if(n) bb[n]=1;
+        h+='<tr'+(n?' class="f"':'')+'><td>'+t.replace(/</g,'&lt;')+'</td><td>'+s+'</td><td>'+e+'</td><td>'+a+'</td><td>'+(n?'MUVAFFAQIYATSIZ':'o‘tdi')+'</td></tr>'; });
+      h+='</tbody></table></div>';
+      w.querySelector('.m14-tab').innerHTML=tk.length?h:'';
+      var ns=Object.keys(ss).length, nc=Object.keys(cc).length, nb=Object.keys(bb).filter(function(k){return k!=='N?';}).length;
+      w.querySelector('.m14-n').textContent=tk.length; w.querySelector('.m14-s').textContent=ns+'/7'; w.querySelector('.m14-c').textContent=nc+'/10'; w.querySelector('.m14-b').textContent=nb+'/3';
+      w.querySelector('.m14-ch').innerHTML='Chegaralar: '+CH.map(function(c){return '<span'+(cc[c]?' class="on"':'')+'>'+c+'</span>';}).join('');
+      var o=Object.keys(bb).filter(function(k){return NQ[k];}).map(function(k){return ':ik-xato: '+NQ[k];}).join('<br>');
+      if(nb===3&&ns===7&&nc===10) o+='<br>:ik-kubok: <b>Mukammal test to‘plami!</b> '+tk.length+' ta test bilan barcha sinflar, chegaralar va nuqsonlar qamrab olindi.'+(tk.length<=11?' Bu deyarli minimal to‘plam: 10 chegara + 1 ta butun bo‘lmagan qiymat.':' Endi ortiqcha (bir sinfdagi takroriy) testlarni olib tashlab ko‘ring.');
+      else if(!nb) o=':ik-info: Hech bir nuqson topilmadi — lekin bu nuqson yo‘q degani emas (1-tamoyil). Chegaralar ro‘yxatiga qarang: qaysilari kulrang?';
+      else o+='<br>:ik-info: Davom eting: qamrab olinmagan sinflar va chegaralarni qo‘shing.';
+      w.querySelector('.m14-o').innerHTML=o;
+    }
+    w.querySelector('.m14-run').addEventListener('click',run);
+    w.querySelector('.m14-in').addEventListener('keydown',function(e){ if(e.key==='Enter') run(); });
+  })();
+  </script>
+
+  <h3>Mini-topshiriq: spetsifikatsiyani to‘g‘ri amalga oshiring</h3>
+  <div class="boss">
+    <h3>Testlardan o‘tadigan baholash funksiyasi</h3>
+    <p>Dastur bitta qatorni o‘qiydi va 14.3-jadval bo‘yicha bahoni (<code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>) yoki <code>xato</code> so‘zini chiqaradi. Kiritish butun son bo‘lmasa (masalan, <code>70.5</code> yoki <code>abc</code>) ham <code>xato</code>. Kodni yozib, <b>Tekshirish</b> tugmasini bosing: testlar aynan chegaraviy qiymatlarni tekshiradi. <span class="xp">+40 XP</span></p>
+    <div class="w-py" data-title="Baholash funksiyasi (chegaraviy testlar bilan)" data-stdin="86">
+    <script type="text/plain" class="kod">
+s = input().strip()
+# shu yerdan davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"86","out":"5","nom":"86 (chegara)"},{"in":"85","out":"4","nom":"85"},{"in":"71","out":"4","nom":"71"},{"in":"70","out":"3","nom":"70"},{"in":"55","out":"3","nom":"55"},{"in":"54","out":"2","nom":"54"},{"in":"0","out":"2","nom":"0"},{"in":"100","out":"5","nom":"100"},{"in":"101","out":"xato","nom":"101"},{"in":"-1","out":"xato","nom":"-1"},{"in":"70.5","out":"xato","nom":"70.5"},{"in":"abc","out":"xato","nom":"abc"}]</script>
+    <script type="text/plain" class="yechim">
+s = input().strip()
+if s.lstrip("-").isdigit():
+    b = int(s)
+    if b < 0 or b > 100:
+        print("xato")
+    elif b >= 86:
+        print(5)
+    elif b >= 71:
+        print(4)
+    elif b >= 55:
+        print(3)
+    else:
+        print(2)
+else:
+    print("xato")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Xatolar va sifat" data-sub="14.3-mavzu">
+  <h2>Xatolarni aniqlash va tizim sifatini baholash</h2>
+  <p class="lead-p">Nuqsonni topish — ishning yarmi. Uni aniq tasvirlash, to‘g‘ri ustuvorlik berish, tuzatilishini kuzatish va oxir-oqibat tizim «chiqarishga tayyormi?» degan savolga raqamlar bilan javob berish kerak.</p>
+
+  <h3>Nuqsonlarni aniqlash usullari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Statik usullar</h4><p>Talablar va kod ko‘rigi (review, inspeksiya), statik analizatorlar. Nuqsonni kod ishga tushmasdan topadi — eng arzon.</p></div>
+    <div class="feature"><div class="ic">:ik-ijro:</div><h4>Dinamik testlash</h4><p>Rejalangan test holatlari, avtomatik testlar (CI’da har o‘zgarishda), yuklama va xavfsizlik testlari.</p></div>
+    <div class="feature"><div class="ic">:ik-qidiruv:</div><h4>Tadqiqot testlash</h4><p>Exploratory testing: tajribali testchi tizimni «erkin» o‘rganib, kutilmagan ssenariylarni sinaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-grafik:</div><h4>Ekspluatatsiyada</h4><p>Xatolar jurnali va monitoring (Sentry kabi), foydalanuvchi murojaatlari, canary relizlar.</p></div>
+    <div class="feature"><div class="ic">:ik-odamlar:</div><h4>Foydalanuvchilar bilan</h4><p>Alfa/beta-test, UAT, foydalanuvchanlik sessiyalari — validatsiya nuqsonlarini topadi.</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Xavfsizlik tahlili</h4><p>Zaiflik skanerlari, penetratsion test, «bug bounty» dasturlari.</p></div>
+  </div>
+
+  <h3>Nuqson hisoboti</h3>
+  <p>Yaxshi nuqson hisoboti dasturchiga nuqsonni <b>birinchi urinishda takrorlash</b> imkonini beradi. «Ishlamayapti» — hisobot emas.</p>
+  <pre class="code"><span class="code-cap">BUG-2291</span>Sarlavha     : 86 ball kiritilganda baho «4» chiqadi («5» bo‘lishi kerak)
+Muhit        : test.unitizim.uz, v2.4.0, Chrome 130 / Windows 11
+Takrorlash   : 1) O‘qituvchi sifatida kiring  2) KI-21 qaydnomasini oching
+               3) Istalgan talabaga 86 ball kiriting  4) Saqlang
+Kutilgan     : «5 (a’lo)» — SRS-FR-031
+Haqiqiy      : «4 (yaxshi)»; 87–100 to‘g‘ri, 85 to‘g‘ri
+Jiddiylik    : Yuqori (noto‘g‘ri baho, stipendiyaga ta’sir)
+Ustuvorlik   : P1 (sessiyadan oldin tuzatilsin)
+Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
+
+  <h3>Jiddiylik va ustuvorlik</h3>
+  <p>Ikki tushuncha ko‘p chalkashtiriladi. <b>Jiddiylik</b> (severity) — nuqsonning tizimga <b>texnik ta’siri</b> (testchi belgilaydi). <b>Ustuvorlik</b> (priority) — uni <b>qanchalik tez</b> tuzatish kerakligi (biznes, mahsulot egasi belgilaydi). Ular har doim mos kelmaydi:</p>
+  <div class="w-match" data-title="Nuqson va jiddiylik/ustuvorlik juftligi"><script type="application/json">
+  [["Bosh sahifada universitet nomi xato yozilgan («Andjon»)","Past jiddiylik, yuqori ustuvorlik — obro‘ masalasi"],["Juda kam ishlatiladigan eski hisobot 2015-yil ma’lumotlarida qulaydi","Yuqori jiddiylik, past ustuvorlik"],["Sessiya kuni baholarni saqlashda tizim butunlay qulaydi","Kritik jiddiylik, eng yuqori ustuvorlik"],["Sozlamalar sahifasida tugma 2 piksel siljigan","Past jiddiylik, past ustuvorlik"],["Kontrakt to‘lovi ikki marta hisobdan yechiladi","Kritik jiddiylik, eng yuqori ustuvorlik (pul)"]]
+  </script></div>
+
+  <h3>Nuqsonning hayotiy sikli</h3>
+  <p>Nuqson ham «holatlar mashinasi» — 7-ma’ruzadagi UML holatlar (state) diagrammasining klassik misoli. Quyidagi simulyatorda BUG-2291 ni holatdan holatga o‘tkazing: holatni bosing, o‘tish ruxsat etilgan bo‘lsa, nuqson o‘sha holatga o‘tadi. <b>Vazifa:</b> nuqson tuzatilgach qayta testda yana nosozlik topildi (100 ball ham noto‘g‘ri), u qayta ochildi, yana tuzatildi va yopildi — shu yo‘lni o‘ting.</p>
+  <div class="card" id="m14-hs">
+    <style>
+      #m14-hs svg{width:100%;height:auto;background:#0B1B33;border-radius:8px;border:1px solid var(--line)}
+      #m14-hs svg g.nd{cursor:pointer}
+      #m14-hs svg g.nd:hover rect{stroke-width:2.5}
+      #m14-hs .m14-log{margin-top:8px;font:500 .82rem var(--f-mono);min-height:20px}
+      #m14-hs .m14-msg{margin-top:6px;padding:8px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-takror: Nuqson hayotiy sikli simulyatori</h4>
+    <svg viewBox="0 0 740 250" role="img" aria-label="Nuqson holatlari diagrammasi">
+      <defs><marker id="m14-sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#AFC6E2"/></marker></defs>
+      <g class="m14-e"></g><g class="m14-n"></g>
+    </svg>
+    <div class="row" style="margin-top:8px"><button class="btn sm m14-hrs" type="button">:ik-takror: Qaytadan</button></div>
+    <div class="m14-log"></div>
+    <div class="m14-msg">Joriy holat: <b>Yangi</b>. Keyingi holatni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-hs'); if(!w) return;
+    var S={Y:['Yangi',75,45],T:['Tayinlandi',220,45],I:['Ishlanmoqda',370,45],Z:['Tuzatildi',520,45],Q:['Qayta test',665,45],K:['Keyinga qoldirildi',75,165],R:['Rad etildi',370,165],O:['Qayta ochildi',520,165],X:['Yopildi',665,165]};
+    var E=[['Y','T','QA rahbari mas’ul dasturchiga tayinladi'],['Y','R','takrorlanmaydi yoki nuqson emas (talabga mos)'],['Y','K','keyingi relizga qoldirildi'],['K','T','navbati keldi'],['T','I','dasturchi ishni boshladi'],['I','Z','kod tuzatildi, birlik testi qo‘shildi'],['I','R','dasturchi isbotladi: bu nuqson emas'],['Z','Q','testchi yangi build’da tekshiryapti'],['Q','X','qayta test o‘tdi, regressiya toza'],['Q','O','qayta testda nosozlik takrorlandi'],['O','I','dasturchi yana ishlamoqda']];
+    var cur, log;
+    function reset(){ cur='Y'; log=['Yangi']; draw(); msg('Joriy holat: <b>Yangi</b>. Keyingi holatni bosing.'); }
+    function msg(h){ w.querySelector('.m14-msg').innerHTML=h; }
+    function draw(){
+      var h='';
+      E.forEach(function(e){ var a=S[e[0]],b=S[e[1]], ok=e[0]===cur, x1=a[1],y1=a[2],x2=b[1],y2=b[2], dx=x2-x1, dy=y2-y1;
+        var k=Math.min(62/Math.max(Math.abs(dx),1e-9),18/Math.max(Math.abs(dy),1e-9),.5);
+        var sx=x1+dx*k, sy=y1+dy*k, ex=x2-dx*k, ey=y2-dy*k;
+        if(e[0]==='Y'&&e[1]==='R'){ h+='<path d="M75 63 Q 75 230 308 172" fill="none" stroke="'+(ok?'#FDE68A':'#AFC6E2')+'" stroke-opacity="'+(ok?1:.5)+'" marker-end="url(#m14-sa)"/>'; return; }
+        h+='<line x1="'+sx+'" y1="'+sy+'" x2="'+ex+'" y2="'+ey+'" stroke="'+(ok?'#FDE68A':'#AFC6E2')+'" stroke-opacity="'+(ok?1:.5)+'" stroke-width="'+(ok?2:1.2)+'" marker-end="url(#m14-sa)"/>'; });
+      w.querySelector('.m14-e').innerHTML=h; h='';
+      Object.keys(S).forEach(function(k){ var s=S[k], on=k===cur, fin=(k==='X'||k==='R');
+        h+='<g class="nd" data-k="'+k+'"><rect x="'+(s[1]-62)+'" y="'+(s[2]-18)+'" width="124" height="36" rx="'+(fin?18:5)+'" fill="'+(on?'#FDE68A':'#0B1B33')+'" stroke="'+(on?'#FDE68A':'#7DD3FC')+'" stroke-width="1.5"/><text x="'+s[1]+'" y="'+(s[2]+5)+'" text-anchor="middle" fill="'+(on?'#0B1B33':'#EAF4FF')+'" font-family="IBM Plex Mono, monospace" font-size="12">'+s[0]+'</text></g>'; });
+      w.querySelector('.m14-n').innerHTML=h;
+      w.querySelector('.m14-log').textContent='Yo‘l: '+log.join(' → ');
+    }
+    w.querySelector('.m14-n').addEventListener('click',function(ev){
+      var g=ev.target.closest('g.nd'); if(!g) return; var k=g.getAttribute('data-k'); if(k===cur) return;
+      var t=E.filter(function(e){return e[0]===cur&&e[1]===k;})[0];
+      if(!t){ msg(':ik-xato: <b>'+S[cur][0]+' → '+S[k][0]+'</b> o‘tishi ruxsat etilmagan. '+(k==='X'?'Nuqsonni testchi qayta tekshirmasdan yopib bo‘lmaydi.':'Strelkalar bo‘ylab harakatlaning (sariq strelkalar — joriy holatdan mumkin bo‘lgan o‘tishlar).')); return; }
+      cur=k; log.push(S[k][0]); draw();
+      var h=':ik-ok: '+S[k][0]+': '+t[2]+'.';
+      if(k==='X'){ h+= log.indexOf('Qayta ochildi')>=0 ? '<br>:ik-kubok: <b>Vazifa bajarildi!</b> Nuqson qayta ochilib, takroriy tuzatishdan keyin yopildi. Har bir o‘tish nuqson kuzatish tizimida (Jira, YouTrack, GitLab Issues) vaqti va muallifi bilan saqlanadi — bu jarayon metrikalari uchun manba.' : '<br>:ik-info: Nuqson yopildi, lekin vazifadagi ssenariy (qayta ochilish) bajarilmadi. «Qaytadan» bosib urinib ko‘ring.'; }
+      if(k==='R') h+='<br>:ik-info: Rad etilgan nuqson ham yakuniy holat. Vazifa ssenariysi uchun «Qaytadan» bosing.';
+      msg(h);
+    });
+    w.querySelector('.m14-hrs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <h3>Tizim sifati modeli: ISO/IEC 25010</h3>
+  <p>«Sifatli tizim» degan gapni o‘lchab bo‘ladigan qilish uchun <b>ISO/IEC 25010</b> standarti (SQuaRE seriyasi) mahsulot sifatini xarakteristikalar va kichik xarakteristikalarga ajratadi. Quyida keng tarqalgan 2011-yilgi tahririning sakkiz xarakteristikasi keltirilgan (2023-yilgi yangi tahririda ba’zi nomlar o‘zgargan va «xavfsizlik (safety)» xarakteristikasi qo‘shilgan).</p>
+  <div class="table-wrap"><div class="cap">14.4-jadval. ISO/IEC 25010 mahsulot sifati xarakteristikalari</div>
+  <table><thead><tr><th>Xarakteristika</th><th>Kichik xarakteristikalar (misollar)</th><th>O‘lchanadigan talab (UniTizim)</th></tr></thead><tbody>
+    <tr><td>Funksional muvofiqlik</td><td>to‘liqlik, to‘g‘rilik, maqsadga muvofiqlik</td><td>Baho hisoblashdagi xatolar soni = 0 (UAT’da)</td></tr>
+    <tr><td>Unumdorlik samaradorligi</td><td>vaqt bo‘yicha xatti-harakat, resurslardan foydalanish, sig‘im</td><td>8 000 parallel foydalanuvchida 95% so‘rov ≤ 2 s</td></tr>
+    <tr><td>Moslik (compatibility)</td><td>birga mavjudlik, o‘zaro ishlash</td><td>Vazirlik tizimiga eksport xatosiz</td></tr>
+    <tr><td>Foydalanuvchanlik (usability)</td><td>o‘rganish osonligi, foydalanish qulayligi, xatodan himoya, qulaylik (accessibility)</td><td>Yangi o‘qituvchi qaydnomani 5 daqiqada yordamsiz to‘ldiradi</td></tr>
+    <tr><td>Ishonchlilik (reliability)</td><td>yetuklik, mavjudlik, nosozlikka chidamlilik, tiklanish</td><td>Sessiya davrida mavjudlik ≥ 99,9%</td></tr>
+    <tr><td>Xavfsizlik (security)</td><td>maxfiylik, yaxlitlik, rad etib bo‘lmaslik, hisobdorlik, haqiqiylik</td><td>OWASP Top 10 bo‘yicha kritik zaiflik yo‘q</td></tr>
+    <tr><td>Kuzatib boriluvchanlik (maintainability)</td><td>modullik, qayta foydalanish, tahlil qilinuvchanlik, o‘zgartiriluvchanlik, testlanuvchanlik</td><td>Modulli testlar qamrovi ≥ 70%</td></tr>
+    <tr><td>Ko‘chiriluvchanlik (portability)</td><td>moslashuvchanlik, o‘rnatiluvchanlik, almashtiriluvchanlik</td><td>Yangi serverga o‘rnatish skript bilan ≤ 1 soat</td></tr>
+  </tbody></table></div>
+
+  <h3>Sifat metrikalari</h3>
+  <div class="table-wrap"><div class="cap">14.5-jadval. Asosiy metrikalar</div>
+  <table><thead><tr><th>Metrika</th><th>Formula</th><th>Nimani ko‘rsatadi</th></tr></thead><tbody>
+    <tr><td>Nuqson zichligi</td><td>nuqsonlar / KLOC (ming qator kod)</td><td>Kodning «tozaligi», modullarni taqqoslash</td></tr>
+    <tr><td>Nuqsonlarni bartaraf etish samaradorligi (DRE)</td><td>D<sub>reliz oldi</sub> / (D<sub>reliz oldi</sub> + D<sub>relizdan keyin</sub>)</td><td>Testlash jarayoni nuqsonlarning qancha qismini ushladi</td></tr>
+    <tr><td>Talablar qamrovi</td><td>testlangan talablar / jami talablar</td><td>Nima tekshirilmay qoldi</td></tr>
+    <tr><td>Testlar o‘tish ulushi</td><td>o‘tgan testlar / bajarilgan testlar</td><td>Relizga tayyorlik signali</td></tr>
+    <tr><td>Kod qamrovi</td><td>bajarilgan operator (tarmoq) / jami</td><td>Testlar kodning qaysi qismiga yetib boradi</td></tr>
+    <tr><td>Mavjudlik</td><td>MTBF / (MTBF + MTTR)</td><td>Nosozliklar orasidagi o‘rtacha vaqt va tiklash vaqti bo‘yicha ishonchlilik</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m14-met">
+    <style>
+      #m14-met .m14-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px}
+      #m14-met label{font-size:.8rem;color:var(--text-2);display:block}
+      #m14-met input{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px;font:600 .88rem var(--f-mono)}
+      #m14-met .m14-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px}
+      #m14-met .m14-k div{border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px}
+      #m14-met .m14-k b{display:block;font:700 1.1rem var(--f-mono)}
+      #m14-met .m14-k span{font-size:.76rem;color:var(--text-2)}
+      #m14-met .m14-o{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:var(--surface);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Reliz sifati kalkulyatori: UniTizim v2.4</h4>
+    <p style="margin-top:0;font-size:.88rem">Raqamlarni o‘zgartiring — metrikalar va «relizga tayyormi?» xulosasi darhol yangilanadi. Chegaraviy qiymatlar (yashil/sariq/qizil) — <b>namunaviy</b> tashkilot siyosati.</p>
+    <div class="m14-in"></div>
+    <div class="m14-k"></div>
+    <div class="m14-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-met'); if(!w) return;
+    var F=[['kloc','Kod hajmi, KLOC',48],['dpre','Reliz oldidan topilgan nuqsonlar',184],['dpost','Relizdan keyin topilgan nuqsonlar',21],['tb','Bajarilgan testlar',620],['to','Ulardan o‘tganlari',597],['rj','Jami talablar',140],['rt','Testlar bilan qamralgan talablar',131],['mtbf','MTBF, soat',300],['mttr','MTTR, soat',0.5]];
+    var v={}, inb=w.querySelector('.m14-in');
+    F.forEach(function(f){ v[f[0]]=f[2]; var d=document.createElement('div'); d.innerHTML='<label>'+f[1]+'</label><input type="number" min="0" step="any" value="'+f[2]+'" data-k="'+f[0]+'">';
+      d.querySelector('input').addEventListener('input',function(e){ v[f[0]]=parseFloat(e.target.value)||0; calc(); }); inb.appendChild(d); });
+    function col(x,g,y,hi){ var good=hi?x>=g:x<=g, mid=hi?x>=y:x<=y; return good?'var(--ok)':mid?'#FDE68A':'var(--bad)'; }
+    function calc(){
+      var dens=v.kloc?(v.dpre+v.dpost)/v.kloc:0, dre=(v.dpre+v.dpost)?v.dpre/(v.dpre+v.dpost)*100:0, pass=v.tb?v.to/v.tb*100:0, cov=v.rj?v.rt/v.rj*100:0, av=(v.mtbf+v.mttr)?v.mtbf/(v.mtbf+v.mttr)*100:0, dt=(100-av)/100*30*24*60;
+      var K=[[dens.toFixed(2),'nuqson / KLOC',col(dens,3,6,false)],[dre.toFixed(1)+'%','DRE',col(dre,95,85,true)],[pass.toFixed(1)+'%','testlar o‘tish ulushi',col(pass,98,95,true)],[cov.toFixed(1)+'%','talablar qamrovi',col(cov,95,85,true)],[av.toFixed(3)+'%','mavjudlik',col(av,99.9,99.5,true)],[Math.round(dt)+' daq','oyiga to‘xtash (30 kun)',col(dt,44,216,false)]];
+      w.querySelector('.m14-k').innerHTML=K.map(function(k){return '<div><b style="color:'+k[2]+'">'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join('');
+      var bad=K.filter(function(k){return k[2]==='var(--bad)';}).length, mid=K.filter(function(k){return k[2]==='#FDE68A';}).length;
+      var o=bad?':ik-xato: <b>Relizga tayyor emas.</b> '+bad+' ta metrika qizil zonada — tugatish mezonlari bajarilmagan.':mid?':ik-ogoh: <b>Shartli tayyor.</b> Sariq metrikalar bo‘yicha risklar mahsulot egasi bilan muhokama qilinib, qaror hujjatlashtirilsin.':':ik-ok: <b>Relizga tayyor.</b> Barcha metrikalar maqsadli zonada.';
+      o+=' <span style="color:var(--text-2)">DRE = '+dre.toFixed(1)+'% degani: har 100 nuqsondan '+Math.round(100-dre)+' tasini foydalanuvchilar topgan. Sanoatda DRE ko‘pincha 85% atrofida, eng yaxshi jamoalarda 95% dan yuqori bo‘lishi qayd etiladi.</span>';
+      w.querySelector('.m14-o').innerHTML=o;
+    }
+    calc();
+  })();
+  </script>
+  <div class="pyto"><p>Bitta metrikaga «sig‘inmang». 100% kod qamrovi testlar to‘g‘ri natijani <b>tekshirayotganini</b> kafolatlamaydi, nuqson zichligi esa kodni qanday sanashingizga bog‘liq. Metrikalar — savol berish uchun signal, hukm emas. Ularni har doim to‘plam sifatida va vaqt dinamikasida kuzating.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 14.3-mavzu"><script type="application/json">
+  [{"q":"Reliz oldidan 90 ta, relizdan keyin 10 ta nuqson topildi. DRE = ?","o":["90%","10%","9%","100%"],"a":0,"e":"90 / (90 + 10) = 0,9."},
+   {"q":"MTBF = 199 soat, MTTR = 1 soat. Mavjudlik qancha?","o":["99,5%","99,0%","99,9%","95%"],"a":0,"e":"199 / (199 + 1) = 0,995."},
+   {"q":"Nuqsonni qanchalik tez tuzatish kerakligini kim/nima belgilaydi?","o":["Ustuvorlik (biznes qarori)","Jiddiylik","Kod qamrovi","DRE"],"a":0,"e":"Ustuvorlik — biznes nuqtai nazaridan tezlik; jiddiylik — texnik ta’sir."},
+   {"q":"ISO/IEC 25010 da «o‘rganish osonligi» qaysi xarakteristikaga kiradi?","o":["Foydalanuvchanlik","Ishonchlilik","Ko‘chiriluvchanlik","Unumdorlik"],"a":0,"e":"Usability: o‘rganish osonligi, foydalanish qulayligi va boshqalar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Faqat «chiroyli» o‘rta qiymatlarni test qilish</td><td>Chegaradagi nuqsonlar ishlab chiqarishga o‘tadi (86 ball)</td><td>Ekvivalentlik sinflari + chegaraviy qiymatlar</td></tr>
+    <tr><td>Testlashni oxirgi haftaga qoldirish</td><td>Vaqt yetmaydi, sifat «qurbon» qilinadi</td><td>Talablar ko‘rigidan boshlab erta va uzluksiz testlash</td></tr>
+    <tr><td>Faqat qo‘lda, UI orqali testlash</td><td>Regressiya sekin va to‘liq bo‘lmaydi</td><td>Test piramidasi, CI’da avtomatik testlar</td></tr>
+    <tr><td>Faqat funksional testlar</td><td>Sessiya kuni yuklamada qulash</td><td>Unumdorlik, xavfsizlik, foydalanuvchanlik testlari rejada</td></tr>
+    <tr><td>«Ishlamayapti» uslubidagi nuqson hisoboti</td><td>Dasturchi takrorlay olmaydi, vaqt yo‘qoladi</td><td>Muhit, qadamlar, kutilgan/haqiqiy natija, dalillar</td></tr>
+    <tr><td>Jiddiylik va ustuvorlikni aralashtirish</td><td>Muhim biznes nuqsonlari navbatda qoladi</td><td>Ikkala atributni alohida belgilash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Verifikatsiya — spetsifikatsiyaga moslik, validatsiya — real ehtiyojga moslik.</li>
+    <li>Xato (inson) → nuqson (kod/hujjat) → nosozlik (ishlashda).</li>
+    <li>Darajalar: modulli, integratsion, tizimli, qabul; V-model bo‘yicha test bazasiga bog‘langan.</li>
+    <li>Test loyihalash: ekvivalentlik sinflari + chegaraviy qiymatlar; regressiya, smoke, re-test.</li>
+    <li>Sifat: ISO/IEC 25010; metrikalar — nuqson zichligi, DRE, qamrov, MTBF/MTTR mavjudligi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Mobil ilovalar</b>Yangi versiya avval kichik foydalanuvchilar guruhiga (beta) chiqariladi — ekspluatatsiyadagi testlash.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketpleys</b>«Qora juma»dan oldin yuklama testi: real trafikdan bir necha baravar ko‘p virtual foydalanuvchi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Baho jadvali chegaralari (54/55, 70/71, 85/86) — har relizda avtomatik regressiya testlari.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Integratsion testlash modullar o‘rtasidagi interfeys va aloqalarni tekshiradi.","a":true,"e":"Test bazasi — arxitektura va API kontraktlari."},
+   {"s":"Qabul testini odatda dasturchilar o‘zlari o‘tkazadi.","a":false,"e":"UAT buyurtmachi va real foydalanuvchilar tomonidan, biznes talablari asosida o‘tkaziladi."},
+   {"s":"Pestitsid paradoksi: bir xil testlar vaqt o‘tib yangi nuqsonlarni topmay qo‘yadi.","a":true,"e":"Testlar muntazam yangilanib turishi kerak."},
+   {"s":"Tutun (smoke) testi — tizimning barcha funksiyalarini chuqur tekshirish.","a":false,"e":"Smoke — yangi build umuman ishga yaroqlimi, degan qisqa tekshiruv."},
+   {"s":"DRE qancha yuqori bo‘lsa, foydalanuvchilarga shuncha kam nuqson yetib boradi.","a":true,"e":"DRE — reliz oldidan ushlangan nuqsonlar ulushi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="14-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«To‘g‘ri tizimni quryapmizmi?» degan savol qaysi faoliyatga tegishli?","o":["Validatsiya","Verifikatsiya","Regressiya","Statik tahlil"],"a":0,"e":"Validatsiya — real ehtiyojga moslik."},
+   {"q":"Kodda <code>&gt;</code> o‘rniga <code>&gt;=</code> bo‘lishi kerak edi. Bu nima?","o":["Nuqson (defect)","Nosozlik (failure)","Xato (error) — inson harakati","Test holati"],"a":0,"e":"Kamchilik koddagi — nuqson; u ishlaganda ko‘ringan noto‘g‘ri natija — nosozlik."},
+   {"q":"Qaysi testlash darajasi alohida funksiya va klasslarni tekshiradi?","o":["Modulli (unit)","Tizimli","Qabul","Integratsion"],"a":0,"e":"Modulli testlar — eng quyi daraja, odatda avtomatik."},
+   {"q":"V-modelda tizimli testlash uchun asosiy test bazasi qaysi?","o":["Tizim talablari (SRS)","Kod","Modul loyihasi","Biznes rejasi"],"a":0,"e":"Tizim talablari ↔ tizimli test."},
+   {"q":"Ball 0–100 oralig‘ida bo‘lishi kerak. Chegaraviy qiymatlar usuli bo‘yicha qaysi to‘plam eng to‘g‘ri?","o":["-1, 0, 100, 101","50, 60, 70","0, 50, 100","10, 20, 30, 40"],"a":0,"e":"Har chegara va uning tashqarisidagi qo‘shni qiymat."},
+   {"q":"O‘zgarishdan keyin ilgari ishlagan funksiyalar buzilmaganini tekshirish nima deb ataladi?","o":["Regressiya testi","Smoke testi","Stress testi","Alfa-test"],"a":0,"e":"Regressiya — avtomatlashtirishning asosiy nomzodi."},
+   {"q":"8 000 parallel foydalanuvchida javob vaqtini tekshirish qaysi test turiga kiradi?","o":["Unumdorlik (yuklama) testi","Funksional test","Foydalanuvchanlik testi","Statik test"],"a":0,"e":"Nofunksional — unumdorlik samaradorligi."},
+   {"q":"Bosh sahifada universitet nomidagi imlo xatosi qanday baholanadi?","o":["Past jiddiylik, yuqori ustuvorlik","Kritik jiddiylik, past ustuvorlik","Yuqori jiddiylik, yuqori ustuvorlik","Nuqson emas"],"a":0,"e":"Texnik ta’sir kichik, lekin obro‘ uchun tez tuzatilishi kerak."},
+   {"q":"ISO/IEC 25010 da modullik va testlanuvchanlik qaysi xarakteristikaga kiradi?","o":["Kuzatib boriluvchanlik (maintainability)","Ko‘chiriluvchanlik","Funksional muvofiqlik","Moslik"],"a":0,"e":"Maintainability: modullik, qayta foydalanish, tahlil, o‘zgartirish, testlanuvchanlik."},
+   {"q":"120 KLOC tizimda 60 ta nuqson topildi. Nuqson zichligi qancha?","o":["0,5 nuqson/KLOC","2 nuqson/KLOC","60 nuqson/KLOC","7 200"],"a":0,"e":"60 / 120 = 0,5."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimini testlash nima va uning maqsadlari qaysilar?</summary><p>Tizim va artefaktlarni rejalashtirilgan tekshirish orqali talablarga moslikni aniqlash, nuqsonlarni topish, sifat haqida ma’lumot berish va xavflarni kamaytirish.</p></details>
+    <details class="qa"><summary>Verifikatsiya va validatsiyaning farqini misol bilan tushuntiring.</summary><p>Verifikatsiya — «86 → 5» talabi bajarilganmi (spetsifikatsiya); validatsiya — dekanat qaydnomani qulay yopa oladimi (real ehtiyoj).</p></details>
+    <details class="qa"><summary>Xato, nuqson va nosozlik qanday bog‘langan?</summary><p>Inson xatosi kod yoki hujjatda nuqson yaratadi; nuqsonli qism ishlaganda tizim kutilgandan chetga chiqadi — nosozlik.</p></details>
+    <details class="qa"><summary>Testlashning yetti tamoyilidan kamida to‘rttasini ayting.</summary><p>Nuqson borligini ko‘rsatadi; to‘liq testlash imkonsiz; erta testlash tejaydi; nuqsonlar to‘planadi; pestitsid paradoksi; kontekstga bog‘liq; nuqson yo‘qligi adashuvi.</p></details>
+    <details class="qa"><summary>Testlash darajalarini V-model bilan bog‘lang.</summary><p>Modullar loyihasi ↔ modulli test; arxitektura ↔ integratsion test; tizim talablari ↔ tizimli test; biznes talablari ↔ qabul testi.</p></details>
+    <details class="qa"><summary>Funksional va nofunksional testlashga misollar keltiring.</summary><p>Funksional — chegirma hisoblash, baho qo‘yish ssenariysi; nofunksional — yuklama, stress, xavfsizlik, foydalanuvchanlik, moslik, tiklanish testlari.</p></details>
+    <details class="qa"><summary>Ekvivalentlik sinflari va chegaraviy qiymatlar usulini tushuntiring.</summary><p>Kirishlar bir xil qayta ishlanadigan sinflarga bo‘linadi, har sinfdan vakil olinadi; chegaralar va ularning qo‘shnilari alohida test qilinadi, chunki nuqsonlar ko‘pincha chegarada bo‘ladi.</p></details>
+    <details class="qa"><summary>Nuqsonning hayotiy siklini tavsiflang.</summary><p>Yangi → tayinlandi → ishlanmoqda → tuzatildi → qayta test → yopildi; tarmoqlar: rad etildi, keyinga qoldirildi, qayta ochildi.</p></details>
+    <details class="qa"><summary>Jiddiylik va ustuvorlikning farqi nimada?</summary><p>Jiddiylik — nuqsonning texnik ta’siri (testchi belgilaydi); ustuvorlik — tuzatish tezligi (biznes belgilaydi); ular mos kelmasligi mumkin.</p></details>
+    <details class="qa"><summary>Tizim sifati qanday baholanadi? Asosiy metrikalarni ayting.</summary><p>ISO/IEC 25010 xarakteristikalari bo‘yicha o‘lchanadigan talablar va metrikalar: nuqson zichligi, DRE, talablar va kod qamrovi, testlar o‘tish ulushi, MTBF/MTTR va mavjudlik.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlarida xavfsizlik, testlash va tizim sifatini baholash usullarini tahlil qilish»</b> (12 soat). 13-ma’ruzada xavfsizlik qismini bajargan bo‘lsangiz, endi testlash va sifatni baholash qismi bo‘yicha ishlaysiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun qisqa <b>test rejasi</b> tuzing: maqsad, qamrov, darajalar, test turlari, muhit, risklar, tugatish mezonlari.</li>
+    <li>Bitta funksiya uchun ekvivalentlik sinflari va chegaraviy qiymatlar jadvalini tuzib, kamida 10 ta test holatini (TC shablonida) yozing.</li>
+    <li>Talablar–testlar iz matritsasini (kamida 8 ta talab) tuzing.</li>
+    <li>Bitta o‘ylab topilgan nuqson uchun to‘liq nuqson hisobotini yozing (jiddiylik va ustuvorlik bilan).</li>
+    <li>ISO/IEC 25010 bo‘yicha tizimingiz uchun 5 ta o‘lchanadigan sifat talabi va ularni tekshirish usulini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: test rejasi uchun tizim va funksiya"><script type="application/json">
+  ["Universitet kutubxonasi: kitobni qaytarish muddati va jarima hisoblash","Talabalar turar joyi: xona ajratish va oylik to‘lov hisoblash","Fitnes-klub: abonement muddati va muzlatish (freeze) qoidalari","Dorixonalar tarmog‘i: retsept bo‘yicha dori sotish cheklovlari","Shahar taksi: masofa va vaqt bo‘yicha yo‘l haqini hisoblash","Mehmonxona: bron qilish va bekor qilish jarimalari","Maktab elektron kundaligi: chorak bahosini hisoblash","Kinoteatr: o‘rindiq tanlash va chegirmali chiptalar","Qurilish materiallari do‘koni: ulgurji chegirma pog‘onalari","Kommunal to‘lovlar: hisoblagich ko‘rsatkichi va tarif pog‘onalari","Ishga yollash portali: rezyume filtrlari va moslik bali","Avtoservis: ta’mir smetasi va kafolat muddati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Test rejasi to‘liq: qamrov, darajalar, turlar, tugatish mezonlari</td><td>1</td></tr>
+    <tr><td>Ekvivalentlik sinflari va chegaralar to‘g‘ri, test holatlari aniq va takrorlanadigan</td><td>1,5</td></tr>
+    <tr><td>Iz matritsasi va nuqson hisoboti to‘g‘ri rasmiylashtirilgan</td><td>1</td></tr>
+    <tr><td>Sifat talablari o‘lchanadigan va ISO/IEC 25010 ga bog‘langan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, til savodxonligi, standartlarga havola</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Testlash</b>Rejalashtirilgan tekshiruv: nuqsonlarni topish va sifat haqida ishonchli ma’lumot.</div>
+    <div><b>V va V</b>Verifikatsiya — spetsifikatsiyaga, validatsiya — real ehtiyojga moslik.</div>
+    <div><b>Zanjir</b>Xato → nuqson → nosozlik; 7 tamoyil testlashdan nima kutish mumkinligini belgilaydi.</div>
+    <div><b>Darajalar</b>Modulli, integratsion, tizimli, qabul — V-model bo‘yicha loyiha artefaktlariga bog‘langan.</div>
+    <div><b>Turlar</b>Funksional, nofunksional (yuklama, xavfsizlik, foydalanuvchanlik), regressiya, smoke.</div>
+    <div><b>Test loyihalash</b>Ekvivalentlik sinflari + chegaraviy qiymatlar: kam test, ko‘p topilgan nuqson.</div>
+    <div><b>Nuqsonlar</b>Aniq hisobot, hayotiy sikl, jiddiylik va ustuvorlik alohida.</div>
+    <div><b>Sifat</b>ISO/IEC 25010 xarakteristikalari va metrikalar: zichlik, DRE, qamrov, mavjudlik.</div>
+  </div>
+</section>

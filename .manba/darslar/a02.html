@@ -1,0 +1,420 @@
+<!--meta
+{
+  "lead": "Bitta tashkilotda o‘nlab axborot tizimi yashaydi: kassadagi chekni yozadigan, oylik hisobot chiqaradigan, «yangi filialni qayerda ochamiz?» degan savolga ssenariy hisoblaydigan va rektor ertalab qaraydigan bitta ekranli dashboard. Bugun ularni <b>boshqaruv darajasi, funksional soha, avtomatlashtirish darajasi va arxitektura</b> bo‘yicha aniqlashni mashq qilasiz, tasniflash o‘yinida tezlikni oshirasiz va oddiy qarorlarni qo‘llab-quvvatlash modelini Python’da yozasiz.",
+  "goals": [
+    "axborot tizimlarini kamida to‘rt mezon bo‘yicha tasniflay olasiz",
+    "TPS, MIS, DSS va EIS ni boshqaruv piramidasidagi o‘rni va ma’lumot agregatsiyasi darajasi bo‘yicha farqlay olasiz",
+    "ERP, CRM, SCM, GIS, ekspert tizim va elektron hukumat tizimlarini real misollar bilan tanib ola olasiz",
+    "tranzaksion ma’lumotlardan boshqaruv hisoboti (MIS) tayyorlovchi SQL so‘rovini yoza olasiz",
+    "oddiy «what-if» va ko‘p mezonli tanlov modelini (DSS) Python’da hisoblay olasiz",
+    "tashkilotning «AT landshafti» xaritasini tuzib, bo‘shliqlarni aniqlay olasiz"
+  ],
+  "z": "Tur — vazifaga qarab",
+  "pyto": "Tasnif — maqsad emas, vosita. Tizim turini to‘g‘ri aniqlash loyihachiga <b>talablar profilini</b> oldindan aytib beradi: TPS uchun tezlik va ishonchlilik, DSS uchun moslashuvchan modellar, EIS uchun soddalik va vizualizatsiya muhim."
+}
+-->
+<div class="hook"><b class="q">Kassadagi chek va rektorning dashboardi — bitta tizimmi?</b><p>Universitet oshxonasida kassir chek urdi — bu tranzaksiya. Oy oxirida xo‘jalik bo‘limi «oshxona tushumi» hisobotini oldi — bu boshqaruv hisoboti. Prorektor «talabalar soni 15% oshsa, oshxonaga nechta kassa kerak?» deb ssenariy hisobladi — bu qarorni qo‘llab-quvvatlash. Rektor esa telefonida faqat bitta yashil yoki qizil ko‘rsatkichni ko‘radi. Ma’lumot manbai bitta, lekin to‘rt xil tizim, to‘rt xil foydalanuvchi va to‘rt xil talablar to‘plami. Loyihachi ularni adashtirsa, rektorga 300 sahifali jadval, kassirga esa chiroyli, lekin sekin grafik beriladi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"TPS (Transaction Processing System)","d":"Kundalik operatsiyalarni (sotuv, to‘lov, baho kiritish) yozib boruvchi tizim. Talab: tezlik, aniqlik, ishonchlilik. Boshqaruv piramidasining pastki qatlami."},
+   {"t":"MIS (Management Information System)","d":"TPS ma’lumotlaridan muntazam (kunlik, oylik) hisobotlar tayyorlaydigan boshqaruv axborot tizimi. O‘rta bo‘g‘in rahbarlari uchun."},
+   {"t":"DSS (Decision Support System)","d":"Tuzilmasi yarim aniq masalalarda model va ssenariylar («agar … bo‘lsa?») yordamida qaror qabul qilishni qo‘llab-quvvatlovchi tizim."},
+   {"t":"EIS / ESS (Executive Information System)","d":"Yuqori rahbariyat uchun: asosiy ko‘rsatkichlar (KPI), tendensiyalar, chuqurlashib ko‘rish (drill-down) imkoniyati bilan sodda dashboard."},
+   {"t":"ERP (Enterprise Resource Planning)","d":"Korxonaning moliya, ombor, xarid, ishlab chiqarish, kadrlar kabi funksiyalarini yagona bazada birlashtiruvchi korporativ tizim."},
+   {"t":"CRM (Customer Relationship Management)","d":"Mijozlar bilan munosabatlarni boshqarish: murojaatlar tarixi, savdo voronkasi, marketing kampaniyalari."},
+   {"t":"GIS (Geographic Information System)","d":"Ma’lumotni joy (koordinata) bilan bog‘lab saqlovchi va xaritada tahlil qiluvchi tizim: kadastr, logistika marshrutlari."},
+   {"t":"Ekspert tizim","d":"Bilimlar bazasi va qoidalar (agar–u holda) yordamida mutaxassis kabi xulosa beruvchi tizim: dastlabki tibbiy triaj, kredit skoringi qoidalari."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Axborot tizimlarini tasniflashning yagona «to‘g‘ri» usuli yo‘q — har bir mezon boshqa savolga javob beradi. Amaliyotda tizim bir vaqtda bir nechta mezon bo‘yicha tavsiflanadi.</p>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Axborot tizimlarini tasniflash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Turlari</th><th>Loyihachi uchun nimani anglatadi</th></tr></thead><tbody>
+    <tr><td>Boshqaruv darajasi</td><td>operatsion (TPS), taktik (MIS), strategik tahlil (DSS), yuqori rahbariyat (EIS)</td><td>foydalanuvchi kim, hisobot qanchalik umumlashtirilgan</td></tr>
+    <tr><td>Funksional soha</td><td>moliya, kadrlar (HRM), savdo (CRM), ta’minot (SCM), ishlab chiqarish, ta’lim (LMS), tibbiyot</td><td>predmet sohasining atamalari va qoidalari</td></tr>
+    <tr><td>Avtomatlashtirish darajasi</td><td>qo‘lda, avtomatlashtirilgan (odam + kompyuter), avtomatik (odamsiz)</td><td>odam qayerda qaror qiladi, xatoga qanday chidamli</td></tr>
+    <tr><td>Arxitektura</td><td>lokal (desktop), fayl-server, mijoz-server, ko‘p qatlamli veb, bulutli (SaaS)</td><td>yuklama, kirish usuli, xizmat ko‘rsatish narxi</td></tr>
+    <tr><td>Ko‘lam</td><td>shaxsiy, guruh (bo‘lim), korporativ, tarmoqlararo / davlat</td><td>foydalanuvchilar soni, integratsiya hajmi</td></tr>
+    <tr><td>Ma’lumot tabiati</td><td>faktografik (aniq qiymatlar), hujjatli (matn, fayllar), geoaxborot, bilimlarga asoslangan</td><td>saqlash va qidiruv usuli</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Boshqaruv piramidasi va AT turlari">
+      <defs><pattern id="a02-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
+      <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a02-grid)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="13">
+        <path d="M230 270L490 270L430 210L290 210Z" fill="rgba(125,211,252,.10)" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="360" y="246" fill="#EAF4FF" text-anchor="middle" font-weight="600">TPS — operatsiyalar</text>
+        <path d="M290 205L430 205L395 150L325 150Z" fill="rgba(125,211,252,.16)" stroke="#7DD3FC" stroke-width="1.5"/>
+        <text x="360" y="183" fill="#EAF4FF" text-anchor="middle" font-weight="600">MIS</text>
+        <path d="M325 145L395 145L375 105L345 105Z" fill="rgba(253,230,138,.16)" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="360" y="131" fill="#FDE68A" text-anchor="middle" font-weight="600">DSS</text>
+        <path d="M345 100L375 100L360 62Z" fill="rgba(253,230,138,.3)" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="360" y="50" fill="#FDE68A" text-anchor="middle" font-weight="600">EIS</text>
+        <text x="40" y="246" fill="#AFC6E2" font-size="11">kassir, o‘qituvchi, operator</text>
+        <text x="40" y="183" fill="#AFC6E2" font-size="11">bo‘lim boshlig‘i, dekan</text>
+        <text x="40" y="131" fill="#AFC6E2" font-size="11">tahlilchi, prorektor</text>
+        <text x="40" y="70" fill="#AFC6E2" font-size="11">rektor, direktor</text>
+        <path d="M560 270V60" stroke="#34D399" stroke-width="2"/><path d="M553 72L560 58L567 72" fill="#34D399"/>
+        <text x="575" y="80" fill="#34D399" font-size="11">agregatsiya</text>
+        <text x="575" y="96" fill="#34D399" font-size="11">oshadi</text>
+        <text x="575" y="250" fill="#34D399" font-size="11">tafsilot,</text>
+        <text x="575" y="266" fill="#34D399" font-size="11">hajm katta</text>
+      </g>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> Boshqaruv piramidasi: yuqoriga chiqqan sari foydalanuvchilar kamayadi, ma’lumot esa umumlashib boradi</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"DSS odatda TPS ma’lumotlaridan foydalanadi.","a":true,"e":"Ssenariy modellari real tranzaksiyalar tarixiga tayanadi."},
+   {"s":"EIS minglab qatorli batafsil jadvallarni ko‘rsatishi kerak.","a":false,"e":"EIS — bir nechta asosiy ko‘rsatkich va tendensiya; tafsilot faqat drill-down orqali."},
+   {"s":"Bitta tizim bir vaqtda «korporativ», «veb» va «avtomatlashtirilgan» bo‘lishi mumkin.","a":true,"e":"Bular turli mezonlar bo‘yicha tasnif; ular bir-birini istisno qilmaydi."},
+   {"s":"ERP faqat buxgalteriya dasturining boshqacha nomi.","a":false,"e":"ERP moliya, ombor, xarid, kadrlar va boshqa funksiyalarni yagona bazada birlashtiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AT turlari" data-sub="2-amaliy">
+  <h2>Axborot tizimlarining turlarini aniqlash</h2>
+  <p class="lead-p">Ikki namunaviy topshiriq, so‘ng tasniflash o‘yini va ko‘p o‘lchovli profil konstruktori. Oxirida — MIS hisoboti va DSS modelini o‘zingiz yozasiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Universitetning AT landshafti</h3>
+  <p><b>Shart:</b> universitetdagi beshta tizim yoki modulni boshqaruv darajasi bo‘yicha joylashtiring va har biri uchun bitta asosiy talabni yozing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ro‘yxat tuzing</div><p>Baho va davomat kiritish moduli; dekanatning oylik o‘zlashtirish hisoboti; qabul kvotalarini rejalashtirish modeli; rektorning KPI dashboardi; buxgalteriya va kadrlar tizimi.</p></li>
+    <li><div class="st-title">Har biri uchun «kim va qanday tez-tezlikda?» deb so‘rang</div><p>O‘qituvchi har darsda → TPS. Dekan oyiga bir marta → MIS. Prorektor yiliga bir marta, ssenariylar bilan → DSS. Rektor har kuni, 30 soniyada → EIS.</p></li>
+    <li><div class="st-title">Funksional va ko‘lam mezonini qo‘shing</div><p>Buxgalteriya va kadrlar — funksional (moliya, HRM), korporativ ko‘lam; ular ko‘pincha ERP ichida birlashadi.</p></li>
+    <li><div class="st-title">Talabni turga moslang</div><p>TPS: «baho 1 soniyada saqlansin, yo‘qolmasin». MIS: «hisobot 1-sana kuni avtomatik tayyor bo‘lsin». DSS: «kvota va o‘tish bali o‘zgartirilganda natija qayta hisoblansin». EIS: «bitta ekranda 6 ta ko‘rsatkich, telefonda o‘qilsin».</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Bitta tizim — besh o‘lchov</h3>
+  <p>Tasniflash mezonlari bir-birini istisno qilmaydi. Uzum Market misolida:</p>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Uzum Market tizimining ko‘p o‘lchovli profili</div>
+  <table><thead><tr><th>Mezon</th><th>Qiymat</th><th>Asos</th></tr></thead><tbody>
+    <tr><td>Boshqaruv darajasi</td><td>asosan TPS, ustida MIS va DSS modullari</td><td>buyurtma va to‘lov — tranzaksiya; sotuvchi analitikasi — hisobot; narx va zaxira tavsiyalari — DSS</td></tr>
+    <tr><td>Funksional soha</td><td>elektron tijorat, logistika (SCM), mijozlar bilan ishlash (CRM)</td><td>katalog, ombor, yetkazish, qo‘llab-quvvatlash xizmati</td></tr>
+    <tr><td>Avtomatlashtirish</td><td>avtomatlashtirilgan</td><td>ombor yig‘uvchisi, kuryer, moderator — odamlar jarayon ichida</td></tr>
+    <tr><td>Arxitektura</td><td>ko‘p qatlamli veb + mobil, taqsimlangan</td><td>millionlab foydalanuvchi, mobil ilova va sotuvchi kabineti</td></tr>
+    <tr><td>Ko‘lam</td><td>korporativ va tarmoqlararo (B2C + B2B)</td><td>xaridorlar, sotuvchilar, to‘lov va logistika hamkorlari</td></tr>
+  </tbody></table></div>
+
+  <h3>Tasniflash o‘yini: turini toping</h3>
+  <p>Har bir kartochkada real tizim tavsifi. To‘g‘ri turni bosing — izoh chiqadi. Maqsad: 14 ta kartochkada kamida 12 ta to‘g‘ri javob va iloji boricha uzun ketma-ketlik.</p>
+  <div class="card" id="a02-sort">
+    <style>
+      #a02-sort .a02-q{padding:16px 18px;border:1.5px solid rgba(125,211,252,.45);border-radius:12px;background:rgba(125,211,252,.05);font-size:1.02rem;min-height:70px}
+      #a02-sort .a02-n{font:600 .8rem var(--f-mono);color:var(--accent);margin-bottom:6px}
+      #a02-sort .a02-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:12px}
+      #a02-sort .a02-bins button{padding:9px 8px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-mono);cursor:pointer}
+      #a02-sort .a02-bins button:hover{border-color:var(--accent-2)}
+      #a02-sort .a02-bins button.ok{border-color:var(--ok);background:rgba(52,211,153,.18)}
+      #a02-sort .a02-bins button.bad{border-color:var(--bad);background:rgba(251,113,133,.18)}
+      #a02-sort .a02-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem;min-height:20px}
+      #a02-sort .a02-st{display:flex;gap:16px;flex-wrap:wrap;font:600 .86rem var(--f-mono);color:var(--text-2);margin-top:8px}
+      #a02-sort .a02-st b{color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-oyin: Tizim turini aniqlang</h4>
+    <div class="a02-q"><div class="a02-n"></div><div class="a02-t"></div></div>
+    <div class="a02-bins"></div>
+    <div class="a02-fb"></div>
+    <div class="a02-st"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a02-next" type="button">Keyingi →</button><button class="btn sm a02-rst" type="button">↻ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-sort'); if(!w) return;
+    var T=['TPS','MIS','DSS','EIS','ERP','CRM','GIS','Ekspert tizim'];
+    var D=[
+      ['Avtovokzal kassasida chipta sotish va o‘rindiqni band qilish',0,'Har bir sotuv — tranzaksiya; asosiy talab tezlik va ikki marta sotmaslik.'],
+      ['Dekanatga har oy 1-sanada guruhlar bo‘yicha o‘zlashtirish hisobotini yuborish',1,'Muntazam, oldindan belgilangan shakldagi boshqaruv hisoboti.'],
+      ['«Kurs narxi 10% oshsa, kontrakt talabalar soni qancha kamayadi?» degan ssenariy modeli',2,'«Agar … bo‘lsa?» tahlili — qarorni qo‘llab-quvvatlash.'],
+      ['Rektorning telefonidagi 6 ta ko‘rsatkichli ekran: kontingent, to‘lov, davomat, reyting',3,'Yuqori rahbariyat uchun KPI dashboard.'],
+      ['Zavodda xarid, ombor, ishlab chiqarish, buxgalteriya va kadrlarni bitta bazada yuritish',4,'Korxona resurslarini yagona tizimda rejalashtirish.'],
+      ['Bank call-markazida mijozning barcha murojaatlari tarixi va taklif qilingan mahsulotlar',5,'Mijoz bilan munosabatlar tarixini boshqarish.'],
+      ['Shahar avtobus bekatlarini xaritada ko‘rsatib, aholi zichligi bilan solishtirish',6,'Ma’lumot koordinatalarga bog‘langan va xaritada tahlil qilinadi.'],
+      ['Bemor alomatlariga ko‘ra qoidalar bazasi asosida «shoshilinch / navbatda» tavsiyasini berish',7,'Agar–u holda qoidalariga tayangan ekspert tizim (triaj).'],
+      ['Supermarket kassasida tovarni skanerlash va chek chiqarish',0,'Klassik operatsion tranzaksiya.'],
+      ['Uzum sotuvchisiga haftalik savdo va qaytarishlar hisoboti',1,'Tranzaksiyalardan tuzilgan muntazam hisobot.'],
+      ['Yangi topshirish punkti uchun 5 ta manzilni mezonlar bo‘yicha baholash modeli',2,'Ko‘p mezonli tanlov — DSS.'],
+      ['Kuryerlar marshrutini xaritada optimallashtirish va tirbandlik qatlamini ko‘rsatish',6,'Geografik ma’lumot va xarita tahlili — GIS.'],
+      ['Mijozga tug‘ilgan kunida avtomatik chegirma SMS yuborish va kampaniya samarasini kuzatish',5,'Marketing kampaniyalari — CRM vazifasi.'],
+      ['Kredit arizasini 40 ta qoida bo‘yicha tekshirib, «tasdiqlash / rad etish / qo‘lda ko‘rish» xulosasi',7,'Bilimlar bazasi va qoidalar — ekspert tizim (skoring qoidalari).']
+    ];
+    var ord=[], k=0, ok=0, ans=0, streak=0, best=0, done=false;
+    var q=w.querySelector('.a02-t'), nn=w.querySelector('.a02-n'), bins=w.querySelector('.a02-bins'), fb=w.querySelector('.a02-fb'), st=w.querySelector('.a02-st');
+    function shuf(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function stat(){ st.innerHTML='<span>To‘g‘ri: <b>'+ok+'</b> / '+ans+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; }
+    function show(){
+      if(k>=ord.length){ q.innerHTML='Hammasi tugadi! Natija: <b>'+ok+' / '+ord.length+'</b>. '+(ok>=12?':ik-kubok: Zo‘r — siz tizim turlarini ishonchli farqlayapsiz.':'Xato qilgan turlaringiz ta’rifini «Tayanch iboralar»dan qayta o‘qing va boshidan o‘ynang.'); nn.textContent='YAKUN'; bins.innerHTML=''; fb.textContent=''; return; }
+      var d=D[ord[k]]; nn.textContent='KARTOCHKA '+(k+1)+' / '+ord.length; q.textContent=d[0]; fb.textContent=''; done=false; bins.innerHTML='';
+      T.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){ if(done) return; done=true; ans++;
+        var good=(i===d[1]); if(good){ ok++; streak++; best=Math.max(best,streak); b.classList.add('ok'); fb.innerHTML=':ik-ok: To‘g‘ri — '+T[d[1]]+'. '+d[2]; }
+        else { streak=0; b.classList.add('bad'); bins.children[d[1]].classList.add('ok'); fb.innerHTML=':ik-xato: Bu — '+T[d[1]]+'. '+d[2]; }
+        stat(); }; bins.appendChild(b); });
+    }
+    function start(){ ord=shuf(D.map(function(x,i){return i;})); k=0; ok=0; ans=0; streak=0; stat(); show(); }
+    w.querySelector('.a02-next').onclick=function(){ if(!done && k<ord.length){ fb.textContent='Avval javob tanlang.'; return; } k++; show(); };
+    w.querySelector('.a02-rst').onclick=start;
+    start();
+  })();
+  </script>
+
+  <h3>Profil konstruktori: bitta tizim — to‘rt mezon</h3>
+  <p>Tizimni tanlang va har bir mezon bo‘yicha qiymatini belgilang. «Tekshirish» har bir mezon uchun asos keltiradi.</p>
+  <div class="card" id="a02-prof">
+    <style>
+      #a02-prof .a02-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+      #a02-prof label{display:block;font:600 .8rem var(--f-mono);color:var(--accent);margin-bottom:4px}
+      #a02-prof select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text)}
+      #a02-prof select.ok{border-color:var(--ok)} #a02-prof select.bad{border-color:var(--bad)}
+      #a02-prof .a02-pfb{padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a02-prof .a02-pfb:empty{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Ko‘p o‘lchovli profil</h4>
+    <div class="row"><span>Tizim:</span> <select class="a02-sys" style="max-width:340px"></select></div>
+    <div class="a02-g"></div>
+    <div class="row"><button class="btn sm primary a02-pchk" type="button">Tekshirish</button></div>
+    <div class="a02-pfb" style="margin-top:10px"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-prof'); if(!w) return;
+    var AX=[['Boshqaruv darajasi',['TPS','MIS','DSS','EIS']],['Avtomatlashtirish',['qo‘lda','avtomatlashtirilgan','avtomatik']],['Arxitektura',['lokal (desktop)','mijoz-server','veb / bulutli']],['Ko‘lam',['shaxsiy','guruh (bo‘lim)','korporativ','tarmoqlararo / davlat']]];
+    var S=[
+      ['Metro turniketidagi karta validatori va yo‘l haqi hisobi',[0,2,2,2],['Har o‘tish — tranzaksiya.','Odam ishtirokisiz yechim chiqaradi — avtomatik.','Validatorlar markaziy serverga ulanadi; zamonaviy tizimlar bulut/veb asosida.','Shahar miqyosidagi xizmat, ko‘plab tashkilotlar bilan — tarmoqlararo.']],
+      ['Kafedra mudirining Excel’dagi o‘qituvchilar yuklamasi jadvali',[1,1,0,1],['Yuklama taqsimoti bo‘yicha hisobot — MIS ga yaqin.','Odam kiritadi, formulalar hisoblaydi — avtomatlashtirilgan.','Bitta kompyuterdagi fayl — lokal.','Bitta bo‘lim uchun — guruh darajasi.']],
+      ['Davlat xizmatlari portalida ma’lumotnoma olish',[0,1,2,3],['Har bir ariza — tranzaksiya.','Ba’zi bosqichlarda xodim tasdiqlaydi — avtomatlashtirilgan.','Brauzer va mobil ilova orqali — veb.','Ko‘plab idoralar va fuqarolar — davlat miqyosi.']],
+      ['Viloyat hokimligi uchun «qaysi tumanga yangi maktab kerak» ssenariy modeli',[2,1,2,2],['Ssenariy va modellar — DSS.','Tahlilchi parametrlarni tanlaydi — avtomatlashtirilgan.','Odatda veb-dashboard yoki bulut BI vositasi.','Bitta tashkilot (hokimlik) ichida, bir nechta bo‘lim — korporativ.']]
+    ];
+    var sys=w.querySelector('.a02-sys'), g=w.querySelector('.a02-g'), fb=w.querySelector('.a02-pfb');
+    S.forEach(function(s,i){ var o=document.createElement('option'); o.value=i; o.textContent=s[0]; sys.appendChild(o); });
+    function build(){ g.innerHTML=''; fb.textContent=''; AX.forEach(function(a,ai){ var d=document.createElement('div'); var h='<label>'+a[0]+'</label><select data-a="'+ai+'"><option value="-1">— tanlang —</option>'; a[1].forEach(function(v,vi){ h+='<option value="'+vi+'">'+v+'</option>'; }); d.innerHTML=h+'</select>'; g.appendChild(d); }); }
+    sys.onchange=build;
+    w.querySelector('.a02-pchk').onclick=function(){ var s=S[+sys.value], ok=0, out=[];
+      g.querySelectorAll('select').forEach(function(se){ var ai=+se.dataset.a, v=+se.value; var good=v===s[1][ai]; if(good) ok++; se.className=good?'ok':'bad'; out.push((good?'✓ ':'✗ ')+'<b>'+AX[ai][0]+'</b>: '+AX[ai][1][s[1][ai]]+' — '+s[2][ai]); });
+      fb.innerHTML='<b>'+ok+' / 4</b><br>'+out.join('<br>'); };
+    build();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Turini oldindan ayting"><script type="application/json">
+  [{"t":"Bitta tizim, ikki rol","task":"<p>Klinika tizimida qabulxona xodimi bemorni yozadi, bosh shifokor esa oy oxirida shifokorlar yuklamasi hisobotini ko‘radi.</p>","predict":{"q":"Bu qanday tizim?","o":["Bitta tizim ichida TPS va MIS funksiyalari","Faqat TPS","Faqat EIS","Ekspert tizim"],"a":0},"result":"Bir tizim — ikki daraja: <b>TPS</b> (yozish) va <b>MIS</b> (hisobot).","why":"Real tizimlar ko‘pincha bir necha darajadagi modullarni birlashtiradi. Tasnif <i>modul</i> yoki <i>funksiya</i> darajasida aniqroq.","more":"Loyihada bu modullarga turli nofunksional talablar qo‘yiladi: yozish — tez, hisobot — to‘g‘ri va o‘z vaqtida."},
+   {"t":"Dashboard = EIS?","task":"<p>Ombor mudiri har soatda yangilanadigan dashboardda har bir javondagi qoldiqni ko‘radi (500 ta qator).</p>","predict":{"q":"Bu EIS mi?","o":["Yo‘q — bu operatsion/MIS darajasidagi monitoring","Ha — har qanday dashboard EIS","Ha, chunki grafik bor","Bu DSS"],"a":0},"result":"<b>EIS emas.</b>","why":"EIS yuqori rahbariyat uchun umumlashtirilgan KPI beradi. 500 qatorli batafsil qoldiq — operatsion nazorat yoki MIS.","more":"Tur vizual shaklga emas, <b>foydalanuvchi va agregatsiya darajasiga</b> qarab aniqlanadi."},
+   {"t":"Excel modeli","task":"<p>Moliya bo‘limi Excel’da «kurs dollar 5% qimmatlasa, import xarajati qancha oshadi?» degan jadval tuzdi.</p>","predict":{"q":"Funksiyasiga ko‘ra bu qaysi tur?","o":["DSS (sodda, shaxsiy)","TPS","GIS","CRM"],"a":0},"result":"Sodda <b>DSS</b>.","why":"«Agar … bo‘lsa?» tahlili — DSS ning asosiy belgisi; texnologiya (Excel) turni belgilamaydi.","more":"Ko‘plab tashkilotlarda DSS aynan elektron jadvallardan boshlanadi; loyihachi ularni keyin markazlashgan tizimga aylantiradi."},
+   {"t":"Qoidalar ko‘paysa","task":"<p>Bank kredit arizasini 40 ta qoida bo‘yicha avtomatik tekshiradi va kredit inspektori faqat «shubhali» arizalarni ko‘radi.</p>","predict":{"q":"Avtomatlashtirish darajasi qanday?","o":["Avtomatlashtirilgan: oddiy holatlar avtomatik, murakkablari odamda","To‘liq avtomatik","Qo‘lda","Aniqlab bo‘lmaydi"],"a":0},"result":"<b>Avtomatlashtirilgan</b> (inson nazoratida).","why":"Qaror zanjirida odam ishtirok etadi. Bu yondashuv «human-in-the-loop» deyiladi.","more":"Loyihada odam aralashadigan nuqtalar aniq yozilishi kerak: kim, qachon, qanday huquq bilan qarorni o‘zgartiradi."}]
+  </script></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Piramida: TPS (operatsiya) → MIS (muntazam hisobot) → DSS (ssenariy) → EIS (KPI).</li>
+    <li>Funksional turlar: ERP, CRM, SCM, HRM, LMS, GIS, ekspert tizim, e-hukumat.</li>
+    <li>Mezonlar bir-birini istisno qilmaydi: bitta tizim — bir necha o‘lchovli profil.</li>
+    <li>Tur vizual shakl yoki texnologiyaga emas, foydalanuvchi va vazifaga qarab aniqlanadi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Davlat xizmatlari</b>Portal — fuqaro uchun TPS, idoralar uchun MIS, vazirlik uchun EIS dashboardlari.</div>
+    <div><span class="e">:ik-xarita:</span><b>Logistika</b>Kuryer marshruti — GIS, ombor qoldig‘i — SCM, «nechta kuryer kerak?» — DSS.</div>
+    <div><span class="e">:ik-pul:</span><b>Bank</b>To‘lovlar — TPS, mijoz tarixi — CRM, kredit skoringi qoidalari — ekspert tizim.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: tasniflash, SQL’da MIS hisoboti, Python’da DSS modeli va loyiha artefakti.</p>
+
+  <div class="w-match" data-title="1. Tur va misol"><script type="application/json">
+  [["TPS","Do‘kon kassasida chek urish"],
+   ["MIS","Filiallar bo‘yicha oylik savdo hisoboti"],
+   ["DSS","Narx o‘zgarishi ssenariylari modeli"],
+   ["EIS","Direktor uchun 5 ta KPI li dashboard"],
+   ["ERP","Xarid, ombor, moliya va kadrlarning yagona tizimi"],
+   ["CRM","Mijoz murojaatlari va savdo voronkasi"],
+   ["GIS","Yer uchastkalarining elektron kadastr xaritasi"],
+   ["LMS","Onlayn kurslar, topshiriqlar va baholash platformasi"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Agregatsiya darajasi: tafsilotdan umumlashmaga"><script type="application/json">
+  ["Kassadagi bitta chek: 3 ta tovar, 48 500 so‘m",
+   "Do‘konning kunlik savdo jurnali",
+   "Filiallar bo‘yicha oylik savdo hisoboti",
+   "«Yangi filial qayerda foydali?» ssenariylar tahlili",
+   "Direktor ekrani: yillik tushum o‘sishi va 4 ta KPI"]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Vaziyatga qarab turini aniqlang"><script type="application/json">
+  [{"q":"Avtovokzalda reyslar bo‘yicha band o‘rinlar foizining oylik hisoboti qaysi turga kiradi?","o":["MIS","TPS","GIS","Ekspert tizim"],"a":0,"e":"Tranzaksiyalardan tuzilgan muntazam hisobot — MIS."},
+   {"q":"Klinikada bemor yozilishi va qabulni band qilish moduli qaysi tur?","o":["TPS","DSS","EIS","CRM"],"a":0,"e":"Har bir yozilish — operatsion tranzaksiya."},
+   {"q":"Universitet rektori uchun bitta ekranli kontingent va moliya ko‘rsatkichlari — bu…","o":["EIS","TPS","LMS","SCM"],"a":0,"e":"Yuqori rahbariyat uchun KPI — EIS."},
+   {"q":"«Agar kontrakt narxi 8% oshsa, to‘lov qarzdorlari soni qanday o‘zgaradi?» modeli — bu…","o":["DSS","MIS","TPS","GIS"],"a":0,"e":"Ssenariy tahlili — DSS."},
+   {"q":"Avtomatik avtomobil yuvish shoxobchasi: karta bilan to‘lov va dastur tanlash, xodimsiz. Avtomatlashtirish darajasi?","o":["Avtomatik","Avtomatlashtirilgan","Qo‘lda","Aralash-qo‘lda"],"a":0,"e":"Jarayon odam ishtirokisiz bajariladi."},
+   {"q":"Bitta bo‘lim xodimlari umumiy tarmoq papkasidagi Access bazasi bilan ishlaydi. Arxitektura turi?","o":["Fayl-server","Bulutli SaaS","Ko‘p qatlamli veb","Taqsimlangan mikroservis"],"a":0,"e":"Fayl umumiy diskda, hisob-kitob har bir mijoz kompyuterida — fayl-server."}]
+  </script></div>
+
+  <div class="w-tf" data-title="4. Tasnif haqida 6 ta fikr"><script type="application/json">
+  [{"s":"TPS uchun eng muhim talab — ma’lumot yo‘qolmasligi va tranzaksiyalarning to‘g‘ri bajarilishi.","a":true,"e":"Pul yoki baho yo‘qolishi — eng og‘ir xato."},
+   {"s":"MIS hisobotlari odatda oldindan belgilangan shakl va davriylikka ega.","a":true,"e":"Masalan, har oy 1-sanada, bir xil ustunlar bilan."},
+   {"s":"DSS qarorni o‘zi qabul qiladi va odamni almashtiradi.","a":false,"e":"DSS qarorni <b>qo‘llab-quvvatlaydi</b>, yakuniy qarorni odam qabul qiladi."},
+   {"s":"GIS ning asosiy belgisi — ma’lumotning joy (koordinata) bilan bog‘langanligi.","a":true,"e":"Fazoviy ma’lumot va xarita qatlamlari."},
+   {"s":"CRM faqat yirik banklar uchun kerak, kichik biznesga aloqasi yo‘q.","a":false,"e":"Kichik biznes ham mijozlar bazasi va murojaatlar tarixini yuritadi; ko‘plab bulutli CRM aynan ular uchun."},
+   {"s":"Bulutli (SaaS) tizimda tashkilot serverlarni o‘zi sotib olishi shart emas.","a":true,"e":"Xizmat obuna asosida, infratuzilma provayderda."}]
+  </script></div>
+
+  <div class="w-sql" data-title="5. TPS dan MIS ga: oylik hisobot" data-rows="7" data-desc="sotuv jadvalida har bir chek (TPS) bor. Filial direktorlari uchun MIS hisobotini tuzing: filial, oy (strftime('%Y-%m', sana)), cheklar soni (soni) va tushum (SUM(summa)). Filial, keyin oy bo‘yicha tartiblang.">
+  <script type="text/plain" class="baza">
+CREATE TABLE sotuv (id INTEGER PRIMARY KEY, filial TEXT, sana TEXT, summa INTEGER);
+INSERT INTO sotuv VALUES
+(1,'Andijon','2026-01-05',48500),(2,'Andijon','2026-01-17',120000),(3,'Andijon','2026-02-02',75000),
+(4,'Asaka','2026-01-09',39000),(5,'Asaka','2026-02-11',64000),(6,'Asaka','2026-02-25',88000),
+(7,'Xonobod','2026-01-21',150000),(8,'Andijon','2026-02-14',56000),(9,'Xonobod','2026-02-03',27000),
+(10,'Asaka','2026-01-30',45500),(11,'Xonobod','2026-01-08',99000),(12,'Andijon','2026-01-28',33000);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM sotuv ORDER BY sana;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT filial, strftime('%Y-%m', sana) AS oy, COUNT(*) AS soni, SUM(summa) AS tushum
+FROM sotuv
+GROUP BY filial, oy
+ORDER BY filial, oy;
+  </script></div>
+
+  <div class="w-py" data-title="6. DSS: nechta kuryer kerak?" data-desc="Kiritiladi: kunlik buyurtmalar soni, bitta kuryer bir smenada yetkazadigan buyurtmalar soni va zaxira foizi (butun sonlar, har biri alohida qatorda). Zaxira bilan kerakli buyurtma hajmini hisoblab, kuryerlar sonini yuqoriga yaxlitlang. Chiqish: «Kuryerlar: N». Float ishlatmasdan butun sonlar bilan hisoblang." data-stdin="1000\n35\n20">
+  <script type="text/plain" class="kod">
+buyurtma = int(input())
+bir = int(input())
+zaxira = int(input())
+# kerakli hajm = buyurtma * (100 + zaxira) / 100, kuryerlar = yuqoriga yaxlitlangan (hajm / bir)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n35\n20","out":"Kuryerlar: 35"},{"in":"700\n35\n0","out":"Kuryerlar: 20","nom":"aynan bo‘linadi"},{"in":"1\n30\n10","out":"Kuryerlar: 1","nom":"juda kichik hajm"},{"in":"999\n40\n15","out":"Kuryerlar: 29"},{"in":"420\n28\n25","out":"Kuryerlar: 19"}]</script>
+  <script type="text/plain" class="yechim">
+buyurtma = int(input())
+bir = int(input())
+zaxira = int(input())
+kerak = buyurtma * (100 + zaxira)
+sigim = bir * 100
+kuryer = (kerak + sigim - 1) // sigim
+print("Kuryerlar:", kuryer)
+  </script></div>
+
+  <h3>7. Loyiha artefakti: AT landshafti xaritasi</h3>
+  <p>O‘zingiz tanlagan tashkilot (yoki 1-amaliyotdagi pasport egasi) uchun «AT landshafti» jadvalini tuzing: tashkilotdagi kamida 6 ta tizim yoki modul, har biri 2.1-jadvaldagi kamida 4 mezon bo‘yicha.</p>
+  <ul class="checklist">
+    <li data-pts="1">Kamida 6 ta tizim yoki modul aniqlangan</li>
+    <li data-pts="2">Har biri boshqaruv darajasi, funksional soha, avtomatlashtirish va arxitektura bo‘yicha tasniflangan</li>
+    <li data-pts="1">Piramida sxemasi chizilgan (TPS → MIS → DSS → EIS)</li>
+    <li data-pts="2">Tizimlar o‘rtasidagi asosiy ma’lumot oqimlari strelkalar bilan ko‘rsatilgan</li>
+    <li data-pts="2">Kamida bitta «bo‘shliq» (masalan, DSS yo‘q, qarorlar Excel’da) va uni to‘ldirish taklifi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Grafik bor — demak EIS»</td><td>tur vizual shaklga qarab emas</td><td>foydalanuvchi darajasi va agregatsiyaga qarang</td></tr>
+    <tr><td>Butun tizimga bitta tur yopishtirish</td><td>real tizimlar ko‘p modulli</td><td>modul darajasida tasniflang, umumiy profilni jadvalda bering</td></tr>
+    <tr><td>DSS = «avtomatik qaror qiluvchi»</td><td>DSS qarorni qo‘llab-quvvatlaydi, javobgarlik odamda</td><td>odam qayerda qaror qilishini aniq ko‘rsating</td></tr>
+    <tr><td>ERP ni buxgalteriya bilan tenglashtirish</td><td>ERP funksiyalari ancha keng</td><td>qaysi modullar birlashtirilganini sanang</td></tr>
+    <tr><td>Arxitekturani texnologiya nomi bilan almashtirish («React tizimi»)</td><td>texnologiya — amalga oshirish tafsiloti</td><td>«ko‘p qatlamli veb», «mijoz-server» kabi tamoyil bilan yozing</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: topshirish punkti uchun ko‘p mezonli DSS</h3>
+    <p>Marketpleys yangi topshirish punkti ochmoqchi. Har bir nomzod manzil 4 mezon bo‘yicha 0–10 ball oladi: <b>aholi</b> (ko‘p — yaxshi), <b>buyurtmalar</b> (ko‘p — yaxshi), <b>ijara</b> (qimmat — yomon), <b>raqobat</b> (kuchli — yomon). Birinchi qatorda 4 ta vazn (yig‘indisi 100), ikkinchisida manzillar soni, keyin har bir qatorda: <code>nom aholi buyurtma ijara raqobat</code>. <span class="xp">+50 XP</span></p>
+    <p>Ball = <code>w1·aholi + w2·buyurtma + w3·(10 − ijara) + w4·(10 − raqobat)</code>, so‘ng 10 ga bo‘linadi va bir xona kasr bilan chiqariladi. Manzillarni ball bo‘yicha kamayish tartibida (teng bo‘lsa — nom bo‘yicha alifbo tartibida) <code>nom: ball</code> ko‘rinishida chiqaring, oxirida <code>Tavsiya: nom</code>.</p>
+    <div class="w-py" data-title="Ko‘p mezonli tanlov" data-stdin="40 30 20 10\n3\nChilonzor 8 9 3 7\nYunusobod 7 8 5 4\nSergeli 6 5 9 2" data-rows="16">
+    <script type="text/plain" class="kod">
+w = list(map(int, input().split()))
+n = int(input())
+# har bir manzilni o‘qing, ballni hisoblang, saralang va chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"40 30 20 10\n3\nChilonzor 8 9 3 7\nYunusobod 7 8 5 4\nSergeli 6 5 9 2","out":"Chilonzor: 76.0\nYunusobod: 68.0\nSergeli: 49.0\nTavsiya: Chilonzor"},{"in":"25 25 25 25\n2\nAsaka 5 5 5 5\nXonobod 6 4 5 5","out":"Asaka: 50.0\nXonobod: 50.0\nTavsiya: Asaka","nom":"teng ball — alifbo tartibi"},{"in":"10 60 20 10\n4\nA 9 3 2 2\nB 4 9 6 5\nC 7 7 4 6\nD 5 8 8 1","out":"B: 71.0\nD: 66.0\nC: 65.0\nA: 51.0\nTavsiya: B","nom":"buyurtmalarga katta vazn"}]</script>
+    <script type="text/plain" class="yechim">
+w = list(map(int, input().split()))
+n = int(input())
+natija = []
+for _ in range(n):
+    p = input().split()
+    nom = p[0]
+    a, b, c, d = map(int, p[1:5])
+    ball = w[0] * a + w[1] * b + w[2] * (10 - c) + w[3] * (10 - d)
+    natija.append((-ball, nom))
+natija.sort()
+for ball, nom in natija:
+    print(f"{nom}: {-ball / 10:.1f}")
+print("Tavsiya:", natija[0][1])
+    </script></div>
+    <p style="margin-top:10px"><b>Muhokama uchun:</b> vaznlarni o‘zgartirib ko‘ring — tavsiya o‘zgaradimi? Bu <b>sezgirlik tahlili</b> (sensitivity analysis) DSS ning eng qimmatli imkoniyati: rahbar natija vaznlarga qanchalik bog‘liqligini ko‘radi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Boshqaruv piramidasida pastdan yuqoriga to‘g‘ri tartib qaysi?","o":["TPS → MIS → DSS → EIS","EIS → DSS → MIS → TPS","MIS → TPS → EIS → DSS","DSS → TPS → MIS → EIS"],"a":0,"e":"Operatsiyalardan strategik ko‘rsatkichlarga qarab agregatsiya oshadi."},
+   {"q":"Qaysi belgi DSS ni MIS dan eng aniq ajratadi?","o":["«Agar … bo‘lsa?» ssenariylari va model parametrlarini o‘zgartirish","Grafiklar borligi","Ma’lumotlar bazasi borligi","Veb-interfeys"],"a":0,"e":"MIS — belgilangan hisobot, DSS — interaktiv model."},
+   {"q":"Zavodning xarid, ombor va moliya bo‘limlari bitta bazada ishlaydigan tizim — bu…","o":["ERP","CRM","GIS","LMS"],"a":0,"e":"Korxona resurslarini yagona rejalashtirish."},
+   {"q":"Tasniflash mezonlari haqida qaysi fikr to‘g‘ri?","o":["Bitta tizim bir vaqtda turli mezonlar bo‘yicha turli turga kiradi","Har bir tizim faqat bitta turga kiradi","Mezonlar faqat texnologiyaga bog‘liq","Tasnif loyihalashga ta’sir qilmaydi"],"a":0,"e":"Mezonlar ortogonal: daraja, soha, avtomatlashtirish, arxitektura…"},
+   {"q":"Nega loyihachi tizim turini erta aniqlaydi?","o":["Tur nofunksional talablar profilini (tezlik, moslashuvchanlik, soddalik) oldindan ko‘rsatadi","Hujjatga chiroyli so‘z yozish uchun","Dasturlash tilini tanlash uchun","Turini aniqlash shart emas"],"a":0,"e":"TPS — ishonchlilik va tezlik, DSS — moslashuvchan model, EIS — soddalik va vizualizatsiya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot tizimlarini qaysi mezonlar bo‘yicha tasniflash mumkin?</summary><p>Boshqaruv darajasi, funksional soha, avtomatlashtirish darajasi, arxitektura, ko‘lam va ma’lumot tabiati bo‘yicha.</p></details>
+    <details class="qa"><summary>TPS va MIS farqini misolda tushuntiring.</summary><p>TPS har bir chipta sotuvini yozadi; MIS shu sotuvlardan oylik band o‘rinlar hisobotini tuzadi.</p></details>
+    <details class="qa"><summary>DSS ning asosiy belgilari qanday?</summary><p>Yarim tuzilmali masalalar, modellar va «what-if» ssenariylari, parametrlarni foydalanuvchi o‘zgartira olishi, yakuniy qaror odamda.</p></details>
+    <details class="qa"><summary>EIS foydalanuvchisiga nima kerak va nima kerak emas?</summary><p>Kerak: bir nechta KPI, tendensiya, ogohlantirish, drill-down. Kerak emas: minglab qatorli batafsil jadvallar.</p></details>
+    <details class="qa"><summary>ERP va CRM qanday farq qiladi?</summary><p>ERP korxona ichki resurslarini (moliya, ombor, xarid, kadrlar) birlashtiradi; CRM tashqi tomonga — mijozlar bilan munosabatlarga yo‘naltirilgan.</p></details>
+    <details class="qa"><summary>Avtomatlashtirilgan va avtomatik tizim farqi nima?</summary><p>Avtomatlashtirilganda odam jarayon ichida qaror qiladi yoki ma’lumot kiritadi; avtomatikda jarayon odamsiz bajariladi.</p></details>
+    <details class="qa"><summary>GIS ga O‘zbekistondan qanday misollar keltira olasiz?</summary><p>Yer kadastri xaritalari, jamoat transporti marshrutlari va bekatlari xaritasi, kommunal tarmoqlar xaritasi, logistika marshrutlari.</p></details>
+    <details class="qa"><summary>Sezgirlik tahlili nima va u DSS da nega muhim?</summary><p>Model natijasining kirish parametrlari (vaznlar, narxlar) o‘zgarishiga qanchalik bog‘liqligini tekshirish. U rahbarga tavsiyaning ishonchliligini ko‘rsatadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot tizimlari tushunchasi, turlari va qo‘llanish sohalarini o‘rganish»</b> (10 soat). Bu amaliyotda uning «turlari va qo‘llanish sohalari» qismini bajarasiz: variantingizdagi soha uchun <b>AT landshafti</b> (kamida 6 ta tizim, 4 mezon bo‘yicha tasnif, piramida sxemasi) va bitta DSS g‘oyasining qisqa tavsifini tayyorlaysiz.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet: o‘quv jarayoni, moliya, kadrlar, kutubxona, yotoqxona, qabul komissiyasi.",
+   "Shahar ko‘p tarmoqli shifoxonasi: qabul, laboratoriya, dorixona, statsionar, moliya.",
+   "Marketpleys: katalog, buyurtma, ombor, logistika, sotuvchilar, mijozlarni qo‘llab-quvvatlash.",
+   "Tijorat banki: hisobvaraqlar, kartalar, kreditlar, call-markaz, risklarni boshqarish.",
+   "Viloyat avtotransport korxonasi: chipta sotuvi, avtobuslar parki, haydovchilar, yoqilg‘i, ta’mirlash.",
+   "Supermarketlar tarmog‘i: kassa, ombor, xarid, sodiqlik dasturi, filiallar boshqaruvi.",
+   "Tuman hokimligi: murojaatlar, obodonlashtirish, yer resurslari, ijtimoiy yordam.",
+   "Mobil aloqa operatori: abonentlar, tariflar, billing, tarmoq monitoringi, sotuv ofislari.",
+   "To‘qimachilik fabrikasi: xomashyo xaridi, ishlab chiqarish, sifat nazorati, eksport, kadrlar.",
+   "Mehmonxonalar tarmog‘i: bron, xonalar holati, restoran, mehmonlar bilan ishlash, moliya.",
+   "Xususiy maktab: qabul, o‘quvchilar, baholar, to‘lovlar, ota-onalar bilan aloqa, transport.",
+   "Elektr energiyasi taqsimlash korxonasi: hisoblagichlar, billing, nosozliklar, tarmoq xaritasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 6 ta tizim to‘g‘ri aniqlangan va 4 mezon bo‘yicha asoslangan holda tasniflangan</td><td>2</td></tr>
+    <tr><td>Piramida sxemasi va tizimlararo ma’lumot oqimlari</td><td>1</td></tr>
+    <tr><td>DSS g‘oyasi: qaror, kirish parametrlari, model va natija aniq yozilgan</td><td>1</td></tr>
+    <tr><td>Bo‘shliqlar tahlili va asoslangan takliflar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Mezonlar ko‘p</b>Daraja, soha, avtomatlashtirish, arxitektura, ko‘lam, ma’lumot tabiati — har biri boshqa savolga javob.</div>
+    <div><b>Piramida</b>TPS → MIS → DSS → EIS: yuqoriga chiqqan sari agregatsiya oshadi, foydalanuvchilar kamayadi.</div>
+    <div><b>Funksional turlar</b>ERP, CRM, SCM, HRM, LMS, GIS, ekspert tizim, elektron hukumat.</div>
+    <div><b>Modul darajasi</b>Real tizimda bir nechta turdagi modullar yashaydi — ularni alohida tasniflang.</div>
+    <div><b>Tur → talablar</b>TPS uchun ishonchlilik, DSS uchun moslashuvchanlik, EIS uchun soddalik.</div>
+    <div><b>MIS = TPS + agregatsiya</b>GROUP BY bilan tranzaksiyalardan hisobot tug‘iladi.</div>
+    <div><b>DSS = model + ssenariy</b>Vazn va parametrlarni o‘zgartirib, qaror sezgirligini ko‘ring.</div>
+  </div>
+</section>
