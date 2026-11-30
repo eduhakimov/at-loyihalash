@@ -691,11 +691,11 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 9.2 - Commonly used types (PostgreSQL and SQLite)</div>
   <table><thead><tr><th>Data</th><th>PostgreSQL</th><th>SQLite</th><th>Note</th></tr></thead><tbody>
     <tr><td>The name of the</td><td><code>BIGINT GENERATED ALWAYS AS IDENTITY is the name of</code> or <code>UUID</code></td><td><code>Primary Key</code></td><td>In SQLite , it is the same as rowid and grows automatically</td></tr>
-    <tr><td>Name, first name</td><td><code>The following table is used:</code>, <code>TEXT</code></td><td><code>TEXT</code></td><td>Unicode: characters o, g, ʼ</td></tr>
+    <tr><td>Name, first name</td><td><code>is used:</code>, <code>TEXT</code></td><td><code>TEXT</code></td><td>Unicode: characters o, g, ʼ</td></tr>
     <tr><td>Money</td><td><code>NUMERIC (((12,2)) is the</code></td><td><code>INTEGER</code> (in t)</td><td>not FLOAT</td></tr>
     <tr><td>Date and time</td><td><code>DATE</code>, <code>TIMESTAMPTZ</code></td><td><code>TEXT</code> (ISO 8601) and</td><td>'2026-11-28 09:30'</td></tr>
     <tr><td>Yes / No</td><td><code>BOOLEAN</code></td><td><code>INTEGER</code> 0/1</td><td>Limit with CHECK</td></tr>
-    <tr><td>Telephone and passport</td><td><code>(b) the following:</code></td><td><code>TEXT</code></td><td>Not a number: don ' t lose the + and 0 at the beginning</td></tr>
+    <tr><td>Telephone and passport</td><td><code>VARCHAR(20)</code></td><td><code>TEXT</code></td><td>Not a number: don ' t lose the + and 0 at the beginning</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Naming agreement</span><p>Choose a single style for tables and columns , and follow it everywhere: lowercase and underscore (<code>snake_case</code>), without apostrophe (<code>the consignor</code>, <code>backward</code>), external key <code>&lt;Table of contents&gt;_ id</code>. In the plural (<code>and students</code>) or in units (<code>the student</code>It doesn't matter if it is the same.</p></div>
 
@@ -914,7 +914,7 @@ CREATE TABLE chiptalar (
       #m09-fk .m09-sql{margin-top:10px;font:500 .8rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
       #m09-fk .m09-msg{margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">This is a list of the most commonly used commands .</h4>
+    <h4 style="margin-top:0">:ik-havola: Simulyator: ON DELETE harakatlari</h4>
     <div class="m09-ctl"></div>
     <div class="m09-g"><div><h5>flights (hours)</h5><div class="table-wrap"><table class="m09-p"></table></div></div><div><h5>tickets (children)</h5><div class="table-wrap"><table class="m09-c"></table></div></div></div>
     <div class="m09-sql"></div>
@@ -1029,7 +1029,7 @@ ORDER BY r.yonalish;
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct approach</th></tr></thead><tbody>
     <tr><td>Link external key only to name (unlimited) <code>reys_id</code>)</td><td>Orphan entries, gaps in reports</td><td><code>REFERENCES</code> and SQLite <code>PRAGMA foreign_keys = ON</code></td></tr>
     <tr><td>Do not put UNIQUE on a natural key with a surrogate id</td><td>One student twice</td><td><code>The name of the passport</code></td></tr>
-    <tr><td>Anywhere <code>It is not possible to change the</code></td><td>Deleting once will erase the financial history</td><td>CASCADE in composition only; RESTRICT for money and documents</td></tr>
+    <tr><td>Anywhere <code>change the</code></td><td>Deleting once will erase the financial history</td><td>CASCADE in composition only; RESTRICT for money and documents</td></tr>
     <tr><td>Storing M: N with a comma (<code>drivers = ' 1,2 '</code>)</td><td>1NF is broken, FK cannot be set</td><td>Junction table</td></tr>
     <tr><td>Save phone or passport as INTEGER</td><td>The leading zero and + disappear</td><td>Text type + CHECK or format check</td></tr>
     <tr><td>Do not index the external key columns (PostgreSQL)</td><td>Slow down JOIN and parent write-off</td><td>Index to commonly used FK columns</td></tr>
@@ -1052,7 +1052,7 @@ ORDER BY r.yonalish;
     <div><span class="e">two buses:</span><b>The bus station</b>UNIQUE ((reys_id, backwards) prohibits the same seat from being sold twice at a base level.</div>
   </div>
   <div class="w-match" data-title="Situation and correct solution"><script type="application/json">
-  [["If you delete a command, its rows should also be deleted","It is not possible to change the"],["Cancel a flight with sold tickets","It is not possible to delete"],["If the curator leaves, let the group go without a curator","ON DELETE SET NULL"],["Talaba va fanlar o‘rtasidagi M:N","Intermediate table with composite key"],["One payment for each ticket","FK + UNIQUE (1:1)"],["The prerequisite of science is also science .","Referring FK"]]
+  [["If you delete a command, its rows should also be deleted","change the"],["Cancel a flight with sold tickets","delete"],["If the curator leaves, let the group go without a curator","ON DELETE SET NULL"],["Talaba va fanlar o‘rtasidagi M:N","Intermediate table with composite key"],["One payment for each ticket","FK + UNIQUE (1:1)"],["The prerequisite of science is also science .","Referring FK"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"In a relational table, the order of rows is guaranteed and the first added row always comes out first.","a":false,"e":"Order is only guaranteed with an ORDER BY."},
@@ -1073,7 +1073,7 @@ ORDER BY r.yonalish;
    {"q":"What restriction ensures that the same seat is not sold twice on the same flight?","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"The UNIQUE alternate key with the structure."},
    {"q":"1:N bog‘lanishda tashqi kalit qayerda bo‘ladi?","o":["In the table on N (multiple) sides","«1» tomondagi jadvalda","Oraliq jadvalda","Ikkala jadvalda"],"a":0,"e":"Each ticket indicates its own flight."},
    {"q":"M:N bog‘lanish qanday amalga oshiriladi?","o":["With a two-key space table","With a tax list in one column","Jadvallarni birlashtirib","Only with VIEW"],"a":0,"e":"Oraliq jadval M:N ni ikki 1:N ga ajratadi."},
-   {"q":"What action to take so that when a command is deleted, its rows are also deleted?","o":["It is not possible to change the","It is not possible to delete","ON DELETE SET NULL","It is not possible to change"],"a":0,"e":"Kompozitsiya — CASCADE."},
+   {"q":"What action to take so that when a command is deleted, its rows are also deleted?","o":["change the","delete","ON DELETE SET NULL","change"],"a":0,"e":"Kompozitsiya — CASCADE."},
    {"q":"What does referential integrity require?","o":["Whether the FK value refers to an existing parent record or is NULL","Whether each table has an index","Whether all columns are NOT NULL","Equal number of tables"],"a":0,"e":"There should be no orphan entries."},
    {"q":"How do I enable external key checking in SQLite?","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","None always on"],"a":0,"e":"A PRAGMA is provided for each connection."}]
   </script></div>
@@ -1088,7 +1088,7 @@ ORDER BY r.yonalish;
     <details class="qa"><summary>Distinguish between a superkey, a candidate key and a primary key.</summary><p>The superkey is the set that uniquely identifies a row; the key candidate is the minimal superkey; the primary key is selected from the candidates.</p></details>
     <details class="qa"><summary>Why can't we figure out the key based on data?</summary><p>The singularity in the current data can be random; the key object is based on a field rule, which the data can only reject.</p></details>
     <details class="qa"><summary>What are the advantages and disadvantages of natural and surrogate keys?</summary><p>Natural stands for natural, which checks duplicates but can be altered and distribute personal information; surrogate is stable and compact, but requires a separate UNIQUE.</p></details>
-    <details class="qa"><summary>List and give examples of the basic limitations in SQL.</summary><p>This is a list of the most commonly used commands. &gt; 0), DEFAULT 'band', FOREIGN KEY ... REFERENCES.</p></details>
+    <details class="qa"><summary>List and give examples of the basic limitations in SQL.</summary><p>PRIMARY KEY, NOT NULL, UNIQUE, CHECK(narx &gt; 0), DEFAULT 'band', FOREIGN KEY ... REFERENCES.  and their descriptions.</p></details>
     <details class="qa"><summary>How do 1:1, 1:N, and M:N linkages work in SQL?</summary><p>1:1 FK + UNIQUE; 1:N multi-sided FK; M:N an intermediate table with two FKs and a composite PK.</p></details>
     <details class="qa"><summary>Explain the ON DELETE actions and when to select them.</summary><p>RESTRICT important historical data; CASCADE composition (whole); SET NULL optional linkage; and SET DEFAULT conversion to the default value.</p></details>
     <details class="qa"><summary>What is referential integrity, and how is it maintained?</summary><p>Each FK value refers to an existing parent record or is provided with a NULL; FOREIGN KEY constraint and referential behavior.</p></details>

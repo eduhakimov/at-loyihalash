@@ -642,7 +642,7 @@ code{color:var(--accent)}
   <div class="num">14</div>
 </header>
 <section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以在逻辑模型中选择每个属性的数据类型</li><li>您可以使用PRIMARY KEY，NOT NULL，UNIQUE，CHECK和DEFAULT的限制来编写CREATE TABLE操作符</li><li>你可以把商业规则变成限制 （价格是正面的，情况是记录在案的，你不能被两次雇佣）</li><li>使用 FOREIGN KEY 连接表，以测试链接完整性</li><li>您可以使用 ALTER TABLE 和 DROP TABLE 来修改图表</li><li>您可以为自己的项目创建一个完整的DDL脚本，并通过测试数据进行检查</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建数据库表</li></ol></div></div><div class="pyto"><p>很容易绕过应用程序代码的检查：其他应用，导入脚本或管理员手写请求. <b>基层限制</b> 所以把一个重要的商业规则写在两个地方：在表格上 （方便听到） 和表格上 （保证）.</p></div></section>
-<div class="hook"><b class="q">病人可能出生在2099年吗？</b><p>诊所系统里有这样的记录：出生日期是2099-08-18，入院情况是？，心脏病医生的费用是150000，一个医生同时有两个病人. 所有这些都是因为程序员们说"我们会在表格中检查". 然后从Excel中导出了这个数据，并删除了表单. 如今，数据库本身就能提供这种信息. <b>不接受的</b> 现在我们来看一下它.</p></div>
+<div class="hook"><b class="q">病人可能出生在2099年吗？</b><p>诊所系统里有这样的记录：出生日期是2099-08-18，入院情况是？，心脏病医生的费用是150000，一个医生同时有两个病人. 所有这些都是因为程序员们说"我们会在表格中检查". 然后从Excel中导出了这个数据，并删除了表单. 如今，数据库本身就能提供这种信息. <b>不接受的</b> qilib jadvallar yaratamiz.</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -766,7 +766,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     <li><div class="st-title">清单值 → CHECK ... IN</div><p><code>状态 TEXT NOT NULL DEFAULT '待定' CHECK （状态 IN （'待定'，，'到达'，，'未到达'，，'无效'））</code>. 替代品单独 <code>qabul_holati</code> 参考表和FK：如果列表经常变化，那就很方便了.</p></li>
     <li><div class="st-title">一次一个 → UNIQUE</div><p>规则不仅仅是关于一个列， <b>三列连接</b> 关于： <code>UNIQUE （医生_id，日期，时间）</code> 和第 <code>UNIQUE （日期，时间）</code>这种要求在应用程序代码中写成SELECT，然后INSERT，当两个记录器按一秒钟时，这两条记录都会传递;而基准限制也保证了比赛状态.</p></li>
     <li><div class="st-title">格式检查</div><p>由于日期是 TEXT ，您也可以使用 CHECK 来阻止错误的记录： <code>CHECK （日期 = 日期）</code> 拒绝一个不存在的日期 ，例如：  2026-02-30 （在SQLite中 <code>date()</code> 返回 NULL （日期为不成立）.</p></li>
-    <li><div class="st-title">链接仅为基础</div><p>目前 ，我们只能使用普通的 <code>REFERENCES</code> 删除后会发生什么？<code>在 DELETE CASCADE / RESTRICT</code>）， 1：1 和 M：N 的连接 <b>第十五项</b>这就是我现在所说的.</p></li>
+    <li><div class="st-title">链接仅为基础</div><p>目前 ，我们只能使用普通的 <code>REFERENCES</code> 删除后会发生什么？<code>在 DELETE CASCADE / RESTRICT</code>）， 1：1 和 M：N 的连接 <b>第十五项</b>ning mavzusi.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">医院 . sql  第2部分</span><span class="tk">创建表格</span> 接收 （接收_id    <span class="tb">INTEGER</span> <span class="tk">主键</span>， 患者_id    <span class="tb">INTEGER</span> <span class="tk">没有NULL REFERENCES</span> 患者 （（病人_id），医生_id <span class="tb">INTEGER</span> <span class="tk">没有NULL REFERENCES</span> 医生 （（医生_id）， 日期        <span class="tb">TEXT</span>    <span class="tk">没有NULL检查</span> （日期 = date（日期）），时间        <span class="tb">TEXT</span>    <span class="tk">没有NULL</span>， 情况       <span class="tb">TEXT</span>    <span class="tk">没有 NULL DEFAULT</span> <span class="ts">'kutilmoqda'</span>
                 <span class="tk">CHECK</span> （情况） <span class="tk">IN</span> (<span class="ts">'kutilmoqda'</span>,<span class="ts">'keldi'</span>,<span class="ts">'kelmadi'</span>,<span class="ts">'bekor'</span>）），诊断     <span class="tb">TEXT</span>,

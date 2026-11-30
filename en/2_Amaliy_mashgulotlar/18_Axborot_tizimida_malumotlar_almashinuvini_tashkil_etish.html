@@ -807,8 +807,8 @@ code{color:var(--accent)}
   <h3>Model assignment 2 . The agreement of the clinic API</h3>
   <p>URL in the REST API <b>horse</b> (resource), action <b>HTTP method</b>. <code>/getReceived</code> or <code>/ acceptCreate</code> active URL is not REST compatible.</p>
   <pre class="code"><span class="code-cap">A contract snippet (inspired by OpenAPI, simplified)</span>POST /api/v1/receives Subtitles by Authorization: Bearer &lt;the token&gt;
-               This is the first time I've seen it.           <span class="tc"># protect against retransmission</span>
-  Question: { "patient_id": 42, "doctor_id": 7, "time": "2026-03-14T09:30:00+05:00" } Answers: 201 { "id": 1501, "condition": "confirmed", "time": "2025-03-14T0930:00+05:00"} 400 { "error": "VALIDATSIYA", "field": "time", "message": "It is not possible to write the time in the past" } 409 { "error": ""VAQT_BAND"", "message": "This time has just been occupied" } GET /api/v1/doctors/7/head-times?date=2026-03-14 200 [ "09:00", "10:30", "11:00" ]</pre>
+               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># protect against retransmission</span>
+  Question: { "patient_id": 42, "doctor_id": 7, "time": "2026-03-14T09:30:00+05:00" } Answers: 201 { "id": 1501, "condition": "confirmed", "time": "2025-03-14T0930:00+05:00"} 400 { "error": "VALIDATSIYA", "field": "time", "message": " write the time in the past" } 409 { "error": ""VAQT_BAND"", "message": "This time has just been occupied" } GET /api/v1/doctors/7/head-times?date=2026-03-14 200 [ "09:00", "10:30", "11:00" ]</pre>
   <div class="callout tip"><span class="ct">For the Master</span><p>API <b>version of</b> (<code>and /v1/</code>) part of the contract. Adding a field usually does not violate compatibility, deleting or renaming it will violate and require a new version. Whether error responses are in the same structure (code, field, human language message) that's where the error texts in procedure 16 come from.</p></div>
 
   <h3>Lab: REST engineer</h3>

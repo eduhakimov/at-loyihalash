@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <p class="lead-p">These are eight terms that we use in practice, and before you click on the card, try to give us a definition.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Sequence diagram","d":"UML interaction diagram: shows the messages between participants <b>from top to bottom in time</b> It's the same thing as saying, \"I don't know\"."},
+   {"t":"Sequence diagram","d":"UML interaction diagram: shows the messages between participants <b>from top to bottom in time</b> as saying, \"I don't know\"."},
    {"t":"Lifeline","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
    {"t":"Block of activity (activation, execution specification)","d":"A thin rectangle on the lifeline indicates that an object is either doing something or waiting for a response from its calling method."},
    {"t":"Synchronous message is sent","d":"To‘ldirilgan uchli uzluksiz strelka. Yuboruvchi javob kelguncha <b>kutadi</b>: <code>tolovSorash(summa)</code>."},
@@ -752,7 +752,7 @@ code{color:var(--accent)}
   <h3>Example assignment: 1 , Market of grapes Delivery of seedlings</h3>
   <p><b>Condition:</b> The mainstream of UC Order Delivery: the buyer clicks on Customize in the basket; the system creates an order, stocks goods in a warehouse, withdraws money through a payment gateway (Pay/Click), sends an SMS to the buyer and displays the order number.</p>
   <ol class="steps">
-    <li><div class="st-title">Routing participants by BCE</div><p>Left to right: <b>The Buyer</b> (player) → <code>The basket UI:</code> (boundary) → <code>This is the controller:</code> (control) → <code>This is the service:</code>, <code>The following:</code>, <code>This is the service:</code>The payment gateway is an external system, and its adapter is also a boundary, but only the controller talks to it.</p></li>
+    <li><div class="st-title">Routing participants by BCE</div><p>Left to right: <b>The Buyer</b> (player) → <code>The basket UI:</code> (boundary) → <code>This is the controller:</code> (control) → <code>This is the service:</code>, <code>:ToluvShlyuzi</code>, <code>This is the service:</code>The payment gateway is an external system, and its adapter is also a boundary, but only the controller talks to it.</p></li>
     <li><div class="st-title">First message from the actor</div><p><code>1: the processing of</code> Buyer → WarehouseUI. The actor's message always comes to the interface; the buyer cannot call the warehouse server .</p></li>
     <li><div class="st-title">The controller manages the script</div><p><code>2: order (create)</code> UI → Controller. Then the controllers in order: <code>3: stocking ((goods)</code> → The answer <code>zaxira_ok</code>; <code>4: the amount of debt (Sum)</code> → Gateway, answer <code>tasdiq_id</code>Both are synchronous: you can't go to the next step without a result.</p></li>
     <li><div class="st-title">Asynchronize the unexpected task</div><p><code>5: smsSend (the order is not)</code> → NotificationService Open three-way arrow. Even if the SMS is delayed by a few seconds, the customer should see the number immediately. An asynchronous message will not have a reply arrow drawn.</p></li>
@@ -1044,7 +1044,7 @@ if not xato:
   <div class="boss">
     <h3>Boss level: from sequence diagram to class diagram</h3>
     <p>The most valuable on product of a sequence diagram is the method list for classes. Write a program: messages are entered in the format of task 5. <b>and sync</b> and <b>async</b> becomes the method of the participant receiving (to whom) messages, <b>return</b> The name of the participant in front of it is called a "Method". <code>:</code> remove the check mark. Select one row for each class: <code>Class: method1, method2</code> Classes are in alphabetical order, methods first encountered, no repetition. Participants (e.g., actor) who have not received any method do not appear. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Suggestion:</b> the dictionary (<code>dict is</code>) class name → list of methods; repeat <code>if m not in ...</code> (b) the following: <code>sorted()</code> The result goes directly to the operations section of the class diagram in exercise 12.</p>
+    <p><b>Suggestion:</b> the dictionary (<code>dict is</code>) class name → list of methods; repeat <code>if m not in ...</code> bilan tekshiring; <code>sorted()</code> The result goes directly to the operations section of the class diagram in exercise 12.</p>
     <div class="w-py" id="py-3" data-title="Method producer" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())

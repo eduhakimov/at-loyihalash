@@ -709,7 +709,7 @@ code{color:var(--accent)}
 
   <pre class="code"><span class="code-cap">SQLite: syntax of external key</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- FK checking in SQLite is open by default!</span>
 <span class="tk">Creating the table</span> the ticket (id)       <span class="tb">INTEGER</span> <span class="tk">Primary Key</span>, reys_id  <span class="tb">INTEGER</span> <span class="tk">Not Null</span>
-           <span class="tk">REFERENCES</span> number ((id)) <span class="tk">It is not possible to delete</span>,   <span class="tc">-- at the column level</span>
+           <span class="tk">REFERENCES</span> number ((id)) <span class="tk">delete</span>,   <span class="tc">-- at the column level</span>
   backward  <span class="tb">INTEGER</span> <span class="tk">Not Null</span>,
   <span class="tk">UNIQUE</span> (reys_id, in the background)                         <span class="tc">-- the same seat is not sold twice</span>
 );
@@ -733,7 +733,7 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Separate the link from the sentence</div><p>In flight <b>more than one</b> ticket, ticket <b>one</b> flight to → flight 1: N tickets. Each flight is one way → route 1: N flights.</p></li>
     <li><div class="st-title">Set the FK to multiple side</div><p><code>ticket.reys_id → reys.id</code>, <code>reys.onalish_id → yonalish.id</code>. The ticket will not be without a flight <code>Not Null</code>.</p></li>
-    <li><div class="st-title">Get the deletion policy from the business rule</div><p>Can ' t cancel a flight that has been sold out → <code>It is not possible to delete</code>. Cancel is not delete, <code>condition</code> change the column (soft delete).</p></li>
+    <li><div class="st-title">Get the deletion policy from the business rule</div><p>Can ' t cancel a flight that has been sold out → <code>delete</code>. Cancel is not delete, <code>condition</code> change the column (soft delete).</p></li>
     <li><div class="st-title">Added integrity</div><p>Do not sell the same seat twice: <code>UNIQUE ((reys_id, in the background)</code>This is also part of the rule that says u is the only seat in a row.</p></li>
     <li><div class="st-title">Break the diagram</div><p>Add a ticket to an unavailable flight, cancel the ticketed flight, sell one seat twice In all three cases, UNWTO must give an error.</p></li>
   </ol>
@@ -764,9 +764,9 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     <li><div class="st-title">Get to know M: N</div><p>There are many on both sides, which means that you can't put the FK in either student or pawn. <code>recording</code>.</p></li>
     <li><div class="st-title">Giving a table its own attributes</div><p>The number and the grade are not relevant to either the student or the subject. <b>of the connection</b> And that's why they call it the <code>recording</code> It's on the table.</p></li>
     <li><div class="st-title">Structured PKs</div><p><code>PRIMARY KEY (student_id, fan_id, semester) is the number of students in a class.</code> The rule cannot be written twice is provided by the UN itself.</p></li>
-    <li><div class="st-title">Policy</div><p>If a student is deleted from the database (for example, if an error has been made) it should not be written: <code>It is not possible to change the</code>. If there are entries in the subject , do not delete them: <code>It is not possible to delete</code>.</p></li>
+    <li><div class="st-title">Policy</div><p>If a student is deleted from the database (for example, if an error has been made) it should not be written: <code>change the</code>. If there are entries in the subject , do not delete them: <code>delete</code>.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">intermediate table</span><span class="tk">Creating the table</span> enrollment (student_id) <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the student ((id)) <span class="tk">It is not possible to change the</span>and fan_id    <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the subject ((id))    <span class="tk">It is not possible to delete</span>and semester   <span class="tb">INTEGER</span> <span class="tk">Not Null</span>, date      <span class="tb">TEXT</span>    <span class="tk">Not Null</span>, points      <span class="tb">INTEGER</span> <span class="tk">CHECK</span> (see <span class="tk">BETWEEN</span> <span class="tn">0</span> <span class="tk">AND</span> <span class="tn">100</span>),
+  <pre class="code"><span class="code-cap">intermediate table</span><span class="tk">Creating the table</span> enrollment (student_id) <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the student ((id)) <span class="tk">change the</span>and fan_id    <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the subject ((id))    <span class="tk">delete</span>and semester   <span class="tb">INTEGER</span> <span class="tk">Not Null</span>, date      <span class="tb">TEXT</span>    <span class="tk">Not Null</span>, points      <span class="tb">INTEGER</span> <span class="tk">CHECK</span> (see <span class="tk">BETWEEN</span> <span class="tn">0</span> <span class="tk">AND</span> <span class="tn">100</span>),
   <span class="tk">Primary Key</span> (student_id, student_id, semester) ); and</pre>
 
   <h3>Task 3 Select a Deletion Policy</h3>
