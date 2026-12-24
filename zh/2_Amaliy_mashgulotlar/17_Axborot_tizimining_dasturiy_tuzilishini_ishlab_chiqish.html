@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践练习17 . 信息系统软件结构的开发</title>
-<meta name="description" content="现在我们有了需求，图表，基本路线图和屏幕.问题是：代码将如何被分成哪些部分以及它们之间的联系？今天你会在市场场景的订单系统和临床实例中开发一个软件结构：C4模型，层，组件和接口，相关性规则">
+<title>实践课 17. 开发信息系统的软件结构 — 信息系统设计</title>
+<meta name="description" content="需求、图表、数据库模式和界面都已就绪。现在的问题是：代码要分成哪些部分，它们之间如何连接？今天，以电商平台订单系统和诊所为例，你将设计软件结构：C4模型、分层、组件与接口、依赖规则、耦合（coupling）度量以及架构决策记录（ADR）。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "开发信息系统的软件结构", "lead": "现在我们已经有了需求，图表，基本路线图和屏幕. <b>在第</b> 今天，在Marketplays的订单系统和临床实例中，你将开发一个软件结构：C4模型，层，组件和接口，依赖性规则，合指标以及架构决策记录 （ADR）.", "duration": "2 个学时（80 分钟）", "goals": ["在C4模型的上下文，容器和组件层面描述系统", "您可以将组件分为层 （演示，业务逻辑，数据访问，集成）", "您可以找到相关性规则的违反和模块之间的循环", "afferent/efferent bog‘lanish va beqarorlik (I = Ce/(Ca+Ce)) metrikalarini hisoblay olasiz", "根据情况，您可以选择层级单体架构，模块化单体架构或微服务架构.", "可以为您的项目准备部件图和ADR文档"], "plan": ["开发信息系统的软件结构"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "开发信息系统的软件结构", "lead": "需求、图表、数据库模式和界面都已就绪。现在的问题是：代码要分成哪些<b>部分</b>，它们之间如何连接？今天，以电商平台订单系统和诊所为例，你将设计软件结构：C4模型、分层、组件与接口、依赖规则、耦合（coupling）度量以及架构决策记录（ADR）。", "duration": "2 个学时（80 分钟）", "goals": ["在C4模型的上下文，容器和组件层面描述系统", "您可以将组件分为层 （演示，业务逻辑，数据访问，集成）", "您可以找到相关性规则的违反和模块之间的循环", "能够计算传入/传出耦合及不稳定性（I = Ce/(Ca+Ce)）度量", "根据情况，您可以选择层级单体架构，模块化单体架构或微服务架构.", "可以为您的项目准备部件图和ADR文档"], "plan": ["开发信息系统的软件结构"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统的设计</span></a>
-  <span class="crumb">/ 实践课程 / 第17次实践课程</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
+  <span class="crumb">/ 实践课 / 实践课 17</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,24 +631,24 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实习 · 信息系统设计</span>
+  <span class="kicker">实践课 · 信息系统设计</span>
   <h1>开发信息系统的软件结构</h1>
-  <p class="lead">现在我们已经有了需求，图表，基本路线图和屏幕. <b>在第</b> 今天，在Marketplays的订单系统和临床实例中，你将开发一个软件结构：C4模型，层，组件和接口，依赖性规则，合指标以及架构决策记录 （ADR）.</p>
+  <p class="lead">需求、图表、数据库模式和界面都已就绪。现在的问题是：代码要分成哪些<b>部分</b>，它们之间如何连接？今天，以电商平台订单系统和诊所为例，你将设计软件结构：C4模型、分层、组件与接口、依赖规则、耦合（coupling）度量以及架构决策记录（ADR）。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第十七次实践</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">：小尺寸： <b>UML 和项目</b> · 设计师</span>
-    <span class="chip">首先是边界，然后是代码</span>
+    <span class="chip">:ik-kitob: <b>实践课 17</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-olcham: <b>UML 与设计</b> · 构造器</span>
+    <span class="chip">⚡ 先划边界，再写代码</span>
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>在C4模型的上下文，容器和组件层面描述系统</li><li>您可以将组件分为层 （演示，业务逻辑，数据访问，集成）</li><li>您可以找到相关性规则的违反和模块之间的循环</li><li>afferent/efferent bog‘lanish va beqarorlik (I = Ce/(Ca+Ce)) metrikalarini hisoblay olasiz</li><li>根据情况，您可以选择层级单体架构，模块化单体架构或微服务架构.</li><li>可以为您的项目准备部件图和ADR文档</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>开发信息系统的软件结构</li></ol></div></div><div class="pyto"><p>作为一名建筑师 ，请记住：好的设计的标志是 <b>变更将保持在一个位置</b>如果加上Click而不是Payment，只有支付插件才会改变;订单逻辑，显示器和数据库都不会注意到. 通过这样一个问题来检查每个组件：如果它发生了变化，还会测试什么？</p></div></section>
-<div class="hook"><b class="q">为什么"添加点击"任务持续了三周？</b><p>在小商店的代码中，Payme被分为40个文件：购物篮页面，订单帐户甚至是短信功能. <code>时间_</code> 我们不得不重新编写所有内容以添加新的付款系统，并且把旧的付款程序删除. 问题不在于开发人员，而在于我们需要更好的解决方案. <b>软件结构</b> 我们现在的系统是这样设计出来，让每一个变化都留在自己的房间里.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>在C4模型的上下文，容器和组件层面描述系统</li><li>您可以将组件分为层 （演示，业务逻辑，数据访问，集成）</li><li>您可以找到相关性规则的违反和模块之间的循环</li><li>能够计算传入/传出耦合及不稳定性（I = Ce/(Ca+Ce)）度量</li><li>根据情况，您可以选择层级单体架构，模块化单体架构或微服务架构.</li><li>可以为您的项目准备部件图和ADR文档</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>开发信息系统的软件结构</li></ol></div></div><div class="pyto"><p>作为一名建筑师 ，请记住：好的设计的标志是 <b>变更将保持在一个位置</b>如果加上Click而不是Payment，只有支付插件才会改变;订单逻辑，显示器和数据库都不会注意到. 通过这样一个问题来检查每个组件：如果它发生了变化，还会测试什么？</p></div></section>
+<div class="hook"><b class="q">为什么"添加点击"任务持续了三周？</b><p>在小商店的代码中，Payme被分为40个文件：购物篮页面，订单帐户甚至是短信功能. <code>payme_</code> 我们不得不重新编写所有内容以添加新的付款系统，并且把旧的付款程序删除. 问题不在于开发人员，而在于我们需要更好的解决方案. <b>软件结构</b> 我们现在的系统是这样设计出来，让每一个变化都留在自己的房间里.</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">软件结构文档中使用的8个术语.</p>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"Komponent (component)","d":"具有明确的功能，通过界面提供服务并可更换的程序部分： <b>订单服务</b>, <b>连续适配器</b>."},
    {"t":"Interfeys (shartnoma)","d":"Komponent tashqariga beradigan operatsiyalar to‘plami: <code>tolov_yarat(summa, buyurtma_id)</code>. Ichki tuzilish yashiriladi (inkapsulyatsiya)."},
@@ -708,7 +708,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">在哪里？</span><p>MVC （模型视图控制器） <b>在呈现层内</b> 图案：它将用户界面和数据模型分开.层架构是整个系统.在许多Web框架 （Django，Laravel，Spring MVC） 中，控制器位于演示层，而模型则与业务层和数据层相连接.</p></div>
 
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"微服务总是比单一的架构更好.","a":false,"e":"微服务增加了操作的复杂性.对于一个小团队和普通行业来说，一个精心设计的单元体通常是最好的选择."},
    {"s":"在层次架构中，数据访问层不应该调用呈现层的类.","a":true,"e":"这违反了相关性规则：下层不知道上层在做什么."},
    {"s":"Beqarorlik I = 1 bo‘lgan modul — yomon modul.","a":false,"e":"I = 1 — modul boshqalarga tayanadi, unga hech kim tayanmaydi (masalan, UI). Bu tabiiy. Muammo — ko‘pchilik tayanadigan modulning beqaror bo‘lishi."},
@@ -725,18 +725,21 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">从序列图中的生命线开始</div><p>购买者 → 订单控制者 → 订单服务 → 存储服务， 交换服务 → 订单存储. 每个生命线都是组件候选.</p></li>
     <li><div class="st-title">用一个句子写出你的责任</div><p>订单服务应用了的订单规则 （最小额度，余额，折扣），并创建了一个订单.如果有多个和，那么就需要分成组件 （低凝聚力）.</p></li>
-    <li><div class="st-title">将外部系统隐藏在适配器后面</div><p>Payme，Click和SMS都在自己的插件里. <code>连续端口</code> 知道接口： <code>创建 （（金额，订单_id） → tolov_id</code>.</p></li>
+    <li><div class="st-title">将外部系统隐藏在适配器后面</div><p>Payme，Click和SMS都在自己的插件里. <code>TolovPorti</code> 知道接口： <code>yarat(summa, buyurtma_id) → tolov_id</code>.</p></li>
     <li><div class="st-title">移动到一个层</div><p>控制器： 呈现;服务和域名对象： 商业逻辑;存储库： 访问数据;适配器： 集成 （基础设施）.</p></li>
     <li><div class="st-title">将其转换为文件结构</div><p>架构应该出现在代码中：文件和包名重复组件.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">模块化单体：纸结构 （样本）</span>市场/ 订单                 <span class="tc"># 模块 = 商业机会</span>
-    api/ 控制器. py       <span class="tc"># 提交： HTTP 请求 → DTO</span>
-    服务/ 订单_服务.py <span class="tc"># 商业逻辑，规则</span>
-    域名/ 订单.py         <span class="tc"># 实质和价值对象</span>
-    存储/ 订单_存储.py  <span class="tc"># 访问数据 （SQL）</span>
-  在线端口                      <span class="tc"># 运行端口界面</span>
-    适配器/ payme.py 点击  <span class="tc"># 集成： 每个提供商独立</span>
-  目录/ ... 存储_帐户/ ... 通知/ ... 通用/ 配置，日志，错误     <span class="tc"># 一个大家都支持的稳定部分</span></pre>
+  <pre class="code"><span class="code-cap">模块化单体：文件夹结构（示例）</span>marketpleys/
+  buyurtma/                 <span class="tc"># modul = biznes imkoniyat</span>
+    api/        kontroller.py       <span class="tc"># taqdimot: HTTP so‘rov → DTO</span>
+    xizmat/     buyurtma_xizmati.py <span class="tc"># biznes-mantiq, qoidalar</span>
+    domen/      buyurtma.py         <span class="tc"># mohiyat va qiymat ob’ektlari</span>
+    ombor/      buyurtma_ombori.py  <span class="tc"># ma’lumotlarga kirish (SQL)</span>
+  tolov/
+    portlar.py                      <span class="tc"># TolovPorti interfeysi</span>
+    adapterlar/ payme.py  click.py  <span class="tc"># integratsiya: har bir provayder alohida</span>
+  katalog/ …   ombor_hisobi/ …   bildirishnoma/ …
+  umumiy/      konfiguratsiya, log, xatolar     <span class="tc"># hamma tayanadigan barqaror qism</span></pre>
 
   <h3>样本任务 2 ，接口组件合同</h3>
   <p>组件不相互连接，只通过界面进行交互. 这里是Python中的协议：商业逻辑不知道使用的是哪个提供者.</p>
@@ -785,7 +788,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       #a17-lay .a17-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
       #a17-lay .a17-fb:empty{display:none}
     </style>
-    <h4 style="margin-top:0">：二维度： 层构造器</h4>
+    <h4 style="margin-top:0">:ik-olcham: 分层构造器</h4>
     <div class="a17-tabs"></div>
     <div class="a17-pool"></div>
     <div class="a17-layers"></div>
@@ -857,7 +860,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       #a17-adv .a17-bar.top .a17-b i{background:#FDE68A}
       #a17-adv .a17-why{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">： 建筑顾问</h4>
+    <h4 style="margin-top:0">:ik-tarozi: 架构顾问</h4>
     <div class="a17-sl"></div>
     <div class="a17-res"></div>
     <div class="a17-why"></div>
@@ -891,18 +894,24 @@ print(xizmat.rasmiylashtir(102, 5000))
   </script>
 
   <h3>样本任务3 . 将决定写入ADR</h3>
-  <pre class="code"><span class="code-cap">ADR-003： 订单系统架构</span><b>状态：</b>     已通过 （2026-03-10）
-<b>背景：</b>  5名开发人员，1个团队; 第一个版本在4个月内; 活动日下载量增加了10倍 （主要是目录和付费）; DevOps 的经验平均.
-<b>决策：</b>     模块化单元：订单，目录，付款，存储账户，通知模块;模块只通过开放的接口进行交互;与SMS和物流通信是通过消息队列 （非同步）.
-<b>其他选择：</b>
-  1） 微服务被拒绝：对1个团队来说，操作负载很大，时间短. 2） 单层单体被拒绝：5个业务模块的边界消失了.
-<b>后果：</b>
-  + 一个安装，一个数据库交易，易于调试; + 可以将目录分为单独的服务 （边界已准备好）; − 整个应用程序一起扩展; − 必须使用linter监控模块边界.</pre>
+  <pre class="code"><span class="code-cap">ADR-003：订单系统架构</span><b>Holat:</b>     Qabul qilingan (2026-03-10)
+<b>Kontekst:</b>  5 dasturchi, 1 jamoa; birinchi versiya 4 oyda; aksiya kunlari
+           yuklama 10 baravar oshadi (asosan katalog va to‘lov); DevOps tajribasi o‘rtacha.
+<b>Qaror:</b>     Modulli monolit: buyurtma, katalog, to‘lov, ombor_hisobi, bildirishnoma
+           modullari; modullar faqat ochiq interfeyslar orqali gaplashadi;
+           SMS va logistika bilan aloqa — xabar navbati orqali (asinxron).
+<b>Muqobillar:</b>
+  1) Mikroservislar — rad etildi: 1 jamoa uchun operatsion yuk katta, muddat qisqa.
+  2) Oddiy qatlamli monolit — rad etildi: 5 ta biznes-modul chegarasi yo‘qoladi.
+<b>Oqibatlar:</b>
+  + bitta joylashtirish, bitta baza tranzaksiyasi, oson debug;
+  + katalogni keyinchalik alohida xizmatga ajratish yo‘li ochiq (chegara tayyor);
+  − butun ilova birga masshtablanadi; − modul chegarasini linter bilan nazorat qilish shart.</pre>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="预测架构的后果"><script type="application/json">
   [{"t":"Sikl","task":"<p>订单模块调用仓库_账户 （以减少剩余），而仓库_帐户则调用订单 （以在剩余结束时停止订单）.</p>","predict":{"q":"什么是主要的结果？","o":["两个模块实际上变成了一个模块：不能单独修改，测试或分离","没有任何问题","让系统运行更快","只有编译速度会变慢"],"a":0},"result":"循环关系是两个模块接在一起.","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"解决方案：仓库_账户将宣布一个剩余事件，订单会对此进行订阅 （关联是单向的）."},
-   {"t":"SQL kontrollerda","task":"<p>直接在控制器内 <code>选择 ... 从命令</code> 现在，我们需要在另一个移动应用程序API中找到相同的信息.</p>","predict":{"q":"Nima bo‘ladi?","o":["将 SQL 和业务规则迁移到第二个控制器上 重复和不一致","没有 控制器重用","自动缓存数据库","移动应用程序无法工作"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"呈现层也可以作为数据存取和业务逻辑 （凝聚力低，没有层边界）.","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
+   {"t":"SQL kontrollerda","task":"<p>直接在控制器内 <code>SELECT … FROM buyurtma</code> 现在，我们需要在另一个移动应用程序API中找到相同的信息.</p>","predict":{"q":"Nima bo‘ladi?","o":["将 SQL 和业务规则迁移到第二个控制器上 重复和不一致","没有 控制器重用","自动缓存数据库","移动应用程序无法工作"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"呈现层也可以作为数据存取和业务逻辑 （凝聚力低，没有层边界）.","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
    {"t":"微服务和交易","task":"<p>订单和付款是两个独立的微服务，每个都有自己的数据库. 付款成功了，但是订单服务失败了.</p>","predict":{"q":"数据的状态如何？","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","两个都会自动取消","返回所有基础交易","可能不是问题"],"a":0},"result":"分布不匹配：一个交易不能覆盖两个数据库.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"这些微服务的隐性成本，当然也会被写入ADR中. 我们将在第18个操作中继续进行消息排序."},
    {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["稳定模块连接到不稳定的外部库  12个模块可能会受到修改的威胁","Hech narsa","只有通用模块会减速","Payme tezlashadi"],"a":0},"result":"Ce从0增加到1，最大的依赖模块变成了外部供应商.","why":"稳定关系原理：一个模块只能依赖比它更稳定的模块.","more":"只有在接口/适配器内才能使用."}]
   </script></div>
@@ -915,9 +924,9 @@ print(xizmat.rasmiylashtir(102, 5000))
     <li>方法从上下文：团队，期限，加载，DevOps. 这个决定被写进了ADR中.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">：二级：</span><b>在 Marketpleys</b>添加新的提供商，因为已分开的支付适配器一个新文件和配置.</div>
-    <div><span class="e">两个心：</span><b>临床服务</b>与my.gov.uz或其他公共服务的集成在适配器后面：当服务API发生变化时，队列逻辑会被打破.</div>
-    <div><span class="e">学生：</span><b>大学 的</b>评估规则在"规则"组件中：如果规则改变，控制器和基本图形不会发生变化.</div>
+    <div><span class="e">:ik-savat:</span><b>电商平台</b>由于支付适配器是独立的，接入新服务商只需一个新文件和一项配置。</div>
+    <div><span class="e">:ik-yurak:</span><b>诊所</b>与 my.gov.uz 或其他政务服务的集成放在适配器之后：服务的 API 变了，排队逻辑不受影响。</div>
+    <div><span class="e">:ik-talaba:</span><b>大学</b>成绩评定规定放在“规则”组件中：规定改变时，控制器和数据库模式无需改动。</div>
   </div>
 </section>
 
@@ -1105,11 +1114,11 @@ else:
     <h3>管理层： 架构链接</h3>
     <p>将 35 任务整合到一个工具中.输入： k 和 k 行 模块层，然后 m 和 m 行 A B.输出顺序： <span class="xp">+ 70 个XP</span></p>
     <ol>
-      <li>根据本条款规定 ，每一个上升的依赖： <code>损坏：A -&gt; B 时间</code>;</li>
-      <li><code>违规情况： N</code>;</li>
-      <li><code>循环： 有</code> 或根据 <code>循环： 没有</code> （根据所有模块）;</li>
-      <li><code>最不稳定的：X （I=0.00）</code> I 最大的模块 （如果相同 ，则是第一个按字母顺序）;</li>
-      <li><code>最稳定的：Y （I=0.00）</code> I 是最小的模块 （等于是字母表中的第一个）.对于无关模块 ，I = 0</li>
+      <li>根据本条款规定 ，每一个上升的依赖： <code>BUZILISH: A -&gt; B</code>;</li>
+      <li><code>Buzilishlar: N</code>;</li>
+      <li><code>Sikl: bor</code> 或根据 <code>Sikl: yo‘q</code> （根据所有模块）;</li>
+      <li><code>Eng beqaror: X (I=0.00)</code> I 最大的模块 （如果相同 ，则是第一个按字母顺序）;</li>
+      <li><code>Eng barqaror: Y (I=0.00)</code> I 是最小的模块 （等于是字母表中的第一个）.对于无关模块 ，I = 0</li>
     </ol>
     <div class="w-py" id="py-6" data-title="架构中的线条" data-rows="18" data-stdin="5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov">
     <script type="text/plain" class="kod">
@@ -1179,7 +1188,7 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"在一个分层架构中，关联应该是什么方向？","o":["从上层到下层","Quyidan yuqoriga","Istalgan yo‘nalishda","仅在一个层内"],"a":0,"e":"下面的人不知道上面的情况."},
    {"q":"Modul uchun Ca = 3, Ce = 1. Beqarorlik I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
    {"q":"我应该在哪里发布 Payme 的代码？","o":["集成层的适配器，而商业逻辑使用端口接口","Kontrollerga","启动数据库","复制到每个服务"],"a":0,"e":"端口 + 适配器：当你更换提供商时，只会改变适配器."},
@@ -1249,8 +1258,8 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>← 上一个课</small><b>练习16：设计用户界面</b></a><a class="next" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>下一个课 →</small><b>实习18 . 在信息系统中组织数据交换</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 根据"信息系统设计"科学计划 （ATL1106） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>← 上一课</small><b>实践课 16. 设计用户界面</b></a><a class="next" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>下一课 →</small><b>实践课 18. 组织信息系统中的数据交换</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息系统设计》课程大纲（ATL1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实习14 . 数据库表的创建 信息系统设计</title>
-<meta name="description" content="在上一次实践中，我们绘制了临床排队系统的数据模型. 今天，我们将其转换为真正的表格：给每个属性选择类型，在数据库本身设置业务规则，并使用PrimaryKey，NOT NULL，UNIQUE，CHECK，DEFAULT和FOREIGN KEY限制. 结果是">
+<title>实践课 14. 创建数据库表 — 信息系统设计</title>
+<meta name="description" content="上一次实践课我们画出了诊所排队系统的数据模型。今天把它变成真正的数据表：为每个属性选择类型，并用 PRIMARY KEY、NOT NULL、UNIQUE、CHECK、DEFAULT 和 FOREIGN KEY 约束把业务规则“装进”数据库本身。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "创建数据库表", "lead": "在上一次实践中，我们绘制了一个临床排队系统的数据模型. <b>实际表格</b> 我们将每种属性的类型进行转换，并将业务规则设置为数据库本身的 PRIMARY KEY， NOT NULL， UNIQUE， CHECK， DEFAULT 和 FOREIGN KEY. <b>DDL 脚本</b>在浏览器中运行它，然后检查它.", "duration": "2 个学时（80 分钟）", "goals": ["您可以在逻辑模型中选择每个属性的数据类型", "您可以使用PRIMARY KEY，NOT NULL，UNIQUE，CHECK和DEFAULT的限制来编写CREATE TABLE操作符", "你可以把商业规则变成限制 （价格是正面的，情况是记录在案的，你不能被两次雇佣）", "使用 FOREIGN KEY 连接表，以测试链接完整性", "您可以使用 ALTER TABLE 和 DROP TABLE 来修改图表", "您可以为自己的项目创建一个完整的DDL脚本，并通过测试数据进行检查"], "plan": ["创建数据库表"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "创建数据库表", "lead": "上一次实践课我们画出了诊所排队系统的数据模型。今天把它变成<b>真正的数据表</b>：为每个属性选择类型，并用 PRIMARY KEY、NOT NULL、UNIQUE、CHECK、DEFAULT 和 FOREIGN KEY 约束把业务规则“装进”数据库本身。成果是你项目的<b>DDL 脚本</b>，你可以直接在浏览器中运行并检验它。", "duration": "2 个学时（80 分钟）", "goals": ["您可以在逻辑模型中选择每个属性的数据类型", "您可以使用PRIMARY KEY，NOT NULL，UNIQUE，CHECK和DEFAULT的限制来编写CREATE TABLE操作符", "你可以把商业规则变成限制 （价格是正面的，情况是记录在案的，你不能被两次雇佣）", "使用 FOREIGN KEY 连接表，以测试链接完整性", "您可以使用 ALTER TABLE 和 DROP TABLE 来修改图表", "您可以为自己的项目创建一个完整的DDL脚本，并通过测试数据进行检查"], "plan": ["创建数据库表"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统的设计</span></a>
-  <span class="crumb">/ 实践课程 / 第十四次实践课程</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
+  <span class="crumb">/ 实践课 / 实践课 14</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,14 +631,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实习 · 信息系统设计</span>
+  <span class="kicker">实践课 · 信息系统设计</span>
   <h1>创建数据库表</h1>
-  <p class="lead">在上一次实践中，我们绘制了一个临床排队系统的数据模型. <b>实际表格</b> 我们将每种属性的类型进行转换，并将业务规则设置为数据库本身的 PRIMARY KEY， NOT NULL， UNIQUE， CHECK， DEFAULT 和 FOREIGN KEY. <b>DDL 脚本</b>在浏览器中运行它，然后检查它.</p>
+  <p class="lead">上一次实践课我们画出了诊所排队系统的数据模型。今天把它变成<b>真正的数据表</b>：为每个属性选择类型，并用 PRIMARY KEY、NOT NULL、UNIQUE、CHECK、DEFAULT 和 FOREIGN KEY 约束把业务规则“装进”数据库本身。成果是你项目的<b>DDL 脚本</b>，你可以直接在浏览器中运行并检验它。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第十四次实践</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">：小尺寸： <b>UML 和项目</b> · 设计师</span>
-    <span class="chip">规则  在数据库内</span>
+    <span class="chip">:ik-kitob: <b>实践课 14</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-olcham: <b>UML 与设计</b> · 构造器</span>
+    <span class="chip">⚡ 规则写进数据库本身</span>
   </div>
   <div class="num">14</div>
 </header>
@@ -648,15 +648,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">这里是数据定义语言 （DDL） 的八个基本概念. 请记住每个 SQL 语法.</p>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"DDL（Data Definition Language，数据定义语言）","d":"查找模式的 SQL 指令： <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>不是数据，而是信息. <b>组织结构</b> 这会改变我们的生活."},
    {"t":"数据类型（data type）","d":"Ustun qiymatlari turi: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite «tur yaqinligi» (type affinity) bilan ishlaydi; PostgreSQL/MySQL qat’iyroq."},
-   {"t":"PRIMARY KEY","d":"主键限制：值是唯一的，不是空. 在 SQLite 中 <code>整数初级密钥</code> 接收到一个自动编号."},
-   {"t":"NOT NULL","d":"不能让列空： <code>这里 TEXT NOT NULL</code>. 这是一个强制性的字段."},
+   {"t":"PRIMARY KEY","d":"主键限制：值是唯一的，不是空. 在 SQLite 中 <code>INTEGER PRIMARY KEY</code> 接收到一个自动编号."},
+   {"t":"NOT NULL","d":"不能让列空： <code>fio TEXT NOT NULL</code>. 这是一个强制性的字段."},
    {"t":"UNIQUE","d":"Ustun (yoki ustunlar to‘plami) qiymati takrorlanmaydi: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
-   {"t":"CHECK","d":"每个行的逻辑条件： <code>CHECK （价格） &gt; 0)</code>, <code>CHECK （状态IN （'已经'，'没有'）</code>."},
-   {"t":"DEFAULT","d":"没有值的标准值： <code>状态 TEXT DEFAULT ' 在等待中 '</code>."},
+   {"t":"CHECK","d":"每个行的逻辑条件： <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
+   {"t":"DEFAULT","d":"没有值的标准值： <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
    {"t":"外键 （引用）","d":"Ustun boshqa jadvalning kalitiga havola qiladi: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. SQLite’da <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi."}
   ]
   </script></div>
@@ -664,7 +664,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>创建一个表格</strong> 物理设计阶段：逻辑模型中的每个实体 <code>创建表格</code> 运算符，每个属性有类型和限制的，每一个链接 <code>外接键</code> 约束 （constraints） 是一个基本的商业规则： <b>数据完整性</b> （integrity） 提供了实质整合性 （PK），链接整合性 （FK） 和领域整合性 （类型，CHECK，NOT NULL）.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>创建一个表格</strong> 物理设计阶段：逻辑模型中的每个实体 <code>CREATE TABLE</code> 运算符，每个属性有类型和限制的，每一个链接 <code>FOREIGN KEY</code> 约束 （constraints） 是一个基本的商业规则： <b>数据完整性</b> （integrity） 提供了实质整合性 （PK），链接整合性 （FK） 和领域整合性 （类型，CHECK，NOT NULL）.</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 720 270" role="img" aria-label="从逻辑模型到CREATE TABLE">
@@ -692,9 +692,9 @@ code{color:var(--accent)}
         <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">没有NULL</tspan>,</text>
         <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">没有NULL UNIQUE</tspan></text>
         <text x="292" y="142">           <tspan fill="#FDE68A">CHECK</tspan> (length(jshshir) = 14),</text>
-        <text x="292" y="164"><tspan fill="#EAF4FF">  telefon</tspan>  这里是</text>
+        <text x="292" y="164"><tspan fill="#EAF4FF">  电话</tspan>  这里是</text>
         <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> （出生_日期） &gt;= '1900-01-01'),</text>
-        <text x="292" y="208"><tspan fill="#EAF4FF">  holat</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> "活动"）;</text>
+        <text x="292" y="208"><tspan fill="#EAF4FF">  状态</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> "活动"）;</text>
         <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">每个规则的基本保证限制</text>
       </g>
     </svg>
@@ -703,18 +703,18 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表14.1 . 限制和它们所保护的商业规则</div>
   <table><thead><tr><th>限制</th><th>语法 （SQLite）</th><th>在诊所的规则</th><th>失败时发生错误</th></tr></thead><tbody>
-    <tr><td><b>PRIMARY KEY</b></td><td><code>患者_ id 在INTEGER PRIMARY</code></td><td>每个病人的唯一号码</td><td>UNIQUE 约束失败</td></tr>
+    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>每个病人的唯一号码</td><td>UNIQUE 约束失败</td></tr>
     <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>无名患者不会被注册</td><td>没有NULL限制</td></tr>
-    <tr><td><b>UNIQUE</b></td><td><code>jsh 字符串 TEXT UNIQUE</code>, <code>UNIQUE （医生_id，日期，时间）</code></td><td>一个人 一张卡;一次接收</td><td>UNIQUE 约束失败</td></tr>
-    <tr><td><b>CHECK</b></td><td><code>CHECK （价格） &gt; 0)</code></td><td>价格是正面的，状态在列表中</td><td>检查约束失败</td></tr>
-    <tr><td><b>DEFAULT</b></td><td><code>状态 TEXT DEFAULT ' 在等待中 '</code></td><td>预计新入学</td><td>（填写的值不是错误）</td></tr>
-    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES 患者 （病人的身份）</code></td><td>不存在的病人没有接收</td><td>FOREIGN KEY 约束失败了</td></tr>
+    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>一个人 一张卡;一次接收</td><td>UNIQUE 约束失败</td></tr>
+    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>价格是正面的，状态在列表中</td><td>检查约束失败</td></tr>
+    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>预计新入学</td><td>（填写的值不是错误）</td></tr>
+    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>不存在的病人没有接收</td><td>FOREIGN KEY 约束失败了</td></tr>
   </tbody></table></div>
 
-  <div class="callout note"><span class="ct">SQLite 的属性</span><p>浏览器练习在SQLite中运行.请记住三个事情： （1） 类型是基于邻度 <code>TEXT</code> 也可以写一个数字，所以在重要的位置 <code>CHECK</code> （2） 日期不是单独的类型 <code>'YYYY-MM-DD'</code> 在TEXT形式，它是正确排序的; （3） FK检查 <code>PRAGMA foreign_keys = ON; 没有</code> 在PostgreSQL中， <code>DATE</code>, <code>编号： （（12，2）</code>, <code>SERIAL</code>/<code>IDENTITY</code> 现在，我们可以使用它.</p></div>
+  <div class="callout note"><span class="ct">SQLite 的属性</span><p>浏览器练习在SQLite中运行.请记住三个事情： （1） 类型是基于邻度 <code>TEXT</code> 也可以写一个数字，所以在重要的位置 <code>CHECK</code> （2） 日期不是单独的类型 <code>'YYYY-MM-DD'</code> 在TEXT形式，它是正确排序的; （3） FK检查 <code>PRAGMA foreign_keys = ON;</code> 在PostgreSQL中， <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code> 现在，我们可以使用它.</p></div>
 
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
-  [{"s":"<code>创建表格</code> DML （数据管理） 指令","a":false,"e":"这就是DDL： 定义结构. DML是INSERT，UPDATE，DELETE，SELECT."},
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
+  [{"s":"<code>CREATE TABLE</code> DML （数据管理） 指令","a":false,"e":"这就是DDL： 定义结构. DML是INSERT，UPDATE，DELETE，SELECT."},
    {"s":"UNIQUE 限制也可以放在多个列集上.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — har bir ustun alohida takrorlanadi, lekin uchtasining birikmasi yagona."},
    {"s":"用户不能在已有DEFAULT值的列中输入其他值.","a":false,"e":"DEFAULT faqat qiymat <b>berilmaganda</b> ishlaydi; aniq qiymat berilsa, o‘sha yoziladi (CHECK ga mos bo‘lsa)."},
    {"s":"您只需要在网上查看商业规则.","a":false,"e":"导入会绕过其他应用程序或手动查询表单. 重要的规则也必须存在于数据库中."}]
@@ -728,14 +728,22 @@ code{color:var(--accent)}
   <h3>样本任务 1.专业和医生表</h3>
   <p><b>条件：</b> 根据字典：专业名称是强制性的，不可重复的;价格是强制性的和正面的;医生的姓名是强制性的，电话是唯一的 （两个医生都不会有相同的号码），每个医生属于现有的专业.</p>
   <ol class="steps">
-    <li><div class="st-title">顺序：首先是ota表</div><p>医生指的是专业， <code>专业情况</code> 首先创建. 在DLL脚本中 ，表格是按FC依赖的顺序编写 （而在删除时则是反过来）.</p></li>
+    <li><div class="st-title">顺序：首先是ota表</div><p>医生指的是专业， <code>mutaxassislik</code> 首先创建. 在DLL脚本中 ，表格是按FC依赖的顺序编写 （而在删除时则是反过来）.</p></li>
     <li><div class="st-title">选择类型</div><p>标识符： <code>INTEGER</code>; 姓名，身份证，电话 <code>TEXT</code> （不是电话号码： +998...，并且必须保留前面的零，不用算法）;价格是整个索姆. <code>INTEGER</code> （没有使用REAL的货币圆形错误）.</p></li>
-    <li><div class="st-title">将词典中的单词转换为限制</div><p>必须 → <code>没有NULL</code>; 不会重复 → <code>UNIQUE</code>; 对应的时间 → <code>CHECK （价格） &gt; 0)</code>; 属于现有专业的 → <code>REFERENCES 专业 （（学历_id）</code>.</p></li>
+    <li><div class="st-title">将词典中的单词转换为限制</div><p>必须 → <code>NOT NULL</code>; 不会重复 → <code>UNIQUE</code>; 对应的时间 → <code>CHECK (narx &gt; 0)</code>; 属于现有专业的 → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
     <li><div class="st-title">想象一个测试</div><p>对于每个限制，输入一个INSERT来打破它：价格为0，无名医生，重复电话，不存在的专家_id = 99.如果数据库接受其中任何一种，则没有限制或是不正确.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">医院 . sql  第1部分</span><span class="tk">创建表格</span> 专业 （专科）  <span class="tb">INTEGER</span> <span class="tk">主键</span>， 名称      <span class="tb">TEXT</span>    <span class="tk">没有NULL UNIQUE</span>， 价格      <span class="tb">INTEGER</span> <span class="tk">没有NULL检查</span> （价格为 &gt; <span class="tn">0</span>)
+  <pre class="code"><span class="code-cap">klinika.sql — 第 1 部分</span><span class="tk">CREATE TABLE</span> mutaxassislik (
+    mutax_id  <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    nomi      <span class="tb">TEXT</span>    <span class="tk">NOT NULL UNIQUE</span>,
+    narx      <span class="tb">INTEGER</span> <span class="tk">NOT NULL CHECK</span> (narx &gt; <span class="tn">0</span>)
 );
-<span class="tk">创建表格</span> 医生 （医生_id） <span class="tb">INTEGER</span> <span class="tk">主键</span>， 没有         <span class="tb">TEXT</span>    <span class="tk">没有NULL</span>，电话     <span class="tb">TEXT</span>    <span class="tk">UNIQUE</span>， 专家_id    <span class="tb">INTEGER</span> <span class="tk">没有NULL REFERENCES</span> 专业 （（学历_id））;</pre>
+<span class="tk">CREATE TABLE</span> shifokor (
+    shifokor_id <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    fio         <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+    telefon     <span class="tb">TEXT</span>    <span class="tk">UNIQUE</span>,
+    mutax_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> mutaxassislik(mutax_id)
+);</pre>
 
   <p>脚本会创建数据表，添加正确的记录，最后 <b>故意错误</b> 执行INSERT.读取错误信息，然后修改最后一行的值并检查其他限制： <code>-5</code>， 名称 <code>NULL</code>，使用者_ id <code>99</code> 让我们来看.</p>
   <div class="w-sql" data-bug data-title="测试限制" data-rows="14" data-desc="PRAGMA foreign_keys = ON  在 SQLite 中启用外来密钥检查. 每个字符 INSERT 后，脚本会停止：请看按键&quot;表格&quot;输入了多少行.">
@@ -764,18 +772,26 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   <h3>样本任务2 . 接待表：禁止双重占用</h3>
   <p><b>条件：</b> 接待将患者和医生联系起来;日期和时间是强制性的;情况只能是"正在接受"， "已经到来了"， "没有到来"，或"已退休""，新接收会自动地开始"; <b>一个医生不可以同时开两位病人</b>任何病人都不能同时在两个地方.</p>
   <ol class="steps">
-    <li><div class="st-title">清单值 → CHECK ... IN</div><p><code>状态 TEXT NOT NULL DEFAULT '待定' CHECK （状态 IN （'待定'，，'到达'，，'未到达'，，'无效'））</code>. 替代品单独 <code>qabul_holati</code> 参考表和FK：如果列表经常变化，那就很方便了.</p></li>
-    <li><div class="st-title">一次一个 → UNIQUE</div><p>规则不仅仅是关于一个列， <b>三列连接</b> 关于： <code>UNIQUE （医生_id，日期，时间）</code> 和第 <code>UNIQUE （日期，时间）</code>这种要求在应用程序代码中写成SELECT，然后INSERT，当两个记录器按一秒钟时，这两条记录都会传递;而基准限制也保证了比赛状态.</p></li>
-    <li><div class="st-title">格式检查</div><p>由于日期是 TEXT ，您也可以使用 CHECK 来阻止错误的记录： <code>CHECK （日期 = 日期）</code> 拒绝一个不存在的日期 ，例如：  2026-02-30 （在SQLite中 <code>date()</code> 返回 NULL （日期为不成立）.</p></li>
-    <li><div class="st-title">链接仅为基础</div><p>目前 ，我们只能使用普通的 <code>REFERENCES</code> 删除后会发生什么？<code>在 DELETE CASCADE / RESTRICT</code>）， 1：1 和 M：N 的连接 <b>第十五项</b>ning mavzusi.</p></li>
+    <li><div class="st-title">清单值 → CHECK ... IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. 替代品单独 <code>qabul_holati</code> 参考表和FK：如果列表经常变化，那就很方便了.</p></li>
+    <li><div class="st-title">一次一个 → UNIQUE</div><p>规则不仅仅是关于一个列， <b>三列连接</b> 关于： <code>UNIQUE (shifokor_id, sana, vaqt)</code> 和第 <code>UNIQUE (bemor_id, sana, vaqt)</code>这种要求在应用程序代码中写成SELECT，然后INSERT，当两个记录器按一秒钟时，这两条记录都会传递;而基准限制也保证了比赛状态.</p></li>
+    <li><div class="st-title">格式检查</div><p>由于日期是 TEXT ，您也可以使用 CHECK 来阻止错误的记录： <code>CHECK (sana = date(sana))</code> 拒绝一个不存在的日期 ，例如：  2026-02-30 （在SQLite中 <code>date()</code> 返回 NULL （日期为不成立）.</p></li>
+    <li><div class="st-title">链接仅为基础</div><p>目前 ，我们只能使用普通的 <code>REFERENCES</code> 删除后会发生什么？<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>）， 1：1 和 M：N 的连接 <b>第十五项</b>ning mavzusi.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">医院 . sql  第2部分</span><span class="tk">创建表格</span> 接收 （接收_id    <span class="tb">INTEGER</span> <span class="tk">主键</span>， 患者_id    <span class="tb">INTEGER</span> <span class="tk">没有NULL REFERENCES</span> 患者 （（病人_id），医生_id <span class="tb">INTEGER</span> <span class="tk">没有NULL REFERENCES</span> 医生 （（医生_id）， 日期        <span class="tb">TEXT</span>    <span class="tk">没有NULL检查</span> （日期 = date（日期）），时间        <span class="tb">TEXT</span>    <span class="tk">没有NULL</span>， 情况       <span class="tb">TEXT</span>    <span class="tk">没有 NULL DEFAULT</span> <span class="ts">'kutilmoqda'</span>
-                <span class="tk">CHECK</span> （情况） <span class="tk">IN</span> (<span class="ts">'kutilmoqda'</span>,<span class="ts">'keldi'</span>,<span class="ts">'kelmadi'</span>,<span class="ts">'bekor'</span>）），诊断     <span class="tb">TEXT</span>,
-    <span class="tk">UNIQUE</span> （医生_id，日期，时间），
-    <span class="tk">UNIQUE</span> （日期，时间））;</pre>
+  <pre class="code"><span class="code-cap">klinika.sql — 第 2 部分</span><span class="tk">CREATE TABLE</span> qabul (
+    qabul_id    <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+    bemor_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> bemor(bemor_id),
+    shifokor_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> shifokor(shifokor_id),
+    sana        <span class="tb">TEXT</span>    <span class="tk">NOT NULL CHECK</span> (sana = date(sana)),
+    vaqt        <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+    holat       <span class="tb">TEXT</span>    <span class="tk">NOT NULL DEFAULT</span> <span class="ts">'kutilmoqda'</span>
+                <span class="tk">CHECK</span> (holat <span class="tk">IN</span> (<span class="ts">'kutilmoqda'</span>,<span class="ts">'keldi'</span>,<span class="ts">'kelmadi'</span>,<span class="ts">'bekor'</span>)),
+    tashxis     <span class="tb">TEXT</span>,
+    <span class="tk">UNIQUE</span> (shifokor_id, sana, vaqt),
+    <span class="tk">UNIQUE</span> (bemor_id, sana, vaqt)
+);</pre>
 
   <h3>模拟器：启用限制并执行INSERT</h3>
-  <p>在左边 <code>病人的</code> 启动和关闭这些限制. 右边的 DDL 自动更新. 执行 8 次 INSERT，按将从注册，导入和移动应用程序连续添加 8 次条目：哪些被拒绝，为什么？ 目标 <b>阻止所有不良记录并转移好的</b>.</p>
+  <p>在左边 <code>bemor</code> 启动和关闭这些限制. 右边的 DDL 自动更新. 执行 8 次 INSERT，按将从注册，导入和移动应用程序连续添加 8 次条目：哪些被拒绝，为什么？ 目标 <b>阻止所有不良记录并转移好的</b>.</p>
   <div class="card" id="a14-sim">
     <style>
       #a14-sim .a14-g{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:12px}
@@ -792,7 +808,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
       #a14-sim .a14-fb:empty{display:none}
       #a14-sim .a14-tw{overflow-x:auto}
     </style>
-    <h4 style="margin-top:0">限制模拟器：患者表</h4>
+    <h4 style="margin-top:0">:ik-qalqon: 约束模拟器：病人表</h4>
     <div class="a14-g">
       <div class="a14-opts"></div>
       <pre class="a14-ddl"></pre>
@@ -866,23 +882,23 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   })();
   </script>
 
-  <div class="callout tip"><span class="ct">设计师的建议</span><p>注意模拟器中的第5行： <code>bemor_id</code> 没有，但是当启用PRIMARY KEY时，SQLite会自动给它一个编号. 这就是为什么你通常不会在INSERT中输入人工密钥： <code>INSERT INTO 患者 （fio， jshshir，...） 的值 （...）</code>. 关闭PK时，id的重复和NULL id都会消失.</p></div>
+  <div class="callout tip"><span class="ct">设计师的建议</span><p>注意模拟器中的第5行： <code>bemor_id</code> 没有，但是当启用PRIMARY KEY时，SQLite会自动给它一个编号. 这就是为什么你通常不会在INSERT中输入人工密钥： <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. 关闭PK时，id的重复和NULL id都会消失.</p></div>
 
   <h3>改变图表： ALTER 和 DROP</h3>
   <p>系统启动后，需求也会发生变化：给病人添加电子邮件，删除旧表. 你不需要重新创建表 <b>移动</b> 您可以写下来.</p>
   <div class="table-wrap"><div class="cap">表14.2 . 改变图表的命令</div>
   <table><thead><tr><th>任务</th><th>SQL</th><th>需要注意</th></tr></thead><tbody>
     <tr><td>添加列</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>如果加入 NOT NULL 列，则旧行需要 DEFAULT</td></tr>
-    <tr><td>重命名列</td><td><code>ALTER TABLE 病人的出生_日期 RENAME COLUMN 生日_日期;</code></td><td>应用程序代码和查询也会更新</td></tr>
-    <tr><td>重命名表</td><td><code>更新旧的 ALTER TABLE 到新的</code></td><td>检查 FC 的链接</td></tr>
+    <tr><td>重命名列</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>应用程序代码和查询也会更新</td></tr>
+    <tr><td>重命名表</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>检查 FC 的链接</td></tr>
     <tr><td>删除表格</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>与数据一起丢失; 首先备份</td></tr>
   </tbody></table></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="有什么说法？"><script type="application/json">
-  [{"t":"UNIQUE 与 NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"第二条 INSERT 会怎样？","o":["成功的 NULL 值不等同","UNIQUE xatosi","NOT NULL 错误","Jadval o‘chadi"],"a":0},"result":"这两行都能写出来.","why":"在SQL标准中，NULL 未知不等于两个未知值.UNIQUE只能比较已知的值 （如SQLite，PostgreSQL，MySQL）.","more":"如果电话是强制性的， <code>没有NULL UNIQUE</code> 它们可以被拼写在一起."},
+  [{"t":"UNIQUE 与 NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"第二条 INSERT 会怎样？","o":["成功的 NULL 值不等同","UNIQUE xatosi","NOT NULL 错误","Jadval o‘chadi"],"a":0},"result":"这两行都能写出来.","why":"在SQL标准中，NULL 未知不等于两个未知值.UNIQUE只能比较已知的值 （如SQLite，PostgreSQL，MySQL）.","more":"如果电话是强制性的， <code>NOT NULL UNIQUE</code> 它们可以被拼写在一起."},
    {"t":"TEXT 列数","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"什么是SQLite？","o":["接收：名称为'123'，价格为'价格'","返回类错误","将价格写为0","仅写名称"],"a":0},"result":"编写行没有错误.","why":"SQLite 支持类型以近距离为准：不能转换成数值的文本将会成为 INTEGER 列中的文本. PostgreSQL 在此处会出现错误.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
-   {"t":"添加一个 NOT NULL 行","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["错误： NOT NULL 列需要 DEFAULT","添加列，500行为空的行","删除 500 行","添加值为\"城市\"的列"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"不知道旧的500行将如何被新列中的值取代.  NOT NULL 被打破了","more":"正确时间： <code>ADD COLUMN 城市 TEXT NOT NULL DEFAULT \" 安迪 \"</code>然后将实际值写成UPDATE."},
+   {"t":"添加一个 NOT NULL 行","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["错误： NOT NULL 列需要 DEFAULT","添加列，500行为空的行","删除 500 行","添加值为\"城市\"的列"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"不知道旧的500行将如何被新列中的值取代.  NOT NULL 被打破了","more":"正确时间： <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>然后将实际值写成UPDATE."},
    {"t":"FK yoqilmagan","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 999-bemor yo‘q</pre>","predict":{"q":"在 SQLite 里面？","o":["是的  SQLite 在默认情况下打开FK检查","没有 Foreign Key 的错误","自动创建患者","Faqat ogohlantirish"],"a":0},"result":"这里写的是  yetim 的接收.","why":"Orqaga moslik uchun SQLite FK ni har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqishni talab qiladi.","more":"当应用程序连接到数据库时，它被写成第一个命令. 在PostgreSQL和MySQL （InnoDB） 中，FK总是运行."}]
   </script></div>
 
@@ -894,9 +910,9 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     <li>写一个试验INSERT，对每个限制进行突破.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">学生：</span><b>HEMIS</b><code>CHECK （在0和100之间）</code> 如果老师不小心输入870字，数据库将会被拒绝.</div>
-    <div><span class="e">：二级：</span><b>葡萄树</b><code>检查 （剩余） &gt;= 0)</code> 没有库存的产品不会出售，即使有两个客户在一秒钟内点击.</div>
-    <div><span class="e">：二巴士：</span><b>汽车站</b><code>UNIQUE （reys_id，后背）</code> 不可以卖两张票.</div>
+    <div><span class="e">:ik-talaba:</span><b>HEMIS</b><code>CHECK (ball BETWEEN 0 AND 100)</code>——教师误输入 870 时，数据库会拒绝。</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum</b><code>CHECK (qoldiq &gt;= 0)</code>——库存没有的商品不会被卖出，即使两位买家在同一秒点击。</div>
+    <div><span class="e">:ik-avtobus:</span><b>汽车站</b><code>UNIQUE (reys_id, orindiq)</code>——同一座位不会卖出两张票。</div>
   </div>
 </section>
 
@@ -915,14 +931,14 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   </script></div>
 
   <div class="w-quiz" data-title="2. 哪个INSERT被拒绝？"><script type="application/json">
-  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES （NULL， '治疗'， 100000）</code>","<code>VALUES （NULL， '神经学家'， 150000）</code>","<code>VALUES （NULL， ' 儿科医生'， NULL）</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt'重复了  UNIQUE. NULL 的价格通过 CHECK （NULL &gt; 0  不知，不被拒绝），而 NULL id 会自动编号."},
-   {"q":"<code>状态 TEXT DEFAULT '预期' CHECK （状态 IN （'预期'，'已到'）</code>. <code>INSERT INTO 接收 （状态） VALUES （\" 已接收 \"）</code> 结果是什么？","o":["CHECK 错误  大写 不同值","写为 ' 来了 '","写为 '正在等待'","NULL yoziladi"],"a":0,"e":"文本是对比字母敏感的： 'Keldi' ≠ 'keldi'. 在应用程序中，从列表中选择值很重要."},
+  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt'重复了  UNIQUE. NULL 的价格通过 CHECK （NULL &gt; 0  不知，不被拒绝），而 NULL id 会自动编号."},
+   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> 结果是什么？","o":["CHECK 错误  大写 不同值","写为 ' 来了 '","写为 '正在等待'","NULL yoziladi"],"a":0,"e":"文本是对比字母敏感的： 'Keldi' ≠ 'keldi'. 在应用程序中，从列表中选择值很重要."},
    {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","返回一个CHECK错误","0 ga almashtiriladi","将其替换为 DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
-   {"q":"<code>UNIQUE （医生_id，日期，时间）</code> 在第二个INSERT中，哪一对是错误的？","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"只有当这三个值都相同时，这个词才会重复."},
+   {"q":"<code>UNIQUE (shifokor_id, sana, vaqt)</code> 在第二个INSERT中，哪一对是错误的？","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"只有当这三个值都相同时，这个词才会重复."},
    {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"第5位患者不存在 链接完整性被破坏. NULL FK 被认为仍未连接"}]
   </script></div>
 
-  <div class="w-sql" data-title="3 ， 专业表" data-rows="7" data-desc="Jadval yarating: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — majburiy va takrorlanmaydi, narx INTEGER — majburiy va musbat). Ustunlar aynan shu tartibda." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
+  <div class="w-sql" data-title="3 ， 专业表" data-rows="7" data-desc="创建表：mutaxassislik(mutax_id INTEGER PRIMARY KEY，nomi TEXT——必填且不重复，narx INTEGER——必填且为正数)。列必须严格按此顺序。" data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -940,7 +956,7 @@ CREATE TABLE mutaxassislik (
 );
   </script></div>
 
-  <div class="w-sql" data-title="4. 患者表" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT majburiy, jshshir TEXT majburiy, takrorlanmaydi va uzunligi aynan 14, telefon TEXT ixtiyoriy, tug_sana TEXT majburiy va 1900-01-01 dan kichik emas). Jami 2 ta CHECK." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
+  <div class="w-sql" data-title="4. 患者表" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY，fio TEXT 必填，jshshir TEXT 必填、不重复且长度恰为 14，telefon TEXT 可选，tug_sana TEXT 必填且不早于 1900-01-01)。共 2 个 CHECK。" data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -960,7 +976,7 @@ CREATE TABLE bemor (
 );
   </script></div>
 
-  <div class="w-sql" data-title="5. 接收时间表： DEFAULT，CHECK 和含有 UNIQUE" data-rows="12" data-desc="bemor va shifokor jadvallari tayyor. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER majburiy FK → bemor, shifokor_id INTEGER majburiy FK → shifokor, sana TEXT majburiy, vaqt TEXT majburiy, holat TEXT majburiy, standart qiymati 'kutilmoqda', faqat 'kutilmoqda','keldi','kelmadi','bekor'). Bir shifokorga bir sana va vaqtga bitta qabul (tarkibli UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
+  <div class="w-sql" data-title="5. 接收时间表： DEFAULT，CHECK 和含有 UNIQUE" data-rows="12" data-desc="bemor 和 shifokor 表已就绪。qabul(qabul_id INTEGER PRIMARY KEY，bemor_id INTEGER 必填 FK → bemor，shifokor_id INTEGER 必填 FK → shifokor，sana TEXT 必填，vaqt TEXT 必填，holat TEXT 必填，默认值 'kutilmoqda'，只能为 'kutilmoqda','keldi','kelmadi','bekor')。同一医生在同一日期和时间只能有一个预约（复合 UNIQUE）。" data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
   <script type="text/plain" class="baza">
 CREATE TABLE bemor (bemor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1003,7 +1019,7 @@ CREATE TABLE talaba (
 );
   </script></div>
 
-  <div class="w-sql" data-title="7 ，葡萄：产量表" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT majburiy, narx INTEGER majburiy va musbat, qoldiq INTEGER majburiy, standart qiymati 0, manfiy bo‘lmaydi). Jami 2 ta CHECK. Tekshiruv qoldiq standart qiymatini ham solishtiradi." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
+  <div class="w-sql" data-title="7 ，葡萄：产量表" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY，nomi TEXT 必填，narx INTEGER 必填且为正数，qoldiq INTEGER 必填、默认值 0、不能为负)。共 2 个 CHECK。检查时也会比对 qoldiq 的默认值。" data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -1060,7 +1076,7 @@ INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871
   <h3>10 ， 项目文物：您的系统DDL脚本</h3>
   <p>基于您的操作模型中的数据 <code>loyiha.sql</code> 准备一个文件 ，然后在此页面的任何 SQL 窗口中运行它. 点击完成：</p>
   <ul class="checklist">
-    <li data-pts="1">脚本的标注：系统名称，作者，日期; <code>PRAGMA foreign_keys = ON; 没有</code></li>
+    <li data-pts="1">脚本的标注：系统名称，作者，日期; <code>PRAGMA foreign_keys = ON;</code></li>
     <li data-pts="2">在模型中的每一个表格中，按FK顺序创建TABLE （父表先）</li>
     <li data-pts="2">每个列的基类; 货币 INTEGER，电话/国家 TEXT，日期 'YYYY-MM-DD'</li>
     <li data-pts="2">至少有3个CHECK，2个UNIQUE （其中一个是组件），1个DEFAULT</li>
@@ -1073,21 +1089,21 @@ INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td>在父表之前创建子表</td><td>在PostgreSQL/MySQL中出现错误：没有引用表</td><td>按照"民法典"：专业 → 医生 → 病人 → 受理</td></tr>
-    <tr><td>钱的 <code>REAL</code> 存储在</td><td>0.1 + 0.2 ≠ 0.3  在报表中失踪</td><td><code>INTEGER</code> （苏姆或） 或 <code>编号： （（12，2）</code></td></tr>
+    <tr><td>钱的 <code>REAL</code> 存储在</td><td>0.1 + 0.2 ≠ 0.3  在报表中失踪</td><td><code>INTEGER</code> （苏姆或） 或 <code>NUMERIC(12,2)</code></td></tr>
     <tr><td>打电话 <code>INTEGER</code> 进行</td><td>+和头的0消失了，大数字就会被填满</td><td><code>TEXT</code> + 如果需要格式CHECK</td></tr>
-    <tr><td>有一个CHECK，没有NOT NULL</td><td>NULL 值通过了 CHECK</td><td>在必填列中 <code>没有查询 （）</code></td></tr>
-    <tr><td>一次只检查应用程序中的一个接收</td><td>两个同时到达的请求两次接收 （排名情况）</td><td><code>UNIQUE （医生_id，日期，时间）</code></td></tr>
-    <tr><td>在 SQLite 中 <code>PRAGMA foreign_keys （使用的键）</code> 忘记了</td><td>yetim接待链接到不存在的病人</td><td>在每次连接时使用第一个命令</td></tr>
+    <tr><td>有一个CHECK，没有NOT NULL</td><td>NULL 值通过了 CHECK</td><td>在必填列中 <code>NOT NULL CHECK (…)</code></td></tr>
+    <tr><td>一次只检查应用程序中的一个接收</td><td>两个同时到达的请求两次接收 （排名情况）</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
+    <tr><td>在 SQLite 中 <code>PRAGMA foreign_keys</code> 忘记了</td><td>yetim接待链接到不存在的病人</td><td>在每次连接时使用第一个命令</td></tr>
     <tr><td><code>CHECK</code> 在里面 <code>date('now')</code></td><td>SQLite： 在 CHECK 中禁止使用非决定性函数</td><td>将强限或检查转移到触发器/附加</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">注意</span><p>在当前数据库中 <code>时间表</code> 删除列和是不可逆转的. 在实体设计中，图形变化 <b>迁移文件</b> 首先在一个测试数据库中进行测试.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>在当前数据库中 <code>DROP TABLE</code> 删除列和是不可逆转的. 在实体设计中，图形变化 <b>迁移文件</b> 首先在一个测试数据库中进行测试.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level： 诊所数据库的完整DDL脚本</h3>
-    <p>13-amaliyotdagi ER-diagramma (13.2-rasm) bo‘yicha beshta jadvalni yarating: <b>mutaxassislik</b>(mutax_id, nomi UNIQUE, narx CHECK &gt; 0), <b>shifokor</b>(shifokor_id, fio, mutax_id FK), <b>bemor</b>(bemor_id, fio, jshshir UNIQUE va 14 belgi, telefon), <b>xona</b>(xona_raqami PK, qavat), <b>qabul</b>(qabul_id, bemor_id FK, shifokor_id FK, xona_raqami FK, sana, vaqt, holat DEFAULT 'kutilmoqda' va CHECK ro‘yxati). Qabulda <b>ikkita</b> tarkibli UNIQUE: shifokor uchun va xona uchun (bir xonada bir vaqtda bitta qabul). Oxirida <code>qabul</code> jadvaliga aynan <b>3 ta</b> to‘g‘ri yozuv qo‘shing (buning uchun avval ota jadvallarni to‘ldiring). <span class="xp">+50 XP</span></p>
+    <p>按照实践课 13 的 ER 图（图 13.2）创建五张表：<b>mutaxassislik</b>(mutax_id, nomi UNIQUE, narx CHECK &gt; 0)，<b>shifokor</b>(shifokor_id, fio, mutax_id FK)，<b>bemor</b>(bemor_id, fio, jshshir UNIQUE 且 14 个字符, telefon)，<b>xona</b>(xona_raqami PK, qavat)，<b>qabul</b>(qabul_id, bemor_id FK, shifokor_id FK, xona_raqami FK, sana, vaqt, holat DEFAULT 'kutilmoqda' 及 CHECK 列表)。qabul 中有<b>两个</b>复合 UNIQUE：一个针对医生，一个针对诊室（同一诊室同一时间只能有一个预约）。最后向 <code>qabul</code> 表中添加恰好 <b>3 条</b>正确的记录（为此要先填充父表）。<span class="xp">+50 XP</span></p>
     <p><b>建议：</b> 检查表的列表，FC数量，UNIQUE限制数量，状态标准值和接收数量的比较.写完脚本后，你自己试一下一个重复执行INSERT它应该会出现错误 （然后删除并检查）.</p>
     <div class="w-sql" data-title="诊所：全图" data-rows="16" data-tekshir="SELECT (SELECT group_concat(name, ',') FROM (SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name)) AS jadvallar, (SELECT count(*) FROM pragma_foreign_key_list('shifokor')) AS fk_shifokor, (SELECT count(*) FROM pragma_foreign_key_list('qabul')) AS fk_qabul, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS uq_qabul, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS uq_bemor, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS uq_mutax, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS holat_standart, (SELECT count(*) FROM qabul) AS qabullar">
     <script type="text/plain" class="baza">
@@ -1146,11 +1162,11 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是\"一个机场一张票，一张航班座位的限制\"？","o":["<code>UNIQUE （reys_id，后背）</code>","<code>在 NOT NULL 下面</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"规则是关于两个列的组合，它包含了 UNIQUE."},
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  [{"q":"什么是\"一个机场一张票，一张航班座位的限制\"？","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"规则是关于两个列的组合，它包含了 UNIQUE."},
    {"q":"哪些命令可以包含在DDL中？","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"确定DLL结构. DML，DCL和TCL其他组."},
-   {"q":"什么是价格柱的最准确定义？","o":["<code>价格 INTEGER NOT NULL CHECK （价格为 $ 1 的值） &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>价格 INTEGER CHECK （价格 &gt; 0)</code> （没有NULL）"],"a":0,"e":"整数是假的，正值. NOT NULL 将会让你通过一个NULL-value CHECK."},
-   {"q":"这张表有300行. <code>ALTER TABLE 病人的 ADD COLUMN 的城市 TEXT NOT NULL</code> 结果是什么？","o":["错误 需要默认值","在300行写空一行","将 NULL 加入列","重建表格"],"a":0,"e":"必须是旧行值： <code>... NOT NULL DEFAULT ' 安迪乔恩 ' 没有</code>."},
+   {"q":"什么是价格柱的最准确定义？","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> （没有NULL）"],"a":0,"e":"整数是假的，正值. NOT NULL 将会让你通过一个NULL-value CHECK."},
+   {"q":"这张表有300行. <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> 结果是什么？","o":["错误 需要默认值","在300行写空一行","将 NULL 加入列","重建表格"],"a":0,"e":"必须是旧行值： <code>… NOT NULL DEFAULT 'Andijon'</code>."},
    {"q":"为什么重要的商业规则不仅在应用程序中，而且在数据库中也被写成限制？","o":["Import, boshqa ilovalar va qo‘lda so‘rovlar formani chetlab o‘tadi; baza hammaga birdek kafolat beradi","为了更快地运行数据库","不需要格式","这只是 SQLite 的要求"],"a":0,"e":"Ma’lumotlar yaxlitligi — bazaning vazifasi; ilovadagi tekshiruv esa foydalanuvchiga qulay xabar berish uchun."}]
   </script></div>
 </section>
@@ -1164,7 +1180,7 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
     <details class="qa"><summary>什么是UNIQUE，它在诊所里解决了哪些问题？</summary><p>多个列的统一性：UNIQUE （医生_id，日期，时间） 阻止两个患者同时注册到同一家医院，即使是在同一个请求中.</p></details>
     <details class="qa"><summary>CHECK 限制对 NULL 的关系是什么？</summary><p>CHECK只会拒绝FALSE结果;条件为NULL是NULL （未知） 并且可以接受数列. 因此，在强制字符串中单独输入 NOT NULL.</p></details>
     <details class="qa"><summary>DEFAULT 何时起作用，何时不起作用？</summary><p>在INSERT中，只要没有指定任何列.如果给定值 （即使是NULL），则不支持DEFAULT.</p></details>
-    <details class="qa"><summary>在 SQLite 中，什么是 FK 检查的特点？</summary><p>在每个连接中： 标准打开以适应后方 <code>PRAGMA foreign_keys = ON; 没有</code> 在PostgreSQL和MySQL （InnoDB） 中，总是检查FK.</p></details>
+    <details class="qa"><summary>在 SQLite 中，什么是 FK 检查的特点？</summary><p>在每个连接中： 标准打开以适应后方 <code>PRAGMA foreign_keys = ON;</code> 在PostgreSQL和MySQL （InnoDB） 中，总是检查FK.</p></details>
     <details class="qa"><summary>如何在当前系统中安全地更改方案？</summary><p>在基于 ALTER TABLE 的迁移文件中：版本，测试数据库，先备份;在添加 NOT NULL 列时，会提供 DEFAULT.</p></details>
   </div>
 </section>
@@ -1216,8 +1232,8 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><small>← 上一个课</small><b>实习13 . 数据库结构设计</b></a><a class="next" href="15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><small>下一个课 →</small><b>练习15：建立表之间的联系</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 根据"信息系统设计"科学计划 （ATL1106） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><small>← 上一课</small><b>实践课 13. 设计数据库结构</b></a><a class="next" href="15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><small>下一课 →</small><b>实践课 15. 创建表之间的关联</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息系统设计》课程大纲（ATL1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

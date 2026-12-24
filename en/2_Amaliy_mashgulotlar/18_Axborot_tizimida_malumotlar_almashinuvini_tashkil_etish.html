@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice 18 . Organization of information exchange in the information system Design of information systems</title>
-<meta name="description" content="An information system never exists alone: a grapevine exchanges data with payment systems, logistics and SMS gateways; a clinic with SMS and government services; a university with banks.">
+<title>Practical class 18. Organizing data exchange in an information system — Information Systems Design</title>
+<meta name="description" content="An information system never lives alone: Uzum exchanges data with a payment system, logistics and an SMS gateway, a clinic with SMS and government services, a university with a bank.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "Organization of data exchange in the information system", "lead": "An information system never exists alone: a grapevine exchanges data with payment systems, logistics and SMS-slots; a clinic with SMS and government services; a university with banks. This includes the choice of integration method, REST API contract, JSON validation, format change, synchronous and asynchronous (through queue) communication, retrying, idempotence, and signed webhook.", "duration": "2 academic hours (80 minutes)", "goals": ["You can choose the integration method (file, shared database, API, message queue) based on your situation", "You can design a resource-oriented REST API with methods, URLs and status codes", "You can validate the incoming JSON message by contract", "you can write a mapping that converts one system format to another", "You can compare the impact of synchronous and asynchronous connections on user latency and reliability", "you can perform back-off , idempotent and webhook signature checks"], "plan": ["Organization of data exchange in the information system"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "Organizing data exchange in an information system", "lead": "An information system never lives alone: Uzum exchanges data with a payment system, logistics and an SMS gateway, a clinic with SMS and government services, a university with a bank. Today you will design this exchange: choosing an integration method, a REST API contract, JSON validation, format conversion, synchronous and asynchronous (queue-based) communication, retries, idempotency and signed webhooks.", "duration": "2 academic hours (80 minutes)", "goals": ["You can choose the integration method (file, shared database, API, message queue) based on your situation", "You can design a resource-oriented REST API with methods, URLs and status codes", "You can validate the incoming JSON message by contract", "you can write a mapping that converts one system format to another", "You can compare the impact of synchronous and asynchronous connections on user latency and reliability", "you can perform back-off , idempotent and webhook signature checks"], "plan": ["Organizing data exchange in an information system"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Design of information systems</span></a>
-  <span class="crumb">/ Practical training / Practical training 18</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
+  <span class="crumb">/ Practical class / Practical class 18</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Design of information systems</span>
-  <h1>Organization of data exchange in the information system</h1>
-  <p class="lead">An information system never exists alone: a grapevine exchanges data with payment systems, logistics and SMS-slots; a clinic with SMS and government services; a university with banks. This includes the choice of integration method, REST API contract, JSON validation, format change, synchronous and asynchronous (through queue) communication, retrying, idempotence, and signed webhook.</p>
+  <span class="kicker">Practical class · Information systems design</span>
+  <h1>Organizing data exchange in an information system</h1>
+  <p class="lead">An information system never lives alone: Uzum exchanges data with a payment system, logistics and an SMS gateway, a clinic with SMS and government services, a university with a bank. Today you will design this exchange: choosing an integration method, a REST API contract, JSON validation, format conversion, synchronous and asynchronous (queue-based) communication, retries, idempotency and signed webhooks.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Practical training 18</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 18</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: small size: <b>UML and project</b> · designers</span>
-    <span class="chip">Contract Law of integration</span>
+    <span class="chip">:ik-olcham: <b>UML and design</b> · builders</span>
+    <span class="chip">⚡ The contract is the law of integration</span>
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can choose the integration method (file, shared database, API, message queue) based on your situation</li><li>You can design a resource-oriented REST API with methods, URLs and status codes</li><li>You can validate the incoming JSON message by contract</li><li>you can write a mapping that converts one system format to another</li><li>You can compare the impact of synchronous and asynchronous connections on user latency and reliability</li><li>you can perform back-off , idempotent and webhook signature checks</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organization of data exchange in the information system</li></ol></div></div><div class="pyto"><p>The most important rule in integration is: <b>network untrusted</b>Each outgoing call may be delayed, unanswered, or received twice. Write down three questions for each exchange in the project: What if there is no response?</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can choose the integration method (file, shared database, API, message queue) based on your situation</li><li>You can design a resource-oriented REST API with methods, URLs and status codes</li><li>You can validate the incoming JSON message by contract</li><li>you can write a mapping that converts one system format to another</li><li>You can compare the impact of synchronous and asynchronous connections on user latency and reliability</li><li>you can perform back-off , idempotent and webhook signature checks</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing data exchange in an information system</li></ol></div></div><div class="pyto"><p>The most important rule in integration is: <b>network untrusted</b>Each outgoing call may be delayed, unanswered, or received twice. Write down three questions for each exchange in the project: What if there is no response?</p></div></section>
 <div class="hook"><b class="q">Why did one SMS gateway bring down the entire marketplace?</b><p>Late night promotion: Customers click on "Submit Order" and the order, payment, and warehouse all go through instantly, but at the end of it, the system sends an SMS message to a gateway saying "Your order has been accepted", which then stops responding. In a few minutes, all the connections on the server were busy and the site crashed. <b>incorrect data exchange project</b>Today, we're going to learn how to draw these chains correctly.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -651,7 +651,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"API (Application Programming Interface) is used","d":"A formal entry point that the system provides to other applications: a set of operations, data formats and rules."},
-   {"t":"REST","d":"The architecture style over HTTP is: <b>and resources</b> (<code>/ received / 15</code>) and standard <b>methods</b> This is a list of commonly used statuses (GET, POST, PUT, PATCH, DELETE), unstated queries, and standard status codes."},
+   {"t":"REST","d":"The architecture style over HTTP is: <b>and resources</b> (<code>/qabullar/15</code>) and standard <b>methods</b> This is a list of commonly used statuses (GET, POST, PUT, PATCH, DELETE), unstated queries, and standard status codes."},
    {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
    {"t":"API contract, also known as OpenAPI","d":"It's an official document with endpoints, query and response schemes, error codes -- the two teams rely on it to work in parallel."},
    {"t":"Synchronous and asynchronous communication","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
@@ -662,8 +662,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>Organization of data exchange</strong> Determine what data, in what format, through which channel and protocol, with what speed and guarantee is transmitted between the system components and external systems, and design mechanisms that are resistant to errors, repetitions and changes. <b>map of integration</b> and for each contact <b>the contract</b>.</p></div>
 
   <figure class="fig">
@@ -710,11 +710,11 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 18.1 REST: methods and state codes (most commonly used)</div>
   <table><thead><tr><th>Method</th><th>Meaning</th><th>Is it impotent or what?</th><th>Success code</th></tr></thead><tbody>
-    <tr><td><code>GET / Accepted / 15</code></td><td>read the resource</td><td>yes (and safe)</td><td>200 OK</td></tr>
-    <tr><td><code>POST / receives</code></td><td>create a new resource</td><td>no (with key)</td><td>201 Created</td></tr>
-    <tr><td><code>PUT / receipts / 15</code></td><td>completely replace the resource</td><td>ha</td><td>200 or 204</td></tr>
-    <tr><td><code>PATCH / receipts / 15</code></td><td>partial change</td><td>not guaranteed at all</td><td>200 OK</td></tr>
-    <tr><td><code>What is the name of this song ?</code></td><td>Delete (delete) the resource</td><td>ha</td><td>204 No Content</td></tr>
+    <tr><td><code>GET /qabullar/15</code></td><td>read the resource</td><td>yes (and safe)</td><td>200 OK</td></tr>
+    <tr><td><code>POST /qabullar</code></td><td>create a new resource</td><td>no (with key)</td><td>201 Created</td></tr>
+    <tr><td><code>PUT /qabullar/15</code></td><td>completely replace the resource</td><td>ha</td><td>200 or 204</td></tr>
+    <tr><td><code>PATCH /qabullar/15</code></td><td>partial change</td><td>not guaranteed at all</td><td>200 OK</td></tr>
+    <tr><td><code>DELETE /qabullar/15</code></td><td>Delete (delete) the resource</td><td>ha</td><td>204 No Content</td></tr>
   </tbody></table></div>
   <p>Error codes: <b>400</b> the query is invalid (validation), <b>401</b> no authentication, <b>403</b> not authorized, <b>404</b> resource not found, <b>409</b> conflict (time is busy), <b>429</b> So many requests, <b>and 5xx</b> Server-side error (can be attempted again).</p>
 
@@ -727,7 +727,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Exchange of data" data-sub="Practical 18">
-  <h2>Organization of data exchange in the information system</h2>
+  <h2>Organizing data exchange in an information system</h2>
   <p class="lead-p">The work plan: <b>1)</b> integration map who exchanges what with whom; <b>2)</b> selecting a method for each communication; <b>3)</b> writing an API contract; <b>4)</b> And then there are the trust mechanisms: validation, timeout, retry, idempotence and signature.</p>
 
   <h3>Model assignment 1 . Map of the integration (marketplays)</h3>
@@ -757,7 +757,7 @@ code{color:var(--accent)}
       #a18-sim .a18-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
       #a18-sim .a18-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">: sub-network: Simulator of the chain</h4>
+    <h4 style="margin-top:0">:ik-tarmoq: Chain simulator</h4>
     <div class="a18-ctl">
       <label><input type="radio" name="a18-m" value="s" checked> All synchronous</label>
       <label><input type="radio" name="a18-m" value="a"> The main part is synchronous + SMS / logistics in the queue</label>
@@ -806,11 +806,18 @@ code{color:var(--accent)}
   </script>
 
   <h3>Model assignment 2 . The agreement of the clinic API</h3>
-  <p>URL in the REST API <b>horse</b> (resource), action <b>HTTP method</b>. <code>/getReceived</code> or <code>/ acceptCreate</code> active URL is not REST compatible.</p>
-  <pre class="code"><span class="code-cap">A contract snippet (inspired by OpenAPI, simplified)</span>POST /api/v1/receives Subtitles by Authorization: Bearer &lt;the token&gt;
-               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># protect against retransmission</span>
-  Question: { "patient_id": 42, "doctor_id": 7, "time": "2026-03-14T09:30:00+05:00" } Answers: 201 { "id": 1501, "condition": "confirmed", "time": "2025-03-14T0930:00+05:00"} 400 { "error": "VALIDATSIYA", "field": "time", "message": " write the time in the past" } 409 { "error": ""VAQT_BAND"", "message": "This time has just been occupied" } GET /api/v1/doctors/7/head-times?date=2026-03-14 200 [ "09:00", "10:30", "11:00" ]</pre>
-  <div class="callout tip"><span class="ct">For the Master</span><p>API <b>version of</b> (<code>and /v1/</code>) part of the contract. Adding a field usually does not violate compatibility, deleting or renaming it will violate and require a new version. Whether error responses are in the same structure (code, field, human language message) that's where the error texts in procedure 16 come from.</p></div>
+  <p>URL in the REST API <b>horse</b> (resource), action <b>HTTP method</b>. <code>/getQabullar</code> or <code>/qabulYaratish</code> active URL is not REST compatible.</p>
+  <pre class="code"><span class="code-cap">contract excerpt (the OpenAPI idea, simplified)</span>POST /api/v1/qabullar
+  Sarlavhalar: Authorization: Bearer &lt;token&gt;
+               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># takroriy yuborishdan himoya</span>
+  So‘rov:  { "bemor_id": 42, "shifokor_id": 7, "vaqt": "2026-03-14T09:30:00+05:00" }
+  Javoblar:
+    201  { "id": 1501, "holat": "tasdiqlangan", "vaqt": "2026-03-14T09:30:00+05:00" }
+    400  { "xato": "VALIDATSIYA", "maydon": "vaqt", "xabar": "O‘tgan vaqtga yozilib bo‘lmaydi" }
+    409  { "xato": "VAQT_BAND", "xabar": "Bu vaqt hozirgina band qilindi" }
+GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
+    200  [ "09:00", "10:30", "11:00" ]</pre>
+  <div class="callout tip"><span class="ct">For the Master</span><p>API <b>version of</b> (<code>/v1/</code>) part of the contract. Adding a field usually does not violate compatibility, deleting or renaming it will violate and require a new version. Whether error responses are in the same structure (code, field, human language message) that's where the error texts in procedure 16 come from.</p></div>
 
   <h3>Lab: REST engineer</h3>
   <p>Select the HTTP method, URL and successful (or expected) response code for each operation.</p>
@@ -823,7 +830,7 @@ code{color:var(--accent)}
       #a18-rest .a18-fb:empty{display:none}
       @media (max-width:700px){#a18-rest .a18-r{grid-template-columns:1fr 1fr}}
     </style>
-    <h4 style="margin-top:0">:ik-code: REST engineer clinic API</h4>
+    <h4 style="margin-top:0">:ik-kod: REST designer — clinic API</h4>
     <div class="a18-rows"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">Check</button><span class="a18-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a18-fb"></div>
@@ -865,9 +872,9 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="What happens if the network is unreliable?"><script type="application/json">
-  [{"t":"Javob yo‘qoldi","task":"<p>The mobile app <code>POST / tools</code> The server executed the payment, but lost the response in transit (metro, signal lost). The application sent the same request again 10 s later, without an idempotent key.</p>","predict":{"q":"Natija?","o":["Double charge","Bitta to‘lov","Both requests will be rejected","Server is giving error"],"a":0},"result":"<b>It's a double bill.</b>","why":"The server treated the second request as a new operation POST is not idempotent.","more":"Solution: <code>Idempotency-Key is</code> title and table of keys on the server (today ' s task 6)."},
+  [{"t":"Javob yo‘qoldi","task":"<p>The mobile app <code>POST /tolovlar</code> The server executed the payment, but lost the response in transit (metro, signal lost). The application sent the same request again 10 s later, without an idempotent key.</p>","predict":{"q":"Natija?","o":["Double charge","Bitta to‘lov","Both requests will be rejected","Server is giving error"],"a":0},"result":"<b>It's a double bill.</b>","why":"The server treated the second request as a new operation POST is not idempotent.","more":"Solution: <code>Idempotency-Key</code> title and table of keys on the server (today ' s task 6)."},
    {"t":"Repeat all at once","task":"<p>The logistics API crashed for one minute, and 20,000 customers each tried again exactly one second later.</p>","predict":{"q":"What happens when the API restarts?","o":["It's 20,000 requests at a time, and then it goes down again.","Load is distributed evenly","Hech narsa","Queries will be automatically canceled"],"a":0},"result":"A thundering herd is approaching The service stops again.","why":"Repeated attempts with the same interval become synchronized.","more":"Exponential backoff + random jitter + limit to the number of attempts."},
-   {"t":"Format o‘zgardi","task":"<p>HEMIS is exporting <code>and fio</code> square <code>family name</code> and <code>name</code> The banking system uses old-fashioned mapping and doesn't validate.</p>","predict":{"q":"The worst consequence?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","The banking system immediately gives a clear error","Hech narsa","Only decreases speed"],"a":0},"result":"Jim's fallacy: incorrect data is passed to the next system.","why":"Without validation, the receiver won't notice that the contract has changed.","more":"Validation by schema at entry (task 3) + API versioning: a disruptive change the new version."},
+   {"t":"Format o‘zgardi","task":"<p>HEMIS is exporting <code>fio</code> square <code>familiya</code> and <code>ism</code> The banking system uses old-fashioned mapping and doesn't validate.</p>","predict":{"q":"The worst consequence?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","The banking system immediately gives a clear error","Hech narsa","Only decreases speed"],"a":0},"result":"Jim's fallacy: incorrect data is passed to the next system.","why":"Without validation, the receiver won't notice that the contract has changed.","more":"Validation by schema at entry (task 3) + API versioning: a disruptive change the new version."},
    {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["The order is paid without payment and the product will be shipped","None URL is private","Provider blocks this","Automatically rejected by server"],"a":0},"result":"Fraud: the product is sent for free.","why":"URL encryption is not security. The message source can only be authenticated by a signature (HMAC) or other cryptographic mechanism.","more":"Boss level is where you write that protection."}]
   </script></div>
 
@@ -879,14 +886,14 @@ code{color:var(--accent)}
     <li>Count as recurring: idempotent key; webhook with signature.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">The amount:</span><b>Payment systems</b>Payment providers typically report the payment status via callback/webhook and resend if there is no response The receiver must be idempotent.</div>
-    <div><span class="e">Student to student:</span><b>The University</b>The list of scholarships goes to the bank via a file or API: format mapping and validation first barrier to errors.</div>
-    <div><span class="e">two-phone:</span><b>The clinic</b>SMS reminder in queue: even if the gate doesn't work for an hour, reminders are delivered later, and the queue system won't stop.</div>
+    <div><span class="e">:ik-pul:</span><b>Payment systems</b>Payment providers usually report the payment status via a callback/webhook and resend it if there is no response — the receiver must be idempotent.</div>
+    <div><span class="e">:ik-talaba:</span><b>University</b>The scholarship list goes to the bank as a file or via API: format mapping and validation are the first barrier against errors.</div>
+    <div><span class="e">:ik-telefon:</span><b>Clinic</b>SMS reminders are in a queue: even if the gateway is down for an hour, the reminders are delivered later and the booking system does not stop.</div>
   </div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">8 tasks in easy → difficult order. 36 tasks are the most common buildings of integration code: validation, mapping, backoff and idempotence.</p>
 
   <div class="w-match" data-title="1.Situation and method of integration"><script type="application/json">
@@ -1042,8 +1049,8 @@ INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
     <tr><td>Synchronously invoking a second-level service (SMS) in the main process</td><td>its failure will stop the entire system</td><td>asynchronously through the queue</td></tr>
     <tr><td>There is no timeout</td><td>connections end, the server is down</td><td>limit for each external call</td></tr>
-    <tr><td>Featured URL (<code>/getReceived</code>, <code>/deleteAccepted</code>)</td><td>API inconsistent, cache and tools malfunctioning</td><td>the resource + HTTP method</td></tr>
-    <tr><td>Any error is 200 and <code>{"right": false}</code></td><td>the client and monitor do not see error</td><td>correct status code + corrected error body</td></tr>
+    <tr><td>Featured URL (<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>API inconsistent, cache and tools malfunctioning</td><td>the resource + HTTP method</td></tr>
+    <tr><td>Any error is 200 and <code>{"ok": false}</code></td><td>the client and monitor do not see error</td><td>correct status code + corrected error body</td></tr>
     <tr><td>Repeat indefinitely with constant interval</td><td>collapses again when the service is restored</td><td>exponential backoff + jitter + limit of attempts</td></tr>
     <tr><td>Do not verify the webhook signature</td><td>false received messages</td><td>HMAC signature and idempotent processing</td></tr>
   </tbody></table></div>
@@ -1079,14 +1086,14 @@ print(f"Natija: {natija}, urinishlar: {urinish}")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: signed webhook receiver</h3>
-    <p>The payment provider sends a webhook about the status of the order. The first row is the password, the second row is n, then n rows: <code>JSON|imzo</code>. Signature = <code>HMAC-SHA256 ((key, JSON text) is the key</code> the first 16 hexadecimal characters of each message: <span class="xp">+ 80 of XP</span></p>
+    <p>The payment provider sends a webhook about the status of the order. The first row is the password, the second row is n, then n rows: <code>JSON|imzo</code>. Signature = <code>HMAC-SHA256(kalit, JSON matni)</code> the first 16 hexadecimal characters of each message: <span class="xp">+ 80 of XP</span></p>
     <ol>
-      <li>signature does not match <code>RAD: signed</code>;</li>
-      <li>the message <code>and id</code>si first <b>received</b> if <code>TAKROR</code>;</li>
-      <li>state transition is incorrect <code>RAD: state</code>. Allowed transitions: new → filled; canceled; filled → sent; cancelled; sent → delivered. Each order starts with a new state;</li>
+      <li>signature does not match <code>RAD: imzo</code>;</li>
+      <li>the message <code>id</code>si first <b>received</b> if <code>TAKROR</code>;</li>
+      <li>state transition is incorrect <code>RAD: holat</code>. Allowed transitions: new → filled; canceled; filled → sent; cancelled; sent → delivered. Each order starts with a new state;</li>
       <li>otherwise update the status <code>QABUL</code>.</li>
     </ol>
-    <p>At the end: <code>Final: 101 is sent, 102 is not</code> (in order of increasing order number, only those whose status has changed); if none have changed <code>Final: not</code>. <b>Suggestion:</b> <code>This is a list of all the different ways hmac.new (((k.encode ((), m.encode ((), hashlib.sha256).hexdigest (() [:16] is credited in the database.</code>, comparison <code>What is hmac.compare_digest</code>.</p>
+    <p>At the end: <code>Yakuniy: 101=yuborildi, 102=bekor</code> (in order of increasing order number, only those whose status has changed); if none have changed <code>Yakuniy: yo‘q</code>. <b>Suggestion:</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>, comparison <code>hmac.compare_digest</code>.</p>
     <div class="w-py" id="py-6" data-title="Webhook receiver" data-rows="18" data-stdin="maxfiy123\n6\n{&quot;id&quot;:&quot;e1&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;tolandi&quot;}|08ed41fde08295b4\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e3&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;yetkazildi&quot;}|5fa1b45889c54169\n{&quot;id&quot;:&quot;e4&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;bekor&quot;}|5993080ae4da385a\n{&quot;id&quot;:&quot;e5&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;bekor&quot;}|deadbeefdeadbeef">
     <script type="text/plain" class="kod">
 import json, hmac, hashlib
@@ -1206,8 +1213,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← Previous lesson</small><b>Practice 17 - Developing the software architecture of an information system</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>Next class →</small><b>Practice 19 . Organization of the security of information systems</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li Based on the scientific program of Information systems design (ATL1106) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← Previous lesson</small><b>Practical class 17. Developing the software structure of an information system</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>Next lesson →</small><b>Practical class 19. Organizing the security of an information system</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Systems Design” course syllabus (ATL1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

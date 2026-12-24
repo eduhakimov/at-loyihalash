@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice 17 - Developing the software architecture of an information system Designing information systems</title>
-<meta name="description" content="You have the requirements, diagrams, baseline schematics and screens. The next question is: what parts does the code break down into and how do they relate to each other? Today you'll develop a software architecture in the marketplace ordering system and clinic example: C4 model, layers, components and interfaces, dependency rule,">
+<title>Practical class 17. Developing the software structure of an information system — Information Systems Design</title>
+<meta name="description" content="Requirements, diagrams, the database schema and the screens are ready. Now the question is: what parts is the code divided into, and how are they connected?">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "Development of the programming structure of the information system", "lead": "So you have the requirements, diagrams, basic schematics and screens. <b>to parts</b> Today, you'll develop a software architecture in the marketplays client system and clinic example: C4 model, layers, components and interfaces, dependency rule, coupling metrics, and Architectural Decision Recording (ADR).", "duration": "2 academic hours (80 minutes)", "goals": ["you can describe the system at the context, container and component levels of model C4", "You can properly distribute components into layers (presentation, business logic, data access, integration)", "You can find dependence rule violations and inter-module loops", "afferent/efferent bog‘lanish va beqarorlik (I = Ce/(Ca+Ce)) metrikalarini hisoblay olasiz", "You can choose layered monolith, modular monolith or microservices architecture based on the situation.", "you can prepare a component diagram and ADR document for your project"], "plan": ["Development of the programming structure of the information system"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "Developing the software structure of an information system", "lead": "Requirements, diagrams, the database schema and the screens are ready. Now the question is: what <b>parts</b> is the code divided into, and how are they connected? Today, using a marketplace order system and a clinic as examples, you will design the software structure: the C4 model, layers, components and interfaces, the dependency rule, coupling metrics and an architecture decision record (ADR).", "duration": "2 academic hours (80 minutes)", "goals": ["you can describe the system at the context, container and component levels of model C4", "You can properly distribute components into layers (presentation, business logic, data access, integration)", "You can find dependence rule violations and inter-module loops", "you will be able to calculate afferent/efferent coupling and instability (I = Ce/(Ca+Ce)) metrics", "You can choose layered monolith, modular monolith or microservices architecture based on the situation.", "you can prepare a component diagram and ADR document for your project"], "plan": ["Developing the software structure of an information system"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Design of information systems</span></a>
-  <span class="crumb">/ Practical training / Practice 17</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
+  <span class="crumb">/ Practical class / Practical class 17</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,19 +631,19 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Design of information systems</span>
-  <h1>Development of the programming structure of the information system</h1>
-  <p class="lead">So you have the requirements, diagrams, basic schematics and screens. <b>to parts</b> Today, you'll develop a software architecture in the marketplays client system and clinic example: C4 model, layers, components and interfaces, dependency rule, coupling metrics, and Architectural Decision Recording (ADR).</p>
+  <span class="kicker">Practical class · Information systems design</span>
+  <h1>Developing the software structure of an information system</h1>
+  <p class="lead">Requirements, diagrams, the database schema and the screens are ready. Now the question is: what <b>parts</b> is the code divided into, and how are they connected? Today, using a marketplace order system and a clinic as examples, you will design the software structure: the C4 model, layers, components and interfaces, the dependency rule, coupling metrics and an architecture decision record (ADR).</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Practical training 17</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 17</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: small size: <b>UML and project</b> · designers</span>
-    <span class="chip">Boundaries first, then code</span>
+    <span class="chip">:ik-olcham: <b>UML and design</b> · builders</span>
+    <span class="chip">⚡ Boundaries first, code later</span>
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can describe the system at the context, container and component levels of model C4</li><li>You can properly distribute components into layers (presentation, business logic, data access, integration)</li><li>You can find dependence rule violations and inter-module loops</li><li>afferent/efferent bog‘lanish va beqarorlik (I = Ce/(Ca+Ce)) metrikalarini hisoblay olasiz</li><li>You can choose layered monolith, modular monolith or microservices architecture based on the situation.</li><li>you can prepare a component diagram and ADR document for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Development of the programming structure of the information system</li></ol></div></div><div class="pyto"><p>As an architect , remember: the mark of a good structure <b>change remains in the same place</b>If Click is added instead of Payment, only the payment adapter should change; order logic, screens and database shouldn't notice. Test each component with this question: If it changes, what else will test?</p></div></section>
-<div class="hook"><b class="q">Why did the "Add Click" task take three weeks to complete?</b><p>In the small online store code, it was 40 files to work with PayPal: on a shopping cart page, in an order booking, even in the SMS function. <code>payday_</code> We had to rewrite the whole thing to add a new payment system, and we deleted all of the old payments. <b>software architecture</b> Today, we build the system so that each change stays in its own room.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can describe the system at the context, container and component levels of model C4</li><li>You can properly distribute components into layers (presentation, business logic, data access, integration)</li><li>You can find dependence rule violations and inter-module loops</li><li>you will be able to calculate afferent/efferent coupling and instability (I = Ce/(Ca+Ce)) metrics</li><li>You can choose layered monolith, modular monolith or microservices architecture based on the situation.</li><li>you can prepare a component diagram and ADR document for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Developing the software structure of an information system</li></ol></div></div><div class="pyto"><p>As an architect , remember: the mark of a good structure <b>change remains in the same place</b>If Click is added instead of Payment, only the payment adapter should change; order logic, screens and database shouldn't notice. Test each component with this question: If it changes, what else will test?</p></div></section>
+<div class="hook"><b class="q">Why did the "Add Click" task take three weeks to complete?</b><p>In the small online store code, it was 40 files to work with PayPal: on a shopping cart page, in an order booking, even in the SMS function. <code>payme_</code> We had to rewrite the whole thing to add a new payment system, and we deleted all of the old payments. <b>software architecture</b> Today, we build the system so that each change stays in its own room.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,8 +662,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>The software structure of the information system</strong> (software architecture) The components of a system (modules, components, containers), their responsibilities, interfaces and interactions, as well as the set of decisions that underlie the choice of this structure. It is designed to meet non-functional requirements (comfort, scalability, security, adaptability). <b>the main means of implementation</b>It is.</p></div>
 
   <figure class="fig">
@@ -717,7 +717,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="The software structure" data-sub="Practical 17">
-  <h2>Development of the programming structure of the information system</h2>
+  <h2>Developing the software structure of an information system</h2>
   <p class="lead-p">The work plan: <b>1)</b> separation of containers (C4-2), <b>2)</b> dividing the main container into components and layers (C4-3), <b>3)</b> specifying interfaces, <b>4)</b> check correlations and calculate metrics, <b>5)</b> write the decision in ADR.</p>
 
   <h3>Sample assignment 1 . Component breakdown of the order module</h3>
@@ -725,18 +725,21 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Start with life lines in the Sequence diagram</div><p>Buyer → Order Controller → OrderService → WarehouseService, TolovService → Repository of the order Each lifeline is represented by a component candidate.</p></li>
     <li><div class="st-title">Write your responsibility in one sentence</div><p>The order service applies the order rules (minimum amount, balance, discount) and creates an order.</p></li>
-    <li><div class="st-title">Hide external systems behind the adapter</div><p>Payme, Click, SMS Gateway each with its own adapter. <code>Port of call</code> knows the interface: <code>create ((sum, order_id) → familiar_id</code>.</p></li>
+    <li><div class="st-title">Hide external systems behind the adapter</div><p>Payme, Click, SMS Gateway each with its own adapter. <code>TolovPorti</code> knows the interface: <code>yarat(summa, buyurtma_id) → tolov_id</code>.</p></li>
     <li><div class="st-title">Go to the Layer</div><p>Controllers presentation; services and domain objects business logic; repositories access to data; adapters integration (infrastructure).</p></li>
     <li><div class="st-title">Convert to folder structure</div><p>The architecture should be visible in the code: folder and packet names duplicate components.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">modular monolith: the structure of the folder (sample)</span>marketplays / order                 <span class="tc"># module = business opportunity</span>
-    api / controller.py is       <span class="tc"># presentation: HTTP request → DTO</span>
-    the service / order_service.py <span class="tc"># business logic, rules</span>
-    domain / order.py         <span class="tc"># essence and value objects</span>
-    storage/ order_storage.py  <span class="tc"># Access to data (SQL)</span>
-  ports.py or                      <span class="tc"># Interface of the TolovPort</span>
-    adapters/ payme.py click.py  <span class="tc"># integration: each provider separately</span>
-  directory/ ... repository_account/ ... notification/ ... general/ configuration, logs and errors     <span class="tc"># the stable part that everyone is leaning on</span></pre>
+  <pre class="code"><span class="code-cap">modular monolith: folder structure (sample)</span>marketpleys/
+  buyurtma/                 <span class="tc"># modul = biznes imkoniyat</span>
+    api/        kontroller.py       <span class="tc"># taqdimot: HTTP so‘rov → DTO</span>
+    xizmat/     buyurtma_xizmati.py <span class="tc"># biznes-mantiq, qoidalar</span>
+    domen/      buyurtma.py         <span class="tc"># mohiyat va qiymat ob’ektlari</span>
+    ombor/      buyurtma_ombori.py  <span class="tc"># ma’lumotlarga kirish (SQL)</span>
+  tolov/
+    portlar.py                      <span class="tc"># TolovPorti interfeysi</span>
+    adapterlar/ payme.py  click.py  <span class="tc"># integratsiya: har bir provayder alohida</span>
+  katalog/ …   ombor_hisobi/ …   bildirishnoma/ …
+  umumiy/      konfiguratsiya, log, xatolar     <span class="tc"># hamma tayanadigan barqaror qism</span></pre>
 
   <h3>Interface Contract of components</h3>
   <p>Components don't interact with each other, they just communicate through the interface -- and here is a contract written in Python: business logic doesn't know which provider you are using.</p>
@@ -785,7 +788,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       #a17-lay .a17-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
       #a17-lay .a17-fb:empty{display:none}
     </style>
-    <h4 style="margin-top:0">: two-dimensional: Layer constructor</h4>
+    <h4 style="margin-top:0">:ik-olcham: Layer builder</h4>
     <div class="a17-tabs"></div>
     <div class="a17-pool"></div>
     <div class="a17-layers"></div>
@@ -857,7 +860,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       #a17-adv .a17-bar.top .a17-b i{background:#FDE68A}
       #a17-adv .a17-why{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">: architectural consultant</h4>
+    <h4 style="margin-top:0">:ik-tarozi: Architecture advisor</h4>
     <div class="a17-sl"></div>
     <div class="a17-res"></div>
     <div class="a17-why"></div>
@@ -891,18 +894,24 @@ print(xizmat.rasmiylashtir(102, 5000))
   </script>
 
   <h3>Model assignment 3 . Writing the decision in ADR</h3>
-  <pre class="code"><span class="code-cap">ADR-003: Order system architecture</span><b>The state:</b>     Adopted (2026-03-10)
-<b>Context is</b>  5 developers, 1 team; first version in 4 months; 10x download on promotion days (mainly catalog and payment); DevOps experience average.
-<b>Decision:</b>     The modular monolith: order, catalog, payment, warehouse_account, notification modules; the modules communicate only through open interfaces; communication with SMS and logistics is message queue (asynchronous).
-<b>Other options:</b>
-  1) Microservices rejected: the operational load for 1 team is large, and the timeframe is short. 2) Simple layer monolith rejected: 5 business-module boundaries are lost.
-<b>Consequences:</b>
-  + one deployment, one database transaction, easy debug; + the catalog is open for subsequent allocation to a separate service (border ready); − the entire application will be scaled together; − it is necessary to control the module boundary with linter.</pre>
+  <pre class="code"><span class="code-cap">ADR-003: Order system architecture</span><b>Holat:</b>     Qabul qilingan (2026-03-10)
+<b>Kontekst:</b>  5 dasturchi, 1 jamoa; birinchi versiya 4 oyda; aksiya kunlari
+           yuklama 10 baravar oshadi (asosan katalog va to‘lov); DevOps tajribasi o‘rtacha.
+<b>Qaror:</b>     Modulli monolit: buyurtma, katalog, to‘lov, ombor_hisobi, bildirishnoma
+           modullari; modullar faqat ochiq interfeyslar orqali gaplashadi;
+           SMS va logistika bilan aloqa — xabar navbati orqali (asinxron).
+<b>Muqobillar:</b>
+  1) Mikroservislar — rad etildi: 1 jamoa uchun operatsion yuk katta, muddat qisqa.
+  2) Oddiy qatlamli monolit — rad etildi: 5 ta biznes-modul chegarasi yo‘qoladi.
+<b>Oqibatlar:</b>
+  + bitta joylashtirish, bitta baza tranzaksiyasi, oson debug;
+  + katalogni keyinchalik alohida xizmatga ajratish yo‘li ochiq (chegara tayyor);
+  − butun ilova birga masshtablanadi; − modul chegarasini linter bilan nazorat qilish shart.</pre>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Anticipate the consequences of architecture"><script type="application/json">
   [{"t":"Sikl","task":"<p>the order module calls the store_account (to reduce the balance), and the store_account calls the order (to stop the order when the balance runs out).</p>","predict":{"q":"What's the main consequence?","o":["The two modules become effectively one module: they cannot be modified, tested or separated.","There is no problem","The system works faster","Only compilation slows down"],"a":0},"result":"The cyclic relationship two modules overlap each other.","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"Solution: The store_account announces the event of Out of stock, and the order subscribes to it (the binding is one-sided)."},
-   {"t":"SQL kontrollerda","task":"<p>Directly inside the controller <code>SELECT ... from command</code> Now I needed the same information in another API for a mobile app.</p>","predict":{"q":"Nima bo‘ladi?","o":["SQL and business rules are moved to the second controller Duplicates and inconsistencies","None Controller is reused","The database caches automatically","Mobile app not working"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"The presentation layer also served as data entry and business logic (low cohesion, no layer boundary).","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
+   {"t":"SQL kontrollerda","task":"<p>Directly inside the controller <code>SELECT … FROM buyurtma</code> Now I needed the same information in another API for a mobile app.</p>","predict":{"q":"Nima bo‘ladi?","o":["SQL and business rules are moved to the second controller Duplicates and inconsistencies","None Controller is reused","The database caches automatically","Mobile app not working"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"The presentation layer also served as data entry and business logic (low cohesion, no layer boundary).","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
    {"t":"Microservice and transaction","task":"<p>Order and Pay are separate microservices, each with its own database. The payment is successful, but the order service crashes at that moment.</p>","predict":{"q":"What's the status of the data?","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","Both will be automatically cancelled","The base transaction returns all","This may not be a problem"],"a":0},"result":"Distributed mismatch: a single transaction does not involve two databases.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"The hidden cost of these microservices is obviously written in the ADR."},
    {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["A stable module is linked to an unstable external library 12 modules are at risk if the payment changes","Hech narsa","Slowing down general module only","Payme tezlashadi"],"a":0},"result":"Ce went from 0 to 1, the most reliable module became dependent on an external provider.","why":"Principle of stable dependencies: a module should only rely on modules that are more stable than it.","more":"The plug should only stay inside the adapters."}]
   </script></div>
@@ -915,14 +924,14 @@ print(xizmat.rasmiylashtir(102, 5000))
     <li>Method from context: team, deadline, load, DevOps. The decision is written to ADR.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">Second class:</span><b>Marketplays</b>Adding a new provider because the payment adapters are separated One new file and configuration.</div>
-    <div><span class="e">: two hearts:</span><b>The clinic</b>Integration with my.gov.uz or any other government service is behind the adapter: if the API of the service changes, queue logic will not be affected.</div>
-    <div><span class="e">Student to student:</span><b>The University</b>The evaluation rule is in the rules component: if the rule changes, the controllers and base scheme do not change.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketplace</b>Because payment adapters are separated, adding a new provider means one new file and a setting.</div>
+    <div><span class="e">:ik-yurak:</span><b>Clinic</b>Integration with my.gov.uz or another government service sits behind an adapter: if the service’s API changes, the queue logic is not touched.</div>
+    <div><span class="e">:ik-talaba:</span><b>University</b>The grading regulation lives in the “rules” component: if the regulation changes, the controllers and database schema do not.</div>
   </div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">8 tasks in easy → difficult order. 35 tasks small linters of architectural analysis: they are used as automatic checks on real projects.</p>
 
   <div class="w-match" data-title="1 . Concept and example of architecture"><script type="application/json">
@@ -1105,11 +1114,11 @@ else:
     <h3>Boss level: architectural linter</h3>
     <p>Combine the 35 tasks into one tool. Input: k and k row module layer, then m and m row A B. Output order: <span class="xp">+ 70 XP</span></p>
     <ol>
-      <li>(a) each upward dependence: <code>BUZILISH: A -&gt; B. Other</code>;</li>
-      <li><code>Breaches: N</code>;</li>
-      <li><code>Cycle: current</code> or <code>Cycle: not</code> (according to all modules);</li>
-      <li><code>The most unstable: X (I=0.00)</code> The largest module I (first in alphabetical order if equal);</li>
-      <li><code>The most stable: Y (I=0.00)</code> The smallest module I (first in alphabetical order if it is equal). For an unrelated module , I = 0</li>
+      <li>(a) each upward dependence: <code>BUZILISH: A -&gt; B</code>;</li>
+      <li><code>Buzilishlar: N</code>;</li>
+      <li><code>Sikl: bor</code> or <code>Sikl: yo‘q</code> (according to all modules);</li>
+      <li><code>Eng beqaror: X (I=0.00)</code> The largest module I (first in alphabetical order if equal);</li>
+      <li><code>Eng barqaror: Y (I=0.00)</code> The smallest module I (first in alphabetical order if it is equal). For an unrelated module , I = 0</li>
     </ol>
     <div class="w-py" id="py-6" data-title="Linter of architecture" data-rows="18" data-stdin="5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov">
     <script type="text/plain" class="kod">
@@ -1249,8 +1258,8 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>← Previous lesson</small><b>Exercise 16 - Designing the user interface</b></a><a class="next" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>Next class →</small><b>Practice 18 - Organization of data exchange in the information system</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li Based on the scientific program of Information systems design (ATL1106) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>← Previous lesson</small><b>Practical class 16. Designing the user interface</b></a><a class="next" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>Next lesson →</small><b>Practical class 18. Organizing data exchange in an information system</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Systems Design” course syllabus (ATL1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

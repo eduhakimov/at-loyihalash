@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice 20 Testing and debugging of information systems Design of information systems</title>
-<meta name="description" content="The system has been designed now it's time to try and deliberately override it. Today, you are going to systematically organize testing on the example of bus fares and clinic queues: equivalent grades and thresholds, decision tables, test-key and error report templates, quality metrics for your tests. ">
+<title>Practical class 20. Testing an information system and finding errors — Information Systems Design</title>
+<meta name="description" content="The system is designed; now it is time to deliberately try to “break” it. Today, using bus station ticket prices and a clinic queue as examples, you will organise testing systematically: equivalence classes and boundary values, decision tables, test case and bug report templates, quality metrics.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "atl", "title": "Testing and detection of errors in the information system", "lead": "Now that the system is designed, it's time to try and deliberately override it. Today you have a systematic way of testing -- like at the bus station ticket price or in the clinic queue: equivalent grades and thresholds, decision tables, test-key and error report templates, quality metrics -- how strong your tests are. <b>mutation testing</b> You're going to insert a bug into the program and see if it can be detected by testing.", "duration": "2 academic hours (80 minutes)", "goals": ["You can distinguish between levels and types of testing, so you can come up with a test strategy for the system.", "You can design a minimal but robust test suite with the equivalent classes and boundary values method.", "You can fully test complex business rules through decision tables", "You can write test-keys and error reports in a standard form, distinguishing severity from priority.", "you can evaluate the quality of a test set by mutation testing", "You can calculate quality metrics like defect density, DRE and throughput"], "plan": ["Testing and detection of errors in the information system"], "file": "20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "atl", "title": "Testing an information system and finding errors", "lead": "The system is designed; now it is time to deliberately try to “break” it. Today, using bus station ticket prices and a clinic queue as examples, you will organise testing systematically: equivalence classes and boundary values, decision tables, test case and bug report templates, quality metrics. And you will measure how strong your tests are with <b>mutation testing</b>: errors are deliberately injected into the program to check whether the tests can catch them.", "duration": "2 academic hours (80 minutes)", "goals": ["You can distinguish between levels and types of testing, so you can come up with a test strategy for the system.", "You can design a minimal but robust test suite with the equivalent classes and boundary values method.", "You can fully test complex business rules through decision tables", "You can write test-keys and error reports in a standard form, distinguishing severity from priority.", "you can evaluate the quality of a test set by mutation testing", "You can calculate quality metrics like defect density, DRE and throughput"], "plan": ["Testing an information system and finding errors"], "file": "20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Design of information systems</span></a>
-  <span class="crumb">/ Practical training / Practice 20</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
+  <span class="crumb">/ Practical class / Practical class 20</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,19 +631,19 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Design of information systems</span>
-  <h1>Testing and detection of errors in the information system</h1>
-  <p class="lead">Now that the system is designed, it's time to try and deliberately override it. Today you have a systematic way of testing -- like at the bus station ticket price or in the clinic queue: equivalent grades and thresholds, decision tables, test-key and error report templates, quality metrics -- how strong your tests are. <b>mutation testing</b> You're going to insert a bug into the program and see if it can be detected by testing.</p>
+  <span class="kicker">Practical class · Information systems design</span>
+  <h1>Testing an information system and finding errors</h1>
+  <p class="lead">The system is designed; now it is time to deliberately try to “break” it. Today, using bus station ticket prices and a clinic queue as examples, you will organise testing systematically: equivalence classes and boundary values, decision tables, test case and bug report templates, quality metrics. And you will measure how strong your tests are with <b>mutation testing</b>: errors are deliberately injected into the program to check whether the tests can catch them.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>20th practical training</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 20</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: small size: <b>UML and project</b> · designers</span>
-    <span class="chip">The function of the test is to find errors</span>
+    <span class="chip">:ik-olcham: <b>UML and design</b> · builders</span>
+    <span class="chip">⚡ A test’s job is to find bugs</span>
   </div>
   <div class="num">20</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can distinguish between levels and types of testing, so you can come up with a test strategy for the system.</li><li>You can design a minimal but robust test suite with the equivalent classes and boundary values method.</li><li>You can fully test complex business rules through decision tables</li><li>You can write test-keys and error reports in a standard form, distinguishing severity from priority.</li><li>you can evaluate the quality of a test set by mutation testing</li><li>You can calculate quality metrics like defect density, DRE and throughput</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Testing and detection of errors in the information system</li></ol></div></div><div class="pyto"><p>A good tester doesn't ask, "Will the software work?" <b>Where does the application test?</b> Each requirement, each constraint and each transition state is a potential error space. <b>how many errors it can capture</b> as being a human.</p></div></section>
-<div class="hook"><b class="q">Why did a six-year-old get the price of admission and a five-year-old didn't?</b><p>The bus station introduced a new tariff rule: free for children under 6 years old (all 6). <code>years old &lt; 6</code> And the first week, we started getting complaints from parents of six-year-olds. <b>on the border</b> It's not the number of tests, it's where they are.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can distinguish between levels and types of testing, so you can come up with a test strategy for the system.</li><li>You can design a minimal but robust test suite with the equivalent classes and boundary values method.</li><li>You can fully test complex business rules through decision tables</li><li>You can write test-keys and error reports in a standard form, distinguishing severity from priority.</li><li>you can evaluate the quality of a test set by mutation testing</li><li>You can calculate quality metrics like defect density, DRE and throughput</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Testing an information system and finding errors</li></ol></div></div><div class="pyto"><p>A good tester doesn't ask, "Will the software work?" <b>Where does the application test?</b> Each requirement, each constraint and each transition state is a potential error space. <b>how many errors it can capture</b> as being a human.</p></div></section>
+<div class="hook"><b class="q">Why did a six-year-old get the price of admission and a five-year-old didn't?</b><p>The bus station introduced a new tariff rule: free for children under 6 years old (all 6). <code>yosh &lt; 6</code> And the first week, we started getting complaints from parents of six-year-olds. <b>on the border</b> It's not the number of tests, it's where they are.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,8 +662,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>Testing of the information system</strong> The process of running a system in controlled conditions to test for compliance and identify defects, comparing results with expected results, and documenting errors found. <b>have</b>But it's not just that they're <b>not available</b>And so the test methods serve as a systematic selection of where to look.</p></div>
 
   <figure class="fig">
@@ -679,7 +679,7 @@ code{color:var(--accent)}
           <rect x="20" y="36" width="150" height="30" rx="4"/><rect x="45" y="86" width="150" height="30" rx="4"/><rect x="70" y="136" width="150" height="30" rx="4"/><rect x="130" y="196" width="160" height="30" rx="4"/>
           <rect x="250" y="136" width="150" height="30" rx="4"/><rect x="275" y="86" width="150" height="30" rx="4"/><rect x="300" y="36" width="150" height="30" rx="4"/>
         </g>
-        <text x="95" y="56" fill="#EAF4FF">talablar</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">project of the module</text><text x="210" y="216" fill="#FDE68A">kod</text>
+        <text x="95" y="56" fill="#EAF4FF">requirements</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">project of the module</text><text x="210" y="216" fill="#FDE68A">kod</text>
         <text x="325" y="156" fill="#34D399">module (unit) test is performed</text><text x="350" y="106" fill="#34D399">the integration test</text><text x="375" y="56" fill="#34D399">system + acceptance test</text>
         <g stroke="#FDE68A" stroke-dasharray="4 3" fill="none"><path d="M172 51H297" marker-end="url(#a20-ar)"/><path d="M197 101H272" marker-end="url(#a20-ar)"/><path d="M222 151H247" marker-end="url(#a20-ar)"/></g>
         <text x="590" y="22" fill="#FDE68A" font-weight="600">The test pyramid</text>
@@ -694,13 +694,13 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 20.1 . Levels and types of tests (in the example of a clinical system)</div>
   <table><thead><tr><th>Level / type</th><th>What is checked</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Module (unit) is</td><td>separate function or class</td><td><code>head_points ((table, item)</code> whether to return a valid list</td></tr>
+    <tr><td>Module (unit) is</td><td>separate function or class</td><td><code>bosh_vaqtlar(jadval, band)</code> whether to return a valid list</td></tr>
     <tr><td>Integration</td><td>connection of components and external systems</td><td>API → base; queue → adapter for SMS</td></tr>
     <tr><td>System</td><td>system-wide requirements</td><td>patient wrote → SMS came → doctor saw in the table</td></tr>
     <tr><td>Acceptance of data</td><td>criteria of the customer</td><td>the chief doctor conducts the agreed scenarios himself</td></tr>
     <tr><td>Performance</td><td>response time under load</td><td>p95 for 500 concurrent users &lt; 2 seconds</td></tr>
     <tr><td>Security</td><td>Threats in Action 19</td><td>the patient sends a request with another card id → 403/404</td></tr>
-    <tr><td>Foydalanish qulayligi</td><td>Tasks in operation 16</td><td>User 5 performs the sign-in without support</td></tr>
+    <tr><td>Usability</td><td>Tasks in operation 16</td><td>User 5 performs the sign-in without support</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -712,7 +712,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Testing and debugging" data-sub="Practical 20">
-  <h2>Testing and detection of errors in the information system</h2>
+  <h2>Testing an information system and finding errors</h2>
   <p class="lead-p">The object of the operation <b>ticket price rule</b> (from the Specifications of Requirements in Practice 4): distance × 400 soums (conditional tariff); 06 years old free; 715 50% discount; 60 and older 30%; student 20% (no deductions are added, the largest is charged); at least 10 000 soums on a paid ticket; age beyond 0120 or distance ≤ 0 error.</p>
 
   <h3>Model assignment 1 . Equivalent classes and boundaries</h3>
@@ -725,13 +725,13 @@ code{color:var(--accent)}
   </ol>
   <div class="table-wrap"><div class="cap">Table 20.2 Test-keys (parts) of the following</div>
   <table><thead><tr><th>ID</th><th>Method</th><th>Age</th><th>Km from</th><th>Student</th><th>Expected</th></tr></thead><tbody>
-    <tr><td>TC-01 is</td><td>equivalent class</td><td>30</td><td>300</td><td>yo‘q</td><td>120 000</td></tr>
-    <tr><td>TC-02 is</td><td>chegara</td><td>6</td><td>300</td><td>yo‘q</td><td>0</td></tr>
-    <tr><td>TC-03 is</td><td>chegara</td><td>7</td><td>300</td><td>yo‘q</td><td>60 000</td></tr>
-    <tr><td>TC-04 is</td><td>chegara</td><td>60</td><td>300</td><td>yo‘q</td><td>84 000</td></tr>
+    <tr><td>TC-01 is</td><td>equivalent class</td><td>30</td><td>300</td><td>no</td><td>120 000</td></tr>
+    <tr><td>TC-02 is</td><td>boundary</td><td>6</td><td>300</td><td>no</td><td>0</td></tr>
+    <tr><td>TC-03 is</td><td>boundary</td><td>7</td><td>300</td><td>no</td><td>60 000</td></tr>
+    <tr><td>TC-04 is</td><td>boundary</td><td>60</td><td>300</td><td>no</td><td>84 000</td></tr>
     <tr><td>TC-05 is</td><td>kombinatsiya</td><td>10</td><td>300</td><td>ha</td><td>60 000 (the remaining 50%)</td></tr>
-    <tr><td>TC-06 is</td><td>the minimum price</td><td>30</td><td>20</td><td>yo‘q</td><td>10 000</td></tr>
-    <tr><td>TC-07 is</td><td>incorrect class</td><td>30</td><td>0</td><td>yo‘q</td><td>ERROR</td></tr>
+    <tr><td>TC-06 is</td><td>the minimum price</td><td>30</td><td>20</td><td>no</td><td>10 000</td></tr>
+    <tr><td>TC-07 is</td><td>incorrect class</td><td>30</td><td>0</td><td>no</td><td>ERROR</td></tr>
   </tbody></table></div>
 
   <h3>Lab: mutant hunter</h3>
@@ -752,18 +752,18 @@ code{color:var(--accent)}
       #a20-mut .a20-fb{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
       #a20-mut button.x{padding:0 6px;border-radius:6px;border:1px solid var(--bad);background:none;color:var(--bad);cursor:pointer}
     </style>
-    <h4 style="margin-top:0">Search: The Hunter of Mutants</h4>
+    <h4 style="margin-top:0">:ik-qidiruv: Mutant hunter</h4>
     <div class="a20-in">
       <label>Age <input type="number" class="a20-y" value="30" min="-5" max="130"></label>
       <label>Distance (km) <input type="number" class="a20-k" value="300" min="-5" max="2000"></label>
-      <label><input type="checkbox" class="a20-t"> talaba</label>
+      <label><input type="checkbox" class="a20-t"> student</label>
       <button class="btn sm primary a20-add" type="button">+ Adding a test</button>
       <button class="btn sm a20-clr" type="button">↻ Clear</button>
     </div>
     <div class="table-wrap"><table class="a20-tb"></table></div>
     <div class="a20-g"></div>
     <div class="a20-sc"></div>
-    <div class="a20-fb">Kamida bitta test qo‘shing. Maslahat: 20.2-jadvaldagi chegaralardan boshlang.</div>
+    <div class="a20-fb">Add at least one test. Hint: start with the boundaries in Table 20.2.</div>
   </div>
   <script>
   (function(){
@@ -791,7 +791,7 @@ code{color:var(--accent)}
     var T=[], tb=w.querySelector('.a20-tb'), g=w.querySelector('.a20-g'), sc=w.querySelector('.a20-sc'), fb=w.querySelector('.a20-fb');
     function fmt(v){ return v==='XATO'?'XATO':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
     function draw(){
-      tb.innerHTML='<tr><th>#</th><th>yosh</th><th>km</th><th>talaba</th><th>kutilgan (asl)</th><th></th></tr>'+T.map(function(t,i){ return '<tr><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+(t[2]?'ha':'yo‘q')+'</td><td>'+fmt(ASL(t[0],t[1],t[2]))+'</td><td><button class="x" type="button" data-i="'+i+'">✕</button></td></tr>'; }).join('');
+      tb.innerHTML='<tr><th>#</th><th>yosh</th><th>km</th><th>talaba</th><th>kutilgan (asl)</th><th></th></tr>'+T.map(function(t,i){ return '<tr><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+(t[2]?'ha':'no')+'</td><td>'+fmt(ASL(t[0],t[1],t[2]))+'</td><td><button class="x" type="button" data-i="'+i+'">✕</button></td></tr>'; }).join('');
       tb.querySelectorAll('button.x').forEach(function(b){ b.onclick=function(){ T.splice(+b.dataset.i,1); draw(); }; });
       var dead=0;
       g.innerHTML=M.map(function(m,i){
@@ -801,7 +801,7 @@ code{color:var(--accent)}
         return '<div class="a20-m '+st+'"><b>'+m[0]+(killer>=0?' — o‘ldirildi (test '+(killer+1)+')':(T.length?' — tirik':''))+'</b>'+m[1]+(killer>=0||(i===7&&dead===7)?'<br><small>'+m[2]+'</small>':'')+'</div>';
       }).join('');
       sc.textContent=T.length?('Mutatsion ball: '+dead+' / 7 (ekvivalent M8 hisobga olinmaydi) · testlar: '+T.length):'';
-      if(!T.length) fb.innerHTML='Kamida bitta test qo‘shing. Maslahat: 20.2-jadvaldagi chegaralardan boshlang.';
+      if(!T.length) fb.innerHTML='Add at least one test. Hint: start with the boundaries in Table 20.2.';
       else if(dead===7) fb.innerHTML=':ik-kubok: Barcha o‘ldiriladigan mutantlar yo‘q qilindi'+(T.length<=6?' — atigi '+T.length+' I\'m going to give you a test.':'. Endi testlar sonini kamaytirib ko‘ring: 6 ta yetadi.')+' Look at M8: Why is it alive?';
       else fb.innerHTML='There are living mutants. Read their descriptions, and imagine entering the room to see exactly that error.';
     }
@@ -816,25 +816,25 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 20.3 - Decision table (each column is test-key)</div>
   <table><thead><tr><th>Condition / action</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead><tbody>
     <tr><td>Who canceled</td><td>klinika</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
-    <tr><td>Hours remaining until reception</td><td>istalgan</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
-    <tr><td>Payment method</td><td>istalgan</td><td>karta</td><td>karta</td><td>naqd</td><td>istalgan</td></tr>
-    <tr><td><b>Going back</b></td><td>100%</td><td>100% (to the card)</td><td>50% (to the card)</td><td>50% (at the box office)</td><td>yo‘q</td></tr>
+    <tr><td>Hours remaining until reception</td><td>any</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
+    <tr><td>Payment method</td><td>any</td><td>card</td><td>card</td><td>naqd</td><td>any</td></tr>
+    <tr><td><b>Going back</b></td><td>100%</td><td>100% (to the card)</td><td>50% (to the card)</td><td>50% (at the box office)</td><td>no</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">For the Master</span><p>The decision table also examines the requirements: What if there are 24 hours left to draft it?, or what if the clinic cancels it with 1 hour left? If the specification doesn't answer this is <b>defect in the requirements</b>, the cheapest bug found without writing code.</p></div>
 
   <h3>Model assignment 3 . Report of an error</h3>
-  <pre class="code"><span class="code-cap">This is a bug .</span><b>Title:</b>   The ticket for a 6-year-old passenger is paid
-<b>The environment:</b>      This is the latest version of Cashier Application v2.3.1, Test Server , 2026-03-12
-<b>The steps:</b>   1) Direction: Andijan Tashkent (300 km) 2) Age: 6 3) Student: no 4) Calculation of the cost is required
-<b>Expected:</b>   0 soums (required TR-07: 06 years old free)
-<b>True is:</b>    60 000 soums
-<b>The severity:</b>  High (incorrectly charged)    <b>Priority:</b> Emergency (every day at the checkout)
-<b>Added by:</b>      screenshot, snippet from the server log
-<b>Likely cause:</b> years old &lt; 6 condition (age) &lt;= 6 should be) Boundary error</pre>
+  <pre class="code"><span class="code-cap">BUG-0147</span><b>Sarlavha:</b>   6 yoshli yo‘lovchiga chipta pullik hisoblanmoqda
+<b>Muhit:</b>      kassa ilovasi v2.3.1, test serveri, 2026-03-12
+<b>Qadamlar:</b>   1) Yo‘nalish: Andijon — Toshkent (300 km)  2) Yosh: 6  3) Talaba: yo‘q  4) «Narxni hisoblash»
+<b>Kutilgan:</b>   0 so‘m (talab TR-07: «0–6 yosh — bepul»)
+<b>Haqiqiy:</b>    60 000 so‘m
+<b>Jiddiylik:</b>  Yuqori (noto‘g‘ri to‘lov olinadi)    <b>Ustuvorlik:</b> Shoshilinch (har kuni kassada)
+<b>Ilova:</b>      skrinshot, server jurnali parchasi
+<b>Taxminiy sabab:</b> yosh &lt; 6 sharti (yosh &lt;= 6 bo‘lishi kerak) — chegaraviy qiymat xatosi</pre>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="What does the test set hold?"><script type="application/json">
-  [{"t":"The Four Good Tests","task":"<p>Tests: age 3, 10, 30, 65 (distance 300, no student) In the program <code>years old &gt; 60</code> has an error (should be 60).</p>","predict":{"q":"Did the tests detect a bug?","o":["Yo‘q — 60 tekshirilmagan","Yes 65 holds it","Yes 30 holds it","Ma’lum emas"],"a":0},"result":"<b>Topmaydi.</b>","why":"65 takes a discount on both terms, only 60 makes the difference.","more":"The representative for each class + each limit is the minimal strong set."},
+  [{"t":"The Four Good Tests","task":"<p>Tests: age 3, 10, 30, 65 (distance 300, no student) In the program <code>yosh &gt; 60</code> has an error (should be 60).</p>","predict":{"q":"Did the tests detect a bug?","o":["Yo‘q — 60 tekshirilmagan","Yes 65 holds it","Yes 30 holds it","Ma’lum emas"],"a":0},"result":"<b>Topmaydi.</b>","why":"65 takes a discount on both terms, only 60 makes the difference.","more":"The representative for each class + each limit is the minimal strong set."},
    {"t":"Move the result out of the application","task":"<p>The tester ran the program to record expected results, and then transferred the resulting values to a table that contained student-child discounts (70%).</p>","predict":{"q":"Will this detect an error?","o":["No accepted test error as expected","Ha, avtomatik","Yes, because the test is red.","Performance test only"],"a":0},"result":"<b>Not found</b> tests the current behavior of a program.","why":"The test interval should be a specification, not an application.","more":"The expected result is calculated manually from the request , and linked to the request ID (tracking)."},
    {"t":"Seriousness and Priority","task":"<p>On the bus station's website, \"Annual Report\", which is used only once a year, has been dropped in large quantities (a serious mistake).</p>","predict":{"q":"What is usually the first thing to be corrected?","o":["Imlo xatosini — tez, arzon va hamma ko‘radi; hisobot keyingi rejali relizga","Faqat hisobotni","Do not fix both","Unknown, but seriousness is important"],"a":0},"result":"The superiority comes from the business context.","why":"Severity (technical impact) and priority (business urgency) are two different measures.","more":"Xato hisobotida ikkalasi alohida maydon; ustuvorlikni mahsulot egasi belgilaydi."},
    {"t":"100% qamrov","task":"<p>All the rows of the price function were tested (row coverage 100%), but the mutation score is 4/7.</p>","predict":{"q":"What does this mean?","o":["Code executed, but tests do not adequately verify the result","Testlar mukammal","Mutation test failed","No errors in the program"],"a":0},"result":"Qamrov is necessary, but not sufficient.","why":"Completion of the line does not mean that it has been validated: boundaries and combinations may be skipped.","more":"So we measure quality by a number of metrics: coverage, mutation score, DRE."}]
@@ -848,14 +848,14 @@ code{color:var(--accent)}
     <li>Quality of the test: coverage + mutation score; quality of the process: DRE, defect density.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">two buses:</span><b>The bus station</b>When the definition changes, the regression set re-checks all of the boundaries in a few seconds.</div>
-    <div><span class="e">Student to student:</span><b>The University</b>Limits 55/71/86 in the assessment rules Mandatory test keys before each runway.</div>
-    <div><span class="e">: two hearts:</span><b>The clinic</b>If the refund policy is written in a decision table, there will be less conflict with the patient: it's the same for everyone and proven.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Bus station</b>When a tariff changes, the regression suite rechecks all the boundaries in a few seconds.</div>
+    <div><span class="e">:ik-talaba:</span><b>University</b>The 55/71/86 thresholds in the grading regulation are mandatory test cases before every release.</div>
+    <div><span class="e">:ik-yurak:</span><b>Clinic</b>If the refund rule is written as a decision table, there are fewer disputes with patients: the rule is the same for everyone and tested.</div>
   </div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">Eight tasks in easy → difficult order. <b>tests</b> The test measures their power against mutants.</p>
 
   <div class="w-match" data-title="1.Test level and example"><script type="application/json">
@@ -871,7 +871,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2 . Test design methods"><script type="application/json">
   [{"q":"HEMIS: score 0100, threshold of 55. What is the minimum set for the boundary value method?","o":["−1, 0, 54, 55, 100, 101","0, 50, 100","55","10, 20, 30, 40"],"a":0,"e":"The two sides of each boundary: the range edges and the transition boundary."},
    {"q":"How many columns in the full decision table for 3 independent yes/no conditional statements?","o":["8","3","6","9"],"a":0,"e":"2³ = 8 kombinatsiya; ba’zilari birlashtirilishi (qisqartirilishi) mumkin."},
-   {"q":"Order states: new → shipped → sent → delivered. Which method is the direct transition test from new to delivered?","o":["Test of state transitions (incorrect transition)","Ekvivalent sinflar","Unumdorlik","Foydalanish qulayligi"],"a":0,"e":"State transition testing checks for permitted and prohibited transitions."},
+   {"q":"Order states: new → shipped → sent → delivered. Which method is the direct transition test from new to delivered?","o":["Test of state transitions (incorrect transition)","Ekvivalent sinflar","Unumdorlik","Usability"],"a":0,"e":"State transition testing checks for permitted and prohibited transitions."},
    {"q":"What is an equivalent mutant?","o":["The code has been changed, but the behavior is identical to the original No test can kill","A mutant that kills all tests","Mutant created twice","Mutant that cannot be compiled"],"a":0,"e":"When a mutation score is calculated, equivalent mutants are excluded."},
    {"q":"When is the test considered passed?","o":["When the actual result is equal to the predicted expected result","When the program is terminated without errors","Testchi qoniqsa","If something pops up on the screen"],"a":0,"e":"A test without an oracle is not a test."}]
   </script></div>
@@ -1116,12 +1116,12 @@ print(" ".join(bosh) if bosh else "Bo‘sh vaqt yo‘q")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: analyzer of test results</h3>
-    <p>The CI system logged the nightly regression results: n and n rows <code>test_id module result by ms</code> (result pass or fail; the same test may have been run more than once). <span class="xp">+ 80 of XP</span></p>
+    <p>The CI system logged the nightly regression results: n and n rows <code>test_id modul natija ms</code> (result pass or fail; the same test may have been run more than once). <span class="xp">+ 80 of XP</span></p>
     <ol>
       <li><code>Pass rate: X%</code> 1 room, according to all records;</li>
-      <li><code>Unstable tests: t2 , t7</code> Tests with both pass and fail (in alphabetical order) or <code>not available</code>;</li>
-      <li>each module with collapses: <code>module: k of the fall</code> k decreasing order, if equal by name;</li>
-      <li><code>Slowest: test_id (ms or ms)</code> largest ms is equal to first encounter.</li>
+      <li><code>Beqaror testlar: t2, t7</code> Tests with both pass and fail (in alphabetical order) or <code>yo‘q</code>;</li>
+      <li>each module with collapses: <code>modul: k ta yiqilish</code> k decreasing order, if equal by name;</li>
+      <li><code>Eng sekin: test_id (ms ms)</code> largest ms is equal to first encounter.</li>
     </ol>
     <div class="w-py" id="py-6" data-title="Analyst of test results" data-rows="16" data-stdin="8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400">
     <script type="text/plain" class="kod">
@@ -1233,8 +1233,8 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>← Previous lesson</small><b>Practice 19 . Organization of the security of information systems</b></a><a class="next" href="21_Kichik_axborot_tizimi_loyihasini_ishlab_chiqish_va_taqdim_eti.html"><small>Next class →</small><b>Practice 21 . Development and presentation of the project for a small information system</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li Based on the scientific program of Information systems design (ATL1106) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>← Previous lesson</small><b>Practical class 19. Organizing the security of an information system</b></a><a class="next" href="21_Kichik_axborot_tizimi_loyihasini_ishlab_chiqish_va_taqdim_eti.html"><small>Next lesson →</small><b>Practical class 21. Developing and presenting a small information system project</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Systems Design” course syllabus (ATL1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

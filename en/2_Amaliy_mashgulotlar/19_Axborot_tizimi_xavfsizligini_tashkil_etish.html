@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice 19 . Organization of information system security Design of information systems</title>
-<meta name="description" content="Diagnostics in the clinic system, pricing at HEMIS, card payments on a marketplace - these are the most valuable pieces of data for an attacker. Today you're organizing security at the project stage: modeling threats with STRIDE, role-based access control (RBAC) matrix, correct password storage, SQL in">
+<title>Practical class 19. Organizing the security of an information system — Information Systems Design</title>
+<meta name="description" content="Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "Organization of security of the information system", "lead": "Diagnoses in the clinic system, prices at HEMIS, card payments on a marketplace -- these are some of the most valuable pieces of data for an attacker. STRIDE includes threat modeling, a role-based access control (RBAC) matrix, proper password storage, SQL injection protection, blocking policy and an immutable audit log.", "duration": "2 academic hours (80 minutes)", "goals": ["You can use the STRIDE threat model for system data streams", "You can evaluate the risk by selecting appropriate protection for each threat", "You can design an RBAC matrix based on the principle of least privilege", "you can implement a password policy and password slow caching with salt (PBKDF2)", "you can delete the SQL injection with a parameterized query", "You can block access and design an audit log (with a trigger)"], "plan": ["Organization of security of the information system"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "Organizing the security of an information system", "lead": "Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker. Today you will build in security at the design stage: threat modelling with STRIDE, a role-based access control (RBAC) matrix, proper password storage, protection against SQL injection, a lockout policy and an immutable audit log.", "duration": "2 academic hours (80 minutes)", "goals": ["You can use the STRIDE threat model for system data streams", "You can evaluate the risk by selecting appropriate protection for each threat", "You can design an RBAC matrix based on the principle of least privilege", "you can implement a password policy and password slow caching with salt (PBKDF2)", "you can delete the SQL injection with a parameterized query", "You can block access and design an audit log (with a trigger)"], "plan": ["Organizing the security of an information system"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Design of information systems</span></a>
-  <span class="crumb">/ Practical training / Practice 19</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
+  <span class="crumb">/ Practical class / Practical class 19</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Design of information systems</span>
-  <h1>Organization of security of the information system</h1>
-  <p class="lead">Diagnoses in the clinic system, prices at HEMIS, card payments on a marketplace -- these are some of the most valuable pieces of data for an attacker. STRIDE includes threat modeling, a role-based access control (RBAC) matrix, proper password storage, SQL injection protection, blocking policy and an immutable audit log.</p>
+  <span class="kicker">Practical class · Information systems design</span>
+  <h1>Organizing the security of an information system</h1>
+  <p class="lead">Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker. Today you will build in security at the design stage: threat modelling with STRIDE, a role-based access control (RBAC) matrix, proper password storage, protection against SQL injection, a lockout policy and an immutable audit log.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>19th practical training</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 19</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: small size: <b>UML and project</b> · designers</span>
-    <span class="chip">Security starts at the drawing board</span>
+    <span class="chip">:ik-olcham: <b>UML and design</b> · builders</span>
+    <span class="chip">⚡ Security begins on the diagram</span>
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can use the STRIDE threat model for system data streams</li><li>You can evaluate the risk by selecting appropriate protection for each threat</li><li>You can design an RBAC matrix based on the principle of least privilege</li><li>you can implement a password policy and password slow caching with salt (PBKDF2)</li><li>you can delete the SQL injection with a parameterized query</li><li>You can block access and design an audit log (with a trigger)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organization of security of the information system</li></ol></div></div><div class="pyto"><p>Adding security to the end of a project is like putting in foundations for a prefabricated house. For each requirement, diagram and table ask one question: <b>Who can abuse it, and how?</b> Answers Security requirements.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can use the STRIDE threat model for system data streams</li><li>You can evaluate the risk by selecting appropriate protection for each threat</li><li>You can design an RBAC matrix based on the principle of least privilege</li><li>you can implement a password policy and password slow caching with salt (PBKDF2)</li><li>you can delete the SQL injection with a parameterized query</li><li>You can block access and design an audit log (with a trigger)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing the security of an information system</li></ol></div></div><div class="pyto"><p>Adding security to the end of a project is like putting in foundations for a prefabricated house. For each requirement, diagram and table ask one question: <b>Who can abuse it, and how?</b> Answers Security requirements.</p></div></section>
 <div class="hook"><b class="q">How did the student change his grade to 5?</b><p>Address of the university ' s old grading system teacher page <code>/baho/tahrir?id=1520</code> A student opens a rating page and changes the number of addresses on it. The page is opened, and Saves works. It just checks to see if it's in the system, not whether or not this user has permission to edit that rating. <b>in the project</b> The first thing I noticed was that the access control rules were not written anywhere.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -656,14 +656,14 @@ code{color:var(--accent)}
    {"t":"RBAC (Role-based Access Control)","d":"Huquqlar foydalanuvchiga emas, <b>rol</b>ga beriladi (bemor, shifokor, registrator); foydalanuvchi rolga biriktiriladi. Qo‘shimcha shartlar (faqat o‘z kartasi) — atributga asoslangan qoidalar (ABAC)."},
    {"t":"Least privilege","d":"Each user and application component will only have the minimum permissions necessary for their task."},
    {"t":"Hash and salt (hash + salt)","d":"Parol saqlanmaydi — undan bir tomonlama xesh saqlanadi. Tuz — har bir foydalanuvchi uchun tasodifiy qo‘shimcha; bir xil parollar har xil xeshga aylanadi. Sekin funksiyalar: PBKDF2, bcrypt, Argon2."},
-   {"t":"SQL injection","d":"Whether user- typed text remains part of the SQL query: <code>I'm going to --</code> deactivates password checking. Protects parameterized requests."},
+   {"t":"SQL injection","d":"Whether user- typed text remains part of the SQL query: <code>sardor' --</code> deactivates password checking. Protects parameterized requests."},
    {"t":"Audit log","d":"An immutable record of who changed what, when and from which value to which."}
   ]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="callout def"><span class="ct">Definition</span><p><strong>Organization of security of the information system</strong> The process of identifying protected assets (data, services), modeling threats to them, assessing risk and converting technical (authentication, access control, encryption, audit) and organizational (policy, roles, procedures) measures that mitigate risks into project requirements. The processing of personal data in Uzbekistan is regulated by a separate law In the healthcare and education systems, these requirements will be included in the draft.</p></div>
 
   <figure class="fig">
@@ -699,7 +699,7 @@ code{color:var(--accent)}
     <tr><td><b>S is</b>poofing</td><td>autentifikatsiya</td><td>logging in on behalf of a doctor with a stolen password</td><td>strong password, 2FA, and lock</td></tr>
     <tr><td><b>T by</b>of ampere</td><td>yaxlitlik</td><td>change the diagnostic or assessment record</td><td>authorization, parameterized SQL, signature and audit</td></tr>
     <tr><td><b>R is</b>and epudiation</td><td>javobgarlik</td><td>I didn ' t write this recipe</td><td>fixed audit log, time stamp</td></tr>
-    <tr><td><b>I to</b>nformation disclosure</td><td>maxfiylik</td><td>Patient list is leaked through open API</td><td>RBAC, encryption (TLS based), minimal response</td></tr>
+    <tr><td><b>I to</b>nformation disclosure</td><td>confidentiality</td><td>Patient list is leaked through open API</td><td>RBAC, encryption (TLS based), minimal response</td></tr>
     <tr><td><b>D. Other</b>enial of service</td><td>availability</td><td>mass requests to the subscription page</td><td>rate limit, cache, and scale</td></tr>
     <tr><td><b>E and</b>levation of privilege</td><td>avtorizatsiya</td><td>the patient opens another card by changing the id of the destination</td><td>server-side rights + ownership checks for each request</td></tr>
   </tbody></table></div>
@@ -713,7 +713,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Organization of security" data-sub="Practical 19">
-  <h2>Organization of security of the information system</h2>
+  <h2>Organizing the security of an information system</h2>
   <p class="lead-p">The work plan: <b>1)</b> assets and data flows, <b>2)</b> STRIDE threat model and risk assessment, <b>3)</b> the access control matrix, <b>4)</b> authentication and password storage, <b>5)</b> protection at the code level (injection), <b>6)</b> Each falls under the Security section of the project document.</p>
 
   <h3>Example assignment 1 . Clinic: the threat model</h3>
@@ -749,7 +749,7 @@ code{color:var(--accent)}
       #a19-str .a19-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
       #a19-str .a19-fb:empty{display:none}
     </style>
-    <h4 style="margin-top:0">: two shields: STRIDE classifier</h4>
+    <h4 style="margin-top:0">:ik-qalqon: STRIDE classifier</h4>
     <div class="a19-tabs"></div>
     <div class="a19-pool"></div>
     <div class="a19-bins"></div>
@@ -817,7 +817,7 @@ code{color:var(--accent)}
       #a19-rbac .a19-fb:empty{display:none}
       #a19-rbac .a19-wr{overflow-x:auto}
     </style>
-    <h4 style="margin-top:0">: two-key: RBAC matrix builder clinic</h4>
+    <h4 style="margin-top:0">:ik-kalit: RBAC matrix builder — clinic</h4>
     <p style="font-size:.88rem;margin-top:0">Change the cell state by clicking: <b>—</b> (not found) → <b>HA</b> (allowed) → <b>Itself</b> (Conditional: only apply to yourself/your patients) Follow the principle of least privilege.</p>
     <div class="a19-wr"><div class="table-wrap"><table class="a19-t"></table></div></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a19-chk2" type="button">Check by Policy</button><span class="a19-sc2" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
   <h3>Model assignment 3 . Save the password: false to true</h3>
   <div class="table-wrap"><div class="cap">Table 19.3 . Methods of storing passwords</div>
   <table><thead><tr><th>Method</th><th>What sometimes costs</th><th>If the database is stolen</th></tr></thead><tbody>
-    <tr><td>Plaintext</td><td><code>Spring of 2026!</code></td><td>all passwords instantly known</td></tr>
+    <tr><td>Plaintext</td><td><code>Bahor2026!</code></td><td>all passwords instantly known</td></tr>
     <tr><td>Encrypted</td><td>shifrmatn</td><td>unlock all if the key is also stolen</td></tr>
     <tr><td>Fast hash (MD5, SHA-256), unsalted</td><td>xesh</td><td>fast with pre-built tables and GPUs; same passwords , same hash</td></tr>
     <tr><td><b>Slow hash + salt</b> (PBKDF2, bcrypt, Argon2)</td><td>algorithm, iteration, salt and hash</td><td>You have to guess each password separately, very slowly.</td></tr>
@@ -884,7 +884,7 @@ for n in (1_000, 20_000, 100_000):
   <div class="w-trials" data-title="What does the attacker do?"><script type="application/json">
   [{"t":"Entry with commentary","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"Nima bo‘ladi?","o":["Log in as administrator without a password","Sintaksis xatosi","Access is denied","Delete all users"],"a":0},"result":"Password verification becomes a comment <b>log in without password</b>.","why":"So‘rov <code>WHERE login = 'sardor' --' AND …</code> bo‘ladi; <code>--</code> dan keyingi hamma narsa izoh.","more":"Himoya: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — kiritilgan matn hech qachon SQL kod bo‘lmaydi."},
    {"t":"Identical hashes","task":"<p>The database has been hacked. <code>parol_xesh</code> the same value unsalted SHA-256.</p>","predict":{"q":"How does an attacker use this?","o":["Bitta parolni topsa — 40 ta hisob ochiladi; ehtimol bu juda oddiy parol","Can ' t do anything","Opens only one account","Cannot restore the cache"],"a":0},"result":"A one-time guess is 40 accounts.","why":"In a saltless cache, the same password provides the same hash and there are ready-made hash tables of popular passwords.","more":"A random salt + slow function for each user."},
-   {"t":"Hidden button on the frontend","task":"<p>The Record diagnosis button on the patient page is hidden with CSS. API <code>POST / reports</code> It only checks the token.</p>","predict":{"q":"Can the patient write a diagnosis?","o":["Yes Send the query directly","No button is visible","Only with the administrator’s permission","Your browser doesn ' t support this"],"a":0},"result":"<b>It is</b>(Elevation of privilege) and the other .","why":"The interface is not a security boundary. The server must verify the role and ownership of each API request.","more":"Each cell in the RBAC matrix is a server-side test key."},
+   {"t":"Hidden button on the frontend","task":"<p>The Record diagnosis button on the patient page is hidden with CSS. API <code>POST /tashxislar</code> It only checks the token.</p>","predict":{"q":"Can the patient write a diagnosis?","o":["Yes Send the query directly","No button is visible","Only with the administrator’s permission","Your browser doesn ' t support this"],"a":0},"result":"<b>It is</b>(Elevation of privilege) and the other .","why":"The interface is not a security boundary. The server must verify the role and ownership of each API request.","more":"Each cell in the RBAC matrix is a server-side test key."},
    {"t":"Cheksiz urinish","task":"<p>There is no limit to the number of login attempts, and an error will be returned immediately.</p>","predict":{"q":"The biggest threat?","o":["Auto-select the password (brute force)","There is no risk","Only the server is slowing down","Forgot the user password"],"a":0},"result":"Vocabulary and brute-force attacks.","why":"Bot soniyasiga minglab parolni sinab ko‘radi; ko‘p foydalanuvchilarning paroli mashhur ro‘yxatlarda bor.","more":"Temporary blocking after a series of errors, delay, 2FA (Task 6 today)."}]
   </script></div>
 
@@ -896,14 +896,14 @@ for n in (1_000, 20_000, 100_000):
     <li>Audit log against denial; block and 2FA against stolen password.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">: two hearts:</span><b>The clinic</b>Medical information The most sensitive type of personal data: who opened which card is stored in the audit.</div>
-    <div><span class="e">Student to student:</span><b>The University</b>The evaluation can only be changed by the subject teacher and within a set time frame role + condition + audit.</div>
-    <div><span class="e">The amount:</span><b>Payments</b>Card details are usually not stored on the marketplace at all: they remain with the payment provider best protection.</div>
+    <div><span class="e">:ik-yurak:</span><b>Clinic</b>Medical data is the most sensitive kind of personal data: who opened which record is kept in the audit log.</div>
+    <div><span class="e">:ik-talaba:</span><b>University</b>Only the subject teacher can change a grade, and only within the set period — role + condition + audit.</div>
+    <div><span class="e">:ik-pul:</span><b>Payments</b>Card data is usually not stored in a marketplace at all: it stays with the payment provider — the best protection.</div>
   </div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">Eight tasks in easy → difficult order. 37 are small but real working models of safety mechanisms.</p>
 
   <div class="w-match" data-title="1.Threat and Measure"><script type="application/json">
@@ -1134,10 +1134,10 @@ for _ in range(m):
     <h3>Boss level: access control module for the clinic</h3>
     <p>Authentication, blocking, RBAC, ownership and auditing all in one module. <span class="xp">+ 90 of XP</span></p>
     <ul>
-      <li>Line 1: <code>the salt_hex iteration</code>. Then row k and k <code>login role hash</code> (hex the first 32 characters of PBKDF2-SHA256 in hexadecimal form).</li>
-      <li>Then query row m and m: <code>login password is the resource_name</code>.</li>
+      <li>Line 1: <code>tuz_hex iteratsiya</code>. Then row k and k <code>login rol xesh</code> (hex the first 32 characters of PBKDF2-SHA256 in hexadecimal form).</li>
+      <li>Then query row m and m: <code>login parol amal resurs_egasi</code>.</li>
       <li>Rights: the patient <code>karta_oqish</code> (only if the resource_owner is logged in); doctor <code>karta_oqish</code>, <code>tashxis_yozish</code>; the registrar <code>qabul_yaratish</code>admin <code>rol_berish</code>.</li>
-      <li>Checking procedure and replies: no login <code>RAD: no user is present</code>; after 3 wrong passwords in a row <code>RAD: blocked</code> (block constant in this model); password invalid <code>RAD: password</code> (calculator + 1, correct password will reset it); not allowed <code>RAD: right</code>; otherwise <code>RUXSAT</code>.</li>
+      <li>Checking procedure and replies: no login <code>RAD: no user is present</code>; after 3 wrong passwords in a row <code>RAD: bloklangan</code> (block constant in this model); password invalid <code>RAD: parol</code> (calculator + 1, correct password will reset it); not allowed <code>RAD: huquq</code>; otherwise <code>RUXSAT</code>.</li>
       <li>At the end: <code>Audit: X allowed, Y denied</code>.</li>
     </ul>
     <div class="w-py" id="py-7" data-title="Access Control Module is installed" data-rows="20" data-stdin="a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor">
@@ -1274,8 +1274,8 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>← Previous lesson</small><b>Practice 18 - Organization of data exchange in the information system</b></a><a class="next" href="20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><small>Next class →</small><b>Practice 20 Testing and debugging of information systems</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li Based on the scientific program of Information systems design (ATL1106) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><small>← Previous lesson</small><b>Practical class 18. Organizing data exchange in an information system</b></a><a class="next" href="20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><small>Next lesson →</small><b>Practical class 20. Testing an information system and finding errors</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Systems Design” course syllabus (ATL1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

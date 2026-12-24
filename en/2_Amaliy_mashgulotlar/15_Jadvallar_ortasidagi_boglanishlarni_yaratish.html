@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise 15 - Creating links between tables Designing information systems</title>
-<meta name="description" content="In the previous practice, you created tables separately. Today we'll link them into a system: external keys, 1:1, 1:N and M:N links, intermediate tables, self-reference, and most importantly deletion policies (CASCADE, RESTRICT, SET NULL). The result is bus station and marketpl like Vine">
+<title>Practical class 15. Creating relationships between tables — Information Systems Design</title>
+<meta name="description" content="In the previous practical class you created the tables separately. Today we link them into one system: foreign keys, 1:1, 1:N and M:N relationships, associative tables, self-references and — most importantly — deletion policies (CASCADE, RESTRICT, SET NULL).">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "Creating links between tables", "lead": "Oldingi amaliyotda jadvallarni alohida-alohida yaratdingiz. Bugun ularni <b>bir tizimga bog‘laymiz</b>: tashqi kalitlar, 1:1, 1:N va M:N bog‘lanishlar, oraliq jadvallar, o‘z-o‘ziga havola va — eng muhimi — o‘chirish siyosatlari (CASCADE, RESTRICT, SET NULL). Natija — avtovokzal va Uzum’ga o‘xshash marketpleys uchun <b>yaxlitligi kafolatlangan sxema</b>, uni SQLite’da sinab ko‘rasiz.", "duration": "2 academic hours (80 minutes)", "goals": ["predmet soha gaplaridan bog‘lanish turini (1:1, 1:N, M:N) va kardinallikni asoslab aniqlay olasiz", "You can place a foreign key in the correct table and declare it with references", "M:N bog‘lanishni tarkibiy birlamchi kalitli oraliq jadval orqali amalga oshira olasiz", "You can select the one that matches your business rule from ON DELETE CASCADE, RESTRICT and SET NULL policies", "o‘z-o‘ziga havola (ierarxiya) va 1:1 bog‘lanishni UNIQUE bilan qura olasiz", "you can check the schema with JOIN queries on linked tables", "you can create a link matrix and physical schema artifact for your project"], "plan": ["Creating links between tables"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "Creating relationships between tables", "lead": "In the previous practical class you created the tables separately. Today we <b>link them into one system</b>: foreign keys, 1:1, 1:N and M:N relationships, associative tables, self-references and — most importantly — deletion policies (CASCADE, RESTRICT, SET NULL). The result is a <b>schema with guaranteed integrity</b> for a bus station and an Uzum-like marketplace, which you will try out in SQLite.", "duration": "2 academic hours (80 minutes)", "goals": ["you will be able to determine, with justification, the relationship type (1:1, 1:N, M:N) and cardinality from domain statements", "You can place a foreign key in the correct table and declare it with references", "you will be able to implement an M:N relationship through an associative table with a composite primary key", "You can select the one that matches your business rule from ON DELETE CASCADE, RESTRICT and SET NULL policies", "you will be able to build a self-reference (hierarchy) and a 1:1 relationship with UNIQUE", "you can check the schema with JOIN queries on linked tables", "you can create a link matrix and physical schema artifact for your project"], "plan": ["Creating relationships between tables"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Design of information systems</span></a>
-  <span class="crumb">/ Practical training / Practical training 15</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
+  <span class="crumb">/ Practical class / Practical class 15</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Design of information systems</span>
-  <h1>Creating links between tables</h1>
-  <p class="lead">Oldingi amaliyotda jadvallarni alohida-alohida yaratdingiz. Bugun ularni <b>bir tizimga bog‘laymiz</b>: tashqi kalitlar, 1:1, 1:N va M:N bog‘lanishlar, oraliq jadvallar, o‘z-o‘ziga havola va — eng muhimi — o‘chirish siyosatlari (CASCADE, RESTRICT, SET NULL). Natija — avtovokzal va Uzum’ga o‘xshash marketpleys uchun <b>yaxlitligi kafolatlangan sxema</b>, uni SQLite’da sinab ko‘rasiz.</p>
+  <span class="kicker">Practical class · Information systems design</span>
+  <h1>Creating relationships between tables</h1>
+  <p class="lead">In the previous practical class you created the tables separately. Today we <b>link them into one system</b>: foreign keys, 1:1, 1:N and M:N relationships, associative tables, self-references and — most importantly — deletion policies (CASCADE, RESTRICT, SET NULL). The result is a <b>schema with guaranteed integrity</b> for a bus station and an Uzum-like marketplace, which you will try out in SQLite.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Practical training 15</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 15</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: small size: <b>UML and project</b> · designers</span>
-    <span class="chip">Key Bridge of tables</span>
+    <span class="chip">:ik-olcham: <b>UML and design</b> · builders</span>
+    <span class="chip">⚡ A key is a bridge between tables</span>
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>predmet soha gaplaridan bog‘lanish turini (1:1, 1:N, M:N) va kardinallikni asoslab aniqlay olasiz</li><li>You can place a foreign key in the correct table and declare it with references</li><li>M:N bog‘lanishni tarkibiy birlamchi kalitli oraliq jadval orqali amalga oshira olasiz</li><li>You can select the one that matches your business rule from ON DELETE CASCADE, RESTRICT and SET NULL policies</li><li>o‘z-o‘ziga havola (ierarxiya) va 1:1 bog‘lanishni UNIQUE bilan qura olasiz</li><li>you can check the schema with JOIN queries on linked tables</li><li>you can create a link matrix and physical schema artifact for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating links between tables</li></ol></div></div><div class="pyto"><p>Designer rule: write each external key <b>two questions</b> 1) Can this record survive without the parent record? (NULL is allowed). 2) What happens if the parent records are deleted? (ON DELETE) The answer isn't a code, it's a string. <b>business rules</b> Ask the customer for it.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you will be able to determine, with justification, the relationship type (1:1, 1:N, M:N) and cardinality from domain statements</li><li>You can place a foreign key in the correct table and declare it with references</li><li>you will be able to implement an M:N relationship through an associative table with a composite primary key</li><li>You can select the one that matches your business rule from ON DELETE CASCADE, RESTRICT and SET NULL policies</li><li>you will be able to build a self-reference (hierarchy) and a 1:1 relationship with UNIQUE</li><li>you can check the schema with JOIN queries on linked tables</li><li>you can create a link matrix and physical schema artifact for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating relationships between tables</li></ol></div></div><div class="pyto"><p>Designer rule: write each external key <b>two questions</b> 1) Can this record survive without the parent record? (NULL is allowed). 2) What happens if the parent records are deleted? (ON DELETE) The answer isn't a code, it's a string. <b>business rules</b> Ask the customer for it.</p></div></section>
 <div class="hook"><b class="q">Cancelled flight Who owns the 40 tickets?</b><p>The administrator of the bus station deleted the cancelled flight Andijon Tashkent 07:30 from the database. The next day, 40 sold tickets appeared in the report they did not belong to any flight and it is unknown who received a refund. <b>orphan records</b> And the reason is that these tables are only linked together at the beginning of a program, and there's no in the database.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -662,9 +662,9 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Linking between tables</strong> Relational basis of the relationship of entities in ER model <b>external keys and restrictions</b> A connection has two properties: <b>cardinality</b> (number of entries on each side: 1 or N) and <b>the obligation</b> (whether the child can be a father without writing: <code>Not Null</code> The third, often overlooked property is <b>deletion and update policy</b>.</p></div>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Linking between tables</strong> Relational basis of the relationship of entities in ER model <b>external keys and restrictions</b> A connection has two properties: <b>cardinality</b> (number of entries on each side: 1 or N) and <b>the obligation</b> (whether the child can be a father without writing: <code>NOT NULL</code> The third, often overlooked property is <b>deletion and update policy</b>.</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 720 300" role="img" aria-label="An illustration of the three types of connections with crow ' s feet">
@@ -674,7 +674,7 @@ code{color:var(--accent)}
       <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a15-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12" fill="none">
         <text x="20" y="34" fill="#FDE68A" font-weight="600">1:1</text>
-        <rect x="70" y="16" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="38" fill="#EAF4FF" text-anchor="middle">talaba</text>
+        <rect x="70" y="16" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="38" fill="#EAF4FF" text-anchor="middle">student</text>
         <rect x="500" y="16" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="38" fill="#EAF4FF" text-anchor="middle">talaba_pasport</text>
         <path d="M220 33H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
@@ -689,7 +689,7 @@ code{color:var(--accent)}
         <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK on the multiple side: ticket.reys_id → reys.id</text>
 
         <text x="20" y="234" fill="#FDE68A" font-weight="600">M: N</text>
-        <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">talaba</text>
+        <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">student</text>
         <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK ((student_id, fan_id)</text>
         <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
         <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
@@ -702,20 +702,22 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 15.1 - Connection type to SQL: Implementation rules</div>
   <table><thead><tr><th>Type</th><th>Example</th><th>Where is the FK</th><th>Additional restriction</th></tr></thead><tbody>
-    <tr><td><b>1: N</b></td><td>reys ticket</td><td>on many sides: <code>the ticket . travel_id</code></td><td><code>Not Null</code> if the ticket is not valid</td></tr>
+    <tr><td><b>1: N</b></td><td>reys ticket</td><td>on many sides: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> if the ticket is not valid</td></tr>
     <tr><td><b>1:1</b></td><td>student student_ passport</td><td>on the optional side (less written, optional part)</td><td><code>UNIQUE</code> otherwise it becomes 1:N</td></tr>
-    <tr><td><b>M: N</b></td><td>student subject</td><td>two FK in the intermediate table</td><td>structural PK <code>(student_id, fan_id)</code> does not allow re-writing</td></tr>
+    <tr><td><b>M: N</b></td><td>student subject</td><td>two FK in the intermediate table</td><td>structural PK <code>(talaba_id, fan_id)</code> does not allow re-writing</td></tr>
     <tr><td><b>The hierarchy</b></td><td>category within the category</td><td>in the same table: <code>ota_id</code></td><td>NULL permission for root; usually RESTRICT when deleting</td></tr>
   </tbody></table></div>
 
-  <pre class="code"><span class="code-cap">SQLite: syntax of external key</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- FK checking in SQLite is open by default!</span>
-<span class="tk">Creating the table</span> the ticket (id)       <span class="tb">INTEGER</span> <span class="tk">Primary Key</span>, reys_id  <span class="tb">INTEGER</span> <span class="tk">Not Null</span>
-           <span class="tk">REFERENCES</span> number ((id)) <span class="tk">delete</span>,   <span class="tc">-- at the column level</span>
-  backward  <span class="tb">INTEGER</span> <span class="tk">Not Null</span>,
-  <span class="tk">UNIQUE</span> (reys_id, in the background)                         <span class="tc">-- the same seat is not sold twice</span>
+  <pre class="code"><span class="code-cap">SQLite: foreign key syntax</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- SQLite’da FK tekshiruvi standart holatda o‘chiq!</span>
+<span class="tk">CREATE TABLE</span> chipta (
+  id       <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
+  reys_id  <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>
+           <span class="tk">REFERENCES</span> reys(id) <span class="tk">ON DELETE RESTRICT</span>,   <span class="tc">-- ustun darajasida</span>
+  orindiq  <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>,
+  <span class="tk">UNIQUE</span> (reys_id, orindiq)                         <span class="tc">-- bitta o‘rin ikki marta sotilmaydi</span>
 );
-<span class="tc">-- can also be written at the table level:</span>
-<span class="tc">-- FOREIGN KEY (reys_id) REFERENCES reys ((id)) ON DELETE RESTRICT This key is used to specify the</span></pre>
+<span class="tc">-- jadval darajasida ham yozish mumkin:</span>
+<span class="tc">-- FOREIGN KEY (reys_id) REFERENCES reys(id) ON DELETE RESTRICT</span></pre>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"1:N bog‘lanishda tashqi kalit «bir» tomondagi jadvalga qo‘yiladi.","a":false,"e":"In contrast, the FK stands for multiple. When we put ticket_id in a flight schedule, it only holds one ticket per flight."},
@@ -726,16 +728,16 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Creating links" data-sub="Practical 15">
-  <h2>Creating links between tables</h2>
+  <h2>Creating relationships between tables</h2>
   <p class="lead-p">The work will be carried out in three stages: <b>1)</b> We're going to construct a matrix of connections from the domain sentences. <b>2)</b> we convert each link into a SQL constraint, <b>3)</b> We can break the pattern and see if the integrity is really working.</p>
 
   <h3>Model assignment 1 . The bus station: flight ticket (1: N)</h3>
   <p><b>Condition:</b> Each flight is for one destination. A ticket on a flight is sold multiple times; the ticket is only issued for one flight and one seat. The ticket cannot be canceled on a flight that has been sold, it can only be converted to "back".</p>
   <ol class="steps">
     <li><div class="st-title">Separate the link from the sentence</div><p>In flight <b>more than one</b> ticket, ticket <b>one</b> flight to → flight 1: N tickets. Each flight is one way → route 1: N flights.</p></li>
-    <li><div class="st-title">Set the FK to multiple side</div><p><code>ticket.reys_id → reys.id</code>, <code>reys.onalish_id → yonalish.id</code>. The ticket will not be without a flight <code>Not Null</code>.</p></li>
-    <li><div class="st-title">Get the deletion policy from the business rule</div><p>Can ' t cancel a flight that has been sold out → <code>delete</code>. Cancel is not delete, <code>condition</code> change the column (soft delete).</p></li>
-    <li><div class="st-title">Added integrity</div><p>Do not sell the same seat twice: <code>UNIQUE ((reys_id, in the background)</code>This is also part of the rule that says u is the only seat in a row.</p></li>
+    <li><div class="st-title">Set the FK to multiple side</div><p><code>chipta.reys_id → reys.id</code>, <code>reys.yonalish_id → yonalish.id</code>. The ticket will not be without a flight <code>NOT NULL</code>.</p></li>
+    <li><div class="st-title">Get the deletion policy from the business rule</div><p>Can ' t cancel a flight that has been sold out → <code>ON DELETE RESTRICT</code>. Cancel is not delete, <code>holat</code> change the column (soft delete).</p></li>
+    <li><div class="st-title">Added integrity</div><p>Do not sell the same seat twice: <code>UNIQUE(reys_id, orindiq)</code>This is also part of the rule that says u is the only seat in a row.</p></li>
     <li><div class="st-title">Break the diagram</div><p>Add a ticket to an unavailable flight, cancel the ticketed flight, sell one seat twice In all three cases, UNWTO must give an error.</p></li>
   </ol>
   <div class="w-sql" data-bug data-title="Example 1: Break the integrity" data-rows="9" data-desc="Run the queries one at a time (remember to use -- in excess) and see what type of error each gives: FOREIGN KEY constraint failed or UNIQUE constraint failed.">
@@ -762,13 +764,19 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <h3>Model assignment 2 HEMIS: student subject (M)</h3>
   <p><b>Condition:</b> A student is enrolled in multiple subjects per semester, with multiple students being enrolled for each subject. The date of enrollment and final grade are stored. A student cannot be enrolled twice in the same course during one semester.</p>
   <ol class="steps">
-    <li><div class="st-title">Get to know M: N</div><p>There are many on both sides, which means that you can't put the FK in either student or pawn. <code>recording</code>.</p></li>
-    <li><div class="st-title">Giving a table its own attributes</div><p>The number and the grade are not relevant to either the student or the subject. <b>of the connection</b> And that's why they call it the <code>recording</code> It's on the table.</p></li>
-    <li><div class="st-title">Structured PKs</div><p><code>PRIMARY KEY (student_id, fan_id, semester) is the number of students in a class.</code> The rule cannot be written twice is provided by the UN itself.</p></li>
-    <li><div class="st-title">Policy</div><p>If a student is deleted from the database (for example, if an error has been made) it should not be written: <code>change the</code>. If there are entries in the subject , do not delete them: <code>delete</code>.</p></li>
+    <li><div class="st-title">Get to know M: N</div><p>There are many on both sides, which means that you can't put the FK in either student or pawn. <code>yozilish</code>.</p></li>
+    <li><div class="st-title">Giving a table its own attributes</div><p>The number and the grade are not relevant to either the student or the subject. <b>of the connection</b> And that's why they call it the <code>yozilish</code> It's on the table.</p></li>
+    <li><div class="st-title">Structured PKs</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code> The rule cannot be written twice is provided by the UN itself.</p></li>
+    <li><div class="st-title">Policy</div><p>If a student is deleted from the database (for example, if an error has been made) it should not be written: <code>ON DELETE CASCADE</code>. If there are entries in the subject , do not delete them: <code>ON DELETE RESTRICT</code>.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">intermediate table</span><span class="tk">Creating the table</span> enrollment (student_id) <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the student ((id)) <span class="tk">change the</span>and fan_id    <span class="tb">INTEGER</span> <span class="tk">Not NULL REFERENCES is the</span> the subject ((id))    <span class="tk">delete</span>and semester   <span class="tb">INTEGER</span> <span class="tk">Not Null</span>, date      <span class="tb">TEXT</span>    <span class="tk">Not Null</span>, points      <span class="tb">INTEGER</span> <span class="tk">CHECK</span> (see <span class="tk">BETWEEN</span> <span class="tn">0</span> <span class="tk">AND</span> <span class="tn">100</span>),
-  <span class="tk">Primary Key</span> (student_id, student_id, semester) ); and</pre>
+  <pre class="code"><span class="code-cap">junction table</span><span class="tk">CREATE TABLE</span> yozilish (
+  talaba_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> talaba(id) <span class="tk">ON DELETE CASCADE</span>,
+  fan_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> fan(id)    <span class="tk">ON DELETE RESTRICT</span>,
+  semestr   <span class="tb">INTEGER</span> <span class="tk">NOT NULL</span>,
+  sana      <span class="tb">TEXT</span>    <span class="tk">NOT NULL</span>,
+  ball      <span class="tb">INTEGER</span> <span class="tk">CHECK</span> (ball <span class="tk">BETWEEN</span> <span class="tn">0</span> <span class="tk">AND</span> <span class="tn">100</span>),
+  <span class="tk">PRIMARY KEY</span> (talaba_id, fan_id, semestr)
+);</pre>
 
   <h3>Task 3 Select a Deletion Policy</h3>
   <p>The same technical link requires different policies in different businesses. <b>matrix of links</b>This is a sample of the</p>
@@ -776,9 +784,9 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <table><thead><tr><th>Father → child</th><th>Type</th><th>Do I have to?</th><th>ON DELETE</th><th>The basis (business rule)</th></tr></thead><tbody>
     <tr><td>ordered → ordered</td><td>1: N</td><td>ha</td><td><b>CASCADE</b></td><td>rows without order meaningless composition</td></tr>
     <tr><td>product → customer</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>The history of the sold product must be kept (reporting , tax)</td></tr>
-    <tr><td>courier → order</td><td>1: N</td><td>yo‘q</td><td><b>SET NULL</b></td><td>if the courier leaves, the order remains, a new courier is attached</td></tr>
+    <tr><td>courier → order</td><td>1: N</td><td>no</td><td><b>SET NULL</b></td><td>if the courier leaves, the order remains, a new courier is attached</td></tr>
     <tr><td>reys → ticket</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>need a ticket date for refund and reporting</td></tr>
-    <tr><td>class → class</td><td>1: N (hierarchy)</td><td>yo‘q</td><td><b>RESTRICT</b></td><td>Do not accidentally delete a section with internal categories</td></tr>
+    <tr><td>class → class</td><td>1: N (hierarchy)</td><td>no</td><td><b>RESTRICT</b></td><td>Do not accidentally delete a section with internal categories</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">For the Master</span><p>CASCADE is a powerful weapon. <b>composition</b> (the child is born and dies with the father: order and its rows), <b>the association</b> The black rhombus (composition) in the UML class diagram is often converted into a CASCADE on the base Link to procedure 12.</p></div>
 
@@ -904,7 +912,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
       #a15-cas .a15-log{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font:400 .84rem var(--f-mono);white-space:pre-wrap;min-height:40px}
       #a15-cas h5{margin:0 0 4px;font:600 .82rem var(--f-mono);color:var(--accent-2)}
     </style>
-    <h4 style="margin-top:0">This is the cascade simulator .</h4>
+    <h4 style="margin-top:0">:ik-baza: Cascade simulator</h4>
     <div class="a15-pol">
       <label>ordered → ordered: <select class="a15-p1" aria-label="row policy"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
       <label>courier → order: <select class="a15-p2" aria-label="courier policy"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
@@ -972,25 +980,25 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint has failed","Sintaksis xatosi","77 is automatically added to the flight schedule"],"a":0},"result":"Line of code <b>will be added</b> Even if there is no 77.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"In the project document, such specific MBBT settings are written in a separate Physical Model Notes."},
    {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"How many rows does it take out?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12 units</b> row: buyer, 3 orders and 8 order rows.","why":"A single DELETE wipes out the entire financial history.","more":"Therefore , there should be at least one RESTRICT in the chain leading to financial records (buyer → order)."},
    {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"What is the second INSERT result?","o":["Added Student 7 now has 2 passports","UNIQUE constraint has failed","FOREIGN KEY constraint has failed","Overwrite the first entry"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
-   {"t":"Repeat in the table","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Add both rows","The second is rejected","The second one updates the first","Sintaksis xatosi"],"a":0},"result":"The two rows are added together. student is written twice in one character.","why":"The Surrogate <code>and id</code> PK does not capture duplicates. Natural key <code>(student_id, fan_id)</code> It must be PK or UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
+   {"t":"Repeat in the table","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Add both rows","The second is rejected","The second one updates the first","Sintaksis xatosi"],"a":0},"result":"The two rows are added together. student is written twice in one character.","why":"The Surrogate <code>id</code> PK does not capture duplicates. Natural key <code>(talaba_id, fan_id)</code> It must be PK or UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
     <li>FK is always on the multiple side; M:N is the interval table and composite key.</li>
     <li>1:1 = FK + <b>UNIQUE</b>Without UNIQUE, it just becomes 1:N.</li>
-    <li>Commitment = <code>Not Null</code>; optional link = NULL allowed</li>
+    <li>Commitment = <code>NOT NULL</code>; optional link = NULL allowed</li>
     <li>CASCADE is for composition, RESTRICT is for history and money, SET NULL is for independent child.</li>
     <li>In SQLite <code>PRAGMA foreign_keys = ON</code> I'm not going to do that.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">two buses:</span><b>The bus station</b>Cancellation of a digital flight is prohibited by RESTRICT the cashier will only reverse it, and the refund history will be saved.</div>
-    <div><span class="e">Second class:</span><b>Marketplays</b>If the order is void, the rows will go with CASCADE but the product remains in the catalogue due to RESTRICT.</div>
-    <div><span class="e">Student to student:</span><b>The University</b>The student's table M:N is the place where scores are stored: it's actually the table in HEMIS.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Bus station</b>RESTRICT forbids deleting a trip that has tickets — the cashier can only “cancel” it, and the refund history is kept.</div>
+    <div><span class="e">:ik-savat:</span><b>Marketplace</b>If an order is cancelled, its lines go with it via CASCADE, but the product stays in the catalogue thanks to RESTRICT.</div>
+    <div><span class="e">:ik-talaba:</span><b>University</b>The student–subject M:N associative table is where the scores are kept: in fact this table is the “heart” of HEMIS.</div>
   </div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">8 tasks in easy → difficult order. 17 tasks are automatically checked. In SQL queries, Checking compares the final state of a database (table structure, external keys, data) with the expected state.</p>
 
   <div class="w-match" data-title="1.Speech and connection type"><script type="application/json">
@@ -1126,9 +1134,9 @@ ORDER BY b.nomi;
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>FK one-sided (<code>the number of tickets</code>)</td><td>holds only one ticket per flight</td><td>FK on the multiple side: <code>the ticket . travel_id</code></td></tr>
+    <tr><td>FK one-sided (<code>reys.chipta_id</code>)</td><td>holds only one ticket per flight</td><td>FK on the multiple side: <code>chipta.reys_id</code></td></tr>
     <tr><td>The N: M <code>'1,5,7'</code> Save with row</td><td>JOIN, FK, index not working; breaking into 1NF</td><td>intermediate table + structural PK</td></tr>
-    <tr><td>There is no UNIQUE in 1:1</td><td>the connection becomes silent at 1: N</td><td><code>the student_id is INTEGER NOT NULL UNIQUE REFERENCES ... which means that</code></td></tr>
+    <tr><td>There is no UNIQUE in 1:1</td><td>the connection becomes silent at 1: N</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
     <tr><td>CASCADE everywhere</td><td>one DELETE deletes the entire financial history</td><td>RESTRICT in the money and reporting chain, condition instead of deletion</td></tr>
     <tr><td>SET NULL + NOT NULL column is used</td><td>error when parent is deleted (NOT NULL constraint failed)</td><td>SET NULL is optional only (NULL allowed) for FK</td></tr>
     <tr><td>The types of FK and PK are different (<code>TEXT</code> and <code>INTEGER</code>)</td><td>JOIN slows down, some UNFCCCs fail to generate</td><td>FK type is exactly the same as PK type</td></tr>
@@ -1166,7 +1174,7 @@ CREATE TABLE qabul (
   vaqt TEXT NOT NULL
 );
   </script></div>
-  <div class="callout note"><span class="ct">Note</span><p>The steam hunt test compares the external keys in the intake table, the UNIQUE index in the card table and the FK of the card. <code>Not Null</code> And remember, it's going to be asked for in your project profile.</p></div>
+  <div class="callout note"><span class="ct">Note</span><p>The steam hunt test compares the external keys in the intake table, the UNIQUE index in the card table and the FK of the card. <code>NOT NULL</code> And remember, it's going to be asked for in your project profile.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
@@ -1175,10 +1183,10 @@ CREATE TABLE qabul (
     <h3>Boss level: the core of a marketplays scheme</h3>
     <p>Create 4 tables for grape-like marketplays by linking them (write the column names exactly like that). <span class="xp">+ 60 XP</span></p>
     <ul>
-      <li><code>the seller ((id, name)</code> name is mandatory and unique.</li>
-      <li><code>product ((id, seller_id, name, price)</code> seller is mandatory, the seller cannot be removed if they have a product sold (RESTRICT); price &gt; 0 (CHECK) is used .</li>
-      <li><code>order ((id, buyer, date)</code>.</li>
-      <li><code>the orderer ((order_id, product_id, quantity, price)</code> PK (order_id, product_id); the number of rows to delete when an order is deleted (CASCADE); the number of products that cannot be deleted (RESTRICT); &gt;= 1.</li>
+      <li><code>sotuvchi(id, nomi)</code> name is mandatory and unique.</li>
+      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code> seller is mandatory, the seller cannot be removed if they have a product sold (RESTRICT); price &gt; 0 (CHECK) is used .</li>
+      <li><code>buyurtma(id, xaridor, sana)</code>.</li>
+      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code> PK (order_id, product_id); the number of rows to delete when an order is deleted (CASCADE); the number of products that cannot be deleted (RESTRICT); &gt;= 1.</li>
     </ul>
     <p>Then the test data: 1 seller, 2 products, 1 order and then there are 2 rows. <b>Suggestion:</b> create tables in parent → child order; keeping price on the line (price at time of order) a deliberate denormalization for historical data.</p>
     <div class="w-sql" data-title="The Marketpleys core" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
@@ -1238,12 +1246,12 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
   <h2>Review questions</h2>
   <div class="qa-list">
     <details class="qa"><summary>What is an external key, and what kind of integrity does it provide?</summary><p>A column in the child table that links to a parent table PK. It ensures referential integrity: you cannot link to an existing parent record if it does not exist.</p></details>
-    <details class="qa"><summary>Why does the FK stand on many sides at 1:N?</summary><p>Each column holds a single value. means that the ticket is for one flight only <code>the ticket . travel_id</code> Instead, the airline would have to put multiple ticket IDs in a single cell.</p></details>
+    <details class="qa"><summary>Why does the FK stand on many sides at 1:N?</summary><p>Each column holds a single value. means that the ticket is for one flight only <code>chipta.reys_id</code> Instead, the airline would have to put multiple ticket IDs in a single cell.</p></details>
     <details class="qa"><summary>Q: What are the advantages of doing N with an interval table?</summary><p>1NF is stored, both FKs are checked, the structural PK prevents duplication, there is space for the link's own attributes (ball, quantity, date), JOIN and indexes work.</p></details>
     <details class="qa"><summary>How do you select CASCADE, RESTRICT and SET NULL?</summary><p>By business rule: if the child lives with the father and dies (composition) CASCADE; the child's history is important (money, accounting) RESTRICT; the child is independent and the father voluntary SET NULL.</p></details>
     <details class="qa"><summary>When do you need a 1:1 connection?</summary><p>When separating out underused or confidential attributes (such as student and passport information), when different access permissions are required, or when the optional part is empty in multiple entries.</p></details>
-    <details class="qa"><summary>What is a self-reference?</summary><p>The FK that links to the table ' s own PK: <code>category.ota_id is</code>, <code>the employee.guide_id</code>. Allows for hierarchies to be stored at infinite depths.</p></details>
-    <details class="qa"><summary>What is a soft delete and how does it affect links?</summary><p>The record will not be deleted, but <code>condition = ' defective '</code> or <code>ochirilgan_vaqt</code> The FKs are not corrupted, the history is stored; but in queries you have to filter by this column.</p></details>
+    <details class="qa"><summary>What is a self-reference?</summary><p>The FK that links to the table ' s own PK: <code>kategoriya.ota_id</code>, <code>xodim.rahbar_id</code>. Allows for hierarchies to be stored at infinite depths.</p></details>
+    <details class="qa"><summary>What is a soft delete and how does it affect links?</summary><p>The record will not be deleted, but <code>holat = 'bekor'</code> or <code>ochirilgan_vaqt</code> The FKs are not corrupted, the history is stored; but in queries you have to filter by this column.</p></details>
     <details class="qa"><summary>What's so special about working with SQLite CF?</summary><p>FK check open in standard mode: every connection <code>PRAGMA foreign_keys = ON</code> I need to. <code>pragma_foreign_key_list('jadval')</code> You can view the existing FKs on Facebook.</p></details>
   </div>
 </section>
@@ -1295,8 +1303,8 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="14_Malumotlar_bazasi_jadvallarini_yaratish.html"><small>← Previous lesson</small><b>Exercise 14 - Creating tables from a database</b></a><a class="next" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>Next class →</small><b>Exercise 16 - Designing the user interface</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li Based on the scientific program of Information systems design (ATL1106) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="14_Malumotlar_bazasi_jadvallarini_yaratish.html"><small>← Previous lesson</small><b>Practical class 14. Creating database tables</b></a><a class="next" href="16_Foydalanuvchi_interfeysini_loyihalash.html"><small>Next lesson →</small><b>Practical class 16. Designing the user interface</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Systems Design” course syllabus (ATL1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

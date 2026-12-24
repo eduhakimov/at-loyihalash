@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践练习18：信息系统中的数据交换组织  信息系统的设计</title>
-<meta name="description" content="信息系统永远不会单独存在：葡萄与支付系统，物流和SMS道交换数据;诊所与SMS和政府服务;大学与银行. 今天你将设计交换：选择集成方式，REST API协议，JSON验证，格式自定义">
+<title>实践课 18. 组织信息系统中的数据交换 — 信息系统设计</title>
+<meta name="description" content="信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 <meta name="theme-color" content="#0B1B33">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "在信息系统中组织数据交换", "lead": "信息系统永远不会独自存在：葡萄与支付系统，物流和短信网关交换数据;诊所与SMS和政府服务;大学与银行. 选择集成方式，REST API协议，JSON验证，格式更改，同步和异步 （通过轮值） 连接，重试，idempotent 和签名的webhook.", "duration": "2 个学时（80 分钟）", "goals": ["您可以根据情况选择整合方式 （文件，共享数据库，API，消息队列）", "您可以使用方法，URL和状态代码来设计资源导向的REST API", "可以根据协议 （schema） 验证传入的JSON消息", "您可以编写映射 ，将一个系统格式转换为另一个", "您可以比较同步和异步连接对用户等待时间和可靠性的影响", "您可以进行反 ，权威验证和webhook签名"], "plan": ["在信息系统中组织数据交换"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。", "duration": "2 个学时（80 分钟）", "goals": ["您可以根据情况选择整合方式 （文件，共享数据库，API，消息队列）", "您可以使用方法，URL和状态代码来设计资源导向的REST API", "可以根据协议 （schema） 验证传入的JSON消息", "您可以编写映射 ，将一个系统格式转换为另一个", "您可以比较同步和异步连接对用户等待时间和可靠性的影响", "您可以进行反 ，权威验证和webhook签名"], "plan": ["组织信息系统中的数据交换"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统的设计</span></a>
-  <span class="crumb">/ 实践课程 / 18</span>
+  <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
+  <span class="crumb">/ 实践课 / 实践课 18</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,27 +631,27 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实习 · 信息系统设计</span>
-  <h1>在信息系统中组织数据交换</h1>
-  <p class="lead">信息系统永远不会独自存在：葡萄与支付系统，物流和短信网关交换数据;诊所与SMS和政府服务;大学与银行. 选择集成方式，REST API协议，JSON验证，格式更改，同步和异步 （通过轮值） 连接，重试，idempotent 和签名的webhook.</p>
+  <span class="kicker">实践课 · 信息系统设计</span>
+  <h1>组织信息系统中的数据交换</h1>
+  <p class="lead">信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第十八次实践</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">：小尺寸： <b>UML 和项目</b> · 设计师</span>
-    <span class="chip">合同 整合法</span>
+    <span class="chip">:ik-kitob: <b>实践课 18</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-olcham: <b>UML 与设计</b> · 构造器</span>
+    <span class="chip">⚡ 契约是集成的法则</span>
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以根据情况选择整合方式 （文件，共享数据库，API，消息队列）</li><li>您可以使用方法，URL和状态代码来设计资源导向的REST API</li><li>可以根据协议 （schema） 验证传入的JSON消息</li><li>您可以编写映射 ，将一个系统格式转换为另一个</li><li>您可以比较同步和异步连接对用户等待时间和可靠性的影响</li><li>您可以进行反 ，权威验证和webhook签名</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在信息系统中组织数据交换</li></ol></div></div><div class="pyto"><p>整合中最重要的规则是： <b>网络不可靠</b>每次外接电话可能会被打得很慢，没有回复或是两次. 在这个项目中，在每一次交换时，写下三个问题的答案： 如果没有回应我们怎么办？ 如果有两次来了呢？ 如果格式改变了呢？</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以根据情况选择整合方式 （文件，共享数据库，API，消息队列）</li><li>您可以使用方法，URL和状态代码来设计资源导向的REST API</li><li>可以根据协议 （schema） 验证传入的JSON消息</li><li>您可以编写映射 ，将一个系统格式转换为另一个</li><li>您可以比较同步和异步连接对用户等待时间和可靠性的影响</li><li>您可以进行反 ，权威验证和webhook签名</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>组织信息系统中的数据交换</li></ol></div></div><div class="pyto"><p>整合中最重要的规则是： <b>网络不可靠</b>每次外接电话可能会被打得很慢，没有回复或是两次. 在这个项目中，在每一次交换时，写下三个问题的答案： 如果没有回应我们怎么办？ 如果有两次来了呢？ 如果格式改变了呢？</p></div></section>
 <div class="hook"><b class="q">为什么一条短信道可以摧毁整个市场？</b><p>晚间促销活动：客户点击"订单"，下单，付款和存货都在即时进行，但最后系统会发送一个短信："您的订单已被接收"，而它却无法回复.每次请求等待30秒，以错误结束，然后退出账户. 几分钟后，服务器上所有的连接都很忙，网站也停了下来. <b>错误的数据交换项目</b>今天，我们将学习如何正确地绘制这些链条.</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">设计数据交换时需要使用的八个术语.</p>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"API (Application Programming Interface)","d":"系统向其他程序提供的正式入口：操作，数据格式和规则集."},
-   {"t":"REST","d":"在 HTTP 上的架构风格： <b>资源 的</b> (<code>/ 接收/ 15</code>） 和标准 <b>方法：</b> （GET，POST，PUT，PATCH，DELETE），没有状态的查询，标准状态码."},
+   {"t":"REST","d":"在 HTTP 上的架构风格： <b>资源 的</b> (<code>/qabullar/15</code>） 和标准 <b>方法：</b> （GET，POST，PUT，PATCH，DELETE），没有状态的查询，标准状态码."},
    {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
    {"t":"协议 （API合同， OpenAPI）","d":"终点，问答图和错误代码都在官方文件中. 这两个团队可以同时依赖它."},
    {"t":"同步和异步连接","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
@@ -710,15 +710,15 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表18.1 . REST： 方法和状态代码 （最常用的）</div>
   <table><thead><tr><th>方法</th><th>含义</th><th>没有能力吗？</th><th>成功代码</th></tr></thead><tbody>
-    <tr><td><code>获取 / 接收/15</code></td><td>阅读资源</td><td>是的 （也是安全）</td><td>200 OK</td></tr>
-    <tr><td><code>POST / 接收</code></td><td>创建一个新资源</td><td>没有 （使用密钥）</td><td>201 Created</td></tr>
-    <tr><td><code>PUT / 接收方式/15</code></td><td>完全替换资源</td><td>ha</td><td>200 或 204</td></tr>
-    <tr><td><code>PATCH / 接收时间/15</code></td><td>部分更改</td><td>根本没有保证</td><td>200 OK</td></tr>
-    <tr><td><code>如何使用DELETE？</code></td><td>删除资源 （取消）</td><td>ha</td><td>204 没有内容</td></tr>
+    <tr><td><code>GET /qabullar/15</code></td><td>阅读资源</td><td>是的 （也是安全）</td><td>200 OK</td></tr>
+    <tr><td><code>POST /qabullar</code></td><td>创建一个新资源</td><td>没有 （使用密钥）</td><td>201 Created</td></tr>
+    <tr><td><code>PUT /qabullar/15</code></td><td>完全替换资源</td><td>ha</td><td>200 或 204</td></tr>
+    <tr><td><code>PATCH /qabullar/15</code></td><td>部分更改</td><td>根本没有保证</td><td>200 OK</td></tr>
+    <tr><td><code>DELETE /qabullar/15</code></td><td>删除资源 （取消）</td><td>ha</td><td>204 没有内容</td></tr>
   </tbody></table></div>
   <p>错误代码： <b>400</b> 查询是不正确的 （验证）， <b>401</b> 没有身份验证， <b>403</b> 没有权限， <b>404</b> 没有找到资源， <b>409</b> 矛盾 （时间已忙）， <b>429</b> 有太多的请求， <b>5xx 的值</b> 服务器端错误 （可以重试）.</p>
 
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"将两个系统连接到一个共同的数据库是最简单，因此也是最好的整合方式.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
    {"s":"GET 请求不能改变资源的状态.","a":true,"e":"GET 安全方法：可以被浏览器，缓存或搜索引擎模拟."},
    {"s":"最适合成功创建新接收的回复代码是  201 Created.","a":true,"e":"201 和一个新的资源位置或它的图像."},
@@ -727,7 +727,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="数据交换" data-sub="实践课 18">
-  <h2>在信息系统中组织数据交换</h2>
+  <h2>组织信息系统中的数据交换</h2>
   <p class="lead-p">工作计划： <b>1)</b> 集成图表：谁与谁交换什么; <b>2)</b> 选择每种连接的方法; <b>3)</b> 编写 API 合同; <b>4)</b> 验证，时限，重试，权威性和签名.</p>
 
   <h3>样本任务 1.集成图 （市场场景）</h3>
@@ -757,7 +757,7 @@ code{color:var(--accent)}
       #a18-sim .a18-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--accent-2)}
       #a18-sim .a18-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">：小网： 链模拟器</h4>
+    <h4 style="margin-top:0">:ik-tarmoq: 调用链模拟器</h4>
     <div class="a18-ctl">
       <label><input type="radio" name="a18-m" value="s" checked> 所有同步</label>
       <label><input type="radio" name="a18-m" value="a"> 主要部分同步 + 短信/物流排队</label>
@@ -806,11 +806,18 @@ code{color:var(--accent)}
   </script>
 
   <h3>样本任务2 . 临床API合同</h3>
-  <p>在 REST API 中的 URL <b>马的</b> （资源），动作 <b>HTTP 方法</b>. <code>/get接受</code> 或根据 <code>/ 接收创建</code> 主动URL不支持REST方式.</p>
-  <pre class="code"><span class="code-cap">协议片段 （OpenAPI的想法，简化）</span>POST /api/v1/接收 标题：授权者 &lt;这是一个代币&gt;
-               电阻-Key： 5f1c2a9e-... 这是一个很大的问题.           <span class="tc"># 防止重发</span>
-  查询： { "患者_id"： 42， "医生_id"： 7， "时间"： "2026-03-14T09：30：00+05：00" } 答案： 201 { "id"： 1501， "状态"： "已确认"， "时间"： "2025-03-14T09：30.00+05：00" } 400 { "错误"： "VALIDATSIYA"， "字段"： "时间"， "消息"： "无法将时间记录到过去" } 409 { "错误：" "VAQT_BAND"， "消息"： "这个时间刚被占用" } GET /api/v1/doctors/7/head-times？date=2026-03-14 200 [ "09：00"， "10：30"， "11：00" ]</pre>
-  <div class="callout tip"><span class="ct">对于士</span><p>API <b>的版本</b> (<code>/v1/ 没有</code>） 是合同的一部分.添加字段通常不会破坏兼容性，删除或更改名称则会破坏并要求新版本.无论错误的答案是否具有相同的结构 （代码，字段，人文消息），这就是16操作中的错误文本来源的地方.</p></div>
+  <p>在 REST API 中的 URL <b>马的</b> （资源），动作 <b>HTTP 方法</b>. <code>/getQabullar</code> 或根据 <code>/qabulYaratish</code> 主动URL不支持REST方式.</p>
+  <pre class="code"><span class="code-cap">契约节选（OpenAPI 思想，简化版）</span>POST /api/v1/qabullar
+  Sarlavhalar: Authorization: Bearer &lt;token&gt;
+               Idempotency-Key: 5f1c2a9e-…           <span class="tc"># takroriy yuborishdan himoya</span>
+  So‘rov:  { "bemor_id": 42, "shifokor_id": 7, "vaqt": "2026-03-14T09:30:00+05:00" }
+  Javoblar:
+    201  { "id": 1501, "holat": "tasdiqlangan", "vaqt": "2026-03-14T09:30:00+05:00" }
+    400  { "xato": "VALIDATSIYA", "maydon": "vaqt", "xabar": "O‘tgan vaqtga yozilib bo‘lmaydi" }
+    409  { "xato": "VAQT_BAND", "xabar": "Bu vaqt hozirgina band qilindi" }
+GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
+    200  [ "09:00", "10:30", "11:00" ]</pre>
+  <div class="callout tip"><span class="ct">对于士</span><p>API <b>的版本</b> (<code>/v1/</code>） 是合同的一部分.添加字段通常不会破坏兼容性，删除或更改名称则会破坏并要求新版本.无论错误的答案是否具有相同的结构 （代码，字段，人文消息），这就是16操作中的错误文本来源的地方.</p></div>
 
   <h3>实验室： REST 设计人员</h3>
   <p>选择每个操作的HTTP方法，URL和成功 （或预期） 回复代码.</p>
@@ -823,7 +830,7 @@ code{color:var(--accent)}
       #a18-rest .a18-fb:empty{display:none}
       @media (max-width:700px){#a18-rest .a18-r{grid-template-columns:1fr 1fr}}
     </style>
-    <h4 style="margin-top:0">：ik-code： REST 设计者 诊所 API</h4>
+    <h4 style="margin-top:0">:ik-kod: REST 设计器——诊所 API</h4>
     <div class="a18-rows"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">检查</button><span class="a18-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a18-fb"></div>
@@ -865,9 +872,9 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="网络不可靠是什么？"><script type="application/json">
-  [{"t":"Javob yo‘qoldi","task":"<p>移动应用 <code>POST / 工具</code> 服务器完成了付款，但是没有回复. 10秒后应用程序再次发送相同的请求，但没有密钥.</p>","predict":{"q":"Natija?","o":["双重支付","Bitta to‘lov","两个请求都被拒绝","服务器返回错误"],"a":0},"result":"<b>这是一次双重付款.</b>","why":"服务器认为第二个请求是新的操作，而不是 POST idempotent.","more":"解决方案： <code>时间变量-Key</code> 标题和服务器上的密钥表 （今天的第6任务）."},
+  [{"t":"Javob yo‘qoldi","task":"<p>移动应用 <code>POST /tolovlar</code> 服务器完成了付款，但是没有回复. 10秒后应用程序再次发送相同的请求，但没有密钥.</p>","predict":{"q":"Natija?","o":["双重支付","Bitta to‘lov","两个请求都被拒绝","服务器返回错误"],"a":0},"result":"<b>这是一次双重付款.</b>","why":"服务器认为第二个请求是新的操作，而不是 POST idempotent.","more":"解决方案： <code>Idempotency-Key</code> 标题和服务器上的密钥表 （今天的第6任务）."},
    {"t":"所有重启同时","task":"<p>后勤API在一分钟内失效，每次有2万个客户重试，时间恰好是1秒.</p>","predict":{"q":"当API重新启动时会发生什么？","o":["接下来又一次失败.","负载均分配","Hech narsa","查询会自动取消"],"a":0},"result":"（雷声） 服务再次停止.","why":"如果重复尝试，同样的时间间隔会被同时使用.","more":"指数反转 + 随机动 + 尝试次数的限制."},
-   {"t":"Format o‘zgardi","task":"<p>在HEMIS出口 <code>这里</code> 面积为 <code>姓名</code> 和第 <code>名字</code> 银行系统使用的是旧格式的映射，而不是验证.</p>","predict":{"q":"最糟糕的可能是？","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","银行系统会立即给出明确的错误","Hech narsa","只有减速"],"a":0},"result":"错误的数据会传递到下一个系统.","why":"没有验证的受理者不会注意到合同有所改变.","more":"在登录时，对模式进行验证 （第3任务） + API版本：破坏性更改 新版本."},
+   {"t":"Format o‘zgardi","task":"<p>在HEMIS出口 <code>fio</code> 面积为 <code>familiya</code> 和第 <code>ism</code> 银行系统使用的是旧格式的映射，而不是验证.</p>","predict":{"q":"最糟糕的可能是？","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","银行系统会立即给出明确的错误","Hech narsa","只有减速"],"a":0},"result":"错误的数据会传递到下一个系统.","why":"没有验证的受理者不会注意到合同有所改变.","more":"在登录时，对模式进行验证 （第3任务） + API版本：破坏性更改 新版本."},
    {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["订单未付款，但已被\"支付\"，产品将被发送","没有  URL 私密","您的服务提供者会阻止它","服务器自动拒绝"],"a":0},"result":"骗局：商品是免费的.","why":"密码化URL不是安全性. 只有HMAC或其他加密机制才能验证消息的来源.","more":"这就是你写的Boss级别. 在第19个实践中，我们将继续讨论安全问题."}]
   </script></div>
 
@@ -879,9 +886,9 @@ code{color:var(--accent)}
     <li>假设重复出现：权限密钥; webhook 用签名.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">： 小额：</span><b>支付系统</b>支付提供商通常会通过回调/webhook来报告支付的状态，如果没有回复，则将其重新发送.</div>
-    <div><span class="e">学生：</span><b>大学 的</b>奖学金名单通过文件或API进入银行：格式映射和验证是错误的第一道防线.</div>
-    <div><span class="e">电话：</span><b>临床服务</b>短信提醒在排队：即使大门一小时不开，也会发送提醒，而排队系统不会停止.</div>
+    <div><span class="e">:ik-pul:</span><b>支付系统</b>支付服务商通常通过 callback/webhook 通知支付状态，收不到响应就会重发——接收方必须是幂等的。</div>
+    <div><span class="e">:ik-talaba:</span><b>大学</b>奖学金名单以文件或 API 方式发给银行：格式映射和校验是拦截错误的第一道关。</div>
+    <div><span class="e">:ik-telefon:</span><b>诊所</b>短信提醒进入消息队列：即使网关停一个小时，提醒之后仍会送达，排队系统不会停摆。</div>
   </div>
 </section>
 
@@ -1042,8 +1049,8 @@ INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td>在主进程中同步调用二级服务 （SMS）</td><td>它的故障会导致整个系统停机</td><td>通过顺序异步</td></tr>
     <tr><td>没有时限</td><td>连接将会停止，服务器将会被关闭</td><td>每个外部调用的边界</td></tr>
-    <tr><td>功能性URL （<code>/get 接受</code>, <code>/delete 接受</code>)</td><td>API 不一致，缓存和工具失效</td><td>资源 + HTTP 方法</td></tr>
-    <tr><td>对于任何错误 ， <code>{"没有"： false}</code></td><td>客户端和监控无法看到错误</td><td>正确状态代码 + 已修复的错误体</td></tr>
+    <tr><td>功能性URL （<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>API 不一致，缓存和工具失效</td><td>资源 + HTTP 方法</td></tr>
+    <tr><td>对于任何错误 ， <code>{"ok": false}</code></td><td>客户端和监控无法看到错误</td><td>正确状态代码 + 已修复的错误体</td></tr>
     <tr><td>无限重复尝试</td><td>在服务恢复时再次崩</td><td>指数式的后退 + 动作 + 尝试限制</td></tr>
     <tr><td>不验证 Webhook 签名</td><td>虚假的已收到消息</td><td>在 HMAC 签名 + idempotent处理</td></tr>
   </tbody></table></div>
@@ -1079,14 +1086,14 @@ print(f"Natija: {natija}, urinishlar: {urinish}")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>主级： 已签名的 webhook 的接收者</h3>
-    <p>支付服务提供商会发送一个关于订单状态的 webhook.第一行是密码，第二行为n，然后是n行： <code>JSON|imzo</code>. 签名 = <code>HMAC-SHA256 （密钥，JSON文本）</code> 在 hex 格式的前 16 个字符. <span class="xp">+ 80 XP 的时间</span></p>
+    <p>支付服务提供商会发送一个关于订单状态的 webhook.第一行是密码，第二行为n，然后是n行： <code>JSON|imzo</code>. 签名 = <code>HMAC-SHA256(kalit, JSON matni)</code> 在 hex 格式的前 16 个字符. <span class="xp">+ 80 XP 的时间</span></p>
     <ol>
-      <li>签名不匹配 <code>RAD： 签名</code>;</li>
-      <li>一个消息 <code>id 是一个</code>首先是 <b>已通过</b> 如果是 <code>TAKROR</code>;</li>
-      <li>如果状态传输错误 <code>状态：</code>允许的转换：新订单 → 交付了. 取消; 交付了 → 发送了. 取消了; 发送了 → 传递了. 每个订单都从一个新的状态开始;</li>
+      <li>签名不匹配 <code>RAD: imzo</code>;</li>
+      <li>一个消息 <code>id</code>首先是 <b>已通过</b> 如果是 <code>TAKROR</code>;</li>
+      <li>如果状态传输错误 <code>RAD: holat</code>允许的转换：新订单 → 交付了. 取消; 交付了 → 发送了. 取消了; 发送了 → 传递了. 每个订单都从一个新的状态开始;</li>
       <li>否则更新状态 <code>QABUL</code>.</li>
     </ol>
-    <p>最后： <code>最终：101=发送，102=没有</code> （按顺序排列，只有状态变化）;如果没有变化 <code>最终： 没有</code>. <b>建议：</b> <code>hmac.new （（k.encode （（），m.encode （（），hashlib.sha256）.hexdigest （（） [：16] 没有一个字符串</code>， 进行比较 <code>在 hmac.compare_digest</code>.</p>
+    <p>最后： <code>Yakuniy: 101=yuborildi, 102=bekor</code> （按顺序排列，只有状态变化）;如果没有变化 <code>Yakuniy: yo‘q</code>. <b>建议：</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>， 进行比较 <code>hmac.compare_digest</code>.</p>
     <div class="w-py" id="py-6" data-title="接收一个Webhook" data-rows="18" data-stdin="maxfiy123\n6\n{&quot;id&quot;:&quot;e1&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;tolandi&quot;}|08ed41fde08295b4\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e3&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;yetkazildi&quot;}|5fa1b45889c54169\n{&quot;id&quot;:&quot;e4&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;bekor&quot;}|5993080ae4da385a\n{&quot;id&quot;:&quot;e5&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;bekor&quot;}|deadbeefdeadbeef">
     <script type="text/plain" class="kod">
 import json, hmac, hashlib
@@ -1136,7 +1143,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"如何在Marketplace上发送短信通知？","o":["不同步的，并列事件","在命令请求中同步，无时限","通过共享数据库","每天的CSV文件"],"a":0,"e":"第二级，可能会迟到，但绝对不会消失."},
    {"q":"哪个是适合REST的URL？","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /接收/15/打开","收到/输出/15"],"a":0,"e":"资源是URL，动作是方法."},
    {"q":"什么是权之钥的作用？","o":["确保重新发送的请求不会执行第二次操作","So‘rovni shifrlash","用户身份验证","Javobni tezlashtirish"],"a":0,"e":"服务器会记住密钥并重复返回原来的结果."},
@@ -1206,8 +1213,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← 上一个课</small><b>实践练习17 . 开发信息系统的软件结构</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>下一个课 →</small><b>实践练习第19讲：信息系统安全的组织</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 根据"信息系统设计"科学计划 （ATL1106） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← 上一课</small><b>实践课 17. 开发信息系统的软件结构</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>下一课 →</small><b>实践课 19. 组织信息系统安全</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息系统设计》课程大纲（ATL1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
