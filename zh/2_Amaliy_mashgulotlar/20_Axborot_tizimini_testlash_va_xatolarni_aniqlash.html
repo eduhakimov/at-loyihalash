@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "atl", "title": "测试信息系统并发现错误", "lead": "系统设计好了——现在该有意地尝试“搞垮”它了。今天，以汽车站票价和诊所排队为例，你将系统地组织测试：等价类与边界值、决策表、测试用例和缺陷报告模板、质量指标。而你的测试有多强，要用<b>变异测试</b>来衡量：故意向程序中植入错误，检查测试能否发现它。", "duration": "2 个学时（80 分钟）", "goals": ["您可以分辨测试的级别和类型，并为系统制定测试策略.", "通过等值类和边界值，你可以设计一个最小但强大的测试集.", "您可以通过决策表来全面测试复杂的业务规则", "您可以在标准格式中编写测试键和错误报告，并区分严重性和优先级.", "通过突变测试 ，您可以评估测试集的质量", "你可以计算出质量指标，如缺陷密度，DRE和通行率"], "plan": ["测试信息系统并发现错误"], "file": "20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "atl", "title": "测试信息系统并发现错误", "lead": "系统设计好了——现在该有意地尝试“搞垮”它了。今天，以汽车站票价和诊所排队为例，你将系统地组织测试：等价类与边界值、决策表、测试用例和缺陷报告模板、质量指标。而你的测试有多强，要用<b>变异测试</b>来衡量：故意向程序中植入错误，检查测试能否发现它。", "duration": "2 个学时（80 分钟）", "goals": ["区分测试层级与类型，并为系统制定测试策略", "运用等价类划分和边界值分析设计精简而有效的测试集", "用判定表对复杂业务规则进行完整测试", "按标准格式编写测试用例和缺陷报告，并区分严重程度与优先级", "通过变异测试评价测试集的质量", "计算缺陷密度、DRE和通过率等质量指标"], "plan": ["测试信息系统并发现错误"], "file": "20_Axborot_tizimini_testlash_va_xatolarni_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">20</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以分辨测试的级别和类型，并为系统制定测试策略.</li><li>通过等值类和边界值，你可以设计一个最小但强大的测试集.</li><li>您可以通过决策表来全面测试复杂的业务规则</li><li>您可以在标准格式中编写测试键和错误报告，并区分严重性和优先级.</li><li>通过突变测试 ，您可以评估测试集的质量</li><li>你可以计算出质量指标，如缺陷密度，DRE和通行率</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>测试信息系统并发现错误</li></ol></div></div><div class="pyto"><p>一个优秀的测试者不是说"这个程序会运行吗？" <b>在哪里测试应用程序？</b> 每个要求，每一个边界和每个突破都是潜在的错误所在. 测试套件的质量不在于测试的数量，而在于它是否能够达到目标. <b>能够捕捉到多少错误</b> 它们的数量是</p></div></section>
-<div class="hook"><b class="q">为什么6岁的孩子可以买票，而5岁的孩子却不能？</b><p>汽车站推出了新的收费规则：6岁以下 （6个） 免费 . <code>yosh &lt; 6</code> 测试人员对3，10，30，65岁的乘客进行了检查 - - 都是正确的. 第一个星期，我们收到了来自6岁儿童的家长的投诉. 我们做了四次测试，但没有人接受过这项研究. <b>在边界</b> 今天的课程是系统地寻找错误所在.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分测试层级与类型，并为系统制定测试策略</li><li>运用等价类划分和边界值分析设计精简而有效的测试集</li><li>用判定表对复杂业务规则进行完整测试</li><li>按标准格式编写测试用例和缺陷报告，并区分严重程度与优先级</li><li>通过变异测试评价测试集的质量</li><li>计算缺陷密度、DRE和通过率等质量指标</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>测试信息系统并发现错误</li></ol></div></div><div class="pyto"><p>优秀的测试人员问的不是“程序能运行吗？”，而是<b>“程序会在哪里出错？”</b>。每项需求、每个边界、每次状态转换，都是潜在错误的藏身之处。衡量测试集质量的不是测试数量，而是<b>它们能抓住多少错误</b>。</p></div></section>
+<div class="hook"><b class="q">为什么 6 岁的孩子要收票价，5 岁的却不用？</b><p>汽车站实行了新的票价规则：“6 岁以下（含 6 岁）免费”。开发人员写的是 <code>yosh &lt; 6</code>。测试人员用 3、10、30、65 岁的乘客做了检查——全部“正确”。第一周，售票处就开始收到 6 岁孩子家长的投诉。四个测试都通过了，但没有一个落在<b>边界上</b>。重要的不是测试数量，而是测试放在哪里——今天我们学习系统地找出错误藏身的地方。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">测试和错误检查中的八个术语.</p>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <p class="lead-p">测试与错误查找中使用的 8 个术语。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"测试键 （测试case）","d":"一个检查的描述：ID，前置条件，步骤，输入信息. <b>预期结果</b>没有预期结果的测试不是测试，而是旅行."},
    {"t":"相当类 （等效分区）","d":"将输入值分成相同的处理组，并从每个组中取一个代表：年龄 715 → 一个测试."},
@@ -664,43 +664,43 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>测试信息系统</strong> 在控制环境下运行系统以检查其是否符合要求并发现缺陷，将结果与预期结果进行比较并记录所发现的错误. <b>没有</b>虽然他们可以表现出 <b>没有</b>因此，测试方法可以帮助我们系统地选择在哪里寻找.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>信息系统测试</strong>是在受控条件下运行系统，以检查其是否符合需求、发现缺陷，将结果与预期结果比较，并记录所发现错误的过程。测试能表明错误<b>存在</b>，却无法证明错误<b>不存在</b>——因此测试方法的作用，是系统地选择“该到哪里去找”。</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 270" role="img" aria-label="测试级别：V模型和测试金字塔">
+    <svg viewBox="0 0 720 270" role="img" aria-label="测试级别：V 模型与测试金字塔">
       <defs>
         <pattern id="a20-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a20-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
       </defs>
       <rect width="720" height="270" fill="#0B1B33"/><rect width="720" height="270" fill="url(#a20-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
-        <text x="210" y="22" fill="#FDE68A" font-weight="600">V-MODEL： 每个项目阶段自己的测试级别</text>
+        <text x="210" y="22" fill="#FDE68A" font-weight="600">V 模型：每个项目阶段对应一个测试级别</text>
         <g fill="none" stroke="#7DD3FC" stroke-width="1.5">
           <rect x="20" y="36" width="150" height="30" rx="4"/><rect x="45" y="86" width="150" height="30" rx="4"/><rect x="70" y="136" width="150" height="30" rx="4"/><rect x="130" y="196" width="160" height="30" rx="4"/>
           <rect x="250" y="136" width="150" height="30" rx="4"/><rect x="275" y="86" width="150" height="30" rx="4"/><rect x="300" y="36" width="150" height="30" rx="4"/>
         </g>
-        <text x="95" y="56" fill="#EAF4FF">需求</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">模块项目</text><text x="210" y="216" fill="#FDE68A">kod</text>
-        <text x="325" y="156" fill="#34D399">模块 （单位） 的测试</text><text x="350" y="106" fill="#34D399">整合测试</text><text x="375" y="56" fill="#34D399">系统 + 接收测试</text>
+        <text x="95" y="56" fill="#EAF4FF">需求</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">模块设计</text><text x="210" y="216" fill="#FDE68A">kod</text>
+        <text x="325" y="156" fill="#34D399">模块（单元）测试</text><text x="350" y="106" fill="#34D399">集成测试</text><text x="375" y="56" fill="#34D399">系统测试 + 验收测试</text>
         <g stroke="#FDE68A" stroke-dasharray="4 3" fill="none"><path d="M172 51H297" marker-end="url(#a20-ar)"/><path d="M197 101H272" marker-end="url(#a20-ar)"/><path d="M222 151H247" marker-end="url(#a20-ar)"/></g>
         <text x="590" y="22" fill="#FDE68A" font-weight="600">测试金字塔</text>
         <path d="M590 40L520 110H660Z" fill="none" stroke="#FB7185"/><text x="590" y="96" fill="#FB7185" font-size="10">E2E / UI</text>
-        <path d="M520 110L485 170H695L660 110Z" fill="none" stroke="#FDE68A"/><text x="590" y="146" fill="#FDE68A" font-size="10">集成 （API）</text>
-        <path d="M485 170L450 240H730" fill="none" stroke="#34D399"/><path d="M485 170H695L720 240" fill="none" stroke="#34D399"/><text x="590" y="212" fill="#34D399" font-size="10">模块测试最多，最快</text>
-        <text x="210" y="256" fill="#AFC6E2" font-size="10">接收测试是从需求中写出来的，整合测试来自架构.</text>
+        <path d="M520 110L485 170H695L660 110Z" fill="none" stroke="#FDE68A"/><text x="590" y="146" fill="#FDE68A" font-size="10">集成（API）</text>
+        <path d="M485 170L450 240H730" fill="none" stroke="#34D399"/><path d="M485 170H695L720 240" fill="none" stroke="#34D399"/><text x="590" y="212" fill="#34D399" font-size="10">单元测试——数量最多、速度最快</text>
+        <text x="210" y="256" fill="#AFC6E2" font-size="10">验收测试依据需求编写，集成测试依据架构编写——与设计同步进行</text>
       </g>
     </svg>
-    <figcaption><b>图 20.1 这里</b> V模型：测试级别与项目阶段相匹配;金字塔：低级别的测试多且便宜</figcaption>
+    <figcaption><b>图 20.1。</b>V 模型：测试级别对应项目阶段；金字塔：低层测试数量多、成本低</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表20.1 . 测试级别和类型 （以临床系统为例）</div>
+  <div class="table-wrap"><div class="cap">表 20.1 测试级别与类型（以诊所系统为例）</div>
   <table><thead><tr><th>级别 / 类型</th><th>检查什么</th><th>示例</th></tr></thead><tbody>
-    <tr><td>模块 （单位）</td><td>单独的函数或类</td><td><code>bosh_vaqtlar(jadval, band)</code> 是否返回一个正确的列表</td></tr>
-    <tr><td>集成</td><td>组件与外部系统的连接</td><td>API → 基础; 队列 → 短信适配器</td></tr>
-    <tr><td>系统</td><td>根据整个系统要求</td><td>患者已写 → 收到短信 → 医生在表中看到</td></tr>
-    <tr><td>接受 （acceptance）</td><td>订户标准</td><td>主治医生会亲自执行经过协商的场景</td></tr>
-    <tr><td>生产率</td><td>在加载下响应时间</td><td>在 500 位同步用户中 p95 &lt; 2 分钟</td></tr>
-    <tr><td>安全性</td><td>19号行动中的威胁</td><td>患者发送了另一个卡的ID → 403/404</td></tr>
-    <tr><td>易用性</td><td>行动第16号</td><td>5 位用户在没有支持的情况下进行注册</td></tr>
+    <tr><td>模块（单元）</td><td>单个函数或类</td><td><code>bosh_vaqtlar(jadval, band)</code> 是否返回正确的列表</td></tr>
+    <tr><td>集成</td><td>组件与外部系统之间的交互</td><td>API → 数据库；队列 → 短信适配器</td></tr>
+    <tr><td>系统</td><td>按需求测试整个系统</td><td>患者预约 → 短信送达 → 医生在排班表中看到</td></tr>
+    <tr><td>验收（acceptance）</td><td>客户的验收标准</td><td>主任医师亲自执行约定的场景</td></tr>
+    <tr><td>生产率</td><td>负载下的响应时间</td><td>500 个并发用户时 p95 &lt; 2 s</td></tr>
+    <tr><td>安全</td><td>实践课 19 中的威胁</td><td>患者用别人的病历卡 id 发请求 → 403/404</td></tr>
+    <tr><td>易用性</td><td>实践课 16 中的任务</td><td>5 名用户无需帮助完成预约</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
@@ -711,31 +711,31 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="测试和错误" data-sub="实践课 20">
+<section class="sec" data-toc="测试与错误" data-sub="实践课 20">
   <h2>测试信息系统并发现错误</h2>
-  <p class="lead-p">实践对象是汽车站 <b>门票价格规则</b> （从实践4的要求规范）：距离 × 400 苏姆 （有条件价格）;06岁免费;715年50%折扣;60岁及以上：30%;学生：20% （不添加折扣，取最大一项）;付费门票至少10 000 苏姆;年龄 0120或以外的距离 ≤ 0 错误.</p>
+  <p class="lead-p">本次实践课的对象是汽车站的<b>票价规则</b>（来自实践课 4 的需求规格说明）：距离 × 400 苏姆（示意票价）；0–6 岁免费；7–15 岁五折（减 50%）；60 岁及以上减 30%；学生减 20%（折扣不叠加，取最大者）；收费票价最低 10 000 苏姆；年龄超出 0–120 或距离 ≤ 0 视为错误。</p>
 
-  <h3>样本任务1 . 相应的类和边界</h3>
+  <h3>示例任务 1：等价类与边界</h3>
   <ol class="steps">
-    <li><div class="st-title">单独分类每个输入</div><p>年龄： [&lt;0]是错误的， [06]， [715]， [1659]， [60120]， [&gt;120] 错误. 距离： [≤0] 错误， [小价格低于10，000限]， [普通]. 学生： 是/否</p></li>
-    <li><div class="st-title">每个班级的代表</div><p>-1，3，10，30，65，121 年龄的六个测试.这是最小的覆盖范围.</p></li>
-    <li><div class="st-title">添加边框</div><p>距离：0：1. 最低的25公里 （仅为1万） 和24公里.</p></li>
-    <li><div class="st-title">选择组合</div><p>学生 + 孩子 （50% &gt; 20%  50%），学生+养老金领取者 （30%），学生+成年人 （20%）. 这检查了规则的最大折扣部分.</p></li>
-    <li><div class="st-title">预先写下期望结果</div><p>每行的结果是从规范中手动计算出来的，不能被移除！否则测试会错误地证.</p></li>
+    <li><div class="st-title">为每个输入划分类</div><p>年龄：[&lt;0] 无效，[0–6]、[7–15]、[16–59]、[60–120]，[&gt;120] 无效。距离：[≤0] 无效，[较短——票价低于 10 000 门槛]，[普通]。学生：是 / 否。</p></li>
+    <li><div class="st-title">每个类取一个代表值</div><p>−1、3、10、30、65、121——针对年龄的 6 个测试。这是最低限度的覆盖。</p></li>
+    <li><div class="st-title">加上边界值</div><p>6 | 7、15 | 16、59 | 60、120 | 121、0 | −1。距离：0 | 1；最低票价门槛：25 km（正好 10 000）和 24 km。</p></li>
+    <li><div class="st-title">挑选组合</div><p>学生 + 儿童（50% &gt; 20%——保留 50%）、学生 + 退休人员（30%）、学生 + 成年人（20%）。这检验规则中“取最大折扣”的部分。</p></li>
+    <li><div class="st-title">提前写出预期结果</div><p>每一行的结果都要根据规格说明手工计算——而不是从程序里抄！否则测试会“认可”错误。</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">表20.2 . 测试键 （片）</div>
+  <div class="table-wrap"><div class="cap">表 20.2 测试用例（节选）</div>
   <table><thead><tr><th>ID</th><th>方法</th><th>年龄</th><th>公里</th><th>学生</th><th>预期</th></tr></thead><tbody>
-    <tr><td>在TC-01</td><td>相应类</td><td>30</td><td>300</td><td>否</td><td>120 000</td></tr>
-    <tr><td>在 TC-02</td><td>边界</td><td>6</td><td>300</td><td>否</td><td>0</td></tr>
-    <tr><td>在 TC-03</td><td>边界</td><td>7</td><td>300</td><td>否</td><td>60 000</td></tr>
-    <tr><td>在TC-04</td><td>边界</td><td>60</td><td>300</td><td>否</td><td>84 000</td></tr>
-    <tr><td>在TC-05</td><td>kombinatsiya</td><td>10</td><td>300</td><td>ha</td><td>60 000 （剩余的 50%）</td></tr>
-    <tr><td>在 TC-06</td><td>最低价格</td><td>30</td><td>20</td><td>否</td><td>10 000</td></tr>
-    <tr><td>在TC-07</td><td>错误的类</td><td>30</td><td>0</td><td>否</td><td>错误</td></tr>
+    <tr><td>TC-01</td><td>等价类</td><td>30</td><td>300</td><td>否</td><td>120 000</td></tr>
+    <tr><td>TC-02</td><td>边界值</td><td>6</td><td>300</td><td>否</td><td>0</td></tr>
+    <tr><td>TC-03</td><td>边界值</td><td>7</td><td>300</td><td>否</td><td>60 000</td></tr>
+    <tr><td>TC-04</td><td>边界值</td><td>60</td><td>300</td><td>否</td><td>84 000</td></tr>
+    <tr><td>TC-05</td><td>kombinatsiya</td><td>10</td><td>300</td><td>ha</td><td>60 000（保留 50%）</td></tr>
+    <tr><td>TC-06</td><td>最低票价</td><td>30</td><td>20</td><td>否</td><td>10 000</td></tr>
+    <tr><td>TC-07</td><td>无效类</td><td>30</td><td>0</td><td>否</td><td>错误</td></tr>
   </tbody></table></div>
 
-  <h3>实验室：变种猎人</h3>
-  <p>下面是门票价格函数的 8 个 <b>突变的</b> 每个都有一个小误差. 添加测试 （年龄，距离，学生）. 如果在任何测试中其结果与原始函数不同，则会杀死突变体. 目标是用最少的测试杀死最大数量的突变体. 小心有一种突变体：它可能是不可杀的.</p>
+  <h3>实验室：变异体猎手</h3>
+  <p>下面是票价函数的 8 个<b>变异体</b>，每个都含一处小错误。添加测试（年龄、距离、是否学生）。只要某个测试中变异体的结果与原函数不同，它就被杀死。目标是用最少的测试杀死最多的变异体。小心其中一个变异体——它可能是“杀不死”的。</p>
   <div class="card" id="a20-mut">
     <style>
       #a20-mut .a20-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.88rem}
@@ -755,9 +755,9 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">:ik-qidiruv: 变异体猎手</h4>
     <div class="a20-in">
       <label>年龄 <input type="number" class="a20-y" value="30" min="-5" max="130"></label>
-      <label>距离 （公里） <input type="number" class="a20-k" value="300" min="-5" max="2000"></label>
+      <label>距离（km） <input type="number" class="a20-k" value="300" min="-5" max="2000"></label>
       <label><input type="checkbox" class="a20-t"> 学生</label>
-      <button class="btn sm primary a20-add" type="button">+ 添加一个测试</button>
+      <button class="btn sm primary a20-add" type="button">+ 添加测试</button>
       <button class="btn sm a20-clr" type="button">↻ 清除</button>
     </div>
     <div class="table-wrap"><table class="a20-tb"></table></div>
@@ -811,41 +811,41 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>模范任务2 . 决策表：退还诊所费用</h3>
-  <p>规则：如果诊所取消接待，将退还100%的费用. 如果患者在24小时或更短时间内取消，则将退回100%，在23小时前退回50%，剩余时间不到2个小时后退款为零.</p>
-  <div class="table-wrap"><div class="cap">表20.3 . 决策表 （每个列测试键）</div>
+  <h3>示例任务 2：判定表——诊所退款</h3>
+  <p>规则：“诊所取消就诊，退款 100%。患者提前 24 小时及以上取消，退 100%；提前 2–23 小时，退 50%；距就诊不足 2 小时，不退款。退款按支付方式退回银行卡或在收款处退还。”</p>
+  <div class="table-wrap"><div class="cap">表 20.3 判定表（每一列是一个测试用例）</div>
   <table><thead><tr><th>条件 / 动作</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead><tbody>
-    <tr><td>谁取消了</td><td>klinika</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
-    <tr><td>剩余时间</td><td>任意</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
-    <tr><td>付款方式</td><td>任意</td><td>卡片</td><td>卡片</td><td>naqd</td><td>任意</td></tr>
-    <tr><td><b>可以返回</b></td><td>100%</td><td>100% （卡上）</td><td>50% （到卡片上）</td><td>50% （现金）</td><td>否</td></tr>
+    <tr><td>谁取消</td><td>klinika</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
+    <tr><td>距就诊剩余小时数</td><td>任意</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
+    <tr><td>支付方式</td><td>任意</td><td>刷卡</td><td>刷卡</td><td>naqd</td><td>任意</td></tr>
+    <tr><td><b>退款</b></td><td>100%</td><td>100%（退至银行卡）</td><td>50%（退至银行卡）</td><td>50%（收款处退还）</td><td>否</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">对于士</span><p>决策表还检查了需求：如果我们在制定时有24小时的时间，或者诊所在剩下的1小时取消，那么会发生什么？ <b>要求中的缺陷</b>在没有编码的情况下发现的最便宜的错误.</p></div>
+  <div class="callout tip"><span class="ct">硕士生须知</span><p>判定表同时也在检验需求：制表时会冒出“恰好剩 24 小时怎么办？”“诊所提前 1 小时取消怎么办？”之类的问题。如果规格说明回答不了，这就是<b>需求中的缺陷</b>——在写代码之前发现的、代价最低的错误。</p></div>
 
-  <h3>模范任务 3 ，错误报告</h3>
-  <pre class="code"><span class="code-cap">BUG-0147</span><b>Sarlavha:</b>   6 yoshli yo‘lovchiga chipta pullik hisoblanmoqda
-<b>Muhit:</b>      kassa ilovasi v2.3.1, test serveri, 2026-03-12
-<b>Qadamlar:</b>   1) Yo‘nalish: Andijon — Toshkent (300 km)  2) Yosh: 6  3) Talaba: yo‘q  4) «Narxni hisoblash»
-<b>Kutilgan:</b>   0 so‘m (talab TR-07: «0–6 yosh — bepul»)
-<b>Haqiqiy:</b>    60 000 so‘m
-<b>Jiddiylik:</b>  Yuqori (noto‘g‘ri to‘lov olinadi)    <b>Ustuvorlik:</b> Shoshilinch (har kuni kassada)
-<b>Ilova:</b>      skrinshot, server jurnali parchasi
-<b>Taxminiy sabab:</b> yosh &lt; 6 sharti (yosh &lt;= 6 bo‘lishi kerak) — chegaraviy qiymat xatosi</pre>
+  <h3>示例任务 3：缺陷报告</h3>
+  <pre class="code"><span class="code-cap">BUG-0147</span><b>标题：</b>   6 岁乘客被收取票款
+<b>环境：</b>      售票应用 v2.3.1，测试服务器，2026-03-12
+<b>步骤：</b>   1) 线路：Andijon — Toshkent（300 km）  2) 年龄：6  3) 学生：否  4) “计算票价”
+<b>预期结果：</b>   0 苏姆（需求 TR-07：“0–6 岁免费”）
+<b>实际结果：</b>    60 000 苏姆
+<b>严重程度：</b>  高（收取了错误款项）    <b>优先级：</b> 紧急（售票处每天都会发生）
+<b>附件：</b>      截图、服务器日志片段
+<b>可能原因：</b> 条件为 年龄 &lt; 6（应为 年龄 &lt;= 6）——边界值错误</pre>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="测试套件可以捕捉到什么？"><script type="application/json">
+  <div class="w-trials" data-title="测试集能抓住什么？"><script type="application/json">
   [{"t":"四个好的测试","task":"<p>测试年龄为3，10，30，65 （距离300，没有学生）. <code>yosh &gt; 60</code> 有一个错误 （应该是60）.</p>","predict":{"q":"测试发现了错误吗？","o":["Yo‘q — 60 tekshirilmagan","是的 ，  65 可以","是的 ，  30 可以抓住它","Ma’lum emas"],"a":0},"result":"<b>Topmaydi.</b>","why":"65在两种情况下都会得到减值. 60是差异的值.","more":"每个类的代表 + 每个边界是最小强大的集合."},
    {"t":"将结果移出应用程序","task":"<p>测试人员运行了一个程序来记录预期的结果，然后将输出值转移到表格中. 该程序包含了学生儿童折扣 （70%）.</p>","predict":{"q":"这是否会检测到错误？","o":["没有 测试错误被认为是预期的","Ha, avtomatik","是的，因为测试是红色的.","只有在性能测试中"],"a":0},"result":"<b>不能找到</b> 测试程序的当前行为.","why":"测试区间应该是规范，而不是软件.","more":"预期的结果从需求中手动计算 ，并与需求ID （你的可视性） 相连接 ."},
-   {"t":"严性和优先权","task":"<p>汽车站网站每年只使用一次的\"年度报告\"，但出口量大幅下降 （严重错误）.同时，首页上写着\"Chipta\"字为\"Chpita\".</p>","predict":{"q":"什么是最好的纠正？","o":["Imlo xatosini — tez, arzon va hamma ko‘radi; hisobot keyingi rejali relizga","Faqat hisobotni","不修复任何一个","不知道，但严性很重要"],"a":0},"result":"优势来自于商业环境.","why":"严重性 （技术影响） 和优先级 （业务紧迫性） 是两种不同的衡量标准.","more":"Xato hisobotida ikkalasi alohida maydon; ustuvorlikni mahsulot egasi belgilaydi."},
+   {"t":"严重程度与优先级","task":"<p>汽车站网站每年只使用一次的\"年度报告\"，但出口量大幅下降 （严重错误）.同时，首页上写着\"Chipta\"字为\"Chpita\".</p>","predict":{"q":"什么是最好的纠正？","o":["Imlo xatosini — tez, arzon va hamma ko‘radi; hisobot keyingi rejali relizga","Faqat hisobotni","不修复任何一个","不知道，但严性很重要"],"a":0},"result":"优势来自于商业环境.","why":"严重性 （技术影响） 和优先级 （业务紧迫性） 是两种不同的衡量标准.","more":"Xato hisobotida ikkalasi alohida maydon; ustuvorlikni mahsulot egasi belgilaydi."},
    {"t":"100% qamrov","task":"<p>价格函数的所有行都经过了测试 （行覆盖率为100%）.但是突变得分是4/7.</p>","predict":{"q":"这意味着什么？","o":["代码已执行，但测试没有充分验证结果","Testlar mukammal","突变测试失效","程序没有错误"],"a":0},"result":"罗夫是必要的，但不够.","why":"执行一行并不意味着它被验证为正确：边界和组合可能会被遗漏.","more":"因此，我们通过几个指标来评估质量：覆盖率，突变得分，DRE."}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>测试级别：模块 → 集成 → 系统 → 接纳;每个都来自不同的项目阶段.</li>
-    <li>相当类代表;边界两侧;组合决策表.</li>
-    <li>目标是规范，而不是软件.</li>
-    <li>错误报告：步骤，预期，实际情况，环境，严重性≠优先级.</li>
-    <li>测试质量：覆盖率+突变分数;过程质量：DRE，缺陷密度.</li>
+    <li>测试级别：单元 → 集成 → 系统 → 验收；各自来自相应的项目阶段。</li>
+    <li>等价类取代表值；边界要测两侧；组合用判定表。</li>
+    <li>预期结果来自规格说明，而不是程序。</li>
+    <li>缺陷报告：步骤、预期结果、实际结果、环境；严重程度 ≠ 优先级。</li>
+    <li>测试质量：覆盖率 + 变异得分；过程质量：DRE、缺陷密度。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-avtobus:</span><b>汽车站</b>票价调整时，回归测试集几秒钟就能重新检查所有边界。</div>
@@ -856,9 +856,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">在第4个任务中，你不是代码. <b>测试时间</b> 测试将他们的力量与突变分子相比较.</p>
+  <p class="lead-p">8 道任务，由易到难。第 4 题您写的不是代码，而是<b>测试</b>——系统用变异体来衡量它们的强度。</p>
 
-  <div class="w-match" data-title="1. 测试级别和示例"><script type="application/json">
+  <div class="w-match" data-title="1. 测试级别与示例"><script type="application/json">
   [["模块 （单位） 的测试","narx(6, 300, False) == 0 funksiyasi alohida tekshiriladi"],
    ["Integratsiya testi","在API创建票时 ，正确调用基准和财政支付卡适配器"],
    ["Tizim testi","乘客可以从网站上获取票，得到QR码，并在收银台进行扫描"],
@@ -876,7 +876,7 @@ code{color:var(--accent)}
    {"q":"测试是什么时候通过的？","o":["当实际结果等于预期结果时","如果程序没有错误结束","Testchi qoniqsa","如果屏幕上显示了任何内容"],"a":0,"e":"没有预言者的测试，这不是一个测试."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="3. 价格函数根据规范" data-desc="使用上述价格规则. 输入：年龄，距离 （公里），学生 （是/不是）. 输出：价格 （全额） 或错误. 计算：距离·400·（100 −折扣） // 100，然后至少 10000 （免费）. 测试检查所有边界." data-stdin="60\n300\nyo‘q">
+  <div class="w-py" id="py-1" data-title="3. 按规格说明编写票价函数" data-desc="实现上述票价规则。输入：年龄、距离（km）、是否学生（ha/yo‘q）。输出：票价（整数苏姆）或 XATO。计算：距离·400·(100 − 折扣) // 100，然后不低于 10000（免费除外）。测试会检查所有边界。" data-stdin="60\n300\nyo‘q">
   <script type="text/plain" class="kod">
 def narx(yosh, masofa, talaba):
     return masofa * 400
@@ -909,7 +909,7 @@ talaba = input().strip() == "ha"
 print(narx(yosh, masofa, talaba))
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 写测试：杀死6个突变者" data-desc="代码包含一个原始函数和6个突变. 你只需要填写测试列表： （年龄，距离，学生）. 目标 杀死突变者：6/6. 突变者：M1  年龄限制为6， M2  15， M3  60， M4  可以获得折扣，M5 没有最低价格，M6 距离为0. 请勿更改下面的代码.">
+  <div class="w-py" id="py-2" data-title="4. 编写测试：杀死 6 个变异体" data-desc="代码中有原函数和 6 个变异体。您只需填写测试列表：(yosh, masofa, talaba)。目标是 «O‘ldirilgan mutantlar: 6/6»。变异体：M1——6 岁边界，M2——15，M3——60，M4——折扣叠加，M5——没有最低票价，M6——接受距离 0。不要修改下方的代码。">
   <script type="text/plain" class="kod">
 # === SIZNING TESTLARINGIZ: (yosh, masofa_km, talaba) ===
 testlar = [
@@ -1018,7 +1018,7 @@ if tirik:
     print("Tirik:", ", ".join(f"M{m}" for m in tirik))
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="5. 将决策表转换为代码" data-desc="按表20.3输入：谁 （患者/诊所），接收到剩余的小时 （整数），支付方式 （卡片/现金）.输出： 退款：100% （卡片） ， 退款：50% （提款） 或 不退款." data-stdin="bemor\n23\nkarta">
+  <div class="w-py" id="py-3" data-title="5. 把判定表转成代码" data-desc="依据表 20.3。输入：取消方（bemor/klinika）、距就诊剩余小时数（整数）、支付方式（karta/naqd）。输出：«Qaytariladi: 100% (kartaga)»、«Qaytariladi: 50% (kassada)» 或 «Qaytarilmaydi»。" data-stdin="bemor\n23\nkarta">
   <script type="text/plain" class="kod">
 kim = input().strip()
 soat = int(input())
@@ -1042,7 +1042,7 @@ else:
     print(f"Qaytariladi: {foiz}% ({joy})")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6. 质量指标" data-desc="输入：发布前发现的缺陷，发布后 （用户） 发现的缺陷，代码容量 （KLOC，分数），总测试，经过的测试. 输出： 缺陷密度： X / KLOC （2区）， DRE： Y% （1区）， 通过率： Z% （1区）." data-stdin="45\n5\n12.5\n400\n372">
+  <div class="w-py" id="py-4" data-title="6. 质量指标" data-desc="输入：发布前发现的缺陷数、发布后（用户）发现的缺陷数、代码规模（KLOC，小数）、测试总数、通过的测试数。输出：«Nuqson zichligi: X / KLOC»（2 位小数）、«DRE: Y%»（1 位小数）、«O‘tish darajasi: Z%»（1 位小数）。" data-stdin="45\n5\n12.5\n400\n372">
   <script type="text/plain" class="kod">
 oldin = int(input())
 keyin = int(input())
@@ -1062,7 +1062,7 @@ print(f"DRE: {100 * oldin / (oldin + keyin):.1f}%")
 print(f"O‘tish darajasi: {100 * otdi / jami:.1f}%")
   </script></div>
 
-  <div class="w-match" data-title="7. 错误：严重性和优先权"><script type="application/json">
+  <div class="w-match" data-title="7. 缺陷：严重程度与优先级"><script type="application/json">
   [["付款后会被取消，没有发票 （每10张）","严重性：关键 · 优先级：紧迫"],
    ["主页上的拼写错误","严重性：低 · 优先级：高"],
    ["每年存档导出文件大于 1 GB （每年一次）","严重程度：高 · 主要程度：中等"],
@@ -1070,29 +1070,29 @@ print(f"O‘tish darajasi: {100 * otdi / jami:.1f}%")
    ["可以根据 id 打开其他乘客的机票","严重性：危急 （安全） · 优先级：紧急"]]
   </script></div>
 
-  <h3>8. 项目文物：测试部分</h3>
+  <h3>8. 项目成果：“测试”部分</h3>
   <ul class="checklist">
-    <li data-pts="1">测试策略：级别，类型，环境，入场/退出标准</li>
-    <li data-pts="2">基本业务规则的等级和边界表</li>
-    <li data-pts="1">基于至少一个决策表和状态转移图的测试</li>
-    <li data-pts="2">至少 15 个测试键 （ID，请求 ID，步骤，预期结果）</li>
-    <li data-pts="1">至少有2个完整的错误报告 （重度和优先级）</li>
-    <li data-pts="1">质量指标和目标值 （通过率，DRE，p95响应时间）</li>
-    <li data-pts="1">需求 → 测试键可观察性矩阵</li>
+    <li data-pts="1">测试策略：级别、类型、环境、准入/准出标准</li>
+    <li data-pts="2">主要业务规则的等价类与边界值表</li>
+    <li data-pts="1">至少一张判定表，以及基于状态转换图的测试</li>
+    <li data-pts="2">至少 15 个测试用例（ID、需求 ID、步骤、预期结果）</li>
+    <li data-pts="1">至少 2 份完整的缺陷报告（含严重程度和优先级）</li>
+    <li data-pts="1">质量指标及其目标值（通过率、DRE、p95 响应时间）</li>
+    <li data-pts="1">需求 → 测试用例可追溯矩阵</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>只有快乐的测试</td><td>输入错误 ，无法测试边界</td><td>每个类，边界和错误的类</td></tr>
-    <tr><td>预期的结果已从应用程序中移动</td><td>错误将被打印为预期</td><td>从规范中手写结果</td></tr>
-    <tr><td>报告未知错误 （不工作）</td><td>程序员无法重复，时间会流失</td><td>步骤，环境，预期和实际结果</td></tr>
-    <tr><td>严重性 = 优先级计算</td><td>错误的修复队列</td><td>单独评估两者</td></tr>
-    <tr><td>测试相互关联 （根据顺序进行）</td><td>不稳定 （浮动） 的结果</td><td>每个测试都会准备和清理自己的数据</td></tr>
-    <tr><td>假设度为 100% = 质量为 100%</td><td>不能感知弱检查</td><td>突变分数，边界和决策表</td></tr>
+    <tr><td>只测“理想路径”</td><td>无效输入和边界值没有被测试</td><td>覆盖每个类、边界和无效类</td></tr>
+    <tr><td>预期结果是从程序里抄来的</td><td>错误被当作“预期结果”固化下来</td><td>结果按规格说明手工计算</td></tr>
+    <tr><td>含糊的缺陷报告（“不能用了”）</td><td>开发人员无法复现，白白浪费时间</td><td>步骤、环境、预期结果和实际结果</td></tr>
+    <tr><td>把严重程度等同于优先级</td><td>修复顺序出错</td><td>两者分别评定</td></tr>
+    <tr><td>测试之间相互依赖（能否通过取决于执行顺序）</td><td>结果不稳定（flaky）</td><td>每个测试自行准备并清理数据</td></tr>
+    <tr><td>以为覆盖率 100% = 质量 100%</td><td>薄弱的断言不易察觉</td><td>变异得分、边界值、判定表</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-5" data-bug data-title="虚空时间函数" data-desc="诊所：医生从9：00到12：00工作，每次接待30分钟 （09：00...11：306个插槽）.第一排是繁忙的时间 （有空位，可能有空位）.把空位列成一行空位;如果所有人都很忙的话，那么就是没有空.代码中有3个错误测试会抓住它们." data-stdin="09:30 11:00">
+  <div class="w-py" id="py-5" data-bug data-title="找错练习：空闲时段函数" data-desc="诊所：医生从 09:00 工作到 12:00，每次就诊 30 分钟（09:00 … 11:30，共 6 个时段）。第一行是已预约的时间（以空格分隔，可能为空）。在一行中以空格分隔输出空闲时间；若全部已约，输出 «Bo‘sh vaqt yo‘q»。代码中有 3 处错误——测试会把它们抓出来。" data-stdin="09:30 11:00">
   <script type="text/plain" class="kod">
 band = input().split()
 slotlar = []
@@ -1115,15 +1115,15 @@ print(" ".join(bosh) if bosh else "Bo‘sh vaqt yo‘q")
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>管理层：测试结果分析师</h3>
-    <p>CI 记录了夜间回归结果： n 行和 n 行 <code>test_id modul natija ms</code> （结果是通过或失败; 一个测试可能已经运行了多次）. 计算： <span class="xp">+ 80 XP 的时间</span></p>
+    <h3>终极关卡：测试结果分析器</h3>
+    <p>CI 系统把夜间回归测试结果记入日志：n 和 n 行 <code>test_id modul natija ms</code>（natija 为 pass 或 fail；同一测试可能运行多次）。输出报告：<span class="xp">+80 XP</span></p>
     <ol>
-      <li><code>通过率： X%</code> 根据所有记录，1间;</li>
-      <li><code>Beqaror testlar: t2, t7</code> 通过和失败的测试 （按字母顺序） 或 <code>yo‘q</code>;</li>
-      <li>每个模块的倒塌值： <code>modul: k ta yiqilish</code> k 在下降顺序，如果是等的则按名称;</li>
-      <li><code>Eng sekin: test_id (ms ms)</code> 最大的ms等于第一个遇到的人.</li>
+      <li><code>O‘tish darajasi: X%</code>——按全部记录计算，保留 1 位小数；</li>
+      <li><code>Beqaror testlar: t2, t7</code>——既有 pass 又有 fail 的测试（按字母顺序），没有则为 <code>yo‘q</code>；</li>
+      <li>每个有失败记录的模块：<code>modul: k ta yiqilish</code>——按 k 降序排列，相同时按名称排序；</li>
+      <li><code>Eng sekin: test_id (ms ms)</code>——ms 最大者，并列时取最先出现的。</li>
     </ol>
-    <div class="w-py" id="py-6" data-title="测试结果分析师" data-rows="16" data-stdin="8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400">
+    <div class="w-py" id="py-6" data-title="测试结果分析器" data-rows="16" data-stdin="8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400">
     <script type="text/plain" class="kod">
 n = int(input())
 yozuvlar = []
@@ -1163,7 +1163,7 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"年龄 715 50% 的折扣规则的边界值？","o":["6, 7, 15, 16","7, 15","10","0, 100"],"a":0,"e":"两边界的两个侧面"},
    {"q":"什么时候才被认为是杀的？","o":["至少有一次测试的结果与原始程序不同","Kompilyatsiya bo‘lsa","通过所有测试","如果代码行数变化"],"a":0,"e":"测试发现了错误，这意味着它们足够强大."},
    {"q":"Chiqarishdan oldin 40, keyin 10 nuqson topildi. DRE = ?","o":["80%","20%","25%","40%"],"a":0,"e":"40 / (40 + 10) = 0,8."},
@@ -1175,20 +1175,20 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>计算测试级别，并将其与V模型联系起来.</summary><p>模块模块设计;集成架构;系统系统要求;接纳业务需求和接收标准.</p></details>
-    <details class="qa"><summary>如何将等价类和边值方法结合起来？</summary><p>首先，输入区被分为类 （每个代表），然后加上每一个类的边界和它的邻居.结果是是一个小但强大的集合.</p></details>
-    <details class="qa"><summary>什么时候一个决策表是有用的？</summary><p>当结果取决于几个条件的组合时：每个列是测试键;在构建过程中，要求中的空白也会被发现.</p></details>
-    <details class="qa"><summary>测试区是什么，为什么它不应该是一个应用程序？</summary><p>预期的结果是源.如果从程序中获取，当前错误被认为是正确的;语是规范.</p></details>
-    <details class="qa"><summary>举例说明重视和优先考虑之间的区别.</summary><p>标志上的拼写错误：低重度，高优先级. 每年使用一次的出口量下降：高重度，中等优先级.</p></details>
-    <details class="qa"><summary>基因突变测试可以测量什么？</summary><p>测试套件的错误识别能力：测试可以确定代码中包含多少人造错误 （除了等效突变）.</p></details>
-    <details class="qa"><summary>如何计算DRE和缺陷密度？</summary><p>DRE = 在发布之前发现的 / （前 + 后） · 100%.缺陷密度=总缺陷/KLOC.</p></details>
-    <details class="qa"><summary>什么是浮动测试，为什么它很危险？</summary><p>虽然代码没有改变，但测试会有时通过或失败. 团队不相信红色的结果并忽略了真正的错误.</p></details>
+    <details class="qa"><summary>请列举测试级别，并说明它们与 V 模型的对应关系。</summary><p>单元测试对应模块设计；集成测试对应架构；系统测试对应系统需求；验收测试对应业务需求和验收标准。</p></details>
+    <details class="qa"><summary>等价类划分和边界值分析如何配合使用？</summary><p>先把输入域划分为若干类（每类取一个代表值），再加上每个类的边界值及其邻近值。结果是一组数量少但很有效的测试。</p></details>
+    <details class="qa"><summary>什么时候适合使用判定表？</summary><p>当结果取决于多个条件的组合时：每一列就是一个测试用例；制表过程中还能发现需求中的漏洞。</p></details>
+    <details class="qa"><summary>什么是测试预言（test oracle）？为什么它不能是程序本身？</summary><p>它是预期结果的来源。如果取自程序，已有的错误就会被当作“正确”；测试预言应当是规格说明。</p></details>
+    <details class="qa"><summary>请举例说明严重程度与优先级的区别。</summary><p>徽标里的拼写错误：严重程度低，优先级高。一年只用一次的导出功能崩溃：严重程度高，优先级中等。</p></details>
+    <details class="qa"><summary>变异测试衡量什么？</summary><p>测试集发现错误的能力：人为植入代码的错误中有多大比例能被测试发现（等价变异体除外）。</p></details>
+    <details class="qa"><summary>DRE 和缺陷密度如何计算？</summary><p>DRE = 发布前发现数 / (发布前 + 发布后) · 100%。缺陷密度 = 缺陷总数 / KLOC。</p></details>
+    <details class="qa"><summary>什么是不稳定（flaky）测试？它为什么危险？</summary><p>代码没变却时而通过、时而失败的测试。团队会不再相信红色结果，从而漏掉真正的错误。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>信息系统安全，测试和评估系统质量的分析方法</b> （12小时）. 在这项实践中 ，我们将学习第二部分： <b>测试和质量评估</b>对于你选择的商业规则，准备一个：等价类和边界，决策表，至少15个测试键，自动测试 （Python），两个错误报告和质量指标报告.</p>
+  <p>课程大纲中的自主学习题目：<b>“分析信息系统中的安全、测试与系统质量评估方法”</b>（12 学时）。本次实践课完成第二部分——<b>测试与质量评估</b>（安全在实践课 19）。针对您题目中的业务规则，准备：等价类与边界值、判定表、至少 15 个测试用例、实现这些用例的自动化测试（Python）、2 份缺陷报告以及质量指标报告。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["公交车站： 退票罚款，根据离开前剩余的时间 （24秒，6秒，1秒）",
    "诊所：计算时间工作安排，休息时间，活动时段，周末.",
@@ -1204,24 +1204,24 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
    "会议：参加费提前报名，学生，演讲者，团队折扣."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>完全的等级，边界和决策表</td><td>1</td></tr>
-    <tr><td>至少有15个测试密钥与需求ID;可使用自动测试</td><td>2</td></tr>
-    <tr><td>错误报告以标准形式，严重程度和优先级为基础</td><td>1</td></tr>
-    <tr><td>质量指标 （通过率，DRE或突变得分） 和结论</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>等价类、边界值和判定表完整</td><td>1</td></tr>
+    <tr><td>至少 15 个带需求 ID 的测试用例；自动化测试可运行</td><td>2</td></tr>
+    <tr><td>缺陷报告格式规范，严重程度和优先级有依据</td><td>1</td></tr>
+    <tr><td>质量指标（通过率、DRE 或变异得分）及结论</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>查找错误</b>不是"测试在哪里？" 而是"测试是否有效".</div>
-    <div><b>V模型</b>每个项目阶段都会产生自己的测试级别;接收测试与需求一起写作.</div>
-    <div><b>类 + 边框</b>每个阶级的代表，在每一个边界的两侧都是小强大的群体.</div>
-    <div><b>决策表</b>完全覆盖了组合，并揭开了需求的空白.</div>
-    <div><b>预测器的规格</b>结果来自需求，而不是应用程序.</div>
-    <div><b>很好的报告</b>步骤，环境，预期/实际;严重性≠优先.</div>
-    <div><b>测量</b>突变得分测试的强度;DRE和缺陷密度过程质量.</div>
+    <div><b>去找错误</b>测试回答的不是“能用吗？”，而是“会在哪里出错？”。</div>
+    <div><b>V 模型</b>每个项目阶段都产生对应的测试级别；验收测试与需求同步编写。</div>
+    <div><b>类 + 边界</b>每类一个代表值、每个边界测两侧——数量少而有效。</div>
+    <div><b>判定表</b>完整覆盖各种组合，并暴露需求中的漏洞。</div>
+    <div><b>测试预言是规格说明</b>预期结果来自需求，而不是程序。</div>
+    <div><b>好的缺陷报告</b>步骤、环境、预期/实际结果；严重程度 ≠ 优先级。</div>
+    <div><b>要度量</b>变异得分反映测试强度；DRE 和缺陷密度反映过程质量。</div>
   </div>
 </section>
 <section class="final" id="natija">

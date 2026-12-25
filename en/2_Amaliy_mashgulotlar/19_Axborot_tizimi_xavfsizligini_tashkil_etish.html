@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "Organizing the security of an information system", "lead": "Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker. Today you will build in security at the design stage: threat modelling with STRIDE, a role-based access control (RBAC) matrix, proper password storage, protection against SQL injection, a lockout policy and an immutable audit log.", "duration": "2 academic hours (80 minutes)", "goals": ["You can use the STRIDE threat model for system data streams", "You can evaluate the risk by selecting appropriate protection for each threat", "You can design an RBAC matrix based on the principle of least privilege", "you can implement a password policy and password slow caching with salt (PBKDF2)", "you can delete the SQL injection with a parameterized query", "You can block access and design an audit log (with a trigger)"], "plan": ["Organizing the security of an information system"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "Organising information system security", "lead": "Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker. Today you will build in security at the design stage: threat modelling with STRIDE, a role-based access control (RBAC) matrix, proper password storage, protection against SQL injection, a lockout policy and an immutable audit log.", "duration": "2 academic hours (80 minutes)", "goals": ["build a STRIDE threat model along a system’s data flows", "choose a suitable safeguard for each threat and assess the risk", "design an RBAC matrix based on the principle of least privilege", "implement a password policy and store passwords with salted slow hashing (PBKDF2)", "eliminate SQL injection with parameterised queries", "design login lockout and an audit log (using a trigger)"], "plan": ["Organising information system security"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -632,7 +632,7 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Information systems design</span>
-  <h1>Organizing the security of an information system</h1>
+  <h1>Organising information system security</h1>
   <p class="lead">Diagnoses in a clinic system, grades in HEMIS, card payments on a marketplace: these are the most valuable data for an attacker. Today you will build in security at the design stage: threat modelling with STRIDE, a role-based access control (RBAC) matrix, proper password storage, protection against SQL injection, a lockout policy and an immutable audit log.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 19</b></span>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can use the STRIDE threat model for system data streams</li><li>You can evaluate the risk by selecting appropriate protection for each threat</li><li>You can design an RBAC matrix based on the principle of least privilege</li><li>you can implement a password policy and password slow caching with salt (PBKDF2)</li><li>you can delete the SQL injection with a parameterized query</li><li>You can block access and design an audit log (with a trigger)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing the security of an information system</li></ol></div></div><div class="pyto"><p>Adding security to the end of a project is like putting in foundations for a prefabricated house. For each requirement, diagram and table ask one question: <b>Who can abuse it, and how?</b> Answers Security requirements.</p></div></section>
-<div class="hook"><b class="q">How did the student change his grade to 5?</b><p>Address of the university ' s old grading system teacher page <code>/baho/tahrir?id=1520</code> A student opens a rating page and changes the number of addresses on it. The page is opened, and Saves works. It just checks to see if it's in the system, not whether or not this user has permission to edit that rating. <b>in the project</b> The first thing I noticed was that the access control rules were not written anywhere.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>build a STRIDE threat model along a system’s data flows</li><li>choose a suitable safeguard for each threat and assess the risk</li><li>design an RBAC matrix based on the principle of least privilege</li><li>implement a password policy and store passwords with salted slow hashing (PBKDF2)</li><li>eliminate SQL injection with parameterised queries</li><li>design login lockout and an audit log (using a trigger)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organising information system security</li></ol></div></div><div class="pyto"><p>“Adding” security at the end of a project is like pouring the foundation under a finished house. For every requirement, diagram and table, ask one question: <b>“Who could abuse this, and how?”</b> The answers are your security requirements.</p></div></section>
+<div class="hook"><b class="q">How did a student turn their own grade into a “5”?</b><p>In a university's old grading system, the teacher's page had the address <code>/baho/tahrir?id=1520</code>. A student opened their own grade page and tried changing the number in the address: the page opened, and “Save” worked. The system only checked “is this person logged in?”, not “does this grade belong to this user, and may they edit it?”. The mistake was not in the code but <b>in the design</b>: the access control rules were written down nowhere. Today we will write and test such rules at the drawing stage.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">8 terms used in the organization of information system security.</p>
+  <p class="lead-p">8 terms used in organizing the security of an information system.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"The CIA triad is Confidentiality, Integrity and Availability.","d":"The three goals of security are: <b>confidentiality</b> (do not let others see the diagnosis), <b>integrity</b> (the price may not be changed without permission), <b>availability</b> (the system shall work on the day of examination)."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Organization of security of the information system</strong> The process of identifying protected assets (data, services), modeling threats to them, assessing risk and converting technical (authentication, access control, encryption, audit) and organizational (policy, roles, procedures) measures that mitigate risks into project requirements. The processing of personal data in Uzbekistan is regulated by a separate law In the healthcare and education systems, these requirements will be included in the draft.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Organizing information system security</strong> is the process of identifying the assets to be protected (data, services), modeling the threats to them, assessing the risk, and turning technical measures (authentication, access control, encryption, audit) and organizational ones (policy, roles, procedures) that reduce the threats into design requirements. In Uzbekistan the processing of personal data is regulated by a separate law, and in medical and educational systems these requirements must be included in the design.</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 260" role="img" aria-label="Multi-layer protection (defense in depth)">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Defense in depth">
       <defs><pattern id="a19-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
       <rect width="720" height="260" fill="#0B1B33"/><rect width="720" height="260" fill="url(#a19-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11">
@@ -676,32 +676,32 @@ code{color:var(--accent)}
         <rect x="70" y="66" width="330" height="140" rx="12" fill="none" stroke="#7DD3FC" stroke-opacity=".8"/>
         <rect x="95" y="92" width="280" height="94" rx="12" fill="none" stroke="#FDE68A"/>
         <rect x="160" y="116" width="150" height="46" rx="8" fill="#FDE68A" fill-opacity=".12" stroke="#FDE68A" stroke-width="1.8"/>
-        <text x="235" y="138" fill="#FDE68A" text-anchor="middle" font-weight="600">What is the data</text><text x="235" y="154" fill="#AFC6E2" text-anchor="middle" font-size="9">diagnosis, assessment and card</text>
+        <text x="235" y="138" fill="#FDE68A" text-anchor="middle" font-weight="600">DATA</text><text x="235" y="154" fill="#AFC6E2" text-anchor="middle" font-size="9">diagnosis, grade, card</text>
         <text x="30" y="30" fill="#7DD3FC">network: TLS, firewall, rate limit</text>
-        <text x="55" y="56" fill="#7DD3FC">log in: password + 2FA, lock</text>
-        <text x="80" y="82" fill="#7DD3FC">attached: RBAC, validation and parameterized SQL</text>
-        <text x="105" y="108" fill="#FDE68A" font-size="10">base: encryption, database user with minimal permissions</text>
-        <text x="470" y="40" fill="#EAF4FF">Each layer has a separate barrier:</text>
-        <text x="470" y="62" fill="#AFC6E2">If one of them falls, the other can pick him up.</text>
-        <text x="470" y="100" fill="#34D399">+ audit journal (all the layers)</text>
-        <text x="470" y="122" fill="#34D399">+ backup (availability)</text>
+        <text x="55" y="56" fill="#7DD3FC">access: password + 2FA, lockout</text>
+        <text x="80" y="82" fill="#7DD3FC">application: RBAC, validation, parameterized SQL</text>
+        <text x="105" y="108" fill="#FDE68A" font-size="10">database: encryption, least-privilege DB user</text>
+        <text x="470" y="40" fill="#EAF4FF">Each layer is a separate barrier:</text>
+        <text x="470" y="62" fill="#AFC6E2">if one falls, the next one holds.</text>
+        <text x="470" y="100" fill="#34D399">+ audit log (all layers)</text>
+        <text x="470" y="122" fill="#34D399">+ backup copies (availability)</text>
         <text x="470" y="144" fill="#34D399">+ organizational measures: policy,</text>
-        <text x="470" y="160" fill="#34D399">  training, reviewing roles</text>
-        <text x="470" y="200" fill="#FB7185">The weakest joint is often</text>
-        <text x="470" y="216" fill="#FB7185">human and incorrect configuration</text>
+        <text x="470" y="160" fill="#34D399">  training, role reviews</text>
+        <text x="470" y="200" fill="#FB7185">The weakest link is often</text>
+        <text x="470" y="216" fill="#FB7185">people and misconfiguration</text>
       </g>
     </svg>
-    <figcaption><b>Figure 19.1 is shown below.</b> Multi-layered protection: self-control in each layer up to the data</figcaption>
+    <figcaption><b>Figure 19.1.</b> Defense in depth: every layer on the way to the data has its own control</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 19.1.STRIDE: threat, property to be violated and common measure</div>
-  <table><thead><tr><th>Threat</th><th>Breaking up</th><th>Example of a clinic</th><th>Standard measure</th></tr></thead><tbody>
-    <tr><td><b>S is</b>poofing</td><td>autentifikatsiya</td><td>logging in on behalf of a doctor with a stolen password</td><td>strong password, 2FA, and lock</td></tr>
-    <tr><td><b>T by</b>of ampere</td><td>yaxlitlik</td><td>change the diagnostic or assessment record</td><td>authorization, parameterized SQL, signature and audit</td></tr>
-    <tr><td><b>R is</b>and epudiation</td><td>javobgarlik</td><td>I didn ' t write this recipe</td><td>fixed audit log, time stamp</td></tr>
-    <tr><td><b>I to</b>nformation disclosure</td><td>confidentiality</td><td>Patient list is leaked through open API</td><td>RBAC, encryption (TLS based), minimal response</td></tr>
-    <tr><td><b>D. Other</b>enial of service</td><td>availability</td><td>mass requests to the subscription page</td><td>rate limit, cache, and scale</td></tr>
-    <tr><td><b>E and</b>levation of privilege</td><td>avtorizatsiya</td><td>the patient opens another card by changing the id of the destination</td><td>server-side rights + ownership checks for each request</td></tr>
+  <div class="table-wrap"><div class="cap">Table 19.1. STRIDE: threat, violated property and usual countermeasure</div>
+  <table><thead><tr><th>Threat</th><th>Violates</th><th>Clinic example</th><th>Usual countermeasure</th></tr></thead><tbody>
+    <tr><td><b>S</b>poofing</td><td>autentifikatsiya</td><td>logging in as a doctor with a stolen password</td><td>strong password, 2FA, lockout</td></tr>
+    <tr><td><b>T</b>ampering</td><td>yaxlitlik</td><td>altering a diagnosis or grade record</td><td>authorization, parameterized SQL, signature, audit</td></tr>
+    <tr><td><b>R</b>epudiation</td><td>javobgarlik</td><td>“I did not write that prescription”</td><td>tamper-proof audit log, timestamp</td></tr>
+    <tr><td><b>I</b>nformation disclosure</td><td>confidentiality</td><td>a list of patients leaked through an open API</td><td>RBAC, encryption (TLS, at rest in the database), minimal responses</td></tr>
+    <tr><td><b>D</b>enial of service</td><td>availability</td><td>a flood of requests to the booking page</td><td>rate limit, caching, scaling</td></tr>
+    <tr><td><b>E</b>levation of privilege</td><td>avtorizatsiya</td><td>a patient changes the id in the address and opens someone else's card</td><td>permission + ownership check on the server for every request</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -712,27 +712,27 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Organization of security" data-sub="Practical 19">
-  <h2>Organizing the security of an information system</h2>
-  <p class="lead-p">The work plan: <b>1)</b> assets and data flows, <b>2)</b> STRIDE threat model and risk assessment, <b>3)</b> the access control matrix, <b>4)</b> authentication and password storage, <b>5)</b> protection at the code level (injection), <b>6)</b> Each falls under the Security section of the project document.</p>
+<section class="sec" data-toc="Organizing security" data-sub="Practical 19">
+  <h2>Organising information system security</h2>
+  <p class="lead-p">Work plan: <b>1)</b> assets and data flows, <b>2)</b> STRIDE threat model and risk assessment, <b>3)</b> access control matrix, <b>4)</b> authentication and password storage, <b>5)</b> code-level protection (injection), <b>6)</b> audit. Each goes into the “Security” section of the project document.</p>
 
-  <h3>Example assignment 1 . Clinic: the threat model</h3>
+  <h3>Sample task 1. Clinic: threat model</h3>
   <ol class="steps">
-    <li><div class="st-title">Count and evaluate assets</div><p>Medical records and diagnoses (confidentiality very high), appointment schedules (availability high), user accounts (privacy high), statistical reports (medium).</p></li>
-    <li><div class="st-title">Set DFD line and confidence limits</div><p>The patient's browser is → (internet, <b>confidence level</b>The threats are mainly in cross-border flows.</p></li>
-    <li><div class="st-title">STRIDE questions for each stream and element</div><p>Can the user be a different person (S)? Does it change the id in the query (E)? Are there any redundant fields in the answer (I)?</p></li>
-    <li><div class="st-title">Assess the risk</div><p>Simplified scale: <b>Risk = probability (15) × effect (15)</b>. Above 15 in the first line. A measure and a responsible person are written for each threat.</p></li>
+    <li><div class="st-title">List and rate the assets</div><p>Medical cards and diagnoses (confidentiality: very high), the appointment schedule (availability: high), user accounts (integrity: high), statistical reports (medium).</p></li>
+    <li><div class="st-title">Draw a DFD and mark the trust boundaries</div><p>Patient's browser → (internet, <b>trust boundary</b>) → API → database; API → SMS gateway (external). Threats arise mainly in the flows that cross a boundary.</p></li>
+    <li><div class="st-title">Ask the STRIDE questions about every flow and element</div><p>“Can the patient be passed off as someone else (S)? What if they change the id in the request (E)? Does the response contain unnecessary fields (I)?”</p></li>
+    <li><div class="st-title">Assess the risk</div><p>A simplified scale: <b>Risk = Likelihood (1–5) × Impact (1–5)</b>. Above 15 comes first. A countermeasure and an owner are written for every threat.</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">Table 19.2 . Register of entities (parts)</div>
+  <div class="table-wrap"><div class="cap">Table 19.2. Threat register (excerpt)</div>
   <table><thead><tr><th>№</th><th>Threat</th><th>STRIDE</th><th>The EIT</th><th>Countermeasure</th></tr></thead><tbody>
-    <tr><td>T1</td><td>Changes the card id in the URL and opens another patient card</td><td>E, I</td><td>4×5 = 20</td><td>Ownership verification on the server; ids are not guessed (UUID)</td></tr>
-    <tr><td>T2</td><td>Steal the registry password by fishing</td><td>S is</td><td>3×4 = 12</td><td>2FA, staff training, warning of unusual access</td></tr>
-    <tr><td>T3</td><td>Doctor changes diagnosis and then denies it</td><td>T, R</td><td>2×4 = 8</td><td>audit journal (old/new value, by whom, when)</td></tr>
-    <tr><td>T4</td><td>Subscription form bot attack all the time</td><td>D. Other</td><td>3×3 = 9</td><td>rate limit, CAPTCHA, one phone limited browse</td></tr>
+    <tr><td>T1</td><td>A patient changes the card id in the URL and opens another patient's card</td><td>E, I</td><td>4×5 = 20</td><td>ownership check on the server; unguessable ids (UUID)</td></tr>
+    <tr><td>T2</td><td>Stealing a receptionist's password through phishing</td><td>S is</td><td>3×4 = 12</td><td>2FA, staff training, alerts about unusual logins</td></tr>
+    <tr><td>T3</td><td>A doctor changes a diagnosis and later denies it</td><td>T, R</td><td>2×4 = 8</td><td>audit log (old/new value, who, when)</td></tr>
+    <tr><td>T4</td><td>A bot attack on the booking form that books up every time slot</td><td>D. Other</td><td>3×3 = 9</td><td>rate limit, CAPTCHA, limited bookings per phone number</td></tr>
   </tbody></table></div>
 
-  <h3>Laboratory: The STRIDE classifier is</h3>
-  <p>Select a threat card and click it in the appropriate STRIDE category. Check displays the correct category and recommended action for each card.</p>
+  <h3>Lab: STRIDE classifier</h3>
+  <p>Select a threat card and click the matching STRIDE category. “Check” shows the correct category and a recommended countermeasure for every card.</p>
   <div class="card" id="a19-str">
     <style>
       #a19-str .a19-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -801,8 +801,8 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Model assignment 2 . The entry control matrix (RBAC)</h3>
-  <p>The matrix is the intersection of roles and actions. Each cell contains: unauthorized, authorized or <b>conditional</b> Conditional permissions are the most commonly misspelled - they're written and tested separately.</p>
+  <h3>Sample task 2. Access control matrix (RBAC)</h3>
+  <p>The matrix is the intersection of roles and actions. Each cell holds: no permission, permission, or <b>conditional</b> permission (only one's own, only one's own patients). Conditional permissions are where most mistakes are made: they are written down and tested separately.</p>
   <div class="card" id="a19-rbac">
     <style>
       #a19-rbac table{width:100%;border-collapse:collapse;font-size:.82rem}
@@ -818,9 +818,9 @@ code{color:var(--accent)}
       #a19-rbac .a19-wr{overflow-x:auto}
     </style>
     <h4 style="margin-top:0">:ik-kalit: RBAC matrix builder — clinic</h4>
-    <p style="font-size:.88rem;margin-top:0">Change the cell state by clicking: <b>—</b> (not found) → <b>HA</b> (allowed) → <b>Itself</b> (Conditional: only apply to yourself/your patients) Follow the principle of least privilege.</p>
+    <p style="font-size:.88rem;margin-top:0">Click a cell to change its state: <b>—</b> (no) → <b>YES</b> (allowed) → <b>OWN</b> (conditional: only what belongs to oneself / one's own patients). Follow the principle of least privilege.</p>
     <div class="a19-wr"><div class="table-wrap"><table class="a19-t"></table></div></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a19-chk2" type="button">Check by Policy</button><span class="a19-sc2" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a19-chk2" type="button">Check against the policy</button><span class="a19-sc2" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a19-fb"></div>
   </div>
   <script>
@@ -856,15 +856,15 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Model assignment 3 . Save the password: false to true</h3>
-  <div class="table-wrap"><div class="cap">Table 19.3 . Methods of storing passwords</div>
-  <table><thead><tr><th>Method</th><th>What sometimes costs</th><th>If the database is stolen</th></tr></thead><tbody>
-    <tr><td>Plaintext</td><td><code>Bahor2026!</code></td><td>all passwords instantly known</td></tr>
-    <tr><td>Encrypted</td><td>shifrmatn</td><td>unlock all if the key is also stolen</td></tr>
-    <tr><td>Fast hash (MD5, SHA-256), unsalted</td><td>xesh</td><td>fast with pre-built tables and GPUs; same passwords , same hash</td></tr>
-    <tr><td><b>Slow hash + salt</b> (PBKDF2, bcrypt, Argon2)</td><td>algorithm, iteration, salt and hash</td><td>You have to guess each password separately, very slowly.</td></tr>
+  <h3>Sample task 3. Password storage: from wrong to right</h3>
+  <div class="table-wrap"><div class="cap">Table 19.3. Password storage methods</div>
+  <table><thead><tr><th>Method</th><th>What is in the database</th><th>If the database is stolen</th></tr></thead><tbody>
+    <tr><td>Plaintext</td><td><code>Bahor2026!</code></td><td>every password is known immediately</td></tr>
+    <tr><td>Encrypted</td><td>shifrmatn</td><td>if the key is stolen too, everything is opened</td></tr>
+    <tr><td>Fast hash (MD5, SHA-256), no salt</td><td>xesh</td><td>found quickly with precomputed tables and GPUs; identical passwords give identical hashes</td></tr>
+    <tr><td><b>Slow hash + salt</b> (PBKDF2, bcrypt, Argon2)</td><td>algorithm, iterations, salt, hash</td><td>each password has to be guessed separately and very slowly</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-1" data-title="Salt and the Effects of Iteration" data-desc="Run it: the same password with two different hashes gives you a completely different hash, increase the number of iterations and see how it changes over time.">
+  <div class="w-py" id="py-1" data-title="The effect of salt and iterations" data-desc="Run it: the same password with two different salts gives completely different hashes. Increase the number of iterations and watch how the time changes.">
   <script type="text/plain" class="kod">
 import hashlib, os, time
 
@@ -881,7 +881,7 @@ for n in (1_000, 20_000, 100_000):
   </script></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="What does the attacker do?"><script type="application/json">
+  <div class="w-trials" data-title="What does an attacker do?"><script type="application/json">
   [{"t":"Entry with commentary","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"Nima bo‘ladi?","o":["Log in as administrator without a password","Sintaksis xatosi","Access is denied","Delete all users"],"a":0},"result":"Password verification becomes a comment <b>log in without password</b>.","why":"So‘rov <code>WHERE login = 'sardor' --' AND …</code> bo‘ladi; <code>--</code> dan keyingi hamma narsa izoh.","more":"Himoya: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — kiritilgan matn hech qachon SQL kod bo‘lmaydi."},
    {"t":"Identical hashes","task":"<p>The database has been hacked. <code>parol_xesh</code> the same value unsalted SHA-256.</p>","predict":{"q":"How does an attacker use this?","o":["Bitta parolni topsa — 40 ta hisob ochiladi; ehtimol bu juda oddiy parol","Can ' t do anything","Opens only one account","Cannot restore the cache"],"a":0},"result":"A one-time guess is 40 accounts.","why":"In a saltless cache, the same password provides the same hash and there are ready-made hash tables of popular passwords.","more":"A random salt + slow function for each user."},
    {"t":"Hidden button on the frontend","task":"<p>The Record diagnosis button on the patient page is hidden with CSS. API <code>POST /tashxislar</code> It only checks the token.</p>","predict":{"q":"Can the patient write a diagnosis?","o":["Yes Send the query directly","No button is visible","Only with the administrator’s permission","Your browser doesn ' t support this"],"a":0},"result":"<b>It is</b>(Elevation of privilege) and the other .","why":"The interface is not a security boundary. The server must verify the role and ownership of each API request.","more":"Each cell in the RBAC matrix is a server-side test key."},
@@ -889,11 +889,11 @@ for n in (1_000, 20_000, 100_000):
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>CIA: Privacy, integrity, and accessibility are assessed for each asset.</li>
-    <li>STRIDE applies to each data stream and confidence threshold; risk = probability × impact.</li>
-    <li>Authentication ≠ authorization; rights and ownership are always verified on the server.</li>
-    <li>Password: salt + slow hash. SQL: parameterized queries only</li>
-    <li>Audit log against denial; block and 2FA against stolen password.</li>
+    <li>CIA: confidentiality, integrity, availability, assessed for every asset.</li>
+    <li>STRIDE is applied to every data flow and trust boundary; risk = likelihood × impact.</li>
+    <li>Authentication ≠ authorization; permission and ownership are always checked on the server.</li>
+    <li>Passwords: salt + slow hash. SQL: parameterized queries only.</li>
+    <li>An audit log counters repudiation; lockout and 2FA counter stolen passwords.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-yurak:</span><b>Clinic</b>Medical data is the most sensitive kind of personal data: who opened which record is kept in the audit log.</div>
@@ -904,19 +904,19 @@ for n in (1_000, 20_000, 100_000):
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Eight tasks in easy → difficult order. 37 are small but real working models of safety mechanisms.</p>
+  <p class="lead-p">8 tasks ordered from easy to hard. Tasks 3–7 are small but genuinely working models of security mechanisms.</p>
 
-  <div class="w-match" data-title="1.Threat and Measure"><script type="application/json">
+  <div class="w-match" data-title="1. Threat and countermeasure"><script type="application/json">
   [["Automatically select passwords for the login form","Blocking after a series of errors, 2FA"],
    ["Insert a -- in the login field","Parametrically SQL Queries"],
    ["Change the id in the URL and open another card","Verify ownership on the server"],
    ["Listening to traffic on Wi-Fi","TLS (HTTPS)"],
-   ["The employee says I haven ' t changed this price","The constant audit log"],
+   ["The employee says I haven ' t changed this price","An immutable audit log"],
    ["Database copy was stolen and passwords were cracked","The salt + slow hash (PBKDF2, bcrypt, Argon2)"],
    ["A departed employee’s account stayed active","Timely deletion of accounts, periodic review of roles"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2 . Security decisions"><script type="application/json">
+  <div class="w-quiz" data-title="2. Security decisions"><script type="application/json">
   [{"q":"HEMIS: The teacher can only change the grade within three days after the test.","o":["Conditional (attribute and time-based) authorization","Autentifikatsiya","Shifrlash","Zaxira nusxa"],"a":0,"e":"Role + condition (time, knowledge) ABAC rule over an RBAC."},
    {"q":"Which user should the application connect to the database with?","o":["A unique user with the right actions for only the necessary tables","Superuser of the database (root)","Personal database account for each user","Parolsiz foydalanuvchi"],"a":0,"e":"The minimum privilege is that even if it's an injection, the damage will be limited."},
    {"q":"Which error message is more secure?","o":["Invalid login or password","No such login","Password is incorrect, login is correct","SQL error: near Brien"],"a":0,"e":"Qaysi biri xatoligini aytmaslik — loginlarni terib chiqishni qiyinlashtiradi; texnik tafsilot oshkor qilinmaydi."},
@@ -924,7 +924,7 @@ for n in (1_000, 20_000, 100_000):
    {"q":"Xavf = Ehtimollik × Ta’sir. E = 2, T = 5 va E = 4, T = 3 tahdidlardan qaysi biri birinchi navbatda?","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","Ikkalasi teng","Hech qaysi"],"a":0,"e":"12 > 10. Lekin ta’siri halokatli (5) tahdidlar alohida ko‘rib chiqiladi — shkala qaror uchun yordamchi."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="3 . Password policy checker" data-desc="Login and password are entered. Check in the following order: at least 12 characters; at least one number; at least one uppercase letter; at least one lowercase letter; login (with no capital or lowercase letters) not to be inside the password; password (with no lowercase letters) not in the list of breaches: 12345678, qwerty123, password, password123, 1234567890. ZAIF: ... (); with), otherwise QABUL." data-stdin="sardor\nqwerty123">
+  <div class="w-py" id="py-2" data-title="3. Password policy checker" data-desc="A login and a password are entered. Check in this order: at least 12 characters; at least one digit; at least one uppercase letter; at least one lowercase letter; the login (ignoring case) must not be inside the password; the password (in lowercase) must not be on the leaked list: 12345678, qwerty123, password, parol123, 1234567890. If there are violations, print «ZAIF: …» (joined with «; »), otherwise «QABUL»." data-stdin="sardor\nqwerty123">
   <script type="text/plain" class="kod">
 login = input().strip()
 parol = input()
@@ -955,7 +955,7 @@ else:
     print("QABUL")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="4 . PBKDF2: password hash" data-desc="Enter the password, salt (hex string), and number of iterations. hashlib.pbkdf2_hmac('sha256', ...) by calculating a hash and extracting the first 32 characters from the hex view. Substitute salt with bytes.fromhex (()." data-stdin="Parol2026!\na1b2c3d4e5f60718\n1000">
+  <div class="w-py" id="py-3" data-title="4. PBKDF2: password hash" data-desc="A password, a salt (hex string) and the number of iterations are entered. Compute the hash with hashlib.pbkdf2_hmac('sha256', …) and print the first 32 characters of its hex form. Convert the salt with bytes.fromhex()." data-stdin="Parol2026!\na1b2c3d4e5f60718\n1000">
   <script type="text/plain" class="kod">
 import hashlib
 parol = input()
@@ -972,7 +972,7 @@ x = hashlib.pbkdf2_hmac("sha256", parol.encode(), bytes.fromhex(tuz), n)
 print(x.hex()[:32])
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="5 . Close the SQL injection" data-desc="If you enter sardor' -- as the login request in line f, then you can access without a password. Change the query to the configured (? characters) view. Input: login, password. Output: Welcome, F.I.S. or Introduction or password incorrect" data-stdin="sardor' --\nnimadir">
+  <div class="w-py" id="py-4" data-title="5. Close the SQL injection" data-desc="In the code, the login query is assembled with an f-string: entering «sardor' --» as the login gets you in without a password. Rewrite the query in parameterized form (? marks). Input: login, password. Output: «Xush kelibsiz, F.I.Sh.» or «Login yoki parol noto‘g‘ri»." data-stdin="sardor' --\nnimadir">
   <script type="text/plain" class="kod">
 import sqlite3, hashlib
 def xesh(p):
@@ -1011,7 +1011,7 @@ else:
     print("Login yoki parol noto‘g‘ri")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="6 . Temporarily block the access" data-desc="One user's attempts: n and n rows of time result (in time minutes, increasing; result arrow or error). Rule: 3rd consecutive error BLOCKED, block lasts 15 minutes from this time (time &lt; If error_time is + 15, BLOK, the attempt will not be counted). After a block, the counter starts from zero; successful login also resets it. In other cases CURRENT or ERROW." data-stdin="7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato">
+  <div class="w-py" id="py-5" data-title="6. Temporary login lockout" data-desc="One user's attempts: n and n lines “time result” (time in minutes, increasing; result is ok or xato). Rule: the 3rd consecutive failure prints «BLOKLANDI», and the lockout lasts 15 minutes from that moment (if time &lt; xato_vaqti + 15, print «BLOK» and do not count the attempt). After the lockout the counter starts from zero; a successful login also resets it. Otherwise print «KIRDI» or «XATO»." data-stdin="7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato">
   <script type="text/plain" class="kod">
 n = int(input())
 ketma = 0
@@ -1044,7 +1044,7 @@ for _ in range(n):
             print("XATO")
   </script></div>
 
-  <div class="w-sql" data-title="7 . Audit journal: trigger is used" data-rows="12" data-tekshir="SELECT baho_id, eski, yangi, kim FROM baho_audit ORDER BY baho_id" data-desc="Create an AFTER UPDATE trigger that writes value_audit (value_id, old, new, who) when a score changes in the rating table; don't write WHEN OLD.ball &lt;&gt; NEW.ball). from the column who changed to NEW.Then do the two given UPDATES.">
+  <div class="w-sql" data-title="7. Audit log: a trigger" data-rows="12" data-tekshir="SELECT baho_id, eski, yangi, kim FROM baho_audit ORDER BY baho_id" data-desc="Create an AFTER UPDATE trigger that writes (baho_id, eski, yangi, kim) to baho_audit when the score in the baho table changes; nothing must be written if the score stays the same (WHEN OLD.ball &lt;&gt; NEW.ball). kim comes from the NEW.ozgartirgan column. Then run the two given UPDATE statements.">
   <script type="text/plain" class="baza">
 CREATE TABLE baho (id INTEGER PRIMARY KEY, talaba TEXT, fan TEXT, ball INTEGER, ozgartirgan TEXT);
 CREATE TABLE baho_audit (id INTEGER PRIMARY KEY, baho_id INTEGER, eski INTEGER, yangi INTEGER, kim TEXT, vaqt TEXT DEFAULT CURRENT_TIMESTAMP);
@@ -1072,30 +1072,30 @@ UPDATE baho SET ball = 56, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 3;
 UPDATE baho SET ball = 91, ozgartirgan = 'oqituvchi_rahimov' WHERE id = 2;
   </script></div>
 
-  <h3>8.Artefact of the project: Section Security</h3>
+  <h3>8. Project artifact: the “Security” section</h3>
   <ul class="checklist">
-    <li data-pts="1">List of assets and CIA significance</li>
-    <li data-pts="2">DFD and STRIDE threat registry with confidence limits (at least 8 threats, with E×T)</li>
-    <li data-pts="2">RBAC matrix (roles × actions, conditional permissions separately)</li>
-    <li data-pts="1">Authentication policy: password requirements, hashing algorithm, blocking and 2FA</li>
-    <li data-pts="1">Rules at the code level: parameterized SQL, validation, and error messages</li>
-    <li data-pts="1">Audit: what is stored, with which areas and for how long</li>
-    <li data-pts="1">Procedure for dealing with personal data (collection, storage and deletion)</li>
+    <li data-pts="1">List of assets and their importance in terms of CIA</li>
+    <li data-pts="2">DFD with marked trust boundaries and a STRIDE threat register (at least 8 threats, with L×I)</li>
+    <li data-pts="2">RBAC matrix (roles × actions, conditional permissions listed separately)</li>
+    <li data-pts="1">Authentication policy: password requirements, hashing algorithm, lockout, 2FA</li>
+    <li data-pts="1">Code-level rules: parameterized SQL, validation, error messages</li>
+    <li data-pts="1">Audit: what is stored, with which fields and for how long</li>
+    <li data-pts="1">Procedure for handling personal data (collection, storage, deletion)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Authentication only, no authorization</td><td>Anyone can do anything .</td><td>role + ownership in each query</td></tr>
-    <tr><td>Checking permissions on the frontend</td><td>Bypassed by direct API request</td><td>server- side checks</td></tr>
-    <tr><td>SQL assembly by stringing</td><td>SQL injection</td><td>parameterized query, ORM</td></tr>
-    <tr><td>With the password MD5/SHA-256, without salt</td><td>will be restored quickly if it breaks</td><td>PBKDF2 / bcrypt / Argon2 + salt is used</td></tr>
-    <tr><td>Stack trace and SQL in an error message</td><td>the system structure is revealed to an attacker</td><td>general message to the user, detail journal</td></tr>
-    <tr><td>admin for all employees</td><td>one stolen password the whole system</td><td>minimum privilege, periodic reviewing of roles</td></tr>
-    <tr><td>The app can delete the audit log itself</td><td>traces can be lost</td><td>append-only , special right</td></tr>
+    <tr><td>Authentication only, no authorization</td><td>anyone who logs in can do everything</td><td>role + ownership on every request</td></tr>
+    <tr><td>Checking permissions in the frontend</td><td>bypassed with a direct request to the API</td><td>check on the server</td></tr>
+    <tr><td>Building SQL by concatenating strings</td><td>SQL injection</td><td>parameterized query, ORM</td></tr>
+    <tr><td>Password hashed with MD5/SHA-256, no salt</td><td>recovered quickly if leaked</td><td>PBKDF2 / bcrypt / Argon2 + salt</td></tr>
+    <tr><td>Stack trace and SQL in the error message</td><td>reveals the system's structure to the attacker</td><td>a general message to the user, details to the log</td></tr>
+    <tr><td>Every employee is an “admin”</td><td>one stolen password gives away the whole system</td><td>least privilege, periodic review of roles</td></tr>
+    <tr><td>The application itself can delete the audit log</td><td>traces can be erased</td><td>append-only, separate permissions</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-6" data-bug data-title="Bug hunt: RBAC is checked" data-desc="Input: k and k rows rol permission1,permission2 (all for admin *), then m and m rows rol action. For each query, either RUHSAT or RAD. Unknown role RAD. The code has 3 errors: permissions are not allocated correctly, * is not accounted for, and the application crashes in an unknown role." data-stdin="3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish">
+  <div class="w-py" id="py-6" data-bug data-title="Bug hunt: an RBAC check" data-desc="Input: k and k lines “role permission1,permission2” (for admin, «*» means everything), then m and m lines “role action”. For each request print «RUXSAT» or «RAD». An unknown role gets «RAD». There are 3 errors in the code: the permissions are not split correctly, «*» is not taken into account, and the program crashes on an unknown role." data-stdin="3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish">
   <script type="text/plain" class="kod">
 k = int(input())
 rollar = {}
@@ -1131,16 +1131,16 @@ for _ in range(m):
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: access control module for the clinic</h3>
-    <p>Authentication, blocking, RBAC, ownership and auditing all in one module. <span class="xp">+ 90 of XP</span></p>
+    <h3>Boss level: a clinic access control module</h3>
+    <p>Authentication, lockout, RBAC, the ownership condition and audit, all in one module. <span class="xp">+90 XP</span></p>
     <ul>
-      <li>Line 1: <code>tuz_hex iteratsiya</code>. Then row k and k <code>login rol xesh</code> (hex the first 32 characters of PBKDF2-SHA256 in hexadecimal form).</li>
-      <li>Then query row m and m: <code>login parol amal resurs_egasi</code>.</li>
-      <li>Rights: the patient <code>karta_oqish</code> (only if the resource_owner is logged in); doctor <code>karta_oqish</code>, <code>tashxis_yozish</code>; the registrar <code>qabul_yaratish</code>admin <code>rol_berish</code>.</li>
-      <li>Checking procedure and replies: no login <code>RAD: no user is present</code>; after 3 wrong passwords in a row <code>RAD: bloklangan</code> (block constant in this model); password invalid <code>RAD: parol</code> (calculator + 1, correct password will reset it); not allowed <code>RAD: huquq</code>; otherwise <code>RUXSAT</code>.</li>
-      <li>At the end: <code>Audit: X allowed, Y denied</code>.</li>
+      <li>Line 1: <code>tuz_hex iteratsiya</code>. Then k and k lines <code>login rol xesh</code> (xesh is the first 32 characters of the hex form of PBKDF2-SHA256).</li>
+      <li>Then m and m request lines: <code>login parol amal resurs_egasi</code>.</li>
+      <li>Permissions: patient: <code>karta_oqish</code> (only if resurs_egasi = login); doctor: <code>karta_oqish</code>, <code>tashxis_yozish</code>; receptionist: <code>qabul_yaratish</code>; admin: <code>rol_berish</code>.</li>
+      <li>Check order and replies: no such login: <code>RAD: foydalanuvchi yo‘q</code>; after 3 consecutive wrong passwords: <code>RAD: bloklangan</code> (in this model the lockout is permanent); wrong password: <code>RAD: parol</code> (counter +1, a correct password resets it); no permission: <code>RAD: huquq</code>; otherwise: <code>RUXSAT</code>.</li>
+      <li>At the end: <code>Audit: X ruxsat, Y rad</code>.</li>
     </ul>
-    <div class="w-py" id="py-7" data-title="Access Control Module is installed" data-rows="20" data-stdin="a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor">
+    <div class="w-py" id="py-7" data-title="Access control module" data-rows="20" data-stdin="a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor">
     <script type="text/plain" class="kod">
 import hashlib
 tuz, n = input().split()
@@ -1209,27 +1209,27 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
    {"q":"The correct way to store passwords?","o":["The salt + slow hash function (PBKDF2, bcrypt, Argon2)","Encryption with AES","MD5","Base64"],"a":0,"e":"One-way, separate salt for each user, slowly."},
    {"q":"Basic protection against SQL injection?","o":["Parametrlangan so‘rovlar","Delete apostrophes from input","Faqat HTTPS","Uzun parollar"],"a":0,"e":"Ma’lumot va kod alohida uzatiladi; filtrlash — qo‘shimcha, lekin ishonchsiz chora."},
    {"q":"A decision based on the principle of least privilege?","o":["The registry cannot view the diagnostics","Administrator of all employees","Patient sees other patients","The application will connect to the database as root"],"a":0,"e":"You don't give the task rights it doesn't need."},
-   {"q":"The main measure against the threat of repudiation?","o":["The constant audit log","Rate limit","Kesh","Kontrastli dizayn"],"a":0,"e":"It gives you the opportunity to prove who did what, when."}]
+   {"q":"The main measure against the threat of repudiation?","o":["An immutable audit log","Rate limit","Kesh","Kontrastli dizayn"],"a":0,"e":"It gives you the opportunity to prove who did what, when."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Explain the CIA triad in terms of a clinical system.</summary><p>Confidentiality The diagnosis is seen only by the treating physician; integrity The prescription cannot be altered without permission; accessibility The enrollment system operates during business hours.</p></details>
-    <details class="qa"><summary>What's the difference between authentication and authorization?</summary><p>Authentication authenticating a person (who?); authorization determining what actions are allowed to him/her (what is possible?).</p></details>
-    <details class="qa"><summary>Count the STRIDE categories and give each one a measure.</summary><p>Spoofing 2FA; Tampering signature/rights; Repudiation audit; Information disclosure RBAC/encryption; Denial of service rate limit; Elevation of privilege verification of the rights on the server.</p></details>
-    <details class="qa"><summary>How is risk assessed and prioritized?</summary><p>Probability multiplied by exposure (e.g., 15); highest risk is corrected first, with threats of catastrophic impact singled out.</p></details>
-    <details class="qa"><summary>What is "conditional permission" in an RBAC matrix?</summary><p>The role is only allowed if an additional condition is met: only their card, only their patients, only within the specified time.</p></details>
-    <details class="qa"><summary>Why do you need a slow hash function for your password?</summary><p>To make it costly to calculate each guess when the database breaks down: 50×100 ms is unnoticeable for a user, billions of guesses are too slow for an attacker.</p></details>
-    <details class="qa"><summary>How does a parameterized query protect against injection?</summary><p>The query text and the values are passed to MBBT separately; the value is never interpreted as SQL syntax.</p></details>
-    <details class="qa"><summary>What information should be included in the audit journal?</summary><p>Who (user, role), when, from where, what action, which object, old and new value, result.</p></details>
+    <details class="qa"><summary>Explain the CIA triad using a clinic system as an example.</summary><p>Confidentiality: only the attending doctor sees the diagnosis; integrity: a prescription cannot be changed without permission; availability: the booking system works during opening hours.</p></details>
+    <details class="qa"><summary>What is the difference between authentication and authorization?</summary><p>Authentication confirms identity (who are you?); authorization determines the actions that person is allowed (what may you do?).</p></details>
+    <details class="qa"><summary>List the STRIDE categories and name one countermeasure for each.</summary><p>Spoofing: 2FA; Tampering: signature/permissions; Repudiation: audit; Information disclosure: RBAC/encryption; Denial of service: rate limit; Elevation of privilege: permission check on the server.</p></details>
+    <details class="qa"><summary>How is risk assessed and priority set?</summary><p>The product of likelihood and impact (for example, 1–5); the highest risks are fixed first, and threats with catastrophic impact are considered separately.</p></details>
+    <details class="qa"><summary>What is a “conditional permission” in an RBAC matrix?</summary><p>The role is allowed the action only if an extra condition is met: only one's own card, only one's own patients, only within a set period.</p></details>
+    <details class="qa"><summary>Why is a slow hash function needed for passwords?</summary><p>So that every guess is expensive to compute if the database leaks: 50–100 ms is unnoticeable to a user, but it slows an attacker's billions of guesses enormously.</p></details>
+    <details class="qa"><summary>How does a parameterized query protect against injection?</summary><p>The query text and the values are sent to the DBMS separately; a value is never interpreted as SQL syntax.</p></details>
+    <details class="qa"><summary>What information should an audit log contain?</summary><p>Who (user, role), when, from where, which action, which object, old and new value, result. The log must allow appending only.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Analysis of security, testing and quality assessment methods in information systems</b> (12 hours). In this practice , you will learn the first part of <b>security</b>For your option, prepare an asset and CIA valuation, a DFD with confidence limits, a STRIDE threat registry (at least 8 threats, E×T and measures), an RBAC matrix, authentication and audit policies.</p>
+  <p>Independent work topic from the course syllabus: <b>“Analyzing methods of security, testing and system quality assessment in information systems”</b> (12 hours). In this practical class you complete its first part, <b>security</b> (testing and quality are in Practical class 20). For your variant, prepare: assets and their CIA rating, a DFD with trust boundaries, a STRIDE threat register (at least 8 threats, L×I and countermeasure), an RBAC matrix, and an authentication and audit policy.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Avtovokzal: kassir, dispetcher, yo‘lovchi, haydovchi; to‘lov va chipta qaytarish.",
    "Poliklinika: bemor, registrator, shifokor, laborant, bosh shifokor; tibbiy karta.",
@@ -1246,23 +1246,23 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Assets, CIA valuation and DFD with confidence limits</td><td>1</td></tr>
-    <tr><td>STRIDE registry: at least 8 threats, ETS, specific measure</td><td>2</td></tr>
-    <tr><td>RBAC matrix with least privilege, conditional permissions</td><td>1</td></tr>
-    <tr><td>Authentication, password storage, blocking and audit policy</td><td>1</td></tr>
+    <tr><td>Assets, CIA rating and a DFD with trust boundaries</td><td>1</td></tr>
+    <tr><td>STRIDE register: at least 8 threats, L×I, a concrete countermeasure</td><td>2</td></tr>
+    <tr><td>RBAC matrix following least privilege, with conditional permissions</td><td>1</td></tr>
+    <tr><td>Authentication, password storage, lockout and audit policy</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Start from drawing</b>The security requirements are written in the design phase it's much more expensive to add later.</div>
-    <div><b>CIA and STRIDE</b>Goals for assets, threats for flows; risk = probability × impact.</div>
-    <div><b>Who and What</b>Authentication ≠ authorization; rights and ownership are verified on the server.</div>
-    <div><b>RBAC + conditional</b>It's a matrix of roles, minimum privilege, "just your own" rules.</div>
-    <div><b>Password is</b>Salt + slow hash, policy, blocking and 2FA.</div>
-    <div><b>Hygiene of the code</b>Parameterized SQL, validation, and vague error messages.</div>
-    <div><b>Audit of</b>The who, when, what remains in the log; it's also read by confidential information.</div>
+    <div><b>Start from the drawing</b>Security requirements are written at the design stage: adding them later is far more expensive.</div>
+    <div><b>CIA and STRIDE</b>Goals for assets, threats for flows; risk = likelihood × impact.</div>
+    <div><b>Who and what</b>Authentication ≠ authorization; permission and ownership are checked on the server.</div>
+    <div><b>RBAC + conditions</b>A role matrix, least privilege, “only one's own” rules.</div>
+    <div><b>Password</b>Salt + slow hash, policy, lockout, 2FA.</div>
+    <div><b>Code hygiene</b>Parameterized SQL, validation, error messages without internal details.</div>
+    <div><b>Audit</b>Who, when and what go into a tamper-proof log; reading confidential data is logged too.</div>
   </div>
 </section>
 <section class="final" id="natija">

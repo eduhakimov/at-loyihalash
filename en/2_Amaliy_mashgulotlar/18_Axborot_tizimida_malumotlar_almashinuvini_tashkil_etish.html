@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "Organizing data exchange in an information system", "lead": "An information system never lives alone: Uzum exchanges data with a payment system, logistics and an SMS gateway, a clinic with SMS and government services, a university with a bank. Today you will design this exchange: choosing an integration method, a REST API contract, JSON validation, format conversion, synchronous and asynchronous (queue-based) communication, retries, idempotency and signed webhooks.", "duration": "2 academic hours (80 minutes)", "goals": ["You can choose the integration method (file, shared database, API, message queue) based on your situation", "You can design a resource-oriented REST API with methods, URLs and status codes", "You can validate the incoming JSON message by contract", "you can write a mapping that converts one system format to another", "You can compare the impact of synchronous and asynchronous connections on user latency and reliability", "you can perform back-off , idempotent and webhook signature checks"], "plan": ["Organizing data exchange in an information system"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "Organizing data exchange in an information system", "lead": "An information system never lives alone: Uzum exchanges data with a payment system, logistics and an SMS gateway, a clinic with SMS and government services, a university with a bank. Today you will design this exchange: choosing an integration method, a REST API contract, JSON validation, format conversion, synchronous and asynchronous (queue-based) communication, retries, idempotency and signed webhooks.", "duration": "2 academic hours (80 minutes)", "goals": ["choose an integration method (file, shared database, API, message queue) to suit the situation and justify the choice", "design a resource-oriented REST API with methods, URLs and status codes", "validate an incoming JSON message against a contract (schema)", "write a mapping that converts one system’s format into another’s", "compare how synchronous and asynchronous communication affect user waiting time and reliability", "implement retries (backoff), idempotency and webhook signature verification"], "plan": ["Organizing data exchange in an information system"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can choose the integration method (file, shared database, API, message queue) based on your situation</li><li>You can design a resource-oriented REST API with methods, URLs and status codes</li><li>You can validate the incoming JSON message by contract</li><li>you can write a mapping that converts one system format to another</li><li>You can compare the impact of synchronous and asynchronous connections on user latency and reliability</li><li>you can perform back-off , idempotent and webhook signature checks</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing data exchange in an information system</li></ol></div></div><div class="pyto"><p>The most important rule in integration is: <b>network untrusted</b>Each outgoing call may be delayed, unanswered, or received twice. Write down three questions for each exchange in the project: What if there is no response?</p></div></section>
-<div class="hook"><b class="q">Why did one SMS gateway bring down the entire marketplace?</b><p>Late night promotion: Customers click on "Submit Order" and the order, payment, and warehouse all go through instantly, but at the end of it, the system sends an SMS message to a gateway saying "Your order has been accepted", which then stops responding. In a few minutes, all the connections on the server were busy and the site crashed. <b>incorrect data exchange project</b>Today, we're going to learn how to draw these chains correctly.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>choose an integration method (file, shared database, API, message queue) to suit the situation and justify the choice</li><li>design a resource-oriented REST API with methods, URLs and status codes</li><li>validate an incoming JSON message against a contract (schema)</li><li>write a mapping that converts one system’s format into another’s</li><li>compare how synchronous and asynchronous communication affect user waiting time and reliability</li><li>implement retries (backoff), idempotency and webhook signature verification</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing data exchange in an information system</li></ol></div></div><div class="pyto"><p>The most important rule of integration: <b>the network is unreliable</b>. Every external call may slow down, go unanswered or arrive twice. In the design, answer three questions for every exchange: “What do we do if no reply comes? What if it comes twice? What if the format changes?”</p></div></section>
+<div class="hook"><b class="q">Why did a single SMS gateway bring down an entire marketplace?</b><p>An evening sale. Customers are clicking “Place order”. Order, payment and warehouse work instantly, but at the end the system sends the SMS gateway “Your order has been accepted”, and the gateway, overloaded, stops responding. Every request waits 30 seconds and ends in an error, although the money has already been charged. Within minutes all server connections are busy and the site goes down. The cause is not the SMS but <b>a badly designed data exchange</b>: the main process was waiting synchronously for a secondary message. Today we will learn to draw such chains correctly.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">Eight terms you need to know when designing a data exchange.</p>
+  <p class="lead-p">8 terms you need for designing data exchange.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"API (Application Programming Interface) is used","d":"A formal entry point that the system provides to other applications: a set of operations, data formats and rules."},
@@ -664,59 +664,59 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Organization of data exchange</strong> Determine what data, in what format, through which channel and protocol, with what speed and guarantee is transmitted between the system components and external systems, and design mechanisms that are resistant to errors, repetitions and changes. <b>map of integration</b> and for each contact <b>the contract</b>.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Organizing data exchange</strong> means defining which data is passed between the parts of the system and external systems, in which format, over which channel and protocol, how fast and with what guarantee, and designing mechanisms that withstand errors, duplicates and changes. The result is an <b>integration map</b> and a <b>contract</b> for every connection.</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 250" role="img" aria-label="The four main ways of integration">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Four main integration methods">
       <defs>
         <pattern id="a18-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a18-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
       </defs>
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a18-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
-        <text x="90" y="26" fill="#FDE68A" font-weight="600">1. not to file</text>
+        <text x="90" y="26" fill="#FDE68A" font-weight="600">1. FILE EXCHANGE</text>
         <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">The</text>
         <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B. Other</text>
-        <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">CSV nightly</text>
+        <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">nightly CSV</text>
         <text x="90" y="116" fill="#AFC6E2" font-size="10">simple, but delayed</text>
 
-        <text x="270" y="26" fill="#FDE68A" font-weight="600">2 . The General Base</text>
+        <text x="270" y="26" fill="#FDE68A" font-weight="600">2. SHARED DATABASE</text>
         <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">The</text>
         <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B. Other</text>
         <path d="M245 90h50v28h-50z" fill="none" stroke="#FB7185"/><text x="270" y="108" fill="#FB7185">DB</text>
-        <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">fast but strong connection</text>
+        <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">fast, but tight coupling</text>
 
-        <text x="450" y="26" fill="#FDE68A" font-weight="600">3 . API (RPC/REST) is used</text>
+        <text x="450" y="26" fill="#FDE68A" font-weight="600">3. API (RPC/REST)</text>
         <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">The</text>
         <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B. Other</text>
         <path d="M432 52H467" stroke="#FDE68A" marker-end="url(#a18-ar)"/><path d="M467 64H435" stroke="#34D399" marker-end="url(#a18-ar)"/>
-        <text x="450" y="96" fill="#AFC6E2" font-size="10">request → reply</text><text x="450" y="116" fill="#AFC6E2" font-size="10">obviously, but B has to work</text>
+        <text x="450" y="96" fill="#AFC6E2" font-size="10">request → response</text><text x="450" y="116" fill="#AFC6E2" font-size="10">clear, but B must be running</text>
 
-        <text x="630" y="26" fill="#FDE68A" font-weight="600">4 . The content of the message</text>
+        <text x="630" y="26" fill="#FDE68A" font-weight="600">4. MESSAGE QUEUE</text>
         <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">The</text>
         <rect x="610" y="44" width="40" height="26" rx="4" fill="none" stroke="#34D399"/><path d="M618 50v14M626 50v14M634 50v14" stroke="#34D399"/>
         <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B. Other</text>
         <path d="M600 57h8M650 57h8" stroke="#FDE68A"/>
-        <text x="630" y="96" fill="#AFC6E2" font-size="10">A doesn't wait, B gets it later</text><text x="630" y="116" fill="#AFC6E2" font-size="10">resilient but complex</text>
+        <text x="630" y="96" fill="#AFC6E2" font-size="10">A does not wait, B picks it up later</text><text x="630" y="116" fill="#AFC6E2" font-size="10">resilient, but complex</text>
 
         <path d="M20 160H700" stroke="#7DD3FC" stroke-opacity=".5"/>
-        <text x="20" y="182" fill="#EAF4FF" text-anchor="start">Criteria for the decision:</text>
-        <text x="20" y="202" fill="#AFC6E2" text-anchor="start">• how quickly the information is needed (real time / end of day) • if B fails , can A stop</text>
-        <text x="20" y="222" fill="#AFC6E2" text-anchor="start">• who fits whom (owner of the format) • loss and replication resistance • security boundary</text>
+        <text x="20" y="182" fill="#EAF4FF" text-anchor="start">Decision criteria:</text>
+        <text x="20" y="202" fill="#AFC6E2" text-anchor="start">• how quickly the data is needed (real time / end of day)   • may A stop if B is down</text>
+        <text x="20" y="222" fill="#AFC6E2" text-anchor="start">• who adapts to whom (who owns the format)   • tolerance to loss and duplication   • security boundary</text>
       </g>
     </svg>
-    <figcaption><b>Figure 18.1 is shown below.</b> The four main methods of integration and their selection criteria</figcaption>
+    <figcaption><b>Figure 18.1.</b> Four main integration methods and the criteria for choosing between them</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 18.1 REST: methods and state codes (most commonly used)</div>
-  <table><thead><tr><th>Method</th><th>Meaning</th><th>Is it impotent or what?</th><th>Success code</th></tr></thead><tbody>
-    <tr><td><code>GET /qabullar/15</code></td><td>read the resource</td><td>yes (and safe)</td><td>200 OK</td></tr>
-    <tr><td><code>POST /qabullar</code></td><td>create a new resource</td><td>no (with key)</td><td>201 Created</td></tr>
-    <tr><td><code>PUT /qabullar/15</code></td><td>completely replace the resource</td><td>ha</td><td>200 or 204</td></tr>
-    <tr><td><code>PATCH /qabullar/15</code></td><td>partial change</td><td>not guaranteed at all</td><td>200 OK</td></tr>
-    <tr><td><code>DELETE /qabullar/15</code></td><td>Delete (delete) the resource</td><td>ha</td><td>204 No Content</td></tr>
+  <div class="table-wrap"><div class="cap">Table 18.1. REST: methods and status codes (the most common ones)</div>
+  <table><thead><tr><th>Method</th><th>Meaning</th><th>Idempotent?</th><th>Success code</th></tr></thead><tbody>
+    <tr><td><code>GET /qabullar/15</code></td><td>read a resource</td><td>yes (and safe)</td><td>200 OK</td></tr>
+    <tr><td><code>POST /qabullar</code></td><td>create a new resource</td><td>no (made so with a key)</td><td>201 Created</td></tr>
+    <tr><td><code>PUT /qabullar/15</code></td><td>replace a resource completely</td><td>ha</td><td>200 or 204</td></tr>
+    <tr><td><code>PATCH /qabullar/15</code></td><td>partial update</td><td>generally not guaranteed</td><td>200 OK</td></tr>
+    <tr><td><code>DELETE /qabullar/15</code></td><td>delete (cancel) a resource</td><td>ha</td><td>204 No Content</td></tr>
   </tbody></table></div>
-  <p>Error codes: <b>400</b> the query is invalid (validation), <b>401</b> no authentication, <b>403</b> not authorized, <b>404</b> resource not found, <b>409</b> conflict (time is busy), <b>429</b> So many requests, <b>and 5xx</b> Server-side error (can be attempted again).</p>
+  <p>Error codes: <b>400</b> invalid request (validation), <b>401</b> not authenticated, <b>403</b> no permission, <b>404</b> resource not found, <b>409</b> conflict (the time slot has been taken), <b>429</b> too many requests, <b>5xx</b> server-side error (retrying is possible).</p>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Connecting the two systems to a single shared database is the simplest and therefore best integration.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
@@ -726,28 +726,28 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Exchange of data" data-sub="Practical 18">
+<section class="sec" data-toc="Data exchange" data-sub="Practical 18">
   <h2>Organizing data exchange in an information system</h2>
-  <p class="lead-p">The work plan: <b>1)</b> integration map who exchanges what with whom; <b>2)</b> selecting a method for each communication; <b>3)</b> writing an API contract; <b>4)</b> And then there are the trust mechanisms: validation, timeout, retry, idempotence and signature.</p>
+  <p class="lead-p">Work plan: <b>1)</b> integration map: who exchanges what with whom; <b>2)</b> choose a method for each connection; <b>3)</b> write the API contract; <b>4)</b> reliability mechanisms: validation, timeout, retries, idempotency, signature.</p>
 
-  <h3>Model assignment 1 . Map of the integration (marketplays)</h3>
+  <h3>Sample task 1. Integration map (marketplace)</h3>
   <ol class="steps">
-    <li><div class="st-title">Count all external connections</div><p>From the container diagram C4 in operation 17: payment system, SMS-gateway, logistics API, tax (fiscal check), vendor cabinet (internal) and mobile app (internal).</p></li>
-    <li><div class="st-title">4 questions for each</div><p>What data? what direction? how fast? if it doesn't work, should the underlying process stop?</p></li>
-    <li><div class="st-title">Select a method</div><p>Payment result <b>immediately</b> needs: synchronous API + webhook authentication. SMS and logistics secondary: <b>asynchronously</b>Sellers can only use a CSV file.</p></li>
-    <li><div class="st-title">Write to the table</div><p>The table below is the Integrations section of the project documentation.</p></li>
+    <li><div class="st-title">List all external connections</div><p>From the C4 container diagram in Practical class 17: payment system, SMS gateway, logistics API, tax authority (fiscal receipt), seller account (internal), mobile app (internal).</p></li>
+    <li><div class="st-title">4 questions for each</div><p>What data? In which direction? How quickly is it needed? If it fails, must the main process stop?</p></li>
+    <li><div class="st-title">Choose the method</div><p>Payment: the result is needed <b>immediately</b>: a synchronous API + webhook confirmation. SMS and logistics are secondary: <b>asynchronous</b>, through a queue. For the daily report to sellers, a file (CSV) is enough.</p></li>
+    <li><div class="st-title">Write to the table</div><p>The table below is the “Integrations” section of the project document.</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">Table 18.2 - Map of the integration (sample)</div>
+  <div class="table-wrap"><div class="cap">Table 18.2. Integration map (sample)</div>
   <table><thead><tr><th>Communication</th><th>Data</th><th>Method</th><th>Format</th><th>On error</th></tr></thead><tbody>
-    <tr><td>Order → Payment system</td><td>amount , order_id</td><td>synchronous REST, timeout is 10 s</td><td>JSON</td><td>Payment not made, order payment pending</td></tr>
-    <tr><td>Payment system → Order</td><td>status of payment</td><td>webhook (signed)</td><td>JSON and HMAC</td><td>200 not returned , provider resends idempotent receipt</td></tr>
-    <tr><td>Ordered → SMS</td><td>telephone, text</td><td>asynchronous queue</td><td>The JSON event</td><td>stays in the queue, tries again with backoff</td></tr>
-    <tr><td>Order → Logistics</td><td>address, parcel</td><td>asynchronous queue</td><td>The JSON event</td><td>re-attempt, alert the operator after 1 hour</td></tr>
-    <tr><td>Account → Sellers</td><td>daily trade</td><td>file (CSV), day</td><td>CSV or UTF-8</td><td>will be recreated the next day</td></tr>
+    <tr><td>Order → Payment system</td><td>summa, buyurtma_id</td><td>synchronous REST, timeout 10 s</td><td>JSON</td><td>“Payment failed”; the order stays in “awaiting payment”</td></tr>
+    <tr><td>Payment system → Order</td><td>payment status</td><td>webhook (signed)</td><td>JSON + HMAC</td><td>if 200 is not returned, the provider sends it again: receive idempotently</td></tr>
+    <tr><td>Order → SMS</td><td>phone, text</td><td>asynchronous queue</td><td>JSON event</td><td>stays in the queue, retried with backoff</td></tr>
+    <tr><td>Order → Logistics</td><td>address, parcel</td><td>asynchronous queue</td><td>JSON event</td><td>retry; after 1 hour, alert an operator</td></tr>
+    <tr><td>Report → Sellers</td><td>daily sales</td><td>file (CSV), at night</td><td>CSV, UTF-8</td><td>regenerated the next day</td></tr>
   </tbody></table></div>
 
-  <h3>Laboratory: synchronous and asynchronous chain simulator</h3>
-  <p>The ordering process consists of 5 steps: select the mode, add a failure and click "Order". <b>how long the user has been waiting</b> It's called the "Table of Ten".</p>
+  <h3>Lab: synchronous and asynchronous chain simulator</h3>
+  <p>Placing an order consists of 5 steps. Choose a mode, add a fault and click “Place order”. The chart shows when each step ran and <b>how long the user waited</b>.</p>
   <div class="card" id="a18-sim">
     <style>
       #a18-sim .a18-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.88rem;margin-bottom:10px}
@@ -759,15 +759,15 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-tarmoq: Chain simulator</h4>
     <div class="a18-ctl">
-      <label><input type="radio" name="a18-m" value="s" checked> All synchronous</label>
-      <label><input type="radio" name="a18-m" value="a"> The main part is synchronous + SMS / logistics in the queue</label>
-      <label><input type="checkbox" class="a18-sms"> SMS gateway is not responding</label>
-      <label><input type="checkbox" class="a18-log"> Logistics API is slow (3 s)</label>
-      <button class="btn sm primary a18-go" type="button">Placing an order</button>
+      <label><input type="radio" name="a18-m" value="s" checked> Everything synchronous</label>
+      <label><input type="radio" name="a18-m" value="a"> Core synchronous + SMS/logistics queued</label>
+      <label><input type="checkbox" class="a18-sms"> The SMS gateway is not responding</label>
+      <label><input type="checkbox" class="a18-log"> The logistics API is slow (3 s)</label>
+      <button class="btn sm primary a18-go" type="button">Place order</button>
     </div>
-    <svg class="a18-svg" viewBox="0 0 720 230" role="img" aria-label="Timeline of Steps"></svg>
+    <svg class="a18-svg" viewBox="0 0 720 230" role="img" aria-label="Step timeline"></svg>
     <div class="a18-res"></div>
-    <div class="a18-msg">Select the mode and click Give Shift.</div>
+    <div class="a18-msg">Choose a mode and click “Place order”.</div>
   </div>
   <script>
   (function(){
@@ -805,8 +805,8 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Model assignment 2 . The agreement of the clinic API</h3>
-  <p>URL in the REST API <b>horse</b> (resource), action <b>HTTP method</b>. <code>/getQabullar</code> or <code>/qabulYaratish</code> active URL is not REST compatible.</p>
+  <h3>Sample task 2. Clinic API contract</h3>
+  <p>In a REST API, the URL is a <b>noun</b> (the resource) and the action is the <b>HTTP method</b>. <code>/getQabullar</code> or <code>/qabulYaratish</code> are verb URLs and do not fit the REST style.</p>
   <pre class="code"><span class="code-cap">contract excerpt (the OpenAPI idea, simplified)</span>POST /api/v1/qabullar
   Sarlavhalar: Authorization: Bearer &lt;token&gt;
                Idempotency-Key: 5f1c2a9e-…           <span class="tc"># takroriy yuborishdan himoya</span>
@@ -817,10 +817,10 @@ code{color:var(--accent)}
     409  { "xato": "VAQT_BAND", "xabar": "Bu vaqt hozirgina band qilindi" }
 GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
     200  [ "09:00", "10:30", "11:00" ]</pre>
-  <div class="callout tip"><span class="ct">For the Master</span><p>API <b>version of</b> (<code>/v1/</code>) part of the contract. Adding a field usually does not violate compatibility, deleting or renaming it will violate and require a new version. Whether error responses are in the same structure (code, field, human language message) that's where the error texts in procedure 16 come from.</p></div>
+  <div class="callout tip"><span class="ct">For a master’s student</span><p>The API <b>version</b> (<code>/v1/</code>) is part of the contract. Adding a field usually does not break compatibility, but removing or renaming one does and requires a new version. Error responses should also share one structure (code, field, human-readable message): this is exactly where the error texts from Practical class 16 come from.</p></div>
 
-  <h3>Lab: REST engineer</h3>
-  <p>Select the HTTP method, URL and successful (or expected) response code for each operation.</p>
+  <h3>Lab: REST designer</h3>
+  <p>For each operation, choose the HTTP method, the URL and the successful (or expected) response code.</p>
   <div class="card" id="a18-rest">
     <style>
       #a18-rest .a18-r{display:grid;grid-template-columns:1.5fr 90px 1.4fr 90px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:6px;background:var(--surface-2);font-size:.86rem}
@@ -862,16 +862,16 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
   })();
   </script>
 
-  <h3>Model assignment 3 . Mechanisms of reliability</h3>
+  <h3>Sample task 3. Reliability mechanisms</h3>
   <ol class="steps">
-    <li><div class="st-title">Timeout</div><p>Waiting time limit on each outgoing call: 10 s for payment, 12 s for internal service.</p></li>
-    <li><div class="st-title">Retry and exponential backoff</div><p>If there is a 5xx or timeout, Re-attempt each time by doubling the wait time (500 → 1000 → 2000 ms ...), with an upper limit.</p></li>
-    <li><div class="st-title">Idempotency key</div><p>The client creates a unique key for each logical operation , and when it tries again <b>the same key</b> If the server sees a key, it doesn't repeat but returns the previous result.</p></li>
-    <li><div class="st-title">Signature of the webhook</div><p>The provider will calculate the HMAC signature with a private key from the message text. You'll do the same calculation: if it doesn't match, the message is fake.</p></li>
+    <li><div class="st-title">Timeout</div><p>A waiting limit on every external call: 10 s for payment, 1–2 s for an internal service. Waiting without a limit is what caused the “crashed site” in the opening story.</p></li>
+    <li><div class="st-title">Retries and exponential backoff</div><p>On a 5xx or a timeout, retry, doubling the wait each time (500 → 1000 → 2000 ms …), up to a ceiling. So that thousands of clients do not retry at once and crush the server, a random offset (jitter) is often added.</p></li>
+    <li><div class="st-title">Idempotency key</div><p>The client creates a unique key for every logical operation and sends <b>the same key</b> when retrying. If the server has already seen the key, it does not repeat the operation but returns the earlier result.</p></li>
+    <li><div class="st-title">Webhook signature</div><p>The provider computes an HMAC signature of the message body with a secret key. You compute it the same way and compare: if they do not match, the message is fake.</p></li>
   </ol>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="What happens if the network is unreliable?"><script type="application/json">
+  <div class="w-trials" data-title="The network is unreliable: what happens then?"><script type="application/json">
   [{"t":"Javob yo‘qoldi","task":"<p>The mobile app <code>POST /tolovlar</code> The server executed the payment, but lost the response in transit (metro, signal lost). The application sent the same request again 10 s later, without an idempotent key.</p>","predict":{"q":"Natija?","o":["Double charge","Bitta to‘lov","Both requests will be rejected","Server is giving error"],"a":0},"result":"<b>It's a double bill.</b>","why":"The server treated the second request as a new operation POST is not idempotent.","more":"Solution: <code>Idempotency-Key</code> title and table of keys on the server (today ' s task 6)."},
    {"t":"Repeat all at once","task":"<p>The logistics API crashed for one minute, and 20,000 customers each tried again exactly one second later.</p>","predict":{"q":"What happens when the API restarts?","o":["It's 20,000 requests at a time, and then it goes down again.","Load is distributed evenly","Hech narsa","Queries will be automatically canceled"],"a":0},"result":"A thundering herd is approaching The service stops again.","why":"Repeated attempts with the same interval become synchronized.","more":"Exponential backoff + random jitter + limit to the number of attempts."},
    {"t":"Format o‘zgardi","task":"<p>HEMIS is exporting <code>fio</code> square <code>familiya</code> and <code>ism</code> The banking system uses old-fashioned mapping and doesn't validate.</p>","predict":{"q":"The worst consequence?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","The banking system immediately gives a clear error","Hech narsa","Only decreases speed"],"a":0},"result":"Jim's fallacy: incorrect data is passed to the next system.","why":"Without validation, the receiver won't notice that the contract has changed.","more":"Validation by schema at entry (task 3) + API versioning: a disruptive change the new version."},
@@ -879,11 +879,11 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>An integration map: who, what, how, in what format, what's wrong.</li>
-    <li>The primary output is required to be immediately synchronous; the secondary is asynchronous through the queue.</li>
-    <li>REST: URL name of the resource, method action; correct state code.</li>
-    <li>Validation at entry, timeout at exit; backoff + jitter when retrying.</li>
-    <li>Count as recurring: idempotent key; webhook with signature.</li>
+    <li>Integration map: who, what, which method, which format, what happens on error.</li>
+    <li>The main result is needed at once: synchronous; secondary things: asynchronous through a queue.</li>
+    <li>REST: the URL is a resource (noun), the method is the action; use the right status code.</li>
+    <li>Validation on input, a timeout on output; backoff + jitter when retrying.</li>
+    <li>Assume duplicates will arrive: an idempotency key; webhooks must be signed.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-pul:</span><b>Payment systems</b>Payment providers usually report the payment status via a callback/webhook and resend it if there is no response — the receiver must be idempotent.</div>
@@ -894,18 +894,18 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">8 tasks in easy → difficult order. 36 tasks are the most common buildings of integration code: validation, mapping, backoff and idempotence.</p>
+  <p class="lead-p">8 tasks ordered from easy to hard. Tasks 3–6 are the most common “building blocks” of integration code: validation, mapping, backoff and idempotency.</p>
 
-  <div class="w-match" data-title="1.Situation and method of integration"><script type="application/json">
+  <div class="w-match" data-title="1. Situation and integration method"><script type="application/json">
   [["The buyer should see the payment result immediately","Synchronous API call (with timeout)"],
    ["SMS about the order delayed but not lost","Asynchronously through message queue"],
    ["Daily sales report to sellers","File sharing (CSV, overnight)"],
    ["Payment provider reports change in payment status","Webhook (imzoli)"],
-   ["Two old internal systems read the same table (temporary solution)","General data base"],
+   ["Two old internal systems read the same table (temporary solution)","Shared database"],
    ["One event (order created) needs multiple recipients: SMS, logistics, analytics","Publish/subscribe"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2 . HTTP status codes"><script type="application/json">
+  <div class="w-quiz" data-title="2. HTTP status codes"><script type="application/json">
   [{"q":"The phone number format in the query is incorrect.","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"The data submitted by the client was not validated."},
    {"q":"No token or expired.","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — kimligingiz aniqlanmadi; 403 — aniqlandi, lekin huquq yo‘q."},
    {"q":"A student asks for another student ' s grades (token correct).","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"Sometimes a 404 is returned to hide the presence."},
@@ -913,7 +913,7 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
    {"q":"What mistakes make automatic retrying usually meaningful?","o":["503 and timeout","400 (noto‘g‘ri so‘rov)","401 (token yo‘q)","404 (resurs yo‘q)"],"a":0,"e":"4xx client error: resending will not change the result."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="Validation of incoming JSON" data-desc="The order JSON comes in one row. Rules (check in that order): order_id positive integer; client_tel 12-digit line, starting with 998; sum positive integer, rows non-empty list. Draw a separate row for each violation (with the sample text), all of which are correct OK. If the JSON is unreadable MISTAKE: JSON corrupted. Note: True is also an int in Python reject boolean separately." data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
+  <div class="w-py" id="py-1" data-title="3. Validating incoming JSON" data-desc="One line contains the order JSON. Rules (check them in this order): buyurtma_id is a positive integer; mijoz_tel is a string of 12 digits starting with «998»; summa is a positive integer; qatorlar is a non-empty list. Print a separate line for each violation (with the texts from the example), or «OK» if everything is correct. If the JSON cannot be read, print «XATO: JSON buzilgan». Note: in Python, True also counts as an int, so reject bool separately." data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
   <script type="text/plain" class="kod">
 import json
 matn = input()
@@ -957,7 +957,7 @@ else:
         print("OK")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Mapping format: HEMIS → bank" data-desc="Next comes a JSON list of students (fio, jshshir, group, scholarship, gpa). The bank only accepts those whose scholarship = true in CSV format: header JSHSHIR;F.I.SH.;SUMMA, F.I.Sh. in upper case and sum: 1200000 if gpa ≥ 4.5 otherwise 900000 (conditional numbers) in alphabetical order by F.I.Sh.." data-stdin="[{&quot;fio&quot;: &quot;Karimova Madina&quot;, &quot;jshshir&quot;: &quot;41203990010022&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.8}, {&quot;fio&quot;: &quot;Aliyev Sardor&quot;, &quot;jshshir&quot;: &quot;31505990020011&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.1}]">
+  <div class="w-py" id="py-2" data-title="4. Format mapping: HEMIS → bank" data-desc="One line contains a JSON list of students (fio, jshshir, guruh, stipendiya, gpa). The bank accepts only those with stipendiya = true, as CSV: the header «JSHSHIR;F.I.SH.;SUMMA», F.I.Sh. in capital letters, summa is 1200000 if gpa ≥ 4.5, otherwise 900000 (illustrative figures). Sorted alphabetically by F.I.Sh." data-stdin="[{&quot;fio&quot;: &quot;Karimova Madina&quot;, &quot;jshshir&quot;: &quot;41203990010022&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.8}, {&quot;fio&quot;: &quot;Aliyev Sardor&quot;, &quot;jshshir&quot;: &quot;31505990020011&quot;, &quot;guruh&quot;: &quot;AT-21&quot;, &quot;stipendiya&quot;: true, &quot;gpa&quot;: 4.1}]">
   <script type="text/plain" class="kod">
 import json
 talabalar = json.loads(input())
@@ -979,7 +979,7 @@ for t in sorted(talabalar, key=lambda x: x["fio"]):
     print(f'{t["jshshir"]};{t["fio"].upper()};{summa}')
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="5 . Exponential backcoff table" data-desc="Enter three numbers: base (ms), number of attempts n, upper bound (ms). wait before k-test = min{\displaystyle \mathbb {min} } base · 2^{\displaystyle \mathbf {k}} −1), limit. for each attempt, subtract k-test: T ms and at the end total wait: S ms" data-stdin="500\n5\n5000">
+  <div class="w-py" id="py-3" data-title="5. Exponential backoff schedule" data-desc="Three numbers are entered: the base (ms), the number of attempts n, and the ceiling (ms). The wait before attempt k = min(base · 2^(k−1), ceiling). For each attempt print «k-urinish: T ms», and at the end «Jami kutish: S ms»." data-stdin="500\n5\n5000">
   <script type="text/plain" class="kod">
 asos = int(input())
 n = int(input())
@@ -998,7 +998,7 @@ for k in range(1, n + 1):
 print(f"Jami kutish: {jami} ms")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6 . The recipient of an idempotent payment" data-desc="n and n rows key sum come up some requests are duplicated due to networking. a request with the same key is counted only once. Accepted: K, repeat: T, balance: B subtract" data-stdin="4\nk1 50000\nk2 30000\nk1 50000\nk3 20000">
+  <div class="w-py" id="py-4" data-title="6. An idempotent payment receiver" data-desc="You receive n and n lines “key amount”; because of the network, some requests are repeated. A request with the same key is counted only once. Print «Qabul qilindi: K, takror: T, balans: B»." data-stdin="4\nk1 50000\nk2 30000\nk1 50000\nk3 20000">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1018,7 +1018,7 @@ for _ in range(n):
 print(f"Qabul qilindi: {qabul}, takror: {takror}, balans: {balans}")
   </script></div>
 
-  <div class="w-sql" data-title="7 . Idempotence at the base level" data-rows="6" data-tekshir="SELECT kalit, summa FROM tolov ORDER BY kalit" data-desc="The key column in the table is UNIQUE. There are three requests: (k1, 50000), (k2, 30000) and again (k1, 50000). Ignore the duplicate key without giving an error Write INSERT OR IGNORE or ON CONFLICT DO NOTHING in SQLite">
+  <div class="w-sql" data-title="7. Idempotency at the database level" data-rows="6" data-tekshir="SELECT kalit, summa FROM tolov ORDER BY kalit" data-desc="In the tolov table, the kalit column is UNIQUE. Three requests arrived: (k1, 50000), (k2, 30000) and (k1, 50000) again. A duplicate key must be ignored without raising an error: write it in SQLite using INSERT OR IGNORE or ON CONFLICT DO NOTHING.">
   <script type="text/plain" class="baza">
 CREATE TABLE tolov (id INTEGER PRIMARY KEY, kalit TEXT NOT NULL UNIQUE, summa INTEGER NOT NULL);
   </script>
@@ -1033,28 +1033,28 @@ INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k2', 30000);
 INSERT OR IGNORE INTO tolov (kalit, summa) VALUES ('k1', 50000);
   </script></div>
 
-  <h3>8.Artefact of the project: Section Exchange of information</h3>
+  <h3>8. Project artifact: the “Data exchange” section</h3>
   <ul class="checklist">
     <li data-pts="2">Integration map (in the form of Table 18.2): all internal and external connections</li>
-    <li data-pts="1">Basis of method selection for each connection (synchronous / asynchronous / file / webhook)</li>
-    <li data-pts="2">REST agreement with at least 5 endpoints: method, URL, request/response JSON sample, error codes</li>
-    <li data-pts="1">Sequence diagram of one main process (with synchronous and asynchronous parts separated)</li>
-    <li data-pts="1">Trustworthiness: timeout, policy of retrying, idempotence, signed</li>
-    <li data-pts="1">Format mapping table: external system area your area</li>
+    <li data-pts="1">A justification of the chosen method for each connection (synchronous / asynchronous / file / webhook)</li>
+    <li data-pts="2">A REST contract with at least 5 endpoints: method, URL, sample request/response JSON, error codes</li>
+    <li data-pts="1">A sequence diagram of one main process (synchronous and asynchronous parts separated)</li>
+    <li data-pts="1">Reliability: timeout, retry policy, idempotency, signature</li>
+    <li data-pts="1">Format mapping table: external system field ↔ your field</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Synchronously invoking a second-level service (SMS) in the main process</td><td>its failure will stop the entire system</td><td>asynchronously through the queue</td></tr>
-    <tr><td>There is no timeout</td><td>connections end, the server is down</td><td>limit for each external call</td></tr>
-    <tr><td>Featured URL (<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>API inconsistent, cache and tools malfunctioning</td><td>the resource + HTTP method</td></tr>
-    <tr><td>Any error is 200 and <code>{"ok": false}</code></td><td>the client and monitor do not see error</td><td>correct status code + corrected error body</td></tr>
-    <tr><td>Repeat indefinitely with constant interval</td><td>collapses again when the service is restored</td><td>exponential backoff + jitter + limit of attempts</td></tr>
-    <tr><td>Do not verify the webhook signature</td><td>false received messages</td><td>HMAC signature and idempotent processing</td></tr>
+    <tr><td>Calling a secondary service (SMS) synchronously in the main process</td><td>its failure stops the whole system</td><td>asynchronous through a queue</td></tr>
+    <tr><td>No timeout</td><td>connections run out and the server “hangs”</td><td>a limit on every external call</td></tr>
+    <tr><td>Verb URLs (<code>/getQabul</code>, <code>/deleteQabul</code>)</td><td>the API is inconsistent, and caching and tools work incorrectly</td><td>resource + HTTP method</td></tr>
+    <tr><td>200 and <code>{"ok": false}</code> for any error</td><td>the client and monitoring do not see the error</td><td>the right status code + a structured error body</td></tr>
+    <tr><td>Endless retries at a fixed interval</td><td>the service crashes again as soon as it recovers</td><td>exponential backoff + jitter + a limit on attempts</td></tr>
+    <tr><td>Do not verify the webhook signature</td><td>fake “paid” messages</td><td>HMAC signature + idempotent processing</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-5" data-bug data-title="Bug hunt: try again function" data-desc="The function should send the query no more than n times, retry only if 503 or timeout, stop when 200 is needed and immediately stop if 400 (customer error). Input: n, then sequence of responses in one line (with spaces). Output: Result: KOD, attempts: K. When answers are exhausted, the last one is returned. There are 3 errors in the code." data-stdin="5\n503 timeout 200">
+  <div class="w-py" id="py-5" data-bug data-title="Bug hunt: a retry function" data-desc="The function must send the request at most n times, retry only on «503» or «timeout», stop on «200», and stop immediately on «400» (client error). Input: n, then the sequence of responses on one line (separated by spaces). Output: «Natija: KOD, urinishlar: K». If the responses run out, the last one is returned. There are 3 errors in the code." data-stdin="5\n503 timeout 200">
   <script type="text/plain" class="kod">
 n = int(input())
 javoblar = input().split()
@@ -1085,15 +1085,15 @@ print(f"Natija: {natija}, urinishlar: {urinish}")
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: signed webhook receiver</h3>
-    <p>The payment provider sends a webhook about the status of the order. The first row is the password, the second row is n, then n rows: <code>JSON|imzo</code>. Signature = <code>HMAC-SHA256(kalit, JSON matni)</code> the first 16 hexadecimal characters of each message: <span class="xp">+ 80 of XP</span></p>
+    <h3>Boss level: a signed webhook receiver</h3>
+    <p>The payment provider sends webhooks about order status. The first line contains the secret key, the second n, then n lines: <code>JSON|imzo</code>. The signature is the first 16 characters of the hex form of <code>HMAC-SHA256(kalit, JSON matni)</code>. For each message: <span class="xp">+80 XP</span></p>
     <ol>
-      <li>signature does not match <code>RAD: imzo</code>;</li>
-      <li>the message <code>id</code>si first <b>received</b> if <code>TAKROR</code>;</li>
-      <li>state transition is incorrect <code>RAD: holat</code>. Allowed transitions: new → filled; canceled; filled → sent; cancelled; sent → delivered. Each order starts with a new state;</li>
-      <li>otherwise update the status <code>QABUL</code>.</li>
+      <li>if the signature does not match: <code>RAD: imzo</code>;</li>
+      <li>if the message <code>id</code> has already been <b>accepted</b>: <code>TAKROR</code>;</li>
+      <li>if the status transition is invalid: <code>RAD: holat</code>. Allowed transitions: yangi → tolandi | bekor; tolandi → yuborildi | bekor; yuborildi → yetkazildi. Every order starts in the «yangi» status;</li>
+      <li>otherwise, update the status and print <code>QABUL</code>.</li>
     </ol>
-    <p>At the end: <code>Yakuniy: 101=yuborildi, 102=bekor</code> (in order of increasing order number, only those whose status has changed); if none have changed <code>Yakuniy: yo‘q</code>. <b>Suggestion:</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>, comparison <code>hmac.compare_digest</code>.</p>
+    <p>At the end: <code>Yakuniy: 101=yuborildi, 102=bekor</code> (in ascending order of order number, only those whose status changed); if none changed, <code>Yakuniy: yo‘q</code>. <b>Hint:</b> <code>hmac.new(k.encode(), m.encode(), hashlib.sha256).hexdigest()[:16]</code>, and compare with <code>hmac.compare_digest</code>.</p>
     <div class="w-py" id="py-6" data-title="Webhook receiver" data-rows="18" data-stdin="maxfiy123\n6\n{&quot;id&quot;:&quot;e1&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;tolandi&quot;}|08ed41fde08295b4\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e2&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;yuborildi&quot;}|210acfbe0efc2770\n{&quot;id&quot;:&quot;e3&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;yetkazildi&quot;}|5fa1b45889c54169\n{&quot;id&quot;:&quot;e4&quot;,&quot;buyurtma&quot;:102,&quot;holat&quot;:&quot;bekor&quot;}|5993080ae4da385a\n{&quot;id&quot;:&quot;e5&quot;,&quot;buyurtma&quot;:101,&quot;holat&quot;:&quot;bekor&quot;}|deadbeefdeadbeef">
     <script type="text/plain" class="kod">
 import json, hmac, hashlib
@@ -1155,20 +1155,20 @@ else:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Name four main ways of integrating, and give an example for each.</summary><p>File sharing (CSV to the bank), shared database (old systems), API call (payment), message queueing (SMS, logistics events)</p></details>
-    <details class="qa"><summary>What are the criteria for choosing synchronous vs. asynchronous communication?</summary><p>Whether the result is needed immediately; where to stop the main process if the receiver does not work; load peaks; order and delivery guarantee requirements.</p></details>
-    <details class="qa"><summary>What are the basic rules for designing a REST API?</summary><p>URL resource (name, plural), action HTTP method; unstated requests; correct state codes; consistent error structure; versioning</p></details>
-    <details class="qa"><summary>What's the difference between 400, 401, 403, 404, and 409?</summary><p>400 invalid query; 401 not authenticated; 403 not authorized; 404 not found; 409 conflict with resource status.</p></details>
-    <details class="qa"><summary>What is idempotence, and what methods are inherently idempotent?</summary><p>Repeating the query won't change the result. GET, PUT, DELETE is idempotent; POST isn't, which is idempotent with a key.</p></details>
-    <details class="qa"><summary>Why do we use exponential backflow and jitter when retrying?</summary><p>To avoid overwhelming the recovering server with simultaneous mass requests: waiting increases, and random scrolling spreads attempts over time.</p></details>
-    <details class="qa"><summary>Why is input validation necessary for integration?</summary><p>To prevent a contract change or error message from silently passing to later systems; the error is captured at the boundary, with an explicit message.</p></details>
-    <details class="qa"><summary>How is the webhook signature verified?</summary><p>The receiver calculates the HMAC from the message text with a shared private key and compares it to the incoming signature using the constant-time function (compare_digest).</p></details>
+    <details class="qa"><summary>List the four main integration methods and give an example of each.</summary><p>File exchange (CSV to a bank), shared database (legacy systems), API call (payment), message queue (SMS, logistics events).</p></details>
+    <details class="qa"><summary>By which criteria do you choose between synchronous and asynchronous communication?</summary><p>Is the result needed immediately; is it acceptable for the main process to stop if the receiver is down; load peaks; requirements for ordering and delivery guarantees.</p></details>
+    <details class="qa"><summary>What are the basic rules of REST API design?</summary><p>The URL is a resource (a plural noun) and the action is the HTTP method; stateless requests; correct status codes; a uniform error structure; versioning.</p></details>
+    <details class="qa"><summary>What is the difference between codes 400, 401, 403, 404 and 409?</summary><p>400: invalid request; 401: not authenticated; 403: no permission; 404: resource does not exist; 409: conflict with the state of the resource.</p></details>
+    <details class="qa"><summary>What is idempotency, and which methods are idempotent by nature?</summary><p>A repeated request does not change the result. GET, PUT and DELETE are idempotent; POST is not, and it is made idempotent with a key.</p></details>
+    <details class="qa"><summary>Why are exponential backoff and jitter used when retrying?</summary><p>So that a recovering service is not knocked down again by a mass of simultaneous requests: the wait keeps growing, and the random offset spreads the attempts over time.</p></details>
+    <details class="qa"><summary>Why is validating incoming data mandatory in integration?</summary><p>So that a change to the contract or a faulty message does not silently pass on to later systems; the error is caught at the boundary with a clear message.</p></details>
+    <details class="qa"><summary>How is a webhook signature verified?</summary><p>The receiver computes an HMAC of the message body with the shared secret key and compares it with the received signature using a constant-time function (compare_digest).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Study of the software structure and organization of information exchange in an information system</b> (12 hours). In this practice , we will use the second part of <b>exchange of data</b>For your variant, prepare: an integration map, a REST contract (at least 5 endpoints), a sequence diagram of the main process (with synchronous and asynchronous parts), a format mapping table, and a reliability policy.</p>
+  <p>Independent work topic from the course syllabus: <b>“Studying the software structure of an information system and the organization of data exchange”</b> (12 hours). In this practical class you complete its second part, <b>data exchange</b> (the first part is in Practical class 17). For your variant, prepare: an integration map, a REST contract (at least 5 endpoints), a sequence diagram of the main process (with synchronous and asynchronous parts), a format mapping table and a reliability policy.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The bus station: online ticket payment provider, fiscal check, SMS, passenger list on the driver's tablet.",
    "Outpatient clinic: waiting in line SMS reminder, state medical register (conditional), and lab results.",
@@ -1185,23 +1185,23 @@ else:
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Integration map is complete, methods are supported</td><td>1</td></tr>
-    <tr><td>The REST contract: resources, methods, JSON samples, state codes and version</td><td>2</td></tr>
-    <tr><td>Sequence diagram: synchronous/asynchronous portions, and error paths</td><td>1</td></tr>
-    <tr><td>Reliability: timeout, backoff, idempotence, validation and the signature</td><td>1</td></tr>
+    <tr><td>The integration map is complete and the methods are justified</td><td>1</td></tr>
+    <tr><td>REST contract: resources, methods, JSON samples, status codes, version</td><td>2</td></tr>
+    <tr><td>Sequence diagram: synchronous/asynchronous parts, error paths</td><td>1</td></tr>
+    <tr><td>Reliability: timeout, backoff, idempotency, validation, signature</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Untrusted network</b>The absence of a response, the lateness and the duplicity are norms; the project takes this into account.</div>
-    <div><b>The map</b>The who, what, how, format and what went wrong are the five pillars of an integration map.</div>
-    <div><b>Synchronous or Queued</b>The primary result is synchronous (with a timeout), the secondary asynchronous.</div>
-    <div><b>The REST contract</b>The resource + method + state code + the same error structure + version.</div>
-    <div><b>Validation at the edge</b>Incoming data is checked by contract; format mapping is a separate layer.</div>
-    <div><b>Repeat safe</b>The idempotent key and backoff + jitter make it safe to try again.</div>
-    <div><b>Signed</b>Webhook only authenticates the source with a cryptographic signature.</div>
+    <div><b>The network is unreliable</b>No reply, delays and double delivery are normal; the design takes them into account.</div>
+    <div><b>Map</b>Who, what, which method, format and what happens on error: the five columns of an integration map.</div>
+    <div><b>Synchronous or queued</b>The main result: synchronous (with a timeout); secondary things: asynchronous.</div>
+    <div><b>REST contract</b>Resource + method + status code + uniform error structure + version.</div>
+    <div><b>Validation at the boundary</b>Incoming data is checked against the contract; format mapping is a separate layer.</div>
+    <div><b>Safe repeats</b>An idempotency key and backoff + jitter make retrying safe.</div>
+    <div><b>Signature</b>Only a cryptographic signature confirms the source of a webhook.</div>
   </div>
 </section>
 <section class="final" id="natija">

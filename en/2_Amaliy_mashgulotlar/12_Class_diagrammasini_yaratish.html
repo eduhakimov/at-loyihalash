@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "Creating a Class diagram", "lead": "The Use Case diagram showed “who does what”, Activity “in what order”, and Sequence “who sends what message to whom”. Today we draw the <b>skeleton</b> of the system: which classes there are, what attributes and operations they have and how they are related. Using a HEMIS-like university system and an Uzum order as examples, we build a class diagram step by step, set multiplicities in a relationship builder and turn the diagram into Python code.", "duration": "2 academic hours (80 minutes)", "goals": ["You can distinguish class candidates, attributes and operations from subject area text.", "you can write the class character correctly according to UML rules (view characters, types, plurals)", "You can distinguish between association, aggregation, composition, generalization, and dependence, and draw them in the appropriate notation.", "You can figure out the multiples of (1, 0..1, *, 1..*) in terms of business rules.", "You can convert a class diagram into Python code by checking its consistency with the Sequence diagram.", "you can create a 710 class diagram artifact for your project"], "plan": ["Creating a Class diagram"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "Creating a Class diagram", "lead": "The Use Case diagram showed “who does what”, Activity “in what order”, and Sequence “who sends what message to whom”. Today we draw the <b>skeleton</b> of the system: which classes there are, what attributes and operations they have and how they are related. Using a HEMIS-like university system and an Uzum order as examples, we build a class diagram step by step, set multiplicities in a relationship builder and turn the diagram into Python code.", "duration": "2 academic hours (80 minutes)", "goals": ["extract candidate classes, attributes and operations from a subject area text", "write class symbols correctly according to UML rules (visibility marks, types, multiplicity)", "distinguish between association, aggregation, composition, generalisation and dependency and draw them in the proper notation", "determine the multiplicity at relationship ends (1, 0..1, *, 1..*) from the business rules", "check that a class diagram is consistent with the Sequence diagram and turn it into Python code", "prepare a class diagram artefact with 7–10 classes for your own project"], "plan": ["Creating a Class diagram"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can distinguish class candidates, attributes and operations from subject area text.</li><li>you can write the class character correctly according to UML rules (view characters, types, plurals)</li><li>You can distinguish between association, aggregation, composition, generalization, and dependence, and draw them in the appropriate notation.</li><li>You can figure out the multiples of (1, 0..1, *, 1..*) in terms of business rules.</li><li>You can convert a class diagram into Python code by checking its consistency with the Sequence diagram.</li><li>you can create a 710 class diagram artifact for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a Class diagram</li></ol></div></div><div class="pyto"><p>Read the subject area text before drawing a class diagram. <b>horses</b>they are class or attribute candidates. <b>Features</b> Then ask for each horse: Does it have its own identifier and life cycle? If so, is it a class or an attribute of another class.</p></div></section>
-<div class="hook"><b class="q">Why can't you delete a single entry in HEMIS, but if you delete an order on Vine, will its rows also be deleted?</b><p>It ' s not the programming that ' s stupid . <b>in the class diagram</b> The student is attached to the group, but can live without it (if he goes on academic leave, he leaves the group, but remains a student). And the order line is an integral part of the order: if there is no order, then the row 2 loaves, 8 000 soums is not needed by anyone. One rhombus in the diagram is empty or filled in the database <code>ON DELETE CASCADE</code>, the constructor in your code, and even the behavior of the "Delete" button on your user interface. Today we're going to learn how to draw this rhombus correctly.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>extract candidate classes, attributes and operations from a subject area text</li><li>write class symbols correctly according to UML rules (visibility marks, types, multiplicity)</li><li>distinguish between association, aggregation, composition, generalisation and dependency and draw them in the proper notation</li><li>determine the multiplicity at relationship ends (1, 0..1, *, 1..*) from the business rules</li><li>check that a class diagram is consistent with the Sequence diagram and turn it into Python code</li><li>prepare a class diagram artefact with 7–10 classes for your own project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a Class diagram</li></ol></div></div><div class="pyto"><p>Before drawing a class diagram, read the description of the problem domain and underline the <b>nouns</b> — they are candidates for classes or attributes. <b>Verbs</b> are candidates for operations or associations. Then ask about each noun: “Does it have its own identifier and life cycle?” If yes, it is a class; if not, it is an attribute of another class.</p></div></section>
+<div class="hook"><b class="q">Why can't you delete a single student in HEMIS, while in Uzum, if you delete an order, its lines disappear too?</b><p>This is not a programmer's whim — it is a decision taken in the <b>class diagram</b>. A student is “attached” to a group but can live without one (on academic leave they leave the group but remain a student). An order line, however, is an inseparable part of the order: without the order, a line saying “2 loaves of bread, 8,000 soum” is of no use to anyone. A single diamond in the diagram — hollow or filled — determines the <code>ON DELETE CASCADE</code> in the database, the constructor in the code and even the behaviour of the “Delete” button in the user interface. Today we learn to draw this diamond correctly.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">These are eight terms that we use in practice, and before you click on the card, try to give us a definition.</p>
+  <p class="lead-p">The 8 terms used in this practical class. Before clicking a card, try to say the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Klass (class)","d":"A description of a set of objects with the same attributes, operations and relationships. In UML, a rectangle has three sections: name, attributes, operations."},
@@ -664,12 +664,12 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Class chart</strong> (class diagram) of the system <b>static structure</b> A UML structural diagram showing classes, their attributes and operations, and the relationships between them. As you'll see in lesson 7, this is the most commonly used UML diagram: it generates a database schema (13×14-operations), program code skeleton, and API objects.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>A class diagram</strong> (class diagram) is a UML structural diagram that shows the <b>static structure</b> of a system: classes, their attributes and operations, and the relationships between classes. As you saw in Lecture 7, it is the most widely used UML diagram: the database schema (practical classes 13–14), the code skeleton and the API objects are derived from it.</p></div>
 
-  <p>Three types of class diagrams <b>point of view</b>is drawn (M. Fowler, UML Distilled): <b>the conceptual</b> without subject matter concepts, types and operations; <b>specification</b> interfaces and responsibilities; <b>the implementation of</b> Today, we're going to start with a conceptual model and then go through the specification level and finally into Python code.</p>
+  <p>A class diagram is drawn from three <b>perspectives</b> (M. Fowler, “UML Distilled”): <b>conceptual</b> — the concepts of the problem domain, without types and operations; <b>specification</b> — interfaces and responsibilities; <b>implementation</b> — the classes of a specific programming language. Today we go from the conceptual model to the specification level and finally move on to Python code.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 760 360" role="img" aria-label="Class diagram of a university system similar to HEMIS">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Class diagram of a HEMIS-like university system">
       <defs>
         <pattern id="a12-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -680,38 +680,38 @@ code{color:var(--accent)}
         <text x="380" y="41" fill="#FDE68A" text-anchor="middle" font-weight="600" font-style="italic" font-size="12">User</text>
         <path d="M295 47H465M295 72H465" stroke="#7DD3FC" stroke-opacity=".7"/>
         <text x="302" y="62">- login: String</text>
-        <text x="302" y="85">+ input: Boolean</text>
+        <text x="302" y="85">+ kirish(): Boolean</text>
 
         <rect x="120" y="140" width="170" height="88" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="205" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Student</text>
         <path d="M120 164H290M120 202H290" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="127" y="179">- string</text>
-        <text x="127" y="195">- course: Integer</text>
-        <text x="127" y="219">+ meanBall(): Real</text>
+        <text x="127" y="179">- fio: String</text>
+        <text x="127" y="195">- kurs: Integer</text>
+        <text x="127" y="219">+ ortachaBall(): Real</text>
 
         <rect x="470" y="140" width="170" height="78" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="555" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Oqituvchi</text>
         <path d="M470 164H640M470 188H640" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="477" y="180">- title: String</text>
-        <text x="477" y="207">+ value (as in: Value)</text>
+        <text x="477" y="180">- lavozim: String</text>
+        <text x="477" y="207">+ bahoQoy(b: Baho)</text>
 
         <rect x="20" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="95" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Group</text>
         <path d="M20 304H170" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="27" y="320">- name: String</text>
-        <text x="27" y="335">- year: Integer</text>
+        <text x="27" y="320">- nomi: String</text>
+        <text x="27" y="335">- yil: Integer</text>
 
         <rect x="300" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="375" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Grade</text>
         <path d="M300 304H450" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="307" y="320">- point: integer</text>
-        <text x="307" y="335">- date: Date</text>
+        <text x="307" y="320">- ball: Integer</text>
+        <text x="307" y="335">- sana: Date</text>
 
         <rect x="580" y="280" width="160" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="660" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Fan</text>
         <path d="M580 304H740" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="587" y="320">- name: String</text>
-        <text x="587" y="335">- credit: Integer by</text>
+        <text x="587" y="320">- nomi: String</text>
+        <text x="587" y="335">- kredit: Integer</text>
 
         <path d="M205 140V115H555V140M380 115V104" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <polygon points="380,91 371,104 389,104" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/>
@@ -724,29 +724,29 @@ code{color:var(--accent)}
         <path d="M205 228V311H300" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <text x="212" y="244" fill="#34D399">1</text>
         <text x="286" y="305" fill="#34D399">*</text>
-        <text x="215" y="300" fill="#7DD3FC" font-size="10">is ▸</text>
+        <text x="215" y="300" fill="#7DD3FC" font-size="10">receives ▸</text>
 
         <path d="M450 311H580" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <text x="456" y="305" fill="#34D399">*</text>
         <text x="568" y="305" fill="#34D399">1</text>
-        <text x="490" y="328" fill="#7DD3FC" font-size="10">from which subject</text>
+        <text x="490" y="328" fill="#7DD3FC" font-size="10">in which subject</text>
 
         <path d="M610 218V280" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <text x="616" y="234" fill="#34D399">1..*</text>
         <text x="616" y="274" fill="#34D399">*</text>
-        <text x="650" y="254" fill="#7DD3FC" font-size="10">teaches</text>
+        <text x="650" y="254" fill="#7DD3FC" font-size="10">◂ teaches</text>
       </g>
     </svg>
-    <figcaption><b>Figure 12.1 is shown below.</b> Simplified class diagram of the university system: generalizations (triangles), aggregation (hollow rhombuses), associations and multiples</figcaption>
+    <figcaption><b>Figure 12.1.</b> Simplified class diagram of a university system: generalization (triangle), aggregation (hollow diamond), associations and multiplicities</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 12.1 - The five main relationships between classes</div>
+  <div class="table-wrap"><div class="cap">Table 12.1. The five main relationships between classes</div>
   <table><thead><tr><th>Relationship</th><th>Indicator</th><th>Meaning</th><th>Example</th><th>In code</th></tr></thead><tbody>
-    <tr><td><b>The Association</b></td><td>continuous line (optional arrow)</td><td>objects know each other, long-term connection</td><td>Student 1 * Cost</td><td>attribute-reference or list</td></tr>
-    <tr><td><b>Aggregated</b></td><td>hollow rhombus on all sides</td><td>whole part, part lives independently</td><td>Group ◇ Student</td><td>list of externally provided objects</td></tr>
-    <tr><td><b>The composition</b></td><td>full-sided rhombus</td><td>part belongs to only one whole, disappears together</td><td>Order ◆ The order line</td><td>creates part of whole</td></tr>
-    <tr><td><b>Summary of data</b></td><td>empty triangle for parent class</td><td>is-a, inheritance</td><td>Student ▷ Used by</td><td><code>class Talaba(Foydalanuvchi)</code></td></tr>
-    <tr><td><b>Dependency</b></td><td>dashed line, open arrow</td><td>temporary use (use)</td><td>The reportGenerator - - &gt; Cost</td><td>method parameter or local variable</td></tr>
+    <tr><td><b>Association</b></td><td>solid line (optional arrow)</td><td>objects “know” each other, a long-term link</td><td>Talaba 1 — * Baho</td><td>a reference attribute or a list</td></tr>
+    <tr><td><b>Aggregation</b></td><td>a hollow diamond at the whole's end</td><td>“whole — part”, the part lives independently</td><td>Guruh ◇— Talaba</td><td>a list of objects supplied from outside</td></tr>
+    <tr><td><b>Composition</b></td><td>a filled diamond at the whole's end</td><td>the part belongs to only one whole and disappears with it</td><td>Buyurtma ◆— BuyurtmaQatori</td><td>the whole creates the part itself</td></tr>
+    <tr><td><b>Generalization</b></td><td>a line with a hollow triangle to the parent class</td><td>“is-a”, inheritance</td><td>Talaba —▷ Foydalanuvchi</td><td><code>class Talaba(Foydalanuvchi)</code></td></tr>
+    <tr><td><b>Dependency</b></td><td>dashed line, open arrow</td><td>temporary use (“use”)</td><td>HisobotGenerator - - &gt; Baho</td><td>a method parameter or a local variable</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -758,37 +758,37 @@ code{color:var(--accent)}
 </section>
 <section class="sec" data-toc="Class diagram" data-sub="Practical 12">
   <h2>Creating a Class diagram</h2>
-  <p class="lead-p">Practice artifact of your project <b>class diagram</b> We'll build a conceptual model for HEMIS from text, then compare the Grape order to the Sequence diagram in Exercise A11, and bring it up to specification level.</p>
+  <p class="lead-p">The artifact of this practical class is the <b>class diagram</b> of your project (7–10 classes). First we build a conceptual model for HEMIS from text, then we compare the Uzum order with the Sequence diagram from practical class a11 and raise it to the specification level. After that you configure the relationships yourself in the builder.</p>
 
-  <div class="table-wrap"><div class="cap">Table 12.2 . Rules for writing the class mark</div>
+  <div class="table-wrap"><div class="cap">Table 12.2. Rules for writing class notation</div>
   <table><thead><tr><th>Section</th><th>Syntax</th><th>Example</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Name</td><td>horse in the unit, PascalCase</td><td><code>Talaba</code>, <code>BuyurtmaQatori</code></td><td>Students not class describes one object type</td></tr>
-    <tr><td>Attribute</td><td><code>ko‘rinish nom: Tip [ko‘plik] = qiymat</code></td><td><code>- telefon: String [0..1]</code></td><td>a link to another class is drawn by an association, not an attribute</td></tr>
-    <tr><td>Derived attribute</td><td><code>/nom</code></td><td><code>- /yosh: Integer</code></td><td>other attributes (from date of birth)</td></tr>
-    <tr><td>Operation</td><td><code>ko‘rinish nom(parametr: Tip): QaytuvchiTip</code></td><td><code>+ bahoQoy(talaba: Talaba, ball: Integer): Baho</code></td><td>Do not write getters/setters to the diagram noise</td></tr>
-    <tr><td>Static member</td><td>underlined</td><td><u><code>+ maxBall: Integer = 100</code></u></td><td>belongs to a class, not an object</td></tr>
-    <tr><td>Abstract class</td><td>name in italics or abstract</td><td><i>Name of user</i></td><td>direct object cannot be created</td></tr>
+    <tr><td>Name</td><td>a singular noun, PascalCase</td><td><code>Talaba</code>, <code>BuyurtmaQatori</code></td><td>not “Talabalar” — a class describes one type of object</td></tr>
+    <tr><td>Attribute</td><td><code>ko‘rinish nom: Tip [ko‘plik] = qiymat</code></td><td><code>- telefon: String [0..1]</code></td><td>a reference to another class is drawn as an association, not as an attribute</td></tr>
+    <tr><td>Derived attribute</td><td><code>/nom</code></td><td><code>- /yosh: Integer</code></td><td>computed from other attributes (from the date of birth)</td></tr>
+    <tr><td>Operation</td><td><code>ko‘rinish nom(parametr: Tip): QaytuvchiTip</code></td><td><code>+ bahoQoy(talaba: Talaba, ball: Integer): Baho</code></td><td>do not write getters/setters in the diagram — noise</td></tr>
+    <tr><td>Static member</td><td>underlined</td><td><u><code>+ maxBall: Integer = 100</code></u></td><td>belongs to the class, not to an object</td></tr>
+    <tr><td>Abstract class</td><td>the name is in italics or marked “abstract”</td><td><i>Foydalanuvchi</i></td><td>no object is created from it directly</td></tr>
   </tbody></table></div>
 
-  <h3>Model assignment 1 HEMIS: from text to conceptual model</h3>
-  <p><b>Condition (description of the subject field):</b> At the University <u>and students</u> <u>groups</u> Each group has several students, and each student is in one group at a time. <u>Teachers</u> <u>from the disciplines</u> Teaching: A subject can be taught by more than one teacher. <u>value of</u> The student and the teacher enter their score and date into the system. <u>logged in</u> and <u>the password</u> Deanship at the end of semester <u>reporting</u> Create a classroom diagram.</p>
+  <h3>Worked example 1. HEMIS: from text to a conceptual model</h3>
+  <p><b>Task (problem domain description):</b> “At a university <u>students</u> are assigned to <u>groups</u>; each group has several students, and a student studies in one group at a time. <u>Teachers</u> teach <u>subjects</u>: one subject may be taught by several teachers. A teacher gives a student a <u>grade</u> in a subject; the score and date of the grade are stored. Students and teachers log in to the system with a <u>login</u> and <u>password</u>. At the end of the semester the dean's office produces a <u>report</u>.” Draw the class diagram.</p>
   <ol class="steps">
-    <li><div class="st-title">Separate the Horses</div><p>Student, group, teacher, subject, grade, score, date, login, password, dean, report -- this is <b>list of candidates</b>It's not class yet.</p></li>
-    <li><div class="st-title">Class or attribute?</div><p>Ball and Sana do not have their own IDs, they are <code>Baho</code>Login, password user attributes. Dean actor outside the system (he was an actor in a09's Use Case), not class. Account non-stored temporary output: created by <code>HisobotGenerator</code> It's going to be a service class.</p></li>
-    <li><div class="st-title">Separate the overall part</div><p>Both student and teacher log in common parent class <i>Name of user</i> Check: Student this is User right?</p></li>
-    <li><div class="st-title">Draw relationships</div><p>Group ◇ Student (aggregation: the student will survive even if he leaves the group). Student Bach, Bach Science (associations). Teacher Science. Who rated? You can also add Bach Teacher's association to the question.</p></li>
-    <li><div class="st-title">Read the plural from a sentence</div><p>Student in one group at a time → End of the group as viewed by student <code>1</code>. Several students in a group → Student at the end <code>1..*</code>. Multiple teachers for the same subject → Teacher at the end <code>1..*</code>. Justify each multiple with a business rule which then gives the base <code>NOT NULL</code> And they become external keys.</p></li>
+    <li><div class="st-title">Pick out the nouns</div><p>Student, group, teacher, subject, grade, score, date, login, password, dean's office, report. This is a <b>list of candidates</b>, not classes yet.</p></li>
+    <li><div class="st-title">Class or attribute?</div><p>“Score” and “date” have no identifier of their own; they are attributes of <code>Baho</code>. “Login” and “password” are attributes of a user. The “dean's office” is an actor outside the system (it was an actor in the Use Case of practical class a09), not a class. A “report” is a result produced temporarily and not stored: there will be a <code>HisobotGenerator</code> service class that creates it.</p></li>
+    <li><div class="st-title">Separate out the common part</div><p>Both a student and a teacher log in with a login, so a common parent class <i>Foydalanuvchi</i> (abstract) appears. A check: is the statement “A student is a User” true? Yes → generalization.</p></li>
+    <li><div class="st-title">Draw the relationships</div><p>Guruh ◇— Talaba (aggregation: a student survives even after leaving the group). Talaba — Baho, Baho — Fan (associations). Oqituvchi — Fan. To answer “who gave the grade?” you can also add the association Baho — Oqituvchi.</p></li>
+    <li><div class="st-title">Read the multiplicity from the sentence</div><p>“A student is in one group at a time” → seen from Talaba, the Guruh end has <code>1</code>. “A group has several students” → the Talaba end has <code>1..*</code>. “One subject, several teachers” → the Oqituvchi end has <code>1..*</code>. Justify every multiplicity with a business rule — later it turns into <code>NOT NULL</code> and foreign keys in the database.</p></li>
   </ol>
-  <div class="callout tip"><span class="ct">Advice of the designer</span><p>Multiplicity reading rule: line <b>B and C</b> The answer to the question "How many B's are there in a number A?" is shown in Figure 12.1. <code>*</code>: Each student has zero or multiple values. <code>1</code>Every grade belongs to one student.</p></div>
+  <div class="callout tip"><span class="ct">Designer's tip</span><p>The rule for reading multiplicity: the number at the <b>B end</b> of a line answers “how many Bs correspond to one A object”. In Figure 12.1 the Baho end of the Talaba—Baho line has <code>*</code>: “one student has zero or many grades”. The Talaba end has <code>1</code>: “every grade belongs to exactly one student”.</p></div>
 
-  <h3>Sample assignment 2: Grape: From Sequence to Classes</h3>
-  <p><b>Condition:</b> In Exercise a11 , you drew the sequence diagram Formation of the building: <code>Xaridor → Savatcha: rasmiylashtir()</code>, <code>Savatcha → BuyurtmaServis: yarat(qatorlar)</code>, <code>OrderService → Warehouse: occupied (number of products)</code>, <code>OrderService → Full Schedule: unknown (sum)</code>. With this diagram <b>continuous</b> Draw a classroom diagram.</p>
+  <h3>Worked example 2. Uzum: from Sequence to classes</h3>
+  <p><b>Task:</b> in practical class a11 you drew the “Check out an order” Sequence diagram: <code>Xaridor → Savatcha: rasmiylashtir()</code>, <code>Savatcha → BuyurtmaServis: yarat(qatorlar)</code>, <code>BuyurtmaServis → Ombor: bandQil(mahsulot, soni)</code>, <code>BuyurtmaServis → TolovShlyuz: tolov(summa)</code>. Draw a class diagram <b>consistent</b> with this diagram.</p>
   <ol class="steps">
-    <li><div class="st-title">Classes from Life Lines</div><p>Each lifeline class or interface: <code>Savatcha</code>, <code>BuyurtmaServis</code>, <code>Ombor</code>, <code>TolovShlyuz</code>. The data objects mentioned in the messages are also class: <code>Buyurtma</code>, <code>BuyurtmaQatori</code>, <code>Mahsulot</code>.</p></li>
-    <li><div class="st-title">Operations from messages</div><p>The rule: <code>A → B: amal()</code> if he knows, <b>B</b> in class <code>+ amal()</code> So we have to assume that there's an infinite number of operations. <code>Ombor</code>in the <code>+ bandQil(m: Mahsulot, soni: Integer): Boolean</code>, <code>TolovShlyuz</code>in the <code>+ tolov(summa: Integer): TolovNatija</code>.</p></li>
-    <li><div class="st-title">Determine the composition</div><p>Order queue will not move to another order , and the order is meaningless → <code>Buyurtma ◆—1..* BuyurtmaQatori</code>. The row is associated with a simple association to the product: the product lives independently of the rows in the catalog (<code>BuyurtmaQatori * — 1 Mahsulot</code>).</p></li>
-    <li><div class="st-title">External system interface</div><p>The payment gateway is an external system. <code>«interface» TolovShlyuz</code> He wrote, <code>PaymeAdapter</code> and <code>ClickAdapter</code> and <b>the implementation of</b> Adding a new payment system does not change the OrderService code The dependency inversion principle in Article 11.</p></li>
-    <li><div class="st-title">Check for consistency</div><p>Each message in the sequence is an operation on a class; each path from sender to receiver is an association or dependence on a class diagram. <code>Savatcha</code> <code>Ombor</code>If there is no line between them in the diagram, then models are inconsistent.</p></li>
+    <li><div class="st-title">Classes from lifelines</div><p>Every lifeline is a class or an interface: <code>Savatcha</code>, <code>BuyurtmaServis</code>, <code>Ombor</code>, <code>TolovShlyuz</code>. The data objects mentioned in messages are classes too: <code>Buyurtma</code>, <code>BuyurtmaQatori</code>, <code>Mahsulot</code>.</p></li>
+    <li><div class="st-title">Operations from messages</div><p>The rule: if there is a message <code>A → B: amal()</code>, class <b>B</b> must have the operation <code>+ amal()</code>. So <code>Ombor</code> has <code>+ bandQil(m: Mahsulot, soni: Integer): Boolean</code> and <code>TolovShlyuz</code> has <code>+ tolov(summa: Integer): TolovNatija</code>.</p></li>
+    <li><div class="st-title">Identify the composition</div><p>An order line does not move to another order and is meaningless without its order → <code>Buyurtma ◆—1..* BuyurtmaQatori</code>. The line, in turn, is linked to the product by a simple association: a product lives in the catalogue independently of the lines (<code>BuyurtmaQatori * — 1 Mahsulot</code>).</p></li>
+    <li><div class="st-title">An external system is an interface</div><p>The payment gateway (Payme, Click) is an external system. Write it as <code>«interface» TolovShlyuz</code>, and <code>PaymeAdapter</code> and <code>ClickAdapter</code> <b>realize</b> it (dashed line + hollow triangle). Then adding a new payment system does not change the BuyurtmaServis code — the dependency inversion principle from Lecture 11.</p></li>
+    <li><div class="st-title">Check consistency</div><p>Every message in the Sequence → an operation in a class; every path of a message from sender to receiver → an association or dependency in the class diagram. If <code>Savatcha</code> calls <code>Ombor</code> directly but there is no line between them in the diagram, the models contradict each other.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">Buyurtma ◆— BuyurtmaQatori: this is how composition looks in code</span><span class="tk">class</span> <span class="tb">Buyurtma</span>:
     <span class="tk">def</span> <span class="tb">__init__</span>(self, raqam):
@@ -806,8 +806,8 @@ code{color:var(--accent)}
     <span class="tk">def</span> <span class="tb">qosh</span>(self, talaba):                 <span class="tc"># agregatsiya: talaba TASHQARIDA yaratilgan</span>
         self.talabalar.append(talaba)</pre>
 
-  <h3>Constructor: configure the relation and multiple</h3>
-  <p>For each pair of classes, select the type of relationship and a multiple of two thirds. The graph is immediately redrawn with a UML symbol depending on your choice: rhombus, triangle or elongated arrow <b>left class</b> In generalizations and dependencies, the plural is omitted. Select . Check provides an explanation for each row.</p>
+  <h3>Builder: set the relationship and multiplicity</h3>
+  <p>For each pair of classes choose the type of relationship and the multiplicity at both ends. The drawing is immediately redrawn with the UML symbol you chose: the diamond, triangle or dashed arrow stands on the side of the <b>left class</b>. Multiplicity is not written for generalization and dependency — choose “—”. “Check” comments on every row.</p>
   <div class="card" id="a12-rel">
     <style>
       #a12-rel .a12-row{padding:10px 12px;margin:0 0 10px;border:1.5px solid rgba(125,211,252,.35);border-radius:12px;background:rgba(125,211,252,.03)}
@@ -887,20 +887,20 @@ code{color:var(--accent)}
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Are you reading the diagram correctly?"><script type="application/json">
+  <div class="w-trials" data-title="Do you read the diagram correctly?"><script type="application/json">
   [{"t":"A class or an attribute?","task":"<p>The clinic system is described as follows: Patient <b>Address</b> (province, district, street, house) will be saved.</p>","predict":{"q":"What is the best way to model location?","o":["Only one row attribute or a separate value-class depending on how the address is used","Always separate class, composition with patient","Address Parent class of patient","Manzil — aktyor"],"a":0},"result":"Both approaches are possible <b>use of</b> And that's what it does.","why":"If the system produces reporting by districts, or if it uses address delivery, <code>Manzil</code> becomes a value object. <code>- manzil: String</code> That's enough.","more":"The question at the master's level is, \"Does this concept have a behavior or rule?\""},
    {"t":"Romb qayerda?","task":"<p>Student in the diagram <code>Talaba ◆—— Guruh</code> filled rhombus <b>The student</b> It's on my side.</p>","predict":{"q":"What does this picture mean?","o":["Group Part of a student and if the student exits, so does the group","Part of the Student Group","Student inherits from Group","Nothing The rhombus side is not important"],"a":0},"result":"The Romb <b>the whole</b> So, the diagram says that this student is the owner of the group.","why":"This is logically incorrect: true <code>Guruh ◇—— Talaba</code> (Empty rhombus, on the group side) because it exists without a student group.","more":"Confusing the rhombus side with is the most common error."},
-   {"t":"Conflicts with Sequence","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"What should be done?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Add a class to the OrderService","None independent of diagrams","Delete the sequence diagram"],"a":0},"result":"The class that receives the message must have an operation.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"CASE tools (Visual Paradigm, Enterprise Architect) suggest automatically selecting the class operation when writing a message in Sequence so that consistency is maintained."},
+   {"t":"Conflict with the Sequence diagram","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"What should be done?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Add a class to the OrderService","None independent of diagrams","Delete the sequence diagram"],"a":0},"result":"The class that receives the message must have an operation.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"CASE tools (Visual Paradigm, Enterprise Architect) suggest automatically selecting the class operation when writing a message in Sequence so that consistency is maintained."},
    {"t":"Ko‘plikning oqibati","task":"<p>In the clinic diagram <code>Qabul * —— 1 Shifokor</code> instead of <code>Qabul * —— 0..1 Shifokor</code> It's written.</p>","predict":{"q":"What does this system allow?","o":["To an appointment without a doctor","Two doctors for one appointment","Shifokorsiz klinikaga","Nothing changes"],"a":0},"result":"<code>0..1</code> Admission can be without a doctor.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"Each polynomial is the answer to a single question: Is it possible that there are no objects here? The answer comes from the client, not the programmer."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Horses are → class/attribute candidates; verbs are → operation/association candidates.</li>
-    <li>Class is the unit horse; a reference to another class is drawn by a line, not an attribute.</li>
-    <li>Romb and triangle always <b>whole / parent class</b> It's on my side.</li>
-    <li>The empty rhombus part is independent; the full rhombus portion disappears with the whole.</li>
-    <li>Multiple = business rule; it becomes NOT NULL and a foreign key in the database.</li>
-    <li>Each message in the sequence → operation in the receiving class.</li>
+    <li>Nouns → class/attribute candidates; verbs → operation/association candidates.</li>
+    <li>A class is a singular noun; a reference to another class is drawn as a line, not as an attribute.</li>
+    <li>The diamond and the triangle are always on the side of the <b>whole / parent class</b>.</li>
+    <li>Hollow diamond — the part is independent; filled diamond — the part disappears together with the whole.</li>
+    <li>Multiplicity = a business rule; in the database it becomes NOT NULL and a foreign key.</li>
+    <li>Every message in the Sequence → an operation in the receiving class.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>University</b>Thanks to Student—Group aggregation, moving a student to another group does not lose their grades.</div>
@@ -910,9 +910,9 @@ code{color:var(--accent)}
 </section>
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">10 tasks in easy → difficult order: 14 reading a diagram, 59 converting a class diagram to Python code (with automated tests, <code>input()</code> 10 the project artifact.</p>
+  <p class="lead-p">10 tasks ordered from easy to hard. 1–4 are reading a diagram, 5–9 turn a class diagram into Python code (with automatic tests; write <code>input()</code> without a prompt text), 10 is the project artifact.</p>
 
-  <div class="w-match" data-title="1.Relationships and their examples"><script type="application/json">
+  <div class="w-match" data-title="1. A relationship and its example"><script type="application/json">
   [["Kompozitsiya","Order and OrderRow"],
    ["Agregatsiya","Group and Student"],
    ["Umumlashtirish","User and Teacher"],
@@ -921,7 +921,7 @@ code{color:var(--accent)}
    ["Realizatsiya","interface TolovShlyuz and PaymeAdapter"]]
   </script></div>
 
-  <div class="w-tf" data-title="2.Is the class sign spelled correctly?"><script type="application/json">
+  <div class="w-tf" data-title="2. Is the class notation written correctly?"><script type="application/json">
   [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> The public sign means private <code>+</code>."},
    {"s":"<code>Talabalar</code> is a good choice for the class name.","a":false,"e":"Class name in units: <code>Talaba</code>. The set is a multiple (<code>*</code>) is expressed as:"},
    {"s":"<code>- guruh: Guruh</code> Write the attribute Student and draw a group line repeat.","a":true,"e":"Indicate the link to another class once usually with an association line."},
@@ -930,7 +930,7 @@ code{color:var(--accent)}
    {"s":"It's also important to write getters and setters in the class diagram.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Read the plural"><script type="application/json">
+  <div class="w-quiz" data-title="3. Read the multiplicity"><script type="application/json">
   [{"q":"<code>Reys 1 —— * Chipta</code>Which is true?","o":["A single flight may have zero or multiple tickets sold, each ticket corresponding to a single flight","There is at least one ticket on each flight","One ticket for several flights","Same number of flights and tickets"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
    {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> What does it mean?","o":["The student may not have a payment-contract agreement (grant) or there is one","The student has at least one contract","The contract may be unclaimed","The student has any number of contracts"],"a":0,"e":"0..1 is optional, at most one."},
    {"q":"How do you write the rule that there are 20 to 50 seats on a bus?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Number Stands at the end of a seat: How many seats per bus?"},
@@ -938,7 +938,7 @@ code{color:var(--accent)}
    {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> What would be the product of a comma and an integer in composition?","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"In a composition, the part only belongs to one whole at a time."}]
   </script></div>
 
-  <div class="w-order" data-title="4 . Procedure for drawing up the class diagram"><script type="application/json">
+  <div class="w-order" data-title="4. The order of building a class diagram"><script type="application/json">
   ["Gather object field text and Use Case descriptions",
    "Separate the horses and make a list of class candidates",
    "Sorting of candidates: class, attribute, actor or unwanted",
@@ -948,7 +948,7 @@ code{color:var(--accent)}
    "Add operations from sequence diagrams and check consistency"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . From class to code: Student" data-desc="Diagram: Student { - fio: String; - group: String; + info(): String }. Type the class: info() to return a row fio (group) . Two rows are entered: fio and group." data-stdin="Karimova Madina\nAT-21">
+  <div class="w-py" id="py-1" data-title="5. From class to code: Talaba" data-desc="Diagram: Talaba { - fio: String; - guruh: String; + info(): String }. Write the class: info() must return the string “fio (guruh)”. Two lines are entered: fio and guruh." data-stdin="Karimova Madina\nAT-21">
   <script type="text/plain" class="kod">
 class Talaba:
     def __init__(self, fio, guruh):
@@ -978,7 +978,7 @@ t = Talaba(fio, guruh)
 print(t.info())
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6.Summarize: User, Student and Teacher" data-desc="Abstract User ((login)) returns role (r) user, while hello () returns login: role. Student (r) redefines the role to student, Teacher (r) teacher. Login and type (student/learner/other) are entered. Create a matching object, and extract the result of hello () and isinstance (object, User)." data-stdin="sardor\ntalaba">
+  <div class="w-py" id="py-2" data-title="6. Generalization: Foydalanuvchi, Talaba, Oqituvchi" data-desc="In the abstract class Foydalanuvchi(login), rol() returns “foydalanuvchi” and salom() returns “login: rol”. Talaba(Foydalanuvchi) overrides rol() to return “talaba” and Oqituvchi(Foydalanuvchi) to return “o‘qituvchi”. A login and a type (talaba / oqituvchi / boshqa) are entered. Create the matching object and print the result of salom() and the value of isinstance(obj, Foydalanuvchi)." data-stdin="sardor\ntalaba">
   <script type="text/plain" class="kod">
 class Foydalanuvchi:
     def __init__(self, login):
@@ -1027,7 +1027,7 @@ print(obj.salom())
 print(isinstance(obj, Foydalanuvchi))
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="7 . Composition: Order and Order Row" data-desc="Buyurtma ◆—1..* BuyurtmaQatori. In BuyurtmaQatori(nom, narx, soni), summa() = narx*soni. Buyurtma creates the lines ITSELF: qator_qosh(nom, narx, soni); jami() is the sum of all lines. First the number of lines n is entered, then n lines «nom narx soni». Print «Qatorlar: N» and «Jami: X»." data-stdin="2\nNon 4000 3\nSut 12000 2">
+  <div class="w-py" id="py-3" data-title="7. Composition: Buyurtma and BuyurtmaQatori" data-desc="Buyurtma ◆—1..* BuyurtmaQatori. In BuyurtmaQatori(nom, narx, soni), summa() = narx*soni. Buyurtma creates the lines ITSELF: qator_qosh(nom, narx, soni); jami() is the sum of all lines. First the number of lines n is entered, then n lines «nom narx soni». Print «Qatorlar: N» and «Jami: X»." data-stdin="2\nNon 4000 3\nSut 12000 2">
   <script type="text/plain" class="kod">
 class BuyurtmaQatori:
     def __init__(self, nom, narx, soni):
@@ -1069,7 +1069,7 @@ print(f"Qatorlar: {len(b.qatorlar)}")
 print(f"Jami: {b.jami()}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="8 . Multiplicity limit: group capacity" data-desc="Group 0..1 ◇ 0..sample Student. In the class group{subject}, combine {name} method: if name already exists already exists, if space is not available no space, otherwise add and return added. Input: subset, number of students n, then n names. For each one ism: result, at the end In the group: K." data-stdin="2\n3\nAli\nVali\nSoli">
+  <div class="w-py" id="py-4" data-title="8. Multiplicity constraint: the capacity of Guruh" data-desc="Guruh 0..1 ◇— 0..sig‘im Talaba. The qosh(ism) method of class Guruh(sigim) must return “allaqachon bor” if the name is already there, “joy yo‘q” if no place is left, and otherwise add it and return “qo‘shildi”. Input: the capacity, the number of students n, then n names. For each print “ism: natija”, and at the end “Guruhda: K”." data-stdin="2\n3\nAli\nVali\nSoli">
   <script type="text/plain" class="kod">
 class Guruh:
     def __init__(self, sigim):
@@ -1106,7 +1106,7 @@ for _ in range(n):
 print(f"Guruhda: {len(g.talabalar)}")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="9 . Association: Student 1 * Cost is" data-desc="List of grades in a student's class; grade_average (subject, score), average (subject) and deficits (subject, score below 55, in order of inclusion). Enter: n, then n lines subject scores (there may be an empty space in the subject name last word score). Average: X.X and Defenses: A, B or Defensive: no Subtract" data-stdin="3\nMatematika 87\nFizika 48\nTarix 61">
+  <div class="w-py" id="py-5" data-title="9. Association: Talaba 1 — * Baho" data-desc="The Talaba class holds a list of grades; it has baho_qosh(fan, ball), ortacha() and qarzlar() (subjects with a score below 55, in order of entry). Input: n, then n lines “fan ball” (the subject name may contain spaces — the last word is the score). Print “O‘rtacha: X.X” and “Qarzlar: A, B” or “Qarzlar: yo‘q”." data-stdin="3\nMatematika 87\nFizika 48\nTarix 61">
   <script type="text/plain" class="kod">
 class Baho:
     def __init__(self, fan, ball):
@@ -1150,40 +1150,40 @@ q = t.qarzlar()
 print("Qarzlar: " + (", ".join(q) if q else "yo‘q"))
   </script></div>
 
-  <h3>10 . Project artifact: a class diagram of your system</h3>
-  <p>Draw a class diagram for your version of the system (see Independent work section below) in draw.io, Visual Paradigm or PlantUML. Make it consistent with your Use Case, Activity and Sequence diagrams from a09a11 applications. Mark what you've accomplished:</p>
+  <h3>10. Project artifact: the class diagram of your own system</h3>
+  <p>Draw a class diagram for the system in your variant (the “Independent work” section below) in draw.io, Visual Paradigm or PlantUML. It must be consistent with your Use Case, Activity and Sequence diagrams from practical classes a09–a11. Tick what you have done:</p>
   <ul class="checklist">
-    <li data-pts="1">Description of the subject area (paragraph 58) and list of candidates selected from it</li>
-    <li data-pts="2">710 classes: names in units, attributes with type and appearance</li>
+    <li data-pts="1">A description of the problem domain (5–8 sentences) and the list of candidates extracted from it</li>
+    <li data-pts="2">7–10 classes: singular names, attributes with types and visibility markers</li>
     <li data-pts="2">At least one generalization, one composition or aggregation and several associations</li>
-    <li data-pts="2">Multiple at all association ends; each interpreted by a business rule</li>
-    <li data-pts="1">Each message in a sequence diagram exists as an operation in the corresponding class</li>
-    <li data-pts="1">External system (payment, SMS) is allocated as an interface</li>
-    <li data-pts="1">A couple of core classes written in Python as skeletal code</li>
+    <li data-pts="2">Multiplicity at all association ends; each one explained by a business rule</li>
+    <li data-pts="1">Every message of the Sequence diagram is present as an operation in the corresponding class</li>
+    <li data-pts="1">The external system (payment, SMS) is separated out as an interface</li>
+    <li data-pts="1">One or two main classes are written in Python as skeleton code</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Why error</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>A rhombus or triangle on the wrong side</td><td>the meaning is reversed: student group owner</td><td>check with the character whole / parent-class; ... of</td></tr>
-    <tr><td>Composition everywhere</td><td>If you delete a student, they lose their grades; if you delete a group, they lose their students.</td><td>if the composition is only partially meaningless</td></tr>
-    <tr><td>Classifying the actor (Dean, Admin)</td><td>actor is out of the system; only needs a class if its data are stored</td><td>model what the system stores (for example, <code>Xodim</code> with the <code>rol</code> attribute)</td></tr>
-    <tr><td>No polynomials entered</td><td>NULL/NOT database is undefined with respect to NULL and intermediate tables</td><td>multiple of both ends of each association</td></tr>
-    <tr><td>Link attribute and line together</td><td>the same link is listed twice, changes conflict</td><td>either attribute, or line usually line</td></tr>
-    <tr><td>For the inheritance has-a</td><td><code>Talaba(Guruh)</code> not a student group</td><td>Inheritance only if is-a is true; otherwise , association</td></tr>
-    <tr><td>Conflicts with Sequence</td><td>The operation that matches the message is missing or in an incorrect class</td><td>sequence table: message → receiving class → operation</td></tr>
+    <tr><td>A diamond or triangle on the wrong side</td><td>the meaning is reversed: “a student owns the group”</td><td>the symbol goes at the whole / parent class end; check with the sentence “… consists of”</td></tr>
+    <tr><td>Composition everywhere</td><td>delete a student and their grades disappear; delete a group and its students disappear</td><td>use composition only if the part is meaningless without the whole</td></tr>
+    <tr><td>Making an actor a class (“Dean's office”, “Admin”)</td><td>an actor is outside the system; a class is needed only if its data is stored</td><td>model what the system stores (for example, <code>Xodim</code> with a <code>rol</code> attribute)</td></tr>
+    <tr><td>No multiplicities given</td><td>there is no decision about NULL/NOT NULL and junction tables in the database</td><td>multiplicity at both ends of every association</td></tr>
+    <tr><td>A reference attribute and a line at the same time</td><td>one link is shown twice, and changes will lead to contradictions</td><td>either an attribute or a line — usually a line</td></tr>
+    <tr><td>Inheritance used for “has-a”</td><td><code>Talaba(Guruh)</code> — a student is not a group</td><td>use inheritance only if the “is-a” sentence is true; otherwise use an association</td></tr>
+    <tr><td>Conflict with the Sequence diagram</td><td>there is no operation matching the message, or it is in the wrong class</td><td>traceability table: message → receiving class → operation</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>A class diagram is not a database schema. <code>id</code>, <code>talaba_id</code> Don't write technical columns like: objects know each other by reference. keys and external keys from the class diagram in operations 1314 <b>mapping</b> And then we're going to map it.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>A class diagram is not a database schema. Do not write technical columns such as <code>id</code> or <code>talaba_id</code> in it: objects know each other through references. Keys and foreign keys appear in practical classes 13–14 through <b>mapping</b> from the class diagram.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: classes of the train station</h3>
-    <p>Class diagram for an automated system in operation a09: <code>Reys 1 ◆—— 0..sig‘im Chipta</code>, <code>Chipta</code>in the <code>joy: Integer</code>. <code>Reys(sigim)</code> in class <code>sot(joy)</code> and <code>qaytar(joy)</code> write operations; save tickets in the dictionary (place → Ticket). Entry: first line capacity, then <code>tamom</code> commands up to the word: <code>sot N</code> or <code>qayt N</code>. Answers: <code>N-joy sotildi</code>, <code>N-point location</code>, <code>N-place does not exist</code> (if not in the range of 1st degree), <code>N-joy qaytarildi</code>, <code>N-joy sotilmagan</code>. Finally <code>Band: K/sig‘im</code>. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Suggestion:</b> validate the seat spacing first, then check the occupancy. composition means: a ticket is created only by the flight itself and deleted from the dictionary upon return there will be no tickets that have been missed outside of the flight</p>
-    <div class="w-py" id="py-6" data-title="Flights and Tickets" data-stdin="4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom" data-rows="16">
+    <h3>Boss level: the classes of a bus station trip</h3>
+    <p>A class diagram for the bus station system from practical class a09: <code>Reys 1 ◆—— 0..sig‘im Chipta</code>, with <code>joy: Integer</code> in <code>Chipta</code>. In class <code>Reys(sigim)</code> write the operations <code>sot(joy)</code> and <code>qaytar(joy)</code>; tickets must be stored in a dictionary (joy → Chipta). Input: the first line is the capacity, then commands until the word <code>tamom</code>: <code>sot N</code> or <code>qayt N</code>. Answers: <code>N-joy sotildi</code>, <code>N-joy band</code>, <code>N-joy mavjud emas</code> (if outside 1..sig‘im), <code>N-joy qaytarildi</code>, <code>N-joy sotilmagan</code>. At the end <code>Band: K/sig‘im</code>. <span class="xp">+50 XP</span></p>
+    <p><b>Tip:</b> check the seat range first (validation), then whether the seat is taken. The meaning of composition: a ticket is created only by the trip itself and is removed from the dictionary when returned — there can be no “dangling” ticket outside a trip.</p>
+    <div class="w-py" id="py-6" data-title="Trip and Ticket" data-stdin="4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom" data-rows="16">
     <script type="text/plain" class="kod">
 class Chipta:
     def __init__(self, joy):
@@ -1252,20 +1252,20 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>A class diagram is a type of UML diagram, and what does it show?</summary><p>A structural (static) diagram: classes, their attributes, operations and relationships between the classes.</p></details>
-    <details class="qa"><summary>How do you distinguish classes from subject area text?</summary><p>Horses are class or attribute candidates, verbs are operation or association candidates. Then concepts with their own identifier and life cycle are classified as a class, simple values as an attribute, external actors as the actor.</p></details>
-    <details class="qa"><summary>What's the difference between aggregation and composition?</summary><p>Both are whole part. In aggregation, the part exists independently and can belong to several whole (empty rhombus); in composition, the part only belongs to one whole and disappears with it (filled rhombus).</p></details>
-    <details class="qa"><summary>How do you read the plural? <code>Talaba 1 —— * Baho</code> How can you do that?</summary><p>The number at the end of B is bitta to A. How many B are there? One student has zero or multiple values; each value corresponds to exactly one student.</p></details>
-    <details class="qa"><summary>What do the signs (+, -, #, ~) mean?</summary><p>public, private, protected and package. The attributes for encapsulation are typically private, while service operations are typically public.</p></details>
-    <details class="qa"><summary>How does a relationship differ from an association?</summary><p>The relationship is a temporary use (method parameter, local variable), drawn with a dash; the association recognizes another object as an attribute constant.</p></details>
-    <details class="qa"><summary>How do you check the consistency of class and sequence diagrams?</summary><p>Each lifeline corresponds to a class; each message is an operation in the receiving class; every pair of messages has an association or relationship between them.</p></details>
-    <details class="qa"><summary>Why is it useful to model the payment gateway as an interface?</summary><p>The service is tied to the interface, not the actual payment system; Payme or Click adapters implement it. Adding a new payment system does not change the underlying code (the inversion of dependence).</p></details>
+    <details class="qa"><summary>What type of UML diagram is a class diagram and what does it show?</summary><p>A structural (static) diagram: classes, their attributes, operations and the relationships between classes.</p></details>
+    <details class="qa"><summary>How do you extract classes from a description of the problem domain?</summary><p>Nouns are candidates for classes or attributes, verbs for operations or associations. Then concepts with their own identifier and life cycle become classes, simple values become attributes, and external participants are marked as actors.</p></details>
+    <details class="qa"><summary>What is the difference between aggregation and composition?</summary><p>Both are “whole — part”. In aggregation the part lives independently and may belong to several wholes (hollow diamond); in composition the part belongs to only one whole and disappears with it (filled diamond).</p></details>
+    <details class="qa"><summary>How do you read multiplicity? Explain using <code>Talaba 1 —— * Baho</code>.</summary><p>The number at the B end means “how many Bs per one A”. One student has zero or many grades; every grade belongs to exactly one student.</p></details>
+    <details class="qa"><summary>What do the visibility markers (+, -, #, ~) mean?</summary><p>public, private, protected and package. For encapsulation attributes are usually private and service operations public.</p></details>
+    <details class="qa"><summary>How does a dependency differ from an association?</summary><p>A dependency is temporary use (a method parameter, a local variable) and is drawn as a dashed line; in an association an object permanently knows another through an attribute.</p></details>
+    <details class="qa"><summary>How is the consistency of class and Sequence diagrams checked?</summary><p>Every lifeline corresponds to a class; every message is an operation in the receiving class; there is an association or dependency between every pair that exchanges a message.</p></details>
+    <details class="qa"><summary>Why is it useful to model a payment gateway as an interface?</summary><p>The service depends on the interface, not on a specific payment system; the Payme or Click adapters realize it. Adding a new payment system does not change the main code (dependency inversion).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Studying the main types of UML diagrams and preparing practical examples</b> In this exercise, you'll do the class diagram part of it: a subject area description for your chosen system, a candidate table, <b>Class diagram with class 710</b> (with explanations of multiples and relationship types), a sequence table with the Sequence diagram in Operation A11, and Python skeleton code for two major classes.</p>
+  <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete the class diagram part: for the system in your variant, a description of the problem domain, a table of candidates, a <b>class diagram with 7–10 classes</b> (with multiplicities and notes on relationship types), a consistency table with the Sequence diagram from practical class a11 and Python skeleton code for two main classes.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The ticketing system of the bus station: Rys, Yonalish, Bus, Seat, Ticket, Yolovchi, Kassir, Tolov.",
    "The queue system of the polyclinic is as follows: Patient, Doctor, Specialty, Schedule, Reception, Diagnosis, Prescription.",
@@ -1282,24 +1282,24 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Description of the subject area and candidate table (class / attribute / actor / excluded for reason)</td><td>1</td></tr>
-    <tr><td>Class symbols are correct: names, attributes with type and appearance, business-oriented operations</td><td>1</td></tr>
-    <tr><td>The types of relationships and all the multiples are correct, each based on a business rule.</td><td>1</td></tr>
-    <tr><td>Sequence table with sequence diagram (message → class → operation)</td><td>1</td></tr>
-    <tr><td>Python skeletal code matches the diagram (heredity, composition, association are shown)</td><td>1</td></tr>
+    <tr><td>Problem domain description and table of candidates (class / attribute / actor / removed — with the reason)</td><td>1</td></tr>
+    <tr><td>Class notation is correct: names, attributes with type and visibility, operations with business meaning</td><td>1</td></tr>
+    <tr><td>Relationship types and all multiplicities are correct, each justified by a business rule</td><td>1</td></tr>
+    <tr><td>Consistency table with the Sequence diagram (message → class → operation)</td><td>1</td></tr>
+    <tr><td>The Python skeleton code matches the diagram (inheritance, composition and association are visible)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Static skeleton</b>A class diagram shows the concepts in a system and the continuous connections between them.</div>
-    <div><b>From Text to Template</b>Horses → class/attribute, verbs → operation/association; the candidates are sorted.</div>
-    <div><b>The five relationships</b>Association, aggregation, composition, generalization, dependency each has its own sign.</div>
-    <div><b>The side of the sign</b>The rhombus is on all sides, the triangle is on the parent-class side, and the dependency arrow points to the supplier.</div>
-    <div><b>Plural = rule</b>1, 0..1, *, 1..* are client rules; NOT is NULL in the database, becomes a foreign key and an intermediate table.</div>
-    <div><b>Consistency</b>Each message in the sequence must be an operation in the receiving class.</div>
-    <div><b>The next step</b>In Exercise 13, we're going to use this class diagram to design a database structure.</div>
+    <div><b>Static skeleton</b>A class diagram shows the concepts in a system and the lasting links between them.</div>
+    <div><b>From text to model</b>Nouns → classes/attributes, verbs → operations/associations; the candidates are sorted.</div>
+    <div><b>Five relationships</b>Association, aggregation, composition, generalization, dependency — each has its own symbol.</div>
+    <div><b>Which end the symbol goes on</b>The diamond goes at the whole, the triangle at the parent class, the dependency arrow points to the supplier.</div>
+    <div><b>Multiplicity = a rule</b>1, 0..1, *, 1..* are the customer's rules; in the database they become NOT NULL, a foreign key and a junction table.</div>
+    <div><b>Consistency</b>Every message in the Sequence must be an operation in the receiving class.</div>
+    <div><b>Next step</b>In practical class 13 we will design the database structure from this class diagram.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "atl", "title": "Создание таблиц и связей в базе данных", "lead": "В лекции 8 мы начертили «чертёж» базы: сущности, связи, нормальные формы. Теперь по чертежу кладём кирпичи: <b>таблицы</b>, их <b>поля</b>, <b>ключи</b> и <b>внешние ключи</b>, прочно связывающие таблицы друг с другом. На этом занятии вы создадите на SQL таблицы с ограничениями, найдёте кандидаты в ключи в симуляторе поиска ключей и получите ответ на вопрос «что будет, если удалить?» в симуляторе CASCADE.", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете четко использовать понятия таблицы отношений, строки, столбца, домена, уровень и мощность", "Вы можете правильно выбирать свойства таблицы и типы данных полей", "Вы можете различать суперключи, ключевые кандидаты, первичные, альтернативные и внешние ключи и делать обоснованный выбор между естественным и суррогатным ключом.", "Вы можете создавать таблицы с ограничениями NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY и FOREIGN KEY", "вы сможете реализовать связи 1:1, 1:N и M:N на SQL", "Вы можете выбрать действия ON DELETE / ON UPDATE (RESTRICT, CASCADE, SET NULL) в зависимости от ситуации"], "plan": ["Определение таблицы в базе данных", "Поля и ключи таблиц", "Организация ссылок между таблицами"], "file": "09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "atl", "title": "Создание таблиц и связей в базе данных", "lead": "В лекции 8 мы начертили «чертёж» базы: сущности, связи, нормальные формы. Теперь по чертежу кладём кирпичи: <b>таблицы</b>, их <b>поля</b>, <b>ключи</b> и <b>внешние ключи</b>, прочно связывающие таблицы друг с другом. На этом занятии вы создадите на SQL таблицы с ограничениями, найдёте кандидаты в ключи в симуляторе поиска ключей и получите ответ на вопрос «что будет, если удалить?» в симуляторе CASCADE.", "duration": "2 академических часа (80 минут)", "goals": ["точно применять понятия «реляционная таблица (отношение)», «строка», «столбец», «домен», «степень» и «мощность»", "правильно выбирать свойства таблицы и типы данных для полей", "различать суперключ, потенциальный, первичный, альтернативный и внешний ключи и обоснованно выбирать между естественным и суррогатным ключом", "создавать таблицу с ограничениями NOT NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY и FOREIGN KEY", "реализовать связи 1:1, 1:N и M:N на SQL", "выбирать действия ON DELETE / ON UPDATE (RESTRICT, CASCADE, SET NULL) в зависимости от ситуации"], "plan": ["Понятие таблицы в базе данных", "Поля и ключи таблиц", "Организация связей между таблицами"], "file": "09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Проектирование информационных систем</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете четко использовать понятия таблицы отношений, строки, столбца, домена, уровень и мощность</li><li>Вы можете правильно выбирать свойства таблицы и типы данных полей</li><li>Вы можете различать суперключи, ключевые кандидаты, первичные, альтернативные и внешние ключи и делать обоснованный выбор между естественным и суррогатным ключом.</li><li>Вы можете создавать таблицы с ограничениями NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY и FOREIGN KEY</li><li>вы сможете реализовать связи 1:1, 1:N и M:N на SQL</li><li>Вы можете выбрать действия ON DELETE / ON UPDATE (RESTRICT, CASCADE, SET NULL) в зависимости от ситуации</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Определение таблицы в базе данных</li><li>Поля и ключи таблиц</li><li>Организация ссылок между таблицами</li></ol></div></div><div class="pyto"><p>Ограничения это не недоверие к программисту, а <b>иммунная система базы</b>. Даже если приложение проверяется, завтра данные придут из другого приложения, с помощью скрипта импорта или вручную через SQL. Если правило написано в базе данных, его никто не сможет обойти.</p></div></section>
-<div class="hook"><b class="q">Один паспорт два студента, билеты без владельца и арвох заказы.</b><p>В системе университета при импорте один студент был зарегистрирован дважды: один Валиев Азиз, другой Азиз Валиев. Теперь оценки получены пополам, а стипендия рассчитана дважды. На базе автобусной станции отменен рейс, но 40 проданных билетов на него ведут "куда угодно". Заказы, связанные с отмененным продуктом в магазине , похожем на виноград , нарушают отчетность . Решение всех трех проблем одно: выровнять таблицы <b>ключи</b> и <b>ссылки</b> Сегодня мы сделаем это в SQL.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>точно применять понятия «реляционная таблица (отношение)», «строка», «столбец», «домен», «степень» и «мощность»</li><li>правильно выбирать свойства таблицы и типы данных для полей</li><li>различать суперключ, потенциальный, первичный, альтернативный и внешний ключи и обоснованно выбирать между естественным и суррогатным ключом</li><li>создавать таблицу с ограничениями NOT NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY и FOREIGN KEY</li><li>реализовать связи 1:1, 1:N и M:N на SQL</li><li>выбирать действия ON DELETE / ON UPDATE (RESTRICT, CASCADE, SET NULL) в зависимости от ситуации</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие таблицы в базе данных</li><li>Поля и ключи таблиц</li><li>Организация связей между таблицами</li></ol></div></div><div class="pyto"><p>Ограничения — это не недоверие к программисту, а <b>иммунная система базы</b>. Даже если в приложении есть проверка, завтра данные придут из другого приложения, из скрипта импорта или через ручной SQL. Если правило записано в базе, обойти его не сможет никто.</p></div></section>
+<div class="hook"><b class="q">Один паспорт — два студента, билеты без хозяина и заказы-«призраки». Откуда они?</b><p>При импорте в систему университета одного студента ввели дважды: один раз как «Valiyev Aziz», другой — как «Aziz Valiyev». Теперь половина оценок в одной записи, половина в другой, а стипендия начислена дважды. В базе автовокзала отменённый рейс удалён, но 40 проданных на него билетов ведут «в никуда». В магазине вроде Uzum заказы, связанные с удалённым товаром, портят отчёт. У всех трёх проблем одно решение: создавать таблицы с правильными <b>ключами</b> и <b>связями</b>. Сегодня мы выполним именно это на SQL.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
   <h2>Ключевые понятия</h2>
-  <p class="lead-p">Сначала выучите значение термина, а затем нажмите на карту и проверьте.</p>
+  <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Таблица (отношение, relation)","d":"Набор записей с одинаковой структурой: столбцы атрибуты, строки записи (кортежи)."},
@@ -665,43 +665,43 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Понятие таблицы" data-sub="Тема 9.1">
-  <h2>Определение таблицы в базе данных</h2>
-  <p class="lead-p">Таблица выглядит как лист Excel, но имеет одно важное отличие: таблица отношений - это математика <b>отношение</b> Он опирается на понятие отношений и имеет строгие правила, которые делают SQL-запросы предсказуемыми и оптимизируемыми.</p>
+  <h2>Понятие таблицы в базе данных</h2>
+  <p class="lead-p">Таблица похожа на лист Excel, но есть важное отличие: реляционная таблица основана на математическом понятии <b>отношения</b> (relation) и подчиняется строгим правилам. Именно эти правила делают SQL-запросы предсказуемыми и оптимизируемыми.</p>
 
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Таблица (соотношение)</strong> структура , состоящая из заголовка (наименования атрибутов и их домена) и тела (набор кортежей , составленных из значений этих атрибутов). Количество атрибутов определяется <b>уровень</b> (degree), а количество строк <b>мощность</b> Это называется кардинальностью.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Таблица (отношение)</strong> — структура, состоящая из заголовка (имена атрибутов и их домены) и тела (множество кортежей из значений этих атрибутов). Число атрибутов называется <b>степенью</b> таблицы (degree), а число строк — <b>мощностью</b> (cardinality).</p></div>
 
-  <div class="table-wrap"><div class="cap">Таблица 9.1 Три разных названия одного понятия</div>
-  <table><thead><tr><th>Теория относительности</th><th>SQL / MBBT</th><th>Ежедневный язык</th><th>Пример</th></tr></thead><tbody>
+  <div class="table-wrap"><div class="cap">Таблица 9.1. Три разных названия одного понятия</div>
+  <table><thead><tr><th>Реляционная теория</th><th>SQL / СУБД</th><th>Обыденный язык</th><th>Пример</th></tr></thead><tbody>
     <tr><td>Отношение (relation)</td><td>Таблица (table)</td><td>Файл, лист</td><td><code>talabalar</code></td></tr>
-    <tr><td>Кортеж (tuple)</td><td>Строка (row)</td><td>Запись</td><td>(17, Азиз Валиев, КТ-21)</td></tr>
+    <tr><td>Кортеж (tuple)</td><td>Строка (row)</td><td>Запись</td><td>(17, 'Aziz Valiyev', 'KT-21')</td></tr>
     <tr><td>Атрибут (attribute)</td><td>Столбец (column)</td><td>Поле</td><td><code>guruh</code></td></tr>
-    <tr><td>Домен (domain)</td><td>Тип данных + ограничение</td><td>Разрешенные значения</td><td><code>INTEGER CHECK(ball BETWEEN 0 AND 100)</code></td></tr>
-    <tr><td>Уровень / мощность</td><td>Количество столбцов / строк</td><td>Ширина и Высота</td><td>5 столбцов, 20 000 строк</td></tr>
+    <tr><td>Домен (domain)</td><td>Тип данных + ограничение</td><td>Допустимые значения</td><td><code>INTEGER CHECK(ball BETWEEN 0 AND 100)</code></td></tr>
+    <tr><td>Степень / мощность</td><td>Число столбцов / строк</td><td>«Ширина» и «длина»</td><td>5 столбцов, 20 000 строк</td></tr>
   </tbody></table></div>
 
-  <h3>Свойства таблицы</h3>
+  <h3>Свойства реляционной таблицы</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-kalit: Нет повторяющихся строк</h4><p style="margin:0">Одно и то же элемент не может быть дважды в наборе. На практике это обеспечивается первичным ключом.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-aralash: Порядок строк не важен</h4><p style="margin:0">В таблице нет строки первая и последняя. Если вы хотите отрегулировать, то в запросе <code>ORDER BY</code>.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-kubik: Атомарные значения</h4><p style="margin:0">Одно значение в каждой ячейке (1NF): список телефонов не в одной ячейке, а в отдельной таблице.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-royxat: Имена столбцов уникальны</h4><p style="margin:0">Порядок столбцов также теоретически не имеет значения к ним обращаются по наименованию (<code>SELECT *</code> (Смотрите абзац 12 .)</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kalit: Нет повторяющихся строк</h4><p style="margin:0">В множестве не может быть двух одинаковых элементов. На практике это обеспечивает первичный ключ.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: Порядок строк не важен</h4><p style="margin:0">В таблице нет «первой» и «последней» строки. Если нужен порядок — <code>ORDER BY</code> в запросе.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kubik: Атомарные значения</h4><p style="margin:0">В каждой ячейке одно значение (1NF): список телефонов — не в одной ячейке, а в отдельной таблице.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-royxat: Имена столбцов уникальны</h4><p style="margin:0">Порядок столбцов теоретически тоже не важен — к ним обращаются по имени (не полагайтесь на <code>SELECT *</code>).</p></div>
   </div>
 
-  <h3>Типы данных полей</h3>
-  <p>Вид является первой границей домена. Неправильный вид приводит к дорогостоящим миграциям в дальнейшем.</p>
-  <div class="table-wrap"><div class="cap">Таблица 9.2 Часто используемые типы (PostgreSQL и SQLite)</div>
+  <h3>Типы данных для полей</h3>
+  <p>Тип — первая граница домена. Неверный тип впоследствии приводит к дорогим миграциям.</p>
+  <div class="table-wrap"><div class="cap">Таблица 9.2. Часто используемые типы (PostgreSQL и SQLite)</div>
   <table><thead><tr><th>Данные</th><th>PostgreSQL</th><th>SQLite</th><th>Примечание</th></tr></thead><tbody>
-    <tr><td>Идентификатор</td><td><code>BIGINT GENERATED ALWAYS AS IDENTITY</code> либо <code>UUID</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>В SQLite он идентичен rowid и растет автоматически</td></tr>
-    <tr><td>Наименование</td><td><code>VARCHAR(100)</code>, <code>TEXT</code></td><td><code>TEXT</code></td><td>Unicode: символы o, g, ʼ</td></tr>
-    <tr><td>Деньги</td><td><code>NUMERIC(12,2)</code></td><td><code>INTEGER</code> (в тиндах)</td><td>Не FLOAT</td></tr>
+    <tr><td>Идентификатор</td><td><code>BIGINT GENERATED ALWAYS AS IDENTITY</code> либо <code>UUID</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>В SQLite совпадает с rowid и увеличивается автоматически</td></tr>
+    <tr><td>Имя, название</td><td><code>VARCHAR(100)</code>, <code>TEXT</code></td><td><code>TEXT</code></td><td>Unicode: знаки o‘, g‘, ’</td></tr>
+    <tr><td>Деньги</td><td><code>NUMERIC(12,2)</code></td><td><code>INTEGER</code> (в тийинах)</td><td>не FLOAT</td></tr>
     <tr><td>Дата / время</td><td><code>DATE</code>, <code>TIMESTAMPTZ</code></td><td><code>TEXT</code> (ISO 8601)</td><td>'2026-11-28 09:30'</td></tr>
-    <tr><td>Да / нет</td><td><code>BOOLEAN</code></td><td><code>INTEGER</code> 0/1</td><td>Ограничить CHECK</td></tr>
-    <tr><td>Телефон, паспорт</td><td><code>VARCHAR(20)</code></td><td><code>TEXT</code></td><td>Не число: не упускать + и 0 в начале</td></tr>
+    <tr><td>Да / нет</td><td><code>BOOLEAN</code></td><td><code>INTEGER</code> 0/1</td><td>Ограничьте с помощью CHECK</td></tr>
+    <tr><td>Телефон, паспорт</td><td><code>VARCHAR(20)</code></td><td><code>TEXT</code></td><td>Не число: чтобы не потерялись начальные + и 0</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Соглашение о наименовании</span><p>Выберите один стиль для таблиц и столбцов , который будет применяться повсеместно: малые буквы и нижняя строка (<code>snake_case</code>), без апострофа (<code>yolovchi</code>, <code>orindiq</code>), внешний ключ <code>&lt;jadval&gt;_id</code>. В множественном числе (<code>talabalar</code>) или единицей (<code>talaba</code>) неважно, важно то же самое.</p></div>
+  <div class="callout tip"><span class="ct">Соглашение об именовании</span><p>Выберите для таблиц и столбцов один стиль и придерживайтесь его везде: строчные буквы и подчёркивание (<code>snake_case</code>), латиница без апострофов (<code>yolovchi</code>, <code>orindiq</code>), внешний ключ — <code>&lt;jadval&gt;_id</code>. Во множественном (<code>talabalar</code>) или единственном числе (<code>talaba</code>) — неважно, главное, чтобы одинаково.</p></div>
 
-  <p>Создайте свою первую таблицу . SQLite работает в браузере; <b>Проверка</b> сравнивает структуру созданной таблицы с образцовым решением.</p>
-  <div class="w-sql" data-title="1 . Расписание пассажиров" data-desc="Создайте таблицу нанимателей: id INTEGER PRIMARY KEY; fish TEXT NOT NULL; passport TEXT NOT NILL UNIQUE; telephone TEXT; birth_date TEXT NOT Null. Пусть колонки будут в таком же порядке. Проверка сравнивает название, тип и символы графы NOTE NULL и PK." data-rows="8" data-tekshir="SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar') ORDER BY cid">
+  <p>Создайте свою первую таблицу. SQLite работает прямо в браузере; <b>Проверить</b> сравнит структуру созданной таблицы с образцовым решением.</p>
+  <div class="w-sql" data-title="1. Таблица пассажиров" data-desc="Создайте таблицу yolovchilar: id INTEGER PRIMARY KEY; fish TEXT NOT NULL; pasport TEXT NOT NULL UNIQUE; telefon TEXT; tugilgan_sana TEXT NOT NULL. Столбцы должны идти именно в этом порядке. Проверка сравнивает имена столбцов, типы, признаки NOT NULL и PK." data-rows="8" data-tekshir="SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar') ORDER BY cid">
   <script type="text/plain" class="baza">
 -- bo‘sh baza
   </script>
@@ -723,7 +723,7 @@ CREATE TABLE yolovchilar (
 SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
   </script></div>
 
-  <div class="w-trials" data-title="Ограничения в работе: прогнозировать"><script type="application/json">
+  <div class="w-trials" data-title="Ограничения в деле: предскажите"><script type="application/json">
   [{"t":"Bo‘sh F.I.Sh.","task":"<p>Yuqoridagi jadvalga quyidagini qo‘shamiz: <code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ошибка: предел NOT NULL нарушен","Добавить строку, оставив фиш пустым","fish автоматически","Выводится только предупреждение"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL значение обязательно. Даже если приложение забыло проверку, база данных не будет принимать ошибочную запись."},
    {"t":"Одинаковый паспорт","task":"<p>В таблице <code>AB1234567</code> Есть пассажиры с паспортами. И снова вводится другое имя под тем же самым паспортом.</p>","predict":{"q":"Natija?","o":["Ошибка ограничения UNIQUE","Вторая запись заменит первую","Сохранить оба","Паспорт будет автоматически изменяться"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"Паспорт альтернативный (естественный) ключ. Один паспорт на UNIQUE hook полностью устраняет проблему двух студентов."},
    {"t":"Telefon kiritilmadi","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Добавляется строка, телефон становится NULL","Ошибка: телефон обязателен","id также NULL","Ошибка: неправильный порядок"],"a":0},"result":"Satr qo‘shildi, <code>id</code> avtomatik berildi, <code>telefon</code> = NULL.","why":"телефонный столбец без NOT NULL необязательно. <code>INTEGER PRIMARY KEY</code> В SQLite он получает автоматическую оценку."}]
@@ -732,7 +732,7 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
 
 <section class="sec" data-toc="Поля и ключи" data-sub="Тема 9.2">
   <h2>Поля и ключи таблиц</h2>
-  <p class="lead-p">Номер паспорта идентифицирует каждого гражданина, номер государственного номера каждой машины, идентификационный номер студента. <b>ключ</b> В таблице без ключа есть имя, но нет паспорта: в списке людей с именем Азиз Валиев никто не знает, кто из этих троих получил оценку.</p>
+  <p class="lead-p">Каждого гражданина определяет номер паспорта, каждый автомобиль — госномер, каждого студента — ID-карта. В таблице эту задачу выполняет <b>ключ</b>. Таблица без ключа — это список людей с именами, но без паспортов: никто не узнает, кто из трёх «Aziz Valiyev» получил оценку.</p>
 
   <h3>Иерархия ключей</h3>
   <figure class="fig">
@@ -741,25 +741,25 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
       <rect width="720" height="240" fill="#0B1B33"/><rect width="720" height="240" fill="url(#m09-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="20" width="680" height="200" rx="10" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
-        <text x="36" y="42" fill="#7DD3FC" font-weight="600">SUPERKALITLAR</text><text x="36" y="60" fill="#AFC6E2" font-size="11">{билет_но, цена}, {рейс_ид, отправитель, дата} ...</text>
+        <text x="36" y="42" fill="#7DD3FC" font-weight="600">SUPERKALITLAR</text><text x="36" y="60" fill="#AFC6E2" font-size="11">{chipta_no, narx}, {reys_id, orindiq, sana} ...</text>
         <rect x="60" y="76" width="600" height="130" rx="10" fill="none" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="76" y="98" fill="#FDE68A" font-weight="600">КАЛИТНЫЕ НОМЗОДЫ (минимальные)</text>
+        <text x="76" y="98" fill="#FDE68A" font-weight="600">ПОТЕНЦИАЛЬНЫЕ КЛЮЧИ (минимальные)</text>
         <rect x="90" y="114" width="250" height="76" rx="8" fill="none" stroke="#4ADE80" stroke-width="2"/>
-        <text x="215" y="138" fill="#4ADE80" text-anchor="middle" font-weight="600">Первый КАЛИТ</text>
+        <text x="215" y="138" fill="#4ADE80" text-anchor="middle" font-weight="600">ПЕРВИЧНЫЙ КЛЮЧ</text>
         <text x="215" y="160" fill="#EAF4FF" text-anchor="middle">{chipta_no}</text>
         <text x="215" y="178" fill="#AFC6E2" text-anchor="middle" font-size="10.5">выбирается один</text>
         <rect x="380" y="114" width="250" height="76" rx="8" fill="none" stroke="#EAF4FF" stroke-dasharray="5 4"/>
-        <text x="505" y="138" fill="#EAF4FF" text-anchor="middle" font-weight="600">ОБЯЗАНЫЕ ПОДЛОЖЕНИЯ</text>
-        <text x="505" y="160" fill="#EAF4FF" text-anchor="middle">{reys_id, отзыв}</text>
-        <text x="505" y="178" fill="#AFC6E2" text-anchor="middle" font-size="10.5">Защищены UNIQUE</text>
+        <text x="505" y="138" fill="#EAF4FF" text-anchor="middle" font-weight="600">АЛЬТЕРНАТИВНЫЕ КЛЮЧИ</text>
+        <text x="505" y="160" fill="#EAF4FF" text-anchor="middle">{reys_id, orindiq}</text>
+        <text x="505" y="178" fill="#AFC6E2" text-anchor="middle" font-size="10.5">защищаются UNIQUE</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 9.1.</b> Суперклит кандидат ключа первичный ключ; невыбранные кандидаты альтернативные ключи</figcaption>
+    <figcaption><b>Рис. 9.1.</b> Суперключ ⊇ потенциальный ключ ⊇ первичный ключ; невыбранные кандидаты — альтернативные ключи</figcaption>
   </figure>
 
-  <div class="callout warn"><span class="ct">Деликатная точка на уровне магистра</span><p>Ключ <b>не может быть доказано исходя из данных</b>, только <b>отклонение</b> Сегодня в таблице 6 строк паспорт пассажира + дата может не повторяться, но завтра один и тот же пассажир сможет купить билет на два рейса в день.</p></div>
+  <div class="callout warn"><span class="ct">Тонкий момент магистерского уровня</span><p>Ключ <b>нельзя доказать по данным</b>, его можно только <b>опровергнуть</b>. Сегодня в 6 строках таблицы «yolovchi_pasport + sana» может не повторяться, но завтра один пассажир купит билеты на два рейса в один день. Ключ — это правило предметной области («одно место на одном рейсе продаётся один раз»), а не случайность в данных.</p></div>
 
-  <p>В симуляторе ниже показано , что <code>chiptalar</code> в таблице 8 строк. Отметьте столбцы симулятор проверяет, является ли выбранный набор суперключом, ключевым кандидатом или ключом по данным и показывает дублирующие строки</p>
+  <p>В симуляторе ниже даны 8 строк таблицы <code>chiptalar</code> системы AvtoBilet. Отметьте столбцы — симулятор по данным проверит, является ли выбранный набор суперключом, потенциальным ключом или не ключом, и покажет повторяющиеся строки.</p>
   <div class="card" id="m09-key">
     <style>
       #m09-key .m09-cols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -775,7 +775,7 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
     <h4 style="margin-top:0">:ik-kalit: Симулятор: поиск ключа</h4>
     <div class="m09-cols"></div>
     <div class="m09-tw"><div class="table-wrap"><table class="m09-t"></table></div></div>
-    <div class="m09-out">Выберите по крайней мере один столбец.</div>
+    <div class="m09-out">Выберите хотя бы один столбец.</div>
   </div>
   <script>
   (function(){
@@ -794,7 +794,7 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
       var h='<tr>'+C.map(function(c,i){return '<th'+(sel[i]?' class="on"':'')+'>'+c+'</th>';}).join('')+'</tr>';
       D.forEach(function(r,i){ h+='<tr'+(dup[i]?' class="dup"':'')+'>'+r.map(function(v,j){return '<td'+(sel[j]?' class="on"':'')+'>'+v+'</td>';}).join('')+'</tr>'; });
       t.innerHTML=h;
-      if(!ix.length){ out.innerHTML='Выберите по крайней мере один столбец.'; return; }
+      if(!ix.length){ out.innerHTML='Выберите хотя бы один столбец.'; return; }
       var nm='{'+ix.map(function(i){return C[i];}).join(', ')+'}';
       if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' — <b>не ключ</b>: в красных строках повторяются значения.'; return; }
       var minimal=ix.every(function(j){ var r=ix.filter(function(x){return x!==j;}); return !r.length || Object.keys(uniq(r)).length>0; });
@@ -810,29 +810,29 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
   })();
   </script>
 
-  <h3>Оригинальный или суррогатный ключ?</h3>
-  <div class="table-wrap"><div class="cap">Таблица 9.3 . Сравнение натуральных и суррогатных ключей</div>
-  <table><thead><tr><th>Критерий</th><th>Природный ключ (паспорт, JSHSHIR, ISBN)</th><th>Замененный ключ (id, UUID)</th></tr></thead><tbody>
-    <tr><td>Значение</td><td>Значение в области предмета</td><td>Бессмысленно, только для идентификации.</td></tr>
-    <tr><td>Стабильность</td><td>Возможно изменение (замена паспорта)</td><td>Не изменяется</td></tr>
-    <tr><td>Объем и скорость</td><td>Часто длинный текст, повторяющийся во внешних ключах</td><td>Плотное целое число, быстрое JOIN</td></tr>
-    <tr><td>Конфиденциальность</td><td>Персональные данные перемещаются в другие таблицы</td><td>Персональные данные останутся в одной таблице</td></tr>
-    <tr><td>Риск повторения</td><td>Одиночество проверяется естественным путем</td><td>Дубликаты будут появляться, если нет отдельного UNIQUE</td></tr>
+  <h3>Естественный или суррогатный ключ?</h3>
+  <div class="table-wrap"><div class="cap">Таблица 9.3. Сравнение естественных и суррогатных ключей</div>
+  <table><thead><tr><th>Критерий</th><th>Естественный ключ (паспорт, ПИНФЛ, ISBN)</th><th>Суррогатный ключ (id, UUID)</th></tr></thead><tbody>
+    <tr><td>Смысл</td><td>Имеет смысл в предметной области</td><td>Без смысла, только для идентификации</td></tr>
+    <tr><td>Устойчивость</td><td>Может меняться (паспорт заменяют)</td><td>Никогда не меняется</td></tr>
+    <tr><td>Объём и скорость</td><td>Часто длинный текст, повторяется во внешних ключах</td><td>Компактное целое число, быстрый JOIN</td></tr>
+    <tr><td>Конфиденциальность</td><td>Персональные данные «расползаются» по другим таблицам</td><td>Персональные данные остаются в одной таблице</td></tr>
+    <tr><td>Риск дублирования</td><td>Уникальность проверяется естественным образом</td><td>Без отдельного UNIQUE появятся дубликаты</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Практическое правило</span><p>Лучший вариант в большинстве проектов <b>обоих</b>: суррогат как первичный ключ <code>id</code>, а на естественный ключ <code>UNIQUE NOT NULL</code>. Именно из-за того, что UNIQUE не вставляется в естественный ключ, возникла проблема с дважды введенным студентом на крючке.</p></div>
+  <div class="callout tip"><span class="ct">Практическое правило</span><p>Во многих проектах лучший вариант — <b>оба</b>: суррогатный <code>id</code> в качестве первичного ключа, а на естественный ключ — <code>UNIQUE NOT NULL</code>. Тогда JOIN’ы быстрые, при смене паспорта обновляется одна строка, а дубликат всё равно запрещён. Проблема «дважды введённого студента» из вступительной истории возникла именно потому, что на естественный ключ не поставили UNIQUE.</p></div>
 
-  <h3>Ограничения поля</h3>
-  <div class="table-wrap"><div class="cap">Таблица 9.4 . Ограничения SQL</div>
+  <h3>Ограничения полей</h3>
+  <div class="table-wrap"><div class="cap">Таблица 9.4. Ограничения SQL</div>
   <table><thead><tr><th>Ограничение</th><th>Назначение</th><th>Пример</th></tr></thead><tbody>
-    <tr><td><code>PRIMARY KEY</code></td><td>Идентификатор уникальный и не NULL</td><td><code>id INTEGER PRIMARY KEY</code></td></tr>
-    <tr><td><code>NOT NULL</code></td><td>Обязательная стоимость</td><td><code>fish TEXT NOT NULL</code></td></tr>
-    <tr><td><code>UNIQUE</code></td><td>Не повторяться (один или несколько столбцов)</td><td><code>UNIQUE(reys_id, orindiq)</code></td></tr>
+    <tr><td><code>PRIMARY KEY</code></td><td>Уникальный идентификатор, не равный NULL</td><td><code>id INTEGER PRIMARY KEY</code></td></tr>
+    <tr><td><code>NOT NULL</code></td><td>Значение обязательно</td><td><code>fish TEXT NOT NULL</code></td></tr>
+    <tr><td><code>UNIQUE</code></td><td>Не повторяется (один или несколько столбцов)</td><td><code>UNIQUE(reys_id, orindiq)</code></td></tr>
     <tr><td><code>CHECK</code></td><td>Правило домена</td><td><code>CHECK(narx &gt; 0)</code>, <code>CHECK(holat IN ('band','sotilgan','qaytarilgan'))</code></td></tr>
-    <tr><td><code>DEFAULT</code></td><td>Значение , используемое без присвоения значения</td><td><code>holat TEXT DEFAULT 'band'</code></td></tr>
-    <tr><td><code>FOREIGN KEY</code></td><td>Ссылка на другую таблицу, референсная целостность</td><td><code>REFERENCES reyslar(id)</code></td></tr>
+    <tr><td><code>DEFAULT</code></td><td>Значение, используемое, если оно не задано</td><td><code>holat TEXT DEFAULT 'band'</code></td></tr>
+    <tr><td><code>FOREIGN KEY</code></td><td>Ссылка на другую таблицу, ссылочная целостность</td><td><code>REFERENCES reyslar(id)</code></td></tr>
   </tbody></table></div>
 
-  <div class="w-sql" data-title="2 . Билеты: UNIQUE и CHECK с содержанием" data-desc="создайте таблицу chiptalar: id INTEGER PRIMARY KEY; reys_id INTEGER NOT NULL; orindiq INTEGER NOT NULL CHECK(orindiq BETWEEN 1 AND 50); narx INTEGER NOT NULL CHECK(narx &gt; 0); holat TEXT NOT NULL DEFAULT 'band' CHECK(holat IN ('band','sotilgan','qaytarilgan')); и на уровне таблицы UNIQUE(reys_id, orindiq). Проверка сравнивает структуру столбцов и число индексов UNIQUE." data-rows="10" data-tekshir="SELECT name, type, [notnull], dflt_value, pk, (SELECT COUNT(*) FROM pragma_index_list('chiptalar') WHERE [unique] = 1) FROM pragma_table_info('chiptalar') ORDER BY cid">
+  <div class="w-sql" data-title="2. Билеты: составной UNIQUE и CHECK" data-desc="создайте таблицу chiptalar: id INTEGER PRIMARY KEY; reys_id INTEGER NOT NULL; orindiq INTEGER NOT NULL CHECK(orindiq BETWEEN 1 AND 50); narx INTEGER NOT NULL CHECK(narx &gt; 0); holat TEXT NOT NULL DEFAULT 'band' CHECK(holat IN ('band','sotilgan','qaytarilgan')); и на уровне таблицы UNIQUE(reys_id, orindiq). Проверка сравнивает структуру столбцов и число индексов UNIQUE." data-rows="10" data-tekshir="SELECT name, type, [notnull], dflt_value, pk, (SELECT COUNT(*) FROM pragma_index_list('chiptalar') WHERE [unique] = 1) FROM pragma_table_info('chiptalar') ORDER BY cid">
   <script type="text/plain" class="baza">
 -- bo‘sh baza
   </script>
@@ -863,16 +863,16 @@ CREATE TABLE chiptalar (
   </script></div>
 </section>
 
-<section class="sec" data-toc="Ссылки" data-sub="Тема 9.3">
-  <h2>Организация ссылок между таблицами</h2>
-  <p class="lead-p">Нормализация отправила данные в несколько таблиц. Теперь нужно их пересвязать так, чтобы ссылка никогда не указывала на пустоту. <b>внешний ключ</b> bajaradi.</p>
+<section class="sec" data-toc="Связи" data-sub="Тема 9.3">
+  <h2>Организация связей между таблицами</h2>
+  <p class="lead-p">Нормализация «разбросала» данные по многим таблицам. Теперь их нужно связать снова — так, чтобы ссылка никогда не указывала в пустоту. Эту задачу выполняет <b>внешний ключ</b>.</p>
 
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Внешний ключ (FOREIGN KEY)</strong> является столбцом в детской таблице, и каждое его значение должно быть равно первичному или альтернативному ключу из родительской таблицы, либо NULL. Это требование <strong>референсная целостность</strong> Это называется</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Внешний ключ (FOREIGN KEY)</strong> — это столбец (столбцы) в дочерней (child) таблице, каждое значение которого обязано совпадать со значением первичного или альтернативного ключа родительской (parent) таблицы либо быть NULL. Это требование называется <strong>ссылочной целостностью</strong>.</p></div>
 
-  <h3>Осуществление трех типов подключения</h3>
+  <h3>Реализация трёх видов связей</h3>
   <div class="tabs">
     <div class="tab" data-label="1:N">
-      <p>Наиболее распространенная связь. Внешний ключ помещается в таблицу с много сторон.</p>
+      <p>Самая частая связь. Внешний ключ ставится в таблицу на стороне «многие».</p>
       <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE reyslar (
   id INTEGER PRIMARY KEY,
   yonalish TEXT NOT NULL,
@@ -886,7 +886,7 @@ CREATE TABLE chiptalar (
 );</pre>
     </div>
     <div class="tab" data-label="M:N">
-      <p>Промежуточная таблица делится на два соединения 1:N. Ее первичный ключ является комбинацией двух внешних ключей; дополнительные атрибуты (роль, дата) также хранятся здесь.</p>
+      <p>Промежуточная таблица разбивает её на две связи 1:N. Её первичный ключ — сочетание двух внешних ключей; здесь же хранятся дополнительные атрибуты (роль, дата).</p>
       <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE reys_haydovchi (
   reys_id      INTEGER NOT NULL REFERENCES reyslar(id) ON DELETE CASCADE,
   haydovchi_id INTEGER NOT NULL REFERENCES haydovchilar(id),
@@ -895,7 +895,7 @@ CREATE TABLE chiptalar (
 );</pre>
     </div>
     <div class="tab" data-label="1:1">
-      <p>Внешний ключ + UNIQUE. Часто причиной разделения таблиц является редко используемая или конфиденциальная информация (например, медицинские данные студента).</p>
+      <p>Внешний ключ + UNIQUE. Часто таблицы разделяют, чтобы отдельно хранить редко используемые или конфиденциальные данные (например, медицинские сведения о студенте).</p>
       <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE tolovlar (
   id INTEGER PRIMARY KEY,
   chipta_id INTEGER NOT NULL UNIQUE REFERENCES chiptalar(id),  -- bitta chiptaga bitta to‘lov
@@ -904,7 +904,7 @@ CREATE TABLE chiptalar (
 );</pre>
     </div>
     <div class="tab" data-label="O‘ziga havola">
-      <p>Таблица может ссылаться на себя: пререквизитом науки является и наука, руководитель работника - сотрудник.</p>
+      <p>Таблица может ссылаться на саму себя: пререквизит предмета — тоже предмет, руководитель сотрудника — тоже сотрудник.</p>
       <pre class="code"><span class="code-cap">SQL</span>CREATE TABLE fanlar (
   id INTEGER PRIMARY KEY,
   nomi TEXT NOT NULL,
@@ -912,18 +912,18 @@ CREATE TABLE chiptalar (
 );</pre>
     </div>
   </div>
-  <div class="callout warn"><span class="ct">Особенность SQLite</span><p>В SQLite проверка внешних ключей отключена по умолчанию при каждом подключении <code>PRAGMA foreign_keys = ON;</code> В PostgreSQL и MySQL (InnoDB) проверка всегда включена. Этот пример хорошо показывает, как выбор MBBT влияет на физический проект.</p></div>
+  <div class="callout warn"><span class="ct">Особенность SQLite</span><p>В SQLite проверка внешних ключей по умолчанию отключена — на каждом соединении нужно выполнить команду <code>PRAGMA foreign_keys = ON;</code>. В PostgreSQL и MySQL (InnoDB) проверка включена всегда. Этот пример хорошо показывает, как выбор СУБД влияет на физический проект.</p></div>
 
-  <h3>Если исходная запись изменена или удалена: ON DELETE / ON UPDATE</h3>
-  <div class="table-wrap"><div class="cap">Таблица 9.5 . Референциальные действия</div>
-  <table><thead><tr><th>Действие</th><th>Удалить родительскую запись</th><th>Когда используется</th></tr></thead><tbody>
-    <tr><td><code>RESTRICT</code> / <code>NO ACTION</code></td><td>Отказ в удалении при наличии подростковых записей</td><td>Финансовые и юридические данные: рейс с проданным билетом не может быть отменен</td></tr>
-    <tr><td><code>CASCADE</code></td><td>Удалить подчиненные записи</td><td>Композиция: заказ и его строки, рейсовые и водительские соединения</td></tr>
-    <tr><td><code>SET NULL</code></td><td>Внешний ключ в записи ребенка NULL</td><td>Необязательно подключаться: вместо удаленного куратора группа останется без куратора</td></tr>
-    <tr><td><code>SET DEFAULT</code></td><td>Переключить внешний ключ на неактивный</td><td>Редко: неизвестная категория</td></tr>
+  <h3>Если родительская запись удаляется или меняется: ON DELETE / ON UPDATE</h3>
+  <div class="table-wrap"><div class="cap">Таблица 9.5. Ссылочные действия</div>
+  <table><thead><tr><th>Действие</th><th>При удалении родительской записи</th><th>Когда используется</th></tr></thead><tbody>
+    <tr><td><code>RESTRICT</code> / <code>NO ACTION</code></td><td>Если есть дочерние записи, удаление отклоняется (по умолчанию)</td><td>Финансовые и юридические данные: рейс с проданными билетами удалить нельзя</td></tr>
+    <tr><td><code>CASCADE</code></td><td>Дочерние записи тоже удаляются</td><td>Композиция: заказ и его строки, рейс и назначения водителей</td></tr>
+    <tr><td><code>SET NULL</code></td><td>Внешний ключ в дочерней записи становится NULL</td><td>Необязательная связь: после удаления куратора группа остаётся «без куратора»</td></tr>
+    <tr><td><code>SET DEFAULT</code></td><td>Внешний ключ переходит в значение по умолчанию</td><td>Редко: категория «неизвестно»</td></tr>
   </tbody></table></div>
 
-  <p>В симуляторе попробуйте отключить один из рейсов, чтобы увидеть, что происходит с соответствующими билетами при каждом движении.</p>
+  <p>Попробуйте в симуляторе удалить один из рейсов. Понаблюдайте, что происходит со связанными билетами при каждом виде действия.</p>
   <div class="card" id="m09-fk">
     <style>
       #m09-fk .m09-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -941,7 +941,7 @@ CREATE TABLE chiptalar (
     </style>
     <h4 style="margin-top:0">:ik-havola: Симулятор: действия ON DELETE</h4>
     <div class="m09-ctl"></div>
-    <div class="m09-g"><div><h5>рейсы (этаж)</h5><div class="table-wrap"><table class="m09-p"></table></div></div><div><h5>билеты (ребенок)</h5><div class="table-wrap"><table class="m09-c"></table></div></div></div>
+    <div class="m09-g"><div><h5>reyslar (родительская)</h5><div class="table-wrap"><table class="m09-p"></table></div></div><div><h5>chiptalar (дочерняя)</h5><div class="table-wrap"><table class="m09-c"></table></div></div></div>
     <div class="m09-sql"></div>
     <div class="m09-msg"></div>
   </div>
@@ -983,8 +983,8 @@ CREATE TABLE chiptalar (
   })();
   </script>
 
-  <p>Теперь подключитесь сами. Иногда проверка внешнего ключа включена. Кассир по ошибке выписывает билет на несуществующий рейс 99 запрос возвращает ошибку. Исправьте это: билет <b>Андижан Фергана</b> в двенадцатую строку.</p>
-  <div class="w-sql" data-title="3 . Исправление билета Сироты" data-desc="Команда INSERT возвращает ошибку FOREIGN KEY. Пожалуйста, измените значение reys_id на правильное (выберите направление в таблице рейсов). Проверка сравнивает окончательное состояние таблицы билетов ." data-rows="5" data-tekshir="SELECT c.id, r.yonalish, c.orindiq FROM chiptalar c JOIN reyslar r ON r.id = c.reys_id ORDER BY c.id">
+  <p>Теперь свяжите сами. В базе включена проверка внешних ключей. Кассир по ошибке оформляет билет на несуществующий 99-й рейс — запрос выдаёт ошибку. Исправьте: билет должен быть оформлен на 12-е место рейса <b>Андижан–Фергана</b>.</p>
+  <div class="w-sql" data-title="3. Исправление билета-«сироты»" data-desc="Команда INSERT выдаёт ошибку FOREIGN KEY. Замените reys_id на правильное значение (найдите маршрут в таблице reyslar). Проверка сравнивает итоговое состояние таблицы chiptalar." data-rows="5" data-tekshir="SELECT c.id, r.yonalish, c.orindiq FROM chiptalar c JOIN reyslar r ON r.id = c.reys_id ORDER BY c.id">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash_vaqti TEXT NOT NULL);
@@ -999,7 +999,7 @@ INSERT INTO chiptalar(id, reys_id, orindiq) VALUES (104, 99, 12);
 INSERT INTO chiptalar(id, reys_id, orindiq) VALUES (104, 2, 12);
   </script></div>
 
-  <div class="w-sql" data-title="4 . П: Н: рейс и водители" data-desc="Создайте промежуточную таблицу reys_driver: reys_id INTEGER NOT NULL (ссылка на reyslar(id, ON DELETE CASCADE), driver_id INTeger NOT NULL (ссылку на drivers(id), role TEXT NOT NULL CHECK ((role IN ('основной','изменяемый')), PRIMARY KEY (reys_id, driver_id). Затем присоедините водителя 1 к линии 1, как основного, а второго - в качестве заменяемого." data-rows="10" data-tekshir="SELECT (SELECT group_concat(x, ' ') FROM (SELECT [table] || '.' || [to] || ':' || on_delete AS x FROM pragma_foreign_key_list('reys_haydovchi') ORDER BY x)), (SELECT COUNT(*) FROM pragma_table_info('reys_haydovchi') WHERE pk &gt; 0), (SELECT group_concat(haydovchi_id || rol, ',') FROM (SELECT * FROM reys_haydovchi ORDER BY haydovchi_id))">
+  <div class="w-sql" data-title="4. M:N: рейсы и водители" data-desc="Создайте промежуточную таблицу reys_haydovchi: reys_id INTEGER NOT NULL (ссылка на reyslar(id), ON DELETE CASCADE), haydovchi_id INTEGER NOT NULL (ссылка на haydovchilar(id)), rol TEXT NOT NULL CHECK(rol IN ('asosiy','almashinuvchi')), PRIMARY KEY (reys_id, haydovchi_id). Затем назначьте на 1-й рейс 1-го водителя как 'asosiy', а 2-го — как 'almashinuvchi'." data-rows="10" data-tekshir="SELECT (SELECT group_concat(x, ' ') FROM (SELECT [table] || '.' || [to] || ':' || on_delete AS x FROM pragma_foreign_key_list('reys_haydovchi') ORDER BY x)), (SELECT COUNT(*) FROM pragma_table_info('reys_haydovchi') WHERE pk &gt; 0), (SELECT group_concat(haydovchi_id || rol, ',') FROM (SELECT * FROM reys_haydovchi ORDER BY haydovchi_id))">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash_vaqti TEXT NOT NULL);
@@ -1027,9 +1027,9 @@ JOIN reyslar r ON r.id = rh.reys_id
 JOIN haydovchilar h ON h.id = rh.haydovchi_id;
   </script></div>
 
-  <h3>Поиск по ссылкам: JOIN</h3>
-  <p>Внешние ключи сохраняют данные, <code>JOIN</code> В нормализованной схеме отчет соединяет несколько таблиц по ключам.</p>
-  <div class="w-sql" data-title="5 . Проданные билеты по рейсам" data-desc="Для каждого рейса выведите маршрут и число проданных билетов (soni); рейсы без билетов тоже должны быть видны с 0. Отсортируйте по маршруту в алфавитном порядке. Подсказка: LEFT JOIN и COUNT(c.id).">
+  <h3>Запрос по связям: JOIN</h3>
+  <p>Внешние ключи позволяют хранить данные по частям, а <code>JOIN</code> снова объединяет их во время запроса. В нормализованной схеме отчёт — это соединение нескольких таблиц по ключам.</p>
+  <div class="w-sql" data-title="5. Проданные билеты по рейсам" data-desc="Для каждого рейса выведите маршрут и число проданных билетов (soni); рейсы без билетов тоже должны быть видны с 0. Отсортируйте по маршруту в алфавитном порядке. Подсказка: LEFT JOIN и COUNT(c.id).">
   <script type="text/plain" class="baza">
 CREATE TABLE reyslar(id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL);
 CREATE TABLE chiptalar(id INTEGER PRIMARY KEY, reys_id INTEGER NOT NULL REFERENCES reyslar(id), orindiq INTEGER NOT NULL);
@@ -1052,24 +1052,24 @@ ORDER BY r.yonalish;
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный подход</th></tr></thead><tbody>
-    <tr><td>Привязать внешний ключ только к имени (без ограничений) <code>reys_id</code>)</td><td>Сироты, пробелы в отчетах</td><td><code>REFERENCES</code> и SQLite <code>PRAGMA foreign_keys = ON</code></td></tr>
-    <tr><td>Не использовать UNIQUE для натурального ключа с помощью суррогатного id</td><td>Один студент дважды</td><td><code>pasport TEXT NOT NULL UNIQUE</code></td></tr>
-    <tr><td>Везде <code>ON DELETE CASCADE</code></td><td>Одно удаление удалит финансовую историю</td><td>CASCADE только в композиции; RESTRICT для денег и документов</td></tr>
-    <tr><td>Сохранение М: Н с запятой (<code>haydovchilar = '1,2'</code>)</td><td>1NF нарушается, не может быть установлена ФК</td><td>Промежуточная таблица</td></tr>
-    <tr><td>Сохранить телефон или паспорт в виде INTEGER</td><td>Нуль в начале и + исчезают</td><td>Тип текста + проверка формата</td></tr>
-    <tr><td>Не индексировать столбцы внешних ключей (PostgreSQL)</td><td>Удаление записей JOIN и father замедляется</td><td>Индекс наиболее часто используемых столбцов ФК</td></tr>
+    <tr><td>Связывать внешний ключ только по «имени» (<code>reys_id</code> без ограничения)</td><td>Записи-сироты, пробелы в отчётах</td><td><code>REFERENCES</code> и в SQLite <code>PRAGMA foreign_keys = ON</code></td></tr>
+    <tr><td>Добавить суррогатный id, но не поставить UNIQUE на естественный ключ</td><td>Один студент дважды</td><td><code>pasport TEXT NOT NULL UNIQUE</code></td></tr>
+    <tr><td>Везде <code>ON DELETE CASCADE</code></td><td>Одно удаление уничтожает финансовую историю</td><td>CASCADE только в композиции; для денег и документов — RESTRICT</td></tr>
+    <tr><td>Хранить M:N как текст через запятую (<code>haydovchilar = '1,2'</code>)</td><td>Нарушается 1NF, FK поставить невозможно</td><td>Промежуточная таблица</td></tr>
+    <tr><td>Хранить телефон или паспорт в типе INTEGER</td><td>Теряются ведущий ноль и «+»</td><td>Текстовый тип + CHECK или проверка формата</td></tr>
+    <tr><td>Не ставить индексы на столбцы внешних ключей (PostgreSQL)</td><td>JOIN и удаление родительских записей замедляются</td><td>Индексы на часто используемые столбцы FK</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>Таблица = отношение: строки не повторяются, беспорядочны, значения атомны; уровень столбцы, мощность строки.</li>
-    <li>Суперклит кандидат ключа (минимальный) первичный ключ; остальные кандидаты альтернативный (UNIQUE).</li>
-    <li>Ключ - это правило предметной области; данные могут его только отвергнуть.</li>
+    <li>Таблица = отношение: строки не повторяются и не упорядочены, значения атомарны; степень — столбцы, мощность — строки.</li>
+    <li>Суперключ ⊇ потенциальный ключ (минимальный) ⊇ первичный ключ; остальные кандидаты — альтернативные (UNIQUE).</li>
+    <li>Ключ — правило предметной области; данные могут его только опровергнуть.</li>
     <li>Ограничения: PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT, FOREIGN KEY.</li>
-    <li>1:N FK многосторонний; M:N промежуточный график; 1:1 FK + UNIQUE.</li>
-    <li>ON DELETE: RESTRICT , CASCADE (композиция), SET NULL (необязательная ссылка).</li>
+    <li>1:N — FK на стороне «многие»; M:N — промежуточная таблица; 1:1 — FK + UNIQUE.</li>
+    <li>ON DELETE: RESTRICT (по умолчанию), CASCADE (композиция), SET NULL (необязательная связь).</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>Университет</b>В таблице студентов ПИНФЛ (JSHSHIR) — альтернативный ключ UNIQUE, id — суррогатный первичный ключ; таблица оценок ссылается не на оба, а на id.</div>
@@ -1094,7 +1094,7 @@ ORDER BY r.yonalish;
   [{"q":"Что такое степень?","o":["Количество столбцов (атрибутов)","Satrlar soni","Kalitlar soni","Indekslar soni"],"a":0,"e":"Количество строк мощность (кардинальность)."},
    {"q":"Какой ключ является ключевым кандидатом?","o":["Minimal superkalit","Набор любых столбцов","Только суррогатный ключ","Tashqi kalit"],"a":0,"e":"Если убрать из него один столп, то и одиночество исчезнет."},
    {"q":"Как называется ключ-кандидат, не выбранный в качестве первичного ключа?","o":["Muqobil kalit","Tashqi kalit","Superkalit","Surrogat kalit"],"a":0,"e":"Обычно защищен UNIQUE."},
-   {"q":"Каковы основные преимущества суррогатного ключа?","o":["Стабильный и компактный, JOIN быстро","Значение в области предмета","Автоматически запрещает дубликаты","Shifrlangan bo‘ladi"],"a":0,"e":"Чтобы запретить дубликаты, естественному ключу все равно нужен UNIQUE."},
+   {"q":"Каковы основные преимущества суррогатного ключа?","o":["Стабильный и компактный, JOIN быстро","Имеет смысл в предметной области","Автоматически запрещает дубликаты","Shifrlangan bo‘ladi"],"a":0,"e":"Чтобы запретить дубликаты, естественному ключу все равно нужен UNIQUE."},
    {"q":"Каким ограничением обеспечивается, чтобы одно место не продавалось дважды в одном рейсе?","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"Альтернативный ключ со структурой UNIQUE ."},
    {"q":"1:N bog‘lanishda tashqi kalit qayerda bo‘ladi?","o":["В таблице с N (множественной) стороной","«1» tomondagi jadvalda","Oraliq jadvalda","Ikkala jadvalda"],"a":0,"e":"Каждый билет показывает свой рейс."},
    {"q":"M:N bog‘lanish qanday amalga oshiriladi?","o":["С промежуточной таблицей с двумя внешними ключами","с налоговым списком в одной колонке","Jadvallarni birlashtirib","Только с VIEW"],"a":0,"e":"Oraliq jadval M:N ni ikki 1:N ga ajratadi."},
@@ -1107,52 +1107,52 @@ ORDER BY r.yonalish;
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Что такое соотношение, каковы его величины и мощности?</summary><p>Структура, состоящая из заголовка атрибутов и набора кортежей. Степень количество атрибутов, сила количество кортежей.</p></details>
-    <details class="qa"><summary>Назовите основные свойства таблицы отношений.</summary><p>Нет повторяющихся строк, порядок строк и столбцов не имеет значения, значения атомные, названия столбцов едины.</p></details>
-    <details class="qa"><summary>Что такое домен и как он обозначается в SQL?</summary><p>Набор допустимых значений атрибута; в SQL через тип данных и ограничение CHECK (или CREATE DOMAIN, в PostgreSQL).</p></details>
-    <details class="qa"><summary>Различите суперключ, ключевой кандидат и первичный ключ.</summary><p>Суперсклад набор, который идентифицирует строку как единственную; кандидат ключа минимальный суперсклад; первичный ключ выбранный из кандидатов.</p></details>
-    <details class="qa"><summary>Почему мы не можем определить ключ по данным?</summary><p>Единство в текущих данных может быть случайным; ключевой объект основан на полевом правиле, а данные могут его только опровергнуть.</p></details>
-    <details class="qa"><summary>Каковы преимущества и недостатки натуральных ключей и суррогатных?</summary><p>Естественный означает естественную проверку дублирования, но может изменяться и распространять личную информацию; суррогатный - стабильный и компактный, но требует отдельного UNIQUE.</p></details>
-    <details class="qa"><summary>Перечислите основные ограничения в SQL и приведите пример.</summary><p>PRIMARY KEY, NOT NULL, UNIQUE, CHECK(цена &gt; 0), DEFAULT 'band', FOREIGN KEY ... REFERENCES. @ info: whatsthis</p></details>
-    <details class="qa"><summary>Как соотношения 1:1, 1:N и M:N реализуются в SQL?</summary><p>1:1 FK + UNIQUE; 1:N многосторонний ФК; M:N интервальная таблица с двумя ФК и составом ПК.</p></details>
-    <details class="qa"><summary>Объясните действия ON DELETE и когда их выбрать.</summary><p>RESTRICT важная историческая информация; CASCADE композиция (целостность); SET NULL произвольная привязка; SET DEFAULT перевод на неактивное значение.</p></details>
-    <details class="qa"><summary>Что такое референсная целостность и как она обеспечивается?</summary><p>Каждое значение ФК содержит ссылку на существующую родительскую запись, либо обеспечивается ограничением NULL; FOREIGN KEY и референсными действиями.</p></details>
+    <details class="qa"><summary>Что такое реляционная таблица (отношение)? Каковы её степень и мощность?</summary><p>Структура из заголовка атрибутов и множества кортежей. Степень — число атрибутов, мощность — число кортежей.</p></details>
+    <details class="qa"><summary>Перечислите основные свойства реляционной таблицы.</summary><p>Нет повторяющихся строк, порядок строк и столбцов не важен, значения атомарны, имена столбцов уникальны.</p></details>
+    <details class="qa"><summary>Что такое домен и как он выражается в SQL?</summary><p>Множество допустимых значений атрибута; в SQL задаётся типом данных и ограничением CHECK (или CREATE DOMAIN в PostgreSQL).</p></details>
+    <details class="qa"><summary>Различите суперключ, потенциальный ключ и первичный ключ.</summary><p>Суперключ — набор, однозначно определяющий строку; потенциальный ключ — минимальный суперключ; первичный ключ — выбранный из кандидатов.</p></details>
+    <details class="qa"><summary>Почему ключ нельзя определить по данным?</summary><p>Уникальность в текущих данных может быть случайной; ключ основывается на правиле предметной области, а данные могут его только опровергнуть.</p></details>
+    <details class="qa"><summary>Каковы преимущества и недостатки естественных и суррогатных ключей?</summary><p>Естественный — осмысленный, дубликаты проверяются естественным образом, но он может меняться и распространять персональные данные; суррогатный — стабильный и компактный, но требует отдельного UNIQUE.</p></details>
+    <details class="qa"><summary>Перечислите основные ограничения SQL и приведите примеры.</summary><p>PRIMARY KEY, NOT NULL, UNIQUE, CHECK(narx &gt; 0), DEFAULT 'band', FOREIGN KEY ... REFERENCES.</p></details>
+    <details class="qa"><summary>Как связи 1:1, 1:N и M:N реализуются в SQL?</summary><p>1:1 — FK + UNIQUE; 1:N — FK на стороне «многие»; M:N — промежуточная таблица с двумя FK и составным PK.</p></details>
+    <details class="qa"><summary>Объясните действия ON DELETE и когда какое выбирать.</summary><p>RESTRICT — важные исторические данные; CASCADE — композиция (целое–часть); SET NULL — необязательная связь; SET DEFAULT — перевод в значение по умолчанию.</p></details>
+    <details class="qa"><summary>Что такое ссылочная целостность и как она обеспечивается?</summary><p>Каждое значение FK ссылается на существующую родительскую запись или равно NULL; обеспечивается ограничением FOREIGN KEY и ссылочными действиями.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Проектирование баз данных, создание таблиц и связей между ними</b> Теперь вы можете преобразовать ER-модель, разработанную в презентации 8, в таблицы и ссылки SQL.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). Теперь вы превратите ER-модель, спроектированную в 8-й лекции, в таблицы и связи на SQL.</p>
   <ol class="num-list">
-    <li>Не менее 6 таблиц для Вашего варианта <b>SQL DDL</b> Напишите скрипт (SQLite или PostgreSQL): PK в каждой таблице, нужный NOT NULL, не менее 3 CHECK и 2 UNIQUE (один из которых контентный).</li>
-    <li>Создайте по крайней мере один 1:N, один M:N (промежуточный стол) и один 1:1 или ссылку на себя с помощью FOREIGN KEY; для каждого ФК выберите действие ON DELETE и напишите причину в пояснительной записке.</li>
-    <li>Введите 510 тестовых записей в каждую таблицу и протестируйте 3 INSERT, которые нарушают ограничения, а сообщения об ошибках добавьте к отчету.</li>
-    <li>Напишите 2 запроса JOIN , которые связывают как минимум 3 таблицы (один с LEFT JOIN и GROUP BY).</li>
+    <li>Для своего варианта напишите скрипт <b>SQL DDL</b> не менее чем для 6 таблиц (SQLite или PostgreSQL): в каждой таблице PK, нужные NOT NULL, не менее 3 CHECK и 2 UNIQUE (один из них составной).</li>
+    <li>Создайте с помощью FOREIGN KEY хотя бы одну связь 1:N, одну M:N (промежуточная таблица) и одну 1:1 или самоссылающуюся; для каждого FK выберите действие ON DELETE и объясните причину в комментарии.</li>
+    <li>Введите в каждую таблицу 5–10 тестовых записей, проверьте 3 INSERT, нарушающих ограничения, и добавьте сообщения об ошибках в отчёт.</li>
+    <li>Напишите 2 запроса с JOIN, связывающих не менее 3 таблиц (один — с LEFT JOIN и GROUP BY).</li>
   </ol>
-  <div class="w-variant" data-title="Индивидуальное задание: предмет , в котором создаются таблицы"><script type="application/json">
+  <div class="w-variant" data-title="Индивидуальное задание: предметная область для создания таблиц"><script type="application/json">
   ["Университетская библиотека: книги, экземпляры, студенты, аренда, штрафы","Проживание студентов: здания, комнаты, помещения, студенты, плата","Поликлиника: врачи, пациенты, приемы, диагнозы, рецепты","Интернет-магазин: продукты, категории, продавцы, заказы, строки заказов","Автовокзал: маршруты, рейсы, автобусы, водители, билеты","Гостиница: номера, категории, гости, бронирование, услуги","Фитнес-клуб: абонементы, члены, тренеры, занятия, посещения","Автосервис: клиенты, автомобили, заказы, работы, запасные части","Кинотеатр: залы, сиденья, фильмы, сеансы, билеты","Школьный электронный дневник: учащиеся, классы, предметы, оценки","Аптечная отрасль: лекарства, филиалы, остатки, рецепты, продажи","Предметы университета: предметы, пререквизиты, преподаватели, группы, расписание занятий"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>DDL-скрипт работает без ошибок, типы выбраны правильно</td><td>1</td></tr>
-    <tr><td>Ключи (ПК, альтернативные UNIQUE, структурные) правильные и обоснованные</td><td>1</td></tr>
-    <tr><td>Ссылки 1:N, M:N, 1:1 верны с FK, выбор ON DELETE основан</td><td>1,5</td></tr>
-    <tr><td>Ограничения протестированы (с сообщениями об ошибках)</td><td>1</td></tr>
-    <tr><td>Запросы JOIN возвращают правильные результаты</td><td>0,5</td></tr>
+    <tr><td>Скрипт DDL выполняется без ошибок, типы выбраны верно</td><td>1</td></tr>
+    <tr><td>Ключи (PK, альтернативные UNIQUE, составные) верны и обоснованы</td><td>1</td></tr>
+    <tr><td>Связи 1:N, M:N, 1:1 верно заданы через FK, выбор ON DELETE обоснован</td><td>1,5</td></tr>
+    <tr><td>Ограничения проверены (с сообщениями об ошибках)</td><td>1</td></tr>
+    <tr><td>Запросы с JOIN дают верный результат</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Таблица = отношение</b>Набор строк с атомными значениями, не повторяющийся и беспорядочный.</div>
-    <div><b>Виды границы домена</b>Деньги NUMERIC или INTEGER на монете, телефон текст, время ISO 8601.</div>
-    <div><b>Иерархия ключей</b>Суперклит → кандидат ключа → первичные и альтернативные ключи.</div>
-    <div><b>Ключ правило</b>Данные не подтверждают ключ, они его просто отвергают.</div>
-    <div><b>Суррогат + UNIQUE</b>id первичный, естественный ключ UNIQUE NOT NULL наиболее практичная комбинация.</div>
-    <div><b>Ограничения</b>NOT NULL, UNIQUE, CHECK, DEFAULT, FK иногда иммунная система.</div>
-    <div><b>Ссылки</b>1:N FK многосторонний, M:N промежуточный график, 1:1 FK + UNIQUE.</div>
-    <div><b>ОТ Удалить</b>RESTRICT защищает историю, CASCADE - композицию, SET NULL - произвольное соединение.</div>
+    <div><b>Таблица = отношение</b>Множество строк без повторов и порядка, с атомарными значениями.</div>
+    <div><b>Типы — граница домена</b>Деньги — NUMERIC или INTEGER в тийинах, телефон — текст, время — ISO 8601.</div>
+    <div><b>Иерархия ключей</b>Суперключ → потенциальный ключ → первичный и альтернативные ключи.</div>
+    <div><b>Ключ — это правило</b>Данные не доказывают ключ, а только опровергают.</div>
+    <div><b>Суррогатный + UNIQUE</b>id — первичный, естественный ключ UNIQUE NOT NULL — самая практичная комбинация.</div>
+    <div><b>Ограничения</b>NOT NULL, UNIQUE, CHECK, DEFAULT, FK — иммунная система базы.</div>
+    <div><b>Связи</b>1:N — FK на стороне «многие», M:N — промежуточная таблица, 1:1 — FK + UNIQUE.</div>
+    <div><b>ON DELETE</b>RESTRICT защищает историю, CASCADE — композицию, SET NULL — необязательную связь.</div>
   </div>
 </section>
 <section class="final" id="natija">

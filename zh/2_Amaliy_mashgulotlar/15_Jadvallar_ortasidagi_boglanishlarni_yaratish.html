@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "创建表之间的关联", "lead": "在上一次实践课中，你分别创建了各张表。今天我们<b>把它们连接成一个系统</b>：外键、1:1、1:N 和 M:N 联系、中间表、自引用，以及最重要的——删除策略（CASCADE、RESTRICT、SET NULL）。成果是面向汽车站和类似 Uzum 的电商平台的<b>完整性有保证的模式</b>，你将在 SQLite 中试验它。", "duration": "2 个学时（80 分钟）", "goals": ["能够根据问题域的描述语句有依据地确定联系类型（1:1、1:N、M:N）和基数", "您可以将FOREIGN KEY置于正确的表格中，并通过REFERENCES声明", "能够通过带复合主键的中间表实现 M:N 联系", "您可以从 ON DELETE CASCADE， RESTRICT 和 SET NULL 中选择符合业务规则的策略", "能够构建自引用（层次结构），并用 UNIQUE 实现 1:1 联系", "您可以使用 JOIN 请求对链接表进行测试", "可以为您的项目制作连接矩阵和物理图表"], "plan": ["创建表之间的关联"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "创建表之间的关联", "lead": "在上一次实践课中，你分别创建了各张表。今天我们<b>把它们连接成一个系统</b>：外键、1:1、1:N 和 M:N 联系、中间表、自引用，以及最重要的——删除策略（CASCADE、RESTRICT、SET NULL）。成果是面向汽车站和类似 Uzum 的电商平台的<b>完整性有保证的模式</b>，你将在 SQLite 中试验它。", "duration": "2 个学时（80 分钟）", "goals": ["根据问题域的描述语句有依据地确定联系类型（1:1、1:N、M:N）和基数", "将外键（FOREIGN KEY）放在正确的表中，并用REFERENCES声明", "通过带复合主键的中间表实现 M:N 联系", "根据业务规则在ON DELETE CASCADE、RESTRICT和SET NULL策略中做出选择", "构建自引用（层次结构），并用 UNIQUE 实现 1:1 联系", "对关联表执行JOIN查询来检验模式", "为自己的项目制作联系矩阵和物理模式工件"], "plan": ["创建表之间的关联"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够根据问题域的描述语句有依据地确定联系类型（1:1、1:N、M:N）和基数</li><li>您可以将FOREIGN KEY置于正确的表格中，并通过REFERENCES声明</li><li>能够通过带复合主键的中间表实现 M:N 联系</li><li>您可以从 ON DELETE CASCADE， RESTRICT 和 SET NULL 中选择符合业务规则的策略</li><li>能够构建自引用（层次结构），并用 UNIQUE 实现 1:1 联系</li><li>您可以使用 JOIN 请求对链接表进行测试</li><li>可以为您的项目制作连接矩阵和物理图表</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建表之间的关联</li></ol></div></div><div class="pyto"><p>设计者规则： 每次输入外部密钥 <b>两个问题</b> 1） 这个代码可以不需要父代码吗？ （是否允许NULL） 2） 如果母代码被删除，那么子代码会怎么样？ <b>商业规则</b> 问一个客户.</p></div></section>
-<div class="hook"><b class="q">航班被取消了，这40张机票属于谁？</b><p>站长管理员从数据库中删除了被取消的安第日塔什干07：30航班.第二天，报告显示40张售票，它们不属于任何航班，还不知道退款给谁. <b>孤儿记录</b> 原因很简单，因为表之间的连接只存在于程序员的基础上，而数据库中没有. 今天我们将学习如何把一个链接写成"硬".</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据问题域的描述语句有依据地确定联系类型（1:1、1:N、M:N）和基数</li><li>将外键（FOREIGN KEY）放在正确的表中，并用REFERENCES声明</li><li>通过带复合主键的中间表实现 M:N 联系</li><li>根据业务规则在ON DELETE CASCADE、RESTRICT和SET NULL策略中做出选择</li><li>构建自引用（层次结构），并用 UNIQUE 实现 1:1 联系</li><li>对关联表执行JOIN查询来检验模式</li><li>为自己的项目制作联系矩阵和物理模式工件</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建表之间的关联</li></ol></div></div><div class="pyto"><p>设计者的规则：每写一个外键，都要问<b>两个问题</b>。1）“这条记录能脱离父记录存在吗？”（是否允许 NULL）。2）“父记录删除后，子记录怎么办？”（ON DELETE）。答案不由代码给出，而由<b>业务规则</b>决定——要向客户问清楚。</p></div></section>
+<div class="hook"><b class="q">班次删掉了——那 40 张票归谁？</b><p>汽车站管理员把已取消的“安集延 — 塔什干 07:30”班次从数据库中删掉了。第二天，报表里冒出 40 张已售车票——它们不属于任何班次，连该给谁退款都无从知晓。这样的记录叫作<b>孤儿记录</b>（orphan records）。原因只有一个：表之间的联系只存在于开发人员的脑子里，数据库里并没有。今天我们学习把联系“硬性”写进数据库本身。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">这八个关键词是关于如何处理联系的. 在你打开这个地图之前，请给我一个定义.</p>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <p class="lead-p">处理表间联系时需要的 8 个术语。翻开卡片之前，先自己说出定义。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"外部密钥 （外键）","d":"Bola jadvaldagi ustun bo‘lib, ota jadvalning birlamchi (yoki UNIQUE) kalitiga havola qiladi: <code>chipta.reys_id → reys.id</code>."},
    {"t":"引用完整性","d":"每个外部密钥值都必须指向父表中的现有记录，或者是NULL. MBBT会自动检查此规则."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>表之间的连接</strong> ER模型中的实质关系的依赖性基础 <b>外部密钥和限制</b> 连接有两个特性： <b>红衣主教</b> （每面有多少条： 1 或 N） 和 <b>没有责任</b> （孩子是否可以没有父亲的记录： <code>NOT NULL</code> 第三个常被忽视的属性是 <b>删除和更新政策</b>.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>表间联系</strong>是在关系数据库中通过<b>外键和约束</b>实现 ER 模型中实体之间的关联。联系有两个属性：<b>基数</b>（每一端有多少条记录：1 或 N）和<b>强制性</b>（子记录能否没有父记录：<code>NOT NULL</code> 或允许 NULL）。第三个常被遗忘的属性是<b>删除与更新策略</b>。</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="三种连接的图像 ，带有鸟脚符号">
+    <svg viewBox="0 0 720 300" role="img" aria-label="用“鸦脚”符号表示的三种联系">
       <defs>
         <pattern id="a15-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -678,7 +678,7 @@ code{color:var(--accent)}
         <rect x="500" y="16" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="38" fill="#EAF4FF" text-anchor="middle">talaba_pasport</text>
         <path d="M220 33H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE： 学生_护照 .</text>
+        <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: talaba_pasport.talaba_id</text>
 
         <text x="20" y="134" fill="#FDE68A" font-weight="600">1：N 时间</text>
         <rect x="70" y="116" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="138" fill="#EAF4FF" text-anchor="middle">reys</text>
@@ -686,26 +686,26 @@ code{color:var(--accent)}
         <path d="M220 133H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 124V142M240 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M480 133L500 122M480 133L500 144M478 124V142" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">在 FK 多面上： tipta.reys_id → reys.id</text>
+        <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK 在“多”端：chipta.reys_id → reys.id</text>
 
         <text x="20" y="234" fill="#FDE68A" font-weight="600">标签：</text>
         <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">学生</text>
-        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK （（学生_id， 球迷_id）</text>
+        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
         <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
         <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M230 224V242M270 233L290 222M270 233L290 244M460 222L440 233L460 244M530 224V242" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="284" fill="#AFC6E2" text-anchor="middle">M：N = 两个1：N + 中间表</text>
+        <text x="360" y="284" fill="#AFC6E2" text-anchor="middle">M:N = 两个 1:N + 一张中间表</text>
       </g>
     </svg>
-    <figcaption><b>15.1 图</b> 乌脚 （crow's foot） 的标志：直线，三角</figcaption>
+    <figcaption><b>图 15.1</b> “鸦脚”（crow’s foot）符号：短横线表示“一”，三叉表示“多”</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表 15.1 . 连接类型到SQL：执行规则</div>
-  <table><thead><tr><th>类型</th><th>示例</th><th>在哪里？</th><th>更多限制</th></tr></thead><tbody>
-    <tr><td><b>1：N 时间</b></td><td>reys  的票</td><td>多面： <code>chipta.reys_id</code></td><td><code>NOT NULL</code> 如果票不无关</td></tr>
-    <tr><td><b>1:1</b></td><td>学生  学生_护照</td><td>在任意侧面 （较少的标记，任意部分）</td><td><code>UNIQUE</code> 否则它将是1：N</td></tr>
-    <tr><td><b>标签：</b></td><td>学生学科</td><td>两个FK的间隔表</td><td>结构性 PK <code>(talaba_id, fan_id)</code> 禁止重写</td></tr>
-    <tr><td><b>层次结构</b></td><td>分类  内分类</td><td>在该表中： <code>ota_id</code></td><td>对于root的权限为NULL; 在删除时通常是RESTRICT</td></tr>
+  <div class="table-wrap"><div class="cap">表 15.1 从联系类型到 SQL：实现规则</div>
+  <table><thead><tr><th>类型</th><th>示例</th><th>FK 放在哪里</th><th>附加约束</th></tr></thead><tbody>
+    <tr><td><b>1：N 时间</b></td><td>班次 — 车票</td><td>在“多”端：<code>chipta.reys_id</code></td><td><code>NOT NULL</code>——如果车票不能脱离班次存在</td></tr>
+    <tr><td><b>1:1</b></td><td>学生 — 学生护照</td><td>在可选一端（记录较少的可选部分）</td><td><code>UNIQUE</code>——否则它仍是 1:N</td></tr>
+    <tr><td><b>标签：</b></td><td>学生 — 课程</td><td>中间表中的两个 FK</td><td>复合 PK <code>(talaba_id, fan_id)</code> 禁止重复选课</td></tr>
+    <tr><td><b>层级结构</b></td><td>类别 — 子类别</td><td>在同一张表内：<code>ota_id</code></td><td>根节点允许 NULL；删除时通常用 RESTRICT</td></tr>
   </tbody></table></div>
 
   <pre class="code"><span class="code-cap">SQLite：外键语法</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- SQLite’da FK tekshiruvi standart holatda o‘chiq!</span>
@@ -727,20 +727,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="创建链接" data-sub="实践课 15">
+<section class="sec" data-toc="创建联系" data-sub="实践课 15">
   <h2>创建表之间的关联</h2>
-  <p class="lead-p">这项工作分为三个阶段： <b>1)</b> 我们可以从字段中建立一个连接矩阵. <b>2)</b> 我们将每一个链接转换为 SQL 约束， <b>3)</b> 我们可以通过破解这个模式来验证整体是否真的有效.</p>
+  <p class="lead-p">工作分三步：<b>1)</b> 根据领域描述句编制联系矩阵，<b>2)</b> 把每个联系转换为 SQL 约束，<b>3)</b> 尝试“破坏”模式，检查完整性是否真的起作用。</p>
 
-  <h3>样本任务 1 ，车站：航班票 （1：N）</h3>
-  <p><b>条件：</b> 每次航班只有一条路线. 每次航班销售多张机票;仅提供一张机票和一个座位的机票. 已售出的机票无法取消，只能转换为"退货".</p>
+  <h3>范例任务 1：汽车站——班次与车票（1:N）</h3>
+  <p><b>题目：</b>“每个班次属于一条线路。一个班次售出多张车票；一张车票只对应一个班次和一个座位。已售出车票的班次不能删除——只能改为‘bekor’状态。”</p>
   <ol class="steps">
-    <li><div class="st-title">将链接与句子分开</div><p>在行程中 <b>多个</b> 票， 票 <b>一个</b> 航班 → 1号航班： N张票.  每一条航班只有一种方向 → 行程1 ： N个航班.</p></li>
-    <li><div class="st-title">将FK放到多边</div><p><code>chipta.reys_id → reys.id</code>, <code>reys.yonalish_id → yonalish.id</code>. 这意味着机票不会无航班 <code>NOT NULL</code>.</p></li>
-    <li><div class="st-title">从业务规则中获取删除策略</div><p>无法取消已售出的航班 → <code>ON DELETE RESTRICT</code>. 取消不是删除， <code>holat</code> 修改列 （软删除）</p></li>
-    <li><div class="st-title">增加整体性</div><p>没有人可以两次出售同一个座位： <code>UNIQUE(reys_id, orindiq)</code>这也说明了连接的部分规则，即它是排列中的唯一一个位子.</p></li>
-    <li><div class="st-title">查看图表</div><p>添加一张空机票，取消一张有机票的航班，或卖出一个座位两次 - - 这三种情况都会导致联合国错误.</p></li>
+    <li><div class="st-title">从句子中提取联系</div><p>“一个班次有<b>多</b>张车票”“一张车票对应<b>一个</b>班次” → reys 1 : N chipta。“每个班次属于一条线路” → yo‘nalish 1 : N reys。</p></li>
+    <li><div class="st-title">把 FK 放在“多”端</div><p><code>chipta.reys_id → reys.id</code>，<code>reys.yonalish_id → yonalish.id</code>。车票不能脱离班次，因此要 <code>NOT NULL</code>。</p></li>
+    <li><div class="st-title">从业务规则得出删除策略</div><p>“已售出车票的班次不能删除” → <code>ON DELETE RESTRICT</code>。取消不等于删除，而是修改 <code>holat</code> 列（软删除，soft delete）。</p></li>
+    <li><div class="st-title">附加的完整性</div><p>一个座位不能卖两次：<code>UNIQUE(reys_id, orindiq)</code>。这也是联系的一部分——它表达了“座位在班次内唯一”这条规则。</p></li>
+    <li><div class="st-title">试着“破坏”模式</div><p>给不存在的班次添加车票、删除有车票的班次、把同一座位卖两次——这三种情况下 DBMS 都应当报错。</p></li>
   </ol>
-  <div class="w-sql" data-bug data-title="示例1：破坏整体性" data-rows="9" data-desc="一个接一个地执行这些查询 （请用 -- 标注多些）. 注意每个查询都给出了什么样的错误：FOREIGN KEY constraint failed或UNIQUE constraint failed.">
+  <div class="w-sql" data-bug data-title="范例 1：尝试破坏完整性" data-rows="9" data-desc="逐条执行查询（多余的用 -- 注释掉）。观察每条会报什么错：FOREIGN KEY constraint failed 还是 UNIQUE constraint failed。">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE yonalish (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE);
@@ -761,13 +761,13 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 -- UPDATE reys SET holat = 'bekor' WHERE id = 10;
   </script></div>
 
-  <h3>模范任务2 . HEMIS：学生学科 （M： N）</h3>
-  <p><b>条件：</b> 学生可以在学期内注册多个科目，每个科目可录取多名学生. 注册日期和最终成绩将被保留. 一个学生不能在一个学期中两次注册同一科目.</p>
+  <h3>范例任务 2：HEMIS——学生与课程（M:N）</h3>
+  <p><b>题目：</b>“学生每学期选修若干门课程，每门课程有许多学生选修。要保存选课日期和最终成绩。同一学生在同一学期不能重复选同一门课程。”</p>
   <ol class="steps">
-    <li><div class="st-title">识别M： N</div><p>两边都是多，这意味着不可以把FK放在学生或学员的手上. <code>yozilish</code>.</p></li>
-    <li><div class="st-title">赋予间隔表其属性</div><p>不是学生或学科的重要因素. <b>联系方式</b> 这就是为什么他们 <code>yozilish</code> 在表格上.</p></li>
-    <li><div class="st-title">结构性 PK</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code> 不能写两次的规则是由联合国提供.</p></li>
-    <li><div class="st-title">策略</div><p>如果学生被删除 （例如，错误输入） 不需要记录： <code>ON DELETE CASCADE</code>. 如果有科目文章 ，请勿删除： <code>ON DELETE RESTRICT</code>.</p></li>
+    <li><div class="st-title">识别 M:N</div><p>两端都是“多”，因此 FK 既不能放在学生表，也不能放在课程表。需要第三张表：<code>yozilish</code>。</p></li>
+    <li><div class="st-title">给中间表设置自己的属性</div><p>日期和成绩既不属于学生，也不属于课程——它们恰恰是<b>联系</b>本身的属性。所以它们放在 <code>yozilish</code> 表中。</p></li>
+    <li><div class="st-title">复合 PK</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code>——由 DBMS 自身保证“不能重复选课”这条规则。</p></li>
+    <li><div class="st-title">策略</div><p>如果从数据库中删除一名学生（例如录入有误），他的选课记录也就不需要了：<code>ON DELETE CASCADE</code>。而有选课记录的课程不允许删除：<code>ON DELETE RESTRICT</code>。</p></li>
   </ol>
   <pre class="code"><span class="code-cap">中间表</span><span class="tk">CREATE TABLE</span> yozilish (
   talaba_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> talaba(id) <span class="tk">ON DELETE CASCADE</span>,
@@ -778,20 +778,20 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <span class="tk">PRIMARY KEY</span> (talaba_id, fan_id, semestr)
 );</pre>
 
-  <h3>模范任务 3 ，选择删除策略</h3>
-  <p>同样的技术连接在不同的企业中需要不同的策略.下面的表格显示了 项目文档所包含的 <b>链接矩阵</b>这是一个例子.</p>
-  <div class="table-wrap"><div class="cap">表15.2 连接矩阵 （示例）</div>
-  <table><thead><tr><th>父 → 子</th><th>类型</th><th>必须吗？</th><th>ON DELETE</th><th>基础 （业务规则）</th></tr></thead><tbody>
-    <tr><td>订单 → 订购人</td><td>1：N 时间</td><td>ha</td><td><b>CASCADE</b></td><td>没有序列的行是无意义的 构成</td></tr>
-    <tr><td>产品 → 客户</td><td>1：N 时间</td><td>ha</td><td><b>RESTRICT</b></td><td>销售产品的历史记录必须保存 （报告，税务）</td></tr>
-    <tr><td>快递 → 订单</td><td>1：N 时间</td><td>否</td><td><b>SET NULL</b></td><td>如果快递员退出，订单就会留下来，新来的快递员将被连接起来.</td></tr>
-    <tr><td>reys → 机票</td><td>1：N 时间</td><td>ha</td><td><b>RESTRICT</b></td><td>需要退款和报表的门票日期</td></tr>
-    <tr><td>类别 → 分类</td><td>1：N （层次结构）</td><td>否</td><td><b>RESTRICT</b></td><td>不会随机删除包含内分类的部分</td></tr>
+  <h3>范例任务 3：选择删除策略</h3>
+  <p>同样的技术性联系在不同业务中需要不同的策略。下表是写入项目文档的<b>联系矩阵</b>示例。</p>
+  <div class="table-wrap"><div class="cap">表 15.2 联系矩阵（示例）</div>
+  <table><thead><tr><th>父 → 子</th><th>类型</th><th>是否强制？</th><th>ON DELETE</th><th>依据（业务规则）</th></tr></thead><tbody>
+    <tr><td>buyurtma → buyurtma_qatori</td><td>1：N 时间</td><td>ha</td><td><b>CASCADE</b></td><td>订单行脱离订单没有意义——组合关系</td></tr>
+    <tr><td>mahsulot → buyurtma_qatori</td><td>1：N 时间</td><td>ha</td><td><b>RESTRICT</b></td><td>已售商品的历史记录必须保留（报表、税务）</td></tr>
+    <tr><td>kuryer → buyurtma</td><td>1：N 时间</td><td>否</td><td><b>SET NULL</b></td><td>快递员离职后，订单仍然保留，并指派新的快递员</td></tr>
+    <tr><td>reys → chipta</td><td>1：N 时间</td><td>ha</td><td><b>RESTRICT</b></td><td>退款和报表都需要车票历史记录</td></tr>
+    <tr><td>kategoriya → kategoriya</td><td>1:N（层级结构）</td><td>否</td><td><b>RESTRICT</b></td><td>含有子类别的分类不能被意外删除</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">对于士</span><p>布是一个强大的武器. <b>组合方式</b> 对于一个孩子，他会与父亲一起出生和死去：命令和它的行列. <b>联合组织</b> 在UML类图中，黑色的 （组合） 通常会被转换为CASCADE在数据库中.  与过程12联系起来.</p></div>
+  <div class="callout tip"><span class="ct">硕士生须知</span><p>CASCADE 是一件威力很大的武器。它适用于<b>组合关系</b>（子记录与父记录同生共死：订单及其订单行），而对<b>关联关系</b>（独立实体：商品与订单）则很危险。UML 类图中的黑色菱形（组合）在数据库中往往正是变成 CASCADE——请结合第 12 次实践课来理解。</p></div>
 
-  <h3>构造器：填写链接矩阵</h3>
-  <p>选择关键字. 每个句子的链接类型，外部密钥位置和删除策略都可由你自己来决定. 图表将根据你的选择绘制; 检查为每一行提供说明.</p>
+  <h3>构造器：填写联系矩阵</h3>
+  <p>选择一个案例。为每条语句选择联系类型、外键所在位置和删除策略。图会按照您的选择绘制；点击“检查”可看到每一行的点评。</p>
   <div class="card" id="a15-er">
     <style>
       #a15-er .a15-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -809,8 +809,8 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     </style>
     <h4 style="margin-top:0">:ik-pazl: 联系构造器</h4>
     <div class="a15-tabs"></div>
-    <svg class="a15-svg" viewBox="0 0 720 230" role="img" aria-label="连接图"></svg>
-    <div class="a15-row" style="background:none;border:none"><span class="a15-hd">商业谈话</span><span class="a15-hd">类型</span><span class="a15-hd">在哪里？</span><span class="a15-hd">在 DELETE</span></div>
+    <svg class="a15-svg" viewBox="0 0 720 230" role="img" aria-label="联系图"></svg>
+    <div class="a15-row" style="background:none;border:none"><span class="a15-hd">业务语句</span><span class="a15-hd">类型</span><span class="a15-hd">FK 在哪里</span><span class="a15-hd">ON DELETE</span></div>
     <div class="a15-rows"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a15-chk" type="button">检查</button><button class="btn sm a15-rst" type="button">↻ 重新开始</button><span class="a15-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a15-fb"></div>
@@ -897,8 +897,8 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   })();
   </script>
 
-  <h3>模拟器：当父数据被删除时会发生什么？</h3>
-  <p>这是一个像葡萄一样的小数据库. 选择一个政策，然后在任何表格中 <b>在线</b> 或根据 <b>快递员</b> 按一下列表中的"删除". 你会立即看到哪些行在子表中被删除，哪些是NULL的，或者为什么删除被拒绝.</p>
+  <h3>模拟器：删除父记录时会发生什么？</h3>
+  <p>一个类似 Uzum 的小型数据库。选择一种策略，然后点击表中任意一行<b>订单</b>或<b>快递员</b>的“删除”按钮。您会立刻看到子表中哪些行被删除、哪些变为 NULL，或者删除为什么被拒绝。</p>
   <div class="card" id="a15-cas">
     <style>
       #a15-cas .a15-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -914,16 +914,16 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     </style>
     <h4 style="margin-top:0">:ik-baza: 级联模拟器</h4>
     <div class="a15-pol">
-      <label>订单 → 订购人： <select class="a15-p1" aria-label="列策略"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
-      <label>快递 → 订单： <select class="a15-p2" aria-label="快递政策"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
-      <button class="btn sm a15-new" type="button">恢复数据库</button>
+      <label>buyurtma → buyurtma_qatori: <select class="a15-p1" aria-label="订单行的策略"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
+      <label>kuryer → buyurtma: <select class="a15-p2" aria-label="快递员的策略"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
+      <button class="btn sm a15-new" type="button">↻ 恢复数据库</button>
     </div>
     <div class="a15-g">
-      <div><h5>快递员 （）</h5><div class="table-wrap"><table class="a15-tk"></table></div></div>
-      <div><h5>订单 （父母/孩子）</h5><div class="table-wrap"><table class="a15-tb"></table></div></div>
-      <div><h5>申请人 （儿童）</h5><div class="table-wrap"><table class="a15-tq"></table></div></div>
+      <div><h5>kuryer（父表）</h5><div class="table-wrap"><table class="a15-tk"></table></div></div>
+      <div><h5>buyurtma（父表/子表）</h5><div class="table-wrap"><table class="a15-tb"></table></div></div>
+      <div><h5>buyurtma_qatori（子表）</h5><div class="table-wrap"><table class="a15-tq"></table></div></div>
     </div>
-    <div class="a15-log">选择政策并点击删除...</div>
+    <div class="a15-log">选择策略后点击“删除”……</div>
   </div>
   <script>
   (function(){
@@ -977,18 +977,18 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY 约束失败了","Sintaksis xatosi","自动添加77个航班"],"a":0},"result":"字符串： <b>添加到</b> 虽然没有77号航班.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"在设计文件中，这些特定于MBBT的设置将在单独的\"物理模型注释\"条目中记录."},
+  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint failed","Sintaksis xatosi","自动添加77个航班"],"a":0},"result":"字符串： <b>添加到</b> 虽然没有77号航班.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"在设计文件中，这些特定于MBBT的设置将在单独的\"物理模型注释\"条目中记录."},
    {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"这样可以删除多少行？","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12个</b> 一行：客户，3个订单和8个订单.","why":"一个删除就会把所有的财务记录都抹去.","more":"因此 ，链接到财务记录中至少需要一个RESTRICT （客户 → 订单）."},
-   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"第二个INSERT的结果是？","o":["现在 ，第七名学生有两个护照 .","UNIQUE 约束失败","FOREIGN KEY 约束失败了","替换第一个记录"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
+   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"第二个INSERT的结果是？","o":["现在 ，第七名学生有两个护照 .","UNIQUE constraint failed","FOREIGN KEY constraint failed","替换第一个记录"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
    {"t":"在间隔表中重复","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["添加两个行","第二个被拒绝","第二个更新了第一个","Sintaksis xatosi"],"a":0},"result":"两个行被加在一起，学生写在每一行上两次.","why":"替代人 <code>id</code> PK 无法捕获重复. 原始密钥 <code>(talaba_id, fan_id)</code> 它必须是PK或UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>FK总是多边; M：N 间隔表和组合键.</li>
-    <li>1:1 = FK + <b>UNIQUE</b>没有UNIQUE，它会变成1：N.</li>
-    <li>强制性 = <code>NOT NULL</code>任意连接 = NULL 的权限.</li>
-    <li>CASCADE 用于构成， RESTRICT 用于历史和金钱， SET NULL 用于独立的子.</li>
-    <li>在 SQLite 中 <code>PRAGMA foreign_keys = ON</code> 记住，你必须做好准备</li>
+    <li>FK 总是放在“多”的一方；M:N 用中间表加复合主键。</li>
+    <li>1:1 = FK + <b>UNIQUE</b>。没有 UNIQUE，它会悄悄变成 1:N。</li>
+    <li>强制联系 = <code>NOT NULL</code>；可选联系 = 允许 NULL。</li>
+    <li>CASCADE 用于组合关系，RESTRICT 用于历史记录和资金，SET NULL 用于独立的子记录。</li>
+    <li>在 SQLite 中，别忘了 <code>PRAGMA foreign_keys = ON</code>。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-avtobus:</span><b>汽车站</b>RESTRICT 禁止删除已售出车票的班次——售票员只能将其“取消”，退款历史得以保留。</div>
@@ -999,9 +999,9 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">简单→困难的8个任务. 17个任务被自动检查. 在SQL任务中，Check将最终数据库状态 （表格结构，外部密钥，数据） 与预期状态进行比较.</p>
+  <p class="lead-p">8 道任务，由易到难。第 1–7 题自动批改。在 SQL 任务中，“检查”会把数据库的最终状态（表结构、外键、数据）与预期状态进行比较。</p>
 
-  <div class="w-match" data-title="1. 语句和连接类型"><script type="application/json">
+  <div class="w-match" data-title="1. 语句与联系类型"><script type="application/json">
   [["每个病人都有一张医疗卡.","1:1 (FK + UNIQUE)"],
    ["医生会做多次诊断，而每次诊断只有一位医生","1:N (FK qabul jadvalida)"],
    ["患者服用多种药物，药物被处方给多个病人 （用剂量）","M:N (oraliq jadval retsept)"],
@@ -1010,7 +1010,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
    ["销售产品的历史记录将用于税收","关联 → 在删除限制"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2. 外钥匙在哪里？"><script type="application/json">
+  <div class="w-quiz" data-title="2. 外键放在哪里？"><script type="application/json">
   [{"q":"公共汽车有多个座位，只有一个座位的公共汽车 FK在哪里？","o":["orindiq.avtobus_id","avtobus.orindiq_id","oraliq jadvalda","ikkala jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda (o‘rindiq)."},
    {"q":"学生参加了多个小组，在小组中有很多学生 如何实现？","o":["azolik(talaba_id, togarak_id) oraliq jadvali","talaba.togarak_id","togarak.talaba_id","在学生表中 ， TEXT 列为"],"a":0,"e":"M:N — oraliq jadval; TEXT ro‘yxat 1NF ni buzadi."},
    {"q":"每个商店只有一个仓库，该仓库只服务于一家商店","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (UNIQUE’siz)","完成_存储区间表","不需要 FK"],"a":0,"e":"1:1 = FK + UNIQUE. UNIQUE’siz bir do‘konga ko‘p ombor bog‘lanib qoladi."},
@@ -1018,7 +1018,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
    {"q":"在什么情况下允许 FC 列为 NULL？","o":["如果连接是可选的 （订单还没有附加快递员）","Har doim","Hech qachon","Faqat M:N da"],"a":0,"e":"强制性来自商业规则：订单可以没有快递员 → NULL许可."}]
   </script></div>
 
-  <div class="w-sql" data-title="3 ，将机票表与航班联系起来" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="创建一个表： reys_id 必须 （NOT NULL），链接到 reys（id， ON DELETE RESTRICT.">
+  <div class="w-sql" data-title="3. 把 chipta 表关联到航班" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="创建 chipta(id INTEGER PRIMARY KEY, reys_id INTEGER, orindiq INTEGER, narx INTEGER) 表：reys_id 为必填（NOT NULL），引用 reys(id)，ON DELETE RESTRICT。">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE reys (id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
@@ -1041,7 +1041,7 @@ CREATE TABLE chipta (
 );
   </script></div>
 
-  <div class="w-sql" data-title="4 ， 学生的科目间表" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('yozilish') UNION ALL SELECT 'pk', name, pk FROM pragma_table_info('yozilish') WHERE pk &gt; 0 UNION ALL SELECT 'soni', COUNT(*), NULL FROM yozilish" data-desc="创建一个注册表 （学生_id，科目_id，分数）：PK  （学生_id，教师_id）;如果学生删除了记录，请将其删除 （CASCADE），不要删除 （RESTRICT）. 然后把第 1 位学生写入第 1 和 2 位的字段中，然后把第 2 位学生写入第二个字段中 （得分为 NULL）.">
+  <div class="w-sql" data-title="4. M:N：学生—课程中间表" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('yozilish') UNION ALL SELECT 'pk', name, pk FROM pragma_table_info('yozilish') WHERE pk &gt; 0 UNION ALL SELECT 'soni', COUNT(*), NULL FROM yozilish" data-desc="创建 yozilish(talaba_id, fan_id, ball) 表：PK 为 (talaba_id, fan_id)；删除学生时其选课记录一并删除（CASCADE），课程则不允许删除（RESTRICT）。然后为 1 号学生选 1 号和 2 号课程，为 2 号学生选 2 号课程（ball 保持 NULL）。">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1066,7 +1066,7 @@ CREATE TABLE yozilish (
 INSERT INTO yozilish (talaba_id, fan_id) VALUES (1, 1), (1, 2), (2, 2);
   </script></div>
 
-  <div class="w-sql" data-title="5. 在操作中尝试CASCADE" data-rows="6" data-tekshir="SELECT 'buyurtma', COUNT(*) FROM buyurtma UNION ALL SELECT 'qator', COUNT(*) FROM buyurtma_qatori UNION ALL SELECT 'mahsulot', COUNT(*) FROM mahsulot" data-desc="客户取消了102的订单，它必须从数据库中删除.用一个 DELETE请求删除它行随着CASCADE自动消失，产品应该留下来.首先查看表格.">
+  <div class="w-sql" data-title="5. 看看 CASCADE 的实际效果" data-rows="6" data-tekshir="SELECT 'buyurtma', COUNT(*) FROM buyurtma UNION ALL SELECT 'qator', COUNT(*) FROM buyurtma_qatori UNION ALL SELECT 'mahsulot', COUNT(*) FROM mahsulot" data-desc="一位顾客取消了 102 号订单，需要把它从数据库中删除。用一条 DELETE 语句删除它：订单行会因 CASCADE 自动删除，而商品必须保留。请先查看各张表。">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE mahsulot (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, narx INTEGER NOT NULL);
@@ -1083,7 +1083,7 @@ SELECT * FROM buyurtma_qatori;
 DELETE FROM buyurtma WHERE id = 102;
   </script></div>
 
-  <div class="w-sql" data-title="6. 通过中位表 JOIN" data-rows="7" data-desc="列出每个学生所读的科目：学分，学科 （名称），成绩. 如果成绩为NULL，也可以列出一行. 学分，然后按学科排序.">
+  <div class="w-sql" data-title="6. 通过中间表做 JOIN" data-rows="7" data-desc="查出每位学生选了哪些课程：fio、fan（课程名称）、ball。即使 ball 为 NULL，该行也要显示。先按 fio、再按 fan 排序。">
   <script type="text/plain" class="baza">
 CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
 CREATE TABLE fan (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL);
@@ -1103,7 +1103,7 @@ JOIN fan f ON f.id = y.fan_id
 ORDER BY t.fio, f.nomi;
   </script></div>
 
-  <div class="w-sql" data-title="7. 层次结构：自我链接" data-rows="7" data-desc="在类别表中， parent_id 将链接到该表. 删除每个内部类别的：分节 （内类名称） 和父 （母类别名称）. 不显示根类别 （ota_id NULL）. 按分节排序">
+  <div class="w-sql" data-title="7. 层次结构：自引用" data-rows="7" data-desc="在 kategoriya 表中，ota_id 引用本表。针对每个子类别，输出 bolim（子类别名称）和 ota（父类别名称）。根类别（ota_id 为 NULL）不应出现。按 bolim 排序。">
   <script type="text/plain" class="baza">
 CREATE TABLE kategoriya (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, ota_id INTEGER REFERENCES kategoriya(id) ON DELETE RESTRICT);
 INSERT INTO kategoriya VALUES (1,'Elektronika',NULL),(2,'Uy-ro‘zg‘or',NULL),(3,'Smartfonlar',1),(4,'Quloqchinlar',1),(5,'Oshxona',2),(6,'Termoslar',5),(7,'Simsiz quloqchinlar',4);
@@ -1118,31 +1118,31 @@ JOIN kategoriya o ON o.id = b.ota_id
 ORDER BY b.nomi;
   </script></div>
 
-  <h3>8. 项目文物：连接矩阵和物理图</h3>
-  <p>在第14个操作中，链接您创建的日程表 （如诊所，火车站，市场或其他选项）. 标记完成：</p>
+  <h3>8. 项目成果：联系矩阵与物理模式</h3>
+  <p>把您在实践课 14 中创建的表关联起来（您自己的案例：诊所、汽车站、电商平台或指定题目）。勾选已完成的项目：</p>
   <ul class="checklist">
-    <li data-pts="1">连接矩阵 （如表15.2）：至少6个连接</li>
-    <li data-pts="2">基于每一个链接的类型，承诺和ON DELETE业务规则</li>
-    <li data-pts="2">至少一个M： N间距表 （含结构键 + 自有属性）</li>
-    <li data-pts="1">至少有一个 1：1 （用UNIQUE） 或等级结构 （自我链接）</li>
-    <li data-pts="2">在 SQLite 中执行完整的 CREATE TABLE 脚本</li>
-    <li data-pts="1">破解测试：截图显示了3个不正确的INSERT/DELETE及其错误信息</li>
-    <li data-pts="1">与 ER 图 （draw. io） 脚本兼容</li>
+    <li data-pts="1">联系矩阵（按表 15.2 的形式）：至少 6 个联系</li>
+    <li data-pts="2">每个联系的类型、强制性和 ON DELETE 都有业务规则作为依据</li>
+    <li data-pts="2">至少一个 M:N 中间表（带复合主键和自身属性）</li>
+    <li data-pts="1">至少一个 1:1 联系（带 UNIQUE）或层次结构（自引用）</li>
+    <li data-pts="2">完整的 CREATE TABLE 脚本在 SQLite 中无错误执行</li>
+    <li data-pts="1">“破坏测试”：3 条错误的 INSERT/DELETE 及其报错信息的截图</li>
+    <li data-pts="1">ER 图（draw.io）与脚本一致</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>一侧的FK （<code>reys.chipta_id</code>)</td><td>只有一个航班票</td><td>在 FK 多边： <code>chipta.reys_id</code></td></tr>
-    <tr><td>没有 <code>'1,5,7'</code> 用行保存</td><td>JOIN，FK，索引无法工作; 失败了1NF</td><td>中间表 + 结构性 PK</td></tr>
-    <tr><td>1：1 没有 UNIQUE</td><td>连接静止为1：N</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
-    <tr><td>随处可见的 CASCADE</td><td>一次 DELETE 删除整个财务历史记录</td><td>在货币和报告链中，RESTRICT是删除而不是状态</td></tr>
-    <tr><td>SET NULL + NOT NULL 列</td><td>删除标题时发生错误 （NOT NULL constraint failed）</td><td>SET NULL 仅适用于可选的 （允许使用NULL） FK</td></tr>
-    <tr><td>不同类型的FK和PK （<code>TEXT</code> 和第 <code>INTEGER</code>)</td><td>JOIN 速度减慢，有些 UNWTO 不能创建 FK</td><td>这种FK类型与PK类型完全相同</td></tr>
-    <tr><td>SQLite 中未启用 <code>PRAGMA foreign_keys</code></td><td>完全不检查限制</td><td>每次连接时 <code>PRAGMA foreign_keys = ON;</code></td></tr>
+    <tr><td>把 FK 放在了“一”的一方（<code>reys.chipta_id</code>）</td><td>一个航班只能容纳一张机票</td><td>FK 放在“多”的一方：<code>chipta.reys_id</code></td></tr>
+    <tr><td>用字符串 <code>'1,5,7'</code> 存储 M:N</td><td>JOIN、FK、索引都失效；违反 1NF</td><td>中间表 + 复合 PK</td></tr>
+    <tr><td>1:1 联系缺少 UNIQUE</td><td>联系悄悄变成了 1:N</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
+    <tr><td>到处使用 CASCADE</td><td>一条 DELETE 就删掉全部财务历史</td><td>资金和报表链条上用 RESTRICT，用“状态”代替删除</td></tr>
+    <tr><td>SET NULL + NOT NULL 列</td><td>删除父记录时报错（NOT NULL constraint failed）</td><td>SET NULL 只用于可选的 FK（允许 NULL）</td></tr>
+    <tr><td>FK 与 PK 类型不同（<code>TEXT</code> 和 <code>INTEGER</code>）</td><td>JOIN 变慢，某些 DBMS 甚至无法创建 FK</td><td>FK 类型与 PK 类型完全一致</td></tr>
+    <tr><td>SQLite 中未启用 <code>PRAGMA foreign_keys</code></td><td>约束根本不会被检查</td><td>每次连接时 <code>PRAGMA foreign_keys = ON;</code></td></tr>
   </tbody></table></div>
-  <div class="w-sql" data-bug data-title="气流：诊所图" data-rows="12" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'unique', name, [unique] FROM pragma_index_list('karta') WHERE [unique] = 1 UNION ALL SELECT [table], [from], on_delete FROM pragma_foreign_key_list('karta')" data-desc="该图表有3个错误： （1） 病人的医疗卡可能不止一个; （2） 可以在没有医生的情况下创建，如果医生删除了就诊记录，就诊记录也会被删除; （3） 如果病人被删除了，他的就诊记录将被CASCADE丢失. 接收.医生_id NOT NULL 和 RESTRICT; 接收.病患_id RESTRICT .">
+  <div class="w-sql" data-bug data-title="找错练习：诊所数据库模式" data-rows="12" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'unique', name, [unique] FROM pragma_index_list('karta') WHERE [unique] = 1 UNION ALL SELECT [table], [from], on_delete FROM pragma_foreign_key_list('karta')" data-desc="该模式有 3 处错误：(1) 一个患者可能拥有多张病历卡；(2) 可以创建没有医生的就诊记录，而且删除医生时就诊历史也会被删除；(3) 删除患者时，其就诊历史会因 CASCADE 丢失，而为了保留病史本应禁止删除。请修正：karta.bemor_id 设为 UNIQUE；qabul.shifokor_id 设为 NOT NULL 和 RESTRICT；qabul.bemor_id 设为 RESTRICT。">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE bemor (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1174,22 +1174,22 @@ CREATE TABLE qabul (
   vaqt TEXT NOT NULL
 );
   </script></div>
-  <div class="callout note"><span class="ct">备注</span><p>蒸汽搜索检查对接表中的外部密钥，卡表上的 UNIQUE 指数和卡的 FK进行比较. <code>NOT NULL</code> 记住，你必须在你的项目保护文件中提出这个问题.</p></div>
+  <div class="callout note"><span class="ct">说明</span><p>找错练习的检查会比对 qabul 表的外键、karta 表的 UNIQUE 索引以及病历卡的 FK。也别忘了 <code>NOT NULL</code>——项目答辩时一定会问到。</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别：市场游戏的核心</h3>
-    <p>通过链接创建 4 个类似于葡萄的市场表 （按此方式写列名）. <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>终极关卡：电商平台模式的核心</h3>
+    <p>为类似 Uzum 的电商平台创建 4 张相互关联的表（列名必须照此书写）。<span class="xp">+60 XP</span></p>
     <ul>
-      <li><code>sotuvchi(id, nomi)</code> 是一个强制性和唯一的名称.</li>
-      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code> 卖方必须，如果有销售的产品不能删除 （RESTRICT）;价格 &gt; 0 （检查）</li>
+      <li><code>sotuvchi(id, nomi)</code>——nomi 必填且唯一。</li>
+      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code>——卖家必填，有已售商品的卖家不能删除（RESTRICT）；narx &gt; 0（CHECK）。</li>
       <li><code>buyurtma(id, xaridor, sana)</code>.</li>
-      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code> PK （订单_id ，产品_id）; 如果删除了订单，则也会被删除 （CASCADE）; 不能删除产品 （RESTRICT）; &gt;= 1.</li>
+      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code>——PK 为 (buyurtma_id, mahsulot_id)；删除订单时订单行一并删除（CASCADE）；商品不能删除（RESTRICT）；soni &gt;= 1。</li>
     </ul>
-    <p>接下来是测试数据：一个卖家，两个产品，一个订单和两个行. <b>建议：</b> 创建表格以父 → 子的顺序;同时保持价格 （订单时的价格） 为历史数据的故意变态化.</p>
-    <div class="w-sql" data-title="市场的核心" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
+    <p>然后添加测试数据：1 个卖家、2 个商品、1 个含 2 行的订单。<b>提示：</b>按父表 → 子表的顺序建表；在订单行中也保存价格（下单时的价格），是为保留历史数据而有意做的反规范化。</p>
+    <div class="w-sql" data-title="电商平台核心" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
     <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
     </script>
@@ -1233,7 +1233,7 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"M:N bog‘lanish relyatsion bazada qanday amalga oshiriladi?","o":["两个FK和结构PK的间隔表","在两个表格中分别加一个FK","将 ID 列表写入一个表","仅在应用程序代码中"],"a":0,"e":"M:N = ikki 1:N + oraliq jadval; tarkibiy kalit takrorni taqiqlaydi."},
    {"q":"在命令和其行之间进行连接时，最适合的方法是ON DELETE？","o":["CASCADE","RESTRICT","SET NULL","Hech qanday"],"a":0,"e":"组合：如果没有顺序，则行不存在."},
    {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — muammo nimada?","o":["不能将NULL写入NOT NULL列 当快递员被删除时发生错误","Muammo yo‘q","不能在 REFERENCES 之后写入列名","SET NULL faqat M:N uchun"],"a":0,"e":"SET NULL 只有在允许使用 NULL 的函数库时才有意义."},
@@ -1245,20 +1245,20 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是外部密钥，它提供了哪种整体性？</summary><p>子表中的父记录是链接到母数据库的列. 它保证了引用完整性：无法链接不存在的父记录.</p></details>
-    <details class="qa"><summary>为什么FK在1：N处是多边的？</summary><p>每个列只能保存一个值.这意味着该票仅适用于一条航班 <code>chipta.reys_id</code> 换句话说，这意味着航班需要将多个机票ID放在一个单元格中.</p></details>
-    <details class="qa"><summary>问：用间歇表来实现N的优点是什么？</summary><p>保存1NF，检查两个FK，禁止结构PK重复，为链接的属性 （数量，值，日期） 提供空间，并运行JOIN和索引.</p></details>
-    <details class="qa"><summary>如何选择 CASCADE， RESTRICT 和 SET NULL？</summary><p>商业规则：如果孩子与父亲一起生活和死亡 （组合）  CASCADE;孩子的历史重要 （金钱，账户）  RESTRICT;孩子独立而父亲是自愿的  SET NULL</p></details>
-    <details class="qa"><summary>什么时候需要 1：1 的连接？</summary><p>当你需要多个访问权限时，或者在多条记录中空白的可选部分时，分离少用或隐私属性 （例如学生和护照信息）.</p></details>
-    <details class="qa"><summary>什么是链接？举例说明.</summary><p>将FK链接到表的PK： <code>kategoriya.ota_id</code>, <code>xodim.rahbar_id</code>. 能够在无限深度下保存层次结构.</p></details>
-    <details class="qa"><summary>软删除是什么，它如何影响链接？</summary><p>记录不会被删除，而是 <code>holat = 'bekor'</code> 或根据 <code>ochirilgan_vaqt</code> 不会破坏FK，保存历史记录;但是你需要根据这个列过查询.</p></details>
-    <details class="qa"><summary>在 SQLite 中使用 PHP 有什么特别之处？</summary><p>打开FK检查在标准状态：每次连接 <code>PRAGMA foreign_keys = ON</code> 需要. <code>pragma_foreign_key_list('jadval')</code> 您可以通过"Facebook"查看现有的FK.</p></details>
+    <details class="qa"><summary>什么是外键？它保证哪一种完整性？</summary><p>它是子表中引用父表 PK 的列。它保证参照完整性（referential integrity）：无法引用不存在的父记录。</p></details>
+    <details class="qa"><summary>为什么 1:N 联系中 FK 放在“多”的一方？</summary><p>一列只存一个值。一张机票只属于一个航班，因此 <code>chipta.reys_id</code> 存一个值就够了。反过来做，就得把许多机票 ID 塞进航班的一个单元格里。</p></details>
+    <details class="qa"><summary>用中间表实现 M:N 有哪些优点？</summary><p>保持 1NF，两个 FK 都会被检查，复合 PK 禁止重复，联系自身的属性（分数、数量、日期）有了存放位置，JOIN 和索引都能正常工作。</p></details>
+    <details class="qa"><summary>如何在 CASCADE、RESTRICT 和 SET NULL 之间选择？</summary><p>按业务规则：子记录与父记录同生共死（组合关系）用 CASCADE；子记录的历史很重要（资金、报表）用 RESTRICT；子记录独立且父记录可选用 SET NULL。</p></details>
+    <details class="qa"><summary>什么时候需要 1:1 联系？</summary><p>用于分离很少使用或需要保密的属性（学生与护照信息）、需要不同访问权限时，或者可选部分在许多记录中为空时。</p></details>
+    <details class="qa"><summary>什么是自引用？请举例。</summary><p>指引用本表 PK 的 FK：<code>kategoriya.ota_id</code>、<code>xodim.rahbar_id</code>。它可以存储任意深度的层次结构。</p></details>
+    <details class="qa"><summary>什么是“软删除”（soft delete）？它对联系有何影响？</summary><p>记录并不真正删除，而是设置 <code>holat = 'bekor'</code> 或 <code>ochirilgan_vaqt</code>。FK 不会被破坏，历史得以保留；但查询时必须按该列进行过滤。</p></details>
+    <details class="qa"><summary>在 SQLite 中使用 FK 有什么特别之处？</summary><p>FK 检查默认关闭：每个连接都需要执行 <code>PRAGMA foreign_keys = ON</code>。可以用 <code>pragma_foreign_key_list('jadval')</code> 查看现有的 FK。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>设计数据库，创建表和它们之间的连接</b> （10小时）. 准备您选择的系统： ER图 （至少6个实质），连接矩阵 （类型，约束性，ON DELETE和基础），完整的SQLite脚本 （创建表 + 测试插入） 和断测试报告.</p>
+  <p>课程大纲中的自主学习题目：<b>“数据库设计：创建表及表之间的联系”</b>（10 学时）。针对您题目中的系统，准备 ER 图（至少 6 个实体）、联系矩阵（类型、强制性、ON DELETE 及理由）、完整的 SQLite 脚本（CREATE TABLE + 测试 INSERT）以及“破坏测试”报告。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["公交车站：航班，航班，公共汽车，司机，乘客，机票，退票.",
    "Oilaviy poliklinika: bemor, tibbiy karta (1:1), shifokor, mutaxassislik, qabul, tashxis, retsept (M:N dori).",
@@ -1274,24 +1274,24 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
    "Konferensiya tizimi: tadbir, seksiya (ierarxiya), ma’ruzachi, ma’ruza (M:N mualliflar), ishtirokchi, ro‘yxatdan o‘tish."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>完整的 ER-图：正确确定实质，枢纽性和义务</td><td>1</td></tr>
-    <tr><td>连接矩阵：每个基于ON DELETE业务规则</td><td>1</td></tr>
-    <tr><td>没有SQL脚本错误; M：N间隔表， 1：1或正确执行的等级</td><td>2</td></tr>
-    <tr><td>破解测试：至少有3个限制被证明是有效的，并且有一个JOIN检查请求</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>ER 图完整：实体、基数和强制性标注正确</td><td>1</td></tr>
+    <tr><td>联系矩阵：每个 ON DELETE 都有业务规则作为依据</td><td>1</td></tr>
+    <tr><td>SQL 脚本无错误；M:N 中间表、1:1 联系或层次结构实现正确</td><td>2</td></tr>
+    <tr><td>“破坏测试”：证明至少 3 个约束生效，并附有使用 JOIN 的验证查询</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>桥梁</b>连接应该生活在区块链中，而不是程序员的头部：这样就不会有孤儿记录了.</div>
-    <div><b>多边</b>1：N 的 FK 在子表中; M：N  是间隔表和组合键.</div>
-    <div><b>1：1 = FK + UNIQUE 在</b>在没有UNIQUE的图表中， 1：1 变为1：N.</div>
-    <div><b>没有义务</b>NOT NULL  没有记录就不存在;NULL 允许 随意连接.</div>
-    <div><b>政治与商业</b>CASCADE 组合， RESTRICT 钱和历史， SET NULL 独立的孩子.</div>
-    <div><b>检查错误</b>在使用错误的 INSERT/DELETE 测试每个限制之前，不要认为它有效.</div>
-    <div><b>艺术品</b>连接矩阵 + 物理脚本 项目文档的数据模型部分.</div>
+    <div><b>FK 是桥梁</b>联系应当存在于数据库本身，而不是程序员的脑子里：这样就不会出现孤立记录。</div>
+    <div><b>放在“多”的一方</b>1:N 中 FK 在子表；M:N 用中间表加复合主键。</div>
+    <div><b>1:1 = FK + UNIQUE</b>没有 UNIQUE，图上的 1:1 在数据库里会变成 1:N。</div>
+    <div><b>强制性</b>NOT NULL 表示“离开父记录就无法存在”；允许 NULL 表示可选联系。</div>
+    <div><b>策略来自业务</b>CASCADE 用于组合关系，RESTRICT 用于资金和历史，SET NULL 用于独立的子记录。</div>
+    <div><b>动手破坏来验证</b>在用错误的 INSERT/DELETE 试过之前，不要认为任何约束已经生效。</div>
+    <div><b>项目成果</b>联系矩阵 + 物理脚本，构成项目文档中的“数据模型”部分。</div>
   </div>
 </section>
 <section class="final" id="natija">

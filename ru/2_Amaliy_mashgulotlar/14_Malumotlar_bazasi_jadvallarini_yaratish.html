@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "Создание таблиц базы данных", "lead": "На прошлом практическом занятии мы начертили модель данных системы очереди клиники. Сегодня превратим её в <b>настоящие таблицы</b>: подберём тип каждому атрибуту и «встроим» бизнес-правила в саму базу данных ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT и FOREIGN KEY. Результат — <b>DDL-скрипт</b> вашего проекта, который вы запустите и проверите прямо здесь, в браузере.", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете выбрать соответствующий тип данных для каждого атрибута в логической модели", "Вы можете записать оператор CREATE TABLE с ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK и DEFAULT", "Вы можете превратить бизнес-правила в ограничения (цена положительная, регистрация состояния, невозможность двойной загрузки).", "FOREIGN KEY позволяет связывать таблицы и проверять целостность ссылок", "Вы можете изменить схему с помощью ALTER TABLE и DROP TABLE", "Вы можете создать полный DDL-скрипт для своего проекта и проверить его с помощью тестовых данных"], "plan": ["Создание таблиц базы данных"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "Создание таблиц базы данных", "lead": "На прошлом практическом занятии мы начертили модель данных системы очереди клиники. Сегодня превратим её в <b>настоящие таблицы</b>: подберём тип каждому атрибуту и «встроим» бизнес-правила в саму базу данных ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT и FOREIGN KEY. Результат — <b>DDL-скрипт</b> вашего проекта, который вы запустите и проверите прямо здесь, в браузере.", "duration": "2 академических часа (80 минут)", "goals": ["выбирать подходящий тип данных для каждого атрибута логической модели", "писать оператор CREATE TABLE с ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK и DEFAULT", "превращать бизнес-правила (цена положительна, статус из списка, двойное бронирование невозможно) в ограничения", "связывать таблицы с помощью FOREIGN KEY и проверять ссылочную целостность на практике", "изменять схему с помощью ALTER TABLE и DROP TABLE", "составлять полный DDL-скрипт для собственного проекта и проверять его на тестовых данных"], "plan": ["Создание таблиц базы данных"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Проектирование информационных систем</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете выбрать соответствующий тип данных для каждого атрибута в логической модели</li><li>Вы можете записать оператор CREATE TABLE с ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK и DEFAULT</li><li>Вы можете превратить бизнес-правила в ограничения (цена положительная, регистрация состояния, невозможность двойной загрузки).</li><li>FOREIGN KEY позволяет связывать таблицы и проверять целостность ссылок</li><li>Вы можете изменить схему с помощью ALTER TABLE и DROP TABLE</li><li>Вы можете создать полный DDL-скрипт для своего проекта и проверить его с помощью тестовых данных</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание таблиц базы данных</li></ol></div></div><div class="pyto"><p>Проверку в коде приложения легко обойти: другое приложение, скрипт импорта или администраторский запрос. <b>Ограничение базового уровня</b> Напишите важный бизнес-закон в двух местах: на бланке для прослушивания и на таблице.</p></div></section>
-<div class="hook"><b class="q">Может ли пациент родиться в 2099 году?</b><p>В системе клиники есть записи: дата рождения 2099-08-18, состояние приема пришло?, стоимость кардиологического посещения −150000, два пациента одновременно на одного врача. Все потому, что программисты сказали "проверяем в форме". Затем импортировано из Excel и форма исключена. Сегодня такие данные можно найти в самих базах данных. <b>не принимаемый</b> И мы создаем таблицы.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>выбирать подходящий тип данных для каждого атрибута логической модели</li><li>писать оператор CREATE TABLE с ограничениями PRIMARY KEY, NOT NULL, UNIQUE, CHECK и DEFAULT</li><li>превращать бизнес-правила (цена положительна, статус из списка, двойное бронирование невозможно) в ограничения</li><li>связывать таблицы с помощью FOREIGN KEY и проверять ссылочную целостность на практике</li><li>изменять схему с помощью ALTER TABLE и DROP TABLE</li><li>составлять полный DDL-скрипт для собственного проекта и проверять его на тестовых данных</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание таблиц базы данных</li></ol></div></div><div class="pyto"><p>Проверку в коде приложения легко обойти: другое приложение, скрипт импорта или запрос, вручную написанный администратором. А <b>ограничение на уровне базы</b> действует одинаково для всех. Поэтому важное бизнес-правило записывайте в двух местах: в форме (для удобства) и в таблице (для гарантии).</p></div></section>
+<div class="hook"><b class="q">Может ли пациент родиться в 2099 году?</b><p>В системе клиники есть такие записи: дата рождения «2099-08-18», статус приёма «keldi?», цена приёма кардиолога «−150000», к одному врачу на одно время записаны два пациента. Всё потому, что разработчики сказали: «проверим в форме». Потом сделали импорт из Excel — и форму обошли. Сегодня мы создадим таблицы так, чтобы база сама <b>не принимала</b> такие данные.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
   <h2>Ключевые понятия</h2>
-  <p class="lead-p">8 основных понятий языка определения данных (DDL). Вспомните синтаксис SQL для каждого из них.</p>
+  <p class="lead-p">8 основных понятий DDL (Data Definition Language). Попробуйте вспомнить SQL-синтаксис каждого.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"DDL (Data Definition Language)","d":"Команды SQL для определения схемы: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>Это не информация. <b>структуру</b> Это меняет их."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Создать таблицу</strong> физический этап проектирования: каждый элемент логической модели <code>CREATE TABLE</code> оператор, каждый атрибут столбец с типами и ограничениями, каждая связь <code>FOREIGN KEY</code> Ограничения (constraints) установленные на базе бизнес-правила: они <b>целостность данных</b> (integrity) обеспечивает целостность сущности (PK), целостность ссылки (FK) и целостность области (type, CHECK, NOT NULL).</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Создание таблиц</strong> — это этап физического проектирования: каждая сущность логической модели превращается в оператор <code>CREATE TABLE</code>, каждый атрибут — в столбец с типом и ограничениями, каждая связь — в <code>FOREIGN KEY</code>. Ограничения (constraints) — это встроенные в базу бизнес-правила: они обеспечивают <b>целостность данных</b> (integrity) — целостность сущности (PK), ссылочную целостность (FK) и доменную целостность (тип, CHECK, NOT NULL).</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 270" role="img" aria-label="Переключить логическую модель на CREATE TABLE">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Переход от логической модели к CREATE TABLE">
       <defs>
         <pattern id="a14-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a14-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -676,42 +676,42 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#AFC6E2">
         <rect x="20" y="30" width="200" height="200" rx="4" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="30" width="200" height="24" rx="4" fill="rgba(125,211,252,.18)"/>
-        <text x="120" y="47" fill="#7DD3FC" text-anchor="middle" font-weight="600">Логическое</text>
-        <text x="32" y="78" fill="#FDE68A">Идентификатор пациента</text>
-        <text x="32" y="100">   фио обязательно</text>
-        <text x="32" y="122">   jshshir одиночный, 14 знаков</text>
-        <text x="32" y="144">   телефон необязательный</text>
-        <text x="32" y="166">   дата рождения 1900...сегодня</text>
-        <text x="32" y="188">   состояние активное / архив</text>
-        <text x="32" y="210" fill="#34D399">   (правила из реестра)</text>
+        <text x="120" y="47" fill="#7DD3FC" text-anchor="middle" font-weight="600">BEMOR (логическая)</text>
+        <text x="32" y="78" fill="#FDE68A">PK bemor_id</text>
+        <text x="32" y="100">   fio      обязательно</text>
+        <text x="32" y="122">   jshshir  уникален, 14 знаков</text>
+        <text x="32" y="144">   telefon  необязательно</text>
+        <text x="32" y="166">   tug_sana 1900…сегодня</text>
+        <text x="32" y="188">   holat    faol/arxiv</text>
+        <text x="32" y="210" fill="#34D399">   (правила из словаря)</text>
         <path d="M224 130H276" stroke="#FDE68A" stroke-width="2" marker-end="url(#a14-ar)"/>
         <text x="250" y="120" fill="#FDE68A" text-anchor="middle" font-size="10">DDL</text>
         <rect x="280" y="30" width="420" height="200" rx="4" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
-        <text x="292" y="54" fill="#FDE68A">CREATE TABLE не работает (</text>
-        <text x="292" y="76"><tspan fill="#EAF4FF">  bemor_id</tspan> INTEGER <tspan fill="#FDE68A">Ключ первичный</tspan>,</text>
-        <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">НОТ NULL</tspan>,</text>
-        <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">НОТ NULL UNIQUE</tspan></text>
+        <text x="292" y="54" fill="#FDE68A">CREATE TABLE bemor (</text>
+        <text x="292" y="76"><tspan fill="#EAF4FF">  bemor_id</tspan> INTEGER <tspan fill="#FDE68A">PRIMARY KEY</tspan>,</text>
+        <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">NOT NULL</tspan>,</text>
+        <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">NOT NULL UNIQUE</tspan></text>
         <text x="292" y="142">           <tspan fill="#FDE68A">CHECK</tspan> (length(jshshir) = 14),</text>
         <text x="292" y="164"><tspan fill="#EAF4FF">  телефон</tspan>  TEXT,</text>
-        <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> (дата рождения &gt;= '1900-01-01'),</text>
-        <text x="292" y="208"><tspan fill="#EAF4FF">  статус</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> " активный ";</text>
-        <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">гарантированное ограничение на каждом правиле базе</text>
+        <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> (tug_sana &gt;= '1900-01-01'),</text>
+        <text x="292" y="208"><tspan fill="#EAF4FF">  статус</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> 'faol' );</text>
+        <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">каждое правило — гарантированное в базе ограничение</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 14.1 .</b> Правила словаря данных преобразуются в ограничения CREATE TABLE</figcaption>
+    <figcaption><b>Рис. 14.1.</b> Правила из словаря данных превращаются в ограничения CREATE TABLE</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Таблица 14.1 . Ограничения и защищаемые ими бизнес-правила</div>
-  <table><thead><tr><th>Ограничение</th><th>Синтаксис (SQLite)</th><th>Положение в клинике</th><th>Ошибка при сбое</th></tr></thead><tbody>
-    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>единый номер каждого пациента</td><td>Ограничение UNIQUE не удалось</td></tr>
-    <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>безымянный больной не записывается</td><td>Ограничение NOT NULL</td></tr>
-    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>один человек одна карта; один прием за раз</td><td>Ограничение UNIQUE не удалось</td></tr>
-    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>цена положительная, состояние списка</td><td>Ограничение CHECK failed</td></tr>
-    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>новый прием ожидается</td><td>(заполняется значение , а не ошибка )</td></tr>
-    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>отсутствующему пациенту - нет</td><td>Ограничение FOREIGN KEY не удалось</td></tr>
+  <div class="table-wrap"><div class="cap">Таблица 14.1. Ограничения и защищаемые ими бизнес-правила</div>
+  <table><thead><tr><th>Ограничение</th><th>Синтаксис (SQLite)</th><th>Правило в клинике</th><th>Ошибка при нарушении</th></tr></thead><tbody>
+    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>у каждого пациента уникальный номер</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>пациента без имени записать нельзя</td><td>NOT NULL constraint failed</td></tr>
+    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>один человек — одна карта; на одно время один приём</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>цена положительна, статус из списка</td><td>CHECK constraint failed</td></tr>
+    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>новый приём попадает в базу как «kutilmoqda»</td><td>(это не ошибка — значение подставляется)</td></tr>
+    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>нет приёма для несуществующего пациента</td><td>FOREIGN KEY constraint failed</td></tr>
   </tbody></table></div>
 
-  <div class="callout note"><span class="ct">Свойства SQLite</span><p>Обучение в браузере работает на SQLite. Помните о трех вещах: (1) виды на основе близости <code>TEXT</code> Вы также можете написать число в колонке, так что это важно. <code>CHECK</code> (2) дата не является отдельным видом <code>'YYYY-MM-DD'</code> в виде TEXT , он правильно упорядочен; (3) проверка ФК <code>PRAGMA foreign_keys = ON;</code> В PostgreSQL он используется только для определённых целей. <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code> И ФК всегда включен.</p></div>
+  <div class="callout note"><span class="ct">Особенности SQLite</span><p>Упражнения в браузере работают на SQLite. Запомните три вещи: (1) типы работают по «родству» — в столбец <code>TEXT</code> можно записать и число, поэтому в важных местах ставят <code>CHECK</code>; (2) отдельного типа даты нет — это TEXT вида <code>'YYYY-MM-DD'</code>, он правильно сортируется; (3) проверка FK включается командой <code>PRAGMA foreign_keys = ON;</code>. А в PostgreSQL есть <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code>, и FK всегда включены.</p></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"<code>CREATE TABLE</code> Команда DML (управление данными).","a":false,"e":"Это DDL: определяет структуру. DML INSERT, UPDATE, DELETE, SELECT."},
@@ -723,15 +723,15 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Создание таблиц" data-sub="Практическое занятие 14">
   <h2>Создание таблиц базы данных</h2>
-  <p class="lead-p">Артефакт действия <b>Скрипт DDL</b>СТРАНИЦА Таблицы для каждой таблицы модели данных в процедуре 13: создание таблицы ограничений и список "плохих" INSERT, которые проверяют каждый из этих ограничений.</p>
+  <p class="lead-p">Артефакт занятия — <b>«DDL-скрипт»</b>: CREATE TABLE для каждой таблицы вашей модели данных из 13-го занятия, пояснения к ограничениям и список «плохих» INSERT, проверяющих каждое ограничение. Сначала вместе напишем два примера, затем в симуляторе будем «включать и выключать» ограничения.</p>
 
-  <h3>Типовое задание 1 . Таблицы специальности и врача</h3>
-  <p><b>Условие:</b> по данным словаря: название специальности обязательное и не дублируемое, цена обязательная и положительная; Ф.И.О. врача обязательное, телефон единый (у двух врачей не может быть одного номера), каждый врач относится к существующей специальности.</p>
+  <h3>Пример 1. Таблицы Mutaxassislik и Shifokor</h3>
+  <p><b>Условие:</b> по словарю данных: название специальности обязательно и не повторяется, цена обязательна и положительна; Ф.И.О. врача обязательно, телефон уникален (у двух врачей не может быть одного номера), каждый врач относится к существующей специальности.</p>
   <ol class="steps">
-    <li><div class="st-title">Порядок: сначала таблица ota</div><p>Врач ссылается на специальность, то есть <code>mutaxassislik</code> В DDL-скрипте таблицы записываются в порядке зависимости ФК (а при удалении - обратно).</p></li>
-    <li><div class="st-title">Выберите типы</div><p>Идентификатор <code>INTEGER</code>; имя, Ф.И.О., телефон <code>TEXT</code> (не телефонный номер: +998... и нули в начале должны быть сохранены, арифметика с ним не производится); цена целый сум <code>INTEGER</code> (не используется REAL для денег ошибки округления).</p></li>
-    <li><div class="st-title">Преобразовать слова в словарь в ограничения</div><p>обязательно → <code>NOT NULL</code>; не повторяется → <code>UNIQUE</code>; совпадение → <code>CHECK (narx &gt; 0)</code>; относящееся к существующей специальности → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
-    <li><div class="st-title">Подумайте о тесте</div><p>Напишите один INSERT для каждого ограничения, который его нарушит: цена 0, анонимный врач, дублированный телефон, несуществующий специалист_id = 99.</p></li>
+    <li><div class="st-title">Порядок: сначала «родительская» таблица</div><p>Врач ссылается на специальность, значит, <code>mutaxassislik</code> создаётся первой. В DDL-скрипте таблицы пишут в порядке зависимостей по FK (а удаляют — в обратном порядке).</p></li>
+    <li><div class="st-title">Выберите типы</div><p>Идентификатор — <code>INTEGER</code>; название, Ф.И.О., телефон — <code>TEXT</code> (телефон — не число: «+998…» и ведущие нули должны сохраняться, арифметику с ним не выполняют); цена — целое <code>INTEGER</code> в сумах (REAL для денег не используют из-за ошибок округления).</p></li>
+    <li><div class="st-title">Превратите слова словаря в ограничения</div><p>«обязательно» → <code>NOT NULL</code>; «не повторяется» → <code>UNIQUE</code>; «положительное» → <code>CHECK (narx &gt; 0)</code>; «относится к существующей специальности» → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
+    <li><div class="st-title">Продумайте проверку</div><p>Для каждого ограничения напишите один INSERT, нарушающий его: цена 0, врач без имени, повторяющийся телефон, несуществующий mutax_id = 99. Если база примет хоть один из них, ограничения нет или оно неверно.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">klinika.sql — часть 1</span><span class="tk">CREATE TABLE</span> mutaxassislik (
     mutax_id  <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
@@ -745,8 +745,8 @@ code{color:var(--accent)}
     mutax_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> mutaxassislik(mutax_id)
 );</pre>
 
-  <p>Теперь попробуйте. Скрипт создаст таблицы, добавит правильные записи и в конце <b>преднамеренная ошибка</b> Зачитывает сообщение об ошибке, затем изменяет значения в последнем ряду и проверяет другие ограничения: <code>-5</code>, наименование <code>NULL</code>, mutax_id <code>99</code> Сделайте это.</p>
-  <div class="w-sql" data-bug data-title="Проверка ограничений" data-rows="14" data-desc="PRAGMA foreign_keys = ON Включает проверку ФК в SQLite. Скрипт останавливается после каждой строки INSERT: посмотрите, сколько строк написано с помощью кнопки Tables .">
+  <p>Теперь попробуйте. Скрипт создаёт таблицы, добавляет верные записи и в конце выполняет <b>намеренно ошибочный</b> INSERT. Прочитайте сообщение об ошибке, затем измените значения в последней строке и «ударьте» по другим ограничениям: сделайте цену <code>-5</code>, название <code>NULL</code>, mutax_id — <code>99</code>.</p>
+  <div class="w-sql" data-bug data-title="Испытайте ограничения" data-rows="14" data-desc="PRAGMA foreign_keys = ON включает проверку FK в SQLite. После каждого ошибочного INSERT скрипт останавливается: кнопкой «Таблицы» посмотрите, сколько строк записано.">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -769,13 +769,13 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Karimov Anvar', '+9989011
 INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+998902220022', 99);
   </script></div>
 
-  <h3>Типовое задание 2 . График приема: запрещение двойного занятия</h3>
-  <p><b>Условие:</b> прием ссылается на пациента и врача; дата и время обязательны; состояние может быть только ожидается, пришло, не пришло, отменилось, новый прием автоматически ожидает; <b>на одного врача одновременно не выписываются два больных</b>Ни один больной не может быть в двух местах одновременно.</p>
+  <h3>Пример 2. Таблица Qabul: запрет двойного бронирования</h3>
+  <p><b>Условие:</b> приём ссылается на пациента и врача; дата и время обязательны; статус может быть только «kutilmoqda», «keldi», «kelmadi» или «bekor», новый приём автоматически «kutilmoqda»; <b>к одному врачу на одно время нельзя записать двух пациентов</b>; и один пациент не может быть в двух местах одновременно.</p>
   <ol class="steps">
-    <li><div class="st-title">Значение из списка → CHECK ... IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. Альтернатива отдельно <code>qabul_holati</code> Справочная таблица и ФК: если список часто меняется, это удобно.</p></li>
-    <li><div class="st-title">Одновременно → UNIQUE со всем содержанием</div><p>Это правило не касается одного столбца. <b>соединение трех столбцов</b> о: <code>UNIQUE (shifokor_id, sana, vaqt)</code> и <code>UNIQUE (bemor_id, sana, vaqt)</code>Это требование записывается в коде приложения как SELECT сначала, а затем INSERT, когда два регистратора нажимают за одну секунду и обе записи проходят; ограничение базы гарантирует также состояние гонки (race condition).</p></li>
-    <li><div class="st-title">Проверка формата</div><p>Поскольку дата является TEXT , вы можете также блокировать неверные записи с помощью CHECK: <code>CHECK (sana = date(sana))</code> Отклоняет несуществующую дату , например 2026-02-30 (в SQLite <code>date()</code> возвращает NULL для недействительной даты).</p></li>
-    <li><div class="st-title">Ссылки только основание</div><p>До настоящего времени ФК рассматривались как обычные <code>REFERENCES</code> Что произойдет , когда первая запись будет удалена (<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>), 1:1 и M:N соединений <b>Операция No 15</b>Тема семинара.</p></li>
+    <li><div class="st-title">Значение из списка → CHECK … IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. Альтернатива — отдельная справочная таблица <code>qabul_holati</code> и FK: она удобнее, если список часто меняется.</p></li>
+    <li><div class="st-title">«Одно на одно время» → составной UNIQUE</div><p>Правило касается не одного столбца, а <b>сочетания трёх столбцов</b>: <code>UNIQUE (shifokor_id, sana, vaqt)</code> и <code>UNIQUE (bemor_id, sana, vaqt)</code>. Если реализовать это требование в коде приложения как «сначала SELECT, потом INSERT», то при нажатии двух регистраторов в одну секунду пройдут обе записи; ограничение в базе гарантирует соблюдение даже при состоянии гонки (race condition).</p></li>
+    <li><div class="st-title">Проверка формата</div><p>Поскольку дата — это TEXT, неверные записи тоже можно отсечь через CHECK: <code>CHECK (sana = date(sana))</code> отклонит несуществующую дату вроде «2026-02-30» (в SQLite <code>date()</code> возвращает NULL для неверной даты).</p></li>
+    <li><div class="st-title">Связи — только основы</div><p>Пока пишем FK простым <code>REFERENCES</code>. Что происходит при удалении родительской записи (<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>) и как реализовать связи 1:1 и M:N — тема <b>15-го занятия</b>.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">klinika.sql — часть 2</span><span class="tk">CREATE TABLE</span> qabul (
     qabul_id    <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
@@ -790,8 +790,8 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     <span class="tk">UNIQUE</span> (bemor_id, sana, vaqt)
 );</pre>
 
-  <h3>Симулятор: включить ограничения и провести INSERT</h3>
-  <p>Слева <code>bemor</code> ограничения таблицы. Включите и отключите их Справа автоматически обновляется DDL. Выполнить 8 INSERTs Кнопка последовательно добавляет 8 записей из регистрации, импорта и мобильного приложения: какие будут отвергнуты и почему? <b>блокирование всех плохих записей и перенос хороших</b>.</p>
+  <h3>Симулятор: включайте ограничения и «пропускайте» INSERT</h3>
+  <p>Слева — ограничения таблицы <code>bemor</code>. Включайте и выключайте их — справа DDL обновляется автоматически. Кнопка «Выполнить 8 INSERT» по очереди добавляет 8 записей, пришедших из регистратуры, импорта и мобильного приложения: какие будут отклонены и почему? Цель — <b>отсечь все плохие записи и пропустить хорошие</b>.</p>
   <div class="card" id="a14-sim">
     <style>
       #a14-sim .a14-g{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:12px}
@@ -813,7 +813,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
       <div class="a14-opts"></div>
       <pre class="a14-ddl"></pre>
     </div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a14-run" type="button">Выполнить 8 INSERT</button><button class="btn sm a14-all" type="button">Включить все</button><button class="btn sm a14-none" type="button">Удалить все</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a14-run" type="button">Выполнить 8 INSERT</button><button class="btn sm a14-all" type="button">Включить всё</button><button class="btn sm a14-none" type="button">Выключить все</button></div>
     <div class="a14-tw"><div class="table-wrap"><table class="a14-res"></table></div></div>
     <div class="a14-fb"></div>
   </div>
@@ -846,7 +846,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
       l.querySelector('input').onchange=function(e){ on[c.k]=e.target.checked; drawDDL(); res.innerHTML=''; fb.textContent=''; }; opts.appendChild(l); }); }
     function B(s){ return '<b>'+s+'</b>'; }
     function drawDDL(){
-      var L=['CREATE TABLE не работает (',
+      var L=['CREATE TABLE bemor (',
         '  bemor_id INTEGER'+(on.pk?' '+B('PRIMARY KEY'):'')+',',
         '  fio      TEXT'+(on.nn?' '+B('NOT NULL'):'')+',',
         '  jshshir  TEXT'+(on.uq?' '+B('UNIQUE'):'')+(on.len?' '+B('CHECK')+' (length(jshshir) = 14)':'')+',',
@@ -882,20 +882,20 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   })();
   </script>
 
-  <div class="callout tip"><span class="ct">Консультация проектировщика</span><p>Обратите внимание на строку 5 симулятора: <code>bemor_id</code> не указано, но SQLite автоматически присваивает ему номер при включении PRIMARY KEY. Поэтому вы обычно не вводите искусственный ключ в INSERT: <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. Когда PK отключается, то и повторение id, и NULL id пропадают запись не может быть обнаружена или удалена позже.</p></div>
+  <div class="callout tip"><span class="ct">Совет проектировщика</span><p>Обратите внимание на 5-ю строку в симуляторе: <code>bemor_id</code> не задан, но при включённом PRIMARY KEY SQLite сам присвоил ему номер. Поэтому суррогатный ключ в INSERT обычно не пишут: <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. А если PK выключен, пройдут и повторяющийся id, и NULL id — такую запись потом нельзя ни определить, ни удалить.</p></div>
 
   <h3>Изменение схемы: ALTER и DROP</h3>
-  <p>Требования после запуска системы также меняются: создать электронное письмо для пациента, удалить старый график. Для этого не нужно создавать новый график <b>миграция</b> Напишите.</p>
-  <div class="table-wrap"><div class="cap">Таблица 14.2 . Команды изменения схемы</div>
-  <table><thead><tr><th>Назначение</th><th>SQL</th><th>Примечание</th></tr></thead><tbody>
-    <tr><td>добавление столбца</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>DEFAULT требуется для старых строк при добавлении столбца NOT NULL</td></tr>
-    <tr><td>переименовать столбец</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>коды приложений и запросы также обновляются</td></tr>
-    <tr><td>переименовать таблицу</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>Проверка ссылок на ФК</td></tr>
-    <tr><td>Удалить таблицу</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>утеряется вместе с данными; сначала создана резервная копия</td></tr>
+  <p>Требования меняются и после запуска системы: «добавьте пациенту email», «уберите старую таблицу». Для этого таблицу не пересоздают — пишут <b>миграцию</b>.</p>
+  <div class="table-wrap"><div class="cap">Таблица 14.2. Команды изменения схемы</div>
+  <table><thead><tr><th>Назначение</th><th>SQL</th><th>Внимание</th></tr></thead><tbody>
+    <tr><td>добавление столбца</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>при добавлении столбца NOT NULL для старых строк обязателен DEFAULT</td></tr>
+    <tr><td>переименование столбца</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>код приложения и запросы тоже обновляются</td></tr>
+    <tr><td>переименование таблицы</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>проверьте ссылки FK</td></tr>
+    <tr><td>удаление таблицы</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>пропадает вместе с данными; сначала резервная копия</td></tr>
   </tbody></table></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <div class="w-trials" data-title="Что говорит База?"><script type="application/json">
+  <div class="w-trials" data-title="Что скажет база?"><script type="application/json">
   [{"t":"UNIQUE и NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"Что произойдёт со вторым INSERT?","o":["Успешные NULL не равны друг другу","UNIQUE xatosi","Ошибка NOT NULL","Jadval o‘chadi"],"a":0},"result":"Вы можете записать обе строки.","why":"В стандарте SQL NULL неизвестный не равен двум неизвестным. UNIQUE сравнивает только определенные значения (такие как SQLite, PostgreSQL, MySQL).","more":"Телефон обязателен, <code>NOT NULL UNIQUE</code> вместе."},
    {"t":"Количество столбцов TEXT","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"Что делает SQLite?","o":["Принимает: название в виде текста \"123\", цена - как текст \"цена\"","Возвращает ошибку типа","цена записывается как 0","Записывается только имя"],"a":0},"result":"Записывается строка без ошибок.","why":"SQLite поддерживает типы по близости: текст, который не может быть переведен в число, остается текстом в столбце INTEGER. PostgreSQL сообщает об ошибке здесь.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
    {"t":"Добавить столбец NOT NULL","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["Ошибка: колонка NOT NULL требует DEFAULT","Добавляется столбец, 500 строк - пустой ряд","Удалить 500 строк","Добавляется столбец с значением \" город \""],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"Неизвестно, каким образом старый 500-й ряд будет перемещаться в новый столбец NOT NULL нарушается.","more":"Правильно: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, затем записывает истинные значения в UPDATE."},
@@ -903,11 +903,11 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>Обязательное → NOT NULL, Не повторяемое → UNIQUE, Только это → CHECK ... IN, Если не предоставлено → DEFAULT.</li>
-    <li>Многоколонковое правило (один прием за раз) содержащий UNIQUE (врач_id, дата, время).</li>
-    <li>Деньги INTEGER (тийин/сум), телефон и ДШГИР TEXT, дата 'YYY-MM-DD'.</li>
-    <li>Таблицы создаются в порядке ФК: сначала родитель, затем ребенок. В SQLite PRAGMA foreign_keys = ON</li>
-    <li>Напишите один тест INSERT для каждого ограничения, который его нарушит.</li>
+    <li>«Обязательно» → NOT NULL, «не повторяется» → UNIQUE, «только эти» → CHECK … IN, «если не задано» → DEFAULT.</li>
+    <li>Правило на несколько столбцов («на одно время один приём») — составной UNIQUE (shifokor_id, sana, vaqt).</li>
+    <li>Деньги — INTEGER (тийины/сумы), телефон и ПИНФЛ — TEXT, дата — 'YYYY-MM-DD'.</li>
+    <li>Таблицы создаются в порядке FK: сначала родительская, потом дочерняя. В SQLite — PRAGMA foreign_keys = ON.</li>
+    <li>Для каждого ограничения напишите один проверочный INSERT, нарушающий его.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>HEMIS</b><code>CHECK (ball BETWEEN 0 AND 100)</code> — если преподаватель случайно напишет 870, база не примет.</div>
@@ -918,9 +918,9 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">10 заданий в порядке от простого к сложному . В SQL-заданиях проверяются таблицы , созданные вами <b>структуру</b> (названия и порядок столбцов, типы, количество NOT NULL, PK, UNIQUE и CHECK) сопоставляет поэтому напишите названия точно так же, как в условиях. Задача 10 DDL-скрипт вашего проекта</p>
+  <p class="lead-p">10 заданий от простых к сложным. В SQL-заданиях проверка сравнивает <b>структуру</b> созданных вами таблиц (названия и порядок столбцов, типы, NOT NULL, PK, число UNIQUE и CHECK), поэтому пишите имена точно как в условии. 10-е задание — DDL-скрипт вашего проекта.</p>
 
-  <div class="w-match" data-title="1 . Бизнес-правило и ограничение"><script type="application/json">
+  <div class="w-match" data-title="1. Бизнес-правило и ограничение"><script type="application/json">
   [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
    ["Невозможно открыть две карты больного с одним ИВЛ","UNIQUE"],
    ["Цена приема должна быть положительной","CHECK (narx > 0)"],
@@ -930,7 +930,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
    ["Единый номер каждого приема","PRIMARY KEY"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2.Какой INSERT будет отвергнут?"><script type="application/json">
+  <div class="w-quiz" data-title="2. Какой INSERT будет отклонён?"><script type="application/json">
   [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' повторяется UNIQUE. NULL цена проходит CHECK (NULL &gt; 0 неизвестно, не отклоняется), а NULL id получает автоматический номер."},
    {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> В результате?","o":["Ошибка CHECK большая буква другое значение","записывается как \" прибыл \"","записывается как &amp; quot; ожидается &amp; quot;","NULL yoziladi"],"a":0,"e":"Текст чувствителен к букве сравнения: 'Cel' ≠ 'came'. Поэтому важно, чтобы в приложении значения были выбраны из списка (select)."},
    {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","Ошибка CHECK","0 ga almashtiriladi","Заменить на DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
@@ -938,7 +938,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
    {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"Пациент 5 не существует нарушается целостность ссылки. NULL FK будет воспринято как все еще не связанный"}]
   </script></div>
 
-  <div class="w-sql" data-title="3 . Таблица специальностей" data-rows="7" data-desc="Создайте таблицу: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — обязательное и уникальное, narx INTEGER — обязательное и положительное). Столбцы именно в этом порядке." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
+  <div class="w-sql" data-title="3. Таблица mutaxassislik" data-rows="7" data-desc="Создайте таблицу: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — обязательное и уникальное, narx INTEGER — обязательное и положительное). Столбцы именно в этом порядке." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -956,7 +956,7 @@ CREATE TABLE mutaxassislik (
 );
   </script></div>
 
-  <div class="w-sql" data-title="4 . Таблица больного" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT обязательное, jshshir TEXT обязательное, уникальное и длиной ровно 14, telefon TEXT необязательное, tug_sana TEXT обязательное и не раньше 1900-01-01). Всего 2 CHECK." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
+  <div class="w-sql" data-title="4. Таблица bemor" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT обязательное, jshshir TEXT обязательное, уникальное и длиной ровно 14, telefon TEXT необязательное, tug_sana TEXT обязательное и не раньше 1900-01-01). Всего 2 CHECK." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -976,7 +976,7 @@ CREATE TABLE bemor (
 );
   </script></div>
 
-  <div class="w-sql" data-title="5.Таблица приема: DEFAULT, CHECK и UNIQUE с содержанием" data-rows="12" data-desc="Таблицы bemor и shifokor готовы. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER обязательное FK → bemor, shifokor_id INTEGER обязательное FK → shifokor, sana TEXT обязательное, vaqt TEXT обязательное, holat TEXT обязательное, значение по умолчанию 'kutilmoqda', только 'kutilmoqda','keldi','kelmadi','bekor'). У одного врача на одну дату и время — один приём (составной UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
+  <div class="w-sql" data-title="5. Таблица qabul: DEFAULT, CHECK и составной UNIQUE" data-rows="12" data-desc="Таблицы bemor и shifokor готовы. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER обязательное FK → bemor, shifokor_id INTEGER обязательное FK → shifokor, sana TEXT обязательное, vaqt TEXT обязательное, holat TEXT обязательное, значение по умолчанию 'kutilmoqda', только 'kutilmoqda','keldi','kelmadi','bekor'). У одного врача на одну дату и время — один приём (составной UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
   <script type="text/plain" class="baza">
 CREATE TABLE bemor (bemor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1000,7 +1000,7 @@ CREATE TABLE qabul (
 );
   </script></div>
 
-  <div class="w-sql" data-title="6.ВСЕ: расписание студентов" data-rows="8" data-desc="student ((student_id INTEGER PRIMARY KEY, fio TEXT обязательный, группа TEXT обязательная, курс INTEGER обязательный, от 1 до 4 (BETWEEN), email TEXT необязательный, но не повторяемый)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('talaba')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('talaba') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='talaba') AS check_soni">
+  <div class="w-sql" data-title="6. HEMIS: таблица talaba" data-rows="8" data-desc="talaba(talaba_id INTEGER PRIMARY KEY, fio TEXT обязательно, guruh TEXT обязательно, kurs INTEGER обязательно, от 1 до 4 (BETWEEN), email TEXT необязательно, но не повторяется)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('talaba')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('talaba') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='talaba') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -1019,7 +1019,7 @@ CREATE TABLE talaba (
 );
   </script></div>
 
-  <div class="w-sql" data-title="7 . Виноград: график урожая" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT обязательное, narx INTEGER обязательное и положительное, qoldiq INTEGER обязательное, значение по умолчанию 0, не может быть отрицательным). Всего 2 CHECK. Проверка сравнивает и значение qoldiq по умолчанию." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
+  <div class="w-sql" data-title="7. Uzum: таблица mahsulot" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT обязательное, narx INTEGER обязательное и положительное, qoldiq INTEGER обязательное, значение по умолчанию 0, не может быть отрицательным). Всего 2 CHECK. Проверка сравнивает и значение qoldiq по умолчанию." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -1037,7 +1037,7 @@ CREATE TABLE mahsulot (
 );
   </script></div>
 
-  <div class="w-sql" data-title="Автовокзал: миграция ALTER TABLE" data-rows="5" data-desc="в расписании рейсов 3 рейса. Добавьте колонку INTEGER_numbers: обязательное, стандартное значение 50 (у старых рейсов тоже должно быть 50). Затем измените его на 45 для рейса AND-TSH-07 (UPDATE)." data-tekshir="SELECT r.reys_kodi, r.orinlar_soni, (SELECT [notnull] FROM pragma_table_info('reys') WHERE name='orinlar_soni') AS majburiy FROM reys r ORDER BY r.reys_kodi">
+  <div class="w-sql" data-title="8. Автовокзал: миграция ALTER TABLE" data-rows="5" data-desc="В таблице reys 3 рейса. Добавьте в неё столбец orinlar_soni INTEGER: обязательный, значение по умолчанию 50 (старые рейсы тоже должны получить 50). Затем для рейса AND-TSH-07 измените его на 45 (UPDATE)." data-tekshir="SELECT r.reys_kodi, r.orinlar_soni, (SELECT [notnull] FROM pragma_table_info('reys') WHERE name='orinlar_soni') AS majburiy FROM reys r ORDER BY r.reys_kodi">
   <script type="text/plain" class="baza">
 CREATE TABLE reys (reys_id INTEGER PRIMARY KEY, reys_kodi TEXT NOT NULL UNIQUE, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
 INSERT INTO reys (reys_kodi, yonalish, jonash) VALUES ('AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00'),('AND-FAR-09','Andijon – Farg‘ona','2026-04-01 09:30'),('AND-NAM-11','Andijon – Namangan','2026-04-01 11:00');
@@ -1050,7 +1050,7 @@ ALTER TABLE reys ADD COLUMN orinlar_soni INTEGER NOT NULL DEFAULT 50;
 UPDATE reys SET orinlar_soni = 45 WHERE reys_kodi = 'AND-TSH-07';
   </script></div>
 
-  <div class="w-sql" data-title="9 . Ограничения вратазабон: только правильные записи" data-rows="10" data-desc="В скрипте есть 6 INSERT; некоторые из них нарушают ограничения и останавливают скрипт. Проверьте, прочитав ошибку, и удалите (не изменяйте) все INSERT, которые нарушают ограничение. В результате в таблице пациента должны остаться только правильные записи." data-tekshir="SELECT fio, jshshir FROM bemor ORDER BY jshshir">
+  <div class="w-sql" data-title="9. Ограничения-«привратники»: только верные записи" data-rows="10" data-desc="В скрипте 6 INSERT; часть из них нарушает ограничения и останавливает скрипт. Запустите, прочитайте ошибку и удалите INSERT, нарушающие ограничения (верные не меняйте). В итоге в таблице bemor должны остаться только верные записи." data-tekshir="SELECT fio, jshshir FROM bemor ORDER BY jshshir">
   <script type="text/plain" class="baza">
 CREATE TABLE bemor (
     bemor_id INTEGER PRIMARY KEY,
@@ -1073,38 +1073,38 @@ INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Karimov Anvar', '31203990000
 INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871112223', '1987-05-20');
   </script></div>
 
-  <h3>Артефакт проекта: скрипт DDL вашей системы</h3>
-  <p>На основе модели данных из процедуры No 13 <code>loyiha.sql</code> Подготовьте файл SQLite и запустите его в любом окне SQL на этой странице или в DB Browser for SQLite . Отметьте , что вы закончили:</p>
+  <h3>10. Артефакт проекта: DDL-скрипт вашей системы</h3>
+  <p>На основе вашей модели данных из 13-го занятия подготовьте файл <code>loyiha.sql</code> и выполните его в любом SQL-окне на этой странице или в DB Browser for SQLite. Отметьте выполненное:</p>
   <ul class="checklist">
-    <li data-pts="1">комментарий в начале скрипта: имя системы, автор, дата; <code>PRAGMA foreign_keys = ON;</code></li>
-    <li data-pts="2">CREATE TABLE для каждой таблицы в модели, в порядке FK (в первую очередь родительские таблицы)</li>
-    <li data-pts="2">Тип, на который основывается каждый столбец; денежный INTEGER, телефон/ГОСУДАРСТВО TEXT, дата 'YYYY-MM-DD'</li>
-    <li data-pts="2">Не менее 3 CHECK, 2 UNIQUE (один из которых составлен), 1 DEFAULT</li>
-    <li data-pts="1">35 правильных тестовых записей на каждую таблицу (INSERT)</li>
-    <li data-pts="2">INSERT и полученное сообщение об ошибке для каждого ограничения , которое нарушает его (в качестве ссылки)</li>
+    <li data-pts="1">Комментарий в начале скрипта: название системы, автор, дата; <code>PRAGMA foreign_keys = ON;</code></li>
+    <li data-pts="2">CREATE TABLE для каждой таблицы модели, в порядке FK (сначала родительские)</li>
+    <li data-pts="2">Обоснованный тип для каждого столбца; деньги — INTEGER, телефон/ПИНФЛ — TEXT, дата — 'YYYY-MM-DD'</li>
+    <li data-pts="2">Не менее 3 CHECK, 2 UNIQUE (из них один составной), 1 DEFAULT</li>
+    <li data-pts="1">По 3–5 верных тестовых записей (INSERT) на каждую таблицу</li>
+    <li data-pts="2">Для каждого ограничения — нарушающий его «плохой» INSERT и полученное сообщение об ошибке (в виде комментария)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Создать подкатегорированную таблицу перед родительской</td><td>Ошибка PostgreSQL/MySQL: не существует ссылающейся таблицы</td><td>в порядке ГК: специальность → врач → больной → прием</td></tr>
-    <tr><td>Деньги <code>REAL</code> сохранить в</td><td>0.1 + 0.2 ≠ 0.3 в отчете утеряются тины</td><td><code>INTEGER</code> (сум или тиин) или <code>NUMERIC(12,2)</code></td></tr>
-    <tr><td>Телефон <code>INTEGER</code> в течение года</td><td>+ и 0 в начале исчезают, большие числа заполняются.</td><td><code>TEXT</code> + формат CHECK при необходимости</td></tr>
-    <tr><td>CHECK есть, NOT NULL нет</td><td>Значение NULL проходит CHECK</td><td>в обязательной графе <code>NOT NULL CHECK (…)</code></td></tr>
-    <tr><td>Проверка только одного приема в приложении</td><td>два запроса , пришедших одновременно два приема (статус очереди)</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
-    <tr><td>В SQLite <code>PRAGMA foreign_keys</code> забыть</td><td>прием ссылка на отсутствующего пациента</td><td>первая команда при каждом подключении</td></tr>
-    <tr><td><code>CHECK</code> внутри <code>date('now')</code></td><td>SQLite: недетерминированная функция запрещена в CHECK</td><td>перевод строгой границы или проверки в триггер/приложение</td></tr>
+    <tr><td>Создавать дочернюю таблицу раньше родительской</td><td>в PostgreSQL/MySQL ошибка: таблицы, на которую ссылаются, нет</td><td>в порядке FK: mutaxassislik → shifokor → bemor → qabul</td></tr>
+    <tr><td>Хранить деньги в <code>REAL</code></td><td>0.1 + 0.2 ≠ 0.3 — в отчёте «теряются» тийины</td><td><code>INTEGER</code> (сумы или тийины) или <code>NUMERIC(12,2)</code></td></tr>
+    <tr><td>Делать телефон <code>INTEGER</code></td><td>теряются «+» и ведущий 0, большие числа переполняются</td><td><code>TEXT</code> + при необходимости CHECK формата</td></tr>
+    <tr><td>CHECK есть, а NOT NULL нет</td><td>значение NULL проходит через CHECK</td><td>в обязательном столбце — <code>NOT NULL CHECK (…)</code></td></tr>
+    <tr><td>Проверять «на одно время один приём» только в приложении</td><td>два запроса одновременно — два приёма (состояние гонки)</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
+    <tr><td>Забыть <code>PRAGMA foreign_keys</code> в SQLite</td><td>«осиротевшие» приёмы — ссылки на несуществующего пациента</td><td>первая команда при каждом подключении</td></tr>
+    <tr><td><code>date('now')</code> внутри <code>CHECK</code></td><td>SQLite: непостоянная (non-deterministic) функция в CHECK запрещена</td><td>задайте фиксированную границу или перенесите проверку в триггер/приложение</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Внимание</span><p>В действующей базе <code>DROP TABLE</code> и удаление столбца необратимо. изменения схемы в реальном проекте <b>файлы миграции</b> В частности, в некоторых проектах используются версионные кодировки (Flyway, Liquibase, Django/Laravel migrations) и сначала тестируются на тестовой базе данных.</p></div>
+  <div class="callout warn"><span class="ct">Внимание</span><p>На работающей базе <code>DROP TABLE</code> и удаление столбца необратимы. В реальном проекте изменения схемы версионируются в виде <b>файлов миграций</b> (Flyway, Liquibase, миграции Django/Laravel) и сначала проверяются на тестовой базе.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: полный DDL скрипт базы данных клиники</h3>
+    <h3>Boss level: полный DDL-скрипт базы клиники</h3>
     <p>Создайте пять таблиц по ER-диаграмме практического занятия 13 (рис. 13.2): <b>mutaxassislik</b>(mutax_id, nomi UNIQUE, narx CHECK &gt; 0), <b>shifokor</b>(shifokor_id, fio, mutax_id FK), <b>bemor</b>(bemor_id, fio, jshshir UNIQUE и 14 символов, telefon), <b>xona</b>(xona_raqami PK, qavat), <b>qabul</b>(qabul_id, bemor_id FK, shifokor_id FK, xona_raqami FK, sana, vaqt, holat DEFAULT 'kutilmoqda' и список CHECK). В qabul — <b>два</b> составных UNIQUE: для врача и для кабинета (в одном кабинете одновременно один приём). В конце добавьте в таблицу <code>qabul</code> ровно <b>3</b> корректные записи (для этого сначала заполните родительские таблицы). <span class="xp">+50 XP</span></p>
-    <p><b>Совет:</b> проверка сопоставляет список таблиц, количество ФК, число UNIQUE-ограничений, стандартное значение состояния и количество приемов. После написания сценария попробуйте один двойной заказ INSERT , который должен дать ошибку (затем удалите его и проверите).</p>
+    <p><b>Совет:</b> проверка сравнивает список таблиц, число FK, число ограничений UNIQUE, значение holat по умолчанию и число приёмов. Написав скрипт, сами попробуйте один INSERT с «двойным бронированием» — он должен выдать ошибку (затем удалите его и запустите проверку).</p>
     <div class="w-sql" data-title="Клиника: полная схема" data-rows="16" data-tekshir="SELECT (SELECT group_concat(name, ',') FROM (SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name)) AS jadvallar, (SELECT count(*) FROM pragma_foreign_key_list('shifokor')) AS fk_shifokor, (SELECT count(*) FROM pragma_foreign_key_list('qabul')) AS fk_qabul, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS uq_qabul, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS uq_bemor, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS uq_mutax, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS holat_standart, (SELECT count(*) FROM qabul) AS qabullar">
     <script type="text/plain" class="baza">
 SELECT 1;
@@ -1174,20 +1174,20 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>В чем разница между DDL и DML?</summary><p>Определяет структуру DDL (CREATE TABLE, ALTER TABLE, DROP TABLE), обрабатывает данные DML (INSERT, UPDATE, DELETE, SELECT).</p></details>
-    <details class="qa"><summary>Какие существуют виды целостности данных и какие ограничения на них имеются?</summary><p>Целостность содержания PRIMARY KEY; целостность ссылок FOREIGN KEY; целостности домена тип, NOT NULL, CHECK, UNIQUE; правила пользователя CHECK, trigger.</p></details>
-    <details class="qa"><summary>Почему номер телефона и ИИН хранятся в TEXT?</summary><p>С ними арифметика не проводится; в начале + и нули должны быть сохранены; длина и формат удобно проверять с помощью CHECK.</p></details>
-    <details class="qa"><summary>Что такое UNIQUE и какую проблему она решает в клинике?</summary><p>Единство нескольких столбцов: UNIQUE (physician_id, date, time) предотвращает одновременную запись двух пациентов к одному врачу даже при одновременных запросах.</p></details>
-    <details class="qa"><summary>Как ограничение CHECK относится к NULL?</summary><p>CHECK отклоняет только результат FALSE; условие с NULL является NULL (неизвестным), и строка принимается. Поэтому в обязательном столбце записывается отдельно NOT NULL.</p></details>
-    <details class="qa"><summary>Когда DEFAULT срабатывает, а когда нет?</summary><p>INSERT работает только в том случае, если колонка не указана. DEFAULT не поддерживается при определении значения (даже NULL).</p></details>
-    <details class="qa"><summary>В чем особенность проверки ФК в SQLite?</summary><p>Открыто по умолчанию для обратной совместимости: при каждом подключении <code>PRAGMA foreign_keys = ON;</code> В PostgreSQL и MySQL (InnoDB) ФК всегда проверяется.</p></details>
-    <details class="qa"><summary>Как безопасно изменить схему в рабочей системе?</summary><p>С файлами миграции на основе ALTER TABLE: версируется, тестируется в тестовой базе данных, прежде чем создавать резервную копию; при добавлении столбца NOT NULL дается DEFAULT.</p></details>
+    <details class="qa"><summary>Чем отличаются DDL и DML? Приведите пример для каждого.</summary><p>DDL определяет структуру (CREATE TABLE, ALTER TABLE, DROP TABLE), DML работает с данными (INSERT, UPDATE, DELETE, SELECT).</p></details>
+    <details class="qa"><summary>Какие виды целостности данных существуют и какими ограничениями они обеспечиваются?</summary><p>Целостность сущности — PRIMARY KEY; ссылочная — FOREIGN KEY; доменная — тип, NOT NULL, CHECK, UNIQUE; пользовательские правила — CHECK, триггер.</p></details>
+    <details class="qa"><summary>Почему номер телефона и ПИНФЛ хранят в типе TEXT?</summary><p>С ними не выполняют арифметику; нужно сохранить начальные «+» и нули; длину и формат удобно проверять через CHECK.</p></details>
+    <details class="qa"><summary>Что такое составной UNIQUE и какую проблему он решает в клинике?</summary><p>Это уникальность сочетания нескольких столбцов: UNIQUE (shifokor_id, sana, vaqt) не даёт записать к одному врачу на одно время двух пациентов, даже если запросы пришли одновременно.</p></details>
+    <details class="qa"><summary>Как ограничение CHECK относится к значению NULL?</summary><p>CHECK отклоняет только результат FALSE; при NULL условие равно NULL (неизвестно), и строка принимается. Поэтому в обязательном столбце NOT NULL пишут отдельно.</p></details>
+    <details class="qa"><summary>Когда DEFAULT срабатывает, а когда нет?</summary><p>Срабатывает, когда столбец в INSERT вообще не указан. Если передано явное значение (даже NULL), DEFAULT не применяется.</p></details>
+    <details class="qa"><summary>В чём особенность проверки FK в SQLite?</summary><p>Ради обратной совместимости она по умолчанию выключена: при каждом подключении нужно выполнять <code>PRAGMA foreign_keys = ON;</code>. В PostgreSQL и MySQL (InnoDB) FK проверяется всегда.</p></details>
+    <details class="qa"><summary>Как безопасно изменять схему работающей системы?</summary><p>Через файлы миграций на основе ALTER TABLE: их версионируют, проверяют на тестовой базе, заранее делают резервную копию; при добавлении столбца NOT NULL задают DEFAULT.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Проектирование баз данных, создание таблиц и связей между ними</b> (10 часов). В этом упражнении вы выполните вторую часть: для модели данных , созданной вами в упражнении 13 (или варианте ниже) <b>полный скрипт DDL</b>, данные теста и <b>график испытания ограничений</b> (ограничение → INSERT, нарушающее его → полученная ошибка). Вы расширяете связь между таблицами (правила ON DELETE, интервальные таблицы M:N) в процедуре 15.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). На этом занятии вы выполняете её вторую часть: для модели данных, составленной на 13-м занятии (или варианта ниже), <b>полный DDL-скрипт</b>, тестовые данные и <b>таблицу проверки ограничений</b> (ограничение → нарушающий его INSERT → полученная ошибка). Связи между таблицами (правила ON DELETE, промежуточные таблицы M:N) вы расширите на 15-м занятии.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
    "Поликлиника: пациент, врач, специальность, прием, рецепт один приём за раз, состояние DEFAULT, ПОДРЕЖДА 14 знаков.",
@@ -1204,23 +1204,23 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Скрипт работает без ошибок; все таблицы в порядке ФК, типы основаны</td><td>2</td></tr>
-    <tr><td>Бизнес-правила в варианте полностью выражены как PK, NOT NULL, UNIQUE, CHECK, DEFAULT, FK</td><td>1</td></tr>
-    <tr><td>Таблица испытаний данных и ограничений (плохие INSERT и ошибки для каждого ограничения)</td><td>1</td></tr>
-    <tr><td>По крайней мере одна миграция ALTER TABLE и объяснение решений (почему именно этот тип/ограничение)</td><td>1</td></tr>
+    <tr><td>Скрипт выполняется без ошибок; все таблицы в порядке FK, типы обоснованы</td><td>2</td></tr>
+    <tr><td>Бизнес-правила варианта полностью выражены через PK, NOT NULL, UNIQUE, CHECK, DEFAULT, FK</td><td>1</td></tr>
+    <tr><td>Тестовые данные и таблица проверки ограничений (плохой INSERT и ошибка для каждого ограничения)</td><td>1</td></tr>
+    <tr><td>Хотя бы одна миграция ALTER TABLE и пояснения решений (почему такой тип/ограничение)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Из модели в DDL</b>Содержание → CREATE TABLE, атрибут → тип и ограничивающий столбец, соединение → FOREIGN KEY.</div>
-    <div><b>Словарь → ограничение</b>Обязательное → NOT NULL, Единое → UNIQUE, только это → CHECK, если нет → DEFAULT.</div>
-    <div><b>UNIQUE со структурой</b>Один прием за раз, один билет на место - гарантированно даже в условиях гонки.</div>
-    <div><b>Правильный тип</b>Деньги INTEGER, телефон и ДСТРУК TEXT, дата "YYYY-MM-DD".</div>
-    <div><b>Ловушка NULL</b>Не блокирует CHECK и UNIQUE NULL обязательный столбец NOT NULL.</div>
-    <div><b>Порядок и ГК</b>Сначала материнские таблицы; в SQLite PRAGMA foreign_keys = ON .</div>
-    <div><b>Попробовать</b>Лучший тест на DDL INSERT , который нарушает каждое ограничение. Следующий шаг: ссылки (процедура 15).</div>
+    <div><b>От модели к DDL</b>Сущность → CREATE TABLE, атрибут → столбец с типом и ограничением, связь → FOREIGN KEY.</div>
+    <div><b>Словарь → ограничение</b>«Обязательно» → NOT NULL, «уникально» → UNIQUE, «только эти» → CHECK, «если не задано» → DEFAULT.</div>
+    <div><b>Составной UNIQUE</b>Один приём на одно время, один билет на одно место — гарантия даже при состоянии гонки.</div>
+    <div><b>Правильный тип</b>Деньги — INTEGER, телефон и ПИНФЛ — TEXT, дата — 'YYYY-MM-DD'.</div>
+    <div><b>Ловушка NULL</b>CHECK и UNIQUE не останавливают NULL — в обязательном столбце ставьте NOT NULL.</div>
+    <div><b>Порядок и FK</b>Сначала родительские таблицы; в SQLite — PRAGMA foreign_keys = ON.</div>
+    <div><b>Проверьте</b>INSERT, нарушающий каждое ограничение, — лучший тест DDL. Следующий шаг: связи (15-е занятие).</div>
   </div>
 </section>
 <section class="final" id="natija">

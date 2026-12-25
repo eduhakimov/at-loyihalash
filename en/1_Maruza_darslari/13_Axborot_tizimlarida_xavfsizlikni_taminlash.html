@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "atl", "title": "Ensuring security in information systems", "lead": "Security cannot be “added later” to a finished system — just as you cannot lay a foundation after a building has been built. In this lesson we study, through a designer’s eyes and with a risk matrix, an RBAC builder and an SQL injection lab, the basic concepts of information security (confidentiality, integrity, availability), threats to information systems (STRIDE, OWASP Top 10, social engineering) and data protection methods — authentication, role-based access, encryption, hashing and backups.", "duration": "2 academic hours (80 minutes)", "goals": ["You can distinguish between privacy, integrity, availability (CIA) and authentication, authorization, accountability in concrete examples.", "Explain the relationship between asset, vulnerability, threat, risk and protection", "You can identify threats to information systems using the STRIDE model and OWASP Top 10", "You can evaluate risk in terms of probability and impact, and you can fill out a list of risks.", "authentication methods, secure password storage (salt + slow hash) and multi-factor authentication can be incorporated into the project", "You can design access rights matrix based on RBACs that align with the principles of least privilege and assignment", "you can choose the right encryption, parameterized queries, audit log and backup measures (3-2-1, RPO/RTO)"], "plan": ["Basic concepts of information security", "Risks and threats in information systems", "Methods of protecting data"], "file": "13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "atl", "title": "Ensuring security in information systems", "lead": "Security cannot be “added later” to a finished system — just as you cannot lay a foundation after a building has been built. In this lesson we study, through a designer’s eyes and with a risk matrix, an RBAC builder and an SQL injection lab, the basic concepts of information security (confidentiality, integrity, availability), threats to information systems (STRIDE, OWASP Top 10, social engineering) and data protection methods — authentication, role-based access, encryption, hashing and backups.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish between confidentiality, integrity, availability (CIA) and authentication, authorisation, accountability in concrete examples", "explain how assets, vulnerabilities, threats, risks and safeguards are related", "identify threats to an information system using the STRIDE model and the OWASP Top 10 list", "assess risks by likelihood and impact and compile a risk register", "build authentication methods, secure password storage (salt + slow hash) and multi-factor authentication into a design", "design an RBAC access rights matrix that follows the principles of least privilege and separation of duties", "choose the right safeguards: encryption, parameterised queries, audit logs and backups (3-2-1, RPO/RTO)"], "plan": ["Basic concepts of information security", "Risks and threats in information systems", "Data protection methods"], "file": "13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can distinguish between privacy, integrity, availability (CIA) and authentication, authorization, accountability in concrete examples.</li><li>Explain the relationship between asset, vulnerability, threat, risk and protection</li><li>You can identify threats to information systems using the STRIDE model and OWASP Top 10</li><li>You can evaluate risk in terms of probability and impact, and you can fill out a list of risks.</li><li>authentication methods, secure password storage (salt + slow hash) and multi-factor authentication can be incorporated into the project</li><li>You can design access rights matrix based on RBACs that align with the principles of least privilege and assignment</li><li>you can choose the right encryption, parameterized queries, audit log and backup measures (3-2-1, RPO/RTO)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Basic concepts of information security</li><li>Risks and threats in information systems</li><li>Methods of protecting data</li></ol></div></div><div class="pyto"><p>The most common security fallacy is the idea that "who broke us?" <b>vulnerable systems</b> When you're designing, put yourself in the role of a thief for one minute: "What would I be stealing from this system and how?"</p></div></section>
-<div class="hook"><b class="q">How did the clinic's data on 40,000 patients get leaked online?</b><p>There was an online enrollment site for the "Heal" clinic, where someone could enter a patient's name into the search box. <code>' OR 1=1 --</code> And the website came up with a list of all the patients, their phone numbers and diagnoses. <code>admin123</code> And the last backup was six months ago, and none of this is sophisticated hacking. <b>at the project stage</b> So, what we're going to talk about today is how you make these decisions.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish between confidentiality, integrity, availability (CIA) and authentication, authorisation, accountability in concrete examples</li><li>explain how assets, vulnerabilities, threats, risks and safeguards are related</li><li>identify threats to an information system using the STRIDE model and the OWASP Top 10 list</li><li>assess risks by likelihood and impact and compile a risk register</li><li>build authentication methods, secure password storage (salt + slow hash) and multi-factor authentication into a design</li><li>design an RBAC access rights matrix that follows the principles of least privilege and separation of duties</li><li>choose the right safeguards: encryption, parameterised queries, audit logs and backups (3-2-1, RPO/RTO)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Basic concepts of information security</li><li>Risks and threats in information systems</li><li>Data protection methods</li></ol></div></div><div class="pyto"><p>The most frequently repeated mistake in security is the thought “who would ever hack us?” Attackers usually are not looking for you in particular; they use automated scanners to look for <b>weak systems</b>. While designing, put yourself in an attacker's shoes for a minute: “what would I steal from this system, and how?”</p></div></section>
+<div class="hook"><b class="q">How did the data of a clinic's 40,000 patients end up on the internet?</b><p>The “Shifo” clinic had an online booking site. In the search box, instead of a patient's name, someone typed <code>' OR 1=1 --</code>, and the site returned the entire patient list with phone numbers and diagnoses. The investigation showed two more things: the administrator password was <code>admin123</code>, and the last backup had been made six months earlier. None of this is sophisticated hacking: all of it came down to simple decisions that could have been settled <b>at the design stage</b>: a parameterised query, a password policy, least privilege, a backup plan. Today we learn how to make these decisions.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to remember the meaning of the name yourself, and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Information security","d":"The state of and measures to ensure the confidentiality, integrity and availability of information are protected from unauthorized access, alteration, destruction and other threats."},
@@ -666,67 +666,67 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Basic concepts" data-sub="Topic 13.1">
   <h2>Basic concepts of information security</h2>
-  <p class="lead-p">Security isn't about installing an antivirus, it's about having a project with clear answers for every piece of information and function in the system: who can do what, when, under what conditions, and what will happen if this is compromised.</p>
+  <p class="lead-p">Security is not “installing an antivirus”. It means giving clear answers in the design, for every piece of data and every function in the system, to the questions “who can do what, when and under what conditions, and what happens if this is breached?”</p>
 
-  <h3>The CIA triangle and its extensions</h3>
-  <p>The classical model of information security is based on three characteristics. <b>The CIA Triad</b> The ISO/IEC 27000 series of standards defines information security as maintaining these three characteristics.</p>
+  <h3>The CIA triad and its extensions</h3>
+  <p>The classic model of information security rests on three properties. By their English initials it is called the <b>CIA triad</b> (Confidentiality, Integrity, Availability). The ISO/IEC 27000 family of standards also defines information security as preserving exactly these three properties.</p>
   <figure class="fig">
     <svg viewBox="0 0 720 300" role="img" aria-label="CIA triad">
       <defs><pattern id="m13-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>
       <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#m13-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <path d="M360 40L540 250H180Z" fill="none" stroke="#7DD3FC" stroke-width="2"/>
-        <text x="360" y="160" fill="#FDE68A" text-anchor="middle" font-size="14" font-weight="600">The data</text>
-        <text x="360" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">the patient card, assessments</text><text x="360" y="192" fill="#AFC6E2" text-anchor="middle" font-size="11">payment details</text>
-        <circle cx="360" cy="40" r="8" fill="#FDE68A"/><text x="360" y="22" fill="#FDE68A" text-anchor="middle" font-weight="600">Confidentiality (C)</text>
-        <text x="420" y="50" fill="#EAF4FF" font-size="11">who can read it?</text><text x="420" y="64" fill="#AFC6E2" font-size="10">encryption and access control</text>
-        <circle cx="180" cy="250" r="8" fill="#FDE68A"/><text x="160" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">(b) the following table is added:</text>
-        <text x="20" y="215" fill="#EAF4FF" font-size="11">Who can change it?</text><text x="20" y="229" fill="#AFC6E2" font-size="10">hash, signature and audit log</text>
-        <circle cx="540" cy="250" r="8" fill="#FDE68A"/><text x="560" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">Use (A)</text>
-        <text x="560" y="215" fill="#EAF4FF" font-size="11">Will it work when you need it to?</text><text x="560" y="229" fill="#AFC6E2" font-size="10">backup, back up and DDoS protection</text>
+        <text x="360" y="160" fill="#FDE68A" text-anchor="middle" font-size="14" font-weight="600">DATA</text>
+        <text x="360" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">patient record, grades,</text><text x="360" y="192" fill="#AFC6E2" text-anchor="middle" font-size="11">payment data</text>
+        <circle cx="360" cy="40" r="8" fill="#FDE68A"/><text x="360" y="22" fill="#FDE68A" text-anchor="middle" font-weight="600">CONFIDENTIALITY (C)</text>
+        <text x="420" y="50" fill="#EAF4FF" font-size="11">who can read it?</text><text x="420" y="64" fill="#AFC6E2" font-size="10">encryption, access control</text>
+        <circle cx="180" cy="250" r="8" fill="#FDE68A"/><text x="160" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">INTEGRITY (I)</text>
+        <text x="20" y="215" fill="#EAF4FF" font-size="11">who can change it?</text><text x="20" y="229" fill="#AFC6E2" font-size="10">hash, signature, audit log</text>
+        <circle cx="540" cy="250" r="8" fill="#FDE68A"/><text x="560" y="278" fill="#FDE68A" text-anchor="middle" font-weight="600">AVAILABILITY (A)</text>
+        <text x="560" y="215" fill="#EAF4FF" font-size="11">does it work when needed?</text><text x="560" y="229" fill="#AFC6E2" font-size="10">backup, redundancy, anti-DDoS</text>
       </g>
     </svg>
-    <figcaption><b>Figure 13.1 is shown below.</b> The CIA triad: three questions for every intelligence asset .</figcaption>
+    <figcaption><b>Fig. 13.1.</b> The CIA triad: three questions for every data asset</figcaption>
   </figure>
-  <p>A few more properties are added in the process:</p>
-  <div class="table-wrap"><div class="cap">Table 13.1 - Security features and requirements in UniSystem</div>
-  <table><thead><tr><th>Property</th><th>Question</th><th>Requirement in the UniSystem (example)</th></tr></thead><tbody>
-    <tr><td>Confidentiality</td><td>Who can see it?</td><td>Student sees only their grades</td></tr>
-    <tr><td>Integrity</td><td>Is the information accurate and up to date?</td><td>After closing the register , the price will be changed only by decree of the deanery</td></tr>
-    <tr><td>Accessibility</td><td>Will it work when needed?</td><td>99.9% system uptime during session</td></tr>
-    <tr><td>Authentication</td><td>Is this really him?</td><td>Password + one-time code for staff (2FA)</td></tr>
-    <tr><td>Authorization</td><td>Is he allowed to do that?</td><td>Teacher only grades his or her subject groups</td></tr>
-    <tr><td>Accountability</td><td>Who did what, when?</td><td>Who made each change and when will be logged</td></tr>
-    <tr><td>Non-repudiation</td><td>Can't an action be denied afterwards?</td><td>Orders are certified by electronic digital signature (EDS)</td></tr>
+  <p>In practice a few more properties are added:</p>
+  <div class="table-wrap"><div class="cap">Table 13.1. Security properties and requirements in UniTizim</div>
+  <table><thead><tr><th>Feature</th><th>Question</th><th>Requirement in UniTizim (example)</th></tr></thead><tbody>
+    <tr><td>Confidentiality</td><td>Who can see it?</td><td>A student sees only their own grades</td></tr>
+    <tr><td>Integrity</td><td>Is the data correct and unaltered?</td><td>After a grade sheet is closed, a grade changes only by order of the dean's office</td></tr>
+    <tr><td>Accessibility</td><td>Does it work when needed?</td><td>The system is up 99.9% of the time during the exam session</td></tr>
+    <tr><td>Authentication</td><td>Is this really that person?</td><td>Password + one-time code (2FA) for staff</td></tr>
+    <tr><td>Authorization</td><td>Is this action permitted to them?</td><td>A teacher enters grades only for the groups of their own courses</td></tr>
+    <tr><td>Accountability</td><td>Who did what, and when?</td><td>Every grade change is logged with who made it and when</td></tr>
+    <tr><td>Non-repudiation</td><td>Can the action not be denied later?</td><td>Orders are confirmed with an electronic digital signature (EDS)</td></tr>
   </tbody></table></div>
-  <div class="w-match" data-title="Pair the event with a corrupted property"><script type="application/json">
+  <div class="w-match" data-title="Match the incident with the violated property"><script type="application/json">
   [["Registrar sent the list of patients to his personal Telegram channel","Confidentiality"],["The student learned the teacher's password and changed his score from 55 to 85","Yaxlitlik"],["On the day of admission campaign , the site was not opened for 6 hours due to DDoS attack","Accessibility"],["The employee says, \"I didn't delete this post\", but there is nothing in the log.","Hisobdorlik"],["The intruder who entered with a password posed as the dean","Autentifikatsiya"],["Teacher gave a grade to another department group","Avtorizatsiya"]]
   </script></div>
 
-  <h3>Assets, vulnerabilities and threats</h3>
-  <p>Designing security starts with the question "Who are we protecting?" The basic concepts relate to:</p>
+  <h3>Asset, vulnerability, threat, risk</h3>
+  <p>Designing security starts with the question “what are we protecting?” The basic concepts are linked as follows:</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-quti:</div><h4>Asset</h4><p>What's valuable is the MB of patients, payment data, server, reputation, knowledge of staff.</p></div>
-    <div class="feature"><div class="ic">:ik-ogoh:</div><h4>Vulnerability</h4><p>Hole: input not checked, password <code>admin123</code>It's an outdated library, and it has no backup.</p></div>
-    <div class="feature"><div class="ic">:ik-bosh-suyak:</div><h4>Threat</h4><p>A source that could exploit a vulnerability: an intruder, a careless employee, a disk failure, water pressure.</p></div>
-    <div class="feature"><div class="ic">:ik-tarozi:</div><h4>Risk</h4><p>The likelihood and extent of damage that the threat will cause to an asset by exploiting a vulnerability.</p></div>
-    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Protective measure</h4><p>Risk mitigation measures include parameterized query, 2FA, encryption, backup, and training.</p></div>
-    <div class="feature"><div class="ic">:ik-koz:</div><h4>Remaining risk</h4><p>It's not a zero-sum game, it's a conscious decision by management.</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Asset</h4><p>Something of value: the patient database, payment data, the server, reputation, staff knowledge.</p></div>
+    <div class="feature"><div class="ic">:ik-ogoh:</div><h4>Vulnerability</h4><p>A hole: input is not validated, the password is <code>admin123</code>, an outdated library, no backup.</p></div>
+    <div class="feature"><div class="ic">:ik-bosh-suyak:</div><h4>Threat</h4><p>A source that may exploit a vulnerability: an attacker, a careless employee, a disk failure, flooding.</p></div>
+    <div class="feature"><div class="ic">:ik-tarozi:</div><h4>Risk</h4><p>The likelihood that a threat exploits a vulnerability and harms an asset, together with the size of the harm.</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Protective measure</h4><p>A measure that reduces risk: parameterised queries, 2FA, encryption, backups, training.</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Residual risk</h4><p>The risk that remains after the controls. It is never zero; management accepts it deliberately.</p></div>
   </div>
 
-  <h3>Principles of safe design</h3>
-  <p>The principles described by J. Saltzer and M. Schroeder in 1975 are the basis of today ' s " security by design " approach:</p>
-  <div class="table-wrap"><div class="cap">Table 13.2 Principles of safe design</div>
-  <table><thead><tr><th>Principle</th><th>Description</th><th>Expression in the project</th></tr></thead><tbody>
-    <tr><td><b>Minimum Privilege</b> (least privileged)</td><td>Everyone has the right to work only as necessary for his / her job</td><td>The report module connects to MB with read-only access</td></tr>
-    <tr><td><b>Secure Silence</b> (fail-safe is default)</td><td>Prohibited by silence, allowed explicitly</td><td>New API won ' t work without endpoint authorization</td></tr>
-    <tr><td><b>Layered protection</b> (defense in depth)</td><td>If one measure is violated, the next will hold.</td><td>WAF + input validation + parameterized query + MB permissions is not supported</td></tr>
-    <tr><td><b>Separate the Tasks</b> (separation of duties)</td><td>Important action is not concentrated in the hands of one person</td><td>The administrator assigning the roles cannot delete the audit log</td></tr>
-    <tr><td><b>Full mediation</b> (complete mediation)</td><td>Each request is checked each time</td><td>Permission is checked on the server, not just by hiding a menu</td></tr>
-    <tr><td><b>Open project</b> (open design)</td><td>Protection does not rely on algorithm confidentiality</td><td>AES and TLS, not a cipher that we invented.</td></tr>
-    <tr><td><b>Reduce the attack surface</b></td><td>Delete an unnecessary port, function or account</td><td>Admin panel can only be accessed from the internal network</td></tr>
+  <h3>Secure design principles</h3>
+  <p>The principles formulated by J. Saltzer and M. Schroeder in 1975 are the foundation of today's “security by design” approach (security from the design stage on):</p>
+  <div class="table-wrap"><div class="cap">Table 13.2. Secure design principles</div>
+  <table><thead><tr><th>Principle</th><th>Contents</th><th>How it appears in a design</th></tr></thead><tbody>
+    <tr><td><b>Least privilege</b></td><td>Everyone gets only the rights their work requires</td><td>The reporting module connects to the database with read-only rights</td></tr>
+    <tr><td><b>Fail-safe defaults</b></td><td>Deny by default; permission is granted explicitly</td><td>A new API endpoint does not work without authorisation</td></tr>
+    <tr><td><b>Layered protection</b> (defense in depth)</td><td>If one control is broken, the next one holds</td><td>WAF + input validation + parameterised queries + database permissions</td></tr>
+    <tr><td><b>Separation of duties</b></td><td>A critical action is not concentrated in one person's hands</td><td>The administrator who assigns roles cannot delete the audit log</td></tr>
+    <tr><td><b>Complete mediation</b></td><td>Every access request is checked every time</td><td>Permission is checked on the server, not just by hiding a menu item</td></tr>
+    <tr><td><b>Open design</b></td><td>Protection does not rely on the algorithm being secret</td><td>AES and TLS, not a “cipher” we invented ourselves</td></tr>
+    <tr><td><b>Reducing the attack surface</b></td><td>Turning off unneeded ports, functions and accounts</td><td>The admin panel opens only from the internal network</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">The normative basis</span><p>The system of information security management in international practice <b>ISO/IEC 27001 is used</b> (requirements) and <b>This is ISO/IEC 27002.</b> (Guidance on protection measures) standards. In Uzbekistan, the laws "On Personal Data" (2019) and "On Cybersecurity" (2022) apply: they set requirements for the processing of personal data, their obligation to protect them and the security of critical information infrastructure objects. Identifying which data is personally identifiable in a project the first step of security requirements.</p></div>
+  <div class="callout info"><span class="ct">Regulatory basis</span><p>In international practice an information security management system relies on the standards <b>ISO/IEC 27001</b> (requirements) and <b>ISO/IEC 27002</b> (guidance on controls). In Uzbekistan the laws “On Personal Data” (2019) and “On Cybersecurity” (2022) are in force: they set the conditions for processing personal data, the duty to protect it, and requirements for the security of critical information infrastructure facilities. Deciding which data in your design is personal is the first step in setting security requirements.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
   [{"s":"Authentication is about what's allowed, whereas authorization is about who it is.","a":false,"e":"It's the opposite: authentication is verification of identity, authorization is permission control."},
@@ -736,51 +736,51 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Risks and Threats" data-sub="Topic 13.2">
+<section class="sec" data-toc="Hazards and threats" data-sub="Topic 13.2">
   <h2>Risks and threats in information systems</h2>
-  <p class="lead-p">You have to know the enemy before you can design a defense. Threats are not just black-hat hackers: statistics show that employee error, misconfigurations and disk failures without backup are always leading the charge.</p>
+  <p class="lead-p">Before designing protection you need to know your enemy. Threats are not only “black hat hackers”: in statistics, staff mistakes, wrong settings and disk failures without backups are always among the leaders too.</p>
 
   <h3>Classification of threats</h3>
-  <div class="table-wrap"><div class="cap">Table 13.3 - Classification of the threats</div>
-  <table><thead><tr><th>Symptom</th><th>Types</th><th>Examples (marketplace)</th></tr></thead><tbody>
-    <tr><td>The source</td><td>External or internal</td><td>External disruptor; former employee who was discontented, careless operator</td></tr>
-    <tr><td>Purpose</td><td>Deliberate / Random</td><td>Steal data; delete the wrong table</td></tr>
-    <tr><td>Nature of the</td><td>Anthropogenic or natural</td><td>Fishing; disk or electrical failure; fire, flood</td></tr>
-    <tr><td>The object</td><td>The data / application / infrastructure / people</td><td>MB, mobile app, server and call center worker</td></tr>
-    <tr><td>Property violated</td><td>Confidentiality / integrity / use</td><td>Card data breaches; price changes; DDoS</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.3. Classifying threats</div>
+  <table><thead><tr><th>Symptom</th><th>Types</th><th>Examples (the Bozor marketplace)</th></tr></thead><tbody>
+    <tr><td>Source</td><td>External / internal</td><td>An outside attacker; a disgruntled former employee, a careless operator</td></tr>
+    <tr><td>Intent</td><td>Deliberate / accidental</td><td>Stealing data; deleting the wrong table by mistake</td></tr>
+    <tr><td>Nature</td><td>Human-made / technical / natural</td><td>Phishing; disk or power failure; fire, flood</td></tr>
+    <tr><td>Target</td><td>Data / software / infrastructure / people</td><td>Database, mobile app, server, call centre employee</td></tr>
+    <tr><td>Property violated</td><td>Confidentiality / integrity / availability</td><td>Card data leak; altering prices; DDoS</td></tr>
   </tbody></table></div>
 
-  <h3>STRIDE: system search for threats</h3>
-  <p>Developed by Microsoft <b>STRIDE</b> This model helps to sequentially "scan" six types of threats for each component and data stream in a project. Each letter corresponds to the security feature that is breached:</p>
-  <div class="table-wrap"><div class="cap">Table 13.4 . STRIDE and the Roadmap system</div>
-  <table><thead><tr><th>Threat</th><th>Property violated</th><th>Example</th><th>Typical measure</th></tr></thead><tbody>
-    <tr><td><b>S is</b>poofing disguise himself</td><td>Authentication</td><td>Login as a cashier with stolen password</td><td>2FA, strong passwords and session management</td></tr>
-    <tr><td><b>T by</b>counterfeiting of ampere</td><td>Integrity</td><td>Change the ticket price in the query from 250,000 to 1,000</td><td>Calculating the price on the server, signing, validating</td></tr>
-    <tr><td><b>R is</b>epudiation denial</td><td>Accountability</td><td>The cashier says , " I didn ' t return this ticket . "</td><td>The constant audit log</td></tr>
-    <tr><td><b>I to</b>nformation disclosure</td><td>Confidentiality</td><td>The error page displays the SQL query and server path</td><td>Encryption, summarizing the error messages</td></tr>
-    <tr><td><b>D. Other</b>enial of service deprivation of service</td><td>Accessibility</td><td>Booking requests ahead of the holiday</td><td>Rate limiting, CDN, and scaling</td></tr>
-    <tr><td><b>E and</b>levation of privilege</td><td>Authorization</td><td>Changing the user URL and logging into the admin panel</td><td>Permission check for each request on the server</td></tr>
+  <h3>STRIDE: searching for threats systematically</h3>
+  <p>The <b>STRIDE</b> model, developed at Microsoft, helps you “question” every component and data flow of a design about six types of threat, one after another. Each letter corresponds to a security property that is violated:</p>
+  <div class="table-wrap"><div class="cap">Table 13.4. STRIDE and the Yo‘lChipta system</div>
+  <table><thead><tr><th>Threat</th><th>Property violated</th><th>Example</th><th>Typical control</th></tr></thead><tbody>
+    <tr><td><b>S</b>poofing: pretending to be someone else</td><td>Authentication</td><td>Logging in as a cashier with a stolen password</td><td>2FA, strong passwords, session management</td></tr>
+    <tr><td><b>T</b>ampering: falsification</td><td>Integrity</td><td>Changing the ticket price in a request from 250,000 to 1,000</td><td>Calculating the price on the server, signature, validation</td></tr>
+    <tr><td><b>R</b>epudiation: denial</td><td>Accountability</td><td>A cashier says “I did not refund this ticket”</td><td>An immutable audit log</td></tr>
+    <tr><td><b>I</b>nformation disclosure</td><td>Confidentiality</td><td>An error page shows the SQL query and the server path</td><td>Encryption, generalised error messages</td></tr>
+    <tr><td><b>D</b>enial of service</td><td>Accessibility</td><td>“Choking” the system with booking requests before a holiday</td><td>Rate limiting, CDN, scaling</td></tr>
+    <tr><td><b>E</b>levation of privilege</td><td>Authorization</td><td>A passenger changes the URL and gets into the admin panel</td><td>Permission check on the server for every request</td></tr>
   </tbody></table></div>
 
   <h3>OWASP Top 10: the most common web application vulnerabilities</h3>
-  <p>The OWASP (Open Worldwide Application Security Project) team periodically updates its list of the most dangerous vulnerabilities in web applications based on real-world data. The 2021 edition includes:</p>
-  <div class="table-wrap"><div class="cap">Table 13.5 OWASP Top 10 (2021) and prevention in the project</div>
-  <table><thead><tr><th>№</th><th>Vulnerability</th><th>How the project is anticipated</th></tr></thead><tbody>
-    <tr><td>A01</td><td>Broken access control is disabled</td><td>Permission checks on the server for each request, banning by default, verification of object owner</td></tr>
-    <tr><td>A02</td><td>Kriptografik nosozliklar</td><td>TLS is ubiquitous, encrypting confidential data, caching passwords slowly</td></tr>
-    <tr><td>A03</td><td>Injections (SQL, commands and so on)</td><td>Validate parameterized queries, ORM, and input</td></tr>
-    <tr><td>A04</td><td>Insecure Design</td><td>Threat modeling (STRIDE), security requirements, and safe defaults</td></tr>
-    <tr><td>A05</td><td>Security settings are incorrect</td><td>Change silent passwords, disable unnecessary services and automate settings</td></tr>
-    <tr><td>A06</td><td>Weak and obsolete components</td><td>List of libraries (SBOM), updated regularly, and vulnerability scanners</td></tr>
-    <tr><td>A07</td><td>Identification and authentication failures</td><td>2FA, limit of attempts, secure sessions and password policy</td></tr>
-    <tr><td>A08</td><td>Application and data integrity issues</td><td>Check for updates and package signatures, secure CI/CD</td></tr>
-    <tr><td>A09</td><td>Weaknesses of the journal and monitoring</td><td>Logging of security events and alerts</td></tr>
-    <tr><td>A10</td><td>Falsification of requests by the server (SSRF)</td><td>Restrict external URLs called by the server to a list of permissions</td></tr>
+  <p>The OWASP (Open Worldwide Application Security Project) community periodically updates a list of the most dangerous vulnerabilities in web applications, based on data from real incidents. The 2021 edition:</p>
+  <div class="table-wrap"><div class="cap">Table 13.5. OWASP Top 10 (2021) and prevention in the design</div>
+  <table><thead><tr><th>№</th><th>Vulnerability</th><th>How to prevent it in the design</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Broken Access Control</td><td>Permission checks on the server for every request, “deny by default”, checking who owns the object</td></tr>
+    <tr><td>A02</td><td>Kriptografik nosozliklar</td><td>TLS everywhere, encrypting sensitive data, storing passwords with a slow hash</td></tr>
+    <tr><td>A03</td><td>Injection (SQL, commands, etc.)</td><td>Parameterised queries, ORM, input validation</td></tr>
+    <tr><td>A04</td><td>Insecure Design</td><td>Threat modelling (STRIDE), security requirements, secure patterns</td></tr>
+    <tr><td>A05</td><td>Errors in security configuration</td><td>Changing default passwords, disabling unneeded services, automating configuration</td></tr>
+    <tr><td>A06</td><td>Vulnerable and outdated components</td><td>A list of libraries (SBOM), regular updates, vulnerability scanners</td></tr>
+    <tr><td>A07</td><td>Identification and authentication failures</td><td>2FA, attempt limits, secure sessions, password policy</td></tr>
+    <tr><td>A08</td><td>Software and data integrity failures</td><td>Verifying signatures of updates and packages, secure CI/CD</td></tr>
+    <tr><td>A09</td><td>Logging and monitoring failures</td><td>Logging security events, alerts</td></tr>
+    <tr><td>A10</td><td>Server-Side Request Forgery (SSRF)</td><td>Restricting the external URLs the server calls with an allowlist</td></tr>
   </tbody></table></div>
 
-  <h3>Lab: How SQL injection works</h3>
-  <p>We replicate the clinic event in Hook ourselves. The following code performs two types of searches on a SQLite database in memory: one is to search for user-entered text in an SQL query <b>connects</b> (weak), the second <b>the parameter</b> transmitted as (safe). <code>qidiruv</code> try changing the value: first <code>Karimov</code>, then <code>' OR 1=1 --</code>.</p>
-  <div class="w-py" id="py-1" data-title="SQL injection: vulnerable and secure query" data-desc="Only the training base In real systems, such tests can only be conducted with written permission from the owner.">
+  <h3>Lab: how SQL injection works</h3>
+  <p>We will reproduce the clinic incident from the introduction ourselves. The code below runs two kinds of search in an in-memory SQLite database: one <b>concatenates</b> the user's text into the SQL query (vulnerable), the other passes it as a <b>parameter</b> (safe). Try changing the value of <code>qidiruv</code>: first <code>Karimov</code>, then <code>' OR 1=1 --</code>.</p>
+  <div class="w-py" id="py-1" data-title="SQL injection: vulnerable and safe queries" data-desc="This is a training database only: on real systems such tests are carried out only with the owner's written permission.">
   <script type="text/plain" class="kod">
 import sqlite3
 db = sqlite3.connect(":memory:")
@@ -803,13 +803,13 @@ print("Zaif natija   :", db.execute(sql).fetchall())
 xavfsiz = db.execute("SELECT fio, telefon FROM bemor WHERE fio LIKE ? || '%'", (qidiruv,)).fetchall()
 print("Xavfsiz natija:", xavfsiz)
   </script></div>
-  <div class="callout warn"><span class="ct">What happened?</span><p>A weakly typed string extracts the text of an SQL query and <code>OR 1=1</code> the condition is always true, <code>--</code> returned the entire record because it converted the rest of the query into a comment. <b>value only</b> it will never become a command. Therefore, the project standard specifies that SQL queries are prohibited from linking rows</p></div>
+  <div class="callout warn"><span class="ct">What happened?</span><p>In the vulnerable version the quote mark typed in “broke out” of the SQL text, the condition <code>OR 1=1</code> is always true, and <code>--</code> turned the rest of the query into a comment, so every record came back. In the parameterised query the DBMS treats the input <b>only as a value</b>: it can never become a command. That is why the project standard includes the rule “concatenating strings in SQL queries is forbidden”.</p></div>
 
   <h3>The human factor: social engineering</h3>
-  <p>Even the strongest encryption won't protect a user who just gave their password to a bank teller over the phone. <b>Social engineering</b> Deceiving people to get information or access: phishing emails and fake websites, SMS-say-code calls, fake window links in Telegram. The developer also takes into account: additional authentication for important actions, don't tell anyone warnings on the content of codes, regular training of staff.</p>
+  <p>Even the strongest encryption cannot protect a user who tells their password to a “bank employee” over the phone. <b>Social engineering</b> means deceiving people to obtain information or access: phishing emails and fake sites, “read me the SMS code” calls, fake “you've won” links in Telegram. A designer takes this into account too: extra confirmation for important actions, a “tell no one” warning in code messages, regular staff training.</p>
 
-  <h3>Assessment of risk: likelihood × effect</h3>
-  <p>It's impossible to apply the same amount of effort to all threats. <b>probability</b> (1 is very rare, 5 almost inevitable) and <b>effect</b> So the probability that something is going to happen, and it's not going to be detectable, but it could potentially kill you. <b>Register of risks</b>and a decision is made for each risk: <b>decrease</b> (see chart) <b>transferring</b> (insurance, outsourcing), <b>prevention of</b> (resignation) or <b>receiving</b>.</p>
+  <h3>Assessing risk: likelihood × impact</h3>
+  <p>It is impossible to spend the same effort on every threat. So each threat is rated for <b>likelihood</b> (1 very rare, 5 almost certain) and <b>impact</b> (1 barely noticeable, 5 catastrophic), and the product gives the risk level. The result goes into the <b>risk register</b>, and a decision is taken for each risk: <b>mitigate</b> (apply a control), <b>transfer</b> (insurance, outsourcing), <b>avoid</b> (drop the function) or <b>accept</b>.</p>
   <div class="card" id="m13-risk">
     <style>
       #m13-risk .m13-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}
@@ -828,10 +828,10 @@ print("Xavfsiz natija:", xavfsiz)
       @media(max-width:760px){#m13-risk .m13-g{grid-template-columns:minmax(0,1fr)}}
     </style>
     <h4 style="margin-top:0">:ik-tarozi: Risk matrix: Shifo clinic</h4>
-    <p style="margin-top:0;font-size:.9rem">Rate the probability (E) and impact (T) of each threat on a 1×5 scale. The matrix and registry are updated instantly. <b>Comparison with expert estimate</b>You can click on it.</p>
+    <p style="margin-top:0;font-size:.9rem">Rate the likelihood (L) and impact (I) of each threat on a 1–5 scale. The matrix and register update immediately. Then press <b>Compare with the expert rating</b>.</p>
     <div class="m13-g">
-      <div><div class="m13-hd"><span>Threats and</span><span>E and</span><span>T by</span></div><div class="m13-list"></div></div>
-      <div><div class="m13-mx"></div><div style="text-align:center;font:600 .72rem var(--f-mono);color:var(--text-2);margin-top:4px">effect (T) →</div></div>
+      <div><div class="m13-hd"><span>Threat</span><span>L</span><span>I</span></div><div class="m13-list"></div></div>
+      <div><div class="m13-mx"></div><div style="text-align:center;font:600 .72rem var(--f-mono);color:var(--text-2);margin-top:4px">impact (I) →</div></div>
     </div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m13-ex" type="button">:ik-tekshir: Compare with the expert assessment</button></div>
     <div class="m13-reg"></div>
@@ -875,33 +875,33 @@ print("Xavfsiz natija:", xavfsiz)
   })();
   </script>
 
-  <div class="w-quiz" data-title="Quick check: subject 13.2 is"><script type="application/json">
+  <div class="w-quiz" data-title="Quick check: topic 13.2"><script type="application/json">
   [{"q":"The passenger changed the query in their browser and lowered the ticket price to 1,000 soums.","o":["Tampering (soxtalashtirish)","Spoofing","Repudiation","Denial of service"],"a":0,"e":"The data integrity is broken. Calculate the cost only on the server."},
-   {"q":"What is the number one vulnerability on OWASP's Top 10 (2021) list?","o":["Broken access control is disabled","SQL in’eksiya","XSS","Kriptografik nosozliklar"],"a":0,"e":"2021-yilgi nashrda A01 — Broken Access Control; in’eksiyalar A03 ga tushgan."},
+   {"q":"What is the number one vulnerability on OWASP's Top 10 (2021) list?","o":["Broken Access Control","SQL in’eksiya","XSS","Kriptografik nosozliklar"],"a":0,"e":"2021-yilgi nashrda A01 — Broken Access Control; in’eksiyalar A03 ga tushgan."},
    {"q":"What is the probability of 4 and the risk of 4 in a 5×5 matrix (according to this lesson's scale)?","o":["Kritik (16)","Past (8)","O‘rta (8)","Risk emas"],"a":0,"e":"4 × 4 = 16 ≥ 15 — kritik."},
    {"q":"What type of decision does buying a risk insurance policy involve?","o":["Riskni o‘tkazish","Accepting the Risk","Preventing the risk","Riskni kamaytirish"],"a":0,"e":"The financial consequence is passed on to a third party."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Protection methods" data-sub="Topic 13.3">
-  <h2>Methods of protecting data</h2>
-  <p class="lead-p">Protection measures are divided into three groups: <b>and technical</b> (encryption, access control and backup), <b>organizational</b> (regulations, training, roles) and <b>physical</b> A designer designs mostly the technical measures, but also writes down the organizational ones as requirements.</p>
+<section class="sec" data-toc="Methods of protection" data-sub="Topic 13.3">
+  <h2>Data protection methods</h2>
+  <p class="lead-p">Security controls fall into three groups: <b>technical</b> (encryption, access control, backups), <b>organisational</b> (regulations, training, roles) and <b>physical</b> (server room, access cards). A designer mainly designs the technical controls but also records the organisational ones as requirements.</p>
 
-  <h3>1 . Identification and authentication</h3>
-  <p>Authentication factors are divided into three types: <b>what you know</b> (password, PIN) and <b>what you own</b> (phone, token, ERI key) and <b>yourself</b> (Fingerprint, face) Combining two different types of factors <b>two/multi-factor authentication</b> (2FA/MFA) dramatically reduces the risk of password theft.</p>
+  <h3>1. Identification and authentication</h3>
+  <p>Authentication factors are of three types: <b>something you know</b> (password, PIN), <b>something you have</b> (phone, token, EDS key) and <b>something you are</b> (fingerprint, face). Combining two factors of different types, <b>two-factor/multi-factor authentication</b> (2FA/MFA), sharply reduces the risk from password theft. The single identification system (OneID) and EDS sign-in used for public services are based on the same idea.</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-kalit: How should passwords be stored?</h4><ul style="margin:0">
-      <li><b>Never again</b> It's not in plaintext or reversed cipher.</li>
-      <li>A simple fast hash (MD5, SHA-1, even a clean SHA-256) is not enough they are checked by billions per second.</li>
-      <li>Random for each user <b>salted</b> (salt) + intentionally <b>slowly</b> The hash is bcrypt, scrypt, Argon2, PBKDF2.</li>
-      <li>The number of access attempts is limited, and suspicious accesses are reported.</li></ul></div>
+      <li><b>Never</b> in plain text or with reversible encryption.</li>
+      <li>An ordinary fast hash (MD5, SHA-1, even plain SHA-256) is not enough either: billions of them can be tested per second.</li>
+      <li>A random <b>salt</b> for each user + a deliberately <b>slow</b> hash: bcrypt, scrypt, Argon2, PBKDF2.</li>
+      <li>The number of login attempts is limited, and suspicious logins are reported.</li></ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-qulf: Sessions and tokens</h4><ul style="margin:0">
-      <li>The session ID, or JWT, is only available via HTTPS <code>HttpOnly</code>, <code>Secure</code> in the cookie.</li>
-      <li>Tokens have a short lifetime, with a refresh mechanism.</li>
-      <li>Logging out and changing the password will cancel all sessions.</li>
-      <li>Single sign-on (SSO) for multiple systems: OAuth 2.0 / OpenID Connect is the most common.</li></ul></div>
+      <li>The session identifier or JWT travels only over HTTPS, in an <code>HttpOnly</code>, <code>Secure</code> cookie.</li>
+      <li>Tokens are short-lived, with a refresh mechanism.</li>
+      <li>On logout and on a password change all sessions are revoked.</li>
+      <li>Single sign-on (SSO) for several systems: OAuth 2.0 / OpenID Connect.</li></ul></div>
   </div>
-  <div class="w-py" id="py-2" data-title="Slow hashing of the password with salt (PBKDF2)" data-desc="The same password gives two users different hashes (due to salt). The checking function compares the entered password by re-hashing it.">
+  <div class="w-py" id="py-2" data-title="Slow password hashing with salt (PBKDF2)" data-desc="The same password gives different hashes for two users (because of the salt). The verification function hashes the entered password again and compares.">
   <script type="text/plain" class="kod">
 import hashlib, os, hmac, time
 
@@ -939,14 +939,14 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
       #m13-parol .m13-o{margin-top:8px;font-size:.9rem}
     </style>
     <h4 style="margin-top:0">:ik-kalkulyator: Password entropy and brute-force time</h4>
-    <p style="margin-top:0;font-size:.88rem">Enter a sample password (<b>don't write your real password!</b> Calculation is done in your browser only). The calculator calculates entropy over character set N and length L <code>H = L · log2(N)</code> calculates and estimates the total sampling time in two scenarios (sample rates).</p>
+    <p style="margin-top:0;font-size:.88rem">Type a sample password (<b>do not type your real password!</b> The calculation runs only in your browser). From the character set size N and length L the calculator computes the entropy <code>H = L · log2(N)</code> and estimates the full brute-force time in two scenarios (illustrative speeds).</p>
     <input type="text" class="m13-in" value="admin123" autocomplete="off" spellcheck="false">
     <div class="m13-bar"><div></div></div>
     <div class="m13-k">
-      <div><b class="m13-n">0</b><span>character set N</span></div>
-      <div><b class="m13-h">0</b><span>entropy, byte</span></div>
-      <div><b class="m13-f">0</b><span>fast hash (10<sup>10</sup> attempted (s)</span></div>
-      <div><b class="m13-s">0</b><span>slow hash (10<sup>4</sup> attempted (s)</span></div>
+      <div><b class="m13-n">0</b><span>character set size N</span></div>
+      <div><b class="m13-h">0</b><span>entropy, bits</span></div>
+      <div><b class="m13-f">0</b><span>fast hash (10<sup>10</sup> attempts/s)</span></div>
+      <div><b class="m13-s">0</b><span>slow hash (10<sup>4</sup> attempts/s)</span></div>
     </div>
     <div class="m13-o"></div>
   </div>
@@ -972,15 +972,15 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   })();
   </script>
 
-  <h3>2 . Models of access control (authorisation) are</h3>
-  <div class="table-wrap"><div class="cap">Table 13.6 - Models of access control</div>
-  <table><thead><tr><th>Model</th><th>Description</th><th>Where to Apply</th></tr></thead><tbody>
-    <tr><td><b>DAC</b> (optional)</td><td>The resource owner can decide who to allow</td><td>File systems and document sharing on Google Drive</td></tr>
-    <tr><td><b>MAC</b> (Optional)</td><td>Permission is determined by degrees of confidentiality and central policy</td><td>Military and State Secret Systems</td></tr>
-    <tr><td><b>RBAC</b> (based on role)</td><td>Rights are given to roles, and roles are given to users</td><td>Most of the businesses are IT: HEMIS, bank, ERP</td></tr>
-    <tr><td><b>ABAC</b> (based on attribute)</td><td>Decision based on attributes: user, resource, time, location</td><td>The teacher only grades his subject group during the semester.</td></tr>
+  <h3>2. Access control (authorisation) models</h3>
+  <div class="table-wrap"><div class="cap">Table 13.6. Access control models</div>
+  <table><thead><tr><th>Model</th><th>Contents</th><th>Where it is used</th></tr></thead><tbody>
+    <tr><td><b>DAC</b> (discretionary)</td><td>The resource owner decides whom to grant access</td><td>File systems, sharing a document in Google Drive</td></tr>
+    <tr><td><b>MAC</b> (mandatory)</td><td>Access is set by secrecy levels and a central policy</td><td>Military and state secret systems</td></tr>
+    <tr><td><b>RBAC</b> (role-based)</td><td>Permissions are given to roles, and roles to users</td><td>Most business IT: HEMIS, banking, ERP</td></tr>
+    <tr><td><b>ABAC</b> (attribute-based)</td><td>The decision is based on attributes: user, resource, time, place</td><td>“A teacher enters grades only for groups of their own course and only during the semester”</td></tr>
   </tbody></table></div>
-  <p>In practice, RBAC and ABAC are used together: the role grants general permission (teacher can rate), while the attribute condition restricts it (only to their group).</p>
+  <p>In practice RBAC and ABAC are used together: the role gives a general right (“a teacher may enter grades”), and an attribute condition narrows it (“only for their own group”). In the builder below, fill in the role and permission matrix for UniTizim according to the requirements.</p>
 
   <div class="card" id="m13-rbac">
     <style>
@@ -997,11 +997,11 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
     <h4 style="margin-top:0">:ik-qalqon: RBAC builder: UniTizim roles</h4>
     <p style="margin:0 0 6px;font-size:.88rem"><b>Requirements (from the security policy):</b></p>
     <ol class="m13-req">
-      <li>The student only sees his own grades.</li>
-      <li>The teacher sees the grades of his or her group and gives a grade; he or she cannot change the closed notebook.</li>
-      <li>The Dean's staff reviews the group grades, edits the student's personal information and changes the grade in a closed register based on an order.</li>
-      <li>The system administrator only manages users and roles not the training data.</li>
-      <li>The security auditor only sees the audit log; it doesn ' t change anything else (assigning tasks).</li>
+      <li>A student sees only their own grades.</li>
+      <li>A teacher sees the grades of their own groups and enters grades; cannot change a closed grade sheet.</li>
+      <li>A dean's office employee sees group grades, edits students' personal data and changes a grade in a closed sheet on the basis of an order.</li>
+      <li>The system administrator manages only users and roles and has no access to academic data.</li>
+      <li>The security auditor sees only the audit log and changes nothing else (separation of duties).</li>
     </ol>
     <div class="table-wrap"><table class="m13-tb"></table></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m13-rchk" type="button">:ik-tekshir: Check policy compliance</button><button class="btn sm m13-rrs" type="button">:ik-takror: Initial state</button></div>
@@ -1039,42 +1039,42 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   })();
   </script>
 
-  <h3>3 . Cryptographic protection</h3>
-  <div class="table-wrap"><div class="cap">Table 13.7 . Cryptographic tools and their functions</div>
+  <h3>3. Cryptographic protection</h3>
+  <div class="table-wrap"><div class="cap">Table 13.7. Cryptographic tools and their purpose</div>
   <table><thead><tr><th>Tool</th><th>How it works</th><th>What it provides</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Symmetric encryption</td><td>Encrypted and unlocked with a single key; fast</td><td>Confidentiality</td><td>AES-256: encrypt MB files and backups</td></tr>
-    <tr><td>Asymmetric encryption</td><td>Encrypted with public key, unlocked with private key</td><td>Key sharing, privacy</td><td>Setting up an RSA, ECC: TLS connection</td></tr>
-    <tr><td>The hash function</td><td>Short Fingerprint that cannot be retrieved from optional data</td><td>Integrity</td><td>SHA-256: Verify that the file has not been modified</td></tr>
-    <tr><td>Electronic digital signature</td><td>Hash signed with private key, verified with public key</td><td>Attribution, authorship, not to be denied</td><td>Orders, contracts and applications for public services</td></tr>
-    <tr><td>TLS (HTTPS) is</td><td>Asymmetric key exchange + symmetric encryption + certificate</td><td>Confidentiality and integrity in the extension</td><td>Browser server, service service</td></tr>
+    <tr><td>Symmetric encryption</td><td>Encrypted and decrypted with one key; fast</td><td>Confidentiality</td><td>AES-256: encrypting database files and backups</td></tr>
+    <tr><td>Asymmetric encryption</td><td>Encrypted with the public key, decrypted with the private key</td><td>Key exchange, confidentiality</td><td>RSA, ECC: establishing a TLS connection</td></tr>
+    <tr><td>Hash function</td><td>A short, irreversible “fingerprint” of any data</td><td>Integrity</td><td>SHA-256: checking that a file has not changed</td></tr>
+    <tr><td>Electronic digital signature</td><td>The hash is signed with the private key and verified with the public key</td><td>Integrity, authorship, non-repudiation</td><td>Orders, contracts, applications for public services</td></tr>
+    <tr><td>TLS (HTTPS)</td><td>Asymmetric key exchange + symmetric encryption + certificate</td><td>Confidentiality and integrity in transit</td><td>Browser ↔ server, service ↔ service</td></tr>
   </tbody></table></div>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">In transit</h4><p style="margin:0;font-size:.92rem">All external and internal connections are over TLS; legacy protocols (SSL, TLS 1.0/1.1) are deleted; certificates are automatically tracked for expiration.</p></div>
-    <div class="card"><h4 style="margin-top:0">At rest</h4><p style="margin:0;font-size:.92rem">Disks and backups are encrypted; top-secret areas (diagnostics, passports) are encrypted separately; keys are stored in a special key store separate from the data.</p></div>
+    <div class="card"><h4 style="margin-top:0">In transit</h4><p style="margin:0;font-size:.92rem">All external and internal communication goes over TLS; old protocols (SSL, TLS 1.0/1.1) are disabled; certificate expiry is monitored automatically.</p></div>
+    <div class="card"><h4 style="margin-top:0">At rest</h4><p style="margin:0;font-size:.92rem">Disks and backups are encrypted; highly sensitive fields (diagnosis, passport) are encrypted separately; keys are kept apart from the data, in a dedicated key vault.</p></div>
   </div>
-  <div class="callout tip"><span class="ct">Minimizing data</span><p>Best protected data <b>not saved at all</b> Don't store the card number yourself Use a payment provider token. <b>masking</b> (<code>+998 90 *** ** 33</code>) or pseudonymized.</p></div>
+  <div class="callout tip"><span class="ct">Data minimisation</span><p>The best protected data is data that was <b>never stored at all</b>. Do not store card numbers yourself; use the payment provider's token. For reports and test environments, <b>mask</b> personal data (<code>+998 90 *** ** 33</code>) or pseudonymise it.</p></div>
 
-  <h3>4 . Measures at the annex level</h3>
+  <h3>4. Application-level controls</h3>
   <ul>
-    <li><b>Verify the input</b> On the server, white-list (permitted formats), contextual screening of output (against CSS).</li>
-    <li><b>Parametered queries</b> or ORM against SQL injection.</li>
-    <li><b>Authorization at the object level</b>: <code>GET /grades/77</code> in the query, check whether 77 is related to this user.</li>
-    <li><b>Error reports</b> It's a general user interface, and it's only for the journal.</li>
-    <li><b>Manage connections</b>This is a list of libraries, vulnerability scanners and regular updates.</li>
+    <li><b>Input validation</b> on the server, on the allowlist principle (permitted formats), and context-appropriate output escaping (against XSS).</li>
+    <li><b>Parameterised queries</b> or an ORM against SQL injection.</li>
+    <li><b>Object-level authorisation</b>: for a <code>GET /grades/77</code> request, check whether grade 77 belongs to this user.</li>
+    <li><b>Error messages</b> to the user are general; details go only to the log.</li>
+    <li><b>Dependency management</b>: a list of libraries, vulnerability scanners, regular updates.</li>
   </ul>
 
-  <h3>5 Accountability and Recovery</h3>
+  <h3>5. Accountability and recovery</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-royxat: Audit log</h4><p style="margin:0;font-size:.92rem">Who, when, from which IP, to which object, what action (old → new value). The log is append-only, cannot be deleted by the administrator, is stored in a separate location and provides SIEM alerts.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-saqlash: Backup: the 3-2-1 rule</h4><p style="margin:0;font-size:.92rem">At least <b>3</b> the copy, <b>2</b> on different types of carrier, <b>1</b> The backup is tested on a regular basis: unchecked backups are not backups.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-royxat: Audit log</h4><p style="margin:0;font-size:.92rem">Who, when, from which IP, on which object, what action (old → new value). The log is append-only, the administrator cannot delete it, it is stored separately and raises alerts on suspicious events (SIEM).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-saqlash: Backup: the 3-2-1 rule</h4><p style="margin:0;font-size:.92rem">At least <b>3</b> copies, on <b>2</b> different types of media, <b>1</b> of them in another location (and offline if possible, against ransomware). Restoring from backup is tested regularly: an untested backup is not a backup.</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 13.8 - Indicators of recovery</div>
-  <table><thead><tr><th>Indicator</th><th>Meaning</th><th>Example (Healing)</th><th>Impact on the project</th></tr></thead><tbody>
-    <tr><td><b>RPO</b> (Recovery Point Objective)</td><td>How much time are we willing to lose?</td><td>15 minutes</td><td>Not enough daily backup Transaction logs must be continuously copied</td></tr>
-    <tr><td><b>RTO</b> (Recovery time objective)</td><td>How long does it take to restore the system?</td><td>2 hours</td><td>Backup server, automated recovery scripts and drills</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.8. Recovery indicators</div>
+  <table><thead><tr><th>Characteristic</th><th>Meaning</th><th>Example (Shifo)</th><th>Effect on the design</th></tr></thead><tbody>
+    <tr><td><b>RPO</b> (Recovery Point Objective)</td><td>How much data, measured in time, can we afford to lose?</td><td>15 minutes</td><td>A daily backup is not enough: the transaction log must be copied continuously</td></tr>
+    <tr><td><b>RTO</b> (Recovery Time Objective)</td><td>How quickly must the system be restored?</td><td>2 hours</td><td>A standby server, automated recovery scripts, drills</td></tr>
   </tbody></table></div>
 
-  <div class="w-order" data-title="Describe the stages of security design" data-desc="Rebuild the logical sequence of a project from start to finish."><script type="application/json">
+  <div class="w-order" data-title="Put the stages of security design in order" data-desc="Restore the logical sequence from the beginning of the project to the end."><script type="application/json">
   ["Identification of assets and personal data","Threat modeling (STRIDE) and the assessment of risks","Writing the security requirements into the SRS (2FA, RBAC, encryption, RPO/RTO)","Design of measures in architecture (TLS, key store, audit journal)","Secure coding and code analysis","Security tests (vulnerability scanner, penetration test) are performed","Monitoring, updating and incident response in operation"]
   </script></div>
 </section>
@@ -1082,23 +1082,23 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct approach</th></tr></thead><tbody>
-    <tr><td>Verify permissions only in the UI (hide button)</td><td>With a direct query through the API , anyone can do anything</td><td>Authorization on the server for each request</td></tr>
-    <tr><td>Storing passwords with MD5/SHA-1 without salt</td><td>If you're MB, the passwords will be restored quickly</td><td>bcrypt / Argon2 + salt</td></tr>
-    <tr><td>Administrator can access everything and delete the log</td><td>Domestic abuse goes unnoticed</td><td>Task allocation, fixed audit log</td></tr>
-    <tr><td>Backup exists, but has never been restored</td><td>The backup will be corrupted or out of date on the day of the event</td><td>Regular recovery exercise, RPO/RTO measurement</td></tr>
-    <tr><td>Real personal data in the test environment</td><td>Data leakage from vulnerable environments</td><td>Masked or synthetic data</td></tr>
-    <tr><td>Add security at the end</td><td>Architecture will need to be rebuilt</td><td>Security requirements and threat model from the beginning of the project</td></tr>
+    <tr><td>Checking permissions only in the UI (by hiding a button)</td><td>Anyone can do anything by sending a request straight to the API</td><td>Authorisation on the server for every request</td></tr>
+    <tr><td>Storing passwords with MD5/SHA-1 without salt</td><td>If the database leaks, the passwords are recovered quickly</td><td>bcrypt/Argon2 + salt</td></tr>
+    <tr><td>The administrator has access to everything and can delete the log</td><td>Insider abuse leaves no trace</td><td>Separation of duties, an immutable audit log</td></tr>
+    <tr><td>There is a backup, but no one has ever tried restoring it</td><td>On the day of the incident the backup turns out to be corrupt or out of date</td><td>Regular recovery drills, measuring RPO/RTO</td></tr>
+    <tr><td>Real personal data in the test environment</td><td>Data leaks from a weakly protected environment</td><td>Masked or synthetic data</td></tr>
+    <tr><td>“We'll add security at the end”</td><td>The architecture will have to be rebuilt</td><td>Security requirements and a threat model from the start of the project</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>The CIA: confidentiality, integrity, availability + authentication, authorization and accountability.</li>
-    <li>Risk ≈ probability × effect; decisions: to reduce, to transfer, to avoid, to accept.</li>
-    <li>STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege is a term that has been used in the past.</li>
-    <li>Passwords: salt + slow hash; 2FA; RBAC + ABAC; allocate the least privileges and tasks.</li>
-    <li>TLS in transmission, AES in storage; parameterized requests; audit logs; 3-2-1 backup, RPO/RTO.</li>
+    <li>CIA: confidentiality, integrity, availability + authentication, authorisation, accountability.</li>
+    <li>Risk ≈ likelihood × impact; decisions: mitigate, transfer, avoid, accept.</li>
+    <li>STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.</li>
+    <li>Passwords: salt + slow hash; 2FA; RBAC + ABAC; least privilege and separation of duties.</li>
+    <li>TLS in transit, AES at rest; parameterised queries; audit log; 3-2-1 backup, RPO/RTO.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>Mobile bank</b>Password + SMS code or biometrics (2FA); every transfer is logged.</div>
@@ -1133,53 +1133,53 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Explain the CIA triad with examples.</summary><p>Confidentiality Diagnosis is only seen by the physician; integrity The score cannot be altered without permission; availability System operates on session days.</p></details>
-    <details class="qa"><summary>What's the difference between authentication, authorization and accountability?</summary><p>Authentication verifying identity; authorization controlling permissions; accountability logging who did what.</p></details>
-    <details class="qa"><summary>How are assets, vulnerabilities, threats and risk related?</summary><p>A threat can cause damage by exploiting a vulnerability in an asset; this is the combination of probability and the size of the damage risk; protective measures reduce the risk, residual risk is assumed.</p></details>
-    <details class="qa"><summary>Explain each letter of the STRIDE model.</summary><p>Spoofing false identity; Tampering forgery; Repudiation denial; Information disclosure disclosure; Denial of service disqualification from service; Elevation of privilege elevation of privilege.</p></details>
-    <details class="qa"><summary>Name at least five weaknesses from the OWASP Top 10.</summary><p>This includes access control breaches, cryptographic failures, injections, insecure design, configuration errors, outdated components, authentication failures, integrity failures, logging flaws, SSRF.</p></details>
-    <details class="qa"><summary>How are risks assessed and decisions made about them?</summary><p>Probability and impact are multiplied by evaluating the scale; decisions reduce, carry, avoid or accept; outcomes are recorded in a register of risks.</p></details>
-    <details class="qa"><summary>How secure are passwords stored?</summary><p>Random salts and slow hashes (bcrypt, scrypt, Argon2, PBKDF2) for each user; plaintext, MD5, and SHA-1 are prohibited; attempts are limited.</p></details>
-    <details class="qa"><summary>Compare and contrast the DAC, MAC, RBAC, and ABAC models.</summary><p>DAC decides by owner; MAC decides by central privacy policy; RBAC by roles; ABAC decides by attributes (user, resource, time, location).</p></details>
-    <details class="qa"><summary>What are the differences and uses of symmetrical versus asymmetric encryption?</summary><p>Symmetric single key, fast (AES: data and backup encryption); asymmetric open/closed key pair (RSA, ECC: key exchange, digital signature). TLS combines the two.</p></details>
-    <details class="qa"><summary>What are RPO and RTO, and how do they affect the project?</summary><p>RPO is the maximum data loss time (set by backup frequency, replication); RTO is the maximum recovery time (set by backup infrastructure, automation).</p></details>
+    <details class="qa"><summary>Explain the CIA triad with examples.</summary><p>Confidentiality: only the doctor sees the diagnosis; integrity: a grade cannot be changed without permission; availability: the system works on exam session days.</p></details>
+    <details class="qa"><summary>What is the difference between authentication, authorisation and accountability?</summary><p>Authentication checks who someone is; authorisation controls permissions; accountability records in a log who did what.</p></details>
+    <details class="qa"><summary>How are asset, vulnerability, threat and risk related?</summary><p>A threat may exploit a vulnerability in an asset and cause harm; the combination of this likelihood and the size of the harm is the risk; controls reduce the risk, and the residual risk is accepted.</p></details>
+    <details class="qa"><summary>Explain each letter of the STRIDE model.</summary><p>Spoofing: false identity; Tampering: falsification; Repudiation: denial; Information disclosure: exposing information; Denial of service: depriving users of the service; Elevation of privilege: gaining higher rights.</p></details>
+    <details class="qa"><summary>Name at least five vulnerabilities from the OWASP Top 10.</summary><p>Broken access control, cryptographic failures, injection, insecure design, misconfiguration, outdated components, authentication failures, integrity failures, logging shortcomings, SSRF.</p></details>
+    <details class="qa"><summary>How is risk assessed and what decisions are taken about it?</summary><p>Likelihood and impact are rated on a scale and multiplied; the decision is to mitigate, transfer, avoid or accept; the result is entered in the risk register.</p></details>
+    <details class="qa"><summary>How are passwords stored securely?</summary><p>A random salt for each user and a slow hash (bcrypt, scrypt, Argon2, PBKDF2); plain text, MD5 and SHA-1 are forbidden; attempts are limited.</p></details>
+    <details class="qa"><summary>Compare the DAC, MAC, RBAC and ABAC models.</summary><p>DAC: the owner decides; MAC: a central secrecy policy; RBAC: through roles; ABAC: the decision is based on attributes (user, resource, time, place).</p></details>
+    <details class="qa"><summary>How do symmetric and asymmetric encryption differ, and where are they used?</summary><p>Symmetric uses one key and is fast (AES: encrypting data and backups); asymmetric uses a public/private key pair (RSA, ECC: key exchange, digital signatures). TLS combines the two.</p></details>
+    <details class="qa"><summary>What are RPO and RTO, and how do they affect a design?</summary><p>RPO is the maximum period of data loss (it determines backup frequency and replication); RTO is the maximum recovery time (it determines standby infrastructure and automation).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Analysis of security, testing and quality assessment methods in information systems</b> In this lesson, you'll work on the security part of the subject; testing and quality assessment will continue in lesson 14.</p>
+  <p>Independent work topic from the course syllabus: <b>“Analysing methods of security, testing and system quality assessment in information systems”</b> (12 hours). In this class you work on the security part of the topic; testing and quality assessment continue in Lecture 14.</p>
   <ol class="num-list">
-    <li>Identify the system assets in your option (at least 6) and assess the privacy, integrity, and accessibility requirements for each of them (low/medium/high); mark personal information separately.</li>
-    <li>Complete a STRIDE table for the main data stream (at least one threat and measure per letter).</li>
-    <li>Create a list of risks with at least 8 threats (E, T, level, decision, measure, responsible).</li>
-    <li>Construct a Roles and Rights Matrix (RBAC); explain how the separation of minimum privileges and responsibilities is ensured.</li>
-    <li>Write the security requirements for password policy, encryption (extension/storage), audit log and backup (3-2-1, RPO/RTO) in SRS style.</li>
+    <li>Identify the assets of the system in your variant (at least 6) and rate the confidentiality, integrity and availability requirements of each (low/medium/high); mark personal data separately.</li>
+    <li>Fill in a STRIDE table for the main data flow (at least one threat and control for each letter).</li>
+    <li>Draw up a risk register of at least 8 threats (L, I, level, decision, control, person responsible).</li>
+    <li>Draw up a role and permission matrix (RBAC); explain how least privilege and separation of duties are ensured.</li>
+    <li>Write security requirements in SRS style for the password policy, encryption (in transit/at rest), audit log and backup (3-2-1, RPO/RTO).</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: system for a security project"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: a security design for a system"><script type="application/json">
   ["Electronic book delivery system of the University library","Student accommodation and payment system","Fitness club subscriptions and schedule system","Prescription and drug residue system of the pharmacy chain","Order and dispatch system of the city taxi service","Reservation system for hotel rooms","Electronic school diary and communication system with parents","Online system for the sale of cinema tickets","Warehouse and trading system of construction materials store","System for acceptance of utility charges and metering indicators","The system of recruitment portal (vacation and resume)","Auto service repair orders and spare parts system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Assets and CIA requirements are correctly identified, personal information is marked</td><td>1</td></tr>
-    <tr><td>STRIDE analysis and risk register are based, decisions are logical</td><td>1,5</td></tr>
-    <tr><td>The RBAC matrix is compatible with the allocation of minimum privileges and tasks</td><td>1</td></tr>
-    <tr><td>Security requirements are specific, verifiable (password, encryption, audit, RPO/RTO)</td><td>1</td></tr>
-    <tr><td>Reference to formalization, language literacy, standards and laws</td><td>0,5</td></tr>
+    <tr><td>Assets and CIA requirements are identified correctly, personal data is marked</td><td>1</td></tr>
+    <tr><td>The STRIDE analysis and risk register are justified, the decisions are logical</td><td>1,5</td></tr>
+    <tr><td>The RBAC matrix follows least privilege and separation of duties</td><td>1</td></tr>
+    <tr><td>Security requirements are precise and verifiable (password, encryption, audit, RPO/RTO)</td><td>1</td></tr>
+    <tr><td>Presentation, language accuracy, references to standards and laws</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>CIA</b>Privacy, integrity and accessibility -- three questions for each asset.</div>
-    <div><b>AAA</b>Authentication, authorization, accountability; let's not reject the additional .</div>
-    <div><b>The risk</b>Asset + vulnerability + threat; risk ≈ E × T; register and decisions; residual risk.</div>
-    <div><b>Threats and</b>It is systematically searched with STRIDE, the OWASP Top 10 Web Application Checklist.</div>
-    <div><b>Tamils</b>Minimum privilege, safe silence, layered protection, separation of duties, full mediation -- that's what we have here.</div>
-    <div><b>Authenticated</b>It has salty slow hash, 2FA, secure sessions, SSO.</div>
-    <div><b>Access control is</b>RBAC + ABAC, check on the server for each request.</div>
-    <div><b>Protection and Recovery</b>TLS, AES, ERI, parameterized queries, audit logs, 3-2-1, and RPO/RTO.</div>
+    <div><b>CIA</b>Confidentiality, integrity, availability: three questions for every asset.</div>
+    <div><b>AAA</b>Authentication, authorisation, accountability; plus non-repudiation.</div>
+    <div><b>Risk</b>Asset + vulnerability + threat; risk ≈ L × I; register and decisions; residual risk.</div>
+    <div><b>Threats</b>Found systematically with STRIDE; the OWASP Top 10 is a checklist for web applications.</div>
+    <div><b>Principles</b>Least privilege, fail-safe defaults, defence in depth, separation of duties, complete mediation.</div>
+    <div><b>Authentication</b>Salted slow hashing, 2FA, secure sessions, SSO.</div>
+    <div><b>Access control</b>RBAC + ABAC, a server-side check on every request.</div>
+    <div><b>Protection and recovery</b>TLS, AES, EDS, parameterised queries, audit log, 3-2-1, RPO/RTO.</div>
   </div>
 </section>
 <section class="final" id="natija">

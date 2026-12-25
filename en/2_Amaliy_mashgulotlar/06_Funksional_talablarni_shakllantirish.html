@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/06_Funksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/06_Funksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/06_Funksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/06_Funksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/06_Funksional_talablarni_shakllantirish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "atl", "title": "Formulating functional requirements", "lead": "“The system should show grades” is not a requirement but a wish. The programmer understands it as he likes, and the tester cannot verify it. Today you will learn to write functional requirements precisely with <b>EARS templates</b>, compose user stories and <b>Given–When–Then</b> acceptance criteria, write a textual use case specification and find forgotten functions with a CRUD matrix.", "duration": "2 academic hours (80 minutes)", "goals": ["You can write a functional requirement with a single meaningful, verifiable and unique ID", "You can apply the five EARS templates (permanent, event, state, unwanted state, optional)", "You can write a user story in the form of I want ... as ... so that you can add acceptance criteria to it.", "You can view the main and alternative streams of a use case as a textual specification", "You can use the CRUD matrix and Observability matrix to check for completeness", "you can write simple programs that automatically check the quality of your requests"], "plan": ["Formulating functional requirements"], "file": "06_Funksional_talablarni_shakllantirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "atl", "title": "Formulating functional requirements", "lead": "“The system should show grades” is not a requirement but a wish. The programmer understands it as he likes, and the tester cannot verify it. Today you will learn to write functional requirements precisely with <b>EARS templates</b>, compose user stories and <b>Given–When–Then</b> acceptance criteria, write a textual use case specification and find forgotten functions with a CRUD matrix.", "duration": "2 academic hours (80 minutes)", "goals": ["write a functional requirement that is unambiguous, verifiable and has a unique ID", "apply the five EARS templates (ubiquitous, event-driven, state-driven, unwanted behaviour, optional)", "write a user story in the form “As a …, I want …, so that …” and add Given–When–Then acceptance criteria to it", "write the main and alternative flows of a use case as a textual specification", "check the completeness of requirements using a CRUD matrix and a traceability matrix", "write simple programs that check requirement quality automatically"], "plan": ["Formulating functional requirements"], "file": "06_Funksional_talablarni_shakllantirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can write a functional requirement with a single meaningful, verifiable and unique ID</li><li>You can apply the five EARS templates (permanent, event, state, unwanted state, optional)</li><li>You can write a user story in the form of I want ... as ... so that you can add acceptance criteria to it.</li><li>You can view the main and alternative streams of a use case as a textual specification</li><li>You can use the CRUD matrix and Observability matrix to check for completeness</li><li>you can write simple programs that automatically check the quality of your requests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Formulating functional requirements</li></ol></div></div><div class="pyto"><p>There is a simple test of good functional requirements: <b>Can the tester read it and write a test script?</b> If the question is "How do I test?" then the demand isn't ready, and each of today's templates addresses that question.</p></div></section>
-<div class="hook"><b class="q">Why did one requirement become two different programs?</b><p>In the requirements document, it says: "The system should show grades to the student". The web developer gave a table for all semesters. The mobile developer only listed the current semester, starting with the last grade. The tester marked both as "correct" because the requirement matched both. A month later, the dean asked: What is the price of a re-entry? There was no mention of it in class. <b>in the text of the request</b>Today, we're going to learn how not to write this type of text.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>write a functional requirement that is unambiguous, verifiable and has a unique ID</li><li>apply the five EARS templates (ubiquitous, event-driven, state-driven, unwanted behaviour, optional)</li><li>write a user story in the form “As a …, I want …, so that …” and add Given–When–Then acceptance criteria to it</li><li>write the main and alternative flows of a use case as a textual specification</li><li>check the completeness of requirements using a CRUD matrix and a traceability matrix</li><li>write simple programs that check requirement quality automatically</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Formulating functional requirements</li></ol></div></div><div class="pyto"><p>A good functional requirement has a simple test: <b>after reading it, can a tester write a test scenario?</b> If the question “how do I check this?” arises, the requirement is not ready yet. Every template today answers exactly that question.</p></div></section>
+<div class="hook"><b class="q">Why did one requirement turn into two different programs?</b><p>The requirements document said: “The system must show the student their grades”. The web developer built a table covering all semesters. The mobile developer showed only the current semester, starting with the latest grade. The tester marked both as “correct”, because the requirement fits both. A month later the dean’s office asked: “Which grade is shown for a retaken course?” The requirement said not a word about it. The problem is not the developers — it is <b>the text of the requirement</b>. Today we will learn how not to write texts like that.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -665,24 +665,24 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 6.1 EARS templates (adapted to the Uzbek language)</div>
-  <table><thead><tr><th>Template name</th><th>Composition of</th><th>Example (university IS)</th></tr></thead><tbody>
-    <tr><td><b>Constantly</b> (ubiquitous) is</td><td>The system &lt;reply&gt; condition.</td><td>The system has to keep track of the teacher and time that each grade was entered.</td></tr>
-    <tr><td><b>To the event</b> (event-driven) is</td><td>When &lt;event&gt;, system &lt;reply&gt; condition.</td><td>When a teacher closes the log, the system is supposed to block editing of grades in it.</td></tr>
-    <tr><td><b>To the state</b> (state-driven)</td><td>&lt;condition&gt; during the system &lt;reply&gt; condition.</td><td>During the exam session, the system must show a resubmission request button to the student who is in debt.</td></tr>
-    <tr><td><b>Unwanted status</b> Unwanted</td><td>If the &lt;undesired state&gt;where the system &lt;reply&gt; condition.</td><td>If the entered score is outside of the 0100 range, then the system must display an error message without saving it.</td></tr>
-    <tr><td><b>Optionally</b> (optional)</td><td>&lt;feature&gt; if available, the system &lt;reply&gt; condition.</td><td>If a student's Telegram account is connected, the system must notify the bot about the new grade.</td></tr>
+  <div class="table-wrap"><div class="cap">Table 6.1. EARS templates (adapted)</div>
+  <table><thead><tr><th>Template</th><th>Composition of</th><th>Example (university IS)</th></tr></thead><tbody>
+    <tr><td><b>Ubiquitous</b></td><td>The system shall &lt;response&gt;.</td><td>The system shall record the teacher who entered each grade and the time of entry.</td></tr>
+    <tr><td><b>Event-driven</b></td><td>When &lt;event&gt;, the system shall &lt;response&gt;.</td><td>When a teacher closes a grade sheet, the system shall block editing of its grades.</td></tr>
+    <tr><td><b>State-driven</b></td><td>While &lt;state&gt;, the system shall &lt;response&gt;.</td><td>While the exam session is in progress, the system shall show a student with academic debts the button for applying to retake.</td></tr>
+    <tr><td><b>Unwanted behaviour</b></td><td>If &lt;unwanted condition&gt;, then the system shall &lt;response&gt;.</td><td>If the entered score is outside the range 0–100, then the system shall show an error message without saving it.</td></tr>
+    <tr><td><b>Optional</b></td><td>Where &lt;feature&gt; is present, the system shall &lt;response&gt;.</td><td>Where the student’s Telegram account is linked, the system shall send a message about a new grade to the bot.</td></tr>
   </tbody></table></div>
 
-  <div class="table-wrap"><div class="cap">Table 6.2: Good specification (based on ISO/IEC/IEEE 29148) is used to define</div>
-  <table><thead><tr><th>Property</th><th>Question</th><th>Example of failure</th></tr></thead><tbody>
-    <tr><td>Required</td><td>Is there any loss if it is deleted?</td><td>Allow the system to change the background color depending on the season</td></tr>
-    <tr><td>One meaning</td><td>Do two people have the same understanding?</td><td>Prices <i>conveniently</i> displayed in view</td></tr>
-    <tr><td>Checked</td><td>What test should I use?</td><td>The system <i>rapidly</i> to work</td></tr>
-    <tr><td>The atom (single)</td><td>One action?</td><td>Priced <i>and</i> Sends an SMS <i>and</i> composes report</td></tr>
-    <tr><td>Consistently</td><td>Does it conflict with another requirement?</td><td>FR-04: price is not changed, FR-09: can change price as well</td></tr>
-    <tr><td>Implemented</td><td>Will the budget and technology allow it?</td><td>Never let the system fail</td></tr>
-    <tr><td>What to Watch</td><td>Do you have the source and ID?</td><td>ID you, who said it Unknown Request</td></tr>
+  <div class="table-wrap"><div class="cap">Table 6.2. Characteristics of a good requirement (based on ISO/IEC/IEEE 29148)</div>
+  <table><thead><tr><th>Feature</th><th>Question</th><th>Example of failure</th></tr></thead><tbody>
+    <tr><td>Necessary</td><td>If it is removed, is anything lost?</td><td>“The system shall change the background colour with the season”</td></tr>
+    <tr><td>Unambiguous</td><td>Will two people understand it the same way?</td><td>“Grades shall be displayed in a <i>convenient</i> form”</td></tr>
+    <tr><td>Verifiable</td><td>What test will I check it with?</td><td>“The system shall work <i>fast</i>”</td></tr>
+    <tr><td>Atomic (single)</td><td>Is it one behaviour?</td><td>“Enters the grade <i>and</i> sends an SMS <i>and</i> produces a report”</td></tr>
+    <tr><td>Consistent</td><td>Does it contradict another requirement?</td><td>FR-04: “a grade cannot be changed”, FR-09: “the dean can change a grade”</td></tr>
+    <tr><td>Feasible</td><td>Do the budget and technology allow it?</td><td>“The system shall never fail”</td></tr>
+    <tr><td>Traceable</td><td>Does it have a source and an ID?</td><td>A requirement with no ID and no known author</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -695,20 +695,20 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Functional requirements" data-sub="Practical 6">
   <h2>Formulating functional requirements</h2>
-  <p class="lead-p">Two running cases: the Pricing module of university IT and the Return function of marketplays. First we write FR with EARS, then story + admission criteria, use case text, and finally completeness check.</p>
+  <p class="lead-p">Two running cases: the “Grades” module of a university IS and the “Returns” function of a marketplace. First we write FRs with EARS, then a story + acceptance criteria, then a use case text and finally a completeness check.</p>
 
-  <h3>Model assignment 1 . From user requirements to functional requirements</h3>
-  <p><b>Primary:</b> Teacher puts the current grades of students (user request).</p>
+  <h3>Worked task 1. From a user requirement to functional requirements</h3>
+  <p><b>Starting point:</b> “A teacher enters students’ current grades” (user requirement).</p>
   <ol class="steps">
-    <li><div class="st-title">Isolate the main action</div><p><b>FR-01 is</b> (Incident): When a teacher enters and saves a score in the student's log, the system is required to store the score along with the student, subject, session date, and the teacher.</p></li>
-    <li><div class="st-title">Write boundaries and errors</div><p><b>FR-02 is</b> (undesirable): If the score is not in the range 0100, then the system must display a message The ball should be between 0 and 100 without saving it.</p></li>
-    <li><div class="st-title">Take into account situations</div><p><b>FR-03 is</b> (Case): The system must not allow the teacher to change a grade when the record is closed. <b>FR-04 is</b> (Incident): Whenever the dean reopens a log, the system is required to record who opened it and why.</p></li>
-    <li><div class="st-title">Optional feature</div><p><b>FR-05 is</b> (Optional): If a student's Telegram account is connected, the system must notify the bot within 5 minutes of saving a new score.</p></li>
-    <li><div class="st-title">Put yourself in the role of a tester</div><p>Write one test scenario for each FR. For example, FR-02: ball = 101 is entered → not saved, output; score = 100 → stored. If it's not written down, rewrite the request .</p></li>
+    <li><div class="st-title">Isolate the main behaviour</div><p><b>FR-01</b> (event-driven): When a teacher enters a score in a student’s cell of the group gradebook and saves it, the system shall save the score together with the student, subject, class date and teacher.</p></li>
+    <li><div class="st-title">Write the limits and errors</div><p><b>FR-02</b> (unwanted behaviour): If the score is not within 0–100, then the system shall show the message “The score must be between 0 and 100” without saving it.</p></li>
+    <li><div class="st-title">Take states into account</div><p><b>FR-03</b> (state-driven): While the grade sheet is closed, the system shall not allow the teacher to change a score. <b>FR-04</b> (event-driven): When the dean reopens a grade sheet, the system shall record in a log who opened it and why.</p></li>
+    <li><div class="st-title">Optional capability</div><p><b>FR-05</b> (optional): Where the student’s Telegram account is linked, the system shall send a message to the bot within 5 minutes of a new score being saved.</p></li>
+    <li><div class="st-title">Put yourself in the tester’s shoes</div><p>Write one test scenario for each FR. For example, FR-02: “score = 101 is entered → not saved, a message appears; score = 100 → saved”. If you cannot write one, rewrite the requirement.</p></li>
   </ol>
 
-  <h3>EARS constructor and demand line</h3>
-  <p>To the left, select a template and fill in the fields to generate a ready-made requirement. To the right, the quality linter checks the requirement that you have written: ambiguous words, atomicity, commitment word, unmetered time, etc.</p>
+  <h3>EARS builder and requirement linter</h3>
+  <p>On the left, choose a template and fill in the fields to get a finished requirement. On the right, a quality linter checks a requirement you wrote yourself: vague words, atomicity, the modal of obligation, time without a unit of measure and more.</p>
   <div class="card" id="a06-ears">
     <style>
       #a06-ears .a06-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -724,18 +724,18 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">:ik-qalam: EARS builder + linter</h4>
     <div class="a06-g">
       <div>
-        <label>Template name</label>
-        <select class="a06-p"><option value="0">Ubiquitous</option><option value="1" selected>To the event (When ...)</option><option value="2">To the state (during ...</option><option value="3">Unwanted state (If ... then)</option><option value="4">Optional (... if there is one)</option></select>
-        <label class="a06-cl">The event / state / condition</label>
+        <label>Template</label>
+        <select class="a06-p"><option value="0">Ubiquitous</option><option value="1" selected>Event-driven (When …)</option><option value="2">State-driven (While …)</option><option value="3">Unwanted behaviour (If … then)</option><option value="4">Optional (Where … is present)</option></select>
+        <label class="a06-cl">Event / state / condition</label>
         <input class="a06-c" value="xaridor «Qaytarish» arizasini yuborsa">
-        <label>What the system should do</label>
+        <label>What the system shall do</label>
         <input class="a06-r" value="sotuvchiga 1 daqiqa ichida bildirishnoma yuborishi">
         <div class="a06-out"></div>
-        <div class="row" style="margin-top:8px"><button class="btn sm a06-copy" type="button">Transfer to Linter →</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm a06-copy" type="button">Send to the linter →</button></div>
       </div>
       <div>
-        <label>Request text (write or pass)</label>
-        <textarea class="a06-t">It needs to be fast and user-friendly, etc.</textarea>
+        <label>Requirement text (write your own or send one over)</label>
+        <textarea class="a06-t">The system should work fast and be convenient for the user, and so on.</textarea>
         <div class="row" style="margin-top:8px"><button class="btn sm primary a06-run" type="button">Check</button><span class="a06-sc"></span></div>
         <div class="a06-lint"></div>
       </div>
@@ -773,31 +773,31 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Sample assignment 2 . User story and acceptance criteria</h3>
-  <p><b>Context is</b> In a marketplace, the buyer wants to return the defective product.</p>
-  <div class="callout def"><span class="ct">The Story</span><p><b>US-07 is the same.</b> I have <b>the buyer</b> as: <b>return of the order within 10 days through an attachment</b> I want you to <b>I can go to the drop-off point and get my money back without waiting in line.</b>.</p></div>
-  <div class="table-wrap"><div class="cap">Table 6.3 Admission criteria for US-07 (Given When Where)</div>
-  <table><thead><tr><th>№</th><th>Provided</th><th>When</th><th>Then</th></tr></thead><tbody>
-    <tr><td>1</td><td>the order was delivered 3 days ago</td><td>if the customer clicks Clickback and uploads a reason and an image</td><td>the application is created in under consideration and a notification goes to the seller</td></tr>
-    <tr><td>2</td><td>order was delivered 11 days ago</td><td>buyer opens the order</td><td>Cancel button is not visible, Expired message appears</td></tr>
-    <tr><td>3</td><td>Application is Approved</td><td>product is accepted at the point</td><td>a refund request is created on the payment method and a message is sent to the buyer</td></tr>
-    <tr><td>4</td><td>product is in the category of non-returnable (e.g., hygiene products)</td><td>buyer opens the order</td><td>Displays a cause note instead of the Return button</td></tr>
+  <h3>Worked task 2. User story and acceptance criteria</h3>
+  <p><b>Context:</b> a buyer on a marketplace wants to return a faulty product.</p>
+  <div class="callout def"><span class="ct">Story</span><p><b>US-07.</b> As a <b>buyer</b>, I want <b>to return a delivered order through the app within 10 days</b>, so that <b>I get my money back without going to a pick-up point and queuing</b>.</p></div>
+  <div class="table-wrap"><div class="cap">Table 6.3. Acceptance criteria for US-07 (Given – When – Then)</div>
+  <table><thead><tr><th>№</th><th>Given</th><th>When to use</th><th>Then</th></tr></thead><tbody>
+    <tr><td>1</td><td>the order changed to “delivered” status 3 days ago</td><td>the buyer presses “Return” and uploads a reason and a photo</td><td>a request is created with the status “under review” and the seller is notified</td></tr>
+    <tr><td>2</td><td>the order was delivered 11 days ago</td><td>the buyer opens the order</td><td>the “Return” button is not shown and the note “The return period has expired” appears</td></tr>
+    <tr><td>3</td><td>the request has the status “approved”</td><td>the product is received at the point</td><td>a refund request to the payment method is created and the buyer is notified</td></tr>
+    <tr><td>4</td><td>the product is in a “non-returnable” category (for example, a hygiene item)</td><td>the buyer opens the order</td><td>an explanation of the reason is shown instead of the “Return” button</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Advice of the designer</span><p>Each acceptance criterion is a ready-made automated test (e.g., in BDD tools). Criteria 2 and 4 are borderline and exceptional cases: it's these that give the most defects later on.</p></div>
+  <div class="callout tip"><span class="ct">Designer's tip</span><p>Every acceptance criterion is a ready-made automated test (for example, in BDD tools). Criteria 2 and 4 are boundary and exception cases: these are exactly the ones that later yield the most defects.</p></div>
 
-  <h3>Use case text specification (short form)</h3>
-  <div class="table-wrap"><div class="cap">Table 6.4 . UC-05 Return of the ticket (stationary system)</div>
+  <h3>Textual use case specification (short form)</h3>
+  <div class="table-wrap"><div class="cap">Table 6.4. UC-05 “Return a ticket” (bus station system)</div>
   <table><tbody>
-    <tr><th>Actor</th><td>Passenger (main), payment system (secondary)</td></tr>
-    <tr><th>Previous condition</th><td>Passenger logged in; ticket is sold; there are at least 2 hours until departure</td></tr>
-    <tr><th>Main flow</th><td>1) The passenger opens the ticket. 2) Selects Return. 3) The system indicates the amount to be withheld and the amount to be refunded. 4) The passenger confirms. 5) The system vacates a seat. 6) The system sends a request for a return to the payment system. 7) The system makes the status of the ticket Revert and sends an SMS.</td></tr>
-    <tr><th>Alternating current 3a</th><td>Less than 2 hours to departure: the system displays a message Can't return online, contact the cashier; use case expires.</td></tr>
-    <tr><th>Alternating current 6a</th><td>The payment system did not respond: the system queues the request, retries every 10 minutes; the passenger is shown a message In process of returning.</td></tr>
-    <tr><th>The next condition</th><td>Seat open for sale; return request has been registered</td></tr>
+    <tr><th>Actor</th><td>Passenger (primary), payment system (supporting)</td></tr>
+    <tr><th>Precondition</th><td>The passenger is signed in; the ticket has the status “sold”; at least 2 hours remain before departure</td></tr>
+    <tr><th>Main flow</th><td>1) The passenger opens the ticket. 2) Selects “Return”. 3) The system shows the amount withheld and the amount to be refunded. 4) The passenger confirms. 5) The system frees the seat. 6) The system sends a refund request to the payment system. 7) The system sets the ticket status to “returned” and sends an SMS.</td></tr>
+    <tr><th>Alternative flow 3a</th><td>Less than 2 hours remain before departure: the system shows the message “Online return is not possible, please contact the ticket desk”; the use case ends.</td></tr>
+    <tr><th>Alternative flow 6a</th><td>The payment system does not respond: the system puts the request in a queue and retries every 10 minutes; the passenger sees the message “Refund in progress”.</td></tr>
+    <tr><th>Postcondition</th><td>The seat is open for sale; the refund request is recorded</td></tr>
   </tbody></table></div>
 
-  <h3>The CRUD matrix: which function was omitted?</h3>
-  <p>Below are 8 FRs for the university's IT Pricing module. Mark in a matrix (click cell) which action each FR will perform on which object. Check that Check is set correctly and <b>is empty</b> It's the most important cells.</p>
+  <h3>CRUD matrix: which function was forgotten?</h3>
+  <p>Below are 8 FRs for the “Grades” module of a university IS. Mark in the matrix which operation each FR performs on which object (click the cell). “Check” shows whether your marks are correct and which important cells have <b>stayed empty</b>.</p>
   <div class="card" id="a06-crud">
     <style>
       #a06-crud ol{margin:0 0 12px;padding-left:20px;font-size:.88rem;color:var(--text-2)}
@@ -811,14 +811,14 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-royxat: CRUD checker</h4>
     <ol>
-      <li>FR-01: The Dean's office registers a new student based on an order.</li>
-      <li>FR-02: Student views his or her profile.</li>
-      <li>FR-03: The department creates a subject for the semester.</li>
-      <li>FR-04: The teacher grades the student.</li>
-      <li>FR-05: The student sees their grades.</li>
-      <li>FR-06: The teacher corrects the score until the log is closed.</li>
-      <li>FR-07: Dean closes the log (the state of the log changes).</li>
-      <li>FR-08: The Dean's Office opens the record for printing.</li>
+      <li>FR-01: The dean’s office adds a new student to the list on the basis of an order.</li>
+      <li>FR-02: A student views their profile.</li>
+      <li>FR-03: The academic office creates a course for the semester.</li>
+      <li>FR-04: A teacher gives a student a score.</li>
+      <li>FR-05: A student views their grades.</li>
+      <li>FR-06: A teacher corrects a score until the grade sheet is closed.</li>
+      <li>FR-07: The dean closes the grade sheet (the sheet’s status changes).</li>
+      <li>FR-08: The dean’s office opens the grade sheet to print it.</li>
     </ol>
     <div class="a06-tb"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a06-cchk" type="button">Check</button><button class="btn sm a06-crst" type="button">↻ Clear</button></div>
@@ -845,7 +845,7 @@ code{color:var(--accent)}
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="test the text of the request"><script type="application/json">
+  <div class="w-trials" data-title="“Test” the requirement text"><script type="application/json">
   [{"t":"Noaniq vaqt","task":"<p>FR: The service must send the customer a check immediately after payment is confirmed.</p>","predict":{"q":"Can the tester verify this claim?","o":["No Not measurable","Ha, bemalol","Faqat qo‘lda","Load test only"],"a":0},"result":"<b>Yo‘q.</b>","why":"Both 1 second and 1 minute can be considered darhol.","more":"Fact: ... has to send an electronic check via SMS and app within 30 seconds of being approved."},
    {"t":"Three functions in a row","task":"<p>FR-12: The system receives the order and sends it to a warehouse and assigns a courier.</p>","predict":{"q":"Sent to the warehouse, no courier assigned.","o":["Uncertain the demand is not atomic","Bajarildi","Not done, but 2/3 points","This is a non-functional requirement"],"a":0},"result":"<b>Aniqlab bo‘lmaydi.</b>","why":"Three behaviors under one ID is a partial result.","more":"FR-12, FR-13, FR-14 ga ajrating; ular o‘rtasidagi bog‘liqlikni alohida yozing."},
    {"t":"The missing part of the story","task":"<p>I want to see my grades as a student.</p>","predict":{"q":"What part of the story is missing?","o":["Benefits (or ...) why it is needed","Rol","Maqsad","Hech narsa"],"a":0},"result":"<b>Benefits</b> is missing.","why":"So ... part determines the priority and choice of solution: If I know my debt in time, a reminder function may be needed.","more":"A story that is useless often becomes a solution and violates the Valuable (INVEST) criteria."},
@@ -853,11 +853,11 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>FR: [Condition], the system [response] condition is EARS template 5.</li>
-    <li>Unified, verifiable, atomic, consistent, necessary, and traceable (ID + source).</li>
-    <li>Story: I want to be ... as ... so that ... + Given/When/Then criteria.</li>
-    <li>Use case: previous condition, main current, alternate currents, next condition.</li>
-    <li>CRUD and RTM completeness checks; empty cell = question</li>
+    <li>FR: “[Condition], the system shall [response]” — the 5 EARS templates.</li>
+    <li>Unambiguous, verifiable, atomic, consistent, necessary, traceable (ID + source).</li>
+    <li>Story: “As a … I want …, so that …” + Given/When/Then criteria.</li>
+    <li>Use case: precondition, main flow, alternative flows, postcondition.</li>
+    <li>CRUD and RTM are completeness checks; an empty cell = a question.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>University</b>“With which grade does a retaken subject appear?” — one precise FR prevents many disputes.</div>
@@ -868,9 +868,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">There are 7 tasks: templates, quality, use case flow, story analyzer, observational query and artifact.</p>
+  <p class="lead-p">7 tasks: templates, quality, use case flow, a story analyser, a traceability query and an artefact.</p>
 
-  <div class="w-match" data-title="1 . Template and example"><script type="application/json">
+  <div class="w-match" data-title="1. Template and example"><script type="application/json">
   [["Ubiquitous","The system is required to record each ticket sale with a cashier ID."],
    ["Hodisaga","When the passenger confirms payment, the system must send a QR-card within 30 seconds."],
    ["Holatga","When a flight is \"going\", the system must block it from being sold."],
@@ -879,7 +879,7 @@ code{color:var(--accent)}
    ["Foydalanuvchi hikoyasi","As a cashier, I want to search for the ticket number so that I can process the return quickly."]]
   </script></div>
 
-  <div class="w-quiz" data-title="2. What is a good requirement?"><script type="application/json">
+  <div class="w-quiz" data-title="2. Which requirement is well written?"><script type="application/json">
   [{"q":"Which FR is the best quality?","o":["When a student submits an application for re-enrollment, the system is obliged to put him in the dean's queue within 1 business day.","Let the system process applications quickly.","Applications should be easy to work with.","The system receives, reviews and responds to the applications etc."],"a":0,"e":"The event, the response, the deadline and the obligation are clear."},
    {"q":"The system should be user-friendly What is the main disadvantage?","o":["Cannot check (not the same meaning)","Juda uzun","ID yo‘q","Atomar emas"],"a":0,"e":"You can't measure Friendship."},
    {"q":"The FR-04 does not change the price, but it can change the price just like the FR-09 .","o":["Izchillik","Atomarlik","Zarurlik","Amalga oshiriladiganlik"],"a":0,"e":"Ikki talab bir-biriga zid; to‘g‘risi — FR-04 ga «qaydnoma yopilgandan keyin, dekan ruxsatisiz» shartini qo‘shish."},
@@ -888,7 +888,7 @@ code{color:var(--accent)}
    {"q":"What is the \"alternative flow\" of a use case?","o":["Deviation from the mainstream: error, exception or other path and next steps","Use case i of other actor","Internal algorithm of the system","Ekran dizayni"],"a":0,"e":"For example, the \"payment system did not respond\" situation."}]
   </script></div>
 
-  <div class="w-tf" data-title="3.Story and Criteria"><script type="application/json">
+  <div class="w-tf" data-title="3. Story and criteria"><script type="application/json">
   [{"s":"The Small story in INVEST means that it should only hold one sprint.","a":true,"e":"An epic story breaks down into smaller stories."},
    {"s":"The user story should include technical details (table names, APIs).","a":false,"e":"Hikoya foydalanuvchi tilida yoziladi; texnik tafsilotlar — dizayn hujjatida."},
    {"s":"Each admission criterion can be turned into an automated test.","a":true,"e":"GivenWhenThe then form is the basis for BDD tests."},
@@ -897,7 +897,7 @@ code{color:var(--accent)}
    {"s":"In a CRUD matrix, an empty cell is always false.","a":false,"e":"This question: some objects are not purposely deleted (e.g., medical records)."}]
   </script></div>
 
-  <div class="w-order" data-title="4. the main stream of UC Chip return"><script type="application/json">
+  <div class="w-order" data-title="4. Main flow of the UC “Return a ticket”"><script type="application/json">
   ["The passenger opens the ticket",
    "The passenger selects Return",
    "The system displays the amount to be withheld and returned",
@@ -907,7 +907,7 @@ code{color:var(--accent)}
    "The system makes the ticket status returned and sends an SMS"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . Analyzer of user stories" data-desc="It's going to be one story. &lt;role&gt; as: &lt;purpose&gt; I want you to &lt;profit&gt;If it is in the form of (the last dot is optional), then subtract Role: ..., Aim: ..., and Benefit: ... from the three rows." data-stdin="Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.">
+  <div class="w-py" id="py-1" data-title="5. User story analyser" data-desc="One story is entered. If it has exactly the form «Men &lt;rol&gt; sifatida &lt;maqsad&gt; istayman, toki &lt;foyda&gt;» (the final full stop is optional), print «Rol: …», «Maqsad: …», «Foyda: …» on three lines. Otherwise print «Format xato»." data-stdin="Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.">
   <script type="text/plain" class="kod">
 import re
 s = input().strip()
@@ -926,7 +926,7 @@ else:
     print("Format xato")
   </script></div>
 
-  <div class="w-sql" data-title="RTM 6: requirements without testing" data-rows="7" data-desc="there are requirements, tests, and rtm tables linking them. Find functional requirements (type = 'FR') with no test state associated. Sort by column: id, text. id">
+  <div class="w-sql" data-title="6. RTM: requirements without tests" data-rows="7" data-desc="There are the tables talab, test and rtm, which links them. Find the functional requirements (tur = 'FR') that have no test case linked to them. Columns: id, matn. Sort by id.">
   <script type="text/plain" class="baza">
 CREATE TABLE talab (id TEXT PRIMARY KEY, tur TEXT, matn TEXT);
 CREATE TABLE test (id TEXT PRIMARY KEY, nom TEXT);
@@ -945,34 +945,34 @@ WHERE t.tur = 'FR' AND r.test_id IS NULL
 ORDER BY t.id;
   </script></div>
 
-  <h3>7 . Project artifact: section of the SRS " Functional requirements "</h3>
+  <h3>7. Project artefact: the “Functional requirements” section of the SRS</h3>
   <ul class="checklist">
-    <li data-pts="2">At least 12 FRs: ID, EARS template, source; each with a commitment word</li>
-    <li data-pts="1">Each FR has been linter tested (unclear, atomic)</li>
+    <li data-pts="2">At least 12 FRs: ID, EARS template, source; each with a word of obligation</li>
+    <li data-pts="1">Every FR has passed the linter check (no vague words, atomic)</li>
     <li data-pts="2">3 user stories, each with at least 3 Given/When/Then criteria</li>
-    <li data-pts="2">1 use case textual specification (with at least 2 alternative flows)</li>
-    <li data-pts="1">CRUD matrix and the list of questions it generates</li>
+    <li data-pts="2">1 textual use case specification (with at least 2 alternative flows)</li>
+    <li data-pts="1">A CRUD matrix and the list of questions arising from it</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Example</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Request form</td><td>Display the prices</td><td>When the student opens ... , the system must display ...</td></tr>
-    <tr><td>Unspecified words</td><td>Fast, Easy, and Smart</td><td>Measure: 3 in a second, 2 clicks</td></tr>
-    <tr><td>Multiple functions in one request</td><td>Receives and checks and sends</td><td>each with a separate ID</td></tr>
-    <tr><td>Write solution as requirement</td><td>Show prices in a React table</td><td>write what you need; technology in design</td></tr>
-    <tr><td>Only happy road</td><td>no errors or exceptions</td><td>If ... then ... pattern and alternating currents</td></tr>
-    <tr><td>Open list</td><td>Documents (passport, diploma and the like)</td><td>complete the list or provide a reference to the classifier</td></tr>
+    <tr><td>Form of a wish</td><td>“Grades should be shown”</td><td>“When a student opens …, the system shall show …”</td></tr>
+    <tr><td>Vague words</td><td>“fast”, “convenient”, “efficient”</td><td>a measure: “within 3 seconds”, “in 2 clicks”</td></tr>
+    <tr><td>Several functions in one requirement</td><td>“accepts and checks and sends”</td><td>each one with its own ID</td></tr>
+    <tr><td>Writing a solution as a requirement</td><td>“Grades shall be shown in a React table”</td><td>write what is needed; technology belongs to design</td></tr>
+    <tr><td>Only the “happy path”</td><td>no errors or exceptions</td><td>the “If … then …” template and alternative flows</td></tr>
+    <tr><td>An open list</td><td>“documents (passport, diploma, etc.)”</td><td>list everything or refer to a classifier</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: CRUD matrix from the FR list</h3>
-    <p>Name of objects (with spaces) in the first row , number of FRs in the second <code>n</code>, then in each row: <code>ID of the current object</code> Ignore the FRs for objects that are not listed. <code>Obyekt: CRUD</code> Subtract row the existing action letter, if none exists <code>-</code>. Finally <code>Bo‘shliqlar: Obyekt-Amal, …</code> (in the order of objects, each in C, R, U, D) or <code>Spaces: not</code>. <span class="xp">+ 50 of XP</span></p>
-    <div class="w-py" id="py-2" data-title="The CRUD constructor" data-stdin="Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho" data-rows="16">
+    <h3>Boss level: a CRUD matrix from a list of FRs</h3>
+    <p>The first line holds the object names (separated by spaces), the second the number of FRs <code>n</code>, then each line: <code>ID amal obyekt</code> (operation: C, R, U or D). Ignore FRs about objects that are not in the list. For each object, in the order given, print the line <code>Obyekt: CRUD</code> — the letter of each operation present, <code>-</code> if absent. At the end print <code>Bo‘shliqlar: Obyekt-Amal, …</code> (in object order, and within each in the order C, R, U, D) or <code>Bo‘shliqlar: yo‘q</code>. <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-2" data-title="CRUD builder" data-stdin="Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho" data-rows="16">
     <script type="text/plain" class="kod">
 obyektlar = input().split()
 n = int(input())
@@ -1001,7 +1001,7 @@ print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the EARS event-oriented template?","o":["When &lt;event&gt;, system &lt;reply&gt; condition.","If the &lt;wrong number&gt;where the system &lt;reply&gt; condition.","The system &lt;reply&gt; condition.","&lt;condition&gt; during the system &lt;reply&gt; condition."],"a":0,"e":"When is the trigger event."},
+  [{"q":"What is the EARS event-oriented template?","o":["When &lt;event&gt;, the system shall &lt;response&gt;.","If the &lt;wrong number&gt;where the system &lt;reply&gt; condition.","The system shall &lt;response&gt;.","While &lt;state&gt;, the system shall &lt;response&gt;."],"a":0,"e":"When is the trigger event."},
    {"q":"What's the simplest way to test whether a claim is testable?","o":["Download a test script to it","Make it longer","Ask the customer if they like it","Dasturchiga ko‘rsatish"],"a":0,"e":"If you can't write a test, the requirement is unclear."},
    {"q":"The three parts of a user story?","o":["Role, purpose and benefits","Actor, screen and button","Input, process and output","ID, date and author"],"a":0,"e":"I &lt;role&gt; as: &lt;purpose&gt; I want you to &lt;profit&gt;»."},
    {"q":"What does the Observability Matrix (OMM) show?","o":["Linking requirements to source, design and testing","Only the list of screens","Only lists of employees","Server konfiguratsiyasini"],"a":0,"e":"Untested or unsourced requests are immediately visible in the RTM."},
@@ -1012,20 +1012,20 @@ print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is a functional requirement, and how do we write it?</summary><p>A statement that specifies what the system will do in response to a specific event or input; usually in the form of [shart], the system [response] condition, with ID and source.</p></details>
-    <details class="qa"><summary>Give examples of the five EARS templates.</summary><p>Constant (Service ... condition), event (When ...), state (During...), undesirable state (If ... then ...), optional (... if there is one).</p></details>
-    <details class="qa"><summary>What are the main characteristics of good demand?</summary><p>It is necessary, it's purposeful, it's testable, it's atomic, it's consistent, it can be done, it can be observed.</p></details>
-    <details class="qa"><summary>What's the difference between a user story and a functional requirement?</summary><p>A story represents a need and benefit from the user's perspective, an invitation to debate; FR defines system behavior in a clear and verifiable form.</p></details>
-    <details class="qa"><summary>GivenWhenGive an example of the admission criteria.</summary><p>Delivered: the order was delivered 11 days ago; When: the buyer opens the order; Does not show Return button.</p></details>
-    <details class="qa"><summary>What are the sections in a use case specification?</summary><p>The name, the actors, the antecedent, the mainstream, the exceptions, the postcondition.</p></details>
-    <details class="qa"><summary>What are the INVEST criteria?</summary><p>It is independent, negotiable, valuable, estimated, small and testable.</p></details>
-    <details class="qa"><summary>How does the CRUD matrix help?</summary><p>Indicates which features are missing from the requirements for objects and processes, and raises clarifying questions to stakeholders.</p></details>
+    <details class="qa"><summary>What is a functional requirement and how is it written?</summary><p>A statement of what the system does in response to a specific event or input; usually in the form “[condition], the system shall [response]”, with an ID and source.</p></details>
+    <details class="qa"><summary>State the five EARS templates with examples.</summary><p>Ubiquitous (“The system shall …”), event-driven (“When …”), state-driven (“While …”), unwanted behaviour (“If … then …”), optional (“Where … is present”).</p></details>
+    <details class="qa"><summary>What are the main characteristics of a good requirement?</summary><p>Necessary, unambiguous, verifiable, atomic, consistent, feasible, traceable.</p></details>
+    <details class="qa"><summary>What is the difference between a user story and a functional requirement?</summary><p>A story expresses the need and benefit from the user’s point of view and is an invitation to discuss; an FR defines the system’s behaviour precisely and verifiably.</p></details>
+    <details class="qa"><summary>Give an example of a Given–When–Then acceptance criterion.</summary><p>Given: the order was delivered 11 days ago; When: the buyer opens the order; Then: the “Return” button is not shown.</p></details>
+    <details class="qa"><summary>Which sections does a use case specification contain?</summary><p>Name, actors, precondition, main flow, alternative flows (exceptions), postcondition.</p></details>
+    <details class="qa"><summary>Name the INVEST criteria.</summary><p>Independent, Negotiable, Valuable, Estimable, Small, Testable.</p></details>
+    <details class="qa"><summary>How does a CRUD matrix help?</summary><p>It shows which functions, by objects and operations, are missing from the requirements, and raises clarifying questions for stakeholders.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Formulation of functional and non-functional requirements for information systems</b> In this exercise, you will do the functional part of it: based on the requirements gathered in Exercise 5, prepare an SRS "Functional Requirements" section for your option (at least 15 EARS FRs), 3 user stories with acceptance criteria, 1 use case specification, CRUD and observability matrix.</p>
+  <p>The independent study topic in the course syllabus: <b>“Formulating functional and non-functional requirements for information systems”</b> (10 hours). In this practical class you cover its functional part: based on the requirements gathered in Practical class 5, you prepare for your variant the “Functional requirements” section of the SRS (at least 15 EARS FRs), 3 user stories with acceptance criteria, 1 use case specification, and CRUD and traceability matrices.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["University IT: the module for grades and notes.",
    "Marketplays: return the order and receive a refund.",
@@ -1042,23 +1042,23 @@ print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>At least 15 FR: EARS templates are correct, atomic, verifiable, ID and source</td><td>2</td></tr>
-    <tr><td>Stories and Given/When/Then criteria (with boundary conditions)</td><td>1</td></tr>
-    <tr><td>Use case specification (mainstream and alternative streams)</td><td>1</td></tr>
-    <tr><td>CRUD and observational matrices, defined spaces</td><td>1</td></tr>
+    <tr><td>At least 15 FRs: EARS templates used correctly, atomic, verifiable, with ID and source</td><td>2</td></tr>
+    <tr><td>Stories and Given/When/Then criteria (including boundary cases)</td><td>1</td></tr>
+    <tr><td>Use case specification (main and alternative flows)</td><td>1</td></tr>
+    <tr><td>CRUD and traceability matrices, with the gaps identified</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Demand ≠ supply</b>Not to be displayed, When ..., the system ... condition.</div>
-    <div><b>EARS</b>The five patterns are constant, event, state, random, arbitrary.</div>
-    <div><b>Measure with Test</b>If you can't write a test script, the request is not ready.</div>
-    <div><b>Nuclearity</b>One ID is one action.</div>
-    <div><b>The story + criterion</b>I want to be ... as ... so that ... + Given/When/Then.</div>
-    <div><b>Alternating currents</b>Mistakes and exceptions are more important than success.</div>
-    <div><b>Fullness</b>The CRUD and RTM spaces are a source of new questions and demands.</div>
+    <div><b>A requirement ≠ a wish</b>Not “should be shown” but “When …, the system shall …”.</div>
+    <div><b>EARS</b>Five templates — ubiquitous, event-driven, state-driven, unwanted behaviour, optional.</div>
+    <div><b>Measure by a test</b>If you cannot write a test scenario, the requirement is not ready.</div>
+    <div><b>Atomicity</b>One ID — one behaviour.</div>
+    <div><b>Story + criterion</b>“As a … I want …, so that …” + Given/When/Then.</div>
+    <div><b>Alternative flows</b>Errors and exceptions matter more than the “happy path”.</div>
+    <div><b>Completeness</b>Gaps in CRUD and RTM are a source of new questions and requirements.</div>
   </div>
 </section>
 <section class="final" id="natija">

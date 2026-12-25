@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "Designing the database structure", "lead": "Today we draw the <b>database blueprint</b> of the clinic queue system: we pull entities out of the requirements, define attributes and keys, determine the cardinality of relationships and turn “one big Excel table” into a clean structure through the 1NF → 2NF → 3NF steps. The result is your project’s ER diagram and list of tables, which will become CREATE TABLE statements in the next practical class.", "duration": "2 academic hours (80 minutes)", "goals": ["You can distinguish entities , attributes and connections from the subject area description", "You can choose a primary key for each value and place the external keys", "you will be able to justify the cardinality of relationships (1:1, 1:N, M:N) and resolve M:N with an associative entity", "You can find the functional relationships, and then you can convert it to 1NF, 2NF, and 3NF.", "you can specify add, update and delete anomalies with SQL queries", "you can create an ER-diagram and data dictionary artifact for your project"], "plan": ["Designing the database structure"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "Designing the database structure", "lead": "Today we draw the <b>database blueprint</b> of the clinic queue system: we pull entities out of the requirements, define attributes and keys, determine the cardinality of relationships and turn “one big Excel table” into a clean structure through the 1NF → 2NF → 3NF steps. The result is your project’s ER diagram and list of tables, which will become CREATE TABLE statements in the next practical class.", "duration": "2 academic hours (80 minutes)", "goals": ["extract entities, attributes and relationships from a subject area description", "choose a primary key for each entity and place the foreign keys", "justify the cardinality of relationships (1:1, 1:N, M:N) and resolve M:N with an associative entity", "find functional dependencies and bring a table to 1NF, 2NF and 3NF", "demonstrate insertion, update and deletion anomalies with SQL queries", "prepare ER diagram and data dictionary artefacts for your own project"], "plan": ["Designing the database structure"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can distinguish entities , attributes and connections from the subject area description</li><li>You can choose a primary key for each value and place the external keys</li><li>you will be able to justify the cardinality of relationships (1:1, 1:N, M:N) and resolve M:N with an associative entity</li><li>You can find the functional relationships, and then you can convert it to 1NF, 2NF, and 3NF.</li><li>you can specify add, update and delete anomalies with SQL queries</li><li>you can create an ER-diagram and data dictionary artifact for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Designing the database structure</li></ol></div></div><div class="pyto"><p>The golden rule of a master project is: <b>each fact should only live in one place in the database</b>If a patient's phone is on three tables, tomorrow it will be on three different ones.</p></div></section>
-<div class="hook"><b class="q">Why is it that one patient has three different phones in the database?</b><p>A small private clinic that for years has kept all the appointments in one Excel spreadsheet: each line contains a patient's name, phone number, doctor, specialty, room, price. This is not a programmer error . <b>structure of the database</b>Today, we're going to learn how to fix these bugs early in the design phase before they even get coded.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>extract entities, attributes and relationships from a subject area description</li><li>choose a primary key for each entity and place the foreign keys</li><li>justify the cardinality of relationships (1:1, 1:N, M:N) and resolve M:N with an associative entity</li><li>find functional dependencies and bring a table to 1NF, 2NF and 3NF</li><li>demonstrate insertion, update and deletion anomalies with SQL queries</li><li>prepare ER diagram and data dictionary artefacts for your own project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Designing the database structure</li></ol></div></div><div class="pyto"><p>The golden rule of a master's-level designer: <b>every fact must live in only one place in the database</b>. If a patient's phone number sits in three tables, tomorrow there will be three different numbers. Normalization is simply a method of checking this rule systematically.</p></div></section>
+<div class="hook"><b class="q">Why does one patient have three different phone numbers in the database?</b><p>For years a small private clinic kept its appointments in one Excel sheet: every row had the patient's name, phone, doctor, specialty, room and price. A patient changed their phone number, and the registrar corrected only the last row. Now the SMS reminder goes to the old number, and the cardiologist's price is 150,000 soum in one row and 180,000 in another. This is not a “programmer's mistake” — it is a mistake in the <b>database structure</b>. Today we learn to eliminate such mistakes at the design stage, before any code is written.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">Here are eight terms that you can use to describe each of them, and then open the card.</p>
+  <p class="lead-p">The 8 terms we rely on in this practical class. Define each one yourself first, then flip the card.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"The entity (entity, essence)","d":"The category of discrete objects that the system should store information: <b>The patient</b>, <b>Doctor of Medicine</b>, <b>Accept</b>. Converted to table."},
@@ -664,7 +664,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Designing the structure of a database</strong> The process of converting the requirements for a subject area into a set of entities, attributes, keys and connections that can be brought together in a schema of tables with no duplication or integrity. <b>the conceptual</b> (ER-model, independent of technology), <b>logical</b> (relational tables, keys, normal forms) and <b>physical</b> (Clearly, the IUCN: species, indexes and restrictions Action 14).</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Designing the database structure</strong> is the process of turning requirements about the problem domain into a set of entities, attributes, keys and relationships and bringing it to a table schema without duplication and with guaranteed integrity. It goes in three layers: <b>conceptual</b> (ER model, independent of technology), <b>logical</b> (relational tables, keys, normal forms) and <b>physical</b> (a specific DBMS: types, indexes, constraints — practical class 14).</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 720 250" role="img" aria-label="The three layers of database design">
@@ -677,37 +677,37 @@ code{color:var(--accent)}
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
         <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER model</text>
-        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Patient&lt; Accept &gt;Physician</text>
-        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">what is it stored for?</text>
-        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">is agreed with the customer</text>
+        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
+        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">“what is stored?”</text>
+        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">agreed with the customer</text>
         <rect x="260" y="50" width="200" height="140" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
         <text x="360" y="76" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="13">LOGICAL</text>
-        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">tables, PK and FK</text>
+        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">tables, PK, FK</text>
         <text x="360" y="122" fill="#AFC6E2" text-anchor="middle">1NF → 2NF → 3NF</text>
-        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">how is it made?</text>
-        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">Independent from UNWTO</text>
+        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">“how is it organized?”</text>
+        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">independent of the DBMS</text>
         <rect x="500" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="6 4"/>
         <text x="600" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">PHYSICAL</text>
-        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">CREATE TABLE, types of</text>
-        <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">restrictions, indexes</text>
-        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">Where and how?</text>
-        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">Operation number 14</text>
+        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">CREATE TABLE, types</text>
+        <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">constraints, indexes</text>
+        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">“where and how?”</text>
+        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">practical class 14</text>
         <path d="M222 120H257" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
         <path d="M462 120H497" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
-        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">TODAY: the conceptual + logical layer</text>
+        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">TODAY'S PRACTICAL CLASS: the conceptual + logical layers</text>
         <path d="M20 215H460" stroke="#34D399" stroke-width="2"/>
-        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">comes from the requirements (practice 57) and class diagram (practice 12)</text>
+        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">comes from the requirements (practical classes 5–7) and the class diagram (practical class 12)</text>
       </g>
     </svg>
-    <figcaption><b>Figure 13.1 is shown below.</b> The three layers of database design and the role of today ' s practice</figcaption>
+    <figcaption><b>Figure 13.1.</b> The three layers of database design and the place of today's practical class</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 13.1: Normal forms short reference sheet</div>
+  <div class="table-wrap"><div class="cap">Table 13.1. Normal forms — a short “inspection sheet”</div>
   <table><thead><tr><th>Form</th><th>Requirement</th><th>Failure sign</th><th>Example from the clinic</th></tr></thead><tbody>
-    <tr><td><b>1NF</b></td><td>each cell has one atomic value; no repeating groups; there is a PK</td><td>telephones: 90..., 93... in one cell; columns tel1, tel2, and tel3</td><td>two phones of the patient in one cell with a comma</td></tr>
-    <tr><td><b>2NF</b></td><td>1NF + each non-key attribute <b>the whole</b> content-based key</td><td>Attribute that is part of a composite key</td><td>if the key is (patient_id, date, time), patient_fio depends only on patient_id</td></tr>
-    <tr><td><b>3NF</b></td><td>2NF + non-key attributes are not correlated (no transitive relationship)</td><td><code>A → B → C</code> chain in one table</td><td>physician_id → specialty_id → name of specialty</td></tr>
-    <tr><td><b>BCNF</b></td><td>left side of each FD supercalit</td><td>specifies the key part of a non-key attribute</td><td>rarely; additional study for masters</td></tr>
+    <tr><td><b>1NF</b></td><td>every cell holds one atomic value; no repeating groups; there is a PK</td><td>“phones: 90…, 93…” in one cell; columns tel1, tel2, tel3</td><td>a patient's two phone numbers written in one cell separated by a comma</td></tr>
+    <tr><td><b>2NF</b></td><td>1NF + every non-key attribute depends on the <b>whole</b> composite key</td><td>an attribute that depends on part of a composite key</td><td>if the key is (bemor_id, sana, vaqt), bemor_fio depends only on bemor_id</td></tr>
+    <tr><td><b>3NF</b></td><td>2NF + non-key attributes do not depend on one another (no transitive dependency)</td><td>an <code>A → B → C</code> chain in one table</td><td>shifokor_id → mutaxassislik_id → mutaxassislik_nomi</td></tr>
+    <tr><td><b>BCNF</b></td><td>the left side of every FD is a superkey</td><td>a non-key attribute determines part of a key</td><td>rare; additional reading for master's students</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -718,22 +718,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The structure of MB" data-sub="Practical 13">
+<section class="sec" data-toc="DB structure" data-sub="Practical 13">
   <h2>Designing the database structure</h2>
-  <p class="lead-p">Artifact of the operation <b>The data model</b>: ER-diagram, a data dictionary (each attribute: name, meaning, type, binding, key character) and an FD list that justifies its reference to 3NF. Let's do two examples together, then assemble it yourself in constructors.</p>
+  <p class="lead-p">The artifact of this practical class is the <b>“Data model”</b>: an ER diagram, a data dictionary (for each attribute: name, meaning, type, whether mandatory, key marker) and a list of FDs proving that it is in 3NF. We work through two examples together, then you assemble your own in the builders.</p>
 
-  <h3>Model assignment 1 . Clinical queue system: from requirements to ER-model</h3>
-  <p><b>Condition (description of the subject area):</b> The clinic is staffed by several doctors; each doctor has one main specialty (therapist, cardiologist, pediatrician...), and there may be several doctors in one specialty. The admission is in progress, arrived, did not arrive or does not exist and the doctor then makes a diagnosis.</p>
+  <h3>Worked example 1. Clinic queue system: from requirements to an ER model</h3>
+  <p><b>Task (problem domain description):</b> “Several doctors work at a clinic; each doctor has one main specialty (therapist, cardiologist, paediatrician…), and one specialty may have several doctors. The price of a visit is set per specialty. A patient books any doctor at any free time. Each visit takes place in a particular room. A visit is in the state “pending”, “arrived”, “no-show” or “cancelled”, and after the visit the doctor writes a diagnosis.”</p>
   <ol class="steps">
-    <li><div class="st-title">Separate the Horses</div><p>Text horses content candidates: <i>clinic, physician, specialty, price, patient, time, admission, room, condition and diagnosis</i>. Clinic the system itself (unit), price, time, condition, diagnosis something else <b>property</b>. The remaining substances are: <b>Speciality, Doctor, Patient, Room and Reception</b>.</p></li>
-    <li><div class="st-title">Assign an attribute and PK to each</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana); Shifokor(<u>shifokor_id</u>, fio, telefon); Mutaxassislik(<u>mutax_id</u>, nomi, narx); Xona(<u>xona_raqami</u>, qavat); Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis). The room number is stable and unique — it can serve as a natural key; the others use surrogate keys.</p></li>
-    <li><div class="st-title">Find the conjugation of verbs</div><p>Doctor has a specialty → Specialty 1:N Doctor; Patient is prescribed to a doctor → Patient M:N Physician; Reception takes place in the room → Room 1:N Reception.</p></li>
-    <li><div class="st-title">Unlock the M: N</div><p>The M:N relationship between the patient and the physician has its own attributes (date, time, state, diagnosis) so it is a separate entity: <b>Accept</b>It's divided into two 1:N: Patient 1:N Admission, Doctor 1:N Admission.</p></li>
-    <li><div class="st-title">Put FKs on the multiple side</div><p>In 1:N, the FK is always on N (multiple) sides: physician.patient_id, admission.patient_id , admission.physician_id, reception.room_number. One side cannot be listed which would violate 1NF.</p></li>
+    <li><div class="st-title">Pick out the nouns</div><p>The nouns in the text are candidates for entities: <i>clinic, doctor, specialty, price, patient, time, visit, room, status, diagnosis</i>. The clinic is the system itself (there is one); price, time, status and diagnosis are <b>properties</b> of something else. The remaining entities are: <b>Mutaxassislik, Shifokor, Bemor, Xona, Qabul</b>.</p></li>
+    <li><div class="st-title">Give each one attributes and a PK</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana); Shifokor(<u>shifokor_id</u>, fio, telefon); Mutaxassislik(<u>mutax_id</u>, nomi, narx); Xona(<u>xona_raqami</u>, qavat); Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis). The room number is stable and unique — it can serve as a natural key; the others use surrogate keys.</p></li>
+    <li><div class="st-title">Find the relationships from the verbs</div><p>“a doctor has a specialty” → Mutaxassislik 1:N Shifokor; “a patient books a doctor” → Bemor M:N Shifokor; “a visit takes place in a room” → Xona 1:N Qabul.</p></li>
+    <li><div class="st-title">Resolve the M:N</div><p>The M:N relationship between Bemor and Shifokor has its own attributes (date, time, status, diagnosis), so it is a separate entity: <b>Qabul</b>. It splits into two 1:N relationships: Bemor 1:N Qabul, Shifokor 1:N Qabul.</p></li>
+    <li><div class="st-title">Put the FKs on the “many” side</div><p>In a 1:N the FK is always on the N (many) side: Shifokor.mutax_id, Qabul.bemor_id, Qabul.shifokor_id, Qabul.xona_raqami. Do not write a list on the “one” side — that breaks 1NF.</p></li>
   </ol>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 330" role="img" aria-label="ER-diagram of the clinic queue system">
+    <svg viewBox="0 0 720 330" role="img" aria-label="ER diagram of the clinic queue system">
       <defs>
         <pattern id="a13-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -744,35 +744,35 @@ code{color:var(--accent)}
         <text x="105" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">MUTAXASSISLIK</text>
         <text x="30" y="60" fill="#FDE68A">PK mutax_id</text>
         <text x="30" y="78">   name</text>
-        <text x="30" y="96">   price</text>
+        <text x="30" y="96">   narx</text>
         <rect x="20" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="105" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">SHIFOKOR</text>
-        <text x="30" y="230" fill="#FDE68A">Doctor_ id of the PC</text>
+        <text x="30" y="230" fill="#FDE68A">PK shifokor_id</text>
         <text x="30" y="248">   fio</text>
         <text x="30" y="266">   phone</text>
         <text x="30" y="284" fill="#34D399">FK mutax_id</text>
         <rect x="275" y="150" width="180" height="160" rx="4" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.8"/>
         <rect x="275" y="150" width="180" height="22" rx="4" fill="rgba(253,230,138,.16)"/>
         <text x="365" y="165" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">APPOINTMENT</text>
-        <text x="285" y="190" fill="#FDE68A">The PK received_id</text>
-        <text x="285" y="208" fill="#34D399">FK with patient_id</text>
-        <text x="285" y="226" fill="#34D399">physician_id of FK</text>
-        <text x="285" y="244" fill="#34D399">FK room number</text>
-        <text x="285" y="262">   date, time</text>
+        <text x="285" y="190" fill="#FDE68A">PK qabul_id</text>
+        <text x="285" y="208" fill="#34D399">FK bemor_id</text>
+        <text x="285" y="226" fill="#34D399">FK shifokor_id</text>
+        <text x="285" y="244" fill="#34D399">FK xona_raqami</text>
+        <text x="285" y="262">   sana, vaqt</text>
         <text x="285" y="280">   status</text>
         <text x="285" y="298">   diagnosis</text>
         <rect x="530" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="530" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="615" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">BEMOR</text>
-        <text x="540" y="230" fill="#FDE68A">The name of the patient</text>
+        <text x="540" y="230" fill="#FDE68A">PK bemor_id</text>
         <text x="540" y="248">   fio</text>
         <text x="540" y="266">   phone</text>
         <text x="540" y="284">   tugilgan_sana</text>
         <rect x="290" y="20" width="150" height="74" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="290" y="20" width="150" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="365" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">ROOM</text>
-        <text x="300" y="60" fill="#FDE68A">The PK room number</text>
+        <text x="300" y="60" fill="#FDE68A">PK xona_raqami</text>
         <text x="300" y="78">   floor</text>
         <g stroke="#EAF4FF" stroke-width="1.5" fill="none">
           <path d="M105 112V190"/><path d="M98 120h14M98 124h14"/><path d="M105 182l-8 8M105 182l8 8"/>
@@ -780,22 +780,22 @@ code{color:var(--accent)}
           <path d="M530 245H455"/><path d="M522 238v14M518 238v14"/><path d="M463 245l-8 -7M463 245l-8 7"/>
           <path d="M365 94V150"/><path d="M358 102h14M358 106h14"/><path d="M365 142l-8 8M365 142l8 8"/>
         </g>
-        <text x="112" y="152" fill="#EAF4FF">1 , N:</text>
-        <text x="210" y="236" fill="#EAF4FF">1 , N:</text>
-        <text x="470" y="236" fill="#EAF4FF">No: 1</text>
-        <text x="372" y="126" fill="#EAF4FF">1 , N:</text>
-        <text x="560" y="60" fill="#34D399" font-size="11">Patient M: N The physician</text>
-        <text x="560" y="78" fill="#34D399" font-size="11">= Accept through</text>
+        <text x="112" y="152" fill="#EAF4FF">1 : N</text>
+        <text x="210" y="236" fill="#EAF4FF">1 : N</text>
+        <text x="470" y="236" fill="#EAF4FF">N : 1</text>
+        <text x="372" y="126" fill="#EAF4FF">1 : N</text>
+        <text x="560" y="60" fill="#34D399" font-size="11">Bemor M:N Shifokor</text>
+        <text x="560" y="78" fill="#34D399" font-size="11">= through QABUL</text>
         <text x="560" y="96" fill="#AFC6E2" font-size="10">|| — one, &lt; — many</text>
       </g>
     </svg>
-    <figcaption><b>Figure 13.2 is shown below.</b> Logical ER-diagram of the clinic queue system (in belly foot): M:N connection resolved through Reception essence</figcaption>
+    <figcaption><b>Figure 13.2.</b> Logical ER diagram of the clinic queue system (crow's foot notation): the M:N relationship is resolved through the Qabul entity</figcaption>
   </figure>
 
-  <div class="callout tip"><span class="ct">Advice of the designer</span><p>Diagram of <b>read with sentences</b> check: One doctor has multiple appointments; one appointment is for the same doctor. If it seems strange to a client (e.g., two doctors in one appointment consilium), then the cardinality is incorrect and the model changes. This conversation should have occurred before CREATE TABLE was written.</p></div>
+  <div class="callout tip"><span class="ct">Designer's tip</span><p>Check the diagram by <b>reading it in sentences</b>: “One doctor holds many visits; one visit belongs to exactly one doctor.” If the sentence sounds odd to the customer (for example, “two doctors at one visit — a case conference”), the cardinality is wrong and the model changes. This conversation must happen before CREATE TABLE is written.</p></div>
 
-  <h3>Constructor 1: Determine the cardinality</h3>
-  <p>Read the business rule for each pair and select a cardinal. Check will comment on each answer and tell you where the FK is going to land.</p>
+  <h3>Builder 1: determine the cardinality</h3>
+  <p>For each pair read the business rule and choose the cardinality. “Check” comments on every answer and tells you where the FK goes.</p>
   <div class="card" id="a13-kard">
     <style>
       #a13-kard .a13-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:7px;background:rgba(125,211,252,.03)}
@@ -853,18 +853,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Example Task 2 Bringing a large Excel into 3NF</h3>
-  <p><b>Condition:</b> one table of the old clinic journal: <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>Bring it to normal shapes.</p>
+  <h3>Worked example 2. Bringing the “big Excel” to 3NF</h3>
+  <p><b>Task:</b> the clinic's old journal is a single table: <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>. Bring it into normal forms.</p>
   <ol class="steps">
-    <li><div class="st-title">Write the functional relationships</div><p>This is the problem with normalization. <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>room → floor</code>.</p></li>
-    <li><div class="st-title">1NF check</div><p>Each cell has one value and a PK (<code>qabul_id</code>) is in 1NF. If patient_tel has 90 123..., 93 456..., it's separately <i>bemor_telefon</i> And then the next day, it was off.</p></li>
-    <li><div class="st-title">Checking for 2NF</div><p>PK is one column (<code>qabul_id</code>) cannot be partially dependent, the table is automatically in 2NF. <code>(bemor_id, sana, vaqt)</code> when it happens, <code>bemor_fio</code> It would be a 2NF violation, depending on only one part of the key.</p></li>
-    <li><div class="st-title">3NF: extend transitive chains</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> these are transitive relations. The middle link (determinant) of each chain goes into its own table: Patient, Doctor, Specialty, Room. Only their properties and FKs remain in the intake table.</p></li>
-    <li><div class="st-title">Check the partition without loss</div><p>When you JOIN new tables to the FK, the old log should be restored exactly without redundancy and missing rows.</p></li>
+    <li><div class="st-title">Write down the functional dependencies</div><p>This is the problem with normalization. <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>room → floor</code>.</p></li>
+    <li><div class="st-title">1NF check</div><p>Every cell holds one value and there is a PK (<code>qabul_id</code>), so the table is in 1NF. If a bemor_tel cell contained “90 123…, 93 456…”, it would be moved to a separate <i>bemor_telefon</i> table.</p></li>
+    <li><div class="st-title">2NF check</div><p>The PK consists of one column (<code>qabul_id</code>), so a partial dependency is impossible and the table is automatically in 2NF. Note: if the PK were <code>(bemor_id, sana, vaqt)</code>, then <code>bemor_fio</code> would depend on only part of the key and 2NF would be violated.</p></li>
+    <li><div class="st-title">3NF: break the transitive chains</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> are transitive dependencies. The middle link (determinant) of each chain goes into its own table: Bemor, Shifokor, Mutaxassislik, Xona. The Qabul table keeps only its own properties and the FKs.</p></li>
+    <li><div class="st-title">Check that the decomposition is lossless</div><p>If you JOIN the new tables on the FKs, the old journal must be restored exactly — with no extra or lost rows. This is a practical test that the decomposition is correct.</p></li>
   </ol>
 
-  <p>Here's a small copy of an old journal. <b>the update anomaly</b> Then open the second question in the footnote and find out if there are two different prices for a specialty.</p>
-  <div class="w-sql" data-title="Check for anomalies" data-rows="9" data-desc="These queries find if there are multiple values for the same patient_id or specialty A typical disease of a non-3NF table.">
+  <p>Below is a small copy of the old journal. First run the query and see the <b>update anomaly</b>: two different phone numbers for one patient. Then uncomment the second query and find that one specialty also has two different prices.</p>
+  <div class="w-sql" data-title="See the anomalies" data-rows="9" data-desc="These queries find whether there are several different values for one bemor_id or specialty — the typical disease of a table that is not in 3NF.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, vaqt TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_id INTEGER, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES
@@ -887,15 +887,15 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 -- SELECT mutax_nomi, group_concat(DISTINCT narx) FROM qabul_jurnal GROUP BY mutax_nomi;
   </script></div>
 
-  <div class="table-wrap"><div class="cap">Table 13.2 The three anomalies and their solution in 3NF</div>
-  <table><thead><tr><th>Anomaly</th><th>In the old journal</th><th>In a 3NF schema</th></tr></thead><tbody>
-    <tr><td><b>Add to</b></td><td>new doctor cannot be entered (no admission yet) No unreceived row</td><td>Writes to the doctor ' s schedule independently</td></tr>
-    <tr><td><b>Updated from ...</b></td><td>the price of a patient phone or cardiologist has to be changed in dozens of rows; one is left</td><td>changes once per row</td></tr>
-    <tr><td><b>Delete from</b></td><td>And if you take away the pediatrician's sole allowance, then the fact that a pediatrician costs 110,000 disappears.</td><td>The specialty remains in the schedule</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.2. The three anomalies and their solution in 3NF</div>
+  <table><thead><tr><th>Anomaly</th><th>In the old journal</th><th>In the 3NF schema</th></tr></thead><tbody>
+    <tr><td><b>Insertion</b></td><td>a new doctor (with no visits yet) cannot be entered — there is no row without a visit</td><td>is written independently into the Shifokor table</td></tr>
+    <tr><td><b>Update</b></td><td>a patient's phone or the cardiologist's price has to be changed in dozens of rows; one gets missed</td><td>changes once, in a single row</td></tr>
+    <tr><td><b>Deletion</b></td><td>if the paediatrician's only visit is deleted, the fact “a paediatrician costs 110,000” is lost too</td><td>stays in the Mutaxassislik table</td></tr>
   </tbody></table></div>
 
-  <h3>Constructor 2: the normalization base</h3>
-  <p>Divide the old journal attributes into five tables in 3NF. The key columns (..._id, room_number) are already placed in a table which one of them is used by this table <b>PK</b> Select the attribute card at the top and click on the corresponding table.</p>
+  <h3>Builder 2: the normalization puzzle</h3>
+  <p>Distribute the attributes of the old journal among the five tables in 3NF. The key columns (…_id, xona_raqami) are already placed in the tables — click to mark which of them is the <b>PK</b> of that table (the rest remain FKs). Then select an attribute card above and click the appropriate table.</p>
   <div class="card" id="a13-norm">
     <style>
       #a13-norm .a13-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
@@ -968,10 +968,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   })();
   </script>
 
-  <div class="callout info"><span class="ct">Did you know?</span><p>The theory of normal forms was introduced by Edgar Codd, the creator of the relational model, and students remember it as this: <b>to key</b> (1NF) and <b>to the whole key</b> (2NF) and <b>nothing but the key</b> In analytical systems (data warehouses, OLAP), we use deliberately denormalized star schemes but that's a different task.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The theory of normal forms was started by Edgar Codd, the author of the relational model. Students remember it like this: every attribute depends on <b>the key</b> (1NF), <b>the whole key</b> (2NF) and <b>nothing but the key</b> (3NF). Analytical systems (data warehouses, OLAP), by contrast, deliberately use denormalized “star” schemas — but that is a different task.</p></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Decisions of the draftsman"><script type="application/json">
+  <div class="w-trials" data-title="A designer's decisions"><script type="application/json">
   [{"t":"Yoshni saqlash","task":"<p>Programmer to Patient Schedule <code>tugilgan_sana</code> together with <code>yosh</code> I'd like to add a column: \"Useful for reports\".</p>","predict":{"q":"As a designer, what do you say?","o":["Not necessary: age is calculated from the date of birth and expires after one year","A good idea is both.","Just keep her young, don't need a date","Age should be listed separately"],"a":0},"result":"<b>Derivative Attribute</b> is not stored.","why":"<code>tugilgan_sana → yosh</code> A functional relationship is one that changes over time, and if it's stored now, tomorrow it will be incorrect.","more":"Age is calculated on demand or in view (VIEW). Exception: if the calculation is too expensive with an intelligent denormalization and update mechanism."},
    {"t":"Narx qayerda?","task":"<p>The clinic raises prices every year. Accounting asks: Last year's admissions must be reported with last year's price.</p>","predict":{"q":"How do you keep the cost?","o":["Current price in the specialty + Acceptance calculated_summa (value at that time)","Faqat Mutaxassislikda","Only in the Reception, not in the Specialization","Do not save the price at all"],"a":0},"result":"Both but <b>various facts</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"This is the snapshot principle, where the price on the check and order lines are always stored in this way."},
    {"t":"Ikki telefon","task":"<p>Some patients give two phone numbers. <code>telefon1</code>, <code>telefon2</code> columns are added.</p>","predict":{"q":"Which normal form does this violate?","o":["1NF (repeating group)","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
@@ -979,11 +979,11 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Names → meanings, qualities → attributes, verbs → connections.</li>
-    <li>FK is on the multiple side at 1:N; M:N can be solved by an interval table.</li>
-    <li>The raw material of normalization is a list of functional dependencies.</li>
-    <li>1NF atomic value; 2NF to the integer key; 3NF no transitive dependency.</li>
-    <li>The derivative attribute (age, total) is not stored; the historical value (amount paid) is.</li>
+    <li>Nouns → entities, adjectives → attributes, verbs → relationships.</li>
+    <li>In 1:N the FK is on the “many” side; M:N is resolved with a junction table.</li>
+    <li>The raw material of normalization is the list of functional dependencies.</li>
+    <li>1NF — atomic value; 2NF — on the whole key; 3NF — no transitive dependency.</li>
+    <li>A derived attribute (age, total) is not stored; a historical value (amount paid) is stored.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>HEMIS</b>The subject name is in the “subject” table, not in the grade record — if the name changes, thousands of grades are untouched.</div>
@@ -994,9 +994,9 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">9 tasks in easy → difficult order. 18 tasks are automatically checked, and 9 is the Data Model artifact of your project.</p>
+  <p class="lead-p">Nine tasks ordered from easy to hard. Tasks 1–8 are checked automatically; task 9 is your project's “Data model” artifact.</p>
 
-  <div class="w-match" data-title="1.Condition and normal form"><script type="application/json">
+  <div class="w-match" data-title="1. A situation and the violated normal form"><script type="application/json">
   [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF: value that is not atomic"],
    ["The columns subject1_ball, subject2_ball, and subject3_ball in the student table","1NF: repeating group"],
    ["The key (student_id, fan_id), the attribute student_fio","2NF: Dependence on a part of the struct key"],
@@ -1006,7 +1006,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","There is no 3NF violation"]]
   </script></div>
 
-  <div class="w-tf" data-title="2 , Keys and Links"><script type="application/json">
+  <div class="w-tf" data-title="2. Keys and relationships"><script type="application/json">
   [{"s":"A primary key can accept a NULL value if the record is not yet complete.","a":false,"e":"The PK is always unique: if it's NULL, the record cannot be determined (value integrity)."},
    {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
    {"s":"A student's personal identification number (PIN) can be a candidate for the natural key.","a":true,"e":"It's unique and stable, but the for personality is often used as an artificial PK key, whereas JSHRIR is a UNIQUE alternative key."},
@@ -1015,7 +1015,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"s":"If a table PK is in 1NF with only one column, it's also in 2NF.","a":true,"e":"A partial dependence can only exist on a content key."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Cardinality and keys"><script type="application/json">
+  <div class="w-quiz" data-title="3. Cardinality and keys"><script type="application/json">
   [{"q":"HEMIS: A student is studying multiple subjects, a lot of students are studying science, and each pair has a grade.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","Column listing subjects in the student table","Column student_id in the subject table","One shared table"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
    {"q":"Grape: Each order is from a single customer, who has multiple orders.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
    {"q":"Bus station: multiple tickets on one flight, a ticket for one flight. One passenger gets multiple tickets. What is the relationship between the passenger and the flight?","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
@@ -1023,7 +1023,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"q":"Which one <b>artificial</b> What is a surrogate key?","o":["Automatically adding accept_id","Passport series and number","State number of the car","ISBN"],"a":0,"e":"The artificial key has no business significance, just a number created for identification."}]
   </script></div>
 
-  <div class="w-order" data-title="4 . Procedure for designing the structure of MB"><script type="application/json">
+  <div class="w-order" data-title="4. The order of designing a database structure"><script type="application/json">
   ["Description of the subject area and collection of requirements",
    "Separation of containers (cells)",
    "Determine the attributes and primary key of each entity",
@@ -1033,7 +1033,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    "Create a data dictionary and validate the model with the client"]
   </script></div>
 
-  <div class="w-sql" data-title="5 . Separate the list of patients" data-rows="5" data-desc="Extract a list of non-recurring patients from the old log: patient_id, patient_fio (the phone is not needed yet it's conflicting). Sort by patient_id.">
+  <div class="w-sql" data-title="5. Extract the list of patients" data-rows="5" data-desc="From the old journal output a list of patients without repeats: bemor_id, bemor_fio (the phone is not needed yet — it is contradictory). Order by bemor_id.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1053,7 +1053,7 @@ FROM qabul_jurnal
 ORDER BY bemor_id;
   </script></div>
 
-  <div class="w-sql" data-title="6.Find the price anomaly" data-rows="5" data-desc="Find a specialty that has multiple prices. Columns: expert_name, price_number (COUNT(DISTINCT price)). Only those with price_number greater than 1.">
+  <div class="w-sql" data-title="6. Find the price anomaly" data-rows="5" data-desc="Find the specialties recorded with several different prices. Columns: mutax_nomi, narxlar_soni (COUNT(DISTINCT narx)). Only those where narxlar_soni is greater than 1.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1074,7 +1074,7 @@ GROUP BY mutax_nomi
 HAVING COUNT(DISTINCT narx) > 1;
   </script></div>
 
-  <div class="w-sql" data-title="7 . Fill in the room table" data-rows="5" data-desc="An empty room table ((room_number, floor) has been created. Fill it with non-replicating rooms in the old log using INSERT ... SELECT DISTINCT. Checks against the final state of the room table." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
+  <div class="w-sql" data-title="7. Fill the Xona table" data-rows="5" data-desc="An empty table xona(xona_raqami, qavat) has been created. Fill it with the unique rooms from the old journal using INSERT … SELECT DISTINCT. The check compares the final state of the xona table." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES (1,'2026-03-02',101,1,'keldi'),(2,'2026-03-02',204,2,'keldi'),(3,'2026-03-05',204,2,'kelmadi'),(4,'2026-03-06',101,1,'keldi'),(5,'2026-03-07',105,1,'kutilmoqda'),(6,'2026-03-07',310,3,'kutilmoqda'),(7,'2026-03-08',204,2,'keldi');
@@ -1089,7 +1089,7 @@ INSERT INTO xona (xona_raqami, qavat)
 SELECT DISTINCT xona, qavat FROM qabul_jurnal;
   </script></div>
 
-  <div class="w-sql" data-title="8. Prove division without loss" data-rows="7" data-desc="Restore the old journal from four tables in 3NF: ordered by admission_id, date, patient (patient.fio), doctor (doctor.fio), specialty (specialty.name), price. admission_id. The number of rows should be equal to the number of admissions.">
+  <div class="w-sql" data-title="8. Prove that the decomposition is lossless" data-rows="7" data-desc="Restore the old journal from the four 3NF tables: qabul_id, sana, bemor (bemor.fio), shifokor (shifokor.fio), mutaxassislik (mutaxassislik.nomi), narx. Order by qabul_id. The number of rows must equal the number of visits.">
   <script type="text/plain" class="baza">
 CREATE TABLE mutaxassislik (mutax_id INTEGER PRIMARY KEY, nomi TEXT, narx INTEGER);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT, mutax_id INTEGER);
@@ -1112,28 +1112,28 @@ JOIN mutaxassislik m ON m.mutax_id = s.mutax_id
 ORDER BY q.qabul_id;
   </script></div>
 
-  <h3>9 . Project artifact: a data model of your system</h3>
-  <p>Create an ER-diagram drawing and data dictionary for the system in question (see Independent work section below) using draw.io (diagrams.net) or another CASE tool. Mark what you have done:</p>
+  <h3>9. Project artifact: the data model of your own system</h3>
+  <p>For the system in your variant (the “Independent work” section below) draw an ER diagram in draw.io (diagrams.net) or another CASE tool and compile a data dictionary. Tick what you have done:</p>
   <ul class="checklist">
-    <li data-pts="1">Description of the subject area (5 8 sentences) and a list of horses/feels that are separated from it</li>
-    <li data-pts="2">At least 5 entities, each with its attributes and CP</li>
-    <li data-pts="2">All connections are solved with cardinality; M: N is solved with intermediate essence</li>
-    <li data-pts="1">FKs are on multi sides, matching the PK whose names they link</li>
-    <li data-pts="2">A list of functional dependencies and the reason each table is in 3NF</li>
-    <li data-pts="1">The data dictionary: attribute, meaning, approximate type, required/optional, key sign</li>
-    <li data-pts="1">At least one conscious decision explained (e.g., maintaining the historical price or dividing 1:1)</li>
+    <li data-pts="1">A problem domain description (5–8 sentences) and the list of nouns/verbs extracted from it</li>
+    <li data-pts="2">At least 5 entities, each with its attributes and PK</li>
+    <li data-pts="2">All relationships with cardinality; M:N resolved through associative entities</li>
+    <li data-pts="1">FKs on the “many” side, with names matching the referenced PK</li>
+    <li data-pts="2">A list of functional dependencies and the reasoning why each table is in 3NF</li>
+    <li data-pts="1">Data dictionary: attribute, meaning, approximate type, mandatory/optional, key marker</li>
+    <li data-pts="1">At least one deliberate decision is explained (for example, storing a historical price or splitting off a 1:1)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Why error</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Scheduling of each horse (Clinic, Price, Status charts)</td><td>The properties become the essence, and the scheme becomes overly complex.</td><td>only an entity with its own attributes and multiple copies</td></tr>
-    <tr><td>Draw M:N with two FKs in a straight line</td><td>does not contain multiple values per cell in the relational table</td><td>intermediate table: Receipt, Cost, Ticket, Order_Category of the order</td></tr>
-    <tr><td>Putting the FK to one side (not accepted)</td><td>the list breaks 1NF in one cell</td><td>FK on many sides: reception.bemor_id</td></tr>
-    <tr><td>F.I.S. or PK of the phone</td><td>repeats and changes</td><td>artificial id + UNIQUE natural key if needed</td></tr>
-    <tr><td>Storage of derivative attributes (year, total)</td><td>becomes inconsistent over time or as the row changes</td><td>on-demand computing; exception based denormalization</td></tr>
-    <tr><td>Lose the historical value by normalization</td><td>old checks change when the price changes</td><td>Sum at that time Separate fact, stored in the receipt/order</td></tr>
+    <tr><td>Turning every noun into a table (tables “Clinic”, “Price”, “Status”)</td><td>properties turn into entities and the schema becomes needlessly complex</td><td>only something with its own attributes and many instances is an entity</td></tr>
+    <tr><td>Drawing M:N directly with two FKs</td><td>a relational table cannot fit many values into one cell</td><td>a junction table: Qabul, Baho, Chipta, Buyurtma_qatori</td></tr>
+    <tr><td>Putting the FK on the “one” side (bemor.qabullar)</td><td>a list in one cell — 1NF is violated</td><td>the FK is on the “many” side: qabul.bemor_id</td></tr>
+    <tr><td>Making the full name or phone number the PK</td><td>it repeats and changes</td><td>a surrogate id + a UNIQUE natural key if needed</td></tr>
+    <tr><td>Storing derived attributes (age, total)</td><td>they become inconsistent as time passes or rows change</td><td>compute them in the query; the exception is justified denormalization</td></tr>
+    <tr><td>Losing a historical value by “normalizing” it</td><td>when the price changes, old receipts change too</td><td>“the amount at that time” is a separate fact, stored in the visit/order</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Attention</span><p>Medical data (diagnosis, prescription) is a special category of personal data. Mark it separately in the model: who may read it and how long it is kept. You will need this in Lecture 13 (security) and practical class 19.</p></div>
 </section>
@@ -1141,10 +1141,10 @@ ORDER BY q.qabul_id;
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: normalize the ticketing log of the bus station</h3>
-    <p>Sales during the years of Avtokzal increased by one <code>chipta_jurnal</code> the following table: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. FDs are required to: <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. <code>CREATE TABLE … AS SELECT DISTINCT …</code> create three 3NF tables: <b>reys ((reys_code, follow, follow)</b>, <b>the sender ((passport, photo)</b>, <b>ticket ((ticket_id, flight_code, passport, baggage and price)</b> Let be the column name. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Suggestion:</b> <code>yolovchi_fio AS fio</code> gives the column a new name. The check compares the number of rows, column names in tables and all tickets that are restored when three tables are JOINed.</p>
-    <div class="w-sql" data-title="Change the ticket log to 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
+    <h3>Boss level: normalize the bus station ticket journal</h3>
+    <p>For years the bus station recorded sales in a single <code>chipta_jurnal</code> table: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. The FDs: <code>chipta_id → everything</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. Using <code>CREATE TABLE … AS SELECT DISTINCT …</code> create three tables in 3NF: <b>reys(reys_kodi, yonalish, jonash)</b>, <b>yolovchi(pasport, fio)</b>, <b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b> — the column names must be exactly these. <span class="xp">+50 XP</span></p>
+    <p><b>Tip:</b> <code>yolovchi_fio AS fio</code> gives the column a new name. The check compares the number of rows in the tables, the column names and whether all tickets are restored when the three tables are JOINed.</p>
+    <div class="w-sql" data-title="The ticket journal into 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
     <script type="text/plain" class="baza">
 CREATE TABLE chipta_jurnal (chipta_id INTEGER PRIMARY KEY, reys_kodi TEXT, yonalish TEXT, jonash TEXT, pasport TEXT, yolovchi_fio TEXT, orindiq INTEGER, narx INTEGER);
 INSERT INTO chipta_jurnal VALUES
@@ -1165,7 +1165,7 @@ CREATE TABLE reys AS SELECT DISTINCT reys_kodi, yonalish, jonash FROM chipta_jur
 CREATE TABLE yolovchi AS SELECT DISTINCT pasport, yolovchi_fio AS fio FROM chipta_jurnal;
 CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM chipta_jurnal;
     </script></div>
-    <p>Bonus question (for the oral defense): <code>narx</code> What if there's a discount for students and children?</p>
+    <p>Bonus question (for the oral defence): does <code>narx</code> depend on the trip or on the ticket? What if there is a discount for students and children? Justify your answer in the language of FDs.</p>
   </div>
 </section>
 
@@ -1183,20 +1183,20 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What's the difference between a conceptual, logical and physical model?</summary><p>Conceptual essentials and associations (ER), without technology; logical relational tables, PK/FK, normal forms; physical types, constraints, indices, and storage parameters in a specific UNFCCC.</p></details>
-    <details class="qa"><summary>How do you separate the subject matter from the field description?</summary><p>Horses are candidates for essence; things that have their own attributes and multiple copies will be left as the essence, while those that belong to something else will be left as the attribute.</p></details>
-    <details class="qa"><summary>Illustrate the difference between an artificial and a natural key.</summary><p>A natural is a business identifier (room number, JShShIR, ISBN); an artificial is for identification only (autonly encrypted patient_id). The artificial key remains unchanged and short while the natural key is stored with UNIQUE restriction.</p></details>
-    <details class="qa"><summary>1:Why is the FK set to multiple when it connects?</summary><p>Each entry in the multiple side corresponds to exactly one entry on each one side, and one value per cell.</p></details>
-    <details class="qa"><summary>M: How do you solve the connection?</summary><p>Through an associative table: Qabul(bemor_id, shifokor_id, sana, …), Baho(talaba_id, fan_id, ball). The associative table also stores the attributes of the relationship.</p></details>
-    <details class="qa"><summary>What is a functional dependency?</summary><p>The value of A uniquely identifies B: patient_id → fio; room_number → floor; flight_code → recovery time.</p></details>
-    <details class="qa"><summary>Summarize the requirements of 1NF, 2NF, 3NF.</summary><p>1NF atomic values, no repeating group, there is a PK; 2NF non-key attributes are dependent on the whole key structure; 3NF non-keys are not transitive.</p></details>
-    <details class="qa"><summary>When is denormalization justified, and when isn't historical value a replication?</summary><p>If the rate of return is important and the change control mechanism is conscious denormalization, then historical value such as purchase price is a separate fact that naturally differs from the current tariff.</p></details>
+    <details class="qa"><summary>What is the difference between the conceptual, logical and physical models?</summary><p>Conceptual — entities and relationships (ER), without technology; logical — relational tables, PK/FK, normal forms; physical — the types, constraints, indexes and storage parameters of a specific DBMS.</p></details>
+    <details class="qa"><summary>How are entities extracted from a problem domain description?</summary><p>Nouns are candidates for entities; things with their own attributes and many instances are entities, those that are a property of something else remain attributes. Verbs indicate relationships.</p></details>
+    <details class="qa"><summary>Explain the difference between surrogate and natural keys with an example.</summary><p>A natural key has business meaning (room number, national ID number, ISBN); a surrogate key exists only for identification (auto-increment bemor_id). A surrogate key never changes and is short, while the natural key is kept with a UNIQUE constraint.</p></details>
+    <details class="qa"><summary>Why is the FK placed on the “many” side in a 1:N relationship?</summary><p>Each record on the “many” side corresponds to exactly one record on the “one” side — one value per cell. The other way round you would have to store a list, which violates 1NF.</p></details>
+    <details class="qa"><summary>How is an M:N relationship resolved? Give examples from the clinic and HEMIS.</summary><p>Through an associative table: Qabul(bemor_id, shifokor_id, sana, …), Baho(talaba_id, fan_id, ball). The associative table also stores the attributes of the relationship.</p></details>
+    <details class="qa"><summary>What is a functional dependency? Give three examples.</summary><p>The value of A uniquely determines B: bemor_id → fio; xona_raqami → qavat; reys_kodi → departure time.</p></details>
+    <details class="qa"><summary>Briefly state the requirements of 1NF, 2NF and 3NF.</summary><p>1NF — atomic values, no repeating groups, there is a PK; 2NF — non-key attributes depend on the whole composite key; 3NF — non-key attributes do not depend on one another (transitively).</p></details>
+    <details class="qa"><summary>When is denormalization justified, and when is a “historical value” not considered duplication?</summary><p>If report speed matters and there is a mechanism for managing changes — deliberate denormalization. A historical value such as the price at the time of purchase is a separate fact, and it is natural for it to differ from the current tariff.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Design a database, create tables and links between them</b> In this exercise , you will do the first part of it: for your choice of system <b>The ER-diagram</b> (at least 5 6 essence), <b>the data dictionary</b>, <b>List of FD</b> In the next exercise, you'll write a CREATE TABLE script from this model.</p>
+  <p>Independent study topic from the course syllabus: <b>“Designing a database, creating tables and the relationships between them”</b> (10 hours). In this practical class you complete its first part: for the system in your variant an <b>ER diagram</b> (at least 5–6 entities), a <b>data dictionary</b>, a <b>list of FDs</b> and a justification of 3NF. In the next practical class you will write the CREATE TABLE script from this model.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The regional bus station: flights, buses, drivers, passengers, tickets and returns.",
    "The family clinic: patients, doctors, specialties, appointments, diagnoses and prescriptions.",
@@ -1213,23 +1213,23 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Characteristics, attributes and KP are correct; subject matches field description</td><td>2</td></tr>
-    <tr><td>Connections and cardinality are linear, M:N's resolved by interval table, FK's in place</td><td>1</td></tr>
-    <tr><td>FD list and 3NF mappings are justified (at least one normalization step is indicated)</td><td>1</td></tr>
-    <tr><td>The data dictionary is complete, and the diagram is neatly drawn in CASE</td><td>1</td></tr>
+    <tr><td>Entities, attributes and PKs are correct and match the problem domain description</td><td>2</td></tr>
+    <tr><td>Relationships and cardinality are correct, M:N are resolved with junction tables, FKs are in place</td><td>1</td></tr>
+    <tr><td>The FD list and the bringing to 3NF are justified (at least one normalization step is shown)</td><td>1</td></tr>
+    <tr><td>The data dictionary is complete, the diagram is drawn cleanly in a CASE tool</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Sketch first</b>The structure of the MB is agreed with the client in a conceptual model before coding.</div>
-    <div><b>Nouns and verbs</b>It's the nouns meanings, properties attributes, verbs connections.</div>
-    <div><b>The keys</b>A PK is unique and stable; often an artificial id, while a natural key is UNIQUE.</div>
-    <div><b>Cardinality</b>1:N is on the FK multiple side; M:N is an intermediate table (Kabul, Baho, Chipta).</div>
-    <div><b>FD raw material</b>Normalization starts with a list of functional dependencies.</div>
-    <div><b>3NF</b>The key, the whole key and only the key every single fact in one place.</div>
-    <div><b>Intelligent exceptions</b>The historical value is preserved, but the derivative value isn't; denormalization is just a reasoned decision.</div>
+    <div><b>Drawing first</b>The database structure is agreed with the customer on the conceptual model before any code is written.</div>
+    <div><b>Nouns and verbs</b>Nouns are entities, properties are attributes, verbs are relationships.</div>
+    <div><b>Keys</b>A PK is unique and stable; usually a surrogate id, with the natural key UNIQUE.</div>
+    <div><b>Cardinality</b>In 1:N the FK is on the “many” side; M:N is a junction table (Qabul, Baho, Chipta).</div>
+    <div><b>FDs are the raw material</b>Normalization starts with a list of functional dependencies.</div>
+    <div><b>3NF</b>The key, the whole key and nothing but the key — every fact in one place.</div>
+    <div><b>Deliberate exceptions</b>A historical value is stored, a derived value is not; denormalization only as a justified decision.</div>
   </div>
 </section>
 <section class="final" id="natija">

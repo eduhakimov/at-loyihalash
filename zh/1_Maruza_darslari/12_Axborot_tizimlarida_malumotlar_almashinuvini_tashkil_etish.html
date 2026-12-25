@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "当你在 Uzum 上点击“下单”按钮时，一秒内会飞出几十条消息：购物车变成订单，仓库锁定库存，支付系统从卡上扣款，快递服务收到任务，你的手机收到短信。本课我们借助验证器、模拟器和构造器，学习信息系统各部分与外部系统之间的<b>数据交换</b>是如何组织的——格式、协议、同步与异步传输、REST API、消息队列、ETL 以及可靠性模式。", "duration": "2 个学时（80 分钟）", "goals": ["解释数据交换的概念，其元素 （发送者，接收者，通道，格式，协议，合同） 和层次", "通过对比JSON，XML，CSV和ProtoBuf格式，您可以在图表中检查邮件合约", "通过分辨同步和异步传输，您可以计算呼叫链的响应时间和总可用性", "您可以选择正确的 REST API资源，HTTP方法和状态代码", "您可以根据任务选择合适的集成方式 （文件交换，共享MB，RPC，消息，ETL，webhook，API通道）", "您可以使用重试，阻断键，终止时间，电路切断器和输出箱的默认值来进行可靠交换"], "plan": ["数据交换的概念", "在系统组件之间传输数据", "组织信息交换的方法"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "当你在 Uzum 上点击“下单”按钮时，一秒内会飞出几十条消息：购物车变成订单，仓库锁定库存，支付系统从卡上扣款，快递服务收到任务，你的手机收到短信。本课我们借助验证器、模拟器和构造器，学习信息系统各部分与外部系统之间的<b>数据交换</b>是如何组织的——格式、协议、同步与异步传输、REST API、消息队列、ETL 以及可靠性模式。", "duration": "2 个学时（80 分钟）", "goals": ["解释数据交换的概念、要素（发送方、接收方、通道、格式、协议、契约）和层次", "比较JSON、XML、CSV和Protobuf格式，并依据模式校验消息契约", "区分同步传输与异步传输，并计算调用链的响应时间和整体可用性（availability）", "正确选择REST API资源、HTTP方法和状态码", "根据任务选择合适的集成方式（文件交换、共享数据库、RPC、消息、ETL、webhook、API网关）", "应用重试、幂等键、超时、断路器（circuit breaker）和outbox模式实现可靠的数据交换"], "plan": ["数据交换的概念", "系统各部分之间的数据传输", "数据交换的组织方式"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释数据交换的概念，其元素 （发送者，接收者，通道，格式，协议，合同） 和层次</li><li>通过对比JSON，XML，CSV和ProtoBuf格式，您可以在图表中检查邮件合约</li><li>通过分辨同步和异步传输，您可以计算呼叫链的响应时间和总可用性</li><li>您可以选择正确的 REST API资源，HTTP方法和状态代码</li><li>您可以根据任务选择合适的集成方式 （文件交换，共享MB，RPC，消息，ETL，webhook，API通道）</li><li>您可以使用重试，阻断键，终止时间，电路切断器和输出箱的默认值来进行可靠交换</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据交换的概念</li><li>在系统组件之间传输数据</li><li>组织信息交换的方法</li></ol></div></div><div class="pyto"><p>整合的基本规则是： <b>网络总是不可靠</b>消息可能会丢失，两次传递，延迟或接收者开放.每当你画一个箭头时，问"如果这个信息没有到达或者出现了两次呢？"</p></div></section>
-<div class="hook"><b class="q">为什么一个客户会被扣分两次？</b><p>晚上9点，市场上的服务器出现了问题.客户按下"付款"，应用等待10秒钟后显示为"网络错误". 客户再次按下它. 事实上，第一个请求已经到达支付系统，但已取消，只有返回时才有答案.结果是： 两次付款，愤怒的客户和呼叫中心的排队. 代码是"正确"，但数据交换 <b>不可靠的网络</b> 没有弹性钥匙，也没有重试规则. 今天我们将学习如何在设计阶段解决这些问题.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释数据交换的概念、要素（发送方、接收方、通道、格式、协议、契约）和层次</li><li>比较JSON、XML、CSV和Protobuf格式，并依据模式校验消息契约</li><li>区分同步传输与异步传输，并计算调用链的响应时间和整体可用性（availability）</li><li>正确选择REST API资源、HTTP方法和状态码</li><li>根据任务选择合适的集成方式（文件交换、共享数据库、RPC、消息、ETL、webhook、API网关）</li><li>应用重试、幂等键、超时、断路器（circuit breaker）和outbox模式实现可靠的数据交换</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据交换的概念</li><li>系统各部分之间的数据传输</li><li>数据交换的组织方式</li></ol></div></div><div class="pyto"><p>集成的基本法则：<b>网络永远不可靠</b>。消息可能丢失、到达两次或延迟，接收方也可能处于关闭状态。每画一个箭头都要问：“如果这条消息没有送达，或者送达了两次，会怎样？”</p></div></section>
+<div class="hook"><b class="q">为什么一位顾客被扣了两次款？</b><p>晚上 21:00。“Bozor”电商平台正在搞促销，服务器不堪重负。顾客点了“支付”，应用等了 10 秒响应后提示“网络错误”。顾客又点了一次。其实第一次请求已经到达支付系统，钱已经扣了——只是返回的响应丢了。结果：重复扣款、顾客大怒、呼叫中心排起长队。代码写得“没错”，但数据交换并没有针对<b>不可靠的网络</b>来设计：没有幂等键，也没有重试规则。今天我们学习如何在设计阶段解决这类问题。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">让我们先记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"数据交换 （data exchange）","d":"数据传输和接收过程是指系统的各个部分之间或不同系统之间的数据传输和接收，这些信息都是根据协议形式和规则进行的."},
    {"t":"Integratsiya (integration)","d":"在数据和功能层面上连接独立的系统，使它们可以作为一个单一的系统一起工作."},
@@ -664,56 +664,56 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="交换的概念" data-sub="主题 12.1">
+<section class="sec" data-toc="数据交换的概念" data-sub="主题 12.1">
   <h2>数据交换的概念</h2>
-  <p class="lead-p">在第11讲中，我们将系统划分为几个模块，在这些模块之间画了个箭头.现在让我们看一下三个箭头：究竟是什么东西，它们的流动方式和规则？</p>
+  <p class="lead-p">第11讲中我们把系统划分成模块，并在模块之间画了箭头。现在我们看看箭头“内部”：沿着它们流动的究竟是什么、以什么形式、遵循什么规则？</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>数据交换</strong> 在信息系统组件或独立的信息系统之间预约 <b>格式：</b>, <b>协议</b> 和第 <b>合同中的</b> 交换是指在合同基础上传输，接收和解释数据的过程. 交换的目的是：只要输入一次信息，就可以使用这些信息而不是重新输入到需要的地方.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>数据交换</strong>是在信息系统各组件之间或相互独立的信息系统之间，依据事先约定的<b>格式</b>、<b>协议</b>和<b>契约</b>传输、接收和解释数据的过程。交换的目的是数据只录入一次，在需要的地方直接使用而无须重复录入。</p></div>
 
-  <h3>可更换的元素</h3>
+  <h3>交换要素</h3>
   <figure class="fig">
-    <svg viewBox="0 0 720 220" role="img" aria-label="数据交换元素">
+    <svg viewBox="0 0 720 220" role="img" aria-label="数据交换要素">
       <defs>
         <pattern id="m12-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="m12-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
       </defs>
       <rect width="720" height="220" fill="#0B1B33"/><rect width="720" height="220" fill="url(#m12-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
-        <rect x="20" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="95" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">发送者</text><text x="95" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">订单服务</text>
-        <rect x="550" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="625" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">接纳者</text><text x="625" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">仓库服务</text>
+        <rect x="20" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="95" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">发送方</text><text x="95" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">订单服务</text>
+        <rect x="550" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="625" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">接收方</text><text x="625" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">仓储服务</text>
         <path d="M172 105H548" stroke="#FDE68A" stroke-width="2" marker-end="url(#m12-ar)"/>
         <rect x="270" y="86" width="180" height="38" fill="#0B1B33" stroke="#FDE68A"/><text x="360" y="104" fill="#FDE68A" text-anchor="middle">消息</text><text x="360" y="118" fill="#AFC6E2" text-anchor="middle" font-size="10">{"sku":"A12","soni":2}</text>
-        <text x="360" y="30" fill="#EAF4FF" text-anchor="middle">合同：哪些领域，类型，义务，版本</text>
+        <text x="360" y="30" fill="#EAF4FF" text-anchor="middle">契约：哪些字段、类型、是否必填、版本</text>
         <path d="M360 38V82" stroke="#AFC6E2" stroke-dasharray="4 3"/>
-        <text x="130" y="175" fill="#EAF4FF">格式： JSON / XML / CSV</text>
-        <text x="130" y="195" fill="#EAF4FF">协议：HTTP （S），AMQP，gRPC，SFTP</text>
-        <text x="430" y="175" fill="#EAF4FF">频道：网络，队列，文件</text>
-        <text x="430" y="195" fill="#EAF4FF">模式： 同步 / 非同步</text>
+        <text x="130" y="175" fill="#EAF4FF">格式：JSON / XML / CSV / Protobuf</text>
+        <text x="130" y="195" fill="#EAF4FF">协议：HTTP(S)、AMQP、gRPC、SFTP</text>
+        <text x="430" y="175" fill="#EAF4FF">通道：网络、队列、文件</text>
+        <text x="430" y="195" fill="#EAF4FF">模式：同步 / 异步</text>
       </g>
     </svg>
-    <figcaption><b>图 12.1 这里</b> 数据交换的基本要素</figcaption>
+    <figcaption><b>图 12.1</b> 数据交换的主要要素</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表12.1. 交换元素和设计问题</div>
-  <table><thead><tr><th>元素</th><th>项目需要回答的问题</th><th>实例 （医疗诊所）</th></tr></thead><tbody>
-    <tr><td>参与者</td><td>谁发送信息，谁接收信息？</td><td>值班服务 → SMS-提供者</td></tr>
-    <tr><td>合同中的</td><td>哪些字段，哪些类型，哪些是强制性的？</td><td><code>telefon</code> （强制， +998...）， <code>matn</code> （≤ 160 个字符）</td></tr>
-    <tr><td>格式</td><td>数据是以什么形式编码的 （序列化）？</td><td>在 JSON，UTF-8</td></tr>
-    <tr><td>协议和通道</td><td>它们是如何传播的？</td><td>使用 HTTPS 的 REST API</td></tr>
-    <tr><td>模式</td><td>我们是否期待得到答案？</td><td>非同步： 短信只需在1分钟内发送</td></tr>
-    <tr><td>可靠性</td><td>如果邮件丢失或重复了，该怎么办？</td><td>再试三次，重复 <code>xabar_id</code> 按此移动</td></tr>
-    <tr><td>安全性</td><td>谁可以发送信息？</td><td>API 密钥，TLS，最小化个人数据</td></tr>
+  <div class="table-wrap"><div class="cap">表 12.1 交换要素与设计时的问题</div>
+  <table><thead><tr><th>元素</th><th>设计中必须回答的问题</th><th>示例（Shifo诊所）</th></tr></thead><tbody>
+    <tr><td>参与方</td><td>谁发送、谁接收、谁是“数据所有者”？</td><td>排队服务 → 短信服务商</td></tr>
+    <tr><td>学费合同</td><td>有哪些字段、什么类型、哪些必填？版本如何管理？</td><td><code>telefon</code>（必填，+998…）、<code>matn</code>（≤ 160 个字符）</td></tr>
+    <tr><td>格式</td><td>数据以什么形式编码（序列化）？</td><td>JSON、UTF-8</td></tr>
+    <tr><td>协议与通道</td><td>通过何种传输方式传送？</td><td>基于 HTTPS 的 REST API</td></tr>
+    <tr><td>模式</td><td>是否需要响应？要多快？</td><td>异步：短信在 1 分钟内发出即可</td></tr>
+    <tr><td>可靠性</td><td>消息丢失或重复时会怎样？</td><td>重试 3 次，按 <code>xabar_id</code> 丢弃重复消息</td></tr>
+    <tr><td>安全</td><td>谁有权发送？数据是否受到保护？</td><td>API 密钥、TLS、个人信息最小化</td></tr>
   </tbody></table></div>
 
-  <h3>交换级别</h3>
+  <h3>交换层次</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">:ik-kubik: 系统内部</h4><p style="margin:0;font-size:.92rem">在模块和服务中：订单 → 仓库.合同由一个团队控制，相对容易更改.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-bino: 组织内部</h4><p style="margin:0;font-size:.92rem">一个组织的各种系统：大学的HEMIS，图书馆，会计，门禁系统.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-globus: 组织之间</h4><p style="margin:0;font-size:.92rem">B2B，G2B，G2G：市场银行，诊所保险公司，跨部门电子政府交换. 合同是正式的文件，变化很慢.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kubik: 系统内部</h4><p style="margin:0;font-size:.92rem">模块与服务之间：订单 → 仓库。契约由一个团队掌控，修改相对容易。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-bino: 组织内部</h4><p style="margin:0;font-size:.92rem">同一组织的不同系统：大学里的 HEMIS、图书馆、财务系统、门禁系统。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: 组织之间</h4><p style="margin:0;font-size:.92rem">B2B、G2B、G2G：电商平台 ↔ 银行、诊所 ↔ 保险公司、电子政务跨部门交换。契约是正式文件，修改缓慢。</p></div>
   </div>
-  <div class="callout info"><span class="ct">语义一致性</span><p>在一个系统中， <code>status: 2</code> 交换合同中可能会有"被"，而另一个可以是"被撤销". <b>参考资料</b> （分类符），单位 （金或币？），日期格式 （ISO 8601： <code>2026-11-28T14:30:00+05:00</code>时间区也会被精确地写出来. <b>语义互操作性</b> 这里是我的家.</p></div>
+  <div class="callout info"><span class="ct">语义兼容</span><p>格式相同并不代表彼此理解。<code>status: 2</code> 在一个系统中可能表示“已支付”，在另一个系统中却表示“已取消”。因此交换契约中要明确写出<b>参照数据</b>（分类代码表）、计量单位（苏姆还是 tiyin？）、日期格式（ISO 8601：<code>2026-11-28T14:30:00+05:00</code>）和时区。这称为<b>语义互操作性</b>。</p></div>
 
   <h3>数据格式</h3>
-  <p>如何在不同的格式中比较相同的数据：</p>
+  <p>比较同一份数据——“UniTizim 中的一名学生”——在不同格式下的样子：</p>
   <div class="tabs">
     <div class="tab" data-label="JSON">
       <pre class="code"><span class="code-cap">JSON</span>{
@@ -724,7 +724,7 @@ code{color:var(--accent)}
   "grant": true,
   "fanlar": ["Axborot tizimlarini loyihalash", "Bulutli texnologiyalar"]
 }</pre>
-      <p>简便，易于阅读，几乎所有语言都支持浏览器. <b>JSON 模式</b>在 REST API 中的标准实践.</p>
+      <p>简洁、易读，浏览器和几乎所有语言都原生支持。模式定义用 <b>JSON Schema</b>。REST API 中的标准做法。</p>
     </div>
     <div class="tab" data-label="XML">
       <pre class="code"><span class="code-cap">XML</span>&lt;talaba id="105"&gt;
@@ -737,13 +737,13 @@ code{color:var(--accent)}
     &lt;fan&gt;Bulutli texnologiyalar&lt;/fan&gt;
   &lt;/fanlar&gt;
 &lt;/talaba&gt;</pre>
-      <p>大的，但坚定的图形 （<b>XSD</b>），命名空间，数字签名 （XML Signature） 等功能. 在银行，政府和企业系统中仍然广泛使用 （SOAP服务）.</p>
+      <p>体积大，但具备严格的模式（<b>XSD</b>）、命名空间（namespace）和数字签名（XML Signature）能力。在银行、政府和企业系统（SOAP 服务）中仍广泛使用。</p>
     </div>
     <div class="tab" data-label="CSV">
       <pre class="code"><span class="code-cap">CSV</span>id;fio;guruh;kurs;grant
 105;Karimova Madina;KI-21;2;1
 106;Toshpo‘latov Jasur;KI-21;2;0</pre>
-      <p>最简单的格式用于表格形式的大众数据 （Excel，报告，银行汇报）. 不能表示内部结构;分隔符和编码 （UTF-8或其他） 必须单独约定.</p>
+      <p>用于批量表格数据（Excel、报表、银行对账单）的最简单格式。无法表达嵌套结构；分隔符和编码（UTF-8 或其他）需另行约定。</p>
     </div>
     <div class="tab" data-label="Protobuf">
       <pre class="code"><span class="code-cap">talaba.proto</span>syntax = "proto3";
@@ -755,18 +755,18 @@ message Talaba {
   bool   grant  = 5;
   repeated string fanlar = 6;
 }</pre>
-      <p>由谷歌开发 <b>二元 （binary）</b> 格式：字段是用数字编码的，而不是名称，所以它非常小巧和快速. gRPC 的基本格式.缺点：人类无法阅读，不能在没有图表的情况下解释.</p>
+      <p>Google 开发的<b>二进制（binary）</b>格式：字段用编号而不是名称编码，因此非常紧凑、速度快。它是 gRPC 的主要格式。缺点：人无法直接阅读，没有模式定义就无法解释。</p>
     </div>
   </div>
-  <div class="table-wrap"><div class="cap">表12.2 格式对比</div>
-  <table><thead><tr><th>标准</th><th>JSON</th><th>XML</th><th>CSV</th><th>标记时间</th></tr></thead><tbody>
-    <tr><td>读数 （人）</td><td>好</td><td>平均值</td><td>很好 （表）</td><td>没有 （二进制）</td></tr>
-    <tr><td>容量</td><td>中</td><td>大</td><td>较小</td><td>最小</td></tr>
-    <tr><td>内部结构</td><td>是</td><td>是</td><td>否</td><td>是</td></tr>
-    <tr><td>模式</td><td>JSON 模式 （可选）</td><td>XSD （多层）</td><td>否</td><td>.proto（必需）</td></tr>
-    <tr><td>典型应用</td><td>REST API，移动应用程序</td><td>SOAP，银行和政府系统</td><td>大量出口，报告</td><td>内部微服务 （gRPC）</td></tr>
+  <div class="table-wrap"><div class="cap">表 12.2 格式比较</div>
+  <table><thead><tr><th>评分标准</th><th>JSON</th><th>XML</th><th>CSV</th><th>Protobuf</th></tr></thead><tbody>
+    <tr><td>可读性（对人而言）</td><td>好的写法</td><td>中等</td><td>好（表格）</td><td>无（二进制）</td></tr>
+    <tr><td>容量</td><td>中</td><td>大</td><td>小</td><td>最小</td></tr>
+    <tr><td>嵌套结构</td><td>是</td><td>是</td><td>否</td><td>是</td></tr>
+    <tr><td>模式</td><td>JSON Schema（可选）</td><td>XSD（严格）</td><td>否</td><td>.proto（必需）</td></tr>
+    <tr><td>典型应用</td><td>REST API、手机应用</td><td>SOAP、银行、政府系统</td><td>批量导出、报表</td><td>内部微服务（gRPC）</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-1" data-title="一个对象  三种格式" data-desc="学生对象将被序列化为JSON，XML和CSV，并以字节的尺寸进行比较. 请修改学生数 （n）.">
+  <div class="w-py" id="py-1" data-title="一个对象——三种格式" data-desc="把学生对象序列化为 JSON、XML 和 CSV，并比较它们的字节大小。试着改变学生人数（n）。">
   <script type="text/plain" class="kod">
 import json, csv, io
 import xml.etree.ElementTree as ET
@@ -793,8 +793,8 @@ for nom, s in (("JSON", j), ("XML", x), ("CSV", c)):
     print(f"{nom:5} {len(s.encode('utf-8')):6} bayt")
   </script></div>
 
-  <h3>合同验证器：根据图表检查消息</h3>
-  <p>交换中最常见的错误是合约违反：数字取代文字，没有强制字段，和不匹配.因此接收者每次发送消息都会看到 <b>根据图表进行检查</b> 下面是市场上的数据， <code>BuyurtmaYaratildi</code> 事件的合约和错误都已被完整地报告. <b>检查时间</b>按一下"开始".</p>
+  <h3>契约校验器：按模式校验消息</h3>
+  <p>数据交换中最常见的错误是违反契约：该给数字却给了文本、缺少必填字段、合计金额对不上。因此接收方要<b>按模式校验每一条消息</b>，拒收有错的消息。下面是 Bozor 中 <code>BuyurtmaYaratildi</code> 事件的契约和一条错误百出的消息。请修改消息后点击<b>检查</b>。</p>
   <div class="card" id="m12-json">
     <style>
       #m12-json .m12-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -807,8 +807,8 @@ for nom, s in (("JSON", j), ("XML", x), ("CSV", c)):
     </style>
     <h4 style="margin-top:0">:ik-hujjat: 契约验证器：BuyurtmaYaratildi v1</h4>
     <div class="m12-g">
-      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">消息 （可编辑）：</div><textarea class="m12-ta" spellcheck="false"></textarea></div>
-      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">合同 （方案）：</div><pre class="m12-sx">buyurtma_id : butun son, &gt; 0       (majburiy)
+      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">消息（可编辑）：</div><textarea class="m12-ta" spellcheck="false"></textarea></div>
+      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">契约（模式）：</div><pre class="m12-sx">buyurtma_id : butun son, &gt; 0       (majburiy)
 mijoz_id    : butun son, &gt; 0       (majburiy)
 valyuta     : "UZS"                 (majburiy)
 summa       : son, ≥ 0, so‘mda      (majburiy)
@@ -870,43 +870,43 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </script></div>
 </section>
 
-<section class="sec" data-toc="在部分之间传输" data-sub="主题 12.2">
-  <h2>在系统组件之间传输数据</h2>
-  <p class="lead-p">区间之间传输的信息有两个主要模式： <b>同步使用</b> 打电话，等待回复 <b>不同步的</b> 留言在Telegram上.选择哪一个取决于速度，可靠性和用户体验.</p>
+<section class="sec" data-toc="各部分之间的数据传输" data-sub="主题 12.2">
+  <h2>系统各部分之间的数据传输</h2>
+  <p class="lead-p">各部分之间传输数据主要有两种模式：<b>同步</b>——“打电话等对方答复”，以及<b>异步</b>——“在 Telegram 上留言”。选择哪一种，决定了系统的速度、可靠性和用户体验。</p>
 
-  <h3>同步传输： 查询回复</h3>
-  <p>在同步模式下，调用者发送请求并等待回复 （或时限结束）. 最常见的形式是：</p>
+  <h3>同步传输：请求—响应</h3>
+  <p>在同步模式下，调用方发出请求后一直等到收到响应（或 timeout 超时）。最常见的形式有：</p>
   <ul>
-    <li><b>在HTTP上REST</b> 资源和HTTP方法;JSON.开放的移动API标准</li>
-    <li><b>gRPC</b> 在HTTP/2上使用Protobuf进行远程程序调用 （RPC）;在内部服务之间快速，严格的类型化.</li>
-    <li><b>SOAP</b> 是基于XML的，用WSDL描述的协议;在银行和政府集成中常见.</li>
-    <li><b>这里是 GraphQL</b> 客户端在请求中自动显示需要哪些字段;适用于复杂的移动屏幕.</li>
+    <li><b>REST over HTTP(S)</b>——以资源和 HTTP 方法为基础；JSON。公开 API 和移动端 API 的标准。</li>
+    <li><b>gRPC</b>——基于 HTTP/2、使用 Protobuf 的远程过程调用（RPC）；用于内部服务之间，速度快、类型严格。</li>
+    <li><b>SOAP</b>：基于 XML、用 WSDL 描述的协议，常见于银行和政府系统的集成。</li>
+    <li><b>GraphQL</b>：客户端在请求中自行指定需要哪些字段，适合复杂的移动端界面。</li>
   </ul>
 
-  <h3>REST 和 HTTP： 方法和状态代码</h3>
+  <h3>REST 与 HTTP：方法和状态码</h3>
   <div class="grid c2">
-    <div class="table-wrap"><div class="cap">表12.3 HTTP 方法</div>
-    <table><thead><tr><th>方法</th><th>含义</th><th>安全的</th><th>没有潜能</th></tr></thead><tbody>
-      <tr><td><code>GET</code></td><td>阅读资源</td><td>是</td><td>是</td></tr>
-      <tr><td><code>POST</code></td><td>创建新资源</td><td>否</td><td>否</td></tr>
-      <tr><td><code>PUT</code></td><td>完全覆盖资源</td><td>否</td><td>是</td></tr>
-      <tr><td><code>PATCH</code></td><td>部分更改资源</td><td>否</td><td>没有保证</td></tr>
+    <div class="table-wrap"><div class="cap">表 12.3　HTTP 方法</div>
+    <table><thead><tr><th>方法</th><th>含义</th><th>安全</th><th>幂等</th></tr></thead><tbody>
+      <tr><td><code>GET</code></td><td>读取资源</td><td>是</td><td>是</td></tr>
+      <tr><td><code>POST</code></td><td>创建新资源 / 执行操作</td><td>否</td><td>否</td></tr>
+      <tr><td><code>PUT</code></td><td>整体替换资源</td><td>否</td><td>是</td></tr>
+      <tr><td><code>PATCH</code></td><td>部分修改资源</td><td>否</td><td>不保证</td></tr>
       <tr><td><code>DELETE</code></td><td>删除资源</td><td>否</td><td>是</td></tr>
     </tbody></table></div>
-    <div class="table-wrap"><div class="cap">表12.4 . 基本状态代码</div>
+    <div class="table-wrap"><div class="cap">表 12.4　主要状态码</div>
     <table><thead><tr><th>代码</th><th>含义</th></tr></thead><tbody>
-      <tr><td><code>200 OK</code></td><td>有一个成功的反应体.</td></tr>
-      <tr><td><code>201 Created</code></td><td>创建了一个新资源</td></tr>
-      <tr><td><code>204 No Content</code></td><td>成功，没有体 （例如关闭）</td></tr>
-      <tr><td><code>400 Bad Request</code></td><td>查询不正确 （违反了合同）</td></tr>
-      <tr><td><code>401 Unauthorized</code></td><td>没有或不正确的身份验证</td></tr>
-      <tr><td><code>403 Forbidden</code></td><td>已指定但没有权限的用户</td></tr>
-      <tr><td><code>404 Not Found</code></td><td>没有找到资源</td></tr>
-      <tr><td><code>409 Conflict</code></td><td>状态冲突 （重写，空位）</td></tr>
-      <tr><td><code>5xx</code></td><td>服务器错误 （503 暂时不可用）</td></tr>
+      <tr><td><code>200 OK</code></td><td>成功，带响应体</td></tr>
+      <tr><td><code>201 Created</code></td><td>已创建新资源</td></tr>
+      <tr><td><code>204 No Content</code></td><td>成功，无响应体（例如删除时）</td></tr>
+      <tr><td><code>400 Bad Request</code></td><td>请求错误（违反契约）</td></tr>
+      <tr><td><code>401 Unauthorized</code></td><td>缺少身份认证或认证无效</td></tr>
+      <tr><td><code>403 Forbidden</code></td><td>用户身份已确认，但没有权限</td></tr>
+      <tr><td><code>404 Not Found</code></td><td>未找到资源</td></tr>
+      <tr><td><code>409 Conflict</code></td><td>状态冲突（记录重复、座位已被占用）</td></tr>
+      <tr><td><code>5xx</code></td><td>服务器错误（503 表示暂时不可用）</td></tr>
     </tbody></table></div>
   </div>
-  <p>在 REST 中的 URL <b>一个资源</b> 动词表示 （n），而函数则表示 <b>方法：</b> （词） 提供： <code>POST /students</code>没有 <code>/createStudent</code>资源可以是层次的： <code>/students/105/grades</code> 105名学生的成绩.</p>
+  <p>在 REST 中，URL 表示<b>资源</b>（名词），操作则由<b>方法</b>（动词）给出：应写 <code>POST /students</code>，而不是 <code>/createStudent</code>。资源可以有层级：<code>/students/105/grades</code> 表示 105 号学生的成绩。</p>
 
   <div class="card" id="m12-rest">
     <style>
@@ -920,7 +920,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       @media(max-width:640px){#m12-rest .m12-row{grid-template-columns:1fr 1fr}#m12-rest .m12-row .tx{grid-column:1/-1}}
     </style>
     <h4 style="margin-top:0">:ik-asbob: REST 构造器：UniTizim API</h4>
-    <p style="margin-top:0;font-size:.9rem">对于每一个动作都准确 <b>HTTP 方法</b> 需要服务器返回的数据 <b>状态码</b>选择一个.</p>
+    <p style="margin-top:0;font-size:.9rem">请为每个操作选择正确的<b>HTTP 方法</b>以及服务器应返回的<b>状态码</b>。</p>
     <div class="m12-list"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m12-rchk" type="button">:ik-tekshir: 检查</button><button class="btn sm m12-rrs" type="button">:ik-takror: 重来</button></div>
     <div class="m12-res"></div>
@@ -963,21 +963,21 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   })();
   </script>
 
-  <h3>异步传输：消息和事件</h3>
-  <p>在非同步模式下发送消息 <b>委托人可以</b> 接收者可以随时获取消息. 有两个主要模式：</p>
+  <h3>异步传输：消息与事件</h3>
+  <p>在异步模式下，发送方把消息交给<b>中间人</b>（消息代理），然后继续自己的工作。接收方在方便的时候取走消息。主要有两种模型：</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">队列（点对点）</h4><p style="margin:0;font-size:.92rem">每个邮件 <b>一个</b> 为了分配任务：在3个工作人员之间分发PDF文件的创建，比如RabbitMQ队伍或亚马逊SQS.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">发布/订阅</h4><p style="margin:0;font-size:.92rem">事件发生 <b>所有的</b> 订阅存储，通报和分析活动. 发送者不知道这些内容. 联系率最低. 比如卡夫卡话题.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">队列（点对点）</h4><p style="margin:0;font-size:.92rem">每条消息只由<b>一个</b>消费者接收。用于分配任务：“生成 PDF 证明”的任务由 3 个 worker 分担。例如 RabbitMQ 队列、Amazon SQS。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">发布—订阅（publish/subscribe）</h4><p style="margin:0;font-size:.92rem">事件会被<b>所有</b>订阅者接收。“订单已创建”事件由仓库、通知和分析服务订阅。发送方并不知道它们的存在，耦合度最低。例如 Kafka 主题。</p></div>
   </div>
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="同步和异步的订单流">
+    <svg viewBox="0 0 720 300" role="img" aria-label="同步与异步的订单流程">
       <defs>
         <marker id="m12-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
         <marker id="m12-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7DD3FC"/></marker>
       </defs>
       <rect width="720" height="300" fill="#0B1B33"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11">
-        <text x="20" y="22" fill="#FDE68A" font-weight="600">（甲） 链条</text>
+        <text x="20" y="22" fill="#FDE68A" font-weight="600">A) 同步链路</text>
         <rect x="20" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="51" fill="#EAF4FF" text-anchor="middle">应用</text>
         <rect x="140" y="34" width="90" height="26" fill="none" stroke="#EAF4FF"/><text x="185" y="51" fill="#EAF4FF" text-anchor="middle">订单</text>
         <rect x="270" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="310" y="51" fill="#EAF4FF" text-anchor="middle">仓库</text>
@@ -989,25 +989,25 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
         <path d="M187 102H428" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
         <path d="M187 116H548" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
         <path d="M183 132H62" stroke="#FDE68A" stroke-dasharray="5 3" marker-end="url(#m12-a1)"/>
-        <text x="600" y="80" fill="#AFC6E2">响应时间 =</text><text x="600" y="96" fill="#AFC6E2">所有的调用</text><text x="600" y="112" fill="#AFC6E2">总和; SMS</text><text x="600" y="128" fill="#AFC6E2">如果已关闭错误</text>
-        <text x="20" y="172" fill="#7DD3FC" font-weight="600">（B） 不同的情况</text>
+        <text x="600" y="80" fill="#AFC6E2">响应时间 =</text><text x="600" y="96" fill="#AFC6E2">所有调用</text><text x="600" y="112" fill="#AFC6E2">耗时之和；短信</text><text x="600" y="128" fill="#AFC6E2">故障则整体出错</text>
+        <text x="20" y="172" fill="#7DD3FC" font-weight="600">B) 异步（通过事件）</text>
         <rect x="20" y="184" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="201" fill="#EAF4FF" text-anchor="middle">应用</text>
         <rect x="140" y="184" width="90" height="26" fill="none" stroke="#EAF4FF"/><text x="185" y="201" fill="#EAF4FF" text-anchor="middle">订单</text>
-        <rect x="280" y="226" width="150" height="34" rx="16" fill="none" stroke="#7DD3FC"/><text x="355" y="247" fill="#7DD3FC" text-anchor="middle">经纪人 （主题）</text>
+        <rect x="280" y="226" width="150" height="34" rx="16" fill="none" stroke="#7DD3FC"/><text x="355" y="247" fill="#7DD3FC" text-anchor="middle">消息代理（主题）</text>
         <rect x="480" y="190" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="206" fill="#EAF4FF" text-anchor="middle">仓库</text>
         <rect x="480" y="230" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="246" fill="#EAF4FF" text-anchor="middle">SMS</text>
         <rect x="480" y="270" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="286" fill="#EAF4FF" text-anchor="middle">分析</text>
         <path d="M102 197H138" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
-        <path d="M200 212L300 228" stroke="#7DD3FC" marker-end="url(#m12-a2)"/><text x="196" y="236" fill="#7DD3FC" font-size="10">已创建</text>
+        <path d="M200 212L300 228" stroke="#7DD3FC" marker-end="url(#m12-a2)"/><text x="196" y="236" fill="#7DD3FC" font-size="10">订单已创建</text>
         <path d="M432 238L478 204M432 243H478M432 250L478 280" stroke="#7DD3FC" marker-end="url(#m12-a2)"/>
-        <text x="600" y="200" fill="#AFC6E2">仅使用附件</text><text x="600" y="216" fill="#AFC6E2">查看订单的回复</text><text x="600" y="232" fill="#AFC6E2">等待; 如果SMS关闭，</text><text x="600" y="248" fill="#AFC6E2">消息在队列中</text><text x="600" y="264" fill="#AFC6E2">等待</text>
+        <text x="600" y="200" fill="#AFC6E2">应用只等待</text><text x="600" y="216" fill="#AFC6E2">订单服务的</text><text x="600" y="232" fill="#AFC6E2">响应；短信故障时，</text><text x="600" y="248" fill="#AFC6E2">消息留在队列中</text><text x="600" y="264" fill="#AFC6E2">等待</text>
       </g>
     </svg>
-    <figcaption><b>图 12.2 这里</b> 同样的订单流程：同步链 （A） 和异步分布事件 （B）</figcaption>
+    <figcaption><b>图 12.2</b>　同一个下单流程：同步链路 (A) 与通过事件的异步分发 (B)</figcaption>
   </figure>
 
-  <h3>模拟器：同步链的价格</h3>
-  <p>同步调用链有两个 税： <b>添加响应时间</b> 和第 <b>增加可用性</b>如果每个服务都能在 99.9% 的时间内运行，那么这五个连接在一起的值大约是 0.999 .<sup>5</sup> 约99.5%的时间，每月停机3.6小时. 在下面的图片中，我们将在Marketplace上对每个请求进行同步或异步调用，然后观察结果. 数字是： <b>标题：</b>.</p>
+  <h3>模拟器：同步链路的代价</h3>
+  <p>同步调用链要交两项“税”：<b>响应时间相加</b>，<b>可用性（availability）相乘</b>。如果链路中每个服务的可用率为 99.9%，五个服务合起来约为 0.999<sup>5</sup> ≈ 99.5%，即每月停机将近 3.6 小时。下面把 Bozor 中“下单”请求的每个调用设为同步或异步，观察结果。这些数字是<b>示例值</b>。</p>
   <div class="card" id="m12-zanjir">
     <style>
       #m12-zanjir .m12-sv{display:flex;flex-direction:column;gap:6px}
@@ -1027,10 +1027,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     <h4 style="margin-top:0">:ik-tez: 同步/异步调用链模拟器</h4>
     <div class="m12-sv"></div>
     <div class="m12-k">
-      <div><b class="m12-t">0</b><span>用户预期时间，ms</span></div>
-      <div><b class="m12-a">0</b><span>是否可以发送订单</span></div>
-      <div><b class="m12-d">0</b><span>每月停机时间 （30天），分钟</span></div>
-      <div><b class="m12-q">0</b><span>异步 （通过轮值） 的调用</span></div>
+      <div><b class="m12-t">0</b><span>用户等待时间（毫秒）</span></div>
+      <div><b class="m12-a">0</b><span>“下单”的可用性</span></div>
+      <div><b class="m12-d">0</b><span>每月停机时间（30 天），分钟</span></div>
+      <div><b class="m12-q">0</b><span>异步（经队列）调用数</span></div>
     </div>
     <div class="m12-o"></div>
   </div>
@@ -1065,64 +1065,64 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     draw();
   })();
   </script>
-  <div class="callout warn"><span class="ct">注意</span><p>异步不是一种"不平衡". <b>最终的合适性</b>这样一来，不同的服务可以在几秒钟内以不同的方式查看数据. 此外，你还需要设计消息的顺序，重复传递和DLQ处理. 当用户必须立即知道结果时 （如付款结果，座位预订），需要同步调用或明确的等待状态.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>异步并不是“免费”的。它会带来<b>最终一致性</b>（eventual consistency）：在几秒钟内，不同服务看到的数据可能不一样。此外还要设计好消息顺序、重复投递和“死信”（DLQ）的处理。凡是用户必须立即知道结果的地方（支付结果、座位预订），都需要同步调用或明确的等待状态。</p></div>
 
   <h3>其他传输方式</h3>
-  <div class="table-wrap"><div class="cap">表12.5 . 其他机制</div>
-  <table><thead><tr><th>机制</th><th>如何工作</th><th>何时方便</th></tr></thead><tbody>
-    <tr><td><b>在线链接</b> （回调）</td><td>当外部系统发生事件时 ，会发送HTTP POST到我们的URL</td><td>支付系统发送了"已收到"的消息; Telegram-bot接收新的信息</td></tr>
-    <tr><td><b>投票活动</b> （要求使用）</td><td>每N秒，客户会问"有没有新产品？"</td><td>很多简单但不必要的请求;如果没有webhook</td></tr>
-    <tr><td><b>在 WebSocket</b></td><td>通过连接 ，服务器实时发送给客户端</td><td>快递员在地图上的动作，聊天室和线上排队表</td></tr>
-    <tr><td><b>文件交换</b></td><td>将 CSV/XML 文件添加到 SFTP 或对象存储库</td><td>晚期银行注册表，大规模出口</td></tr>
-    <tr><td><b>数据流 （streaming）</b></td><td>事件可以作为一个连续的流程被处理 （卡夫卡）</td><td>点击分析，实时检测欺诈行为</td></tr>
+  <div class="table-wrap"><div class="cap">表 12.5　其他机制</div>
+  <table><thead><tr><th>机制</th><th>工作原理</th><th>何时方便</th></tr></thead><tbody>
+    <tr><td><b>Webhook</b>（反向回调）</td><td>外部系统在事件发生时向我们的 URL 发送 HTTP POST</td><td>支付系统发送“支付成功”消息；Telegram 机器人接收新消息</td></tr>
+    <tr><td><b>Polling</b>（轮询）</td><td>客户端每隔 N 秒询问一次“有新消息吗？”</td><td>简单，但无用请求多；用于没有 webhook 的情况</td></tr>
+    <tr><td><b>WebSocket / SSE</b></td><td>服务器通过长连接实时向客户端推送数据</td><td>地图上的快递员移动、聊天、在线排队大屏</td></tr>
+    <tr><td><b>文件交换</b></td><td>将 CSV/XML 文件放到 SFTP 或对象存储中</td><td>夜间银行对账清单、批量导出</td></tr>
+    <tr><td><b>数据流（streaming）</b></td><td>事件作为连续的数据流进行处理（Kafka）</td><td>点击分析、实时欺诈检测</td></tr>
   </tbody></table></div>
 
-  <div class="w-match" data-title="结合状态和传输方式"><script type="application/json">
+  <div class="w-match" data-title="将场景与传输方式配对"><script type="application/json">
   [["必须立即向marketplays报告已付款","网络 （HTTP POST 到我们的 URL）"],["移动应用程序打开学生的成绩清单","同步的REST： 获取 /students/105/grades"],["存储，SMS 和 Analytics 都需要收到一个\"未创建\"事件","发布者 （话题）"],["在夜间向银行发送 20，000 个合同付款的注册表","文件交换 （CSV， SFTP）"],["实时更新临床表中的队列号","WebSocket / SSE"],["在4个工作人员之间分配1000份PDF资料","队列（点对点）"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="组织方式" data-sub="主题 12.3">
-  <h2>组织信息交换的方法</h2>
-  <p class="lead-p">现在，我们从"两个服务如何交谈？"转向了"整个系统景观是如何整合的？</p>
+  <h2>数据交换的组织方式</h2>
+  <p class="lead-p">现在，我们从“两个服务如何对话？”这个问题，转向“整个系统群如何集成，这种交换又怎样做到可靠？”</p>
 
-  <h3>四种经典的整合方法</h3>
-  <p>在G. Hohpe和B. Woolf的"企业集成模式" （2003年） 中，他们提出了四种主要方法来整合企业系统.它们仍然是任何整合项目的起点：</p>
-  <div class="table-wrap"><div class="cap">表12.6 整合方法</div>
-  <table><thead><tr><th>样式</th><th>内容</th><th>优势</th><th>缺点</th></tr></thead><tbody>
-    <tr><td><b>文件交换</b></td><td>一个系统写文件，另一个系统读取</td><td>简单，系统自主，适合大规模</td><td>延迟 （小时），格式冲突，半写的文件风险</td></tr>
-    <tr><td><b>一般数据库</b></td><td>系统使用 1 MB</td><td>有关的信息，快速</td><td>强烈的依赖，难以改变模式，关键战</td></tr>
-    <tr><td><b>远程调用 （RPC / API）</b></td><td>系统通过网络调用其他函数</td><td>实时，精确的合同</td><td>时间依赖性，链式故障</td></tr>
-    <tr><td><b>消息交换</b></td><td>通过经纪人传递异步消息</td><td>低依赖性，负载平衡，可靠性</td><td>复杂性，最终的一致性，难以跟踪</td></tr>
+  <h3>四种经典的集成风格</h3>
+  <p>G. Hohpe 和 B. Woolf 在《Enterprise Integration Patterns》（2003）一书中归纳了企业系统集成的四种基本风格。它们至今仍是任何集成项目的起点：</p>
+  <div class="table-wrap"><div class="cap">表 12.6　集成风格</div>
+  <table><thead><tr><th>风格</th><th>内容</th><th>优势</th><th>缺点</th></tr></thead><tbody>
+    <tr><td><b>文件交换</b></td><td>一个系统写文件，另一个系统读取</td><td>简单，系统相互独立，适合大批量数据</td><td>有延迟（按天）、需约定格式、存在文件只写了一半的风险</td></tr>
+    <tr><td><b>共享数据库</b></td><td>多个系统使用同一个数据库</td><td>数据始终一致，速度快</td><td>强耦合，数据库模式难以修改，出现“锁之战”</td></tr>
+    <tr><td><b>远程调用（RPC / API）</b></td><td>一个系统通过网络调用另一个系统的功能</td><td>实时，契约明确</td><td>时间上耦合，故障沿链路传导</td></tr>
+    <tr><td><b>消息传递</b></td><td>消息通过代理异步传递</td><td>松耦合、削峰填谷、可靠</td><td>复杂、仅最终一致、难以追踪</td></tr>
   </tbody></table></div>
 
-  <h3>整合基础设施</h3>
+  <h3>集成基础设施</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-server: API 网关（API Gateway）</h4><p style="margin:0;font-size:.92rem">所有外部请求的单一入口点：路由，身份验证，限制速率，日志，版本. 移动应用程序只知道一个网关而不是15个服务地址. 例如Kong，Nginx，AWS API Gateway.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: 企业服务总线（ESB）</h4><p style="margin:0;font-size:.92rem">系统间的消息路由，格式更改 （XMLJSON），协议调整.用于大型企业和政府集成;当它变得过于"智能"，它会变成一个狭窄的链条.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-baza: ETL / ELT</h4><p style="margin:0;font-size:.92rem">从交易系统中获取数据 （Extract），清理和更改 （Transform），上传到报告仓库 （Load）. UniSystem价格通过ETL每天晚上发送给部的分析存储. 首先在ELT上下载，然后在仓库内进行更改.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-takror: CDC（Change Data Capture）</h4><p style="margin:0;font-size:.92rem">读取 MB 的交易日志的变化并将其分发为事件 （例如 Debezium + Kafka）. 这是一种实时传输旧系统数据到新服务的方式，而不会更改旧系统.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-server: API 网关（API Gateway）</h4><p style="margin:0;font-size:.92rem">所有外部请求的统一入口：路由、身份认证、限流（rate limiting）、日志、版本管理。移动应用不需要知道 15 个服务的地址，只需知道一个网关。例如 Kong、Nginx、AWS API Gateway。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: 企业服务总线（ESB）</h4><p style="margin:0;font-size:.92rem">一种中心化的中介，负责在系统之间路由消息、转换格式（XML ↔ JSON）并适配协议。用于大型企业和政府系统集成；如果它变得过于“聪明”，就会成为唯一的瓶颈。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-baza: ETL / ELT</h4><p style="margin:0;font-size:.92rem">从事务系统中抽取数据（Extract），清洗并转换（Transform），再加载到报表仓库（Load）。UniTizim 的成绩每晚通过 ETL 传送到部里的分析数据仓库。在 ELT 中则先加载，再在仓库内部转换。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: CDC（Change Data Capture）</h4><p style="margin:0;font-size:.92rem">从数据库事务日志中读取变更，并以事件形式分发（例如 Debezium + Kafka）。这是在不改动旧系统的前提下，把它的数据实时送到新服务的办法。</p></div>
   </div>
-  <div class="callout tip"><span class="ct">本地环境</span><p>在乌兹别克斯坦，政府机构信息系统之间的交换是通过"电子政府"框架下的跨部门集成机制来组织的：例如，在提供公共服务时，公民不需要索取参考资料，而可以从其他机构系统中以电子方式获取所需数据. 如果您的项目可以与政府系统集成， 合同，安全和日志要求都将由这些正式规则决定.</p></div>
+  <div class="callout tip"><span class="ct">本地背景</span><p>在乌兹别克斯坦，国家机关信息系统之间的数据交换通过“电子政务”框架下的跨部门集成机制进行：例如，办理政务服务时不再要求公民提交证明，所需信息通过电子请求从其他部门的系统中获取。如果你的项目要与政府系统集成，那么契约、安全和日志方面的要求就由这些官方规章决定。</p></div>
 
-  <h3>值得信赖的交换默认</h3>
-  <p>P. Deutsch等人列出了八种错误的计算方法，从"网络可靠性"开始.该项目假定相反，并使用以下标准：</p>
-  <div class="table-wrap"><div class="cap">表 12.7 . 置信性默认</div>
-  <table><thead><tr><th>模板</th><th>问题</th><th>解决方案</th></tr></thead><tbody>
-    <tr><td><b>时间终止</b></td><td>如果没有回复，呼叫者会等待无限期，线程将结束.</td><td>每次调用的具体时间限制 （例如 3 秒）</td></tr>
-    <tr><td><b>重试 + 指数级等待</b></td><td>暂时错误 （503，网络中断）</td><td>等待 1 秒， 2 秒， 4 秒...再试一次，随机的jitter;尝试数量有限</td></tr>
-    <tr><td><b>输入权限密钥</b></td><td>在重试时执行两次 （两个挂付款）</td><td>客户为每个交易提供唯一密钥 （<code>Idempotency-Key</code>）， 服务器将识别重复并返回原来的结果</td></tr>
-    <tr><td><b>电路断路器</b> （自动关闭）</td><td>不断向一个不工作的服务发送请求会让它变得更糟</td><td>如果错误增加，将暂停通话并提供备份回复</td></tr>
-    <tr><td><b>输出箱</b> （交易输出框）</td><td>记录在 MB 中，但未将事件发送给经纪人 （或反之）</td><td>一次交易中的事件与业务信息 <code>outbox</code> 单独的进程将其发送给经纪人.</td></tr>
-    <tr><td><b>已死字串 （DLQ）</b></td><td>不能在多次尝试中重复处理邮件</td><td>消息将转移到单独的轮值并由操作员进行分析; 主流不会停止</td></tr>
+  <h3>可靠交换的模式</h3>
+  <p>“分布式计算的八大谬误”（P. Deutsch 等人）清单的第一条就是“网络是可靠的”。设计项目时应作相反假设，并采用以下模式：</p>
+  <div class="table-wrap"><div class="cap">表 12.7　可靠性模式</div>
+  <table><thead><tr><th>模板</th><th>问题</th><th>解决办法</th></tr></thead><tbody>
+    <tr><td><b>超时（Timeout）</b></td><td>收不到响应，调用方无限等待，线程被耗尽</td><td>为每次调用设定明确的时间上限（例如 3 秒）</td></tr>
+    <tr><td><b>重试 + 指数退避</b></td><td>临时性错误（503、网络中断）</td><td>间隔 1 秒、2 秒、4 秒……后重试，并加入随机“抖动”（jitter）；重试次数有限</td></tr>
+    <tr><td><b>幂等键</b></td><td>重试时操作被执行两次（导语中的两次扣款）</td><td>客户端为每个操作提供唯一键（<code>Idempotency-Key</code>），服务器识别出重复请求并返回之前的结果</td></tr>
+    <tr><td><b>熔断器（Circuit breaker）</b></td><td>不停地向故障服务发请求，会让它更加“喘不过气”</td><td>当错误增多时，暂时停止调用，返回兜底响应</td></tr>
+    <tr><td><b>Outbox</b>（事务性“发件箱”）</td><td>数据已写入数据库，事件却没有发到消息代理（或者相反）</td><td>事件与业务数据在同一个事务中写入 <code>outbox</code> 表，再由单独的进程发送到消息代理</td></tr>
+    <tr><td><b>死信队列（DLQ）</b></td><td>某条消息尝试多次仍无法处理</td><td>将该消息转入单独的队列，由运维人员分析；主流程不中断</td></tr>
   </tbody></table></div>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>最多一次</h4><p><b>姓名最多一次</b>：消息可能会丢失，但不会重复. 足以分析点击.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>至少一次</h4><p><b>至少一次</b>：消息不会丢失，但可以重复.最常见的;接收者必须是idempotent.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>只有一次</h4><p><b>完全一次</b>： 实际上是通过+idempotent处理至少一次. 对汇款的需求.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>至多一次</h4><p><b>At-most-once</b>：消息可能丢失，但不会重复。用于分析类点击数据已经足够。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>至少一次</h4><p><b>At-least-once</b>：消息不会丢失，但可能重复。这是最常见的做法，接收方必须是幂等的。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>恰好一次</h4><p><b>Exactly-once</b>：实践中通过“至少一次”加幂等处理来实现。资金转账必须如此。</p></div>
   </div>
-  <p>下面的模型模拟了一个不可信网络中的付款：部分请求到达服务器，但没有回复. 客户端再次尝试. <code>KALIT_BILAN = False</code> 在状态下运行，然后 <code>True</code> 然后对比结果.</p>
-  <div class="w-py" id="py-2" data-title="缓解密钥和重试" data-desc="由于random.seed，结果每次都是相同的. 请尝试更改KALIT_BILAN">
+  <p>下面的模型模拟不可靠网络上的支付：部分请求到达了服务器，但响应丢失了。客户端会重试。先在 <code>KALIT_BILAN = False</code> 状态下运行，再改为 <code>True</code>，比较两次结果。</p>
+  <div class="w-py" id="py-2" data-title="幂等键与重试" data-desc="由于使用了 random.seed，每次结果都相同。试着修改 KALIT_BILAN。">
   <script type="text/plain" class="kod">
 import random, uuid
 random.seed(7)
@@ -1166,8 +1166,8 @@ for n in range(3):
 print("Mijoz balansi:", balans["mijoz"], " (kutilgan: 625000)")
   </script></div>
 
-  <h3>文件化和版本化 API 合同</h3>
-  <p>集成合同应该在机器可读的文档中，而不是在程序开始时. 这也是 REST API 的事实上的标准. <b>这是一个 OpenAPI</b> 它可以自动创建文档，客户代码和测试.</p>
+  <h3>API 契约的文档化与版本管理</h3>
+  <p>集成契约不应只存在于“开发者的脑子里”，而应写在机器可读的文档中。对 REST API 来说，事实标准是 <b>OpenAPI</b> 规范（原名 Swagger）：可据此自动生成文档、客户端代码和测试。</p>
   <pre class="code"><span class="code-cap">openapi.yaml（节选）</span>openapi: 3.0.3
 info: { title: Shifo API, version: 1.2.0 }
 paths:
@@ -1191,16 +1191,16 @@ paths:
       responses:
         "201": { description: Yozildi }
         "409": { description: Bu vaqt band }</pre>
-  <div class="table-wrap"><div class="cap">表12.8. 合同的更改：哪些更改是安全的？</div>
-  <table><thead><tr><th>编辑</th><th>适应性</th><th>该怎么做</th></tr></thead><tbody>
-    <tr><td>在答案中添加一个新的自选字段</td><td>后向兼容</td><td>小版本 （1.2 → 1.3）</td></tr>
-    <tr><td>在查询中新增 <b>自选的</b> 添加一个参数</td><td>背面兼容</td><td>小版本</td></tr>
-    <tr><td>删除或更名该字段</td><td>破坏 （breaking）</td><td>新的基本版本 （<code>/v2/</code>），将旧版本存储到期</td></tr>
-    <tr><td>改变字段类型 （数 → 文本）</td><td>违规行为</td><td>添加一个新字段，并将旧字段标记为过时的</td></tr>
-    <tr><td>新的 <b>必须</b> 查询字段</td><td>违规行为</td><td>选择使用新版本或默认值</td></tr>
+  <div class="table-wrap"><div class="cap">表 12.8　修改契约：哪些改动是安全的？</div>
+  <table><thead><tr><th>改动</th><th>兼容性</th><th>应该怎么做</th></tr></thead><tbody>
+    <tr><td>在响应中新增可选字段</td><td>向后兼容（backward compatible）</td><td>次版本号（1.2 → 1.3）</td></tr>
+    <tr><td>在请求中新增<b>可选</b>参数</td><td>向后兼容</td><td>次版本号</td></tr>
+    <tr><td>删除字段或给字段改名</td><td>破坏性（breaking）</td><td>发布新的主版本（<code>/v2/</code>），旧版本在期限内保留</td></tr>
+    <tr><td>修改字段类型（数字 → 文本）</td><td>破坏性</td><td>新增字段，并将旧字段标记为“已弃用”（deprecated）</td></tr>
+    <tr><td>新增<b>必填</b>请求字段</td><td>破坏性</td><td>发布新版本，或设为带默认值的可选字段</td></tr>
   </tbody></table></div>
 
-  <div class="w-quiz" data-title="快速检查：第12.3课题"><script type="application/json">
+  <div class="w-quiz" data-title="快速检测：12.3 节"><script type="application/json">
   [{"q":"客户重新发送赎金请求时，需要什么标准才能避免两次支付？","o":["Idempotentlik kaliti","Polling","CSV 文件交换","Umumiy MB"],"a":0,"e":"服务器会根据密钥识别重复，并返回原始结果."},
    {"q":"交易数据已被写入MB，但该事件无法发送到经纪人. 什么是默认的解决方案？","o":["Outbox","Circuit breaker","API shlyuzi","GraphQL"],"a":0,"e":"事件记录在一个outbox表中，然后安全地传输到一个事务中的数据."},
    {"q":"每天晚上从交易MB转移到报告存储的过程叫什么？","o":["ETL","Webhook","RPC","Circuit breaker"],"a":0,"e":"提取转换加载"},
@@ -1211,23 +1211,23 @@ paths:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确方法</th></tr></thead><tbody>
-    <tr><td>外部调用没有终止时间</td><td>如果外部服务失败了，整个系统都会被忙，网站也会停机</td><td>每个调用的时间终止，电路断路器</td></tr>
-    <tr><td>没有权限的重试</td><td>重复收费，发送了两次短信</td><td>根据邮件ID抛弃重复的id权限键</td></tr>
-    <tr><td>所有内容同步</td><td>响应时间总和，可用性缓慢且不灵活的系统</td><td>通过事件异步执行用户不期望的操作</td></tr>
-    <tr><td>没有合同的协议 （也可以发送JSON）</td><td>已更改域名 安静地打破了集成</td><td>OpenAPI/JSON 模式，合同测试，版本</td></tr>
-    <tr><td>没有指定日期/货币</td><td>5小时的差异，混索姆和泰币</td><td>ISO 8601 + 区域，单位在合同中</td></tr>
-    <tr><td>直接访问其他系统的MB以进行集成</td><td>隐藏连接，安全漏洞</td><td>通过 API 或事件共享</td></tr>
+    <tr><td>没有超时设置的外部调用</td><td>外部服务一旦“卡住”，整个系统的线程都被占满，网站随之瘫痪</td><td>为每次调用设置超时和熔断器</td></tr>
+    <tr><td>没有幂等保证就重试</td><td>重复扣款、短信发送两次</td><td>使用幂等键，按消息 ID 丢弃重复项</td></tr>
+    <tr><td>把一切都做成同步</td><td>响应时间累加、可用性连乘——系统又慢又脆弱</td><td>用户无需等待的操作改为通过事件异步执行</td></tr>
+    <tr><td>没有契约的“约定”（“反正我们发 JSON 就是了”）</td><td>字段一改名，集成就悄无声息地坏了</td><td>OpenAPI/JSON Schema、契约测试、版本管理</td></tr>
+    <tr><td>未说明日期和货币单位</td><td>相差 5 个小时，把 tiyin 和苏姆弄混</td><td>采用 ISO 8601 加时区，在契约中写明单位</td></tr>
+    <tr><td>为了集成而直接访问另一个系统的数据库</td><td>隐性耦合、安全漏洞</td><td>通过 API 或事件进行交换</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>交换 = 参与者 + 合同 + 格式 + 协议 + 模式 + 可靠性 + 安全性.</li>
-    <li>格式：JSON （API），XML （SOAP，银行），CSV （大规模的），Protobuf （gRPC）.</li>
-    <li>同步链：时间增加，存在量增加;异步低相关性，最终是相容.</li>
-    <li>REST：资源URL，操作方法; 201， 204， 400， 401， 403， 404， 409.</li>
-    <li>可靠性： 时机，重试+备份，电阻锁，断路器，外箱，DLC.</li>
+    <li>数据交换 = 参与方 + 契约 + 格式 + 协议 + 模式 + 可靠性 + 安全性。</li>
+    <li>格式：JSON（API）、XML（SOAP、银行）、CSV（批量）、Protobuf（gRPC）。</li>
+    <li>同步链路：时间相加，可用性相乘；异步：松耦合，最终一致。</li>
+    <li>REST：资源用 URL 表示，操作用方法表示；201、204、400、401、403、404、409。</li>
+    <li>可靠性：超时、重试 + 退避、幂等键、熔断器、outbox、DLQ。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-pul:</span><b>支付应用</b>Payme/Click 这类系统通过 webhook 把支付结果发给商店，商店根据交易 ID 识别重复消息。</div>
@@ -1251,10 +1251,10 @@ paths:
    {"q":"每个服务都有99.9%的可用性，这三个服务都在同步链上.","o":["99,7%","99,9%","99,97%","97%"],"a":0,"e":"0,999³ ≈ 0,997."},
    {"q":"当一个新资源成功创建时，REST API通常会返回什么代码？","o":["201 Created","200 OK","204 No Content","302 Found"],"a":0,"e":"创建了201个新资源."},
    {"q":"用户登录了，但没有权限使用校长功能. 什么代码？","o":["403 Forbidden","401 Unauthorized","404 Not Found","409 Conflict"],"a":0,"e":"用户已被识别，但没有足够的权限."},
-   {"q":"需要多个服务接收\"CreatedNotebook\"事件. 哪一个模型是合适的？","o":["发布/订阅","Point-to-point navbat","Polling","Umumiy MB"],"a":0,"e":"每个订阅者都会收到自己的事件副本."},
+   {"q":"需要多个服务接收\"CreatedNotebook\"事件. 哪一个模型是合适的？","o":["发布—订阅（publish/subscribe）","Point-to-point navbat","Polling","Umumiy MB"],"a":0,"e":"每个订阅者都会收到自己的事件副本."},
    {"q":"外部支付系统是如何让我们的系统立即看到支付结果的？","o":["Webhook","ETL","CSV eksport","Circuit breaker"],"a":0,"e":"外部系统将发送HTTP POST到我们的URL."},
    {"q":"哪个默认会暂停服务的请求，然后返回备份？","o":["Circuit breaker","Outbox","Idempotentlik kaliti","ETL"],"a":0,"e":"自动关机 不加载故障服务，并防止层故障."},
-   {"q":"什么是霍佩和沃尔夫所说的四种整合方式？","o":["手动通过图形界面输入","Fayl almashinuvi","一般数据库","Xabarlar almashinuvi"],"a":0,"e":"四种方式：文件，共享MB，远程通话，消息."},
+   {"q":"什么是霍佩和沃尔夫所说的四种整合方式？","o":["手动通过图形界面输入","Fayl almashinuvi","共享数据库","Xabarlar almashinuvi"],"a":0,"e":"四种方式：文件，共享MB，远程通话，消息."},
    {"q":"删除该字段的API答案. 这是正确的方式吗？","o":["创建一个新的基本版本 （v2），并将旧版本存储到期","Jimgina o‘chirish","仅写入更改记录","始终将字段值置于null"],"a":0,"e":"这是一个破坏性的变化，它给了客户一个过渡期."}]
   </script></div>
 </section>
@@ -1262,53 +1262,53 @@ paths:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是数据交换，并列出它的元素.</summary><p>基于协议规则的系统组件或系统之间的数据传输;元素：参与者，合同，格式，协议和通道，模式，可靠性和安全要求.</p></details>
-    <details class="qa"><summary>语法和语义上的差异是什么？</summary><p>语法上的格式相同 （JSON）;语义上的含义相同 （状态码，单位，日期区，分类符）.</p></details>
-    <details class="qa"><summary>比较 JSON，XML，CSV 和 Protobuf 的格式.</summary><p>JSON 便捷，可读，适用于 API; XML 大，具有固定的 XSD 和签名; CSV 表格，批量出口; Protobuf 二进制，最便捷，方案强制性.</p></details>
-    <details class="qa"><summary>同步传输和异步传输有哪些优缺点？</summary><p>同步是简单的，效果即时，但时间加起来，故障会在整个链中扩散.不同步是低相关性，负载平衡，但是最终是兼容性和复杂性.</p></details>
-    <details class="qa"><summary>如何算出一个同步链的存在？</summary><p>链中的服务的可用性被乘以：A = A1 × A2 × ... × An.</p></details>
-    <details class="qa"><summary>在REST API中，如何选择资源和方法？举个例子.</summary><p>URL 资源 ，方法动词： <code>GET /students/105</code>, <code>POST /students</code>, <code>PATCH /students/105</code>, <code>DELETE /students/105</code>.</p></details>
-    <details class="qa"><summary>排队和发行版的模式有什么不同？</summary><p>排队的每个用户都会收到一个消息 （分发任务）;在发布页面上，每位订阅者都会收到事件的副本.</p></details>
-    <details class="qa"><summary>什么是电容性，为什么它在整合中很重要？</summary><p>重复操作不会改变结果.网络上的重复尝试是不可避免的，而idempotent会防止重复付费和记录.</p></details>
-    <details class="qa"><summary>默认的Outbox可以解决什么问题？</summary><p>写给 MB 和发送事件到经纪人是非原子的：事件与数据存储在一个交易中，并且由单独的进程安全地传输.</p></details>
-    <details class="qa"><summary>如何更改API合约，哪些变化是违规的？</summary><p>添加任意字段是向后兼容的;删除字段，更改名称或类型，新增强制字段是违规的，需要新的基本版本.</p></details>
+    <details class="qa"><summary>什么是数据交换？请列出它的要素。</summary><p>按照约定的规则在系统各部分之间或系统之间传输数据；要素包括：参与方、契约、格式、协议与通道、模式，以及可靠性和安全性要求。</p></details>
+    <details class="qa"><summary>语法兼容与语义兼容有什么区别？</summary><p>语法兼容是指格式相同（JSON）；语义兼容是指对含义的理解相同（状态码、单位、日期时区、分类编码）。</p></details>
+    <details class="qa"><summary>比较 JSON、XML、CSV 和 Protobuf 四种格式。</summary><p>JSON 紧凑、可读，用于 API；XML 体积大，有严格的 XSD 和签名；CSV 是表格形式，用于批量导出；Protobuf 是二进制格式，最紧凑，必须有模式定义。</p></details>
+    <details class="qa"><summary>同步传输和异步传输各有哪些优缺点？</summary><p>同步方式简单、结果立即返回，但时间会累加，故障沿链路扩散。异步方式耦合低、能削峰，但只能做到最终一致，且更复杂。</p></details>
+    <details class="qa"><summary>同步链路的可用性如何计算？</summary><p>将链路中各服务的可用性相乘：A = A1 × A2 × … × An。</p></details>
+    <details class="qa"><summary>在 REST API 中如何选择资源和方法？请举例。</summary><p>URL 是名词（资源），方法是动词：<code>GET /students/105</code>、<code>POST /students</code>、<code>PATCH /students/105</code>、<code>DELETE /students/105</code>。</p></details>
+    <details class="qa"><summary>队列模型与发布—订阅模型有什么区别？</summary><p>在队列中，每条消息只由一个消费者接收（分配任务）；在发布—订阅中，每个订阅者都会收到事件的一份副本。</p></details>
+    <details class="qa"><summary>什么是幂等性？它为什么在集成中很重要？</summary><p>即重复执行某个操作不会改变结果。网络中重试不可避免，幂等性可以防止重复支付和重复记录。</p></details>
+    <details class="qa"><summary>Outbox 模式解决什么问题？</summary><p>解决写数据库与向消息代理发送事件不具原子性的问题：事件与数据在同一事务中保存，再由单独的进程可靠地发送出去。</p></details>
+    <details class="qa"><summary>API 契约可以怎样修改？哪些改动是破坏性的？</summary><p>新增可选字段是向后兼容的；删除字段、修改字段名称或类型、新增必填字段都是破坏性改动，需要发布新的主版本。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>学习信息系统的软件结构和数据交换组织</b> 在第十一讲中，你设计了软件架构，现在是第二部分 - 你正在研究这些架构部件与外部系统之间的交换.</p>
+  <p>课程大纲中的自主学习题目：<b>“研究信息系统的软件结构及数据交换的组织”</b>（12 学时）。如果你在第11讲中已经设计了软件结构，现在就来完成题目的第二部分：这一结构各部分与外部系统之间的数据交换。</p>
   <ol class="num-list">
-    <li>适用于您的系统 <b>整合地图</b>概述：内部服务，外部系统 （支付，短信，公共服务等），每个通信的格式，协议和模式 （同步/非同步）.</li>
-    <li>至少有6个REST端点项目 （方法，URL，查询和响应示例，状态代码） 并为其中一个编写OpenAPI片段.</li>
-    <li>创建一个 JSON 消息合约 （以 JSON Schema 或表格形式） 对一个主事件.</li>
-    <li>计算主进程的同步链是否存在和响应时间;确定哪些调用需要异步.</li>
-    <li>至少有3个可信度标准 （如终止时间，权威性，外箱，DLQ等） 您将在哪里应用.</li>
+    <li>为你所选方案中的系统绘制<b>集成地图</b>：内部服务、外部系统（支付、短信、政务服务等），并为每条连接标明格式、协议和模式（同步/异步）。</li>
+    <li>设计至少 6 个 REST 端点（方法、URL、请求与响应示例、状态码），并为其中一个编写 OpenAPI 片段。</li>
+    <li>为一个主要事件编写 JSON 消息契约（JSON Schema 或表格形式）。</li>
+    <li>计算主要流程同步链路的可用性和响应时间；论证哪些调用应改为异步。</li>
+    <li>说明你会在哪些地方应用至少 3 种可靠性模式（超时、幂等、outbox、DLQ 等）。</li>
   </ol>
-  <div class="w-variant" data-title="个人任务：交换项目的系统"><script type="application/json">
+  <div class="w-variant" data-title="个人作业：为系统设计数据交换方案"><script type="application/json">
   ["大学图书馆的电子书发送系统 （与HEMIS集成）","学生住宿系统 （有付费和入口控制）","健身俱乐部系统 （在线支付和移动应用）","药房网络残留系统 （与供应商）","城市出租车服务 （带有地图，付款和司机附件）","酒店预订系统 （含铜集成器）","学校电子日记 （为家长提供 Telegram-bot）","电影院门票系统 （有付费和QR入场）","建筑材料商店 （有仓库和会计）","公共支付系统 （与银行和计数器）","招聘门户 （包括电子邮件和通知）","自动服务系统 （与零件供应商）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>完整的集成地图：所有通信的格式，协议和模式</td><td>1</td></tr>
-    <tr><td>正确设计的 REST 端点 （资源，方法，代码）， OpenAPI</td><td>1,5</td></tr>
-    <tr><td>邮件合约是明确的，包含语义细节 （单位，日期，义务）</td><td>1</td></tr>
-    <tr><td>可用性/响应时间计算和可靠性的标准是有根据的</td><td>1</td></tr>
-    <tr><td>正式化，语言素养，参考资料</td><td>0,5</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>集成地图完整：所有连接都标明格式、协议和模式</td><td>1</td></tr>
+    <tr><td>REST 端点设计正确（资源、方法、状态码），附有 OpenAPI 片段</td><td>1,5</td></tr>
+    <tr><td>消息契约清晰，写明了语义细节（单位、日期、是否必填）</td><td>1</td></tr>
+    <tr><td>可用性/响应时间的计算和可靠性模式的选择有依据</td><td>1</td></tr>
+    <tr><td>格式规范、语言表达、引用来源</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>换一个</b>根据合同，格式和协议的规定，将数据输入一次并使用在多个地方.</div>
-    <div><b>语义问题</b>不仅是统一的格式，还需要协调单位，日期区和分类.</div>
-    <div><b>文件格式</b>JSON  API，XML 企业/国家，CSV 公共，Protobuf 快速内部连接.</div>
-    <div><b>同步使用</b>REST，gRPC，SOAP：效果是即时的，但时间增加了，可用性增加了.</div>
-    <div><b>不同步的</b>排队和发布：低依赖性，负载平衡，最终的兼容.</div>
-    <div><b>REST</b>资源URL，操作方法;状态码给客户端一个明确的信号.</div>
-    <div><b>集成方法</b>文件，共享的MB，RPC，消息; API шлюз，ESB，ETL，CDC，webhook.</div>
-    <div><b>可靠性</b>时间终止，备份重试，电阻，断路器，输出盒，DLQ，版本.</div>
+    <div><b>数据交换</b>基于约定的契约、格式和协议，数据一次录入、多处使用。</div>
+    <div><b>语义</b>仅格式一致还不够：还需约定单位、日期时区和分类编码。</div>
+    <div><b>格式</b>JSON 用于 API，XML 用于企业/政府，CSV 用于批量数据，Protobuf 用于高速内部通信。</div>
+    <div><b>同步</b>REST、gRPC、SOAP：结果立即返回，但时间相加、可用性相乘。</div>
+    <div><b>异步</b>队列与发布—订阅：松耦合、削峰、最终一致。</div>
+    <div><b>REST</b>资源用 URL 表示，操作用方法表示；状态码给客户端明确信号。</div>
+    <div><b>集成方式</b>文件、共享数据库、RPC、消息；API 网关、ESB、ETL、CDC、webhook。</div>
+    <div><b>可靠性</b>超时、带退避的重试、幂等、熔断器、outbox、DLQ、版本管理。</div>
   </div>
 </section>
 <section class="final" id="natija">

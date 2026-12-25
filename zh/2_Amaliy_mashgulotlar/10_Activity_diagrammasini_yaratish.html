@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "atl", "title": "创建活动图（Activity）", "lead": "用例图回答了“做什么？”，现在轮到<b>“怎么做？”</b>。今天你将把诊所网上预约和 Uzum 订单配送流程转化为<b>活动图</b>：条件与守卫、并行分支（fork/join）、职责泳道（swimlane）。在令牌模拟器中，你将亲眼看到你的图能否“跑通”，还是卡在<b>死锁</b>里。", "duration": "2 个学时（80 分钟）", "goals": ["您可以正确地定义活动图中的所有基本元素 （初始，最终，动作，决策，合并，分叉/连接，对象按，信号）", "您可以从使用案例中的主流和替代流中获取活动图", "您可以在决策节点上写出相互排斥和完全保护的条件 （guard）", "根据代币语义，你可以解释分叉/join 和合并的区别，从而找到死锁错误.", "您可以将过程分成各个参与者", "通过计算并行链路的持续时间，您可以确定关键网络.", "您可以为自己的项目创建一个完整的活动图"], "plan": ["创建活动图（Activity）"], "file": "10_Activity_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "atl", "title": "创建活动图（Activity）", "lead": "用例图回答了“做什么？”，现在轮到<b>“怎么做？”</b>。今天你将把诊所网上预约和 Uzum 订单配送流程转化为<b>活动图</b>：条件与守卫、并行分支（fork/join）、职责泳道（swimlane）。在令牌模拟器中，你将亲眼看到你的图能否“跑通”，还是卡在<b>死锁</b>里。", "duration": "2 个学时（80 分钟）", "goals": ["正确标注Activity图的所有主要元素（起始、终止、动作、判断、合并、fork/join、对象节点、信号）", "根据用例场景的基本流和备选流导出Activity图", "在判断节点上编写互斥且完备的守卫条件（guard）", "基于令牌语义解释fork/join与merge的区别，并找出死锁（deadlock）错误", "按泳道（swimlane）将流程分配给各参与者", "计算含并行分支流程的持续时间，并确定关键分支", "为自己的项目制作完整的Activity图工件"], "plan": ["创建活动图（Activity）"], "file": "10_Activity_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以正确地定义活动图中的所有基本元素 （初始，最终，动作，决策，合并，分叉/连接，对象按，信号）</li><li>您可以从使用案例中的主流和替代流中获取活动图</li><li>您可以在决策节点上写出相互排斥和完全保护的条件 （guard）</li><li>根据代币语义，你可以解释分叉/join 和合并的区别，从而找到死锁错误.</li><li>您可以将过程分成各个参与者</li><li>通过计算并行链路的持续时间，您可以确定关键网络.</li><li>您可以为自己的项目创建一个完整的活动图</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建活动图（Activity）</li></ol></div></div><div class="pyto"><p>完成活动图绘制后，可以将其 <b>用你的手指动</b> 让我们看一下：把一个标记放在起点上，然后在每次决策中同时走两条路.如果这个标志被困在某个位置或没有达到最终的结，那么图有错误. 这样一分钟的测试可以节省几个小时的修复时间.</p></div></section>
-<div class="hook"><b class="q">为什么订单付了钱，但快递员却没有来？</b><p>想象一下：在一个市场中 ，当支付被验证时 ，系统会做两件事 . <b>在同一时间</b> 开始了仓储任务和调度. 当程序员完成这两件事时，它写着"发送". 但是调度模块在晚上无法运行，并且没有任何说明.结果是：包裹已经打包好了，放在货架上，系统一直等待第二个网络. 这种错误不是代码中的一个错误， <b>在流程图中</b> 活动图就是这样：它显示了每条路径，每个条件和每个提示.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>正确标注Activity图的所有主要元素（起始、终止、动作、判断、合并、fork/join、对象节点、信号）</li><li>根据用例场景的基本流和备选流导出Activity图</li><li>在判断节点上编写互斥且完备的守卫条件（guard）</li><li>基于令牌语义解释fork/join与merge的区别，并找出死锁（deadlock）错误</li><li>按泳道（swimlane）将流程分配给各参与者</li><li>计算含并行分支流程的持续时间，并确定关键分支</li><li>为自己的项目制作完整的Activity图工件</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建活动图（Activity）</li></ol></div></div><div class="pyto"><p>画完活动图后，试着<b>用手指把它“跑一遍”</b>：在初始节点放一个令牌，在每个判断处把两条路径都走一遍。如果令牌在某处卡住，或到不了终止节点，说明图中有错误。这个一分钟的测试能让你日后省下数小时的返工。</p></div></section>
+<div class="hook"><b class="q">为什么订单显示“已支付”，快递员却一直没来？</b><p>想象一下：在某电商平台上，支付确认后系统会<b>同时</b>启动两项工作——给仓库下拣货任务和指派快递员。开发人员写的是“两项都完成后发货”。可是指派快递员的模块夜间不运行，而这种情况哪里都没有写明。结果包裹打包好了、躺在货架上，系统却永远在等“第二个分支”。这类错误并非产生在代码里，而是产生在<b>流程图</b>上。活动图正是这样一张图：每条路径、每个条件、每一处“等待”都一目了然。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">今天的八个关键术语，在打开卡片之前，请给我一个定义.</p>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <p class="lead-p">本次实践课的 8 个关键术语。翻开卡片之前，先试着自己说出定义。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"活动图 （activity diagram）","d":"UML 行为图：说明一个进程或算法 <b>动作序列</b>它是区块链的\"大哥哥\"."},
    {"t":"Harakat (action)","d":"这是一个不可分割的过程，一个带有角的矩形，这个名字用作动词： 忙时间， 发短信."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>活动图</strong> UML行为图，显示系统或业务流程中的控制流和对象流.它有两种用途： <b>商业级别</b> （患者在诊所经历的路径） 和 <b>系统级别</b> 在UML 2中 ，它类似于Petri网 . <b>这是一个代币</b> 它们的语义.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>活动图</strong>是一种 UML 行为图，用于表示系统或业务流程中各动作的控制流（control flow）和对象流（object flow）。它用在两个层次上：<b>业务层</b>（患者在诊所中要经过怎样的路径）和<b>系统层</b>（程序在一个用例内部执行哪些步骤）。在 UML 2 中，它的含义由类似 Petri 网的<b>令牌</b>语义来定义。</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="活动图标">
+    <svg viewBox="0 0 720 300" role="img" aria-label="活动图的符号">
       <defs>
         <pattern id="a10-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a10-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -679,51 +679,51 @@ code{color:var(--accent)}
         <circle cx="160" cy="50" r="12" fill="none" stroke="#FDE68A" stroke-width="1.8"/><circle cx="160" cy="50" r="7" fill="#FDE68A"/>
         <text x="160" y="85">faoliyat</text><text x="160" y="99">结束</text>
         <circle cx="260" cy="50" r="11" fill="none" stroke="#FDE68A" stroke-width="1.8"/><path d="M252 42l16 16M268 42l-16 16" stroke="#FDE68A" stroke-width="1.8"/>
-        <text x="260" y="85">流程结束</text><text x="260" y="99">（最终流）</text>
+        <text x="260" y="85">流终止</text><text x="260" y="99">（flow final）</text>
         <rect x="320" y="32" width="120" height="36" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="380" y="54" fill="#EAF4FF">查看时间</text>
-        <text x="380" y="85">动作 （action）</text>
+        <text x="380" y="54" fill="#EAF4FF">锁定时段</text>
+        <text x="380" y="85">动作（action）</text>
         <path d="M520 30l22 20-22 20-22-20z" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
         <path d="M520 70V100" stroke="#FDE68A" marker-end="url(#a10-ar)"/>
         <text x="575" y="45" fill="#FDE68A">[bor]</text>
-        <text x="520" y="118">决策 / 合并</text>
+        <text x="520" y="118">判断 / 合并</text>
         <rect x="600" y="47" width="100" height="6" fill="#EAF4FF"/>
         <path d="M625 53V75M675 53V75" stroke="#EAF4FF" marker-end="url(#a10-ar)"/>
-        <text x="650" y="92">叉 / 连接</text>
+        <text x="650" y="92">分叉 / 汇合</text>
         <rect x="40" y="160" width="110" height="34" fill="none" stroke="#34D399" stroke-width="1.6"/>
         <text x="95" y="176" fill="#34D399">订单</text><text x="95" y="189" fill="#34D399">[已支付]</text>
-        <text x="95" y="215">对象按</text>
+        <text x="95" y="215">对象节点</text>
         <path d="M190 160h100l16 17-16 17H190z" fill="none" stroke="#FB923C" stroke-width="1.6"/>
         <text x="245" y="182" fill="#FB923C">发送短信</text>
         <text x="245" y="215">发送信号</text>
         <path d="M340 160h110v34H340l16-17z" fill="none" stroke="#FB923C" stroke-width="1.6"/>
-        <text x="400" y="182" fill="#FB923C">付款已经到来</text>
+        <text x="400" y="182" fill="#FB923C">收到付款</text>
         <text x="400" y="215">接收信号</text>
         <path d="M505 160h30l-30 34h30z" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="520" y="215">时间事件</text><text x="520" y="229">（每24小时）</text>
+        <text x="520" y="215">时间事件</text><text x="520" y="229">（“每 24 小时”）</text>
         <rect x="580" y="140" width="120" height="110" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/>
         <path d="M640 140V250" stroke="#AFC6E2" stroke-dasharray="4 3"/>
-        <text x="610" y="156" fill="#EAF4FF">一个病人</text><text x="670" y="156" fill="#EAF4FF">系统</text>
+        <text x="610" y="156" fill="#EAF4FF">患者</text><text x="670" y="156" fill="#EAF4FF">系统</text>
         <text x="640" y="268">泳道</text>
-        <text x="360" y="285" fill="#FDE68A">线 （控制流） 代币的路径;箭头方向执行过程</text>
+        <text x="360" y="285" fill="#FDE68A">连线（控制流）是令牌的路径；箭头方向表示执行顺序</text>
       </g>
     </svg>
-    <figcaption><b>图 10.1 这里</b> 活动图的基本特征 （简化为UML 2.5）</figcaption>
+    <figcaption><b>图 10.1</b> 活动图的基本符号（依据 UML 2.5 简化）</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表10.1 . 元素及其代码语义</div>
-  <table><thead><tr><th>元素</th><th>输入 / 退出</th><th>如何使用代币</th><th>在诊所的实例中</th></tr></thead><tbody>
-    <tr><td><b>初始节点</b></td><td>0 / 1</td><td>在活动开始时创建一个代币</td><td>患者打开了应用程序</td></tr>
-    <tr><td><b>动作</b></td><td>1 / 1 （通常）</td><td>完成当代币到达，然后传送代币</td><td>选择医生</td></tr>
-    <tr><td><b>决议</b> （决定）</td><td>1 / 多个</td><td>葡萄园的看守是诚实的 <b>一个</b> 将其发送到</td><td>[有空闲时间] / [否则]</td></tr>
-    <tr><td><b>合并</b></td><td>多 / 1</td><td>每个葡萄树到来时，他都立刻把它扔掉了.</td><td>两条路径在显示结果时相遇</td></tr>
-    <tr><td><b>叉子</b></td><td>1 / 多个</td><td>复制代币： 每次输出一个</td><td>更新短信发送时间表</td></tr>
-    <tr><td><b>加入</b></td><td>多 / 1</td><td><b>所有的</b> 等待代币从输入到来，然后发出一个</td><td>两项完成后 ，  确认</td></tr>
-    <tr><td><b>活动结束</b></td><td>多 / 0</td><td>最先到达的代币 <b>整体活动</b> 停止 （剩余的代币将会丢失）</td><td>已完成注册</td></tr>
-    <tr><td><b>流结束</b> （最终流）</td><td>1 / 0</td><td>只有这个代币会被除，其他网络也可以继续使用.</td><td>广告SMS网络已关闭</td></tr>
+  <div class="table-wrap"><div class="cap">表 10.1 各元素及其令牌语义</div>
+  <table><thead><tr><th>元素</th><th>入 / 出</th><th>如何处理令牌</th><th>诊所示例</th></tr></thead><tbody>
+    <tr><td><b>初始节点</b></td><td>0 / 1</td><td>活动开始时产生一个令牌</td><td>患者打开了应用</td></tr>
+    <tr><td><b>动作</b></td><td>1 / 1（通常）</td><td>令牌到达时执行，然后把令牌传下去</td><td>“选择医生”</td></tr>
+    <tr><td><b>判断</b>（decision）</td><td>1 / 多</td><td>把令牌送往守卫条件为真的<b>那一个</b>出口</td><td>[有空闲时间] / [否则]</td></tr>
+    <tr><td><b>合并（Merge）</b></td><td>多 / 1</td><td>每个到达的令牌立即放行，不等待</td><td>两条路径在“显示结果”处会合</td></tr>
+    <tr><td><b>分叉（Fork）</b></td><td>1 / 多</td><td>复制令牌：每个出口各一个</td><td>发送短信 ‖ 更新排班</td></tr>
+    <tr><td><b>汇合（Join）</b></td><td>多 / 1</td><td>等到<b>所有</b>入口的令牌都到达后，输出一个</td><td>两项都完成后给出确认</td></tr>
+    <tr><td><b>活动终止</b></td><td>多 / 0</td><td>最先到达的令牌终止<b>整个活动</b>（其余令牌一并消失）</td><td>预约完成</td></tr>
+    <tr><td><b>流终止</b>（flow final）</td><td>1 / 0</td><td>只销毁该令牌，其他分支继续执行</td><td>“广告短信”分支结束</td></tr>
   </tbody></table></div>
 
-  <div class="callout tip"><span class="ct">与块图的差异</span><p>区块图 （GOST 19.701 / ISO 5807） 是单一的，难以显示并行性. 在活动图中 <b>分叉/连接</b> 与"世界经济论坛 <b>标签：</b> 参与者和 <b>对象节点</b> 通过BPMN，文件/数据流看起来更自然.因此它可以用于业务过程 （比如 BPMN 的轻微对应） 和应用程序算法.</p></div>
+  <div class="callout tip"><span class="ct">与程序流程图的区别</span><p>程序流程图（GOST 19.701 / ISO 5807）默认只有一个执行者，难以表示并行。活动图则能自然地用<b>分叉/汇合</b>表示并行工作，用<b>泳道</b>表示参与方，用<b>对象节点</b>表示单据和数据的流动。因此它既用于业务流程（BPMN 的轻量替代方案），也用于程序算法。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"连接两个出于决策的线索，使用一个 join.","a":false,"e":"决策网络 <b>进行合并</b> 加入将等待来自所有网络的代币，而从该决定者那里的代币只能进入其中一个，从而导致死锁."},
@@ -735,31 +735,31 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="活动图" data-sub="实践课 10">
   <h2>创建活动图（Activity）</h2>
-  <p class="lead-p">操作的文物 <b>您的项目的一个用例的活动图</b> 首先，我们将两个实例组合起来：诊所注册 （使用案例图） 和葡萄订单交付 （游泳线和并行），然后在模拟器中测试代币语义.</p>
+  <p class="lead-p">本次实践课的成果是<b>为你自己项目中的一个用例绘制的活动图</b>（用 draw.io 或 Visual Paradigm）。我们先一起完成两个范例：诊所预约（从用例到活动图）和 Uzum 订单配送（泳道与并行）。然后在模拟器中检验令牌语义。</p>
 
-  <h3>样本任务 1. 从用例到图表： 接纳</h3>
-  <p><b>条件：</b> 在第九个实践中，你写了一个使用案例的文本脚本.现在我们将诊所系统中的"录取"用例转换为活动图.</p>
-  <div class="table-wrap"><div class="cap">表10.2 . 简短的接收使用案例</div>
-  <table><thead><tr><th>№</th><th>主流</th><th>替代 / 异常流</th></tr></thead><tbody>
-    <tr><td>1</td><td>患者进入系统并选择专业</td><td>1a. 患者未登记 → 通过电话号码注册</td></tr>
-    <tr><td>2</td><td>该系统将显示该专业的医生</td><td></td></tr>
+  <h3>范例任务 1：从用例场景到活动图——“预约就诊”</h3>
+  <p><b>题目：</b>在第 9 次实践课中，你为用例编写了文字场景。现在我们取诊所系统的“预约就诊”用例，把它转换成活动图。</p>
+  <div class="table-wrap"><div class="cap">表 10.2 “预约就诊”用例场景（简版）</div>
+  <table><thead><tr><th>№</th><th>基本流</th><th>备选 / 异常流程</th></tr></thead><tbody>
+    <tr><td>1</td><td>患者登录系统并选择科别</td><td>1a. 患者未注册 → 用手机号注册</td></tr>
+    <tr><td>2</td><td>系统显示该科别的医生</td><td></td></tr>
     <tr><td>3</td><td>患者选择医生和日期</td><td></td></tr>
-    <tr><td>4</td><td>系统显示空时间，患者选择空时间</td><td>4a. 没有空 → 系统建议添加到等待列表</td></tr>
-    <tr><td>5</td><td>系统时间</td><td>5a. 另一个患者在同一秒内被困 → 回到第4步</td></tr>
-    <tr><td>6</td><td>系统将发送短信给患者 <b>和第</b> 更新医生的时间表</td><td></td></tr>
-    <tr><td>7</td><td>显示系统验证页面</td><td></td></tr>
+    <tr><td>4</td><td>系统显示空闲时段，患者选择时间</td><td>4a. 没有空闲时段 → 系统建议加入候补名单</td></tr>
+    <tr><td>5</td><td>系统锁定时段</td><td>5a. 就在此刻被其他患者占用 → 返回第 4 步</td></tr>
+    <tr><td>6</td><td>系统向患者发送短信<b>并</b>更新医生排班</td><td></td></tr>
+    <tr><td>7</td><td>系统显示确认页面</td><td></td></tr>
   </tbody></table></div>
   <ol class="steps">
-    <li><div class="st-title">设置边界</div><p>起点节点是usecase的触发事件 （病人要写）. 终结节点是目标实现或放弃的情况下. 可能有多个最终节点，这是正常的.</p></li>
-    <li><div class="st-title">将主流转化为动作</div><p>每一个步骤都是一个动作，名字是用动词命名的：选择专业，指导医生，占用时间. 没有条件和网络，只有幸福之路，从山顶到下面.</p></li>
-    <li><div class="st-title">将交替流转化为决策节点</div><p>每一个1a，4a，5a都是一个决策罗姆. <code>[bo‘sh vaqt bor]</code> → 继续; <code>[aks holda]</code> → 加入等待列表. 5a： <code>[band qilindi]</code> / <code>[ulgurmay qoldi]</code> → 回到第4步前面的合并键 （循环）.</p></li>
-    <li><div class="st-title">搜索" 和 "</div><p>在第6步发送SMS <b>和第</b> 更新表 两个不相关的工作. 这就是 <b>没有分叉</b>， 两者结束后 <b>加入</b>如果一个事业能产生另一个，那么它们应该是连续的，而不是分叉.</p></li>
-    <li><div class="st-title">正确关闭网络</div><p>决策网 <b>进行合并</b> 的分支网络 <b>加入</b> 违反这个规则是最昂贵的错误，你可以在下面的模拟器上看到你自己犯了.</p></li>
-    <li><div class="st-title">用代币进行玩和检查</div><p>在每个决定的每一个链条上，走一条标记. 每个路径都应该达到最终结局，而没有任何连接.</p></li>
+    <li><div class="st-title">确定边界</div><p>初始节点是用例的触发事件（“患者想要预约”）。终止节点表示目标已达成或已放弃的状态。终止节点可以有多个，这很正常。</p></li>
+    <li><div class="st-title">把基本流程转换为动作</div><p>每个步骤对应一个动作，用动词命名：“选择科别”“显示医生”“锁定时段”。暂时不加条件和分支——只画“顺利路径”（happy path），自上而下。</p></li>
+    <li><div class="st-title">把备选流程转换为判断节点</div><p>“1a、4a、5a”各对应一个判断菱形。4a：<code>[bo‘sh vaqt bor]</code> → 继续；<code>[aks holda]</code> → “加入候补名单”。5a：<code>[band qilindi]</code> / <code>[ulgurmay qoldi]</code> → 返回到第 4 步之前的合并节点（循环）。</p></li>
+    <li><div class="st-title">寻找“并”字</div><p>第 6 步“发送短信<b>并</b>更新排班”是两件互不依赖的工作。这里要用<b>分叉</b>，两者都完成后再用<b>汇合</b>。如果一项工作要用到另一项的结果，它们就应当顺序执行，而不能分叉。</p></li>
+    <li><div class="st-title">正确地收拢分支</div><p>判断分支用<b>合并</b>收拢，分叉分支用<b>汇合</b>收拢。违反这条规则是代价最高的错误：在下面的模拟器里，你会亲手把它“弄坏”看看。</p></li>
+    <li><div class="st-title">用令牌走一遍进行检查</div><p>让令牌走遍每个判断的每个分支。每条路径都必须到达终止节点，任何汇合节点都不能成为“孤儿”。</p></li>
   </ol>
 
-  <h3>模拟器：这个代币会在哪里结？</h3>
-  <p>下面是简化的"注册"图. 选择一个守护者来决定，然后点击"步骤"：黄色的代币沿着图行走，在分叉时分裂成两部分，每个人都等待该代币. 然后将下方的节点调到"错误：加入"模式，这是大多数学生犯的错误，看看会发生什么.</p>
+  <h3>模拟器：令牌会卡在哪里？</h3>
+  <p>下面是“预约就诊”活动图的简化版。为判断节点选择守卫条件，然后点击“单步”：黄色令牌沿图移动，在分叉处一分为二，在汇合处等待所有令牌。接着把底部节点切换到“错误：join”模式——这是很多学生会犯的错误——观察会发生什么。</p>
   <div class="card" id="a10-tok">
     <style>
       #a10-tok .a10-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;font-size:.9rem}
@@ -773,17 +773,17 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-ijro: 令牌模拟器</h4>
     <div class="a10-ctl">
-      <fieldset><legend>守护者 （guard）</legend>
+      <fieldset><legend>守卫条件（guard）</legend>
         <label><input type="radio" name="a10-g" value="bor" checked> [有空闲时间]</label>
         <label><input type="radio" name="a10-g" value="yo‘q"> [否则]</label>
       </fieldset>
-      <fieldset><legend>下一个节点X</legend>
-        <label><input type="radio" name="a10-m" value="merge" checked> 合并 （正确）</label>
-        <label><input type="radio" name="a10-m" value="join"> 加入 （错误）</label>
+      <fieldset><legend>底部节点 X</legend>
+        <label><input type="radio" name="a10-m" value="merge" checked> merge（正确）</label>
+        <label><input type="radio" name="a10-m" value="join"> join（错误）</label>
       </fieldset>
     </div>
     <div class="a10-svg"></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-step" type="button">步骤</button><button class="btn sm a10-auto" type="button">自动</button><button class="btn sm a10-rst" type="button">↻ 重新开始</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-step" type="button">单步</button><button class="btn sm a10-auto" type="button">自动</button><button class="btn sm a10-rst" type="button">↻ 重新开始</button></div>
     <div class="a10-st"></div>
     <div class="a10-log"></div>
   </div>
@@ -794,7 +794,7 @@ code{color:var(--accent)}
       S:{t:'start',x:360,y:24},
       A1:{t:'act',x:360,y:72,l:'选择医生和日期'},
       D1:{t:'dec',x:360,y:130},
-      A2:{t:'act',x:210,y:185,l:'查看时间'},
+      A2:{t:'act',x:210,y:185,l:'锁定时段'},
       F:{t:'fork',x:210,y:235},
       A4:{t:'act',x:120,y:285,l:'发送短信'},
       A5:{t:'act',x:300,y:285,l:'Jadvalni yangilash'},
@@ -891,20 +891,20 @@ code{color:var(--accent)}
     reset();
   })();
   </script>
-  <div class="callout note"><span class="ct">模拟器的结论</span><p>错误： 在 join <b>这两个</b> 选择[有空时间]时，来自J1的令牌将在X等待A3的令牌;如果选择[否则]，则相反. 在正确模式下 （合并），两条路都会到达终点.规则： <b>决策 → 合并，分叉 → 加入</b>. 在现实世界中，这个错误会被看作是丢失的订单或永远不会关闭的应用程序.</p></div>
+  <div class="callout note"><span class="ct">模拟器的结论</span><p>在“错误：join”模式下，<b>两个</b>守卫条件都会导致死锁：选择 [有空闲时段] 时，来自 J1 的令牌在 X 处等待 A3 的令牌；选择 [否则] 时则正好相反。在正确模式（merge）下，两条路径都能到达终止节点。规则是：<b>判断 → 合并，分叉 → 汇合</b>。在真实系统中，这种错误表现为“卡死”的订单，或永远无法关闭的申请。</p></div>
 
-  <h3>范例任务2 . 葡萄：交付订单 游轮和平行</h3>
-  <p><b>条件：</b> 根据五个参与者 ，绘制支付确认后到达购买者的过程： <b>购买者</b>, <b>葡萄平台</b>, <b>支付系统</b>, <b>存储器</b>, <b>快递服务</b>注意：这是企业级的图表，它不是代码，而是谁在做什么.</p>
+  <h3>范例任务 2：Uzum 订单配送——泳道与并行</h3>
+  <p><b>题目：</b>按五个参与方画出从支付确认到订单送达买家的流程：<b>买家</b>、<b>Uzum 平台</b>、<b>支付系统</b>、<b>仓库</b>、<b>快递员</b>。注意：这是一张业务层的图——它表示的不是代码，而是谁做什么。</p>
   <ol class="steps">
-    <li><div class="st-title">标记路径</div><p>每个参与者都是一个列. 个人角色 （顾客，快递员） 也可以是通道，外部系统 （支付系统） 也可以是通路. 使用案例中的演员名单是一个很好的起点.</p></li>
-    <li><div class="st-title">将每一个动作放入所有者的行列</div><p>如果两个参与者一起执行操作，则将其分为两种操作 （例如，快递员扫描"QR"，购买者显示"代码"）.</p></li>
-    <li><div class="st-title">添加对象节点</div><p>什么是路径之间传递的？ <code>Buyurtma [to‘langan]</code>, <code>组合表</code>, <code>Posilka [qadoqlangan]</code>平方括号中的词是对象的状态.这些状态将被转换为状态图.</p></li>
-    <li><div class="st-title">找到并行</div><p>一旦付款被确认，仓库将开始存储 <b>和第</b> 平台会派出快递员这是一个分叉. 为了把包裹交给快递员，两者都必须准备好 join</p></li>
-    <li><div class="st-title">异常和信号</div><p>付款被拒绝 决定; 客户不在家里 快递在路上决定， <code>[aks holda]</code> 网络留给交付点. SMS：在订单路线上发送信号的符号.</p></li>
+    <li><div class="st-title">划分泳道</div><p>每个参与方占一列。人的角色（买家、快递员）和外部系统（支付系统）都可以作为泳道。用例图中的参与者清单是很好的起点。</p></li>
+    <li><div class="st-title">把每个动作放进其负责人的泳道</div><p>“冻结金额”属于支付系统，“从货架拣货”属于仓库。如果一个动作由两个参与方共同完成，就要拆成两个动作（例如快递员“扫描二维码”，买家“出示取货码”）。</p></li>
+    <li><div class="st-title">添加对象节点</div><p>泳道之间传递的是什么？<code>Buyurtma [to‘langan]</code>、<code>拣货单</code>、<code>Posilka [qadoqlangan]</code>。方括号中的词是对象的状态。这些状态以后会演变成状态图。</p></li>
+    <li><div class="st-title">找出并行部分</div><p>支付确认后，仓库开始拣货<b>并且</b>平台指派快递员——这是分叉。要“把包裹交给快递员”，两项都必须就绪——这是汇合。</p></li>
+    <li><div class="st-title">异常与信号</div><p>“支付被拒”是一个判断；“买家不在家”是快递员泳道中的判断，<code>[aks holda]</code>分支为“寄存到自提点”。“短信：订单配送中”用发送信号符号表示。</p></li>
   </ol>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 330" role="img" aria-label="交付葡萄订单的顺序图">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Uzum 订单配送泳道图">
       <defs>
         <pattern id="a10-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a10-ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -912,7 +912,7 @@ code{color:var(--accent)}
       <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a10-grid2)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
         <g stroke="#AFC6E2" stroke-dasharray="4 3" fill="none"><rect x="5" y="5" width="710" height="320"/><path d="M147 5V325M289 5V325M431 5V325M573 5V325M5 28H715"/></g>
-        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">买家</text><text x="218" y="21">支付系统</text><text x="360" y="21">Uzum platformasi</text><text x="502" y="21">仓库</text><text x="644" y="21">快递服务</text></g>
+        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">买家</text><text x="218" y="21">支付系统</text><text x="360" y="21">Uzum platformasi</text><text x="502" y="21">仓库</text><text x="644" y="21">快递员</text></g>
         <circle cx="76" cy="46" r="7" fill="#FDE68A"/>
         <g fill="#0F2747" stroke="#7DD3FC" stroke-width="1.3">
           <rect x="16" y="62" width="120" height="26" rx="9"/><rect x="158" y="62" width="120" height="26" rx="9"/>
@@ -920,7 +920,7 @@ code{color:var(--accent)}
           <rect x="584" y="190" width="120" height="26" rx="9"/><rect x="584" y="250" width="120" height="26" rx="9"/>
           <rect x="16" y="250" width="120" height="26" rx="9"/>
         </g>
-        <g fill="#EAF4FF"><text x="76" y="79">确认订单</text><text x="218" y="79">预约金额</text><text x="360" y="145">Kuryer tayinlash</text><text x="502" y="207">收拾和包装</text><text x="644" y="207">获取消息</text><text x="644" y="267">传送到目的地</text><text x="76" y="267">通过 QR 来接收</text></g>
+        <g fill="#EAF4FF"><text x="76" y="79">确认订单</text><text x="218" y="79">冻结金额</text><text x="360" y="145">Kuryer tayinlash</text><text x="502" y="207">拣货打包</text><text x="644" y="207">取走包裹</text><text x="644" y="267">送到收货地址</text><text x="76" y="267">扫码签收</text></g>
         <path d="M218 106l14 10-14 10-14-10z" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
         <text x="258" y="121" fill="#FDE68A">[rad]→</text>
         <rect x="300" y="166" width="262" height="5" fill="#EAF4FF"/><text x="360" y="186" fill="#AFC6E2">fork</text>
@@ -934,14 +934,14 @@ code{color:var(--accent)}
           <path d="M76 276V298" marker-end="url(#a10-ar4)"/>
         </g>
         <circle cx="76" cy="308" r="9" fill="none" stroke="#FDE68A" stroke-width="1.6"/><circle cx="76" cy="308" r="5" fill="#FDE68A"/>
-        <text x="230" y="300" fill="#AFC6E2">图表简化了：收信接下来是</text>
+        <text x="230" y="300" fill="#AFC6E2">本图经过简化：“取走包裹”位于汇合节点之后</text>
       </g>
     </svg>
-    <figcaption><b>10.2 图</b> 提供葡萄酒订单：五个游泳道，决策，叉和join</figcaption>
+    <figcaption><b>图 10.2</b> Uzum 订单配送：五条泳道、判断、分叉与汇合</figcaption>
   </figure>
 
-  <h3>练习：将动作分成小组</h3>
-  <p>点击卡片，然后点击参与者的路径. 您可以按一下已提交的卡片并将其恢复. 检查为每一个错误提供解释.</p>
+  <h3>练习：把动作分配到泳道</h3>
+  <p>点击一张卡片，再点击执行该动作的参与方泳道。点击已放置的卡片可以把它取回。“检查”会对每处错误给出说明。</p>
   <div class="card" id="a10-sw">
     <style>
       #a10-sw .a10-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
@@ -1007,9 +1007,9 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>这样可以节省多少时间？</h3>
-  <p>叉不仅是一个漂亮的标志，它改变了过程的持续时间. <b>添加到</b>如果是并行运行的，那么 join 会等待最慢的网络，也就是时间. <b>最多的</b> 在下面的代码中计算葡萄订单：尝试更改网络长度.</p>
-  <div class="w-py" id="py-1" data-title="叉/接：连续时间和并行时间" data-desc="通过调整网络时间，观察哪个网络是关键的.">
+  <h3>并行能节省多少时间？</h3>
+  <p>分叉不只是一个好看的符号——它会改变流程的总时长。顺序执行时，各段时间<b>相加</b>；并行执行时，汇合节点等待最慢的分支，因此时间按<b>最大值</b>计算。在下面的代码中为一笔 Uzum 订单算一算：试着改变各分支的时长。</p>
+  <div class="w-py" id="py-1" data-title="分叉/汇合：顺序时间与并行时间" data-desc="改变各分支的时间，观察哪个是关键分支。">
   <script type="text/plain" class="kod">
 oldin = 5            # to‘lovni tasdiqlash (daqiqa)
 tarmoqlar = {
@@ -1031,7 +1031,7 @@ for nom, t in tarmoqlar.items():
   </script></div>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="图表是如何工作的？"><script type="application/json">
+  <div class="w-trials" data-title="这张图是如何运作的？"><script type="application/json">
   [{"t":"关闭了加入的决策","task":"<p>学生：支付成功了吗？ <code>[ha]</code> 发送支票 和 <code>[yo‘q]</code> 显示错误信息  一个 <b>加入</b> 然后是关闭页面.</p>","predict":{"q":"什么是代币？","o":["永久停留在连接中 （deadlock）","足以关闭页面","显示两个代码","Diagramma xatosiz"],"a":0},"result":"<b>已关闭</b>： join 预期来自第二个网络的代币，但该决定只发送了代币到一个路径.","why":"决策不是复制葡萄，而是引导. 而则等待所有入口. 这两者是不合适的对象.","more":"修复： 不是加入 <b>进行合并</b> 模拟器中的错误： join模式正是这种情况."},
    {"t":"活动终端和并行网络","task":"<p>Fork’dan keyin ikki tarmoq: (1) «Chipta PDF’ini ko‘rsatish» → <b>faoliyat yakuni</b>; (2) «Buxgalteriyaga yozuv yuborish» (sekinroq).</p>","predict":{"q":"问：会计记录是如何完成的？","o":["没有 第一个网络终止了活动，并销毁了第二个代币","是，始终如此","只有当它是join","这两项都需要顺序执行"],"a":0},"result":"第二个链 <b>可能会断开</b>.","why":"活动终结会停止所有活动，包括其他代币.","more":"解决方案： 将第一个网 <b>最后的流程</b> 用一个圆 （X） 结合，或者用一个连接把两根线连接起来，然后做最后的结."},
    {"t":"Kesishuvchi qo‘riqchilar","task":"<p>扣除决定： <code>[summa &gt; 100000]</code> → 10%的折扣， <code>[summa &gt; 50000]</code> → 5%的折扣， <code>[summa &lt; 50000]</code> → 没有折扣.</p>","predict":{"q":"这些守卫有多少错误？","o":["两种情况：在 120，000 人中，有两个是正确的，在 50，000 人中没有一个.","没有","只有一个：错误的顺序","Uchta"],"a":0},"result":"守护者 <b>没有排斥性</b> 和第 <b>不完全</b>.","why":"在 120，000 位，前两个条件都是真实的. 是哪个方法？ UML 不能解决这个问题. 在 50，000 位，没有一个条件是真实的.","more":"To‘g‘risi: <code>[summa &gt; 100000]</code>, <code>[50000 &lt;= summa &lt;= 100000]</code>, <code>[aks holda]</code>. «aks holda» (else) har doim to‘liqlikni kafolatlaydi."},
@@ -1039,11 +1039,11 @@ for nom, t in tarmoqlar.items():
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>使用案例 → 活动：步骤 = 动作，反流 = 决策，和 = 分叉的可能性.</li>
-    <li>决策网络 <b>进行合并</b> 通过，分叉网络 <b>加入</b> 关闭的时间是.</li>
-    <li>守护者互相排斥和完整：最后一个 <code>[aks holda]</code>.</li>
-    <li>活动终结会杀死所有代币; 流终止可以关闭一个网络.</li>
-    <li>答案是"谁？""，物体按向谁传递？"和"动作为什么？"</li>
+    <li>用例场景 → 活动图：步骤 = 动作，备选流程 = 判断，“并且” = 可能需要分叉。</li>
+    <li>判断分支用<b>合并</b>收拢，分叉分支用<b>汇合</b>收拢——一旦混用就会死锁。</li>
+    <li>守卫条件要彼此互斥且覆盖完整：最后一个是<code>[aks holda]</code>。</li>
+    <li>活动终止节点会销毁所有令牌；只结束一个分支时用流终止。</li>
+    <li>泳道回答“谁来做？”，对象节点回答“传递什么？”，动作回答“做什么？”。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-yurak:</span><b>诊所</b>预约就诊的活动图既是呼叫中心坐席的操作指南，也是程序员的算法。</div>
@@ -1054,9 +1054,9 @@ for nom, t in tarmoqlar.items():
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">8个任务，顺序是轻易→难度. 17个任务会自动被检查，8个就是你项目活动图的文物.</p>
+  <p class="lead-p">8 道题由易到难。第 1–7 题自动批改，第 8 题是你项目的活动图成果。</p>
 
-  <div class="w-match" data-title="1. 标志及其含义"><script type="application/json">
+  <div class="w-match" data-title="1. 符号及其含义"><script type="application/json">
   [["填写的黑圆","起点节点：活动从这里开始"],
    ["在圆圈内完成循环","活动结束： 所有代币终止"],
    ["带有 X 的圆圈","流程结束：仅此网络终止"],
@@ -1067,7 +1067,7 @@ for nom, t in tarmoqlar.items():
    ["直角形 圆形 [折叠]","对象按： 状态信息"]]
   </script></div>
 
-  <div class="w-tf" data-title="2 ， 检查规则"><script type="application/json">
+  <div class="w-tf" data-title="2. 检查规则"><script type="application/json">
   [{"s":"一个活动图中可以有多个活动的结尾.","a":true,"e":"例如，如果成功注册和病患退出两种结局. 首先到达的代币将终止活动."},
    {"s":"建议在决策结点的每一条线上设置一个保护条件.","a":true,"e":"否则，我们不知道什么时候会选择哪条路. <code>[aks holda]</code>."},
    {"s":"即使令牌从未到达该结合的输入，它仍然会与其他的令牌一起启动.","a":false,"e":"加入 <b>所有的</b> join 在每个入口都会等待代币. 如果一个入口没有代码，那么它就会被锁定. 因此，只连接那些必须要有代码的网络 （通常是分叉网络） 到join."},
@@ -1085,18 +1085,18 @@ for nom, t in tarmoqlar.items():
    {"q":"申请[正在审核中] 是哪个元素？","o":["显示状态的对象按","Harakat","Qo‘riqchi","Swimlane nomi"],"a":0,"e":"在矩形，方框中对象的位置."}]
   </script></div>
 
-  <div class="w-order" data-title="4. 诊所： 录取的行动程序"><script type="application/json">
+  <div class="w-order" data-title="4. 诊所：“预约就诊”的动作顺序"><script type="application/json">
   ["Mutaxassislikni tanlash",
    "显示医生列表",
    "选择医生和日期",
    "计算空时间",
    "解决方案： [空时间] → 选择时间",
-   "查看时间",
+   "锁定时段",
    "叉：发送短信 ‖更新医生日程",
    "加入： 在完成两项工作后显示确认页"]
   </script></div>
 
-  <div class="w-order" data-title="5 ， 汽车站：  在场购买 （从操作9开始）"><script type="application/json">
+  <div class="w-order" data-title="5. 汽车站：“购票”（选自第 9 次实践课）"><script type="application/json">
   ["输入方向和日期",
    "显示相应的航班",
    "选择航班和座位",
@@ -1107,7 +1107,7 @@ for nom, t in tarmoqlar.items():
    "发送带QR码的电子票"]
   </script></div>
 
-  <div class="w-match" data-title="6. 场景表达式 → 图形元素"><script type="application/json">
+  <div class="w-match" data-title="6. 场景语句 → 图中元素"><script type="application/json">
   [["如果...如果， ...否则","决策按和守卫"],
    ["...同时也可以说是...","fork"],
    ["...当他们都准备好了......","join"],
@@ -1118,7 +1118,7 @@ for nom, t in tarmoqlar.items():
    ["如果用户取消，进程将停止","faoliyat yakuni"]]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="7. 分叉/连接时间" data-desc="输入两个行： 1 平行网动作时间和 2 平行网动作的时间 （分钟，空格）. 输出三个行： 连锁： S， 平行： P， 加速度： T， 这里S是所有动作的总和，P是网络总量的最大值，T=S−P." data-stdin="10 20 5\n15 15">
+  <div class="w-py" id="py-2" data-title="7. 分叉/汇合的时长" data-desc="输入两行：第 1 个并行分支各动作的时长和第 2 个并行分支各动作的时长（单位为分钟，用空格分隔）。输出三行：“Ketma-ket: S”“Parallel: P”“Tejaldi: T”，其中 S 是所有动作时长之和，P 是两个分支时长之和中较大者，T = S − P。" data-stdin="10 20 5\n15 15">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
@@ -1134,41 +1134,41 @@ print("Parallel:", p)
 print("Tejaldi:", s - p)
   </script></div>
 
-  <h3>8. 项目文物： 为您的系统提供活动图</h3>
-  <p>在第9个操作中 ，选择你写的最复杂的用例 （至少有一个交换流），然后在draw.io （diagrams.net） 或Visual Paradigm上绘制一个Activity图表 . 标记完成：</p>
+  <h3>8. 项目成果：你自己系统的活动图</h3>
+  <p>从你在第 9 次实践课中编写的用例里选出最复杂的一个（至少要有一个备选流程），用 draw.io（diagrams.net）或 Visual Paradigm 绘制它的活动图。勾选已完成的项目：</p>
   <ul class="checklist">
-    <li data-pts="1">一个起始节点和至少一个结尾节点;动作名称以动词+对象形式</li>
-    <li data-pts="2">Use 案例的主要流是完整的，每个替代流都带着决策按</li>
-    <li data-pts="1">所有的守护者都是相互排斥和完全 （<code>[aks holda]</code> （本文标签有）</li>
-    <li data-pts="2">至少有一对叉/连接，它可以分离真正的独立工作.</li>
-    <li data-pts="1">至少3个swimlane （包括一个外部系统）</li>
-    <li data-pts="1">至少有一个状态对象按或信号/时间事件</li>
-    <li data-pts="2">每个通道都检查了代币： deadlock 和 yetim没有网络</li>
+    <li data-pts="1">一个初始节点、至少一个终止节点；动作名称采用“动词 + 对象”形式</li>
+    <li data-pts="2">用例的基本流程完整，每个备选流程都用判断节点表示</li>
+    <li data-pts="1">所有守卫条件彼此互斥且覆盖完整（含<code>[aks holda]</code>）</li>
+    <li data-pts="2">至少一对分叉/汇合节点，且分开的确实是相互独立的工作</li>
+    <li data-pts="1">至少 3 条泳道（其中包含一个外部系统）</li>
+    <li data-pts="1">至少一个带状态的对象节点，或一个信号/时间事件</li>
+    <li data-pts="2">每条路径都已用令牌检查：没有死锁，也没有“孤儿”分支</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>用 join 关闭决策网</td><td>deadlock： 等待一个永远不会出现的 join</td><td>决策 → 合并，分叉 → 加入</td></tr>
-    <tr><td>切断或不完整的保护</td><td>不明的路径或标记丢失</td><td>写出一个清晰的边界，在最后 <code>[aks holda]</code></td></tr>
-    <tr><td>动作名称与字母 （付款， 账户）</td><td>现在我们不清楚要做什么：是否会接受赎金，或将其退还？</td><td>动词 + 对象： 接受付款</td></tr>
-    <tr><td>与分叉并行执行相关任务</td><td>代码中的比赛状态 （race condition）： 短信带着空时间</td><td>使用结果的动作 序列</td></tr>
-    <tr><td>使用 activity final 关闭一个网络</td><td>平行网络突然断开</td><td>最后的流或 join + 最终节点</td></tr>
-    <tr><td>将整个系统包含在一个图表中</td><td>100个移动的蜘蛛网，没有人读</td><td>一个用例 一个图表;将复杂的部分分为单独的活动</td></tr>
-    <tr><td>在决策框中输入问题，而不是在线上写守护符</td><td>是/否 将线混为一谈</td><td>在每一个输出线上 ，以平方括号的守护符</td></tr>
+    <tr><td>用汇合节点收拢判断分支</td><td>死锁：汇合节点在等一个永远不会到达的令牌</td><td>判断 → 合并，分叉 → 汇合</td></tr>
+    <tr><td>守卫条件重叠或不完整</td><td>路径不明确，或令牌被卡住</td><td>把界限写清楚，最后加上<code>[aks holda]</code></td></tr>
+    <tr><td>用名词给动作命名（“付款”“报表”）</td><td>看不出要做什么：是收款还是退款？</td><td>动词 + 对象：“收取款项”</td></tr>
+    <tr><td>用分叉让相互依赖的工作并行</td><td>代码中出现竞态条件（race condition）：短信带着尚未锁定的时间发了出去</td><td>要用到结果的动作应顺序执行</td></tr>
+    <tr><td>用活动终止节点结束单个分支</td><td>其他并行分支被突然中断</td><td>用流终止节点，或汇合节点 + 终止节点</td></tr>
+    <tr><td>把整个系统塞进一张图</td><td>100 个动作织成“蜘蛛网”，没有人看</td><td>一个用例一张图；复杂部分单独拆成一个活动</td></tr>
+    <tr><td>在判断菱形里写问题，连线上却不写守卫条件</td><td>分不清哪条线是“是”、哪条是“否”</td><td>每条出线都标上方括号守卫条件</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">注意</span><p>活动图 <b>序列图</b> 别与"活动"混为一谈. Activity回答了"什么事在哪个顺序和条件下会发生？"的问题;Sequence则是"哪个对象将向哪个对象发送什么信息？" 在下面的实践中，我们将以 Sequence 的形式绘制 Uzum 中的付款过程.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>不要把活动图和<b>顺序图</b>混为一谈。活动图回答“按什么顺序、在什么条件下做什么？”，顺序图问的则是“哪个对象向哪个对象发送什么消息？”。下一次实践课中，我们就用顺序图来画 Uzum 的支付流程。</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别： 在队列中的等待报告</h3>
-    <p>葡萄酒的物流部门希望分析支付确认后开始的分叉/连接过程.输入：在第 1 行中，到达分叉的时间 （分钟），在第 2 行中，网络数量 <code>k</code>，下一个 <code>k</code> 每个字符串：首先是单词的字符串名称，然后是连接时间 （包含空格），最后是一个连接点之后的时间. <span class="xp">+ 50 XP 的时间</span></p>
-    <p>输出时间： <code>Jami: T</code> （前 + 最长的链 + 后） <code>Kritik: nom</code> （最长的链;如果等于 ，则是第一个输入），然后按每个链的输入顺序 <code>在等待： x</code> 在连接结束后的等待时间.</p>
-    <p><b>建议：</b> 关键网络的等待时间总是0. 加快这个关键网络会加快整个过程，加快其他关键网络只会增加等待时间. 这是一个项目管理中的关键路径概念的小模型.</p>
-    <div class="w-py" id="py-3" data-title="加入等待" data-stdin="5\n3\nombor 25 15\nkuryer 10\nchek 2\n90" data-rows="14">
+    <h3>终极关卡：汇合节点等待报告</h3>
+    <p>Uzum 物流部门想分析支付确认后启动的分叉/汇合流程。输入：第 1 行是分叉之前的时间（分钟），第 2 行是分支数 <code>k</code>，接下来的 <code>k</code> 行每行描述一个分支：先是分支名称（一个单词），然后是其各动作的时长（用空格分隔）。最后一行是汇合之后的时间。<span class="xp">+50 XP</span></p>
+    <p>输出：<code>Jami: T</code>（之前时间 + 最长分支 + 之后时间），<code>Kritik: nom</code>（最长分支；若相同则取先输入的那个），然后按输入顺序对每个分支输出 <code>nom kutadi: x</code>——该分支完成后在汇合节点等待多少分钟。</p>
+    <p><b>提示：</b>关键分支的等待时间总是 0。只有加快这个分支才能加快整个流程——加快其他分支只会增加等待。这是项目管理中关键路径（critical path）思想的一个小型模型。</p>
+    <div class="w-py" id="py-3" data-title="汇合等待时间" data-stdin="5\n3\nombor 25 15\nkuryer 10\nchek 2\n90" data-rows="14">
     <script type="text/plain" class="kod">
 oldin = int(input())
 k = int(input())
@@ -1190,13 +1190,13 @@ print("Kritik:", kritik)
 for n, t in tarmoqlar:
     print(n, "kutadi:", eng - t)
     </script></div>
-    <p><b>设计部分：</b> 在draw.io中使用swimlines绘制这个过程 （支付 → 叉：仓库，快递员，支票 → 加入 → 交付），并以其他颜色标记关键网络. 将图形添加到报告中.</p>
+    <p><b>设计部分：</b>在 draw.io 中用泳道画出这个流程（支付 → 分叉：仓库、快递员、小票 → 汇合 → 配送），并用另一种颜色标出关键分支。把图附到报告中。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"合并和加入之间的主要区别是什么？","o":["合并不会等待， join 会等待所有访问令牌","融合圆形，加入圈","只有在决策之后使用join","没有区别，只是看起来不同"],"a":0,"e":"代币语义：合并将每一个代码传输，加入将同步."},
    {"q":"在 Use Case 场景中，4a.没有空将在 Activity 图表中的反流变成什么？","o":["\" 卫报 \" 的决定","Fork’ga","Swimlane’ga","Yangi diagrammaga"],"a":0,"e":"反流，也就是决定：[有空时间] / [否则]."},
    {"q":"哪一个守卫队是正确的？","o":["[ball >= 55], [aks holda]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"它们是完全排斥的.第二种55不落在任何地方，第三种切断."},
@@ -1208,20 +1208,20 @@ for n, t in tarmoqlar:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>活动图是为了什么？</summary><p>描述业务流程 （谁在哪个顺序上做什么），系统行为和复杂的算法. 它展示了控制流，对象流和并行性.</p></details>
-    <details class="qa"><summary>代币语义是什么，为什么我们需要它？</summary><p>通过虚拟的标记在图表上移动，来找出元素的意义：当代码出现时执行操作，分叉复制代码，等待所有加入. 这可以让你玩这个图表并找到错误 （死锁，孤儿网络）.</p></details>
-    <details class="qa"><summary>解释决策按和分叉之间的区别.</summary><p>根据监护人的决定令牌 <b>一个</b> 发送 （或） 或 . 分叉代币 <b>所有的</b> 复制到输出 （所有）.</p></details>
-    <details class="qa"><summary>为了成为一名卫兵，需要满足哪些条件？</summary><p>对于完全的东西，我们必须把它看作是完整的. <code>[aks holda]</code> 它们是：</p></details>
-    <details class="qa"><summary>什么是活动最终和流程最后的区别？</summary><p>活动终结将停止所有活动和所有的代币. 流程终止只会销毁到达的代币，其他网络继续运行.</p></details>
-    <details class="qa"><summary>如何从使用案例中生成活动图？</summary><p>触发器是起点节点; 主流的步骤是动作; 反向和异常流则是决策节点; 同时叉/连接; 回到N-步循环通过合并; 目标或放弃是终结节点; 演员是游泳线.</p></details>
-    <details class="qa"><summary>什么是Swimlane和对象节点在图中所添加的？</summary><p>单独的Swimlane负责 （谁来执行），而对象节点则负责在参与者之间传输的数据和状态 （<code>Buyurtma [to‘langan]</code>状态图是以后的状态图的基础.</p></details>
-    <details class="qa"><summary>如何计算并行网络的持续时间，什么是关键网络？</summary><p>持续性=分叉之前的时间 + 最长网络+连接后的时间.最长网络关键;只是缩短它会加快进程，其他网络在连接中等待.</p></details>
+    <details class="qa"><summary>活动图用于哪些目的？</summary><p>用于描述业务流程（谁按什么顺序做什么）、一个用例内部的系统行为以及复杂算法。它能表示控制流、对象流和并行。</p></details>
+    <details class="qa"><summary>什么是令牌语义？为什么需要它？</summary><p>通过在图上移动的假想令牌来定义各元素的含义：令牌到达时动作执行，分叉复制令牌，汇合等待全部令牌。这样就能把图“跑一遍”，找出错误（死锁、孤儿分支）。</p></details>
+    <details class="qa"><summary>说明判断节点与分叉节点的区别。</summary><p>判断节点根据守卫条件把令牌送往<b>一条</b>路径（非此即彼）。分叉节点把令牌复制到<b>所有</b>出口（同时进行）。</p></details>
+    <details class="qa"><summary>守卫条件要满足什么要求？</summary><p>必须互斥（不能有两个同时为真），并且完整（任何情况下总有一个为真）。为保证完整性使用<code>[aks holda]</code>。</p></details>
+    <details class="qa"><summary>活动终止与流终止有什么区别？</summary><p>活动终止会停止整个活动和所有令牌。流终止只销毁到达它的那个令牌，其他分支继续执行。</p></details>
+    <details class="qa"><summary>如何从用例场景推导出活动图？</summary><p>触发事件对应初始节点；基本流程的步骤对应动作；备选和异常流程对应判断节点；“同时”对应分叉/汇合；“返回第 N 步”对应经合并节点形成的循环；达成目标或放弃对应终止节点；参与者对应泳道。</p></details>
+    <details class="qa"><summary>泳道和对象节点为图增添了什么？</summary><p>泳道表示职责（由谁执行），对象节点表示参与方之间传递的数据及其状态（<code>Buyurtma [to‘langan]</code>）。这些状态以后会成为状态图的基础。</p></details>
+    <details class="qa"><summary>含并行分支的流程时长如何计算？什么是关键分支？</summary><p>时长 = 分叉前的时间 + 最长分支 + 汇合后的时间。最长的分支就是关键分支；只有缩短它才能加快流程，其他分支则在汇合节点等待。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>学习主要类型的UML图表并准备实用示例</b> （10小时）. 在这次练习中，你将执行其活动图部分： （1） 选择过程的文本场景 （主+至少2个替代流）， （2） 游泳线的活动图 （draw.io或Visual Paradigm）， （3） 标记与检查表每个保护组合的标记到达最终结点.</p>
+  <p>课程大纲中的自主学习课题：<b>“学习 UML 图的主要类型并编写实践示例”</b>（10 学时）。本次实践课完成其中与活动图有关的部分：针对你所选变体中的流程，(1) 文字场景（基本流程 + 至少 2 个备选流程），(2) 带泳道的活动图（draw.io 或 Visual Paradigm），(3) 令牌检查表——每种守卫条件组合下令牌到达哪个终止节点。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["公交车站：在线购买票 （临时保留座位，10分钟的付款期限，拒绝支付）.",
    "诊所：取消医生接待并将其转换为其他时间 （在不到24小时的情况下 ，处罚规则）.",
@@ -1237,24 +1237,24 @@ for n, t in tarmoqlar:
    "大学宿舍：提供空间 （申请，优惠审查，委员会决定，合同）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>场景是完整的，图表就是这样：每一个步骤和反流.</td><td>2</td></tr>
-    <tr><td>UML符号是正确的：决策/合并，分叉/连接，终结节点，守护者完整和例外</td><td>1</td></tr>
-    <tr><td>滑行符和至少一个对象按或信号/时间事件</td><td>1</td></tr>
-    <tr><td>代币检查表：已证实没有死锁和孤儿网络</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>场景完整，图与之一致：每个步骤和备选流程都有体现</td><td>2</td></tr>
+    <tr><td>UML 符号正确：判断/合并、分叉/汇合、终止节点，守卫条件完整且互斥</td><td>1</td></tr>
+    <tr><td>泳道，以及至少一个对象节点或信号/时间事件</td><td>1</td></tr>
+    <tr><td>令牌检查表：已证明没有死锁和孤儿分支</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>如何呢？图</b>使用案例告诉我们什么，活动将其扩展到步骤，条件和并行网络.</div>
-    <div><b>从脚本到图表</b>一步→动作，逆流→决策，同时 →叉/合并，演员→游泳道.</div>
-    <div><b>代币语义</b>试着用标记来玩这个图：每个路径都应该到达一个结局.</div>
-    <div><b>一对一组</b>选择 → 合并，分叉 → 加入. 分叉是锁.</div>
-    <div><b>守护者</b>它们是排斥性和完整的：后者总是[否则].</div>
-    <div><b>两种结尾</b>活动终端会停止所有网络，而流程终端只能阻止一个网络.</div>
-    <div><b>关键网络</b>测量并行进程的最长链. 下一步是第11个过程中的消息序列 （Sequence）.</div>
+    <div><b>回答“怎么做”的图</b>用例图说明“做什么”，活动图把它展开为步骤、条件和并行分支。</div>
+    <div><b>从场景到图</b>步骤 → 动作，备选流程 → 判断，“同时” → 分叉/汇合，参与者 → 泳道。</div>
+    <div><b>令牌语义</b>用令牌把图跑一遍：每条路径都必须走到终点。</div>
+    <div><b>配对</b>判断 → 合并，分叉 → 汇合。混用就会死锁。</div>
+    <div><b>守卫条件</b>互斥且完整：最后一个总是 [否则]。</div>
+    <div><b>两种终止</b>活动终止停止一切，流终止只结束一个分支。</div>
+    <div><b>关键分支</b>并行流程的时长由最长分支决定。下一步是第 11 次实践课的消息序列（顺序图）。</div>
   </div>
 </section>
 <section class="final" id="natija">

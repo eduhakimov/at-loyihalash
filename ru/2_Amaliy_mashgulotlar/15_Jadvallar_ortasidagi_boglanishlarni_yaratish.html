@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "Создание связей между таблицами", "lead": "На предыдущем практическом занятии вы создавали таблицы по отдельности. Сегодня мы <b>свяжем их в одну систему</b>: внешние ключи, связи 1:1, 1:N и M:N, промежуточные таблицы, ссылка на саму себя и, главное, политики удаления (CASCADE, RESTRICT, SET NULL). Результат — <b>схема с гарантированной целостностью</b> для автовокзала и маркетплейса вроде Uzum, которую вы проверите в SQLite.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете обоснованно определять по предложениям о предметной области тип связи (1:1, 1:N, M:N) и кардинальность", "Вы можете объявить внешний ключ (FOREIGN KEY) REFERENCES , поместив его в правильную таблицу", "вы сможете реализовать связь M:N через промежуточную таблицу с составным первичным ключом", "Вы можете выбрать бизнес-правило из политик ON DELETE CASCADE, RESTRICT и SET NULL", "вы сможете построить ссылку на саму себя (иерархию) и связь 1:1 с помощью UNIQUE", "проверять схему с запросами JOIN по связанным таблицам", "вы можете создать матрицу ссылок и артефакт физической схемы для вашего проекта"], "plan": ["Создание связей между таблицами"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "atl", "title": "Создание связей между таблицами", "lead": "На предыдущем практическом занятии вы создавали таблицы по отдельности. Сегодня мы <b>свяжем их в одну систему</b>: внешние ключи, связи 1:1, 1:N и M:N, промежуточные таблицы, ссылка на саму себя и, главное, политики удаления (CASCADE, RESTRICT, SET NULL). Результат — <b>схема с гарантированной целостностью</b> для автовокзала и маркетплейса вроде Uzum, которую вы проверите в SQLite.", "duration": "2 академических часа (80 минут)", "goals": ["обоснованно определять по предложениям о предметной области тип связи (1:1, 1:N, M:N) и кардинальность", "размещать внешний ключ (FOREIGN KEY) в нужной таблице и объявлять его с помощью REFERENCES", "реализовать связь M:N через промежуточную таблицу с составным первичным ключом", "выбирать из политик ON DELETE CASCADE, RESTRICT и SET NULL соответствующую бизнес-правилу", "построить ссылку на саму себя (иерархию) и связь 1:1 с помощью UNIQUE", "проверять схему JOIN-запросами по связанным таблицам", "готовить артефакты матрицы связей и физической схемы для своего проекта"], "plan": ["Создание связей между таблицами"], "file": "15_Jadvallar_ortasidagi_boglanishlarni_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Проектирование информационных систем</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете обоснованно определять по предложениям о предметной области тип связи (1:1, 1:N, M:N) и кардинальность</li><li>Вы можете объявить внешний ключ (FOREIGN KEY) REFERENCES , поместив его в правильную таблицу</li><li>вы сможете реализовать связь M:N через промежуточную таблицу с составным первичным ключом</li><li>Вы можете выбрать бизнес-правило из политик ON DELETE CASCADE, RESTRICT и SET NULL</li><li>вы сможете построить ссылку на саму себя (иерархию) и связь 1:1 с помощью UNIQUE</li><li>проверять схему с запросами JOIN по связанным таблицам</li><li>вы можете создать матрицу ссылок и артефакт физической схемы для вашего проекта</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание связей между таблицами</li></ol></div></div><div class="pyto"><p>Правило проектировщика: при записи каждого внешнего ключа <b>два вопроса</b> 1) Может ли эта запись выжить без родительской? (допускается NULL). 2) Если родительская запись будет удалена, что произойдет с ребенком? (ON DELETE). <b>бизнес-положение</b> Спросите у заказчика.</p></div></section>
-<div class="hook"><b class="q">Рейс отменен Кому принадлежат 40 билетов?</b><p>Администратор автовокзала удалил отмененный рейс Андижан Ташкент 07:30 из базы данных. На следующий день в отчетности появилось 40 проданных билетов они не относятся ни к какому рейсу, и возврат денег неизвестен кому. <b>записи-сироты</b> Сегодня мы узнаем, как записать соединение на саму таблицу в строгом тексте. Сегодня мы узнаем, как написать соединение между таблицами в строгом тексте и как сделать это.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>обоснованно определять по предложениям о предметной области тип связи (1:1, 1:N, M:N) и кардинальность</li><li>размещать внешний ключ (FOREIGN KEY) в нужной таблице и объявлять его с помощью REFERENCES</li><li>реализовать связь M:N через промежуточную таблицу с составным первичным ключом</li><li>выбирать из политик ON DELETE CASCADE, RESTRICT и SET NULL соответствующую бизнес-правилу</li><li>построить ссылку на саму себя (иерархию) и связь 1:1 с помощью UNIQUE</li><li>проверять схему JOIN-запросами по связанным таблицам</li><li>готовить артефакты матрицы связей и физической схемы для своего проекта</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание связей между таблицами</li></ol></div></div><div class="pyto"><p>Правило проектировщика: записывая каждый внешний ключ, задавайте <b>два вопроса</b>. 1) «Может ли эта запись существовать без родительской?» (разрешён ли NULL). 2) «Если родительская запись удаляется, что будет с дочерней?» (ON DELETE). Ответ даёт не код, а <b>бизнес-правило</b> — спросите его у заказчика.</p></div></section>
+<div class="hook"><b class="q">Рейс удалён — кому принадлежат 40 билетов?</b><p>Администратор автовокзала удалил из базы отменённый рейс «Андижан — Ташкент 07:30». На следующий день в отчёте появились 40 проданных билетов — они не относятся ни к одному рейсу, и неизвестно, кому возвращать деньги. Такие записи называют <b>осиротевшими</b> (orphan records). Причина у них одна: связь между таблицами была только в голове разработчика, а в базе данных её не было. Сегодня мы научимся «жёстко» записывать связь в самой базе.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
   <h2>Ключевые понятия</h2>
-  <p class="lead-p">Восемь терминов, которые помогут вам в работе с контактами. Перед тем как открыть карту, дайте определение.</p>
+  <p class="lead-p">8 терминов, которые понадобятся при работе со связями. Прежде чем открыть карточку, дайте определение сами.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Внешний ключ (foreign key, внешний ключ)","d":"Bola jadvaldagi ustun bo‘lib, ota jadvalning birlamchi (yoki UNIQUE) kalitiga havola qiladi: <code>chipta.reys_id → reys.id</code>."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Связь между таблицами</strong> В реляционной базе связи сущностей в модели ЭР <b>внешние ключи и ограничения</b> Соединение имеет два свойства: <b>кардинальность</b> (количество надписей с каждой стороны: 1 или N) и <b>обязательство</b> (может ли ребенок быть отцом без записи: <code>NOT NULL</code> Третье, часто забываемое свойство <b>политика удаления и обновления</b>.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Связь между таблицами</strong> — это реализация отношения сущностей ER-модели в реляционной базе через <b>внешние ключи и ограничения</b>. У связи два свойства: <b>кардинальность</b> (сколько записей с каждой стороны: 1 или N) и <b>обязательность</b> (может ли дочерняя запись быть без родительской: <code>NOT NULL</code> или разрешён NULL). Третье, часто забываемое свойство — <b>политика удаления и обновления</b>.</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="Изображение трех типов соединения с символами косые ноги">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Три типа связей в обозначениях «вороньи лапки»">
       <defs>
         <pattern id="a15-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -678,7 +678,7 @@ code{color:var(--accent)}
         <rect x="500" y="16" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="38" fill="#EAF4FF" text-anchor="middle">talaba_pasport</text>
         <path d="M220 33H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: студент_паспорт.студент_ид</text>
+        <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: talaba_pasport.talaba_id</text>
 
         <text x="20" y="134" fill="#FDE68A" font-weight="600">1: N</text>
         <rect x="70" y="116" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="138" fill="#EAF4FF" text-anchor="middle">reys</text>
@@ -686,26 +686,26 @@ code{color:var(--accent)}
         <path d="M220 133H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 124V142M240 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M480 133L500 122M480 133L500 144M478 124V142" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">ФК множественная сторона: ticket.reys_id → reys.id</text>
+        <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK на стороне «много»: chipta.reys_id → reys.id</text>
 
         <text x="20" y="234" fill="#FDE68A" font-weight="600">М: Н</text>
         <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">студент</text>
-        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK ((student_id, fan_id)</text>
+        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
         <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
         <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M230 224V242M270 233L290 222M270 233L290 244M460 222L440 233L460 244M530 224V242" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="360" y="284" fill="#AFC6E2" text-anchor="middle">M: N = две таблицы с интервалом 1: N +</text>
+        <text x="360" y="284" fill="#AFC6E2" text-anchor="middle">M:N = две 1:N + промежуточная таблица</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 15.1 .</b> Знаки ноги вороны (crow's foot): линейка битта, три когтя много</figcaption>
+    <figcaption><b>Рис. 15.1.</b> Обозначения «вороньи лапки» (crow’s foot): чёрточка — «один», три пальца — «много»</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Таблица 15.1 Из типа соединения в SQL: правила реализации</div>
-  <table><thead><tr><th>Тип</th><th>Пример</th><th>где в ГК</th><th>Дополнительные ограничения</th></tr></thead><tbody>
-    <tr><td><b>1: N</b></td><td>reys билет</td><td>многосторонние: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> если билет не является рейсовым</td></tr>
-    <tr><td><b>1:1</b></td><td>студент студент_паспорт</td><td>на добровольной стороне (менее надписью, добровольная часть)</td><td><code>UNIQUE</code> в противном случае он будет 1: N</td></tr>
-    <tr><td><b>М: Н</b></td><td>студент предмет</td><td>два ФК в промежуточной таблице</td><td>структурный ПК <code>(talaba_id, fan_id)</code> запрещает повторную запись</td></tr>
-    <tr><td><b>Иерархия</b></td><td>категория внутренняя категория</td><td>в этой же таблице: <code>ota_id</code></td><td>разрешение NULL для корня; обычно RESTRICT при удалении</td></tr>
+  <div class="table-wrap"><div class="cap">Таблица 15.1. От типа связи к SQL: правила реализации</div>
+  <table><thead><tr><th>Тип</th><th>Пример</th><th>Где FK</th><th>Дополнительное ограничение</th></tr></thead><tbody>
+    <tr><td><b>1: N</b></td><td>рейс — билет</td><td>на стороне «много»: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — если билет не бывает без рейса</td></tr>
+    <tr><td><b>1:1</b></td><td>talaba — talaba_pasport</td><td>на необязательной стороне (часть с меньшим числом записей, необязательная)</td><td><code>UNIQUE</code> — иначе связь останется 1:N</td></tr>
+    <tr><td><b>М: Н</b></td><td>студент — предмет</td><td>два FK в промежуточной таблице</td><td>составной PK <code>(talaba_id, fan_id)</code> запрещает повторную запись</td></tr>
+    <tr><td><b>Иерархия</b></td><td>категория — подкатегория</td><td>в той же таблице: <code>ota_id</code></td><td>для корня разрешён NULL; при удалении обычно RESTRICT</td></tr>
   </tbody></table></div>
 
   <pre class="code"><span class="code-cap">SQLite: синтаксис внешнего ключа</span><span class="tk">PRAGMA</span> foreign_keys = <span class="tk">ON</span>;          <span class="tc">-- SQLite’da FK tekshiruvi standart holatda o‘chiq!</span>
@@ -727,20 +727,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Создать ссылки" data-sub="Практическое занятие 15">
+<section class="sec" data-toc="Создание связей" data-sub="Практическое занятие 15">
   <h2>Создание связей между таблицами</h2>
-  <p class="lead-p">Работа будет проходить в три этапа: <b>1)</b> Мы создаем матрицу ссылок из слов области. <b>2)</b> преобразуем каждую ссылку в ограничение SQL, <b>3)</b> Мы можем взломать схему и проверить, действительно ли интеграция работает.</p>
+  <p class="lead-p">Работа идёт в три этапа: <b>1)</b> по фразам предметной области составляем матрицу связей, <b>2)</b> превращаем каждую связь в SQL-ограничения, <b>3)</b> пробуем «сломать» схему и проверяем, что целостность действительно работает.</p>
 
-  <h3>Типовое задание 1 . Автовокзал: рейс билет (1:Н)</h3>
-  <p><b>Условие:</b> Каждый рейс относится к одному направлению. На рейсах продается много билетов; билет выдается только на один рейс и одно место. Проданный билет не может быть отменен его можно перевести только в состояние бека</p>
+  <h3>Пример 1. Автовокзал: рейс — билет (1:N)</h3>
+  <p><b>Условие:</b> «Каждый рейс относится к одному маршруту. На рейс продаётся много билетов; билет выдаётся только на один рейс и одно место. Рейс, на который проданы билеты, удалить нельзя — его можно только перевести в статус «bekor»».</p>
   <ol class="steps">
-    <li><div class="st-title">Отделить ссылку от предложения</div><p>В рейсе <b>большинство</b> билет, билет <b>один</b> рейс → рейс 1: N билетов. Каждый рейс в одно направление → направление 1 : N рейсов.</p></li>
-    <li><div class="st-title">Поставить ФК в много сторон</div><p><code>chipta.reys_id → reys.id</code>, <code>reys.yonalish_id → yonalish.id</code>. Билет не будет без рейса значит <code>NOT NULL</code>.</p></li>
-    <li><div class="st-title">Получить политику удаления из бизнес- правила</div><p>Не удается отменить проданный рейс → <code>ON DELETE RESTRICT</code>Отмена - это не отключение. <code>holat</code> мягкое удаление (изменение колонки).</p></li>
-    <li><div class="st-title">Дополнительная целостность</div><p>Не продавать одно место дважды: <code>UNIQUE(reys_id, orindiq)</code>Это также говорит о правиле, что часть связи она единственное место в серии.</p></li>
-    <li><div class="st-title">Просмотр схемы</div><p>Добавить билет на недоступный рейс, отменить чиповый рейс, продать одно место дважды В любом случае ОБСЕ должна допустить ошибку.</p></li>
+    <li><div class="st-title">Выделите связь из предложений</div><p>«На рейсе <b>много</b> билетов», «билет — на <b>один</b> рейс» → reys 1 : N chipta. «Каждый рейс — по одному маршруту» → yo‘nalish 1 : N reys.</p></li>
+    <li><div class="st-title">Поставьте FK на стороне «много»</div><p><code>chipta.reys_id → reys.id</code>, <code>reys.yonalish_id → yonalish.id</code>. Билет без рейса не бывает — значит, <code>NOT NULL</code>.</p></li>
+    <li><div class="st-title">Возьмите политику удаления из бизнес-правила</div><p>«Рейс с проданными билетами удалить нельзя» → <code>ON DELETE RESTRICT</code>. Отмена — это не удаление, а изменение столбца <code>holat</code> (мягкое удаление, soft delete).</p></li>
+    <li><div class="st-title">Дополнительная целостность</div><p>Одно место нельзя продать дважды: <code>UNIQUE(reys_id, orindiq)</code>. Это тоже часть связи — оно выражает правило «место уникально в пределах рейса».</p></li>
+    <li><div class="st-title">Попробуйте «сломать» схему</div><p>Добавьте билет на несуществующий рейс, удалите рейс с билетами, продайте одно место дважды — во всех трёх случаях СУБД должна выдать ошибку.</p></li>
   </ol>
-  <div class="w-sql" data-bug data-title="Образец 1: нарушение целостности" data-rows="9" data-desc="Выполняйте запросы один за другим (помимо прочего, обратите внимание на --) и следите за тем, какие ошибки каждый из них дает: FOREIGN KEY constraint failed или UNIQUE constraint failed .">
+  <div class="w-sql" data-bug data-title="Пример 1: попробуйте нарушить целостность" data-rows="9" data-desc="Выполняйте запросы по одному (лишние закомментируйте через --). Смотрите, какую ошибку даёт каждый: FOREIGN KEY constraint failed или UNIQUE constraint failed.">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE yonalish (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE);
@@ -761,13 +761,13 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 -- UPDATE reys SET holat = 'bekor' WHERE id = 10;
   </script></div>
 
-  <h3>Примерное задание 2 . ПРИМЕЧАНИЕ: студент предмет (Н)</h3>
-  <p><b>Условие:</b> Ученик записывается на несколько предметов в семестр, при этом количество студентов за каждый предмет сохраняется. Дата поступления и окончательный балл хранятся. Один студент не может дважды записаться на один предмет в течение одного семестра.</p>
+  <h3>Пример 2. HEMIS: студент — предмет (M:N)</h3>
+  <p><b>Условие:</b> «Студент за семестр записывается на несколько предметов, на каждый предмет записывается много студентов. Сохраняются дата записи и итоговый балл. Один студент не может дважды записаться на один предмет в одном семестре».</p>
   <ol class="steps">
-    <li><div class="st-title">Ознакомьтесь с M: N</div><p>Третья таблица, которая должна быть выполнена: <code>yozilish</code>.</p></li>
-    <li><div class="st-title">Определять атрибуты промежуточной таблицы</div><p>Дата и балл не относятся ни к ученику, ни к предмету. <b>подключения</b> Именно поэтому они называют <code>yozilish</code> и в таблице.</p></li>
-    <li><div class="st-title">Структурный PK</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code> Правило не может быть записано дважды обеспечивается самой ООН.</p></li>
-    <li><div class="st-title">Политика</div><p>Если студент удален из базы данных (например, если он допустил ошибку) его записи также не должны быть выполнены: <code>ON DELETE CASCADE</code>. При наличии научных записей не удалять: <code>ON DELETE RESTRICT</code>.</p></li>
+    <li><div class="st-title">Распознайте M:N</div><p>С обеих сторон «много» — значит, FK нельзя поставить ни в студента, ни в предмет. Нужна третья таблица: <code>yozilish</code>.</p></li>
+    <li><div class="st-title">Дайте промежуточной таблице свои атрибуты</div><p>Дата и балл не принадлежат ни студенту, ни предмету — это свойства именно <b>связи</b>. Поэтому они хранятся в таблице <code>yozilish</code>.</p></li>
+    <li><div class="st-title">Составной PK</div><p><code>PRIMARY KEY (talaba_id, fan_id, semestr)</code> — правило «нельзя записаться дважды» обеспечивает сама СУБД.</p></li>
+    <li><div class="st-title">Политика</div><p>Если студента удаляют из базы (например, внесён по ошибке), его записи на предметы тоже не нужны: <code>ON DELETE CASCADE</code>. А предмет, на который есть записи, удалять нельзя: <code>ON DELETE RESTRICT</code>.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">промежуточная таблица</span><span class="tk">CREATE TABLE</span> yozilish (
   talaba_id <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> talaba(id) <span class="tk">ON DELETE CASCADE</span>,
@@ -778,20 +778,20 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <span class="tk">PRIMARY KEY</span> (talaba_id, fan_id, semestr)
 );</pre>
 
-  <h3>Типовое задание 3 . Выбор политики удаления</h3>
-  <p>Одна и та же техническая связь требует разных политик в различных бизнесах. <b>матрица ссылок</b>Пример.</p>
-  <div class="table-wrap"><div class="cap">Таблица 15.2 . Матрица ссылок (пример)</div>
-  <table><thead><tr><th>Отец → ребенок</th><th>Тип</th><th>Обязательно?</th><th>ON DELETE</th><th>Основание (бизнес-положение)</th></tr></thead><tbody>
-    <tr><td>заказчик → заявитель</td><td>1: N</td><td>ha</td><td><b>CASCADE</b></td><td>строки без заказа бессмысленные композиция</td></tr>
-    <tr><td>продукт → заказчик</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>обязательная сохранность истории реализации продукции (отчетность , налог)</td></tr>
-    <tr><td>курьер → заказ</td><td>1: N</td><td>нет</td><td><b>SET NULL</b></td><td>если курьер уходит, заказ остается, новый курьер прикрепляется</td></tr>
-    <tr><td>reys → билет</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>требуется билетная дата для возврата денег и отчетности</td></tr>
-    <tr><td>категория → категория</td><td>1: N (иерархия)</td><td>нет</td><td><b>RESTRICT</b></td><td>не удалять разделы с внутренними категориями</td></tr>
+  <h3>Пример 3. Выбор политики удаления</h3>
+  <p>Одна и та же техническая связь в разном бизнесе требует разной политики. Таблица ниже — образец <b>матрицы связей</b>, входящей в проектный документ.</p>
+  <div class="table-wrap"><div class="cap">Таблица 15.2. Матрица связей (образец)</div>
+  <table><thead><tr><th>Родитель → потомок</th><th>Тип</th><th>Обязательна?</th><th>ON DELETE</th><th>Основание (бизнес-правило)</th></tr></thead><tbody>
+    <tr><td>buyurtma → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>CASCADE</b></td><td>строки без заказа бессмысленны — композиция</td></tr>
+    <tr><td>mahsulot → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>история проданного товара обязана сохраняться (отчётность, налоги)</td></tr>
+    <tr><td>kuryer → buyurtma</td><td>1: N</td><td>нет</td><td><b>SET NULL</b></td><td>если курьер увольняется, заказ остаётся и назначается новый курьер</td></tr>
+    <tr><td>reys → chipta</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>история билетов нужна для возврата денег и отчётности</td></tr>
+    <tr><td>kategoriya → kategoriya</td><td>1:N (иерархия)</td><td>нет</td><td><b>RESTRICT</b></td><td>раздел с подкатегориями не должен случайно удаляться</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Для магистра</span><p>CASCADE мощное оружие. <b>композиция</b> (ребенок рождается и умирает вместе с отцом: заказ и его ряды), <b>ассоциация</b> Черный ромб (композиция) на диаграмме класса UML часто превращается в CASCADE на базе свяжитесь с процедурой 12.</p></div>
+  <div class="callout tip"><span class="ct">Для магистранта</span><p>CASCADE — мощное оружие. Оно подходит для <b>композиции</b> (потомок рождается и умирает вместе с родителем: заказ и его строки) и опасно для <b>ассоциации</b> (независимые сущности: товар и заказ). Чёрный ромб (композиция) на диаграмме классов UML в базе часто превращается именно в CASCADE — свяжите это с 12-м занятием.</p></div>
 
-  <h3>Конструктор: заполнить матрицу ссылок</h3>
-  <p>Выберите ключ. Выберите тип ссылки для каждого предложения, местонахождение внешнего ключа и политику удаления. Диаграмма будет нарисована в зависимости от вашего выбора; Проверка дает пояснения к каждой строке.</p>
+  <h3>Конструктор: заполните матрицу связей</h3>
+  <p>Выберите кейс. Для каждого утверждения укажите тип связи, место внешнего ключа и политику удаления. Диаграмма рисуется по вашему выбору; кнопка «Проверить» даёт комментарий по каждой строке.</p>
   <div class="card" id="a15-er">
     <style>
       #a15-er .a15-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -807,10 +807,10 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
       #a15-er .a15-fb:empty{display:none}
       @media (max-width:700px){#a15-er .a15-row{grid-template-columns:1fr}}
     </style>
-    <h4 style="margin-top:0">:ik-pazl: Конструктор ссылок</h4>
+    <h4 style="margin-top:0">:ik-pazl: Конструктор связей</h4>
     <div class="a15-tabs"></div>
-    <svg class="a15-svg" viewBox="0 0 720 230" role="img" aria-label="Диаграмма соединений"></svg>
-    <div class="a15-row" style="background:none;border:none"><span class="a15-hd">Бизнес-гап</span><span class="a15-hd">Тип:</span><span class="a15-hd">где в ГК</span><span class="a15-hd">ОТ Удалить</span></div>
+    <svg class="a15-svg" viewBox="0 0 720 230" role="img" aria-label="Диаграмма связей"></svg>
+    <div class="a15-row" style="background:none;border:none"><span class="a15-hd">Бизнес-утверждение</span><span class="a15-hd">Тип</span><span class="a15-hd">Где FK</span><span class="a15-hd">ON DELETE</span></div>
     <div class="a15-rows"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a15-chk" type="button">Проверить</button><button class="btn sm a15-rst" type="button">↻ Заново</button><span class="a15-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a15-fb"></div>
@@ -897,8 +897,8 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   })();
   </script>
 
-  <h3>Симулятор: что произойдет, если исходная запись будет удалена?</h3>
-  <p>Выберите политику и выберите любую из таблиц <b>заказный</b> либо <b>курьер</b> Нажмите delete на кнопке строки. Вы сразу увидите, какие строки будут удалены в таблицах ребенка, которые станут NULL или почему удаление будет отвергнуто</p>
+  <h3>Симулятор: что происходит при удалении родительской записи?</h3>
+  <p>Небольшая база, похожая на Uzum. Выберите политику и нажмите кнопку «удалить» в любой строке <b>заказа</b> или <b>курьера</b> в таблице. Вы сразу увидите, какие строки в дочерних таблицах удалятся, какие станут NULL или почему удаление отклоняется.</p>
   <div class="card" id="a15-cas">
     <style>
       #a15-cas .a15-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -914,16 +914,16 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     </style>
     <h4 style="margin-top:0">:ik-baza: Симулятор каскада</h4>
     <div class="a15-pol">
-      <label>заказчик → заявитель: <select class="a15-p1" aria-label="Политика строк"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
-      <label>курьер → заказ: <select class="a15-p2" aria-label="курьерская политика"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
-      <button class="btn sm a15-new" type="button">Восстановление базы данных</button>
+      <label>buyurtma → buyurtma_qatori: <select class="a15-p1" aria-label="политика для строк заказа"><option>CASCADE</option><option>RESTRICT</option><option>SET NULL</option></select></label>
+      <label>kuryer → buyurtma: <select class="a15-p2" aria-label="политика для курьера"><option>SET NULL</option><option>RESTRICT</option><option>CASCADE</option></select></label>
+      <button class="btn sm a15-new" type="button">↻ Восстановить базу</button>
     </div>
     <div class="a15-g">
-      <div><h5>курьер (отец)</h5><div class="table-wrap"><table class="a15-tk"></table></div></div>
-      <div><h5>заявка (родитель / ребенок)</h5><div class="table-wrap"><table class="a15-tb"></table></div></div>
-      <div><h5>заказчик (ребенок)</h5><div class="table-wrap"><table class="a15-tq"></table></div></div>
+      <div><h5>kuryer (родитель)</h5><div class="table-wrap"><table class="a15-tk"></table></div></div>
+      <div><h5>buyurtma (родитель/потомок)</h5><div class="table-wrap"><table class="a15-tb"></table></div></div>
+      <div><h5>buyurtma_qatori (потомок)</h5><div class="table-wrap"><table class="a15-tq"></table></div></div>
     </div>
-    <div class="a15-log">Выберите политику и нажмите Удалить...</div>
+    <div class="a15-log">Выберите политику и нажмите «удалить»…</div>
   </div>
   <script>
   (function(){
@@ -977,18 +977,18 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","Ограничение FOREIGN KEY не удалось","Sintaksis xatosi","77 автоматически добавляется в расписание рейса"],"a":0},"result":"Строка <b>добавляется</b> 77-й рейс не существует.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"В проектной документации такие настройки, характерные для ОСМД, записываются в отдельном пункте \"Примечания к физической модели\"."},
+  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint failed","Sintaksis xatosi","77 автоматически добавляется в расписание рейса"],"a":0},"result":"Строка <b>добавляется</b> 77-й рейс не существует.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"В проектной документации такие настройки, характерные для ОСМД, записываются в отдельном пункте \"Примечания к физической модели\"."},
    {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"Сколько всего строк будет удалено?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12 единиц</b> ряд: покупатель, 3 заказа и 8 очередей заказов.","why":"Каскад распространяется по цепочке. Один DELETE стирает всю финансовую историю.","more":"Поэтому в цепочке , ведущей к финансовым документам , должен быть как минимум один RESTRICT (покупатель → заказ)."},
-   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"Второй результат INSERT?","o":["Добавляется теперь у 7-го студента есть 2 паспорта","Ограничение UNIQUE не удалось","Ограничение FOREIGN KEY не удалось","Первая запись будет заменена"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
+   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"Второй результат INSERT?","o":["Добавляется теперь у 7-го студента есть 2 паспорта","UNIQUE constraint failed","FOREIGN KEY constraint failed","Первая запись будет заменена"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
    {"t":"Повторить в промежуточной таблице","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Сложить обе строки","Отказать второму","Второй обновляет первый","Sintaksis xatosi"],"a":0},"result":"Обе строки соединяются студент написал дважды на одной фигуре.","why":"Суррогат <code>id</code> ПК не может задержать дубликат. Обычный ключ <code>(talaba_id, fan_id)</code> Должен быть PK или UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>ФК всегда на стороне много; M:N промежуточная таблица и структурный ключ.</li>
-    <li>1:1 = ФК + <b>UNIQUE</b>Без UNIQUE он просто превращается в 1:N.</li>
-    <li>Обязательность = <code>NOT NULL</code>; произвольная связь = разрешение NULL</li>
-    <li>CASCADE для композиции, RESTRICT для истории и денег, SET NULL для независимого ребенка.</li>
-    <li>В SQLite <code>PRAGMA foreign_keys = ON</code> Не забудьте.</li>
+    <li>FK всегда стоит на стороне «много»; M:N — это промежуточная таблица с составным ключом.</li>
+    <li>1:1 = FK + <b>UNIQUE</b>. Без UNIQUE связь незаметно превращается в 1:N.</li>
+    <li>Обязательность = <code>NOT NULL</code>; необязательная связь = NULL разрешён.</li>
+    <li>CASCADE — для композиции, RESTRICT — для истории и денег, SET NULL — для самостоятельного потомка.</li>
+    <li>В SQLite не забывайте про <code>PRAGMA foreign_keys = ON</code>.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-avtobus:</span><b>Автовокзал</b>RESTRICT запрещает удалять рейс с билетами — кассир может только «отменить» его, история возвратов сохраняется.</div>
@@ -999,9 +999,9 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">8 заданий в порядке от простого к сложному. 17 заданий проверяются автоматически. В SQL-заданиях Проверка сравнивает окончательное состояние базы данных (структура таблицы, внешние ключи, данные) с ожидаемым.</p>
+  <p class="lead-p">8 заданий от простого к сложному. Задания 1–7 проверяются автоматически. В SQL-заданиях кнопка «Проверить» сравнивает итоговое состояние базы (структуру таблиц, внешние ключи, данные) с ожидаемым.</p>
 
-  <div class="w-match" data-title="1 . Тип речи и связи"><script type="application/json">
+  <div class="w-match" data-title="1. Утверждение и тип связи"><script type="application/json">
   [["У каждого пациента в клинике есть медицинская карточка.","1:1 (FK + UNIQUE)"],
    ["Врач проводит много приемов, прием у одного врача","1:N (FK qabul jadvalida)"],
    ["Пациент принимает много лекарств, лекарство назначается большому количеству пациентов (с дозировкой)","M:N (oraliq jadval retsept)"],
@@ -1010,7 +1010,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
    ["История реализации продукции сохраняется для налогообложения","Ассоциация → ON DELETE RESTRICT"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2. Где внешний ключ?"><script type="application/json">
+  <div class="w-quiz" data-title="2. Куда поставить внешний ключ?"><script type="application/json">
   [{"q":"Много мест в автобусе, место в одном автобусе Где ФК?","o":["orindiq.avtobus_id","avtobus.orindiq_id","oraliq jadvalda","ikkala jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda (o‘rindiq)."},
    {"q":"Ученик входит во многие кружки, а в кружке много учеников Как это сделать?","o":["azolik(talaba_id, togarak_id) oraliq jadvali","talaba.togarak_id","togarak.talaba_id","столбец TEXT в таблице студента"],"a":0,"e":"M:N — oraliq jadval; TEXT ro‘yxat 1NF ni buzadi."},
    {"q":"У каждого магазина есть один склад, который обслуживает только один магазин","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (UNIQUE’siz)","промежуточная таблица доп_ омбор","FK не нужен"],"a":0,"e":"1:1 = FK + UNIQUE. UNIQUE’siz bir do‘konga ko‘p ombor bog‘lanib qoladi."},
@@ -1018,7 +1018,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
    {"q":"В каких случаях разрешено, чтобы столбец ФП был NULL?","o":["Если подключение не обязательно (курьер еще не привязан к заказу)","Har doim","Hech qachon","Faqat M:N da"],"a":0,"e":"Обязательность от бизнес-правила: Заказ может быть без курьера → NULL разрешение."}]
   </script></div>
 
-  <div class="w-sql" data-title="Привязать расписание билетов к рейсу" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="ticket{id} INTEGER PRIMARY KEY, reys_id INTEGER, trailing INTEGER, price INTEGER) создать таблицу: reys_id обязательная (NOT NULL), ссылка на reys{id}, ON DELETE RESTRICT.">
+  <div class="w-sql" data-title="3. Свяжите таблицу chipta с рейсом" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="Создайте таблицу chipta(id INTEGER PRIMARY KEY, reys_id INTEGER, orindiq INTEGER, narx INTEGER): reys_id — обязательный (NOT NULL), ссылается на reys(id), ON DELETE RESTRICT.">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE reys (id INTEGER PRIMARY KEY, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
@@ -1041,7 +1041,7 @@ CREATE TABLE chipta (
 );
   </script></div>
 
-  <div class="w-sql" data-title="4 . М: Н: студент межпредметная таблица" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('yozilish') UNION ALL SELECT 'pk', name, pk FROM pragma_table_info('yozilish') WHERE pk &gt; 0 UNION ALL SELECT 'soni', COUNT(*), NULL FROM yozilish" data-desc="создать таблицу записей ((student_id, fan_id, score): PK (student_id, fans_id); если студент удаляет записи, они должны быть также удалены (CASCADE), предмет не должен быть удален (RESTRICT). Затем введите студента 1 в графы 1 и 2, а студента 2 - в графу 2 (баллы NULL).">
+  <div class="w-sql" data-title="4. M:N: промежуточная таблица «студент — предмет»" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('yozilish') UNION ALL SELECT 'pk', name, pk FROM pragma_table_info('yozilish') WHERE pk &gt; 0 UNION ALL SELECT 'soni', COUNT(*), NULL FROM yozilish" data-desc="Создайте таблицу yozilish(talaba_id, fan_id, ball): PK — (talaba_id, fan_id); при удалении студента удаляются и его записи на курсы (CASCADE), а предмет удалить нельзя (RESTRICT). Затем запишите студента 1 на предметы 1 и 2, а студента 2 — на предмет 2 (ball оставьте NULL).">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1066,7 +1066,7 @@ CREATE TABLE yozilish (
 INSERT INTO yozilish (talaba_id, fan_id) VALUES (1, 1), (1, 2), (2, 2);
   </script></div>
 
-  <div class="w-sql" data-title="5 . Попробуйте CASCADE в действии" data-rows="6" data-tekshir="SELECT 'buyurtma', COUNT(*) FROM buyurtma UNION ALL SELECT 'qator', COUNT(*) FROM buyurtma_qatori UNION ALL SELECT 'mahsulot', COUNT(*) FROM mahsulot" data-desc="Покупатель отменил заказ 102, и он должен быть удален из базы данных. Удалить его с помощью одного запроса DELETE строки сами исчезнут в CASCADE, а продукты должны остаться. Прежде всего посмотрите таблицы.">
+  <div class="w-sql" data-title="5. CASCADE в действии" data-rows="6" data-tekshir="SELECT 'buyurtma', COUNT(*) FROM buyurtma UNION ALL SELECT 'qator', COUNT(*) FROM buyurtma_qatori UNION ALL SELECT 'mahsulot', COUNT(*) FROM mahsulot" data-desc="Покупатель отменил заказ 102, и его нужно удалить из базы. Удалите его одним запросом DELETE: строки заказа уйдут сами благодаря CASCADE, а товары должны остаться. Сначала посмотрите таблицы.">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE mahsulot (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, narx INTEGER NOT NULL);
@@ -1083,7 +1083,7 @@ SELECT * FROM buyurtma_qatori;
 DELETE FROM buyurtma WHERE id = 102;
   </script></div>
 
-  <div class="w-sql" data-title="6. JOIN через промежуточную таблицу" data-rows="7" data-desc="Выберите предметы, в которых каждый студент учится: фио, предмет (имя), балл. Если балл NULL, выберите строку. фио, затем отсортируйте по предметам.">
+  <div class="w-sql" data-title="6. JOIN через промежуточную таблицу" data-rows="7" data-desc="Выведите, на какие предметы записан каждый студент: fio, fan (название), ball. Строка должна выводиться, даже если ball равен NULL. Отсортируйте по fio, затем по fan.">
   <script type="text/plain" class="baza">
 CREATE TABLE talaba (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
 CREATE TABLE fan (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL);
@@ -1103,7 +1103,7 @@ JOIN fan f ON f.id = y.fan_id
 ORDER BY t.fio, f.nomi;
   </script></div>
 
-  <div class="w-sql" data-title="7. Иерархия: ссылка на себя" data-rows="7" data-desc="в таблице категорий parent_id ссылается на эту таблицу. Для каждой внутренней категории вычеркните: раздел (имя внутренней категории) и родитель (имя родительской категории). Удалить корневые категории (ota_id NULL). сортировать по разделу">
+  <div class="w-sql" data-title="7. Иерархия: ссылка на саму себя" data-rows="7" data-desc="В таблице kategoriya столбец ota_id ссылается на эту же таблицу. Для каждой подкатегории выведите bolim (название подкатегории) и ota (название родительской категории). Корневые категории (ota_id NULL) выводиться не должны. Отсортируйте по bolim.">
   <script type="text/plain" class="baza">
 CREATE TABLE kategoriya (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, ota_id INTEGER REFERENCES kategoriya(id) ON DELETE RESTRICT);
 INSERT INTO kategoriya VALUES (1,'Elektronika',NULL),(2,'Uy-ro‘zg‘or',NULL),(3,'Smartfonlar',1),(4,'Quloqchinlar',1),(5,'Oshxona',2),(6,'Termoslar',5),(7,'Simsiz quloqchinlar',4);
@@ -1118,31 +1118,31 @@ JOIN kategoriya o ON o.id = b.ota_id
 ORDER BY b.nomi;
   </script></div>
 
-  <h3>8 . Артефакт проекта: матрица соединений и физическая схема</h3>
-  <p>Свяжите свои расписания, созданные в процессе 14 (по вашему желанию: клиника, автовокзал, маркетплейс или вариант).</p>
+  <h3>8. Артефакт проекта: матрица связей и физическая схема</h3>
+  <p>Свяжите таблицы, созданные на практическом занятии 14 (ваш кейс: клиника, автовокзал, маркетплейс или вариант). Отметьте выполненное:</p>
   <ul class="checklist">
-    <li data-pts="1">Матрица ссылок (в форме таблицы 15.2): не менее 6 ссылок</li>
-    <li data-pts="2">Вид для каждой ссылки, обязательство и бизнес-правило ON DELETE</li>
-    <li data-pts="2">Не менее одной промежуточной таблицы M: N (со структурным ключом + собственным атрибутом)</li>
-    <li data-pts="1">По крайней мере один 1:1 (с UNIQUE) или иерархия (само- ссылка)</li>
+    <li data-pts="1">Матрица связей (в виде таблицы 15.2): не менее 6 связей</li>
+    <li data-pts="2">Для каждой связи тип, обязательность и ON DELETE обоснованы бизнес-правилом</li>
+    <li data-pts="2">Не менее одной промежуточной таблицы M:N (с составным ключом и собственным атрибутом)</li>
+    <li data-pts="1">Не менее одной связи 1:1 (с UNIQUE) или иерархии (ссылка на саму себя)</li>
     <li data-pts="2">Полный скрипт CREATE TABLE выполняется в SQLite без ошибок</li>
-    <li data-pts="1">Тест на сбой : 3 неправильных INSERT/DELETE и их сообщения об ошибке в скриншоте</li>
-    <li data-pts="1">Совместимость со скриптом ER-diagramma (draw.io)</li>
+    <li data-pts="1">«Тест на слом»: 3 неверных INSERT/DELETE и их сообщения об ошибках на скриншоте</li>
+    <li data-pts="1">ER-диаграмма (draw.io) соответствует скрипту</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>ФК с одной стороны (<code>reys.chipta_id</code>)</td><td>вмещает только один билет на рейс</td><td>ФК с много стороны: <code>chipta.reys_id</code></td></tr>
-    <tr><td>М: Н <code>'1,5,7'</code> сохранить строкой</td><td>JOIN, FK, индекс не работает; нарушает 1NF</td><td>промежуточная таблица + структурный ПК</td></tr>
-    <tr><td>UNIQUE в 1:1 отсутствует</td><td>присоединение будет молчать 1: N</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
-    <tr><td>CASCADE повсюду</td><td>один DELETE удаляет всю финансовую историю</td><td>RESTRICT в денежной и отчетной цепочках, состояние вместо удаления</td></tr>
-    <tr><td>Строка SET NULL + NOT NULL</td><td>Ошибка при выключении родителя (NOT NULL constraint failed)</td><td>SET NULL только для опциональных ИК (допускается NULL)</td></tr>
-    <tr><td>Различные виды ФК и ПК (<code>TEXT</code> и <code>INTEGER</code>)</td><td>JOIN замедляется, в некоторых UNC не создается</td><td>Тип ФК то же самое , что и тип ПК</td></tr>
-    <tr><td>В SQLite <code>PRAGMA foreign_keys</code> не включён</td><td>ограничения не проверяются вообще</td><td>при каждом подключении <code>PRAGMA foreign_keys = ON;</code></td></tr>
+    <tr><td>FK поставлен на стороне «один» (<code>reys.chipta_id</code>)</td><td>на рейс помещается только один билет</td><td>FK на стороне «много»: <code>chipta.reys_id</code></td></tr>
+    <tr><td>Хранение M:N строкой <code>'1,5,7'</code></td><td>JOIN, FK и индексы не работают; нарушается 1NF</td><td>промежуточная таблица + составной PK</td></tr>
+    <tr><td>Нет UNIQUE в связи 1:1</td><td>связь незаметно остаётся 1:N</td><td><code>talaba_id INTEGER NOT NULL UNIQUE REFERENCES …</code></td></tr>
+    <tr><td>CASCADE повсюду</td><td>один DELETE уничтожает всю финансовую историю</td><td>в цепочке денег и отчётности — RESTRICT, вместо удаления — «статус»</td></tr>
+    <tr><td>SET NULL + столбец NOT NULL</td><td>ошибка при удалении родителя (NOT NULL constraint failed)</td><td>SET NULL только для необязательного FK (где разрешён NULL)</td></tr>
+    <tr><td>Разные типы FK и PK (<code>TEXT</code> и <code>INTEGER</code>)</td><td>JOIN замедляется, а в некоторых СУБД FK не создаётся</td><td>Тип FK в точности совпадает с типом PK</td></tr>
+    <tr><td>в SQLite не включён <code>PRAGMA foreign_keys</code></td><td>ограничения вообще не проверяются</td><td>при каждом подключении <code>PRAGMA foreign_keys = ON;</code></td></tr>
   </tbody></table></div>
-  <div class="w-sql" data-bug data-title="Схема клиники &quot; Буг хант &quot;" data-rows="12" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'unique', name, [unique] FROM pragma_index_list('karta') WHERE [unique] = 1 UNION ALL SELECT [table], [from], on_delete FROM pragma_foreign_key_list('karta')" data-desc="В схеме есть 3 ошибки: (1) медицинская карта пациента может быть не одной; (2) прием может создаваться без врача , и если врач удаляет историю приемов , то и история приемов также будет удалена; (3) если пациент удаляется, его история приемов исчезает с помощью CASCADE для сохранения медицинской истории удаление должно быть запрещено. прием.врач_id NOT NULL и RESTRICT; прием.больной_id RESTRICT .">
+  <div class="w-sql" data-bug data-title="Охота на баги: схема клиники" data-rows="12" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('qabul') UNION ALL SELECT 'unique', name, [unique] FROM pragma_index_list('karta') WHERE [unique] = 1 UNION ALL SELECT [table], [from], on_delete FROM pragma_foreign_key_list('karta')" data-desc="В схеме 3 ошибки: (1) у пациента может оказаться больше одной медицинской карты; (2) приём можно создать без врача, а при удалении врача удаляется и история приёмов; (3) при удалении пациента история его приёмов пропадает из-за CASCADE, хотя удаление нужно запретить, чтобы сохранить медицинскую историю. Исправьте: karta.bemor_id UNIQUE; qabul.shifokor_id NOT NULL и RESTRICT; qabul.bemor_id RESTRICT.">
   <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
 CREATE TABLE bemor (id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1174,22 +1174,22 @@ CREATE TABLE qabul (
   vaqt TEXT NOT NULL
 );
   </script></div>
-  <div class="callout note"><span class="ct">Примечание</span><p>Проверка парового ханта сравнивает внешние ключи в приемочной таблице, индекс UNIQUE в карточной таблице и ФК карты. <code>NOT NULL</code> И помните, что это будет просить вас о защите вашего проекта.</p></div>
+  <div class="callout note"><span class="ct">Примечание</span><p>Проверка охоты на баги сравнивает внешние ключи таблицы qabul, индекс UNIQUE таблицы karta и FK карты. Не забудьте и про <code>NOT NULL</code> — на защите вашего проекта об этом обязательно спросят.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: ядро схемы marketplays</h3>
-    <p>Создайте 4 таблицы для Marketplays , похожих на Grapevine (напишите названия столбцов точно так же). <span class="xp">+ 60 ОК</span></p>
+    <h3>Уровень босса: ядро схемы маркетплейса</h3>
+    <p>Создайте 4 связанные таблицы для маркетплейса вроде Uzum (названия столбцов пишите именно так). <span class="xp">+60 XP</span></p>
     <ul>
-      <li><code>sotuvchi(id, nomi)</code> является обязательным и единственным.</li>
-      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code> продавец обязателен, продавца нельзя удалить при наличии проданного товара (RESTRICT); цена &gt; 0 (CHECK)</li>
+      <li><code>sotuvchi(id, nomi)</code> — nomi обязательное и уникальное.</li>
+      <li><code>mahsulot(id, sotuvchi_id, nomi, narx)</code> — продавец обязателен, продавца с проданным товаром удалить нельзя (RESTRICT); narx &gt; 0 (CHECK).</li>
       <li><code>buyurtma(id, xaridor, sana)</code>.</li>
-      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code> PK (order_id, product_id); если вы удалите заказ , то и строки также будут удалены (CASCADE); продукт не будет удален (RESTRICT); &gt;= 1.</li>
+      <li><code>buyurtma_qatori(buyurtma_id, mahsulot_id, soni, narx)</code> — PK (buyurtma_id, mahsulot_id); при удалении заказа удаляются и его строки (CASCADE); товар не удаляется (RESTRICT); soni &gt;= 1.</li>
     </ul>
-    <p>Затем данные тестирования: 1 продавец, 2 продукта, 1 заказ и в нем 2 строки. <b>Совет:</b> создать таблицы в порядке отцов → детей; сохранить цену на строке (цена заказа) преднамеренная денормализация для исторических данных.</p>
-    <div class="w-sql" data-title="Ядро Marketpleys" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
+    <p>Затем добавьте тестовые данные: 1 продавца, 2 товара, 1 заказ и в нём 2 строки. <b>Подсказка:</b> создавайте таблицы в порядке «родитель → потомок»; хранить цену и в строке заказа (цену на момент заказа) — это намеренная денормализация ради исторических данных.</p>
+    <div class="w-sql" data-title="Ядро маркетплейса" data-rows="16" data-tekshir="SELECT 'mahsulot' AS jadval, [table], [from], on_delete FROM pragma_foreign_key_list('mahsulot') UNION ALL SELECT 'qator', [table], [from], on_delete FROM pragma_foreign_key_list('buyurtma_qatori') UNION ALL SELECT 'pk', name, pk, NULL FROM pragma_table_info('buyurtma_qatori') WHERE pk &gt; 0 UNION ALL SELECT 'soni', (SELECT COUNT(*) FROM sotuvchi), (SELECT COUNT(*) FROM mahsulot), (SELECT COUNT(*) FROM buyurtma_qatori) ORDER BY 1, 2, 3">
     <script type="text/plain" class="baza">
 PRAGMA foreign_keys = ON;
     </script>
@@ -1245,20 +1245,20 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Что такое внешний ключ, и какой тип целостности он обеспечивает?</summary><p>Это столбец, который ссылается на родительскую таблицу ПК. Он обеспечивает референциальную целостность: невозможно сослаться на несуществующую запись-родителя.</p></details>
-    <details class="qa"><summary>Почему в 1:N ФК находится на много сторонах?</summary><p>Каждый столбец содержит одно значение. Билет относится только к одному рейсу <code>chipta.reys_id</code> В противном случае рейсу придется поместить несколько идентификаторов билетов в одну ячейку.</p></details>
-    <details class="qa"><summary>В: Какие преимущества в использовании промежуточной таблицы?</summary><p>Сохраняется 1NF, проверяются оба FK, структурный PK запрещает повторение, создаётся место для собственных атрибутов связи (балл, величина, дата), работают JOIN и индексы.</p></details>
-    <details class="qa"><summary>Как выбрать CASCADE, RESTRICT и SET NULL?</summary><p>По бизнес-правилу: ребенок живет и умирает вместе с отцом (композиция) CASCADE; история ребенка важна (денежные, отчетность) RESTRICT; ребенок независим, а отец доброволен SET NULL.</p></details>
-    <details class="qa"><summary>Когда нужна связь 1:1?</summary><p>Когда выделяются малоиспользуемые или конфиденциальные атрибуты (ученик и паспортные данные), когда требуются различные права доступа, или когда дополнительная часть пуста в большом количестве записей.</p></details>
-    <details class="qa"><summary>Приведите пример.</summary><p>ФК , ссылающийся на собственный PK таблицы: <code>kategoriya.ota_id</code>, <code>xodim.rahbar_id</code>. Позволяет сохранять иерархии в бесконечной глубине.</p></details>
-    <details class="qa"><summary>Что такое "мягкое удаление" и как оно влияет на ссылки?</summary><p>Запись не будет удалена, но <code>holat = 'bekor'</code> либо <code>ochirilgan_vaqt</code> ФК не нарушаются, история сохраняется; но в запросах нужно фильтровать по этому столбцу.</p></details>
-    <details class="qa"><summary>Что особенного в работе с ФК в SQLite?</summary><p>Проверка ФК открыта в стандартном режиме: при каждом подключении <code>PRAGMA foreign_keys = ON</code> нужны. <code>pragma_foreign_key_list('jadval')</code> По этой ссылке вы можете просмотреть существующие ФК.</p></details>
+    <details class="qa"><summary>Что такое внешний ключ и какой вид целостности он обеспечивает?</summary><p>Это столбец дочерней таблицы, который ссылается на PK родительской. Он обеспечивает ссылочную целостность (referential integrity): сослаться на несуществующую родительскую запись нельзя.</p></details>
+    <details class="qa"><summary>Почему в связи 1:N внешний ключ стоит на стороне «много»?</summary><p>Один столбец хранит одно значение. Билет относится только к одному рейсу — значит, <code>chipta.reys_id</code> достаточно одного значения. В обратном случае пришлось бы помещать в одну ячейку рейса много ID билетов.</p></details>
+    <details class="qa"><summary>Каковы преимущества реализации M:N через промежуточную таблицу?</summary><p>Сохраняется 1NF, проверяются оба FK, составной PK запрещает повторы, появляется место для собственных атрибутов связи (балл, количество, дата), работают JOIN и индексы.</p></details>
+    <details class="qa"><summary>Как выбрать между CASCADE, RESTRICT и SET NULL?</summary><p>По бизнес-правилу: если потомок живёт и умирает вместе с родителем (композиция) — CASCADE; если важна история потомка (деньги, отчётность) — RESTRICT; если потомок самостоятелен, а родитель необязателен — SET NULL.</p></details>
+    <details class="qa"><summary>Когда нужна связь 1:1?</summary><p>Чтобы отделить редко используемые или конфиденциальные атрибуты (студент и паспортные данные), когда нужны разные права доступа или когда необязательная часть у многих записей пуста.</p></details>
+    <details class="qa"><summary>Что такое ссылка на саму себя? Приведите пример.</summary><p>Это FK, ссылающийся на PK своей же таблицы: <code>kategoriya.ota_id</code>, <code>xodim.rahbar_id</code>. Он позволяет хранить иерархии неограниченной глубины.</p></details>
+    <details class="qa"><summary>Что такое «мягкое удаление» (soft delete) и как оно влияет на связи?</summary><p>Запись не удаляется, а помечается: <code>holat = 'bekor'</code> или <code>ochirilgan_vaqt</code>. FK не нарушаются, история сохраняется, но в запросах нужно фильтровать по этому столбцу.</p></details>
+    <details class="qa"><summary>В чём особенность работы с FK в SQLite?</summary><p>По умолчанию проверка FK выключена: в каждом соединении нужна команда <code>PRAGMA foreign_keys = ON</code>. Посмотреть существующие FK можно через <code>pragma_foreign_key_list('jadval')</code>.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Проектирование баз данных, создание таблиц и связей между ними</b> (10 часов). Для системы вашего варианта подготовьте: ER-диаграмму (не менее 6 основ), матрицу связей (тип, обязательность, ON DELETE и основание), полный скрипт SQLite (CREATE TABLE + тестовые INSERT) и отчет теста нарушения.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). Для системы из вашего варианта подготовьте ER-диаграмму (не менее 6 сущностей), матрицу связей (тип, обязательность, ON DELETE и обоснование), полный скрипт SQLite (CREATE TABLE + тестовые INSERT) и отчёт о «тесте на слом».</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Автовокзал: маршрут, рейс, автобус, водитель, пассажир, билет, возврат билета.",
    "Oilaviy poliklinika: bemor, tibbiy karta (1:1), shifokor, mutaxassislik, qabul, tashxis, retsept (M:N dori).",
@@ -1275,23 +1275,23 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>ЭР-диаграмма полная: сущности, кардинальность и обязательность правильно обозначены</td><td>1</td></tr>
-    <tr><td>Матрица ссылок: каждое из которых основано на бизнес-правиле ON DELETE</td><td>1</td></tr>
-    <tr><td>SQL-скрипт без ошибок; интервал M:N, таблица 1:1 или иерархия выполнены правильно</td><td>2</td></tr>
-    <tr><td>Тестирование срыва: доказано, что не менее 3 ограничений работают, есть запрос на проверку с JOIN</td><td>1</td></tr>
+    <tr><td>ER-диаграмма полная: сущности, кардинальность и обязательность отмечены верно</td><td>1</td></tr>
+    <tr><td>Матрица связей: каждый ON DELETE обоснован бизнес-правилом</td><td>1</td></tr>
+    <tr><td>SQL-скрипт без ошибок; промежуточная таблица M:N, связь 1:1 или иерархия реализованы правильно</td><td>2</td></tr>
+    <tr><td>«Тест на слом»: доказана работа не менее 3 ограничений, есть проверочный запрос с JOIN</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>ФК мост</b>Связь должна жить не в начале программирования, а внутри частицы: тогда нет записей сирот.</div>
-    <div><b>По многим сторонам</b>ФК в 1:N на детской таблице; М:Н промежуточная таблица и структурный ключ.</div>
-    <div><b>1:1 = ФК + UNIQUE</b>1:1 на основе без UNIQUE будет 1:N.</div>
-    <div><b>Обязательность</b>NOT NULL Отсутствует запись; разрешение NULL Выборная ссылка.</div>
-    <div><b>Политика от бизнеса</b>CASCADE композиция, RESTRICT деньги и история, SET NULL независимый ребенок.</div>
-    <div><b>Проверка декомпозиции</b>Не думайте, что каждое ограничение работает, пока вы не опробовали его с неверным INSERT/DELETE.</div>
-    <div><b>Артефакт</b>Матрица соединений + физический скрипт Раздел Модель данных проектной документации.</div>
+    <div><b>FK — это мост</b>Связь должна жить не в голове программиста, а в самой базе: тогда не будет записей-сирот.</div>
+    <div><b>На стороне «много»</b>В 1:N внешний ключ находится в дочерней таблице; M:N — промежуточная таблица с составным ключом.</div>
+    <div><b>1:1 = FK + UNIQUE</b>Без UNIQUE связь 1:1 на диаграмме превращается в базе в 1:N.</div>
+    <div><b>Обязательность</b>NOT NULL — «не живёт без родительской записи»; разрешён NULL — связь необязательна.</div>
+    <div><b>Политику задаёт бизнес</b>CASCADE — композиция, RESTRICT — деньги и история, SET NULL — самостоятельный потомок.</div>
+    <div><b>Проверяйте на слом</b>Не считайте, что ограничение работает, пока не проверите его неверным INSERT/DELETE.</div>
+    <div><b>Артефакт</b>Матрица связей + физический скрипт — это раздел «Модель данных» проектного документа.</div>
   </div>
 </section>
 <section class="final" id="natija">

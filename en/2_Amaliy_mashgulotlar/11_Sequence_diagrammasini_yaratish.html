@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "Creating a Sequence diagram", "lead": "Use Case (practical class 9) showed “who does what”, Activity (practical class 10) “in what order”. Today we answer the subtlest question: <b>which object sends which message to whom, and when?</b> You will draw on a sequence diagram the conversation that happens inside the system when the “Place order” button is pressed on Uzum Market — the messages between the cart, controller, warehouse, Payme/Click gateway and notification service — check it and derive from it the methods of the future classes.", "duration": "2 academic hours (80 minutes)", "goals": ["You can separate the lifelines and messages of a sequence diagram from use case scenarios and activity diagrams", "you will be able to draw synchronous, asynchronous, return and create messages with the correct notation", "You'll be able to recognize when to use the alt, opt, loop and par fragments so that you can write guards correctly", "You can divide the message stream into layers using a boundarycontrolentity (BCE) pattern", "You can check the consistency of a diagram (response to each synchronous call, no layer jumps)", "You can generate a list of methods for a class diagram from messages in the sequence diagram"], "plan": ["Creating a Sequence diagram"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "Creating a Sequence diagram", "lead": "Use Case (practical class 9) showed “who does what”, Activity (practical class 10) “in what order”. Today we answer the subtlest question: <b>which object sends which message to whom, and when?</b> You will draw on a sequence diagram the conversation that happens inside the system when the “Place order” button is pressed on Uzum Market — the messages between the cart, controller, warehouse, Payme/Click gateway and notification service — check it and derive from it the methods of the future classes.", "duration": "2 academic hours (80 minutes)", "goals": ["identify the participants (lifelines) and messages of a sequence diagram from a use case scenario and an activity diagram", "draw synchronous, asynchronous, return and create messages with the correct notation", "decide when to use alt, opt, loop and par fragments and write guard conditions correctly", "distribute the message flow across layers following the boundary–control–entity (BCE) pattern", "check the consistency of a diagram (every synchronous call has a reply, no layers are skipped)", "derive a list of methods for a class diagram from the messages in a sequence diagram"], "plan": ["Creating a Sequence diagram"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can separate the lifelines and messages of a sequence diagram from use case scenarios and activity diagrams</li><li>you will be able to draw synchronous, asynchronous, return and create messages with the correct notation</li><li>You'll be able to recognize when to use the alt, opt, loop and par fragments so that you can write guards correctly</li><li>You can divide the message stream into layers using a boundarycontrolentity (BCE) pattern</li><li>You can check the consistency of a diagram (response to each synchronous call, no layer jumps)</li><li>You can generate a list of methods for a class diagram from messages in the sequence diagram</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a Sequence diagram</li></ol></div></div><div class="pyto"><p>Before drawing a sequence diagram , answer one question: <b>Which use case scenario is this diagram representing?</b> One diagram one scenario. Trying to fit everything into a single diagram is a common pitfall for teachers.</p></div></section>
-<div class="hook"><b class="q">What happens in the 2 seconds after you press "Give" button?</b><p>For you, it's one click and the message is Accepted. And inside the system there's a whole conversation: The basket screen asks the controller to create an order, the controller asks the warehouse for a reservation, then asks Payme or Click to withdraw money, waits for a response, if successful tells the notification service "Send SMS" and returns your number without waiting for anyone. If the payment is declined, the stock in the warehouse must be cancelled, otherwise the product will be rejected. <b>incorrectly guessing the message sequence</b> A sequence diagram is a way to recreate that conversation on paper.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify the participants (lifelines) and messages of a sequence diagram from a use case scenario and an activity diagram</li><li>draw synchronous, asynchronous, return and create messages with the correct notation</li><li>decide when to use alt, opt, loop and par fragments and write guard conditions correctly</li><li>distribute the message flow across layers following the boundary–control–entity (BCE) pattern</li><li>check the consistency of a diagram (every synchronous call has a reply, no layers are skipped)</li><li>derive a list of methods for a class diagram from the messages in a sequence diagram</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a Sequence diagram</li></ol></div></div><div class="pyto"><p>Before drawing a Sequence diagram, answer one question: <b>which scenario of which use case is this diagram?</b> One diagram — one scenario. Trying to put “everything into one diagram” is a trap that even master's students often fall into.</p></div></section>
+<div class="hook"><b class="q">What happens in the 2 seconds after you press “Place order”?</b><p>For you it is one click and the message “Order accepted”. Inside the system a whole conversation takes place: the cart screen asks the controller to create an order, the controller asks the warehouse to reserve the goods, then asks the Payme or Click gateway to charge the money, waits for the answer, on success tells the notification service “send an SMS” and returns the order number to you without waiting for anyone. If the payment is declined, the warehouse reservation must be cancelled, otherwise the goods stay “hanging”. Such errors are born not in the code but in <b>thinking wrongly about the sequence of messages</b>. A Sequence diagram is the tool for “rehearsing” exactly this conversation on paper.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">These are eight terms that we use in practice, and before you click on the card, try to give us a definition.</p>
+  <p class="lead-p">The 8 terms used in this practical class. Before clicking a card, try to say the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Sequence diagram","d":"UML interaction diagram: shows the messages between participants <b>from top to bottom in time</b> as saying, \"I don't know\"."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Sequence diagram</strong> A UML interaction diagram that shows the messages exchanged between participants in a single scenario, with their chronological order. Horizontal arrow <b>who</b> (participants), vertical axis <b>when</b> (time flows from top to bottom). The diagram shows the dynamic behavior of a system and is the second step in the four-step path we saw in lesson 7: Use Case → <b>Sequence</b> → Class → State</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>A Sequence diagram</strong> is a UML interaction diagram that depicts the messages exchanged between participants within one scenario, in their order in time. The horizontal axis is <b>who</b> (the participants), the vertical axis is <b>when</b> (time flows from top to bottom). The diagram shows the dynamic behaviour of the system and is the second step of the four-step path seen in Lecture 7: Use Case → <b>Sequence</b> → Class → State.</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 340" role="img" aria-label="Sequence diagram of clinic enrolment">
+    <svg viewBox="0 0 720 340" role="img" aria-label="Sequence diagram of booking in a clinic queue">
       <defs>
         <pattern id="a11-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a11-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -677,24 +677,24 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <circle cx="90" cy="18" r="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
         <path d="M90 24V38M80 30H100M90 38L82 48M90 38L98 48" stroke="#7DD3FC" stroke-width="1.5" fill="none"/>
-        <text x="90" y="62" fill="#7DD3FC" text-anchor="middle">The patient</text>
+        <text x="90" y="62" fill="#7DD3FC" text-anchor="middle">Patient</text>
         <rect x="195" y="30" width="130" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
         <text x="260" y="52" fill="#7DD3FC" text-anchor="middle">:YozilishUI</text>
         <rect x="375" y="30" width="150" height="34" rx="3" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.5"/>
-        <text x="450" y="52" fill="#FDE68A" text-anchor="middle">This is the controller:</text>
+        <text x="450" y="52" fill="#FDE68A" text-anchor="middle">:NavbatController</text>
         <rect x="570" y="30" width="120" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
-        <text x="630" y="52" fill="#7DD3FC" text-anchor="middle">Schedule:</text>
+        <text x="630" y="52" fill="#7DD3FC" text-anchor="middle">:Jadval</text>
         <path d="M90 68V325M260 64V325M450 64V325M630 64V325" stroke="#AFC6E2" stroke-opacity=".55" stroke-dasharray="5 5"/>
         <rect x="253" y="78" width="14" height="230" fill="#13284A" stroke="#7DD3FC"/>
         <rect x="443" y="108" width="14" height="182" fill="#13284A" stroke="#FDE68A"/>
         <rect x="623" y="138" width="14" height="36" fill="#13284A" stroke="#7DD3FC"/>
         <rect x="623" y="220" width="14" height="30" fill="#13284A" stroke="#7DD3FC"/>
         <path d="M92 84H250" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="170" y="78" fill="#EAF4FF" text-anchor="middle" font-size="11">1: writing ((doctor, date)</text>
+        <text x="170" y="78" fill="#EAF4FF" text-anchor="middle" font-size="11">1: yozil(shifokor, sana)</text>
         <path d="M268 114H440" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="355" y="108" fill="#EAF4FF" text-anchor="middle" font-size="11">2: free (slot)</text>
+        <text x="355" y="108" fill="#EAF4FF" text-anchor="middle" font-size="11">2: bandQil(slot)</text>
         <path d="M458 144H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="540" y="138" fill="#EAF4FF" text-anchor="middle" font-size="11">3: is it ((slot)</text>
+        <text x="540" y="138" fill="#EAF4FF" text-anchor="middle" font-size="11">3: bandmi(slot)</text>
         <path d="M622 170H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
         <text x="540" y="164" fill="#AFC6E2" text-anchor="middle" font-size="11">false</text>
         <rect x="235" y="188" width="465" height="125" fill="none" stroke="#34D399" stroke-width="1.4"/>
@@ -702,31 +702,31 @@ code{color:var(--accent)}
         <text x="252" y="202" fill="#34D399" font-weight="600" font-size="11">alt</text>
         <text x="290" y="203" fill="#34D399" font-size="11">[slot free]</text>
         <path d="M458 226H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="540" y="220" fill="#EAF4FF" text-anchor="middle" font-size="11">4: save (receive)</text>
+        <text x="540" y="220" fill="#EAF4FF" text-anchor="middle" font-size="11">4: saqla(qabul)</text>
         <path d="M622 248H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
         <text x="540" y="243" fill="#AFC6E2" text-anchor="middle" font-size="11">qabul_id</text>
         <path d="M235 262H700" stroke="#34D399" stroke-dasharray="7 5"/>
         <text x="290" y="277" fill="#34D399" font-size="11">[else]</text>
         <path d="M442 290H270" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
-        <text x="355" y="285" fill="#AFC6E2" text-anchor="middle" font-size="11">The time band</text>
+        <text x="355" y="285" fill="#AFC6E2" text-anchor="middle" font-size="11">“time taken”</text>
       </g>
     </svg>
-    <figcaption><b>Figure 11.1 is shown below.</b> Clinic sign-up: actor, three lifelines, activity blocks, sync and reply messages, and <code>alt</code> the fragment</figcaption>
+    <figcaption><b>Figure 11.1.</b> Booking at a clinic: an actor, three lifelines, activation bars, synchronous and return messages and an <code>alt</code> fragment</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 11.1: Symbols of the sequence diagram</div>
+  <div class="table-wrap"><div class="cap">Table 11.1. Sequence diagram notation</div>
   <table><thead><tr><th>Element</th><th>Indicator</th><th>When it is used</th></tr></thead><tbody>
-    <tr><td><b>Life line</b></td><td>rectangle (or an actor ' s room) + a downward slant</td><td>one for each participant; name <code>nom:Klass</code> or <code>:Klass</code></td></tr>
-    <tr><td><b>Block of activity</b></td><td>thin rectangle over the line</td><td>the interval in which an object is executing a method or waiting for a response</td></tr>
-    <tr><td><b>Synchronous message</b></td><td>a continuous line, <b>completed</b> three</td><td>required and expected result: <code>zaxiralash()</code>, <code>tolovSorash()</code></td></tr>
-    <tr><td><b>Asynchronous message</b></td><td>a continuous line, <b>open</b> three</td><td>Send and forget: SMS, push, event in the queue</td></tr>
-    <tr><td><b>The Answer</b></td><td>long line, open triangle</td><td>synchronous call result; can be omitted if precision is not added</td></tr>
-    <tr><td><b>Creating (create)</b></td><td>to the beginning of a new lifeline with the dash create</td><td>object is created during the scenario: <code>b1:Buyurtma</code></td></tr>
-    <tr><td><b>Deleted</b></td><td>major at the end of life line <b>X</b></td><td>object disappears within the scenario (temporary basket, session)</td></tr>
-    <tr><td><b>Fragments</b></td><td>frame, operator in the left corner</td><td><code>alt</code> competition, <code>opt</code> voluntary <code>loop</code> repeated <code>par</code> is parallel, <code>ref</code> link to another diagram</td></tr>
+    <tr><td><b>Lifeline</b></td><td>a rectangle (or an actor stick figure) + a dashed line downwards</td><td>one for each participant; the name is <code>name:Class</code> or <code>:Class</code></td></tr>
+    <tr><td><b>Activation bar</b></td><td>a thin rectangle on the line</td><td>the interval during which the object executes a method or waits for a reply</td></tr>
+    <tr><td><b>Synchronous message</b></td><td>a solid line with a <b>filled</b> arrowhead</td><td>a result is needed and awaited: <code>zaxiralash()</code>, <code>tolovSorash()</code></td></tr>
+    <tr><td><b>Asynchronous message</b></td><td>a solid line with an <b>open</b> arrowhead</td><td>“send and forget”: SMS, push, an event put into a queue</td></tr>
+    <tr><td><b>Reply</b></td><td>a dashed line with an open arrowhead</td><td>the result of a synchronous call; it may be omitted if it adds no clarity</td></tr>
+    <tr><td><b>Create</b></td><td>a dashed line marked “create” to the head of a new lifeline</td><td>an object is born during the scenario: <code>b1:Buyurtma</code></td></tr>
+    <tr><td><b>Destroy</b></td><td>a large <b>X</b> at the end of the lifeline</td><td>the object disappears within the scenario (temporary cart, session)</td></tr>
+    <tr><td><b>Fragments</b></td><td>a frame with the operator in the left corner</td><td><code>alt</code> — choice, <code>opt</code> — optional, <code>loop</code> — repetition, <code>par</code> — parallel, <code>ref</code> — reference to another diagram</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">The ECB standard</span><p>The easiest way to keep a sequence diagram organized is by placing participants in three roles , from left to right: actor → <b>Boundary</b> (screen, API, external gate adapter) → <b>The Control</b> (scenario controller or service) → <b>The Entity</b> (Data objects or their repositories, such as Build, Receive, and Backup) Rule: <b>actor only talks to boundary</b>This then goes directly to the layered architecture in Figure 11.</p></div>
+  <div class="callout info"><span class="ct">The BCE pattern</span><p>The easiest way to keep a Sequence diagram tidy is to arrange participants from left to right by three roles: actor → <b>Boundary</b> (screen, API, adapter of an external gateway) → <b>Control</b> (the controller or service that drives the scenario) → <b>Entity</b> (data objects such as Order, Appointment, Grade, or their repository). The rule: <b>the actor talks only to the boundary</b>, the boundary does not go to an entity directly — everything goes through control. Later this turns directly into the layered architecture of Lecture 11.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In a sequence diagram, time flows from left to right.","a":false,"e":"The time <b>from top to bottom</b> And in the horizontal axis, you have participants."},
@@ -738,27 +738,27 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Sequence diagram" data-sub="Practical 11">
   <h2>Creating a Sequence diagram</h2>
-  <p class="lead-p">Practice artifact of your project <b>The interaction model</b> section: a sequence diagram of the base scenario for at least one use case, one <code>alt</code> We're going to draw two samples together, and then you can assemble them yourself in the constructor.</p>
+  <p class="lead-p">The artifact of this practical class is the <b>“Interaction model”</b> section of your project: a sequence diagram of the main scenario for at least one use case, one <code>alt</code> fragment and the list of methods derived from it. First we draw two examples together, then you assemble one yourself in the builder.</p>
 
-  <div class="table-wrap"><div class="cap">Table 11.2 From use case to sequence diagram: 6-step recipe</div>
+  <div class="table-wrap"><div class="cap">Table 11.2. From a use case to a sequence diagram: a 6-step recipe</div>
   <table><thead><tr><th>№</th><th>Step</th><th>Source</th><th>Result</th></tr></thead><tbody>
-    <tr><td>1</td><td>Select the Scenario</td><td>use case specification (practice 9)</td><td>UC-03 Placing an order, mainstream</td></tr>
-    <tr><td>2</td><td>Separate the participants</td><td>horses in the scenario + BCE</td><td>actor, boundary, control, entity or services</td></tr>
-    <tr><td>3</td><td>Write messages to</td><td>steps of the scenario, actions of activity (practice 10)</td><td>List of who → to whom: what</td></tr>
-    <tr><td>4</td><td>Select the message type</td><td>Do we really need an answer?</td><td>synchronous / asynchronous / reply</td></tr>
-    <tr><td>5</td><td>Adding Fragments</td><td>decisions and cycles in the activity</td><td><code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></td></tr>
-    <tr><td>6</td><td>Check for consistency</td><td>class diagram, use case</td><td>each message method; response to each synchronous call</td></tr>
+    <tr><td>1</td><td>Choose the scenario</td><td>use case specification (practical class 9)</td><td>“UC-03 Place an order, main flow”</td></tr>
+    <tr><td>2</td><td>Identify the participants</td><td>nouns in the scenario + BCE</td><td>actor, boundary, control, entity/services</td></tr>
+    <tr><td>3</td><td>Write the messages</td><td>scenario steps, activity actions (practical class 10)</td><td>a list of “who → to whom : what”</td></tr>
+    <tr><td>4</td><td>Choose the message type</td><td>is a reply needed? is waiting required?</td><td>synchronous / asynchronous / reply</td></tr>
+    <tr><td>5</td><td>Add fragments</td><td>decisions and loops in the activity diagram</td><td><code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></td></tr>
+    <tr><td>6</td><td>Check consistency</td><td>class diagram, use case</td><td>every message is a method; every synchronous call has a reply</td></tr>
   </tbody></table></div>
 
-  <h3>Example assignment: 1 , Market of grapes Delivery of seedlings</h3>
-  <p><b>Condition:</b> The mainstream of UC Order Delivery: the buyer clicks on Customize in the basket; the system creates an order, stocks goods in a warehouse, withdraws money through a payment gateway (Pay/Click), sends an SMS to the buyer and displays the order number.</p>
+  <h3>Worked example 1. Uzum Market — “Place an order”</h3>
+  <p><b>Task:</b> the main flow of the UC “Place an order”: the buyer presses “Checkout” in the cart; the system creates an order, reserves the goods in the warehouse, charges the money through a payment gateway (Payme/Click), sends the buyer an SMS and shows the order number. Alternative flow: if the payment is declined, the reservation is cancelled and the buyer sees a message.</p>
   <ol class="steps">
-    <li><div class="st-title">Routing participants by BCE</div><p>Left to right: <b>The Buyer</b> (player) → <code>:SavatchaUI</code> (boundary) → <code>:BuyurtmaController</code> (control) → <code>:OmborServis</code>, <code>:ToluvShlyuzi</code>, <code>:BildirishnomaServis</code>The payment gateway is an external system, and its adapter is also a boundary, but only the controller talks to it.</p></li>
-    <li><div class="st-title">First message from the actor</div><p><code>1: rasmiylashtirish()</code> Buyer → WarehouseUI. The actor's message always comes to the interface; the buyer cannot call the warehouse server .</p></li>
-    <li><div class="st-title">The controller manages the script</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller. Then the controllers in order: <code>3: zaxiralash(tovarlar)</code> → The answer <code>zaxira_ok</code>; <code>4: tolovSorash(summa)</code> → Gateway, answer <code>tasdiq_id</code>Both are synchronous: you can't go to the next step without a result.</p></li>
-    <li><div class="st-title">Asynchronize the unexpected task</div><p><code>5: smsYubor(buyurtma)</code> → NotificationService Open three-way arrow. Even if the SMS is delayed by a few seconds, the customer should see the number immediately. An asynchronous message will not have a reply arrow drawn.</p></li>
-    <li><div class="st-title">sub-fragment: the result of payment</div><p>the part after news item No 4 <code>alt</code> boxed in: <code>[tasdiqlandi]</code> SMS and number; <code>[rad etildi]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → Storage and UI Not charged. Forgetting the second part Causes a backup error in real projects</p></li>
-    <li><div class="st-title">Return the answers in a chain</div><p><code>buyurtma_raqami</code> Controller → UI, then the UI tells the client Option No... accepted. Each block of activity closes with its own response.</p></li>
+    <li><div class="st-title">Arrange the participants by BCE</div><p>From left to right: <b>Buyer</b> (actor) → <code>:SavatchaUI</code> (boundary) → <code>:BuyurtmaController</code> (control) → <code>:OmborServis</code>, <code>:ToluvShlyuzi</code>, <code>:BildirishnomaServis</code>. The payment gateway is an external system; its adapter also counts as a boundary, but only the controller talks to it.</p></li>
+    <li><div class="st-title">The first message comes from the actor</div><p><code>1: rasmiylashtirish()</code> — Buyer → SavatchaUI. The actor's message always goes to the interface; the buyer “cannot call” the warehouse service.</p></li>
+    <li><div class="st-title">The controller drives the scenario</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller. Then the controller in turn: <code>3: zaxiralash(tovarlar)</code> → Warehouse, reply <code>zaxira_ok</code>; <code>4: tolovSorash(summa)</code> → Gateway, reply <code>tasdiq_id</code>. Both are synchronous: you cannot move to the next step without the result.</p></li>
+    <li><div class="st-title">Make work you do not wait for asynchronous</div><p><code>5: smsYubor(buyurtma)</code> → BildirishnomaServis — an arrow with an open head. Even if the SMS is delayed by a few seconds, the buyer must see the number at once. No reply arrow is drawn for an asynchronous message.</p></li>
+    <li><div class="st-title">alt fragment: the payment result</div><p>Put the part after message 4 into an <code>alt</code> frame: <code>[confirmed]</code> — the SMS and the number; <code>[declined]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → Warehouse and “Payment failed” to the UI. Forgetting the second compartment is the cause of the “hanging reservation” bug in real projects.</p></li>
+    <li><div class="st-title">Return the replies back along the chain</div><p><code>buyurtma_raqami</code> Controller → UI, then the UI shows the buyer “Order No. … accepted”. Every activation bar is closed with its own reply.</p></li>
   </ol>
 
   <pre class="code"><span class="code-cap">PlantUML text (draw it in diagrams.net or on planttext.com)</span>@startuml
@@ -783,19 +783,19 @@ else natija = rad etildi
 end
 UI --&gt; Xaridor : natija ekrani
 @enduml</pre>
-  <div class="callout tip"><span class="ct">Advice of the designer</span><p>In the PlantUML <code>-&gt;</code> synchronous <code>-&gt;&gt;</code> asynchronous (open end), <code>--&gt;</code> Answer: The text-based diagram is stored in Git and it's easy to compare changes It's recommended that you version the diagrams this way for your master project.</p></div>
+  <div class="callout tip"><span class="ct">Designer's tip</span><p>In PlantUML <code>-&gt;</code> is synchronous, <code>-&gt;&gt;</code> is asynchronous (open head) and <code>--&gt;</code> is a reply. A diagram in text form is stored in Git and changes are easy to compare — in your master's project it is recommended to version diagrams this way.</p></div>
 
-  <h3>Model assignment 2 HEMIS teacher gives a grade (loop and opt)</h3>
-  <p><b>Condition:</b> The teacher opens the log, scores for each student in the group and clicks Save. The system checks every score from 0 to 100; if it's less than 55, it sends an asynchronous message to the dean.</p>
+  <h3>Worked example 2. HEMIS — a teacher enters grades (loop and opt)</h3>
+  <p><b>Task:</b> a teacher opens the grade sheet, enters a score for each student in the group and presses “Save”. The system checks that each score is in the range 0–100 and saves it; if the score is below 55, it sends an asynchronous message to the dean's office.</p>
   <ol class="steps">
     <li><div class="st-title">Participants</div><p><b>Teacher</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code> (entity store) and <code>:DekanatXabar</code>.</p></li>
-    <li><div class="st-title">Loop Fragment</div><p><code>loop [har bir talaba uchun]</code> within: <code>bahoSaqla(talaba_id, ball)</code> UI → Controller is <code>tekshir(ball)</code> of controller <b>message to itself</b> (self-message: the arrow returns to its life line), <code>saqla(baho)</code> → Repo and response.</p></li>
-    <li><div class="st-title">opt fragment in a loop</div><p><code>opt [ball &lt; 55]</code>: <code>qarzdorXabari(talaba_id)</code> → Dean of the CollegeMessage, asynchronous. <code>opt</code> There is no else section <code>alt</code>If the condition is not met, nothing happens.</p></li>
-    <li><div class="st-title">Think about optimization</div><p>30 students 30 in a loop <code>saqla()</code>. The designer asks the question: all in one <code>saqlaRoyxat(baholar)</code> A sequence diagram shows the performance problem before you write code.</p></li>
+    <li><div class="st-title">loop fragment</div><p>Inside <code>loop [for each student]</code>: <code>bahoSaqla(talaba_id, ball)</code> UI → Controller, <code>tekshir(ball)</code> — the controller's <b>message to itself</b> (self-message: the arrow returns to its own lifeline), <code>saqla(baho)</code> → Repo and the reply.</p></li>
+    <li><div class="st-title">opt fragment inside the loop</div><p><code>opt [ball &lt; 55]</code>: <code>qarzdorXabari(talaba_id)</code> → DekanatXabar, asynchronous. <code>opt</code> is an <code>alt</code> without an else compartment; if the condition is not met, nothing happens.</p></li>
+    <li><div class="st-title">Think about optimization</div><p>30 students — 30 calls of <code>saqla()</code> inside the loop. Here the designer asks a question: could they all be sent in a single <code>saqlaRoyxat(baholar)</code> call? A sequence diagram reveals a performance problem before any code is written.</p></li>
   </ol>
 
-  <h3>Designer: send messages in order</h3>
-  <p>Select a scenario. Click the following cards <b>in chronological order</b> Click to see each of the following arrows appear on the diagram. <b>distractors</b> There's layer jumping, asynchronous message response and so on. Check provides commentary for each arrow, Execute provides playback of messages one by one.</p>
+  <h3>Builder: place the messages in order</h3>
+  <p>Choose a scenario. Click the cards below <b>in time order</b> — each one lands on the diagram as the next arrow. Among the cards there are <b>distractors</b>: skipping a layer, a reply to an asynchronous message and others. “Check” comments on every arrow, “Play” runs through the messages one by one.</p>
   <div class="card" id="a11-seq">
     <style>
       #a11-seq .a11-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -817,7 +817,7 @@ UI --&gt; Xaridor : natija ekrani
     <div class="a11-tabs"></div>
     <div class="a11-svg"></div>
     <div class="a11-pool"></div>
-    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: Check</button><button class="btn sm a11-play" type="button">:ik-ijro: Run</button><button class="btn sm a11-undo" type="button">← Get the latest</button><button class="btn sm a11-rst" type="button">:ik-takror: Again</button><span class="a11-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: Check</button><button class="btn sm a11-play" type="button">:ik-ijro: Run</button><button class="btn sm a11-undo" type="button">← Remove the last one</button><button class="btn sm a11-rst" type="button">:ik-takror: Again</button><span class="a11-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a11-fb"></div>
   </div>
   <script>
@@ -920,7 +920,7 @@ UI --&gt; Xaridor : natija ekrani
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Test the message logic"><script type="application/json">
+  <div class="w-trials" data-title="Test the logic of the messages"><script type="application/json">
   [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"How does the customer feel?","o":["The screen will remain closed for up to 10 seconds after you press Send button","Nothing Goes to the SMS background mode","The order will be created twice","SMS will not be sent at all"],"a":0},"result":"The screen <b>waiting</b>: the controller does not return a number to the UI until it waits for an SMS response.","why":"Synchronous message The sender's block of activity continues until a response is received.","more":"The solution is asynchronous message (event), which is the practical reason for the data exchange methods in Figure 12."},
    {"t":"forgotten section of alt","task":"<p>In the diagram <code>alt [to‘lov ok]</code> there is, but <code>[else]</code> The programmer wrote code based on the diagram.</p>","predict":{"q":"What happens to the storehouse when the ransom is rejected?","o":["It remains in a busy state The item is sold out Disappears from sale","Cancels automatically","Xaridorga yetkaziladi","Storage is self-cleaning"],"a":0},"result":"Backed up <b>will hang</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"This error is captured in the testing phase (Lecture 14) by negative-scenario tests, but it's much cheaper to capture on a diagram."},
    {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"What's the biggest problem?","o":["Business rules (limit, discount, check) are spread across the UI","The diagram doesn ' t look pretty","Storage service not working","The arrow remains long"],"a":0},"result":"Logic is <b>will spread</b> mobile app, web and checkout each replicate it separately.","why":"The BCE rule: the boundary only talks to the control.","more":"This is a diagram of the low dependence, high internal unity principle from talk 11."},
@@ -928,11 +928,11 @@ UI --&gt; Xaridor : natija ekrani
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>One diagram one use case scenario; time from top to bottom.</li>
-    <li>Synchronous filled three, waiting; asynchronous ?? open three, not waiting; answer dashed line.</li>
-    <li>alt = ifelse, opt = if, loop = repeat, par = parallel; the condition is in square brackets.</li>
-    <li>BCE: actor → boundary → control → entity; layer jump is an error sign.</li>
-    <li>Each message that arrives at the receiver class diagrams its method.</li>
+    <li>One diagram is one scenario of one use case; time runs from top to bottom.</li>
+    <li>Synchronous — filled head, waits; asynchronous — open head, does not wait; reply — dashed line.</li>
+    <li>alt = if–else, opt = if, loop = repetition, par = parallel; the condition goes in square brackets.</li>
+    <li>BCE: actor → boundary → control → entity; skipping a layer is a sign of an error.</li>
+    <li>Every message that reaches a receiver is its method in the class diagram.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-savat:</span><b>Marketplace</b>Cancelling the reservation when payment is declined is the else part of alt; forgetting it “loses” the goods.</div>
@@ -943,9 +943,9 @@ UI --&gt; Xaridor : natija ekrani
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks in easy → difficult order. 16 tasks are automatically checked, and 7 interaction model of your project.</p>
+  <p class="lead-p">Seven tasks ordered from easy to hard. Tasks 1–6 are checked automatically; task 7 is the interaction model of your project.</p>
 
-  <div class="w-match" data-title="1 . The symbol and its meaning"><script type="application/json">
+  <div class="w-match" data-title="1. Symbol and its meaning"><script type="application/json">
   [["Continuous line, filled triangle","synchronous message: the sender is waiting for a response"],
    ["Continuous line, open triangle","asynchronous message: the sender does not wait"],
    ["A straight line, an open triangle","javob (return) xabari"],
@@ -956,7 +956,7 @@ UI --&gt; Xaridor : natija ekrani
    ["Ramka «par»","groups of messages that are executed simultaneously"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2.Which fragment is needed?"><script type="application/json">
+  <div class="w-quiz" data-title="2. Which fragment is needed?"><script type="application/json">
   [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"Repeats for each element loop."},
    {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"Just one conditional, no else opt."},
    {"q":"Clinic: When the test result is ready, both an SMS and a push notification are sent to the patient and doctor simultaneously.","o":["par","loop","opt","alt"],"a":0,"e":"Two independent currents are parallel par."},
@@ -965,7 +965,7 @@ UI --&gt; Xaridor : natija ekrani
    {"q":"The courier application requests the status of an order from the server every 30 seconds, until it is delivered.","o":["loop","par","alt","opt"],"a":0,"e":"Repeat loop [state ≠ reached] until the condition is met."}]
   </script></div>
 
-  <div class="w-order" data-title="3. use case to sequence: step order"><script type="application/json">
+  <div class="w-order" data-title="3. From a use case to a sequence: the order of steps"><script type="application/json">
   ["Select a use case and one of its scenarios",
    "Separate the participants from the scenario and place them left-to-right in BCE",
    "Draw the actor ' s first message to a boundary",
@@ -975,7 +975,7 @@ UI --&gt; Xaridor : natija ekrani
    "Check consistency by comparing messages with methods in the class diagram"]
   </script></div>
 
-  <div class="w-tf" data-title="4.Is there something wrong with this diagram?"><script type="application/json">
+  <div class="w-tf" data-title="4. Is there an error in this diagram?"><script type="application/json">
   [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
    {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
    {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
@@ -984,7 +984,7 @@ UI --&gt; Xaridor : natija ekrani
    {"s":"If an object is created during a script, its life-line begins where the message \"create\" comes from, not at the top of the diagram.","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . Statistics of messages" data-desc="The first line is the number of messages n, the next n lines are the messages: «kimdan;kimga;tur;nom» (tur: sync, async or return). Print three lines: «sync: X», «async: Y», «return: Z»." data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <div class="w-py" id="py-1" data-title="5. Message statistics" data-desc="The first line is the number of messages n, the next n lines are the messages: «kimdan;kimga;tur;nom» (tur: sync, async or return). Print three lines: «sync: X», «async: Y», «return: Z»." data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
   <script type="text/plain" class="kod">
 n = int(input())
 for _ in range(n):
@@ -1002,7 +1002,7 @@ for t in ("sync", "async", "return"):
     print(f"{t}: {son[t]}")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6 . Sequence checker: respond to each call" data-desc="The format is as in task 5. Synchronous calls work like a stack: A→B sync is pushed onto the stack; a return is possible only for the call at the top of the stack, in the reverse direction (B→A). async is ignored. If an unexpected return occurs, print «Xato: kutilmagan javob B->A» and stop. If unanswered calls remain at the end, print each of them, in call order, as «Javobsiz: A->B». If everything is correct — «Izchil»." data-stdin="4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <div class="w-py" id="py-2" data-title="6. Consistency checker: a reply for every call" data-desc="The format is as in task 5. Synchronous calls work like a stack: A→B sync is pushed onto the stack; a return is possible only for the call at the top of the stack, in the reverse direction (B→A). async is ignored. If an unexpected return occurs, print «Xato: kutilmagan javob B->A» and stop. If unanswered calls remain at the end, print each of them, in call order, as «Javobsiz: A->B». If everything is correct — «Izchil»." data-stdin="4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
   <script type="text/plain" class="kod">
 n = int(input())
 stek = []
@@ -1034,29 +1034,29 @@ if not xato:
         print("Izchil")
   </script></div>
 
-  <h3>7 . Project artifact: the model of interaction</h3>
-  <p>Draw a sequence diagram in draw.io, PlantUML or StarUML for the most important use case (or your Independent work option) of the system you selected in practice 9.</p>
+  <h3>7. Project artifact: the interaction model</h3>
+  <p>Draw a sequence diagram in draw.io, PlantUML or StarUML for the most important use case of the system you chose in practical class 9 (or your “Independent work” variant). Tick what you have done:</p>
   <ul class="checklist">
-    <li data-pts="1">The name of the diagram indicates a use case and scenario (UC-03, mainstream)</li>
-    <li data-pts="1">Participants are lined up in BCE, the actor only talks to boundary</li>
-    <li data-pts="2">At least 8 messages; type matching each (synchronous/asynchronous), synchronous response</li>
-    <li data-pts="2">At least one <code>alt</code> (unsuccessfully) and one <code>opt</code> or <code>loop</code></li>
-    <li data-pts="1">Activity blocks are plotted, inbound calls are aligned</li>
-    <li data-pts="1">External system (payment, SMS, state registry) on a separate line of life</li>
-    <li data-pts="2">A table of Class → methods was created from the messages (preparation for practice 12)</li>
+    <li data-pts="1">The diagram title names the use case and the scenario (“UC-03, main flow”)</li>
+    <li data-pts="1">Participants are arranged by BCE, the actor talks only to the boundary</li>
+    <li data-pts="2">At least 8 messages, each of a suitable type (synchronous/asynchronous), with replies to the synchronous ones</li>
+    <li data-pts="2">At least one <code>alt</code> (with a failure case) and one <code>opt</code> or <code>loop</code></li>
+    <li data-pts="1">Activation bars are drawn, nested calls are placed correctly</li>
+    <li data-pts="1">The external system (payment, SMS, state registry) is on a separate lifeline</li>
+    <li data-pts="2">A “Class → methods” table is built from the messages (preparation for practical class 12)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Why error</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The whole system in one diagram</td><td>cannot be read, there are more than 50 messages</td><td>one scenario; the complex part <code>ref</code> Divide by</td></tr>
-    <tr><td>The actor calls internal servers</td><td>BCE breaks down, the logic spreads to the interface.</td><td>actor → boundary → control</td></tr>
-    <tr><td>All messages are synchronized</td><td>slow external service stops the entire process</td><td>Do you need the result now?; if not, ask asynchronous</td></tr>
-    <tr><td>Reply arrow to asynchronous message</td><td>semantic conflict: sender does not wait</td><td>delete the reply or send a separate callback message</td></tr>
-    <tr><td>Only happy road</td><td>error states are also forgotten in the code</td><td><code>alt</code> withdrawal, expiry of time, failure to find information</td></tr>
-    <tr><td>Message name sentence ( create an order)</td><td>not converted to a method</td><td>function with parameter: <code>buyurtmaYarat(savat)</code></td></tr>
-    <tr><td>Inconsistency with class diagram</td><td>the models are contradictory, there is no observability.</td><td>be the method of each message receiving class</td></tr>
+    <tr><td>The whole system in one diagram</td><td>unreadable, more than 50 messages</td><td>one scenario; separate out the complex part with <code>ref</code></td></tr>
+    <tr><td>The actor calls internal services</td><td>BCE is broken and the logic spreads into the interface</td><td>actor → boundary → control</td></tr>
+    <tr><td>All messages are synchronous</td><td>a slow external service stops the whole process</td><td>ask “is the result needed right now?”; if not, make it asynchronous</td></tr>
+    <tr><td>A reply arrow for an asynchronous message</td><td>a semantic contradiction: the sender does not wait</td><td>remove the reply or make it a separate callback message</td></tr>
+    <tr><td>Only the “happy path”</td><td>error cases get forgotten in the code too</td><td>use <code>alt</code> for rejection, timeout, data not found</td></tr>
+    <tr><td>The message name is a sentence (“please create the order”)</td><td>it cannot become a method</td><td>verb + parameter: <code>buyurtmaYarat(savat)</code></td></tr>
+    <tr><td>Inconsistency with the class diagram</td><td>the models contradict each other, there is no traceability</td><td>every message should be a method of the receiving class</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Attention</span><p>Be careful about showing <b>confidential data</b> as parameters in diagram messages: a message such as <code>tolovSorash(kartaRaqami, CVV)</code> points to a design that is wrong from a security point of view — card data stays on the payment system’s side, and your system receives only a token (Lecture 13).</p></div>
 </section>
@@ -1064,10 +1064,10 @@ if not xato:
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: from sequence diagram to class diagram</h3>
-    <p>The most valuable on product of a sequence diagram is the method list for classes. Write a program: messages are entered in the format of task 5. <b>and sync</b> and <b>async</b> becomes the method of the participant receiving (to whom) messages, <b>return</b> The name of the participant in front of it is called a "Method". <code>:</code> remove the check mark. Select one row for each class: <code>Klass: metod1, metod2</code> Classes are in alphabetical order, methods first encountered, no repetition. Participants (e.g., actor) who have not received any method do not appear. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Hint:</b> a dictionary (<code>dict</code>) — class name → list of methods; check for duplicates with <code>if m not in ...</code>; use <code>sorted()</code> for alphabetical order. The result goes straight into the “operations” section of the class diagram from practical class 12.</p>
-    <div class="w-py" id="py-3" data-title="Method producer" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
+    <h3>Boss level: from a sequence diagram to a class diagram</h3>
+    <p>The most valuable “by-product” of a sequence diagram is the list of methods for classes. Write a program: messages are entered in the format of task 5. <b>sync</b> and <b>async</b> messages become methods of the receiving participant (the “to” side), while <b>return</b> is not a method. Remove the <code>:</code> sign before a participant name. Print one line per class: <code>Klass: metod1, metod2</code> — classes in alphabetical order, methods in order of first appearance, without repetition. A participant that receives no method (for example, the actor) is not printed. <span class="xp">+50 XP</span></p>
+    <p><b>Tip:</b> use a dictionary (<code>dict</code>) — class name → list of methods; check for repeats with <code>if m not in ...</code>; get alphabetical order with <code>sorted()</code>. The result goes straight into the “operations” compartment of the class diagram in practical class 12.</p>
+    <div class="w-py" id="py-3" data-title="Method extractor" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
 metodlar = {}
@@ -1106,20 +1106,20 @@ for klass in sorted(metodlar):
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How does a sequence diagram differ from Use Case and Activity diagrams?</summary><p>Use Case who gets what from the system; Activity flow of actions and decisions; Sequence messages between specific objects and their timing.</p></details>
-    <details class="qa"><summary>How do you choose synchronous and asynchronous messages?</summary><p>synchronous (backup, payment) if the sender needs a result now for the next step. asynchronous (SMS, push, log, analytics) if the result is not required or the service is slow/unreliable.</p></details>
-    <details class="qa"><summary>What does the activity block show, and when are drinks drawn?</summary><p>The time when the object is doing a task or waiting for a call to be answered. A self-message or recursive call will put a second block on top of the main block.</p></details>
-    <details class="qa"><summary>What's the difference between alt and opt snippets?</summary><p>alt is a multiple-exclusivity clause (ifelse ifelse); opt is a single conditional clause, meaning that nothing happens unless the condition is met (just if).</p></details>
-    <details class="qa"><summary>Describe the three roles in the BCE default grape.</summary><p>Border <code>:SavatchaUI</code> and payment gateway adapter; Control <code>:BuyurtmaController</code>; Entity <code>Buyurtma</code>, <code>Tovar</code>, <code>Zaxira</code> objects or their service/repository.</p></details>
-    <details class="qa"><summary>How does the sequence diagram complement the class diagram?</summary><p>Each lifeline is a class (or its copy), each message that comes to it the method of that class, parameters method parameters, response values the type returned.</p></details>
-    <details class="qa"><summary>Why is there only one scenario in each diagram?</summary><p>Otherwise, the number of messages will increase dramatically, fragmentation will occur and the diagram becomes unreadable. <code>ref</code> And then you have a separate graph.</p></details>
-    <details class="qa"><summary>How can we see the productivity problem in this diagram?</summary><p>External calls within the loop (to base, network), synchronous messages to slow external services, unnecessary multi-layered estafeta all appear in the number of arrows.</p></details>
+    <details class="qa"><summary>How does a Sequence diagram differ from Use Case and Activity diagrams?</summary><p>Use Case — who gets what from the system; Activity — the flow of actions and decisions; Sequence — the messages between specific objects and their order in time. It answers the question “who calls which method of whom”.</p></details>
+    <details class="qa"><summary>How do you choose between a synchronous and an asynchronous message?</summary><p>If the sender needs the result right now for the next step, it is synchronous (reservation, payment). If the result is not required or the service is slow or unreliable, it is asynchronous (SMS, push, log, analytics).</p></details>
+    <details class="qa"><summary>What does an activation bar show, and when is it drawn nested?</summary><p>The time during which an object is doing work or waiting for the reply to a call. For a message to itself (self-message) or a recursive call a second bar is placed on top of the main one.</p></details>
+    <details class="qa"><summary>What is the difference between the alt and opt fragments?</summary><p>alt has several mutually exclusive compartments (if–else if–else); opt has a single conditional compartment, and if the condition is not met nothing happens (just if).</p></details>
+    <details class="qa"><summary>Show the three roles of the BCE pattern using the Uzum example.</summary><p>Boundary — <code>:SavatchaUI</code> and the payment gateway adapter; Control — <code>:BuyurtmaController</code>; Entity — the <code>Buyurtma</code>, <code>Tovar</code> and <code>Zaxira</code> objects or their service/repository.</p></details>
+    <details class="qa"><summary>How does a Sequence diagram enrich the class diagram?</summary><p>Every lifeline is a class (or its instance), every message arriving at it is a method of that class, the parameters are the method's parameters, and the returned values give the return type.</p></details>
+    <details class="qa"><summary>Why is only one scenario depicted in one diagram?</summary><p>Otherwise the number of messages grows sharply, fragments become nested in one another and the diagram becomes unreadable. Complex parts are moved into separate diagrams with <code>ref</code>.</p></details>
+    <details class="qa"><summary>How can a performance problem be seen in the diagram?</summary><p>External calls inside a loop (to a database or a network), synchronous messages to slow external services, a needlessly multi-layered “relay race” — all of these show up in the number of arrows.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Studying the main types of UML diagrams and preparing practical examples</b> (10 hours) In this exercise , you do the interaction diagram part of it: for your use case <b>Sequence diagram of the main scenario</b> (at least 8 messages, one <code>alt</code>, one <code>opt</code> or <code>loop</code>), a second diagram for an alternative scenario or <code>alt</code> table Class → methods excluded from the section and messages.</p>
+  <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete the part on interaction diagrams: for a use case in your variant, a <b>sequence diagram of the main scenario</b> (at least 8 messages, one <code>alt</code>, one <code>opt</code> or <code>loop</code>), a second diagram or an <code>alt</code> compartment for an alternative scenario, and a “Class → methods” table derived from the messages.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The bus station: Online ticket purchase Select the flight, book a seat, pay (with delivery), send the QR-ticket.",
    "Clinic: Cancellation of admission The patient cancels the appointment, the slot is vacated, and a text message goes to the next patient in line.",
@@ -1136,23 +1136,23 @@ for klass in sorted(metodlar):
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The script is clear, the actors are correct in BCE, and the actor only talks to boundary.</td><td>1</td></tr>
-    <tr><td>Message types (synchronous/asynchronous/responsive) and activity blocks are correct; names in method form</td><td>2</td></tr>
-    <tr><td>Fragments (alt, opt/loop) with correct conditions, failure indicated</td><td>1</td></tr>
-    <tr><td>Class → Methods is consistent with the table diagram, and has observability with use cases</td><td>1</td></tr>
+    <tr><td>The scenario is clear, participants are correct by BCE, the actor talks only to the boundary</td><td>1</td></tr>
+    <tr><td>Message types (synchronous/asynchronous/reply) and activation bars are correct; names are in method form</td><td>2</td></tr>
+    <tr><td>Fragments (alt, opt/loop) have correct conditions, the failure case is shown</td><td>1</td></tr>
+    <tr><td>The “Class → methods” table is consistent with the diagram and traceable to the use case</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>A single scenario</b>Sequence diagram a single use case scenario; time flows from top to bottom.</div>
-    <div><b>Three types of arrows</b>Synchronous waits, asynchronous doesn't wait, the answer is a straight line; an asynchronistic response cannot be drawn.</div>
-    <div><b>Fragments</b>The appearance of alt, opt, loop, par activity decisions and cycles in messages.</div>
-    <div><b>BCE</b>Actor → boundary → control → entity; layer jump is a design flaw.</div>
-    <div><b>It ' s not a happy road</b>Rejected payment, busy time, missing data will not be in the code unless indicated by alt.</div>
-    <div><b>Displaying unproductivity</b>External calls within the loop and synchronous messages to a slow service are immediately visible in the diagram.</div>
-    <div><b>Bridge to class</b>Each received message is a class method; in exercise 12, we'll construct a class diagram from this list.</div>
+    <div><b>One scenario</b>A sequence diagram is one scenario of one use case; time flows from top to bottom.</div>
+    <div><b>Three kinds of arrows</b>Synchronous waits, asynchronous does not, a reply is a dashed line; no reply is drawn for an asynchronous message.</div>
+    <div><b>Fragments</b>alt, opt, loop, par — how the decisions and loops of an activity diagram look in messages.</div>
+    <div><b>BCE</b>Actor → boundary → control → entity; skipping a layer is a sign of a design error.</div>
+    <div><b>The unhappy path too</b>A declined payment, a busy time slot, missing data — if they are not shown with alt, they will not be in the code either.</div>
+    <div><b>Performance becomes visible</b>External calls inside a loop and synchronous messages to a slow service stand out in the diagram at once.</div>
+    <div><b>A bridge to Class</b>Every received message is a class method; in practical class 12 we will build the class diagram from this list.</div>
   </div>
 </section>
 <section class="final" id="natija">

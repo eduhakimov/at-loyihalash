@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "atl", "title": "Designing the software structure of an information system", "lead": "The requirements are gathered, the UML diagrams drawn, the database schema is ready. Now comes the most expensive decision: <b>which software parts</b> will the system consist of and how will they be connected? In this lesson, using builders and analyzers, we study the software composition of an information system, dependencies between components (coupling, cohesion, the instability metric) and the principles of shaping software structure — layered architecture, MVC, modular monolith and microservices.", "duration": "2 academic hours (80 minutes)", "goals": ["You can isolate the software components of an information system (presentation, business logic, data access, integration, infrastructure) in a concrete example.", "You can express the concepts of components, modules, interfaces and dependencies in UML component diagram language", "You can evaluate the quality of a module by distinguishing between coupling and internal cohesion.", "You can find the cycles in a relationship graph by calculating an afferent/efferent relation and an instability metric.", "You can apply the principles of modularity, information hiding, SOLID, DRY/KISS/YAGNI to your project decisions", "You can compare monolithic, layered, MVC, modular monolithic and microservices to choose the best one for your task.", "document the architectural decision in an ADR (Architecture Decision Record) format"], "plan": ["The software structure of the information system", "Connections between software components", "Principles of forming the program structure"], "file": "11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "atl", "title": "Designing the software structure of an information system", "lead": "The requirements are gathered, the UML diagrams drawn, the database schema is ready. Now comes the most expensive decision: <b>which software parts</b> will the system consist of and how will they be connected? In this lesson, using builders and analyzers, we study the software composition of an information system, dependencies between components (coupling, cohesion, the instability metric) and the principles of shaping software structure — layered architecture, MVC, modular monolith and microservices.", "duration": "2 academic hours (80 minutes)", "goals": ["identify the software parts of an information system (presentation, business logic, data access, integration and infrastructure) in a concrete example", "express the concepts of component, module, interface and dependency in the language of UML component diagrams", "distinguish between levels of coupling and cohesion and assess module quality", "calculate afferent and efferent couplings and the instability metric and find cycles in dependency graphs", "apply modularity, information hiding, SOLID and DRY/KISS/YAGNI principles to design decisions", "compare the monolithic, layered, MVC, modular monolith and microservice styles and justify the choice that suits the task", "document an architectural decision as an ADR (Architecture Decision Record)"], "plan": ["Software composition of an information system", "Relationships between software parts", "Principles of shaping the software structure"], "file": "11_Axborot_tizimining_dasturiy_tuzilishini_loyihalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can isolate the software components of an information system (presentation, business logic, data access, integration, infrastructure) in a concrete example.</li><li>You can express the concepts of components, modules, interfaces and dependencies in UML component diagram language</li><li>You can evaluate the quality of a module by distinguishing between coupling and internal cohesion.</li><li>You can find the cycles in a relationship graph by calculating an afferent/efferent relation and an instability metric.</li><li>You can apply the principles of modularity, information hiding, SOLID, DRY/KISS/YAGNI to your project decisions</li><li>You can compare monolithic, layered, MVC, modular monolithic and microservices to choose the best one for your task.</li><li>document the architectural decision in an ADR (Architecture Decision Record) format</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The software structure of the information system</li><li>Connections between software components</li><li>Principles of forming the program structure</li></ol></div></div><div class="pyto"><p>Architecture is not a question of what kind of framework. <b>Which part knows what and depends on whom?</b> Before you start drawing each of these lines, ask yourself: how many modules will be rewritten if this relationship changes tomorrow?</p></div></section>
-<div class="hook"><b class="q">Why did it take three weeks and four teams to change the deduction rule?</b><p>Imagine: marketplays Marketplace was written three years ago as one big project, the pricing code is copied in four places on the basket page, order service, mobile app API and report module. The developers changed one place, the cart price was different, the cheque came out different, and the payment system rejected the difference. <b>cannot be changed</b>The problem isn't with the programmers, it's in the software architecture: there's a lack of responsibility, and parts are confusingly interconnected.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify the software parts of an information system (presentation, business logic, data access, integration and infrastructure) in a concrete example</li><li>express the concepts of component, module, interface and dependency in the language of UML component diagrams</li><li>distinguish between levels of coupling and cohesion and assess module quality</li><li>calculate afferent and efferent couplings and the instability metric and find cycles in dependency graphs</li><li>apply modularity, information hiding, SOLID and DRY/KISS/YAGNI principles to design decisions</li><li>compare the monolithic, layered, MVC, modular monolith and microservice styles and justify the choice that suits the task</li><li>document an architectural decision as an ADR (Architecture Decision Record)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Software composition of an information system</li><li>Relationships between software parts</li><li>Principles of shaping the software structure</li></ol></div></div><div class="pyto"><p>Architecture is not the question “which framework?”. It is the question <b>“which part knows what, and whom does it depend on?”</b> Before drawing each arrow, ask yourself: if this dependency changes tomorrow, how many modules will have to be rewritten?</p></div></section>
+<div class="hook"><b class="q">Why did it take three weeks and four teams to change a discount rule?</b><p>Imagine: the “Bozor” marketplace was written three years ago as one big project. The price calculation code is copied in four places — the cart page, the order service, the mobile app's API and the reporting module. The marketing department asked for a “30% off the second item” promotion. The developers changed one place — the price in the cart came out one way and on the receipt another, and the payment system rejected the mismatch. The code “works”, but it <b>cannot be changed</b>. The problem is not the developers but the software structure: responsibilities are not divided, and the parts are tangled together. Today we learn how such a “big ball of mud” arises and how to prevent it at the design stage.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">Try to memorize the meaning of a term first, and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check. These terms are the “alphabet” of an architecture document.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Software architecture","d":"The set of important (and expensive to change) decisions that determine the basic software components of a system, their external properties, interactions and structure."},
@@ -664,34 +664,34 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Software content" data-sub="Topic 11.1">
-  <h2>The software structure of the information system</h2>
-  <p class="lead-p">System in previous lessons <b>what</b> (requirements, Use Case) and how to <b>information</b> Now we're going to answer the most important question for the coding community: what parts of the code are there, what does each part do, and on which server is it running?</p>
+<section class="sec" data-toc="Software composition" data-sub="Topic 11.1">
+  <h2>Software composition of an information system</h2>
+  <p class="lead-p">In earlier lessons we designed <b>what</b> the system does (requirements, Use Case) and what <b>data</b> it stores (ER model, tables). Now we answer the most important question for the development team: into which parts is the code divided, what is each part responsible for, and on which server does it run?</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>The software structure of the information system</strong> a set of software tools that perform system functions: <b>common (system) software</b> (operating system, OSI, web server, intermediary software) and <b>special (practical) software</b> The design focuses on the structure of custom software what components are included and how they relate to each other.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>The software composition of an information system</strong> is the set of software that implements the system's functions: <b>general-purpose (system) software</b> (operating system, DBMS, web server, middleware) and <b>special-purpose (application) software</b> — the modules created for this particular organisation. In design, the main attention goes to the structure of the application software — which components it consists of and how they are connected.</p></div>
 
-  <h3>Two floors: general and specialized software</h3>
+  <h3>Two layers: general-purpose and application software</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">General (System) DT is selected</h4><ul>
-      <li>The operating system is Linux (Ubuntu, Rocky), Windows Server</li>
-      <li>This is a list of all known open source software.</li>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">General (system) software — chosen</h4><ul>
+      <li>Operating system: Linux (Ubuntu, Rocky), Windows Server</li>
+      <li>DBMS: PostgreSQL, MySQL, Oracle, MS SQL Server</li>
       <li>Web server and proxy: Nginx, Apache</li>
-      <li>The environment of the application: JVM, .NET, Node.js, Python</li>
-      <li>Middleware: RabbitMQ, Kafka and Redis</li>
-      <li>Container and orchestration: Docker, Kubernetes</li></ul></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Special (practical) DT is designed</h4><ul>
-      <li>User interfaces: web-based cabinet, mobile app and admin panel</li>
-      <li>Business logic modules: students, the curriculum and assessment</li>
-      <li>The data access layer (repository, ORM maps) is</li>
-      <li>Integration adapters: payment, SMS and government services</li>
-      <li>Background tasks: create a report, send a reminder</li>
-      <li>Cross-cutting services: authentication, logging and auditing</li></ul></div>
+      <li>Application runtime: JVM, .NET, Node.js, Python</li>
+      <li>Middleware: RabbitMQ, Kafka, Redis</li>
+      <li>Containers and orchestration: Docker, Kubernetes</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Special-purpose (application) software — designed</h4><ul>
+      <li>User interfaces: web account area, mobile app, admin panel</li>
+      <li>Business logic modules: students, curriculum, grading</li>
+      <li>Data access layer (repository, ORM mappings)</li>
+      <li>Integration adapters: payment, SMS, government services</li>
+      <li>Background tasks: generating reports, sending reminders</li>
+      <li>Cross-cutting services: authentication, logging, auditing</li></ul></div>
   </div>
 
-  <h3>Typical parts of custom software</h3>
-  <p>Almost any business information system - whether it's a university system like HEMIS, a clinic queue or a bus ticket - has the same anatomy.</p>
+  <h3>Typical parts of application software</h3>
+  <p>Almost any business information system — whether it is a university system like HEMIS, a clinic queue or bus tickets — has the same “anatomy”. The diagram below shows these parts using UniTizim as an example.</p>
   <figure class="fig">
-    <svg viewBox="0 0 720 360" role="img" aria-label="UniSystem software">
+    <svg viewBox="0 0 720 360" role="img" aria-label="The software composition of UniTizim">
       <defs>
         <pattern id="m11-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="m11-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -699,43 +699,43 @@ code{color:var(--accent)}
       <rect width="720" height="360" fill="#0B1B33"/><rect width="720" height="360" fill="url(#m11-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <text x="16" y="26" fill="#7DD3FC" font-weight="600">PRESENTATION</text>
-        <rect x="120" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="195" y="32" fill="#EAF4FF" text-anchor="middle">Student office (web)</text>
+        <rect x="120" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="195" y="32" fill="#EAF4FF" text-anchor="middle">Student account (web)</text>
         <rect x="290" y="10" width="140" height="34" fill="none" stroke="#EAF4FF"/><text x="360" y="32" fill="#EAF4FF" text-anchor="middle">Mobile app</text>
-        <rect x="450" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="525" y="32" fill="#EAF4FF" text-anchor="middle">Decanate panel</text>
+        <rect x="450" y="10" width="150" height="34" fill="none" stroke="#EAF4FF"/><text x="525" y="32" fill="#EAF4FF" text-anchor="middle">Dean's office panel</text>
         <path d="M195 46V72M360 46V72M525 46V72" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
         <text x="16" y="96" fill="#7DD3FC" font-weight="600">API</text>
-        <rect x="120" y="76" width="480" height="30" fill="none" stroke="#7DD3FC" stroke-dasharray="5 3"/><text x="360" y="96" fill="#7DD3FC" text-anchor="middle">API gateway: routing, token checking and limit</text>
+        <rect x="120" y="76" width="480" height="30" fill="none" stroke="#7DD3FC" stroke-dasharray="5 3"/><text x="360" y="96" fill="#7DD3FC" text-anchor="middle">API gateway: routing, token checking, limits</text>
         <path d="M360 108V128" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
         <text x="16" y="160" fill="#7DD3FC" font-weight="600">BIZNES</text>
         <text x="16" y="176" fill="#7DD3FC" font-weight="600">MANTIQ</text>
         <rect x="120" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="175" y="156" fill="#FDE68A" text-anchor="middle">Students</text><text x="175" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">kontingent</text>
-        <rect x="243" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="298" y="156" fill="#FDE68A" text-anchor="middle">Training plan</text><text x="298" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">subjects, hours</text>
-        <rect x="366" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="421" y="156" fill="#FDE68A" text-anchor="middle">Evaluation</text><text x="421" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">JN, ON, YaN</text>
-        <rect x="489" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="544" y="156" fill="#FDE68A" text-anchor="middle">The contract</text><text x="544" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">payments</text>
-        <rect x="615" y="132" width="95" height="150" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/><text x="662" y="152" fill="#AFC6E2" text-anchor="middle" font-size="11">CROSS-CUTTING</text><text x="662" y="166" fill="#AFC6E2" text-anchor="middle" font-size="11">Sitting</text>
-        <text x="662" y="190" fill="#EAF4FF" text-anchor="middle" font-size="10">auth / RBAC</text><text x="662" y="208" fill="#EAF4FF" text-anchor="middle" font-size="10">the audit journal</text><text x="662" y="226" fill="#EAF4FF" text-anchor="middle" font-size="10">log, metric</text><text x="662" y="244" fill="#EAF4FF" text-anchor="middle" font-size="10">konfiguratsiya</text><text x="662" y="262" fill="#EAF4FF" text-anchor="middle" font-size="10">cache</text>
+        <rect x="243" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="298" y="156" fill="#FDE68A" text-anchor="middle">Curriculum</text><text x="298" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">subjects, hours</text>
+        <rect x="366" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="421" y="156" fill="#FDE68A" text-anchor="middle">Evaluation</text><text x="421" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">Current, midterm, final</text>
+        <rect x="489" y="132" width="110" height="56" fill="none" stroke="#FDE68A"/><text x="544" y="156" fill="#FDE68A" text-anchor="middle">Tuition contract</text><text x="544" y="174" fill="#AFC6E2" text-anchor="middle" font-size="10">payments</text>
+        <rect x="615" y="132" width="95" height="150" fill="none" stroke="#AFC6E2" stroke-dasharray="4 3"/><text x="662" y="152" fill="#AFC6E2" text-anchor="middle" font-size="11">CROSS-CUTTING</text><text x="662" y="166" fill="#AFC6E2" text-anchor="middle" font-size="11">CUTTING</text>
+        <text x="662" y="190" fill="#EAF4FF" text-anchor="middle" font-size="10">auth / RBAC</text><text x="662" y="208" fill="#EAF4FF" text-anchor="middle" font-size="10">audit log</text><text x="662" y="226" fill="#EAF4FF" text-anchor="middle" font-size="10">logs, metrics</text><text x="662" y="244" fill="#EAF4FF" text-anchor="middle" font-size="10">konfiguratsiya</text><text x="662" y="262" fill="#EAF4FF" text-anchor="middle" font-size="10">cache</text>
         <path d="M360 190V212" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
-        <text x="16" y="236" fill="#7DD3FC" font-weight="600">TO DATA</text><text x="16" y="252" fill="#7DD3FC" font-weight="600">INPUT</text>
-        <rect x="120" y="216" width="356" height="40" fill="none" stroke="#EAF4FF"/><text x="298" y="241" fill="#EAF4FF" text-anchor="middle">Repository / ORM: where SQL queries are stored</text>
+        <text x="16" y="236" fill="#7DD3FC" font-weight="600">DATA</text><text x="16" y="252" fill="#7DD3FC" font-weight="600">INPUT</text>
+        <rect x="120" y="216" width="356" height="40" fill="none" stroke="#EAF4FF"/><text x="298" y="241" fill="#EAF4FF" text-anchor="middle">Repository / ORM: SQL queries live here</text>
         <rect x="489" y="216" width="110" height="40" fill="none" stroke="#EAF4FF"/><text x="544" y="234" fill="#EAF4FF" text-anchor="middle" font-size="11">Integration</text><text x="544" y="249" fill="#EAF4FF" text-anchor="middle" font-size="11">adapterlari</text>
         <path d="M298 258V284M544 258V284" stroke="#FDE68A" marker-end="url(#m11-ar)"/>
-        <text x="16" y="312" fill="#7DD3FC" font-weight="600">Scaling /</text><text x="16" y="328" fill="#7DD3FC" font-weight="600">EXTERNAL</text>
+        <text x="16" y="312" fill="#7DD3FC" font-weight="600">STORAGE /</text><text x="16" y="328" fill="#7DD3FC" font-weight="600">EXTERNAL</text>
         <rect x="200" y="288" width="196" height="40" rx="18" fill="none" stroke="#FDE68A"/><text x="298" y="313" fill="#FDE68A" text-anchor="middle">PostgreSQL</text>
-        <rect x="440" y="288" width="210" height="40" fill="none" stroke="#AFC6E2"/><text x="545" y="306" fill="#AFC6E2" text-anchor="middle" font-size="11">Pay/Click, SMS-gateway and</text><text x="545" y="321" fill="#AFC6E2" text-anchor="middle" font-size="11">API of state services</text>
-        <text x="16" y="350" fill="#AFC6E2" font-size="10">Background tasks (worker): reports, reminders and late syncing</text>
+        <rect x="440" y="288" width="210" height="40" fill="none" stroke="#AFC6E2"/><text x="545" y="306" fill="#AFC6E2" text-anchor="middle" font-size="11">Payme / Click, SMS gateway,</text><text x="545" y="321" fill="#AFC6E2" text-anchor="middle" font-size="11">government service APIs</text>
+        <text x="16" y="350" fill="#AFC6E2" font-size="10">Background tasks (worker): reports, reminders, nightly synchronisation</text>
       </g>
     </svg>
-    <figcaption><b>Figure 11.1 is shown below.</b> The structure of the UniSystem custom software: horizontal layers, vertical business modules and crossover services</figcaption>
+    <figcaption><b>Fig. 11.1.</b> Composition of UniTizim's application software: horizontal layers, vertical business modules and cross-cutting services</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 11.1 - Software components and their responsibilities</div>
-  <table><thead><tr><th>Part</th><th>Responsibility</th><th>What ? <b>does not know</b> required</th><th>Example (Healing clinic)</th></tr></thead><tbody>
-    <tr><td>Presentation (UI)</td><td>Displaying information, accepting input and checking forms</td><td>SQL, details of business rules</td><td>Appointment screen</td></tr>
-    <tr><td>API / controllers</td><td>Accept the request, authenticate and format the response</td><td>Screen layout, table names</td><td><code>POST /appointments</code></td></tr>
-    <tr><td>Business logic (domain)</td><td>Rules and procedures: One patient at a time, Cancellation 2 hours in advance</td><td>Which MBBT to use, HTTP</td><td><code>NavbatXizmati.yozish()</code></td></tr>
-    <tr><td>Access to data</td><td>Saving and reading objects, transactions</td><td>Business rules, UI</td><td><code>NavbatRepository</code></td></tr>
-    <tr><td>Integrated adapters</td><td>Translate the external system protocol into the internal language</td><td>Internal structure of other modules</td><td>Adapter for the SMS provider</td></tr>
-    <tr><td>Background tasks</td><td>Time or event driven processes</td><td>Session of the user</td><td>Reminder 1 day before admission</td></tr>
-    <tr><td>Intersecting services</td><td>Security, logging, monitoring and configuration</td><td>A clear business process</td><td>Write each entry to the audit log</td></tr>
+  <div class="table-wrap"><div class="cap">Table 11.1. Software parts and their responsibilities</div>
+  <table><thead><tr><th>Part</th><th>Responsibility</th><th>What it must <b>not know</b></th><th>Example (Shifo clinic)</th></tr></thead><tbody>
+    <tr><td>Presentation (UI)</td><td>Displaying data, accepting input, validating forms</td><td>SQL, details of business rules</td><td>The “Book a doctor's appointment” screen</td></tr>
+    <tr><td>API / controllers</td><td>Accepting a request, authentication, formatting the response</td><td>Screen layout, table names</td><td><code>POST /appointments</code></td></tr>
+    <tr><td>Business logic (domain)</td><td>Rules and processes: “one patient per time slot”, “cancel 2 hours in advance”</td><td>Which DBMS is used, HTTP</td><td><code>NavbatXizmati.yozish()</code></td></tr>
+    <tr><td>Data access</td><td>Saving and reading objects, transactions</td><td>Business rules, UI</td><td><code>NavbatRepository</code></td></tr>
+    <tr><td>Integration adapters</td><td>“Translating” an external system's protocol into the internal language</td><td>The internal structure of other modules</td><td>SMS provider adapter</td></tr>
+    <tr><td>Background tasks</td><td>Processes triggered by time or events</td><td>The user session</td><td>A reminder 1 day before the appointment</td></tr>
+    <tr><td>Cross-cutting services</td><td>Security, logging, monitoring, configuration</td><td>A specific business process</td><td>Recording every sign-in in the audit log</td></tr>
   </tbody></table></div>
 
   <div class="card" id="m11-qism">
@@ -751,7 +751,7 @@ code{color:var(--accent)}
       @media(max-width:720px){#m11-qism .m11-row{flex-direction:column;align-items:flex-start}}
     </style>
     <h4 style="margin-top:0">:ik-pazl: Sorter: which part should this code live in?</h4>
-    <p style="margin-top:0;font-size:.9rem">YoulChipta (bus ticket) system code snippets are described. Send each one to the correct section: <b>UI</b> (presentation), <b>API</b>, <b>Domain name</b> (business logic), <b>Ma’lumot</b> (access to data), <b>It is an integer.</b> (integrated adapter), <b>Cut through it.</b> (intermittent service)</p>
+    <p style="margin-top:0;font-size:.9rem">Code fragments from the Yo‘lChipta (bus ticket) system are described below. Put each into the right part: <b>UI</b> (presentation), <b>API</b>, <b>Domain</b> (business logic), <b>Data</b> (data access), <b>Integr.</b> (integration adapter), <b>Cross-cut.</b> (cross-cutting service).</p>
     <div class="m11-list"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m11-chk" type="button">:ik-tekshir: Check</button><button class="btn sm m11-rs" type="button">:ik-takror: Again</button></div>
     <div class="m11-res"></div>
@@ -799,19 +799,19 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Seeing architecture from multiple perspectives: the 4+1 model</h3>
-  <p>A single diagram doesn't answer all the questions: a programmer wants to see code structures, an administrator wants to see servers, and an analyst wants to see scenarios. <b>4+1 view model</b> (1995) describes architecture from five interrelated perspectives. ISO/IEC/IEEE 42010 also defines architecture in a way that is relevant to stakeholder concerns <b>styles</b> It requires documentation through views.</p>
-  <div class="table-wrap"><div class="cap">Table 11.2 4+1 views and UML diagrams</div>
-  <table><thead><tr><th>View</th><th>Question</th><th>For whom</th><th>UML tool</th></tr></thead><tbody>
-    <tr><td><b>Logical</b> (logical)</td><td>What are the concepts and functions of a system?</td><td>Analyst and programmer</td><td>Class and Object diagrams</td></tr>
-    <tr><td><b>Developing</b> (development)</td><td>What are the modules, packages and libraries of code?</td><td>Programmer, team leader</td><td>Component and package diagrams</td></tr>
-    <tr><td><b>The process</b> (process)</td><td>What parts work in parallel, how are they synchronized?</td><td>Integrator, performance engineer</td><td>Activity, Sequence charts</td></tr>
-    <tr><td><b>Physics</b> (physical)</td><td>Which component is on which server, in what network?</td><td>DevOps, by admin</td><td>Deployment chart</td></tr>
-    <tr><td><b>+ 1 Scenarios are</b></td><td>How do the views work together?</td><td>All</td><td>Use case + sequence</td></tr>
+  <h3>Viewing architecture from several viewpoints: the “4+1” model</h3>
+  <p>One diagram cannot answer every question: a developer wants to see the code structure, an administrator the servers, an analyst the scenarios. The <b>“4+1” view model</b> (1995) proposed by Ph. Kruchten describes an architecture from five interrelated viewpoints. The ISO/IEC/IEEE 42010 standard also requires architecture to be documented through <b>views</b> that match stakeholders' concerns.</p>
+  <div class="table-wrap"><div class="cap">Table 11.2. The “4+1” views and UML diagrams</div>
+  <table><thead><tr><th>View</th><th>Question</th><th>Who it is for</th><th>UML tool</th></tr></thead><tbody>
+    <tr><td><b>Logical</b></td><td>Which concepts and functions does the system consist of?</td><td>Analyst, developer</td><td>Class and Object diagrams</td></tr>
+    <tr><td><b>Development</b></td><td>Into which modules, packages and libraries is the code divided?</td><td>Developer, team lead</td><td>Component and Package diagrams</td></tr>
+    <tr><td><b>Process</b></td><td>Which parts run in parallel and how are they synchronised?</td><td>Integrator, performance engineer</td><td>Activity and Sequence diagrams</td></tr>
+    <tr><td><b>Physical</b></td><td>Which component is on which server, in which network?</td><td>DevOps, administrator</td><td>Deployment diagram</td></tr>
+    <tr><td><b>+1 Scenarios</b></td><td>How do the views work together?</td><td>All</td><td>Use Case + Sequence</td></tr>
   </tbody></table></div>
 
   <h3>UML component and deployment diagrams</h3>
-  <p>Standard tool for drawing software content <b>the component diagram</b>. In which the component is rectangular (stereotype <code>«component»</code>) and <b>interface that provides</b> aylana (lollipop), <b>interface that requires</b> And then there's the socket, which component is running on what node. <b>deployment diagram</b> The following is a text record of both in PlantUML:</p>
+  <p>The standard tool for drawing software composition is the <b>component diagram</b>. In it a component is shown as a rectangle (stereotype <code>«component»</code>), an <b>interface it provides</b> as a “circle” (lollipop), and an <b>interface it requires</b> as a “half circle” (socket). Which component runs on which node is shown on the <b>deployment diagram</b>. Below is the PlantUML text notation of both:</p>
   <div class="grid c2">
     <pre class="code"><span class="code-cap">Component diagram (PlantUML)</span>@startuml
 package "Shifo" {
@@ -842,7 +842,7 @@ database "MB serveri" {
 [Navbat xizmati] --> [PostgreSQL] : TCP 5432
 @enduml</pre>
   </div>
-  <div class="callout tip"><span class="ct">Tip</span><p>On the component diagram <b>to interfaces</b> Note that the Mobile app does not apply to in-class queuing services. <code>INavbat</code> If the interface doesn't change, you can rewrite the service internally at will without the mobile app even noticing.</p></div>
+  <div class="callout tip"><span class="ct">Tip</span><p>In the component diagram, pay attention to the <b>interfaces</b>: the “Mobile app” is linked not to the internal classes of the queue service but to the <code>INavbat</code> interface. As long as the interface doesn't change, the inside of the service can be rewritten however you like — the mobile app won't notice.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 11.1"><script type="application/json">
   [{"s":"PostgreSQL and Nginx are included in the special (practical) software of an information system.","a":false,"e":"They're the general DT: selected and configured at the ready."},
@@ -852,58 +852,58 @@ database "MB serveri" {
   </script></div>
 </section>
 
-<section class="sec" data-toc="Connection of sections" data-sub="Topic 11.2">
-  <h2>Connections between software components</h2>
-  <p class="lead-p">The other half is how they're connected, so each arrow between the two modules is a little bit like this. <b>dependency</b>Module A: If you change module B, then A can also be changed. Good design has fewer arrows, a clear direction and no loops.</p>
+<section class="sec" data-toc="How the parts communicate" data-sub="Topic 11.2">
+  <h2>Relationships between software parts</h2>
+  <p class="lead-p">Splitting into parts is half the job. The other half is how they are connected. Every arrow between two modules is a <b>dependency</b>: if you change module B, module A may have to change too. In a good design the arrows are few, their direction is clear and they form no cycles.</p>
 
   <h3>Relationship types</h3>
-  <div class="table-wrap"><div class="cap">Table 11.3 - How the software components are connected</div>
-  <table><thead><tr><th>Type</th><th>Description</th><th>Example</th><th>Dependency force</th></tr></thead><tbody>
-    <tr><td>Call directly</td><td>One module calls another's function/method (within the same process)</td><td><code>tolov.yech(summa)</code></td><td>Medium: When the signature changes, so does the caller</td></tr>
-    <tr><td>Synchronous query across the network</td><td>REST, gRPC, SOAP is waiting for a response</td><td><code>POST /payments</code></td><td>Mean + time dependence (if B doesn't work, A will too)</td></tr>
-    <tr><td>Asynchronous message / event</td><td>Message is queued, recipient receives it</td><td>Built-inCreated event</td><td>Bottom: sender does not know the recipient</td></tr>
-    <tr><td>General data base</td><td>Two modules read/write the same table</td><td>Module for reporting <code>orders</code> enters directly into the table</td><td>High and hidden: when the table schema is changed, an unexpected location breaks</td></tr>
-    <tr><td>File exchanges</td><td>One system writes the file, another reads it</td><td>Late CSV to export bank</td><td>Dependence by Format</td></tr>
-    <tr><td>Inheritance</td><td>A class inherits from another class</td><td><code>class VIPMijoz(Mijoz)</code></td><td>Upper: the parent class is affected by its internal structure</td></tr>
+  <div class="table-wrap"><div class="cap">Table 11.3. How software parts are connected</div>
+  <table><thead><tr><th>Type</th><th>Contents</th><th>Example</th><th>Strength of dependency</th></tr></thead><tbody>
+    <tr><td>Direct call</td><td>One module calls a function/method of another (within one process)</td><td><code>tolov.yech(summa)</code></td><td>Medium: if the signature changes, the caller changes too</td></tr>
+    <tr><td>Synchronous request over the network</td><td>REST, gRPC, SOAP — a response is awaited</td><td><code>POST /payments</code></td><td>Medium + temporal dependency (if B is down, A waits too)</td></tr>
+    <tr><td>Asynchronous message / event</td><td>The message is put in a queue and the receiver takes it itself</td><td>The “BuyurtmaYaratildi” (order created) event</td><td>Low: the sender doesn't know the receiver</td></tr>
+    <tr><td>Shared database</td><td>Two modules read/write one table</td><td>The reporting module goes straight into the <code>orders</code> table</td><td>High and hidden: if the table schema changes, something breaks where you don't expect it</td></tr>
+    <tr><td>File exchange</td><td>One system writes a file, another reads it</td><td>A nightly CSV export to the bank</td><td>Dependency on the format</td></tr>
+    <tr><td>Inheritance</td><td>A class inherits from another class</td><td><code>class VIPMijoz(Mijoz)</code></td><td>High: the parent class's internal structure has an effect</td></tr>
   </tbody></table></div>
-  <p>The protocols and methods of data exchange (REST, message queues, ETL) will be explored in more detail in the next 12 lecture. <b>quality of the relationship</b> I'm curious about that.</p>
+  <p>The protocols and methods of data exchange (REST, message queues, ETL) are studied in detail in the next lecture, Lecture 12. In this lesson we are interested in <b>the quality of the dependency</b>.</p>
 
   <h3>Coupling and cohesion</h3>
-  <p>In the 1970s, L. Constantine and E. Yourdon proposed two basic dimensions of modularity in their work on structural design that are still fundamental to any architectural discussion today: <b>dependency low, internal unit high</b> It should be.</p>
+  <p>In the 1970s, in their work on structured design, L. Constantine and E. Yourdon proposed two basic measures of module quality. They remain the basis of any architecture discussion today: <b>coupling should be low and cohesion high</b>.</p>
   <div class="grid c2">
-    <div class="table-wrap"><div class="cap">Table 11.4 . Degrees of correlation (from bad to good)</div>
+    <div class="table-wrap"><div class="cap">Table 11.4. Levels of coupling (from worst to best)</div>
     <table><thead><tr><th>Degree</th><th>Indicator</th></tr></thead><tbody>
-      <tr><td><b>Content from the inside</b></td><td>Directly modifies another module ' s internal data</td></tr>
-      <tr><td><b>Common</b></td><td>Using global variables or common tables</td></tr>
-      <tr><td><b>External (externally)</b></td><td>Linked together with external format/protocol</td></tr>
-      <tr><td><b>Controls and controls</b></td><td>Extends the flag and controls the internal flow of another module (<code>chiqar(tur=3)</code>)</td></tr>
-      <tr><td><b>Stamp (stamp)</b></td><td>Transmits the entire record, but uses one field</td></tr>
-      <tr><td><b>The data</b></td><td>Only the basic parameters that are needed will be passed best</td></tr>
+      <tr><td><b>Content</b></td><td>A module directly changes another's internal data</td></tr>
+      <tr><td><b>Common</b></td><td>Through global variables or shared tables</td></tr>
+      <tr><td><b>External</b></td><td>Jointly tied to an external format/protocol</td></tr>
+      <tr><td><b>Control</b></td><td>Controls another module's internal flow by passing a flag (<code>chiqar(tur=3)</code>)</td></tr>
+      <tr><td><b>Stamp</b></td><td>A whole record is passed but only one field is used</td></tr>
+      <tr><td><b>Data</b></td><td>Only the necessary simple parameters are passed — the best</td></tr>
     </tbody></table></div>
-    <div class="table-wrap"><div class="cap">Table 11.5: Internal unit levels (from bad to good)</div>
+    <div class="table-wrap"><div class="cap">Table 11.5. Levels of cohesion (from worst to best)</div>
     <table><thead><tr><th>Degree</th><th>Indicator</th></tr></thead><tbody>
-      <tr><td><b>Coincidentally</b></td><td>Utils A set of functions that are not associated with anything</td></tr>
-      <tr><td><b>Logical</b></td><td>Similar types of work: all chips in one module</td></tr>
-      <tr><td><b>Temporary (temporal)</b></td><td>Simultaneous tasks: When the system is started</td></tr>
-      <tr><td><b>Procedural / communicative</b></td><td>Works on a single sequence or data</td></tr>
-      <tr><td><b>Sequential</b></td><td>The result of one step can be a jump to the next</td></tr>
-      <tr><td><b>Functionally (functional)</b></td><td>All elements serve one specific purpose best</td></tr>
+      <tr><td><b>Coincidental</b></td><td>“Utils” — a heap of unrelated functions</td></tr>
+      <tr><td><b>Logical</b></td><td>Tasks of a similar kind: all “printing” in one module</td></tr>
+      <tr><td><b>Temporal</b></td><td>Tasks performed at the same time: “when the system starts”</td></tr>
+      <tr><td><b>Procedural / communicational</b></td><td>Work in one sequence or on one piece of data</td></tr>
+      <tr><td><b>Sequential</b></td><td>The output of one step is the input of the next</td></tr>
+      <tr><td><b>Functional</b></td><td>All elements serve one clear task — the best</td></tr>
     </tbody></table></div>
   </div>
-  <div class="w-match" data-title="Pair state and dependence/internal unit type"><script type="application/json">
+  <div class="w-match" data-title="Match each situation with its type of coupling/cohesion"><script type="application/json">
   [["The report module reads the order table directly and adds a column to it","Common dependency over common MB"],["<code>hisobla(talaba)</code> funksiyasiga butun talaba ob’ekti beriladi, lekin faqat GPA ishlatiladi","Stamp (stamp) dependency"],["<code>chiqar(rejim=2)</code> — rejimga qarab funksiya ichida butunlay boshqa ish bajariladi","Control dependency"],["<code>helpers.py</code> faylida sana formati, SMS yuborish va PDF yaratish funksiyalari","Coincidental internal unit"],["<code>KontraktHisobi</code> module calculates only the contract amount, deduction and debt","Functional internal unit"],["<code>narx(masofa, klass)</code> — faqat ikki son uzatiladi","The data connection is best"]]
   </script></div>
 
-  <h3>Dependency metrics: Ca, Ce and volatility</h3>
-  <p>Connectivity can be measured not by emotion, but by numbers. Robert C. Martin proposed the following packet-level metrics:</p>
+  <h3>Coupling metrics: Ca, Ce and instability</h3>
+  <p>Dependency can be judged with numbers rather than feelings. R. Martin (Robert C. Martin) proposed the following package-level metrics:</p>
   <ul>
-    <li><b>The Ca</b> (afferent coupling, incoming) <b>to this module</b> It depends on how many modules there are. If ca is large, the module responsible: changing it affects a lot of places.</li>
-    <li><b>Ce is</b> (efferent coupling, outgoing) this module <b>how many modules</b> If c is large, then modulo qaram: it changes as the others change.</li>
-    <li><b>Uncertainty</b> (instability): <code>I = Ce / (Ca + Ce)</code>, 0 ≤ I ≤ 1 . I ≈ 0 <b>steady</b> modulus (most people rely on it, and it doesn't rely on anyone), I ≈ 1 <b>unstable</b> module (easy and safe to change).</li>
+    <li><b>Ca</b> (afferent coupling, incoming) — how many modules depend <b>on this module</b>. If Ca is large, the module is “responsible”: changing it affects many places.</li>
+    <li><b>Ce</b> (efferent coupling, outgoing) — <b>how many modules</b> this module depends on. If Ce is large, the module is “dependent”: when others change, it changes too.</li>
+    <li><b>Instability</b>: <code>I = Ce / (Ca + Ce)</code>, 0 ≤ I ≤ 1. I ≈ 0 — a <b>stable</b> module (many rely on it, it relies on no one), I ≈ 1 — an <b>unstable</b> module (easy and safe to change).</li>
   </ul>
-  <div class="callout def"><span class="ct">Tamoyl</span><p><strong>The principle of stable dependencies (SDP):</strong> The dependence should be in the direction of stability unstable modulo depends on stable, not vice versa. <strong>The principle of irrevocable dependencies (ADP):</strong> modules in the dependency graph <b>no cycle</b> If there's a loop, all of the modules in the loop are essentially one big module: they can't be tested and released separately.</p></div>
-  <p>The following code calculates metrics for the Marketplace modules and searches for a cycle. Try changing the dependencies in your dictionary: For example, <code>"Bildirishnoma": ["Buyurtma"]</code> Add them and see what changes.</p>
-  <div class="w-py" id="py-1" data-title="Calculator of relatedness metrics" data-desc="Vocabulary: module: [the modules it is associated with]. Launch, then change the associations and restart.">
+  <div class="callout def"><span class="ct">Principle</span><p><strong>Stable Dependencies Principle (SDP):</strong> dependencies should point towards stability — an unstable module relies on a stable one, not the other way round. <strong>Acyclic Dependencies Principle (ADP):</strong> there must be <b>no cycles</b> in the module dependency graph. If there is a cycle, all the modules in it effectively become one big module: they cannot be tested or released separately.</p></div>
+  <p>The code below computes the metrics for the modules of the Bozor marketplace and looks for a cycle. Try changing the dependencies in the dictionary: for example, add <code>"Bildirishnoma": ["Buyurtma"]</code> and watch what changes.</p>
+  <div class="w-py" id="py-1" data-title="Dependency metrics calculator" data-desc="Dictionary: “module: [modules it depends on]”. Run it, then change the dependencies and run it again.">
   <script type="text/plain" class="kod">
 bog = {
     "Katalog":       [],
@@ -946,8 +946,8 @@ print()
 print("Sikl:", " -> ".join(sikl) if sikl else "yo'q, graf aylanmas (ADP bajarilgan)")
   </script></div>
 
-  <h3>Construct: Rewrite the dependency graph of market modules</h3>
-  <p>Below are the seven modules of a marketplace and their relationships. The current structure is casal: the graph has cycles (red arrows) and a core module <b>Name of user</b> depends on another module. Click the relationship in the list to change its state: <b>A → B</b>, <b>B → A</b> or <b>deleted</b>. Target: all <b>compulsory</b> Keep the dependencies, don't leave a loop, and let Ce = 0 be the User module.</p>
+  <h3>Builder: fix the dependency graph of the Bozor modules</h3>
+  <p>Below are seven modules of the Bozor marketplace and the dependencies between them. At present the structure is “sick”: the graph has cycles (red arrows), and the core module <b>Foydalanuvchi</b> has come to rely on another module. Click a dependency in the list to switch its state: <b>A → B</b>, <b>B → A</b> or <b>removed</b>. Goal: keep all <b>mandatory</b> dependencies, leave no cycles, and make Ce = 0 for the Foydalanuvchi module.</p>
   <div class="card" id="m11-graf">
     <style>
       #m11-graf .m11-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
@@ -976,12 +976,12 @@ print("Sikl:", " -> ".join(sikl) if sikl else "yo'q, graf aylanmas (ADP bajarilg
         <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Module</th><th>The Ca</th><th>Ce is</th><th>I to</th></tr></thead><tbody class="m11-tb"></tbody></table></div>
       </div>
       <div>
-        <div style="font-size:.82rem;color:var(--text-2);margin-bottom:6px">* mandatory dependence (cannot be deleted, only redirected)</div>
+        <div style="font-size:.82rem;color:var(--text-2);margin-bottom:6px">* — mandatory dependency (cannot be removed, only its direction can be swapped)</div>
         <div class="m11-ed"></div>
       </div>
     </div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m11-gchk" type="button">:ik-tekshir: Check the structure</button><button class="btn sm m11-grs" type="button">:ik-takror: Initial state</button></div>
-    <div class="m11-out">Click the correlation and the graph and metrics will update instantly.</div>
+    <div class="m11-out">Click a dependency — the graph and metrics update immediately.</div>
   </div>
   <script>
   (function(){
@@ -1003,7 +1003,7 @@ print("Sikl:", " -> ".join(sikl) if sikl else "yo'q, graf aylanmas (ADP bajarilg
       ['Y','F',0,0,1,'The delivery address is obtained from the user profile.']
     ];
     var st=[];
-    function reset(){ st=P.map(function(p){return p[3];}); draw(); w.querySelector('.m11-out').innerHTML='Click the correlation and the graph and metrics will update instantly.'; }
+    function reset(){ st=P.map(function(p){return p[3];}); draw(); w.querySelector('.m11-out').innerHTML='Click a dependency — the graph and metrics update immediately.'; }
     function edges(){ var e=[]; P.forEach(function(p,i){ if(st[i]===1) e.push([p[0],p[1],i]); else if(st[i]===2) e.push([p[1],p[0],i]); }); return e; }
     function reach(e,from,to){ var seen={},q=[from]; while(q.length){ var x=q.shift(); if(x===to) return true; if(seen[x]) continue; seen[x]=1; e.forEach(function(d){ if(d[0]===x) q.push(d[1]); }); } return false; }
     function cyc(e){ var c={}; e.forEach(function(d){ if(reach(e,d[1],d[0])) c[d[2]]=1; }); return c; }
@@ -1042,35 +1042,35 @@ print("Sikl:", " -> ".join(sikl) if sikl else "yo'q, graf aylanmas (ADP bajarilg
     reset();
   })();
   </script>
-  <div class="pyto"><p>There are two classic ways to break the cycle: (1) shotgunning <b>reverse the turn</b> Inverting the dependence (User relies on Order, not Order relies on User), (2) Reversing the dependence <b>replace with event</b> The notification does not ask for the Order, but instead receives a message that says "Order Cancelled".</p></div>
+  <div class="pyto"><p>There are two classic ways to break a cycle: (1) <b>reverse</b> the arrow — invert the dependency (Order relies on User, not User on Order), (2) <b>replace</b> the dependency with an event — Notification doesn't query Order but receives a “BuyurtmaYetkazildi” (order delivered) message. The second way is one of the main topics of Lecture 12.</p></div>
 </section>
 
-<section class="sec" data-toc="Principles of design" data-sub="Topic 11.3">
-  <h2>Principles of forming the program structure</h2>
-  <p class="lead-p">A good software architecture doesn't just happen; it is based on a few principles that have been developed over decades of experience, and these principles are independent of any framework or programming language: they apply equally to an enterprise system in Java as well as a small Telegram bot in Python.</p>
+<section class="sec" data-toc="Structural principles" data-sub="Topic 11.3">
+  <h2>Principles of shaping the software structure</h2>
+  <p class="lead-p">A good software structure doesn't appear by chance. It rests on several principles drawn from decades of experience. These principles don't depend on a framework or programming language: they apply equally to a corporate system in Java and to a small Telegram bot in Python.</p>
 
-  <h3>Core principles</h3>
+  <h3>Basic principles</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-kubik:</div><h4>Modularity</h4><p>The system is broken down into components that can be independently developed, tested and replaced.</p></div>
-    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Hide the information</h4><p>D. Parnas (1972): the module opens only its interface to the outside, hiding within it any decisions that may be changed (data format, algorithm).</p></div>
-    <div class="feature"><div class="ic">:ik-olcham:</div><h4>Abstraction</h4><p>Complexity is divided into levels: the higher level knows what to do, and the lower level knows how. <code>tolov.yech()</code> The caller doesn't know the Payme protocol.</p></div>
-    <div class="feature"><div class="ic">:ik-aralash:</div><h4>Separation of responsibilities (SoC)</h4><p>The idea advanced by E. Dijkstra (1974) is that each part deals with one concern appearance, rules, storage separately.</p></div>
-    <div class="feature"><div class="ic">:ik-havola:</div><h4>Low dependence, high internal unity</h4><p>There are very few arrows between modules, and everything within a module serves the same purpose.</p></div>
-    <div class="feature"><div class="ic">:ik-strelka:</div><h4>Direction of the connection</h4><p>The arrows are clear, zero to stable, non-cyclical, and the core business doesn't depend on technical details (MB, UI).</p></div>
+    <div class="feature"><div class="ic">:ik-kubik:</div><h4>Modularity</h4><p>The system is divided into parts that are developed, tested and replaced independently. Each module has one clear purpose.</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Information hiding</h4><p>D. Parnas (1972): a module exposes only its interface and hides inside it the decisions that may change (data format, algorithm).</p></div>
+    <div class="feature"><div class="ic">:ik-olcham:</div><h4>Abstraction</h4><p>Complexity is split into levels: the upper level knows “what” is done, the lower one “how”. The caller of <code>tolov.yech()</code> doesn't know the Payme protocol.</p></div>
+    <div class="feature"><div class="ic">:ik-aralash:</div><h4>Separation of concerns (SoC)</h4><p>An idea put forward by E. Dijkstra (1974): each part deals with one concern — presentation, rules and storage are separate.</p></div>
+    <div class="feature"><div class="ic">:ik-havola:</div><h4>Low coupling, high cohesion</h4><p>Few arrows between modules, and inside a module everything serves one purpose.</p></div>
+    <div class="feature"><div class="ic">:ik-strelka:</div><h4>Direction of dependency</h4><p>Arrows are clear, from unstable to stable, with no cycles. The business core does not depend on technical details (DB, UI).</p></div>
   </div>
 
-  <h3>SOLID five principles at the class and module levels</h3>
-  <p>The SOLID principles, formulated by R. Martin in the early 2000s, are a set of "hygienic rules" for object-oriented design that work at both the module and service levels.</p>
-  <div class="table-wrap"><div class="cap">Table 11.6 - Principles of SOLID on the example of an information system</div>
-  <table><thead><tr><th>Principle</th><th>Description</th><th>Disrupted (UniSystem)</th><th>Correct solution</th></tr></thead><tbody>
-    <tr><td><b>S</b> single liability (SRP)</td><td>Allow one reason to change the module</td><td><code>Talaba</code> Calculates the grade, prints a PDF and sends an SMS</td><td>Assessment, report and notification separately</td></tr>
-    <tr><td><b>O</b> open/closed (OCP)</td><td>Open for expansion, closed for modification</td><td>For a new payment system <code>if tur=="click" … elif …</code> adds a new network</td><td><code>TolovProvayder</code> interface + new class for each system</td></tr>
-    <tr><td><b>L</b> Liskov replacement (LSP)</td><td>Successor should work without errors on behalf of the parent class</td><td><code>OnlineFan(Fan)</code> Gives an error when auditoriya is requested</td><td>General properties are abstracted correctly</td></tr>
-    <tr><td><b>I</b> separation of interfaces (ISP)</td><td>Don ' t force the client to use methods it doesn ' t want</td><td>A single big API with 60 methods for a mobile app</td><td>Role-specific subinterfaces: <code>ITalabaKabinet</code>, <code>IDekanat</code></td></tr>
-    <tr><td><b>D</b> Dependency inversion (DIP)</td><td>A high degree relies on abstraction, not concrete realization.</td><td>Directly from the assessment service <code>PostgresBaholarJadvali</code> will call</td><td>The Service <code>BaholarRepository</code> interface, is provided from outside</td></tr>
+  <h3>SOLID — five principles at class and module level</h3>
+  <p>The SOLID principles, gathered by R. Martin in the early 2000s, are considered the “hygiene rules” of object-oriented design. They work at module and service level too.</p>
+  <div class="table-wrap"><div class="cap">Table 11.6. SOLID principles using an information system as an example</div>
+  <table><thead><tr><th>Principle</th><th>Contents</th><th>Violation (UniTizim)</th><th>Correct solution</th></tr></thead><tbody>
+    <tr><td><b>S</b> — single responsibility (SRP)</td><td>A module should have only one reason to change</td><td>The <code>Talaba</code> class calculates grades, produces PDFs and sends SMS messages</td><td>Grading, Reporting, Notification — separately</td></tr>
+    <tr><td><b>O</b> — open/closed (OCP)</td><td>Open for extension, closed for modification</td><td>For a new payment system, another branch is added to <code>if tur=="click" … elif …</code></td><td>A <code>TolovProvayder</code> interface + a new class for each system</td></tr>
+    <tr><td><b>L</b> — Liskov substitution (LSP)</td><td>A subclass must work without errors in place of its parent class</td><td><code>OnlineFan(Fan)</code> throws an error when asked for an “auditorium”</td><td>Common features are factored into a proper abstraction</td></tr>
+    <tr><td><b>I</b> — interface segregation (ISP)</td><td>Don't force a client to depend on methods it doesn't use</td><td>One “huge” API with 60 methods for the mobile app</td><td>Small role-specific interfaces: <code>ITalabaKabinet</code>, <code>IDekanat</code></td></tr>
+    <tr><td><b>D</b> — dependency inversion (DIP)</td><td>A high level relies on an abstraction, not on a concrete implementation</td><td>The grading service calls <code>PostgresBaholarJadvali</code> directly</td><td>The service relies on the <code>BaholarRepository</code> interface, and the implementation is supplied from outside</td></tr>
   </tbody></table></div>
-  <p>Let ' s see how dependence inversion works in Python (same idea in Java or C#) <code>interface</code> The evaluation service doesn't know where the data is stored it can be given a in-memory or PostgreSQL repository. In tests, this method connects a fake repository instead of an actual MB.</p>
-  <div class="w-py" id="py-2" data-title="Dependency inversion (DIP) in action" data-desc="EvaluationService only recognizes the abstraction repository. Run it, then write another implementation instead of MemoryRepo.">
+  <p>Let's see how dependency inversion works in Python (in Java or C# the same idea is written with an <code>interface</code>). The grading service doesn't know where the data is stored — it can be given an “in-memory” or a “PostgreSQL” repository. This is exactly how a fake repository is plugged in instead of a real DB in tests.</p>
+  <div class="w-py" id="py-2" data-title="Dependency inversion (DIP) in practice" data-desc="BaholashXizmati knows only the “repository” abstraction. Run it, then try writing another implementation instead of XotiraRepo.">
   <script type="text/plain" class="kod">
 from abc import ABC, abstractmethod
 
@@ -1100,21 +1100,21 @@ for t in (101, 102, 103):
     print(t, xizmat.ortacha(t), xizmat.holat(t))
   </script></div>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">DRY</h4><p style="margin:0;font-size:.92rem">Don't Repeat Yourself Keep all the knowledge (rules, formulas) in one place in the system.</p></div>
-    <div class="card"><h4 style="margin-top:0">KISS</h4><p style="margin:0;font-size:.92rem">Keep It Simple Choose the simplest structure that solves this problem. A clinic with 300 users doesn't need a Kubernetes cluster.</p></div>
-    <div class="card"><h4 style="margin-top:0">YAGNI</h4><p style="margin:0;font-size:.92rem">Don't build the "You Aren't Gonna Need It" function now, but leave it open to change.</p></div>
+    <div class="card"><h4 style="margin-top:0">DRY</h4><p style="margin:0;font-size:.92rem">“Don’t Repeat Yourself” — every piece of knowledge (a rule, a formula) should live in one place in the system. The cure for the discount problem in the opening story.</p></div>
+    <div class="card"><h4 style="margin-top:0">KISS</h4><p style="margin:0;font-size:.92rem">“Keep It Simple” — choose the simplest structure that solves the task. A clinic with 300 users doesn't need a Kubernetes cluster.</p></div>
+    <div class="card"><h4 style="margin-top:0">YAGNI</h4><p style="margin:0;font-size:.92rem">“You Aren’t Gonna Need It” — don't build now a feature “that will be needed some day”. But leave the structure easy to change.</p></div>
   </div>
-  <div class="callout info"><span class="ct">Conway’s law</span><p>M. Conway (1968) writes: <b>The structure of the system replicates the communication structure of the organization that created it.</b> If there are three teams in the project, then the system is actually divided into three parts. Therefore, architecture and team structure are designed together: an organization that wants to move to microservices but has only one team is often left with a "split monolith".</p></div>
+  <div class="callout info"><span class="ct">Conway’s law</span><p>M. Conway (1968): <b>the structure of a system mirrors the communication structure of the organisation that creates it.</b> If a project has three teams, the system will in fact split into three parts too. That is why architecture and team structure are designed together: an organisation that wants to move to microservices but has only one team often ends up with a “distributed monolith”.</p></div>
 
-  <h3>Architectural styles (styles)</h3>
-  <p>The Tamils think as they are, and the styles give ready-made form as they are.</p>
+  <h3>Architecture styles (patterns)</h3>
+  <p>Principles give us “how to think”, styles give us “ready-made forms”. Below are the styles most often found in information systems:</p>
   <div class="tabs">
     <div class="tab" data-label="Qatlamli">
-      <p><b>Layers (layered, n-tier)</b> architecture the most common style. The system is divided into horizontal layers: presentation → business logic → data access → MB. <b>Definitely</b> The advantages: it's easy to understand, and teams can easily work across the layer; disadvantages: even small changes go through all of the layers; business logic is often tied to the data layer.</p>
-      <p>Variants include: <b>with two windows</b> (clientserver: remain client directly with MB), <b>three window</b> (browser application server MB server) The modern interpretation is <b>hexagonal (ports and adapters)</b> and <b>Clean architecture</b>The core business is in the center, and the MB and UI are external "adapters", with connectivity only looking inward.</p>
+      <p><b>Layered (n-tier)</b> architecture is the most widespread style. The system is divided into horizontal layers: presentation → business logic → data access → DB. In the <b>strict</b> version each layer calls only the layer directly below it. Advantage: it is easy to understand, and teams can readily work by layer. Drawback: even a small change “passes through” all the layers, and business logic often ends up tied to the data layer.</p>
+      <p>Its variants: <b>two-tier</b> (client–server: a “thick” client talks to the DB directly) and <b>three-tier</b> (browser — application server — DB server). Modern interpretations are <b>hexagonal (ports and adapters)</b> and <b>“clean architecture”</b>: the business core is in the centre, the DB and UI are outer “adapters”, and dependencies point only inwards.</p>
     </div>
     <div class="tab" data-label="MVC">
-      <p><b>MVC</b> ModelViewController is a standard that originated in Smalltalk by T. Reenskaug in the late 1970s and is now used in almost all web frameworks (Django, Laravel, Spring MVC, ASP.NET MVC, Ruby on Rails).</p>
+      <p><b>MVC</b> (Model–View–Controller) appeared in the Smalltalk environment in the late 1970s (T. Reenskaug) and is now the core pattern in almost all web frameworks (Django, Laravel, Spring MVC, ASP.NET MVC, Ruby on Rails).</p>
       <figure class="fig">
         <svg viewBox="0 0 620 200" role="img" aria-label="MVC diagram">
           <defs><marker id="m11-mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs>
@@ -1122,43 +1122,43 @@ for t in (101, 102, 103):
           <g font-family="IBM Plex Mono, monospace" font-size="12">
             <rect x="20" y="75" width="110" height="44" fill="none" stroke="#AFC6E2"/><text x="75" y="102" fill="#AFC6E2" text-anchor="middle">User</text>
             <rect x="230" y="20" width="160" height="50" fill="none" stroke="#FDE68A"/><text x="310" y="42" fill="#FDE68A" text-anchor="middle">Controller</text><text x="310" y="60" fill="#AFC6E2" text-anchor="middle" font-size="10">accepts the request</text>
-            <rect x="450" y="75" width="150" height="50" fill="none" stroke="#7DD3FC"/><text x="525" y="97" fill="#7DD3FC" text-anchor="middle">Model</text><text x="525" y="115" fill="#AFC6E2" text-anchor="middle" font-size="10">information + rules</text>
-            <rect x="230" y="130" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="310" y="152" fill="#EAF4FF" text-anchor="middle">View</text><text x="310" y="170" fill="#AFC6E2" text-anchor="middle" font-size="10">HTML / JSON appearance</text>
-            <path d="M130 88L228 50" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="138" y="60" fill="#FDE68A" font-size="10">1 GET / costs</text>
+            <rect x="450" y="75" width="150" height="50" fill="none" stroke="#7DD3FC"/><text x="525" y="97" fill="#7DD3FC" text-anchor="middle">Model</text><text x="525" y="115" fill="#AFC6E2" text-anchor="middle" font-size="10">data + rules</text>
+            <rect x="230" y="130" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="310" y="152" fill="#EAF4FF" text-anchor="middle">View</text><text x="310" y="170" fill="#AFC6E2" text-anchor="middle" font-size="10">HTML / JSON view</text>
+            <path d="M130 88L228 50" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="138" y="60" fill="#FDE68A" font-size="10">1. GET /baholar</text>
             <path d="M392 50L450 85" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="420" y="54" fill="#FDE68A" font-size="10">2. asks</text>
-            <path d="M310 72V128" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="316" y="104" fill="#FDE68A" font-size="10">3. provides information</text>
-            <path d="M228 160L132 112" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="132" y="152" fill="#FDE68A" font-size="10">Page four</text>
+            <path d="M310 72V128" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="316" y="104" fill="#FDE68A" font-size="10">3. returns the data</text>
+            <path d="M228 160L132 112" stroke="#FDE68A" marker-end="url(#m11-mv)"/><text x="132" y="152" fill="#FDE68A" font-size="10">4. page</text>
           </g>
         </svg>
-        <figcaption><b>Figure 11.2 is shown below.</b> MVC: The controller receives the request, gets information from the model and displays it in View</figcaption>
+        <figcaption><b>Fig. 11.2.</b> MVC: the Controller accepts the request, gets data from the Model and displays it through the View</figcaption>
       </figure>
-      <p>Important detail: MVC <b>organization of the interface</b> In a large system, MVC typically runs in the presentation part of the layered architecture. Variants: MVP (Presenter), MVVM (ViewModel commonly used in mobile and SPA applications).</p>
+      <p>An important subtlety: MVC is a pattern for <b>organising the interface</b>, not the architecture of the whole system. In a large system MVC usually works within the presentation part of a layered architecture. Its variants: MVP (Presenter), MVVM (ViewModel — common in mobile and SPA apps).</p>
     </div>
     <div class="tab" data-label="Monolit va mikroxizmatlar">
-      <p><b>The Monolith</b> The entire system is a single unit of placement. <b>Modular monoliths</b> a single application, but with strictly defined modules inside (each module has its own tables and only communicates to the other via an interface). <b>Microservices</b> Each business opportunity (Catalog, Order, Payment) is hosted independently and communicates through the network with a separate service, its own MB.</p>
+      <p><b>Monolith</b> — the whole system is one deployment unit. <b>Modular monolith</b> — one program, but with strictly bounded modules inside (each module has its own tables and reaches others only through an interface). <b>Microservices</b> — each business capability (Catalogue, Order, Payment) is a separate service with its own DB, deployed independently and communicating over the network.</p>
       <div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Monolith</th><th>Modulli monolit</th><th>Microservices</th></tr></thead><tbody>
-        <tr><td>Starting speed</td><td>Very fast</td><td>Fast</td><td>Slow (infrastructure needed)</td></tr>
-        <tr><td>Scale separately</td><td>No (multiply by whole)</td><td>No</td><td>Yes, each service separately</td></tr>
+        <tr><td>Speed of getting started</td><td>Very fast</td><td>Fast</td><td>Slow (infrastructure is needed)</td></tr>
+        <tr><td>Independent scaling</td><td>No (replicate the whole thing)</td><td>No</td><td>Yes, each service separately</td></tr>
         <tr><td>Independent release</td><td>No</td><td>Partial</td><td>Yes</td></tr>
-        <tr><td>Transactions</td><td>Simple (one MB)</td><td>Simple</td><td>Complicated (split, right)</td></tr>
-        <tr><td>Complexity of operation</td><td>Low</td><td>Low</td><td>High (monitoring, network, versions)</td></tr>
-        <tr><td>Matching team</td><td>1 small team</td><td>13 team</td><td>Multiple independent teams</td></tr>
+        <tr><td>Transactions</td><td>Simple (one DB)</td><td>Simple</td><td>Complex (distributed, saga)</td></tr>
+        <tr><td>Operational complexity</td><td>Low</td><td>Low</td><td>High (monitoring, network, versions)</td></tr>
+        <tr><td>Suitable team</td><td>1 small team</td><td>1–3 teams</td><td>Many independent teams</td></tr>
       </tbody></table></div>
-      <p>Many experts (such as M. Fowler's "MonolithFirst" approach) suggest that the new system <b>modular monolith</b> Starting as a service, once the boundaries are stabilized, it is recommended to allocate those modules that will be most loaded or change quickly into services.</p>
+      <p>Many experts (for example, M. Fowler's “MonolithFirst” approach) recommend starting a new system as a <b>modular monolith</b> and, once the boundaries have stabilised, splitting the most heavily loaded or fastest-changing modules into services.</p>
     </div>
     <div class="tab" data-label="Boshqa uslublar">
       <ul>
-        <li><b>Event-driven (based on an event)</b> components announce events and subscribe to them (Kafka, RabbitMQ). The correlation is low but the flow is harder to follow.</li>
-        <li><b>Service-oriented (SOA)</b> Corporate Services and General Service Business (GSS), the "big brother" of microservices.</li>
-        <li><b>Pipes and filters</b> data flows through sequential processors: ETL, report generation.</li>
-        <li><b>Serverless (FaaS)</b> features are run on an event basis with a cloud provider; convenient for non-uniform uploading, but strong connectivity to the provider.</li>
-        <li><b>CQRS</b> read and write models are distinguished: writing is normalized to MB, reading is accelerated to vitrina.</li>
+        <li><b>Event-driven</b> — components publish events and subscribe to them (Kafka, RabbitMQ). Coupling is low, but the flow is harder to trace.</li>
+        <li><b>Service-oriented (SOA)</b> — corporate services and a shared enterprise service bus (ESB). The “big brother” of microservices.</li>
+        <li><b>Pipes and filters</b> — data flows through successive processors: ETL, report generation.</li>
+        <li><b>Serverless (FaaS)</b> — functions are run by a cloud provider in response to events; convenient for uneven load, but the tie to the provider is strong.</li>
+        <li><b>CQRS</b> — read and write models are separated: writes go to a normalized DB, reads to a fast “showcase” view.</li>
       </ul>
     </div>
   </div>
 
-  <h3>Simulator: What is the best approach?</h3>
-  <p>Choosing an architectural style Deciding on trade-offs. <b>the model</b> First, select one of the keys and then change the sliders to see how it moves.</p>
+  <h3>Simulator: which style fits?</h3>
+  <p>Choosing an architecture style is a decision about trade-offs. Rate the supporting factors below, and the styles receive <b>illustrative</b> scores (the weights are simplified for teaching purposes; in a real project they are agreed with the team). First choose one of the cases, then move the sliders and watch how the result shifts.</p>
   <div class="card" id="m11-uslub">
     <style>
       #m11-uslub .m11-cs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -1222,8 +1222,8 @@ for t in (101, 102, 103):
   })();
   </script>
 
-  <h3>Documentation of the decision: ADR</h3>
-  <p>If the architectural decision doesn't answer the question "why is it like that?" two years later, a new team will tear it down without understanding. <b>ADR</b> It is stored in the Git repository as an Architecture Decision Record (a format proposed by M. Nygard):</p>
+  <h3>Documenting the decision: ADR</h3>
+  <p>If an architecture decision leaves the question “why is it like this?” unanswered, two years later a new team will break it without understanding it. So important decisions are kept in the Git repository as short <b>ADRs</b> (Architecture Decision Records) — a format proposed by M. Nygard:</p>
   <pre class="code"><span class="code-cap">docs/adr/0003-modulli-monolit.md</span># ADR-0003: UniTizim modulli monolit sifatida quriladi
 Holat: Qabul qilingan (2026-10-12)
 
@@ -1247,31 +1247,31 @@ Baholarni o‘qish uchun Redis kesh qo‘llaniladi.
   [{"q":"To add a new payment system to an existing code <code>elif</code> What is the principle that's broken?","o":["Open/closed principle (OCP)","The Liskov Principle (LSP) is","YAGNI","Konvey qonuni"],"a":0,"e":"Expansion requires modifying existing code. The solution is a common interface and separate implementation for each provider."},
    {"q":"Who is the first to accept a user request in MVC by default?","o":["Controller","Model","View","Ma’lumotlar bazasi"],"a":0,"e":"The controller accepts the query, works with the model and displays the result in a View."},
    {"q":"A team of 3 developers has to create a clinic queue system in 4 months.","o":["Modular (layered) monolith","20 microservices and Kubernetes","MB for each screen","Without architecture, write fast"],"a":0,"e":"Small team and short term KISS. The boundaries of the modules allow for future separation."},
-   {"q":"What is Conway's law?","o":["The system architecture replicates the organization ' s communication architecture","The number of transistors doubles every 18 months .","The later the error is found, the more expensive it will be","The longer the code, the better"],"a":0,"e":"That's why architecture and community design are designed together."}]
+   {"q":"What is Conway's law?","o":["The system architecture replicates the organization ' s communication architecture","The number of transistors doubles every 18 months .","The later a defect is found, the more it costs","The longer the code, the better"],"a":0,"e":"That's why architecture and community design are designed together."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
-  <p class="lead-p">The following are common mistakes in both diploma designs and real startups, but if you can learn them, your architectural document will be able to withstand security questions.</p>
+  <p class="lead-p">The following mistakes turn up constantly, both in diploma projects and in real startups. If you know them, your architecture document will stand up to questions at your defence.</p>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct approach</th></tr></thead><tbody>
-    <tr><td>Write business rules in the controller or UI</td><td>Rules are copied, mobile and web work differently</td><td>Rules only at the domain layer, UI only</td></tr>
-    <tr><td>All modules go directly to one table</td><td>Hidden common dependence: reports are created when a single column changes</td><td>Each table belongs to a single module, the others via an interface</td></tr>
-    <tr><td>Microservices for Moda</td><td>Distributed monolith: all services are deployed together, network failures increase</td><td>Starting with a modular monolith, doing the separation with a measurable reason</td></tr>
-    <tr><td><code>utils</code>, <code>common</code>, <code>helpers</code> Box of objects</td><td>Random internal unit; everyone will depend on it</td><td>Move a function to the module it serves</td></tr>
-    <tr><td>Loop between modules</td><td>It's impossible to test and release separately, the change is a chain reaction.</td><td>Inverting the relationship or breaking the cycle with events</td></tr>
-    <tr><td>Architectural decisions are not written</td><td>New members cancel the decision without knowing why</td><td>Short ADRs for each major decision</td></tr>
+    <tr><td>Writing business rules in the controller or UI</td><td>The rules get copied, and mobile and web behave differently</td><td>Rules only in the domain layer; the UI only displays</td></tr>
+    <tr><td>All modules go straight into the same tables</td><td>Hidden common coupling: change one column and the reports “break”</td><td>Each table belongs to one module; the others go through an interface</td></tr>
+    <tr><td>Microservices for the sake of “fashion”</td><td>A distributed monolith: all services are released together and network errors multiply</td><td>Start with a modular monolith and split only for a measurable reason</td></tr>
+    <tr><td><code>utils</code>, <code>common</code>, <code>helpers</code> “rubbish bins”</td><td>Coincidental cohesion; everything ends up depending on it</td><td>Move each function to the module it serves</td></tr>
+    <tr><td>A cycle between modules</td><td>Separate testing and release are impossible; a change causes a “chain reaction”</td><td>Break the cycle with dependency inversion or events</td></tr>
+    <tr><td>Architecture decisions are not written down</td><td>New members break a decision without knowing its reason</td><td>A short ADR for every important decision</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Software composition: general DT (selected) + special DT (designed).</li>
-    <li>Typical components include the UI, API, domain, data access, integration, background tasks and cross-platform services.</li>
-    <li>The correlation is low, the internal unit high; the best are data correlations and functional internal units.</li>
-    <li><code>I = Ce / (Ca + Ce)</code>; arrows from zero to stable, with no cycles (SDP, ADP).</li>
-    <li>Types include modularity, information hiding, SoC, SOLID, DRY/KISS/YAGNI; styles include layered, MVC, modular monoliths and microservices.</li>
+    <li>Software composition: general software (chosen) + application software (designed).</li>
+    <li>Typical parts: UI, API, domain, data access, integration, background tasks, cross-cutting services.</li>
+    <li>Coupling low, cohesion high; the best are data coupling and functional cohesion.</li>
+    <li><code>I = Ce / (Ca + Ce)</code>; arrows from unstable to stable, with no cycles (SDP, ADP).</li>
+    <li>Principles: modularity, information hiding, SoC, SOLID, DRY/KISS/YAGNI; styles: layered, MVC, modular monolith, microservices.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-savat:</span><b>Marketplace</b>Catalogue, Cart, Order, Payment are separate modules; the pricing rule lives in only one place.</div>
@@ -1306,52 +1306,52 @@ Baholarni o‘qish uchun Redis kesh qo‘llaniladi.
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the components of an information system software?</summary><p>Common (systems) DT OT, MBBT, web server, intermediary software; customized DT user interfaces, business logic modules, data access layer, integration adapters, background tasks and cross-cutting services.</p></details>
-    <details class="qa"><summary>What's the difference between a component and a module?</summary><p>A module is a logical group (development unit) of code; a component is an independently interchangeable and often separately located part that serves through a specific interface.</p></details>
-    <details class="qa"><summary>Explain the pattern of 4+1 shapes.</summary><p>It is a logical (expressions, Class), development (modules, Component), process (parallelism, Activity/Sequence), physical (servers, Deployment) and the scenarios that connect them (Use Case).</p></details>
-    <details class="qa"><summary>What are the ways in which software components connect?</summary><p>Direct calling, synchronous request over the network (REST, gRPC), asynchronous message/event, shared database, file sharing, inheritance and composition</p></details>
-    <details class="qa"><summary>What is coupling and what is cohesion, and which one should be higher?</summary><p>Correlation is the degree to which modules rely on each other (must be low); internal unity is the degree of a module ' s elements serving a single purpose (must be high).</p></details>
-    <details class="qa"><summary>Calculate Ca, Ce and the volatility metric as an example.</summary><p>There is a dependence from Cart module to Catalog and User (Ce = 2), an Order dependence on Cart (Ca = 1). I = 2/(1+2) ≈ 0.67 relatively unstable module.</p></details>
-    <details class="qa"><summary>How do we break the cycle in a relationship graph?</summary><p>Inverting the relationship (inserting an interface, reversing the arrow), separating a common part into a separate module or replacing a synchronous call with an event.</p></details>
-    <details class="qa"><summary>Give a brief list of the SOLID principles.</summary><p>SRP single reason for change; OCP open to expansion, closed to modification; LSP successor as parent; ISP small, client-friendly interfaces; DIP rely on abstraction.</p></details>
-    <details class="qa"><summary>Compare monolithic, modular and microservices to each other.</summary><p>Monolithic starts quickly but becomes confusing over time; modular monolithic single deployment, rigid module boundaries; microservices separate scaling and release, but higher operational complexity and distributed transactions.</p></details>
-    <details class="qa"><summary>What is ADR and why do we need it?</summary><p>Architecture Decision Record A brief document that records the context, nature and implications of an important architectural decision; communicating the reason for the decision to a future team.</p></details>
+    <details class="qa"><summary>Which parts make up the software of an information system?</summary><p>General (system) software — OS, DBMS, web server, middleware; application software — user interfaces, business logic modules, the data access layer, integration adapters, background tasks and cross-cutting services.</p></details>
+    <details class="qa"><summary>What is the difference between a component and a module?</summary><p>A module is a logical grouping of code (a unit of development); a component is a part that provides services through a clear interface, can be replaced independently and is often deployed separately.</p></details>
+    <details class="qa"><summary>Explain the “4+1” view model.</summary><p>Logical (concepts, Class), development (modules, Component), process (parallelism, Activity/Sequence), physical (servers, Deployment) and the scenarios that tie them together (Use Case).</p></details>
+    <details class="qa"><summary>In what ways are software parts connected?</summary><p>Direct call, synchronous request over the network (REST, gRPC), asynchronous message/event, shared database, file exchange, inheritance and composition.</p></details>
+    <details class="qa"><summary>What are coupling and cohesion? Which one should be high?</summary><p>Coupling is the degree to which modules rely on one another (it should be low); cohesion is the degree to which a module's elements serve one purpose (it should be high).</p></details>
+    <details class="qa"><summary>Calculate Ca, Ce and the instability metric with an example.</summary><p>The Cart module depends on Catalogue and User (Ce = 2), and Order depends on Cart (Ca = 1). I = 2/(1+2) ≈ 0.67 — a relatively unstable module.</p></details>
+    <details class="qa"><summary>How can a cycle in a dependency graph be broken?</summary><p>Invert the dependency (introduce an interface and reverse the arrow), move the common part into a separate module, or replace a synchronous call with an event (message).</p></details>
+    <details class="qa"><summary>List the SOLID principles briefly.</summary><p>SRP — one reason to change; OCP — open for extension, closed for modification; LSP — a subclass works in place of its parent; ISP — small interfaces suited to the client; DIP — rely on abstractions.</p></details>
+    <details class="qa"><summary>Compare a monolith, a modular monolith and microservices.</summary><p>A monolith starts fast but gets tangled over time; a modular monolith is one deployment with strict module boundaries; microservices give independent scaling and release, but with high operational complexity and distributed transactions.</p></details>
+    <details class="qa"><summary>What is an ADR and why is it needed?</summary><p>An Architecture Decision Record is a short document stating the context of an important architecture decision, the decision itself and its consequences; it passes the reason for the decision on to the future team.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Study of the software structure and organization of information exchange in an information system</b> In this lesson, you'll work on the first part of the topic software architecture ; data exchange continues in lesson 12.</p>
+  <p>Independent work topic from the course syllabus: <b>“Studying the software structure of an information system and the organisation of data exchange”</b> (12 hours). In this lesson you work on the first part of the topic — software structure; data exchange continues in Lecture 12.</p>
   <ol class="num-list">
-    <li>Build a custom software package for your system (in the columns of Table 11.1): at least 6 business modules, their responsibilities and not knowing which ones.</li>
-    <li>In PlantUML or draw.io <b>the component diagram</b> (with offered and requested interfaces) and <b>layout diagram</b>Draw a circle.</li>
-    <li>Create a module dependency table and calculate Ca, Ce, I for each module (you can use the Python calculator in class); indicate that there are no loops.</li>
-    <li>Choose an architectural style and base it on a single ADR document (context, decision, at least 2 positives and 2 negatives).</li>
+    <li>For the system in your variant, draw up the composition of the application software (using the columns of Table 11.1): at least 6 business modules, their responsibilities and “what each must not know”.</li>
+    <li>In PlantUML or draw.io, draw a <b>component diagram</b> (with provided and required interfaces) and a <b>deployment diagram</b>.</li>
+    <li>Draw up a module dependency table and calculate Ca, Ce and I for each module (you may use the Python calculator from the lesson); show that there are no cycles.</li>
+    <li>Choose an architecture style and justify it in one ADR document (context, decision, at least 2 positive and 2 negative consequences).</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: a system for the software architecture"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: the system for the software structure"><script type="application/json">
   ["Electronic book delivery system of the University library","Student accommodation and payment system","Fitness club subscriptions and schedule system","System of drug residue monitoring in the pharmacy chain","Order and dispatch system of the city taxi service","Reservation system for hotel rooms","Electronic school diary and communication system with parents","Online system for the sale of cinema tickets","Warehouse and trading system of construction materials store","System for acceptance of utility charges and metering indicators","The system of recruitment portal (vacation and resume)","Auto service repair orders and spare parts system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Programmatic structure is complete, responsibilities are clearly allocated</td><td>1</td></tr>
-    <tr><td>Component and placement diagrams are compatible with UML notation</td><td>1,5</td></tr>
-    <tr><td>Dependency metrics calculated correctly, no looping or breaking method indicated</td><td>1</td></tr>
-    <tr><td>The architectural style is based on ADR, with compromises</td><td>1</td></tr>
-    <tr><td>Formalisation, language literacy and references</td><td>0,5</td></tr>
+    <tr><td>The software composition is complete and responsibilities are clearly separated</td><td>1</td></tr>
+    <tr><td>The component and deployment diagrams follow UML notation</td><td>1,5</td></tr>
+    <tr><td>The dependency metrics are calculated correctly; there are no cycles or a way to break them is shown</td><td>1</td></tr>
+    <tr><td>The architecture style is justified in an ADR and the trade-offs are shown</td><td>1</td></tr>
+    <tr><td>Presentation, language accuracy, references to sources</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Two floors</b>General DT is selected and configured, custom DT is designed.</div>
-    <div><b>The anatomy</b>The UI, the API, the domain, the data access, the integration, the background tasks, the cross-platform services.</div>
-    <div><b>Views</b>4+1: logic, development, process, physics + scenarios; component and deployment diagrams.</div>
-    <div><b>The quality of the relationship</b>Low coupling, high cohesion; the total MB latent strong connection.</div>
-    <div><b>Metrics are</b>Ca, Ce, I = Ce/(Ca+Ce); the arrows are non-cyclic, depending on stability.</div>
-    <div><b>Tamils</b>Modularity, information hiding, SoC, SOLID, DRY, KISS, YAGNI, Conway's law is the name of this.</div>
-    <div><b>The styles</b>Layered, MVC, modular monoliths, microservices, event-driven each is a compromise.</div>
-    <div><b>ADR</b>If the reason is not written, it will be broken tomorrow.</div>
+    <div><b>Two layers</b>General software is chosen and configured; application software is designed.</div>
+    <div><b>Anatomy</b>UI, API, domain, data access, integration, background tasks, cross-cutting services.</div>
+    <div><b>Views</b>“4+1”: logical, development, process, physical + scenarios; component and deployment diagrams.</div>
+    <div><b>Quality of dependencies</b>Low coupling, high cohesion; a shared DB is hidden strong coupling.</div>
+    <div><b>Metrics</b>Ca, Ce, I = Ce/(Ca+Ce); arrows point towards stability, with no cycles.</div>
+    <div><b>Principles</b>Modularity, information hiding, SoC, SOLID, DRY, KISS, YAGNI, Conway's law.</div>
+    <div><b>Styles</b>Layered, MVC, modular monolith, microservices, event-driven — each is a trade-off.</div>
+    <div><b>ADR</b>If the reason for a decision isn't written down, it gets broken tomorrow.</div>
   </div>
 </section>
 <section class="final" id="natija">

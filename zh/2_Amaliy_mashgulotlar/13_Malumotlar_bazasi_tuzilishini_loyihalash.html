@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "设计数据库结构", "lead": "今天我们绘制诊所排队系统的<b>数据库蓝图</b>：从需求中提取实体，确定属性和键，明确联系的基数，并按 1NF → 2NF → 3NF 的步骤把“一张庞大的 Excel 表”改造成清晰的结构。成果是你项目的 ER 图和表清单，下一次实践课它们将变成 CREATE TABLE 语句。", "duration": "2 个学时（80 分钟）", "goals": ["能够从主题领域描述中分辨实体 ，属性和联系", "您可以为每个实体选择一个主钥匙并配置外部密钥", "能够论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N", "找到函数式关系，然后将表归纳为1NF，2NF和3NF", "您可以使用SQL查询来显示添加，更新和删除异常", "您可以为自己的项目制作 ER图表和数据词典的文物"], "plan": ["设计数据库结构"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "数据库结构设计", "lead": "今天我们绘制诊所排队系统的<b>数据库蓝图</b>：从需求中提取实体，确定属性和键，明确联系的基数，并按 1NF → 2NF → 3NF 的步骤把“一张庞大的 Excel 表”改造成清晰的结构。成果是你项目的 ER 图和表清单，下一次实践课它们将变成 CREATE TABLE 语句。", "duration": "2 个学时（80 分钟）", "goals": ["从应用领域描述中提取实体（entity）、属性和联系", "为每个实体选择主键并布置外键", "论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N", "找出函数依赖，并将表规范化到1NF、2NF和3NF", "用SQL查询演示插入异常、更新异常和删除异常", "为自己的项目制作ER图和数据字典工件"], "plan": ["数据库结构设计"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -632,7 +632,7 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 信息系统设计</span>
-  <h1>设计数据库结构</h1>
+  <h1>数据库结构设计</h1>
   <p class="lead">今天我们绘制诊所排队系统的<b>数据库蓝图</b>：从需求中提取实体，确定属性和键，明确联系的基数，并按 1NF → 2NF → 3NF 的步骤把“一张庞大的 Excel 表”改造成清晰的结构。成果是你项目的 ER 图和表清单，下一次实践课它们将变成 CREATE TABLE 语句。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 13</b></span>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够从主题领域描述中分辨实体 ，属性和联系</li><li>您可以为每个实体选择一个主钥匙并配置外部密钥</li><li>能够论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N</li><li>找到函数式关系，然后将表归纳为1NF，2NF和3NF</li><li>您可以使用SQL查询来显示添加，更新和删除异常</li><li>您可以为自己的项目制作 ER图表和数据词典的文物</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>设计数据库结构</li></ol></div></div><div class="pyto"><p>设计大师的黄金规则是： <b>每个事实只能在数据库中存在于一个位置</b>如果病人的手机上有三个表，那么明天就会有三种. 规范化只是一个系统的检查方法.</p></div></section>
-<div class="hook"><b class="q">为什么一个病人的手机在数据库里有三种？</b><p>小私人诊所多年来都在 Excel 表中记录住院接待情况：每行都是病人的姓名，电话，医生，专业，房间和费用. 病人更改了电话号码，报名员只修复了最后一行. 现在短信提醒是旧的数字，心脏科医生的费用为 150，000 苏姆 （约合人民币） 一行，180，000 苏姆另一行. 这不是程序员的错误. <b>数据库结构</b>今天我们将学习如何在设计阶段，即编码开始时就解决这些问题.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>从应用领域描述中提取实体（entity）、属性和联系</li><li>为每个实体选择主键并布置外键</li><li>论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N</li><li>找出函数依赖，并将表规范化到1NF、2NF和3NF</li><li>用SQL查询演示插入异常、更新异常和删除异常</li><li>为自己的项目制作ER图和数据字典工件</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据库结构设计</li></ol></div></div><div class="pyto"><p>硕士级设计者的金科玉律：<b>每一个事实在数据库中只应存放在一个地方</b>。如果患者的电话存在三张表里，明天就会变成三个不同的号码。规范化无非是系统地检查这条规则的方法。</p></div></section>
+<div class="hook"><b class="q">为什么一位患者在数据库里有三个不同的电话号码？</b><p>一家小型私人诊所多年来用一张 Excel 表登记就诊：每一行都有患者姓名、电话、医生、科别、诊室和价格。一位患者换了电话，挂号员只改了最后一行。结果短信提醒发到了旧号码，心内科的价格在一行是 150 000 苏姆，另一行却是 180 000。这不是“程序员的错”，而是<b>数据库结构</b>的错。今天我们要学习在设计阶段、在写代码之前就消除这类错误。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">这里有八个关键词. 首先，你必须给每一个字符的定义，然后打开卡片.</p>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <p class="lead-p">本次实践课所依托的 8 个术语。先自己给每个术语下定义，再翻开卡片。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"实体 （entity，essence） 是指一个事物.","d":"系统需要存储数据的可分离对象类别： <b>一个病人</b>, <b>医生 的</b>, <b>接收</b>. 转换为一个表."},
    {"t":"Atribut (attribute)","d":"Mohiyatning xossasi: bemorning F.I.Sh., telefoni, tug‘ilgan sanasi. Jadvalda ustunga aylanadi."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>设计数据库结构</strong> 将对象领域的要求转化为实质，属性，密钥和链接集合，并将其归纳到无重复性和完整性的表格结构中.它有三个层次： <b>概念性的</b> （ER模型，技术独立） <b>没有逻辑</b> （关系表，密钥，正常形式） 和 <b>物理</b> （明确的BBT：种类，索引，限制第14实践）.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>数据库结构设计</strong>是把有关问题域的需求转化为一组实体、属性、键和联系，并整理成无冗余、完整性有保证的表模式的过程。它分三个层次进行：<b>概念层</b>（ER 模型，与技术无关）、<b>逻辑层</b>（关系表、键、范式）和<b>物理层</b>（具体的 DBMS：类型、索引、约束——第 14 次实践课）。</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 250" role="img" aria-label="数据库设计的三个层">
+    <svg viewBox="0 0 720 250" role="img" aria-label="数据库设计的三个层次">
       <defs>
         <pattern id="a13-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a13-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -676,38 +676,38 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
-        <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">模拟模型</text>
-        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">患者&lt; 接收 &gt;医生</text>
-        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">为什么要保存？</text>
-        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">根据</text>
+        <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER 模型</text>
+        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
+        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">“存什么？”</text>
+        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">与客户商定</text>
         <rect x="260" y="50" width="200" height="140" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
         <text x="360" y="76" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="13">逻辑</text>
-        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">表格，PK，FK</text>
-        <text x="360" y="122" fill="#AFC6E2" text-anchor="middle">一NF → 二NF → 三NF</text>
-        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">是如何制作的？</text>
-        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">独立于联合国</text>
+        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">表、PK、FK</text>
+        <text x="360" y="122" fill="#AFC6E2" text-anchor="middle">1NF → 2NF → 3NF</text>
+        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">“如何组织？”</text>
+        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">与 DBMS 无关</text>
         <rect x="500" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="6 4"/>
         <text x="600" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">物理</text>
-        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">创建表，类型</text>
-        <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">限制，指数</text>
-        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">在哪里，如何？</text>
-        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">第十四个操作</text>
+        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">CREATE TABLE、类型</text>
+        <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">约束、索引</text>
+        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">“放在哪里、如何实现？”</text>
+        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">第 14 次实践课</text>
         <path d="M222 120H257" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
         <path d="M462 120H497" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
-        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">今天的实践：概念层 + 逻辑层</text>
+        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">今天的实践课：概念层 + 逻辑层</text>
         <path d="M20 215H460" stroke="#34D399" stroke-width="2"/>
-        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">来自要求 （57操作） 和类图 （12操作）.</text>
+        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">来自需求（第 5–7 次实践课）和类图（第 12 次实践课）</text>
       </g>
     </svg>
-    <figcaption><b>13.1 图</b> 数据库设计的三层和当今实践中的位置</figcaption>
+    <figcaption><b>图 13.1</b> 数据库设计的三个层次以及本次实践课的位置</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表 13.1. 正常形式 简短 查看表</div>
-  <table><thead><tr><th>表单</th><th>要求</th><th>故障迹象</th><th>临床实例</th></tr></thead><tbody>
-    <tr><td><b>1NF</b></td><td>每个单元格有一个原子值; 没有重复组; 有PK</td><td>电话： 90...， 93... 在一个单元格中; tel1，tel2，tel3列</td><td>两个病人的电话用一个圆写在一个单元格上</td></tr>
-    <tr><td><b>2NF</b></td><td>1NF + 每一个非密钥属性 <b>整个人</b> 根据内容键</td><td>属性依赖于组件密钥的一部分</td><td>如果关键是 （patient_id，日期，时间），那么patient_fio只取决于patient_id</td></tr>
-    <tr><td><b>3NF</b></td><td>2NF + 非关键属性不相关 （没有过渡关系）</td><td><code>A → B → C</code> 链在一个表中</td><td>医生_id → 专业_id → 专科_名称</td></tr>
-    <tr><td><b>BCNF</b></td><td>每个FD的左边是超级质量</td><td>指定非密钥属性中的一个关键部分</td><td>很少;对于士的额外学习</td></tr>
+  <div class="table-wrap"><div class="cap">表 13.1 范式——简明“检查单”</div>
+  <table><thead><tr><th>表单</th><th>要求</th><th>故障迹象</th><th>诊所示例</th></tr></thead><tbody>
+    <tr><td><b>1NF</b></td><td>每个单元格只有一个原子值；没有重复组；有 PK</td><td>一个单元格里写“电话：90…, 93…”；设 tel1、tel2、tel3 列</td><td>患者的两个电话用逗号写在一个单元格里</td></tr>
+    <tr><td><b>2NF</b></td><td>1NF + 每个非键属性都依赖于<b>整个</b>复合键</td><td>只依赖复合键一部分的属性</td><td>当键为 (bemor_id, sana, vaqt) 时，bemor_fio 只依赖 bemor_id</td></tr>
+    <tr><td><b>3NF</b></td><td>2NF + 非键属性之间互不依赖（没有传递依赖）</td><td>一张表中存在 <code>A → B → C</code> 链</td><td>shifokor_id → mutaxassislik_id → mutaxassislik_nomi</td></tr>
+    <tr><td><b>BCNF</b></td><td>每个 FD 的左部都是超键</td><td>非键属性决定键的一部分</td><td>较少见；供硕士生拓展阅读</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
@@ -718,22 +718,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="MB 的结构" data-sub="实践课 13">
-  <h2>设计数据库结构</h2>
-  <p class="lead-p">操作的文物 <b>数据模型</b>： ER图，数据词汇 （每个属性：名称，内容，类型，强制性，密钥符号） 和证明其归因于3NF的FD列表. 我们将两个示例一起执行，然后在构造器中自行组装.</p>
+<section class="sec" data-toc="数据库结构" data-sub="实践课 13">
+  <h2>数据库结构设计</h2>
+  <p class="lead-p">本次实践课的成果是<b>“数据模型”</b>：ER 图、数据字典（每个属性的名称、含义、类型、是否必填、键标记）以及证明已达到 3NF 的 FD 清单。我们一起完成两个范例，然后你在构建器中自己搭建。</p>
 
-  <h3>样本任务1 . 临床队列系统：从需求到ER模型</h3>
-  <p><b>条件 （学科领域描述）：</b> 诊所有多名医生;每个医生都有一个主要专业 （治疗师，心脏病学家，儿科医生...），而一个专业可能有多位医生.根据专业设定了接待费用.患者可以随时预约任何医生.每次接待都在特定的房间里进行. 医生在诊断后会对患者做出"正在接受"， "已经到达"， "没有到达"，或是"不知情".</p>
+  <h3>范例任务 1：诊所排队系统——从需求到 ER 模型</h3>
+  <p><b>题目（问题域描述）：</b>“诊所里有若干名医生；每名医生有一个主要专业（内科、心内科、儿科……），同一专业可以有多名医生。就诊价格按专业确定。患者可以预约任何一名医生的任何空闲时间。每次就诊在特定诊室进行。就诊的状态为“待就诊”“已到诊”“未到诊”或“已取消”，就诊后医生填写诊断。”</p>
   <ol class="steps">
-    <li><div class="st-title">把马分开</div><p>文字中的马实质候选： <i>诊所，医生，专业，价格，病人，时间，接待，房间，情况，诊断</i>诊所是系统本身 （单个），价格，时间，情况，诊断或其他东西. <b>的属性</b>. 其他实质： <b>专业，医生，病人，房间，接待</b>.</p></li>
-    <li><div class="st-title">给每个一个属性和 PK</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana)；Shifokor(<u>shifokor_id</u>, fio, telefon)；Mutaxassislik(<u>mutax_id</u>, nomi, narx)；Xona(<u>xona_raqami</u>, qavat)；Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis)。诊室号稳定且唯一——可以作自然键；其余使用代理键。</p></li>
-    <li><div class="st-title">在动词中查找关联</div><p>医生有专业 → 专业1：N 医生; 患者注册为医生 → 病人M：N 医生;</p></li>
-    <li><div class="st-title">解开M：N</div><p>患者与医生之间的M：N关系有自己的属性 （日期，时间，情况，诊断），这意味着它具有独特的意义： <b>接收</b>它可以分为两个1：N：患者 1：N 接收，医生 1：N 接收.</p></li>
-    <li><div class="st-title">将FK放在多边</div><p>在 1：N 中，FK 始终在 N （多） 边：医生.护理_id，接收.病患_id，接待.医生_id，接收室_号码. 不会注册到一边，这违反了 1NF.</p></li>
+    <li><div class="st-title">提取名词</div><p>文中的名词是实体的候选：<i>诊所、医生、专业、价格、患者、时间、就诊、诊室、状态、诊断</i>。诊所就是系统本身（只有一个），价格、时间、状态、诊断是其他事物的<b>属性</b>。剩下的实体是：<b>Mutaxassislik、Shifokor、Bemor、Xona、Qabul</b>。</p></li>
+    <li><div class="st-title">为每个实体设定属性和 PK</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana)；Shifokor(<u>shifokor_id</u>, fio, telefon)；Mutaxassislik(<u>mutax_id</u>, nomi, narx)；Xona(<u>xona_raqami</u>, qavat)；Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis)。诊室号稳定且唯一——可以作自然键；其余使用代理键。</p></li>
+    <li><div class="st-title">从动词中找出联系</div><p>“医生有专业” → Mutaxassislik 1:N Shifokor；“患者预约医生” → Bemor M:N Shifokor；“就诊在诊室进行” → Xona 1:N Qabul。</p></li>
+    <li><div class="st-title">分解 M:N</div><p>Bemor 与 Shifokor 之间的 M:N 联系有自己的属性（日期、时间、状态、诊断），因此它是一个独立实体：<b>Qabul</b>。它分解为两个 1:N：Bemor 1:N Qabul，Shifokor 1:N Qabul。</p></li>
+    <li><div class="st-title">把 FK 放在“多”的一端</div><p>在 1:N 中，FK 总是放在 N（多）的一端：Shifokor.mutax_id、Qabul.bemor_id、Qabul.shifokor_id、Qabul.xona_raqami。不要在“一”的一端写列表——那会破坏 1NF。</p></li>
   </ol>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 330" role="img" aria-label="临床队列系统的ER图">
+    <svg viewBox="0 0 720 330" role="img" aria-label="诊所排队系统的 ER 图">
       <defs>
         <pattern id="a13-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -742,37 +742,37 @@ code{color:var(--accent)}
         <rect x="20" y="20" width="170" height="92" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="20" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="105" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">MUTAXASSISLIK</text>
-        <text x="30" y="60" fill="#FDE68A">在PK mutax_id</text>
+        <text x="30" y="60" fill="#FDE68A">PK mutax_id</text>
         <text x="30" y="78">   名称</text>
-        <text x="30" y="96">   价格</text>
+        <text x="30" y="96">   narx</text>
         <rect x="20" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="105" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">SHIFOKOR</text>
-        <text x="30" y="230" fill="#FDE68A">在PK医生_id</text>
+        <text x="30" y="230" fill="#FDE68A">PK shifokor_id</text>
         <text x="30" y="248">   fio</text>
         <text x="30" y="266">   电话</text>
-        <text x="30" y="284" fill="#34D399">标签： 中文</text>
+        <text x="30" y="284" fill="#34D399">FK mutax_id</text>
         <rect x="275" y="150" width="180" height="160" rx="4" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.8"/>
         <rect x="275" y="150" width="180" height="22" rx="4" fill="rgba(253,230,138,.16)"/>
         <text x="365" y="165" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">就诊</text>
-        <text x="285" y="190" fill="#FDE68A">在 PK 接受_id</text>
-        <text x="285" y="208" fill="#34D399">在FK病人的id</text>
-        <text x="285" y="226" fill="#34D399">医生_id 在FK</text>
-        <text x="285" y="244" fill="#34D399">机组编号</text>
-        <text x="285" y="262">   日期，时间</text>
+        <text x="285" y="190" fill="#FDE68A">PK qabul_id</text>
+        <text x="285" y="208" fill="#34D399">FK bemor_id</text>
+        <text x="285" y="226" fill="#34D399">FK shifokor_id</text>
+        <text x="285" y="244" fill="#34D399">FK xona_raqami</text>
+        <text x="285" y="262">   sana, vaqt</text>
         <text x="285" y="280">   状态</text>
         <text x="285" y="298">   诊断</text>
         <rect x="530" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="530" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="615" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">BEMOR</text>
-        <text x="540" y="230" fill="#FDE68A">在PK病名中</text>
+        <text x="540" y="230" fill="#FDE68A">PK bemor_id</text>
         <text x="540" y="248">   fio</text>
         <text x="540" y="266">   电话</text>
         <text x="540" y="284">   tugilgan_sana</text>
         <rect x="290" y="20" width="150" height="74" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="290" y="20" width="150" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="365" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">诊室</text>
-        <text x="300" y="60" fill="#FDE68A">在PK房间中</text>
+        <text x="300" y="60" fill="#FDE68A">PK xona_raqami</text>
         <text x="300" y="78">   楼层</text>
         <g stroke="#EAF4FF" stroke-width="1.5" fill="none">
           <path d="M105 112V190"/><path d="M98 120h14M98 124h14"/><path d="M105 182l-8 8M105 182l8 8"/>
@@ -780,22 +780,22 @@ code{color:var(--accent)}
           <path d="M530 245H455"/><path d="M522 238v14M518 238v14"/><path d="M463 245l-8 -7M463 245l-8 7"/>
           <path d="M365 94V150"/><path d="M358 102h14M358 106h14"/><path d="M365 142l-8 8M365 142l8 8"/>
         </g>
-        <text x="112" y="152" fill="#EAF4FF">1 号：</text>
-        <text x="210" y="236" fill="#EAF4FF">1 号：</text>
-        <text x="470" y="236" fill="#EAF4FF">没有： 1</text>
-        <text x="372" y="126" fill="#EAF4FF">1 号：</text>
-        <text x="560" y="60" fill="#34D399" font-size="11">患者 M：N 医生</text>
-        <text x="560" y="78" fill="#34D399" font-size="11">= 通过ACCEPT</text>
-        <text x="560" y="96" fill="#AFC6E2" font-size="10">|| — 一，&lt; — 多</text>
+        <text x="112" y="152" fill="#EAF4FF">1 : N</text>
+        <text x="210" y="236" fill="#EAF4FF">1 : N</text>
+        <text x="470" y="236" fill="#EAF4FF">N : 1</text>
+        <text x="372" y="126" fill="#EAF4FF">1 : N</text>
+        <text x="560" y="60" fill="#34D399" font-size="11">Bemor M:N Shifokor</text>
+        <text x="560" y="78" fill="#34D399" font-size="11">= 通过 QABUL</text>
+        <text x="560" y="96" fill="#AFC6E2" font-size="10">|| ——一，&lt; ——多</text>
       </g>
     </svg>
-    <figcaption><b>13.2 图</b> 临床队列系统的逻辑 ER-图 （以腹腿）： M：N连接通过接收实质解决</figcaption>
+    <figcaption><b>图 13.2</b> 诊所排队系统的逻辑 ER 图（“鸦脚”表示法）：M:N 联系通过 Qabul 实体分解</figcaption>
   </figure>
 
-  <div class="callout tip"><span class="ct">设计师的建议</span><p>在图表中 <b>用句子阅读</b> 检查： "一个医生做了多次诊断;每一次诊断都属于同一位医生". 如果这句话听起来很奇怪 （比如"，一场诊断中有两位医生"），那么红雀是错误的，并且模型会改变. 这种对话应该发生在创建表之前.</p></div>
+  <div class="callout tip"><span class="ct">设计者提示</span><p>通过<b>把图读成句子</b>来检查：“一名医生进行多次就诊；一次就诊恰好属于一名医生。”如果客户觉得这句话不对劲（例如“一次就诊有两名医生——会诊”），说明基数错了，模型需要修改。这样的沟通必须在写 CREATE TABLE 之前进行。</p></div>
 
-  <h3>构造器 1： 确定枢纽数</h3>
-  <p>阅读每个对的业务规则，并选择一个枢纽. "检查"将解释每一个答案，并告诉你FK会落在哪里.</p>
+  <h3>构建器 1：确定基数</h3>
+  <p>针对每一对实体阅读业务规则并选择基数。“检查”会对每个答案给出说明，并指出 FK 应放在哪里。</p>
   <div class="card" id="a13-kard">
     <style>
       #a13-kard .a13-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:7px;background:rgba(125,211,252,.03)}
@@ -853,18 +853,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>范例任务 2. 将大 Excel 归为 3NF</h3>
-  <p><b>条件：</b> 一张诊所旧期刊： <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>让它变成正常的形状.</p>
+  <h3>范例任务 2：把“大 Excel 表”规范化到 3NF</h3>
+  <p><b>题目：</b>诊所的旧登记簿是一张表：<code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>。请把它规范化。</p>
   <ol class="steps">
-    <li><div class="st-title">写出函数关系</div><p>这就是"规范化问题". <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>房间 → 楼层</code>.</p></li>
-    <li><div class="st-title">1NF 检查</div><p>每个单元格有一个值和一个PK （<code>qabul_id</code>） 存在于 1NF 的表格. 如果 patient_tel 中的 cell 是 90 123...， 93 456...，那么 <i>bemor_telefon</i> 现在，我们可以把它放在桌子上.</p></li>
-    <li><div class="st-title">2NF 检查</div><p>PK 包含一个列 （<code>qabul_id</code>）  不可能是部分关系，表自动在2NF. 注意：如果PK <code>(bemor_id, sana, vaqt)</code> 没有任何问题. <code>bemor_fio</code> 这是一个2NF函数，因为它只依赖于某个关键.</p></li>
-    <li><div class="st-title">3NF： 延长过渡链</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> 这些是过渡关系.每个链的中节 （determinant） 都会出现在自己的表格：病人，医生，专业，房间.在接收表上只剩下自己属性和FCs.</p></li>
-    <li><div class="st-title">检查没有损失的分区</div><p>如果我们按照FK JOIN新表，那么旧的日志就会被完全恢复. 没有多余和缺失的行. 这是一个实用的分区正确性的测试.</p></li>
+    <li><div class="st-title">写出函数依赖</div><p>这就是"规范化问题". <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>房间 → 楼层</code>.</p></li>
+    <li><div class="st-title">1NF 检查</div><p>每个单元格只有一个值，并且有 PK（<code>qabul_id</code>），因此该表满足 1NF。如果 bemor_tel 单元格里是“90 123…, 93 456…”，就要拆出一张单独的 <i>bemor_telefon</i> 表。</p></li>
+    <li><div class="st-title">2NF 检查</div><p>PK 只有一列（<code>qabul_id</code>），不可能存在部分依赖，该表自动满足 2NF。注意：如果 PK 是 <code>(bemor_id, sana, vaqt)</code>，那么 <code>bemor_fio</code> 只依赖键的一部分，就违反了 2NF。</p></li>
+    <li><div class="st-title">3NF：切断传递链</div><p><code>qabul_id → bemor_id → bemor_fio</code>、<code>qabul_id → shifokor_id → mutax_nomi → narx</code>、<code>qabul_id → xona → qavat</code> 都是传递依赖。每条链的中间环节（决定因素）单独成表：Bemor、Shifokor、Mutaxassislik、Xona。Qabul 表中只保留它自身的属性和 FK。</p></li>
+    <li><div class="st-title">检查分解是否无损</div><p>把新表按 FK 做 JOIN，应当能原样还原旧登记簿——不多行也不少行。这是检验分解是否正确的实用方法。</p></li>
   </ol>
 
-  <p>下面是一份旧的日志. <b>更新异常</b> 接着打开第2个问卷，找出一个专业的两种价格.</p>
-  <div class="w-sql" data-title="查看异常" data-rows="9" data-desc="这些查询可以检测一个病 ID 或专业是否有多个不同值.  不在3NF的表中的典型疾病.">
+  <p>下面是旧登记簿的一个小副本。先执行查询，看看<b>更新异常</b>：同一位患者有两个不同的电话。然后取消第 2 条查询的注释，你会发现同一个专业还有两个不同的价格。</p>
+  <div class="w-sql" data-title="观察异常" data-rows="9" data-desc="这些查询用来查找同一个 bemor_id 或专业是否对应多个不同的值——这是不满足 3NF 的表的典型毛病。">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, vaqt TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_id INTEGER, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES
@@ -887,15 +887,15 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 -- SELECT mutax_nomi, group_concat(DISTINCT narx) FROM qabul_jurnal GROUP BY mutax_nomi;
   </script></div>
 
-  <div class="table-wrap"><div class="cap">表 13.2. 三个异常和它们在3NF中的解</div>
-  <table><thead><tr><th>异常（anomaly）</th><th>在旧日志中</th><th>在3NF模式中</th></tr></thead><tbody>
-    <tr><td><b>添加</b></td><td>不能引入新医生 （尚未接收） 没有不接受的行</td><td>在医生表单上独立写入</td></tr>
-    <tr><td><b>刷新</b></td><td>医生或心脏病专家的电话价格必须在几十行内更换; 一个留下来</td><td>在每一行中只改变一次</td></tr>
-    <tr><td><b>删除</b></td><td>如果我们取消儿科医生的单一诊所， 便会消除"儿科医生费用为11万"这一事实.</td><td>专业仍在表中</td></tr>
+  <div class="table-wrap"><div class="cap">表 13.2 三种异常及其在 3NF 中的解决办法</div>
+  <table><thead><tr><th>异常（anomaly）</th><th>在旧登记簿中</th><th>在 3NF 模式中</th></tr></thead><tbody>
+    <tr><td><b>插入</b></td><td>无法录入新医生（尚无就诊记录）——没有就诊就没有行</td><td>可独立写入 Shifokor 表</td></tr>
+    <tr><td><b>更新</b></td><td>患者电话或心内科价格要改几十行，总会漏掉一行</td><td>只需在一行中改一次</td></tr>
+    <tr><td><b>删除</b></td><td>如果删掉儿科唯一的一条就诊记录，“儿科价格 110 000”这一事实也随之丢失</td><td>仍保留在 Mutaxassislik 表中</td></tr>
   </tbody></table></div>
 
-  <h3>构造器 2： 正规化底盘</h3>
-  <p>将旧日志属性分成5个3NF表. 关键列 （..._id，room_number） 已经被放置在表中了. <b>PK</b> 然后选择上方的属性卡，然后点击相应的表格.</p>
+  <h3>构建器 2：规范化拼图</h3>
+  <p>把旧登记簿的属性分配到 3NF 的五张表中。键列（…_id、xona_raqami）已经放进各表——点击标出其中哪一个是该表的 <b>PK</b>（其余仍为 FK）。然后在上方选一张属性卡片，再点击对应的表。</p>
   <div class="card" id="a13-norm">
     <style>
       #a13-norm .a13-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
@@ -968,10 +968,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   })();
   </script>
 
-  <div class="callout info"><span class="ct">你知道吗？</span><p>正常形式的理论是由关系模型的创始人埃德加·科德提出的，学生们会记住他的观点：每一个属性 <b>在密钥上</b> （1NF） 是一个 <b>整个键</b> 在 （2NF） <b>除了钥匙之外的任何东西</b> 在分析系统 （数据库， OLAP） 中使用故意变形的星图表，但这是另一个任务.</p></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>范式理论由关系模型的创始人 Edgar Codd 开创。学生们这样记忆：每个属性都要依赖于<b>键</b>（1NF）、依赖于<b>整个键</b>（2NF），并且<b>除键之外不依赖任何东西</b>（3NF）。而在分析型系统（数据仓库、OLAP）中则有意使用反规范化的“星型”模式——但那是另一类任务。</p></div>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="设计师的决定"><script type="application/json">
+  <div class="w-trials" data-title="设计者的决策"><script type="application/json">
   [{"t":"Yoshni saqlash","task":"<p>在病例表中 <code>tugilgan_sana</code> 在同一个 <code>yosh</code> 现在，我想要添加一个列：\"在报告中方便\".</p>","predict":{"q":"作为一个设计师，你怎么看呢？","o":["不必：年龄从出生日起计算 ，一年后过时","这两种想法都很好","只是保持年轻，不需要日期","应该将年龄单独列在表中"],"a":0},"result":"<b>导数属性</b> 没有存储.","why":"<code>tugilgan_sana → yosh</code> 随着时间的推移，函数式关系会变化.如果它被保存下来，那么明天就错了.","more":"年龄在查询或视图 （VIEW） 中计算. 异常：如果计算非常昂贵，则使用智能变态和更新机制."},
    {"t":"Narx qayerda?","task":"<p>诊所每年都会提高价格. 会计部门要求：去年的招生必须以去年的价格报表</p>","predict":{"q":"如何保持价格？","o":["专业的当前价格 + 收费_金额 （当时的价值）","Faqat Mutaxassislikda","只有在招生处，而不是专业","完全不保存价格"],"a":0},"result":"但两者都是 <b>不同的事实</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"这就是\"快照\"的原理，即支票和订单行上的价格总是这样保存."},
    {"t":"Ikki telefon","task":"<p>有的患者给出了两个电话号码. <code>telefon1</code>, <code>telefon2</code> 现在已经添加了两列.</p>","predict":{"q":"这违反了什么正常形式？","o":["1NF （重复组）","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
@@ -979,11 +979,11 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>名称 → 实质，属性 → 属性，动词 → 联系.</li>
-    <li>1：N 的 FK 是 多边; M：N 可以通过间隔表来解决.</li>
-    <li>规范化的原料是函数关系列表.</li>
-    <li>1NF 原子值; 2NF 整数关键; 3NF 没有过渡关系.</li>
-    <li>不保留衍生性属性 （年龄，总和）; 保存历史值 （付款）.</li>
+    <li>名词 → 实体，形容词 → 属性，动词 → 联系。</li>
+    <li>1:N 时 FK 在“多”端；M:N 用中间表分解。</li>
+    <li>规范化的原材料是函数依赖清单。</li>
+    <li>1NF——原子值；2NF——依赖整个键；3NF——无传递依赖。</li>
+    <li>派生属性（年龄、合计）不存储；历史值（实付金额）要存储。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>HEMIS</b>课程名称放在“课程”表中而不是成绩记录里——名称变更时，成千上万条成绩无需改动。</div>
@@ -994,9 +994,9 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">9个任务，顺序是轻松→难度. 18个任务会自动检查，9个任务就是你项目中的一个数据模型的文物.</p>
+  <p class="lead-p">9 道题由易到难。第 1–8 题自动批改，第 9 题是你项目的“数据模型”成果。</p>
 
-  <div class="w-match" data-title="1. 状态和正常形状的破坏"><script type="application/json">
+  <div class="w-match" data-title="1. 情形与被违反的范式"><script type="application/json">
   [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF： 非原子值"],
    ["学生表中的科目1_ball，科目2_ball，科目3_ball列","1NF： 一个重复组"],
    ["关键 （student_id， fan_id），属性是学生_fio","2NF： 关键的部分依赖性"],
@@ -1006,7 +1006,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","没有错误： 3NF"]]
   </script></div>
 
-  <div class="w-tf" data-title="2. 键和链接"><script type="application/json">
+  <div class="w-tf" data-title="2. 键与联系"><script type="application/json">
   [{"s":"主键可以接受NULL值，如果记录还不完整.","a":false,"e":"PK 总是明确的和唯一的：如果 NULL，则记录无法被检测 （实体完整性）."},
    {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
    {"s":"学生的个人识别号 （PIN） 可以成为自然密钥候选.","a":true,"e":"它是单一的，稳定的.但是个性通常被用来作为一个假钥匙PK，而 JSHIR则是一个唯一的替代密码."},
@@ -1015,7 +1015,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"s":"如果一个PK表只有一个列，并且它在1NF中，那么它也会在2NF中.","a":true,"e":"部分关联只能存在于内容密钥中."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 ， 枢机和密钥"><script type="application/json">
+  <div class="w-quiz" data-title="3. 基数与键"><script type="application/json">
   [{"q":"哈米斯：一个学生学习多个学科，一组学生学习多种学科，每对都有自己的分数.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","学生表中的科目列表列","在科目表中的student_id列","一个共用的表"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
    {"q":"葡萄：每个订单都来自一个客户，那个客户有很多订单.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
    {"q":"公共汽车站：一班乘客可以购买多张机票，而这是一张通往同一条航线的机票. 一个乘客可以获得多张机票. 那么乘客和列车之间有什么联系呢？","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
@@ -1023,7 +1023,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"q":"哪一个 <b>人造的</b> 替代密钥是什么？","o":["自动加载接收_ id","护照序列和编号","汽车国家号码","ISBN"],"a":0,"e":"假钥匙没有商业意义，只是一个数字来识别用户."}]
   </script></div>
 
-  <div class="w-order" data-title="4. 设计 MB 的结构"><script type="application/json">
+  <div class="w-order" data-title="4. 数据库结构设计的步骤"><script type="application/json">
   ["主题领域的描述和要求",
    "分离特征 （种）",
    "确定每个实体的属性和初级密钥",
@@ -1033,7 +1033,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    "创建数据字典并与客户批准模型"]
   </script></div>
 
-  <div class="w-sql" data-title="5. 获取病名单" data-rows="5" data-desc="从旧的日志中取出非重复性病例列表： patient_id， patient_fio （电话目前不需要它有冲突）.按 patient_id进行排序.">
+  <div class="w-sql" data-title="5. 提取患者名单" data-rows="5" data-desc="从旧登记簿中查出不重复的患者名单：bemor_id、bemor_fio（暂时不需要电话——它互相矛盾）。按 bemor_id 排序。">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1053,7 +1053,7 @@ FROM qabul_jurnal
 ORDER BY bemor_id;
   </script></div>
 
-  <div class="w-sql" data-title="6. 找到价格异常" data-rows="5" data-desc="找出有多个不同价格的专业. 列为：专业_名称，价格_数 （COUNT（DISTINCT price））. 只要价格_数大于 1 .">
+  <div class="w-sql" data-title="6. 找出价格异常" data-rows="5" data-desc="找出记录了多个不同价格的专业。列：mutax_nomi、narxlar_soni（COUNT(DISTINCT narx)）。只保留 narxlar_soni 大于 1 的。">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1074,7 +1074,7 @@ GROUP BY mutax_nomi
 HAVING COUNT(DISTINCT narx) > 1;
   </script></div>
 
-  <div class="w-sql" data-title="7. 填写房间表" data-rows="5" data-desc="创建了一个空房间 （[房间_号码，楼层]） 表. 使用INSERT ... SELECT DISTINCT将它与旧日志中没有重复的房间填充起来. 检查会比较房间表的最终状态." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
+  <div class="w-sql" data-title="7. 填充 Xona 表" data-rows="5" data-desc="已经建好一张空表 xona(xona_raqami, qavat)。用 INSERT … SELECT DISTINCT 把旧登记簿中不重复的诊室填进去。系统会比对 xona 表的最终状态。" data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES (1,'2026-03-02',101,1,'keldi'),(2,'2026-03-02',204,2,'keldi'),(3,'2026-03-05',204,2,'kelmadi'),(4,'2026-03-06',101,1,'keldi'),(5,'2026-03-07',105,1,'kutilmoqda'),(6,'2026-03-07',310,3,'kutilmoqda'),(7,'2026-03-08',204,2,'keldi');
@@ -1089,7 +1089,7 @@ INSERT INTO xona (xona_raqami, qavat)
 SELECT DISTINCT xona, qavat FROM qabul_jurnal;
   </script></div>
 
-  <div class="w-sql" data-title="8. 证明无损除法" data-rows="7" data-desc="从3NF中的四个表中重建旧日志：按接收_id，日期，患者 （patient.fio），医生 （doctor.fio），专业 （speciality.name） 和价格排序. 列数必须与接收_id相同.">
+  <div class="w-sql" data-title="8. 证明分解是无损的" data-rows="7" data-desc="从 3NF 的四张表还原旧登记簿：qabul_id、sana、bemor（bemor.fio）、shifokor（shifokor.fio）、mutaxassislik（mutaxassislik.nomi）、narx。按 qabul_id 排序。行数应等于就诊次数。">
   <script type="text/plain" class="baza">
 CREATE TABLE mutaxassislik (mutax_id INTEGER PRIMARY KEY, nomi TEXT, narx INTEGER);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT, mutax_id INTEGER);
@@ -1112,28 +1112,28 @@ JOIN mutaxassislik m ON m.mutax_id = s.mutax_id
 ORDER BY q.qabul_id;
   </script></div>
 
-  <h3>9 ， 项目文物：您的系统数据模型</h3>
-  <p>创建一个 ER-图表和数据字典在 draw.io （diagrams.net） 或其他 CASE 工具中，用于您的系统 （下面的"自主工作"部分）. 标记完成：</p>
+  <h3>9. 项目成果：你自己系统的数据模型</h3>
+  <p>针对你所选变体（下方“自主学习”一节）中的系统，用 draw.io（diagrams.net）或其他 CASE 工具绘制 ER 图并编制数据字典。勾选已完成的项目：</p>
   <ul class="checklist">
-    <li data-pts="1">课题领域描述 （58句） 和其中的 horses/feels清单</li>
-    <li data-pts="2">至少有5个实体，每个都有其属性和PQ.</li>
-    <li data-pts="2">所有的连接都已解开; M： N 已经解开了</li>
-    <li data-pts="1">许多FC与他们的名字链接的PK相符</li>
-    <li data-pts="2">函数关系列表和每个表是3NF的原因</li>
-    <li data-pts="1">数据字典：属性，含义，类型概算，强制/可选，密钥符号</li>
-    <li data-pts="1">至少有一个明智的决定 （例如，保留历史价格或分成1：1）</li>
+    <li data-pts="1">问题域描述（5–8 句话）以及从中提取的名词/动词清单</li>
+    <li data-pts="2">至少 5 个实体，每个都带属性和 PK</li>
+    <li data-pts="2">所有联系都标有基数；M:N 通过中间实体分解</li>
+    <li data-pts="1">FK 位于“多”端，名称与所引用的 PK 一致</li>
+    <li data-pts="2">函数依赖清单，以及每张表满足 3NF 的依据</li>
+    <li data-pts="1">数据字典：属性、含义、大致类型、必填/可选、键标记</li>
+    <li data-pts="1">至少解释一项有意做出的决策（例如保存历史价格，或把 1:1 拆分出来）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>为什么错</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>每匹马的表格 （诊所， 价格， 状况）</td><td>属性变成了实质，使得图表变得过于复杂.</td><td>只有具有自己的属性和多个副本的东西才是实体</td></tr>
-    <tr><td>用两个直径的FK绘制M：N</td><td>在关系表中 ，不能容纳多个单元格</td><td>中间表：收费，价格，票据，订单_ 站</td></tr>
-    <tr><td>放一边的FK （没有接收）</td><td>列表在一个单元格中破 1NF</td><td>在FK 多面上：接收.bemor_id</td></tr>
-    <tr><td>查询个人身份或电话</td><td>重复和改变</td><td>人工id + UNIQUE自然密钥 ，如果需要</td></tr>
-    <tr><td>存储衍生属性 （年龄，总）</td><td>随着时间或行数的变化而变得不一致</td><td>在请求中计算; 异常基于非正常化</td></tr>
-    <tr><td>将历史值丢失为 规范化</td><td>价格变动会改变旧的支票</td><td>当前的金额 单独的事实，存储在接收/订购中</td></tr>
+    <tr><td>把每个名词都做成表（“诊所”表、“价格”表、“状态”表）</td><td>属性变成了实体，模式变得过分复杂</td><td>只有拥有自身属性和多个实例的事物才是实体</td></tr>
+    <tr><td>直接用两个 FK 表示 M:N</td><td>关系表的一个单元格里放不下多个值</td><td>用中间表：Qabul、Baho、Chipta、Buyurtma_qatori</td></tr>
+    <tr><td>把 FK 放在“一”端（bemor.qabullar）</td><td>一个单元格里放列表——违反 1NF</td><td>FK 放在“多”端：qabul.bemor_id</td></tr>
+    <tr><td>用姓名或电话号码作 PK</td><td>它们会重复，也会变化</td><td>代理 id + 必要时加 UNIQUE 的自然键</td></tr>
+    <tr><td>存储派生属性（年龄、合计）</td><td>随着时间推移或行发生变化，它们就会不一致</td><td>在查询中计算；例外是有充分理由的反规范化</td></tr>
+    <tr><td>以“规范化”为名丢掉历史值</td><td>价格一改，旧小票也跟着变</td><td>“当时的金额”是独立的事实，应保存在就诊/订单记录中</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">注意</span><p>医疗数据 （诊断，处方） 是特定类别的个人数据. 在模型中标记它们：谁可以读取，保存时间. 这将在第13条 （安全性） 和第19项程序中使用.</p></div>
 </section>
@@ -1141,10 +1141,10 @@ ORDER BY q.qabul_id;
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级： 标准化车站门票日志</h3>
-    <p>汽车站多年来销售量仅为 <code>chipta_jurnal</code> 编制了： <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. 法定机构： <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. <code>CREATE TABLE … AS SELECT DISTINCT …</code> 创建一个 3NF 的三个表： <b>reys （reys_code，转载，回复）</b>, <b>发行人 （（护照，签证）</b>, <b>机票 （（机票_id，航班_代码，护照，包裹，价格）</b> 让列名是这样的. <span class="xp">+ 50 XP 的时间</span></p>
-    <p><b>建议：</b> <code>yolovchi_fio AS fio</code> 给列一个新的名称.检查将对表中的行数，列名和 JOIN 三个表的全部回收进行比较.</p>
-    <div class="w-sql" data-title="将门票日志转换为3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
+    <h3>终极关卡：规范化汽车站售票登记簿</h3>
+    <p>汽车站多年来用一张 <code>chipta_jurnal</code> 表记录售票：<code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>。FD 如下：<code>chipta_id → hamma narsa</code>、<code>reys_kodi → yonalish, jonash</code>、<code>pasport → yolovchi_fio</code>。用 <code>CREATE TABLE … AS SELECT DISTINCT …</code> 创建 3NF 的三张表：<b>reys(reys_kodi, yonalish, jonash)</b>、<b>yolovchi(pasport, fio)</b>、<b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b>——列名必须与此完全一致。<span class="xp">+50 XP</span></p>
+    <p><b>提示：</b><code>yolovchi_fio AS fio</code> 可给列起新名字。系统会检查各表的行数、列名，以及三张表 JOIN 后能否还原全部车票。</p>
+    <div class="w-sql" data-title="售票登记簿规范化到 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
     <script type="text/plain" class="baza">
 CREATE TABLE chipta_jurnal (chipta_id INTEGER PRIMARY KEY, reys_kodi TEXT, yonalish TEXT, jonash TEXT, pasport TEXT, yolovchi_fio TEXT, orindiq INTEGER, narx INTEGER);
 INSERT INTO chipta_jurnal VALUES
@@ -1165,13 +1165,13 @@ CREATE TABLE reys AS SELECT DISTINCT reys_kodi, yonalish, jonash FROM chipta_jur
 CREATE TABLE yolovchi AS SELECT DISTINCT pasport, yolovchi_fio AS fio FROM chipta_jurnal;
 CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM chipta_jurnal;
     </script></div>
-    <p>奖金问题 （为口辩）： <code>narx</code> 根据航班或机票的价格？如果有学生和儿童折扣呢？请用FD来证明.</p>
+    <p>附加题（口头答辩用）：<code>narx</code> 取决于班次还是车票？如果学生和儿童有优惠呢？请用 FD 的语言论证你的答案。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪个层面的ER模型是独立于UNWTO和与客户讨论的？","o":["Konseptual","Fizik","Indekslar darajasi","Tranzaksiyalar darajasi"],"a":0,"e":"概念模型是没有技术的答案，它不包括\"为什么要保存？\""},
    {"q":"如果表是3NF，它缺少哪个条件：在2NF，但 <code>shifokor_id → mutax_id → mutax_nomi</code> 你有没有？","o":["丢失过渡关系","Atomar qiymatlar","添加一个 PK","Indeks qo‘shish"],"a":0,"e":"通过 mutax_id 将 mutax_name 与关键相关的  排在一个单独的表中."},
    {"q":"Bemor M:N Shifokor bog‘lanishi qanday amalga oshiriladi?","o":["接待间隔表 （包括病人的ID，医生的ID）","病例表中的医生列","医生表中的 patient_id","整合两个表格"],"a":0,"e":"M:N ikki 1:N ga ajraladi."},
@@ -1183,20 +1183,20 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>概念模型，逻辑模型和物理模型有什么不同？</summary><p>概念的含义和关联 （ER），没有技术;逻辑的关系表，PK/FK，正常形式;物理的具体类型，限制，索引和存储参数.</p></details>
-    <details class="qa"><summary>如何将内容与主题区分开来？</summary><p>马是实体的候选者;那些具有自身属性和多个副本的东西将被保留为实体，而那些属于其他事物的东西则会作为属性.动词表示关联.</p></details>
-    <details class="qa"><summary>举一个例子，说明人工钥匙与天然钥匙的区别.</summary><p>自然的是商业意义上的 （房间号码，JShIR，ISBN）;人工的仅用于识别 （自动加密病人的_id）. 人工钥匙不变且短暂，而自然钥匙则被保留在UNIQUE限制下.</p></details>
-    <details class="qa"><summary>1：为什么在N连接时，FK会被放到多个方向？</summary><p>多个边的每一个记录，都与一边的一条记录相匹配. 每个单元中的一个值. 如果反过来，则需要保存列表，这会导致1NF失效.</p></details>
-    <details class="qa"><summary>M：你怎么解决这个问题？请从诊所和HEMIS提供一个例子.</summary><p>通过中间表实现：Qabul(bemor_id, shifokor_id, sana, …)、Baho(talaba_id, fan_id, ball)。中间表还保存联系的属性。</p></details>
-    <details class="qa"><summary>什么是函数关系？给我三个例子.</summary><p>值A是B的唯一标记：患者_id → 地址;房间_号码 →楼层;航班_代码 →住宿时间.</p></details>
-    <details class="qa"><summary>简单地说一下1NF，2NF，3NF的要求.</summary><p>1NF 是原子值，没有重复组，有PK; 2NF 非密钥属性依赖于整个结构密钥; 3NF 非密码属性不相关.</p></details>
-    <details class="qa"><summary>什么时候去规范是合理的，什么时候"历史价值"不是重复？</summary><p>如果计算速度很重要，并且是控制变化的机制，那么它就是智能变态化. 历史价值 （比如购买时的价格） 是一个独立的事实，当然与当前的价格不同.</p></details>
+    <details class="qa"><summary>概念模型、逻辑模型和物理模型有什么区别？</summary><p>概念模型——实体与联系（ER），与技术无关；逻辑模型——关系表、PK/FK、范式；物理模型——具体 DBMS 中的类型、约束、索引和存储参数。</p></details>
+    <details class="qa"><summary>如何从问题域描述中提取实体？</summary><p>名词是实体的候选；有自身属性和多个实例的是实体，作为其他事物性质的则保留为属性。动词表示联系。</p></details>
+    <details class="qa"><summary>举例说明代理键与自然键的区别。</summary><p>自然键具有业务含义（诊室号、个人身份识别号、ISBN）；代理键只用于标识（自增的 bemor_id）。代理键不会变化且简短，自然键则用 UNIQUE 约束保留。</p></details>
+    <details class="qa"><summary>为什么在 1:N 联系中 FK 放在“多”端？</summary><p>“多”端的每条记录恰好对应“一”端的一条记录——一个单元格一个值。反过来就得存列表，从而违反 1NF。</p></details>
+    <details class="qa"><summary>M:N 联系如何分解？请举诊所和 HEMIS 的例子。</summary><p>通过中间表实现：Qabul(bemor_id, shifokor_id, sana, …)、Baho(talaba_id, fan_id, ball)。中间表还保存联系的属性。</p></details>
+    <details class="qa"><summary>什么是函数依赖？举三个例子。</summary><p>A 的值唯一确定 B：bemor_id → fio；xona_raqami → qavat；reys_kodi → 发车时间。</p></details>
+    <details class="qa"><summary>简述 1NF、2NF、3NF 的要求。</summary><p>1NF——原子值、无重复组、有 PK；2NF——非键属性依赖整个复合键；3NF——非键属性之间没有（传递）依赖。</p></details>
+    <details class="qa"><summary>什么时候反规范化是合理的？什么时候“历史值”不算冗余？</summary><p>当报表速度很重要、且有管理变更的机制时，可以有意识地反规范化。购买时价格这样的历史值是独立的事实，与现行价目不同是很自然的。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>设计数据库，创建表和它们之间的连接</b> （10小时）. 在此练习中 ，你将完成第一个部分： <b>图形式的 ER</b> （至少56的实质） <b>数据字典</b>, <b>一个FD列表</b> 在下一个练习中，我们将从这个模型写出CREATE TABLE.</p>
+  <p>课程大纲中的自主学习课题：<b>“数据库设计：创建表及表间联系”</b>（10 学时）。本次实践课完成它的第一部分：为你所选变体中的系统编制 <b>ER 图</b>（至少 5–6 个实体）、<b>数据字典</b>、<b>FD 清单</b>以及 3NF 的依据。下一次实践课你将依据该模型编写 CREATE TABLE 脚本。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["区域车站：航班，公共汽车，司机，乘客，门票，返程.",
    "家庭诊所：患者，医生，专业，接待，诊断和处方.",
@@ -1212,24 +1212,24 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
    "信息技术课程中心：课程，模块，教师，听众，小组，费用，证书."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>属性，PK和特征是正确的;对象符合领域描述</td><td>2</td></tr>
-    <tr><td>连接和红线是正确的，M：N被打破了间隔表，FK的地方</td><td>1</td></tr>
-    <tr><td>FD 列表和3NF 的归纳是有根据的 （至少有一个规范化步骤）</td><td>1</td></tr>
-    <tr><td>数据词汇是完整的，图表使用CASE清晰绘制</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>实体、属性和 PK 正确，并与问题域描述一致</td><td>2</td></tr>
+    <tr><td>联系和基数正确，M:N 已用中间表分解，FK 位置正确</td><td>1</td></tr>
+    <tr><td>FD 清单和 3NF 规范化有依据（至少展示一个规范化步骤）</td><td>1</td></tr>
+    <tr><td>数据字典完整，图用 CASE 工具绘制得整洁清晰</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>首先绘制</b>在编码之前，我们与客户就构想模型达成协议.</div>
-    <div><b>词和动词</b>字体是意义上的，属性是属性的，动词是关联的.</div>
-    <div><b>关键字</b>一个单一的，稳定的密钥通常是人工密码，而自然密钥则是UNIQUE.</div>
-    <div><b>红衣主教</b>1：N 在 FK 多边; M：N 间距表 （卡布尔，巴霍，奇普塔）.</div>
-    <div><b>FD  原料</b>规范化从函数关系列表开始.</div>
-    <div><b>3NF</b>每一个关键，每一个关键和每一个关键都在同一位置.</div>
-    <div><b>智能异常</b>历史价值被保留，而导数没有;变异只是一个有根据的决定.</div>
+    <div><b>先画图</b>数据库结构要在写代码之前就在概念模型上与客户商定。</div>
+    <div><b>名词与动词</b>名词是实体，性质是属性，动词是联系。</div>
+    <div><b>键</b>PK 要唯一且稳定；通常用代理 id，自然键设为 UNIQUE。</div>
+    <div><b>基数</b>1:N 时 FK 在“多”端；M:N 用中间表（Qabul、Baho、Chipta）。</div>
+    <div><b>FD 是原材料</b>规范化从函数依赖清单开始。</div>
+    <div><b>3NF</b>依赖键、依赖整个键、且只依赖键——每个事实只放在一处。</div>
+    <div><b>有意的例外</b>历史值要存储，派生值不存储；反规范化只能是有依据的决定。</div>
   </div>
 </section>
 <section class="final" id="natija">

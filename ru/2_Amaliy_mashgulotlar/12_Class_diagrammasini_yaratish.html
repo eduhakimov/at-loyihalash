@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "Создание диаграммы Class", "lead": "Диаграмма Use Case показала, «кто что делает», Activity — «в каком порядке», Sequence — «кто кому какое сообщение отправляет». Сегодня нарисуем <b>скелет</b> системы: какие есть классы, какие у них атрибуты и операции и как они связаны друг с другом. На примере университетской системы вроде HEMIS и заказа Uzum мы шаг за шагом построим диаграмму классов, настроим кратности в конструкторе отношений и превратим диаграмму в код на Python.", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете выделить имена классов, атрибуты и операции из текста предметной области", "Вы можете правильно записывать символы класса по правилам UML (образные знаки, типы, множественное число)", "Вы можете различать ассоциацию, агрегацию, композицию, обобщение и зависимость.", "Вы можете вычислить множители (1, 0..1, *, 1..*) в зависимости от бизнес-правил", "Вы можете использовать диаграмму класса для проверки последовательности с помощью диаграммы Sequence и преобразовать ее в код Python.", "вы можете создать для своего проекта артефакт диаграммы класса из 710 классов"], "plan": ["Создание диаграммы Class"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "Создание диаграммы Class", "lead": "Диаграмма Use Case показала, «кто что делает», Activity — «в каком порядке», Sequence — «кто кому какое сообщение отправляет». Сегодня нарисуем <b>скелет</b> системы: какие есть классы, какие у них атрибуты и операции и как они связаны друг с другом. На примере университетской системы вроде HEMIS и заказа Uzum мы шаг за шагом построим диаграмму классов, настроим кратности в конструкторе отношений и превратим диаграмму в код на Python.", "duration": "2 академических часа (80 минут)", "goals": ["выделять из текста о предметной области кандидатов в классы, атрибуты и операции", "правильно записывать обозначение класса по правилам UML (знаки видимости, типы, кратность)", "различать ассоциацию, агрегацию, композицию, обобщение и зависимость и изображать их в соответствующей нотации", "определять кратность на концах отношений (1, 0..1, *, 1..*), исходя из бизнес-правил", "проверять согласованность диаграммы классов с диаграммой Sequence и превращать её в код на Python", "готовить артефакт диаграммы классов из 7–10 классов для собственного проекта"], "plan": ["Создание диаграммы Class"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Проектирование информационных систем</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете выделить имена классов, атрибуты и операции из текста предметной области</li><li>Вы можете правильно записывать символы класса по правилам UML (образные знаки, типы, множественное число)</li><li>Вы можете различать ассоциацию, агрегацию, композицию, обобщение и зависимость.</li><li>Вы можете вычислить множители (1, 0..1, *, 1..*) в зависимости от бизнес-правил</li><li>Вы можете использовать диаграмму класса для проверки последовательности с помощью диаграммы Sequence и преобразовать ее в код Python.</li><li>вы можете создать для своего проекта артефакт диаграммы класса из 710 классов</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание диаграммы Class</li></ol></div></div><div class="pyto"><p>Перед тем, как нарисовать диаграмму класса, прочитайте текст предметной области. <b>лошадей</b>Подчеркните, что они являются кандидатами в класс или атрибут. <b>Функции</b> Затем спросите у каждой лошади: "Есть ли у нее свой идентификатор и жизненный цикл?"</p></div></section>
-<div class="hook"><b class="q">Почему в HEMIS нельзя удалить одного студента, а если вы удалите заказ в Vine, то и его строки исчезнут?</b><p>Это не интуиция программиста это <b>в классной диаграмме</b> принятое решение. Студент прикреплен к группе, но может жить и без группы (если выходит на академические каникулы, то уходит из группы, но остается студентом). А очередь заказов - неотъемлемая часть заказа: если нет заказа, строка "2 хлеба", 8 000 сумов никому не нужна. Один ромб в диаграмме пустой или заполненный в базе данных <code>ON DELETE CASCADE</code>, конструктор кода и даже поведение кнопки "Удалить" в пользовательском интерфейсе.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>выделять из текста о предметной области кандидатов в классы, атрибуты и операции</li><li>правильно записывать обозначение класса по правилам UML (знаки видимости, типы, кратность)</li><li>различать ассоциацию, агрегацию, композицию, обобщение и зависимость и изображать их в соответствующей нотации</li><li>определять кратность на концах отношений (1, 0..1, *, 1..*), исходя из бизнес-правил</li><li>проверять согласованность диаграммы классов с диаграммой Sequence и превращать её в код на Python</li><li>готовить артефакт диаграммы классов из 7–10 классов для собственного проекта</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание диаграммы Class</li></ol></div></div><div class="pyto"><p>Прежде чем чертить диаграмму классов, прочитайте описание предметной области и подчеркните <b>существительные</b> — это кандидаты в классы или атрибуты. <b>Глаголы</b> — кандидаты в операции или ассоциации. Затем о каждом существительном спросите: «Есть ли у него свой идентификатор и жизненный цикл?» Если да — это класс, если нет — атрибут другого класса.</p></div></section>
+<div class="hook"><b class="q">Почему в HEMIS нельзя просто так удалить студента, а в Uzum при удалении заказа пропадают и его строки?</b><p>Это не каприз программиста — это решение, принятое на <b>диаграмме классов</b>. Студент «прикреплён» к группе, но может существовать и без неё (уйдя в академический отпуск, он выходит из группы, но остаётся студентом). А строка заказа — неотделимая часть заказа: без заказа строка «2 лепёшки, 8 000 сумов» никому не нужна. Один ромб на диаграмме — пустой или закрашенный — определяет <code>ON DELETE CASCADE</code> в базе данных, конструктор в коде и даже поведение кнопки «Удалить» в интерфейсе. Сегодня научимся правильно чертить этот ромб.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
   <h2>Ключевые понятия</h2>
-  <p class="lead-p">Это восемь терминов, используемых в практике. Перед тем как нажать на карту, попробуйте сами дать определение.</p>
+  <p class="lead-p">8 терминов, используемых на этом практическом занятии. Прежде чем нажать на карточку, попробуйте сами сформулировать определение.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Klass (class)","d":"Описание набора объектов с одинаковыми атрибутами, операциями и отношениями."},
@@ -664,12 +664,12 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Диаграмма класса</strong> (class diagram) системный <b>статическую структуру</b> Структурная диаграмма UML, показывающая классы, их атрибуты и операции, а также отношения между классами. Как вы увидели в презентации 7, это наиболее часто используемая схема UML: она дает схему базы данных (1314-процессов), скелет программного кода и объекты API.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Диаграмма классов</strong> (class diagram) — это структурная диаграмма UML, показывающая <b>статическую структуру</b> системы: классы, их атрибуты и операции, а также отношения между классами. Как вы видели в 7-й лекции, это самая используемая диаграмма UML: из неё получаются схема базы данных (13–14-е занятия), каркас кода и объекты API.</p></div>
 
-  <p>Три типа диаграмм класса <b>точка зрения</b>(M. Fowler, UML Distilled): <b>концептуальный</b> без понятий, типов и операций предметной области; <b>спецификация</b> интерфейсы и ответственности; <b>реализация</b> Сегодня мы начнём с концептуальной модели, перейдем к уровню спецификации и наконец перейдём к коду Python.</p>
+  <p>Диаграмму классов чертят с трёх <b>точек зрения</b> (М. Фаулер, «UML Distilled»): <b>концептуальной</b> — понятия предметной области без типов и операций; <b>спецификации</b> — интерфейсы и обязанности; <b>реализации</b> — классы конкретного языка программирования. Сегодня пройдём от концептуальной модели до уровня спецификации, а в конце перейдём к коду на Python.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 760 360" role="img" aria-label="Классная диаграмма университетской системы , подобной HEMIS">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Диаграмма классов университетской системы, похожей на HEMIS">
       <defs>
         <pattern id="a12-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -679,39 +679,39 @@ code{color:var(--accent)}
         <text x="380" y="27" fill="#FDE68A" text-anchor="middle" font-size="10">«abstract»</text>
         <text x="380" y="41" fill="#FDE68A" text-anchor="middle" font-weight="600" font-style="italic" font-size="12">Пользователь</text>
         <path d="M295 47H465M295 72H465" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="302" y="62">- логин: Строка</text>
-        <text x="302" y="85">+ ввод (((): Булевой</text>
+        <text x="302" y="62">- login: String</text>
+        <text x="302" y="85">+ kirish(): Boolean</text>
 
         <rect x="120" y="140" width="170" height="88" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="205" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Студент</text>
         <path d="M120 164H290M120 202H290" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="127" y="179">- фио: Строка</text>
-        <text x="127" y="195">- курс: Integer</text>
-        <text x="127" y="219">+ среднийBall(): Real</text>
+        <text x="127" y="179">- fio: String</text>
+        <text x="127" y="195">- kurs: Integer</text>
+        <text x="127" y="219">+ ortachaBall(): Real</text>
 
         <rect x="470" y="140" width="170" height="78" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="555" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Преподаватель</text>
+        <text x="555" y="157" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Oqituvchi</text>
         <path d="M470 164H640M470 188H640" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="477" y="180">- должность: String</text>
-        <text x="477" y="207">+ оценка (Как: Цена)</text>
+        <text x="477" y="180">- lavozim: String</text>
+        <text x="477" y="207">+ bahoQoy(b: Baho)</text>
 
         <rect x="20" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="95" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Группа</text>
         <path d="M20 304H170" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="27" y="320">- имя: String</text>
-        <text x="27" y="335">- год: Целый</text>
+        <text x="27" y="320">- nomi: String</text>
+        <text x="27" y="335">- yil: Integer</text>
 
         <rect x="300" y="280" width="150" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="375" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Оценка</text>
         <path d="M300 304H450" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="307" y="320">- балл: Целый</text>
-        <text x="307" y="335">- дата: Date</text>
+        <text x="307" y="320">- ball: Integer</text>
+        <text x="307" y="335">- sana: Date</text>
 
         <rect x="580" y="280" width="160" height="62" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="660" y="297" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">Fan</text>
         <path d="M580 304H740" stroke="#7DD3FC" stroke-opacity=".7"/>
-        <text x="587" y="320">- имя: String</text>
-        <text x="587" y="335">- кредит: Целый</text>
+        <text x="587" y="320">- nomi: String</text>
+        <text x="587" y="335">- kredit: Integer</text>
 
         <path d="M205 140V115H555V140M380 115V104" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <polygon points="380,91 371,104 389,104" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/>
@@ -734,19 +734,19 @@ code{color:var(--accent)}
         <path d="M610 218V280" fill="none" stroke="#EAF4FF" stroke-width="1.5"/>
         <text x="616" y="234" fill="#34D399">1..*</text>
         <text x="616" y="274" fill="#34D399">*</text>
-        <text x="650" y="254" fill="#7DD3FC" font-size="10">обучает</text>
+        <text x="650" y="254" fill="#7DD3FC" font-size="10">◂ преподаёт</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 12.1 .</b> Упрощенная классная диаграмма системы университета: обобщение (треугольник), агрегация (пустой ромб), ассоциации и множества</figcaption>
+    <figcaption><b>Рис. 12.1.</b> Упрощённая диаграмма классов университетской системы: обобщение (треугольник), агрегация (пустой ромб), ассоциации и кратности</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Таблица 12.1 . Пять основных отношений между классами</div>
+  <div class="table-wrap"><div class="cap">Таблица 12.1. Пять основных отношений между классами</div>
   <table><thead><tr><th>Отношение</th><th>Признак</th><th>Значение</th><th>Пример</th><th>В коде</th></tr></thead><tbody>
-    <tr><td><b>Ассоциация</b></td><td>непрерывная линия (при выборе стрелки)</td><td>объекты знают друг друга, долгосрочная связь</td><td>Студент 1 * Цена</td><td>атрибут-ссылка или список</td></tr>
-    <tr><td><b>Агрегация</b></td><td>пустой ромб по всей стороне</td><td>все часть, часть живет самостоятельно</td><td>Группа ◇ Студент</td><td>перечень объектов , предоставленных извне</td></tr>
-    <tr><td><b>Композиция</b></td><td>ромб , заполненный по всей стороне</td><td>часть принадлежит только одной целости, вместе исчезает</td><td>Заказ ◆ Очередь заказов</td><td>создает часть из целого</td></tr>
-    <tr><td><b>Обобщение</b></td><td>линию с пустым треугольником на класс-отец</td><td>is-a, наследство</td><td>Студент ▷ Пользователь</td><td><code>class Talaba(Foydalanuvchi)</code></td></tr>
-    <tr><td><b>Отношения</b></td><td>пунктирная линия, открытая стрелка</td><td>временное использование ( use)</td><td>ОтчетГенератор - - &gt; Стоимость</td><td>параметр метода или локальная переменная</td></tr>
+    <tr><td><b>Ассоциация</b></td><td>сплошная линия (стрелка необязательна)</td><td>объекты «знают» друг друга, долговременная связь</td><td>Talaba 1 — * Baho</td><td>атрибут-ссылка или список</td></tr>
+    <tr><td><b>Агрегация</b></td><td>пустой ромб со стороны целого</td><td>«целое — часть», часть живёт самостоятельно</td><td>Guruh ◇— Talaba</td><td>список объектов, переданных извне</td></tr>
+    <tr><td><b>Композиция</b></td><td>закрашенный ромб со стороны целого</td><td>часть принадлежит только одному целому и исчезает вместе с ним</td><td>Buyurtma ◆— BuyurtmaQatori</td><td>часть создаётся самим целым</td></tr>
+    <tr><td><b>Обобщение</b></td><td>линия с пустым треугольником к родительскому классу</td><td>«is-a», наследование</td><td>Talaba —▷ Foydalanuvchi</td><td><code>class Talaba(Foydalanuvchi)</code></td></tr>
+    <tr><td><b>Зависимость</b></td><td>пунктирная линия, открытая стрелка</td><td>временное использование («use»)</td><td>HisobotGenerator - - &gt; Baho</td><td>параметр метода или локальная переменная</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
@@ -758,37 +758,37 @@ code{color:var(--accent)}
 </section>
 <section class="sec" data-toc="Диаграмма классов (Class)" data-sub="Практическое занятие 12">
   <h2>Создание диаграммы Class</h2>
-  <p class="lead-p">Практический артефакт вашего проекта <b>диаграмма класса</b> Сначала мы построим концептуальную модель для HEMIS из текста, затем сравним заказ Grape с диаграммой Sequence в практике a11 и выведем его на уровень спецификации.</p>
+  <p class="lead-p">Артефакт занятия — <b>диаграмма классов</b> вашего проекта (7–10 классов). Сначала построим по тексту концептуальную модель HEMIS, затем сопоставим заказ Uzum с диаграммой Sequence из занятия a11 и доведём до уровня спецификации. После этого вы сами настроите отношения в конструкторе.</p>
 
-  <div class="table-wrap"><div class="cap">Таблица 12.2 . Правила написания классного знака</div>
+  <div class="table-wrap"><div class="cap">Таблица 12.2. Правила записи обозначения класса</div>
   <table><thead><tr><th>Раздел</th><th>Синтаксис</th><th>Пример</th><th>Примечание</th></tr></thead><tbody>
-    <tr><td>Имя</td><td>Лошадь в единице, PascalCase</td><td><code>Talaba</code>, <code>BuyurtmaQatori</code></td><td>Студенты не класс описывает один тип объекта</td></tr>
-    <tr><td>Атрибут</td><td><code>ko‘rinish nom: Tip [ko‘plik] = qiymat</code></td><td><code>- telefon: String [0..1]</code></td><td>ссылка на другой класс будет нарисована ассоциацией, а не атрибутом</td></tr>
-    <tr><td>Производный атрибут</td><td><code>/nom</code></td><td><code>- /yosh: Integer</code></td><td>из прочих атрибутов (с даты рождения)</td></tr>
-    <tr><td>Операция</td><td><code>ko‘rinish nom(parametr: Tip): QaytuvchiTip</code></td><td><code>+ bahoQoy(talaba: Talaba, ball: Integer): Baho</code></td><td>Не записывать getter/setters на диаграмму шум</td></tr>
-    <tr><td>Статический член</td><td>подпункта " б "</td><td><u><code>+ maxBall: Integer = 100</code></u></td><td>относится к классу, а не объекту</td></tr>
-    <tr><td>Абстрактный класс</td><td>имя в курсиве или abstract</td><td><i>Пользователь</i></td><td>не создавать объект напрямую</td></tr>
+    <tr><td>Имя</td><td>существительное в единственном числе, PascalCase</td><td><code>Talaba</code>, <code>BuyurtmaQatori</code></td><td>не «Talabalar» — класс описывает один тип объекта</td></tr>
+    <tr><td>Атрибут</td><td><code>ko‘rinish nom: Tip [ko‘plik] = qiymat</code></td><td><code>- telefon: String [0..1]</code></td><td>ссылка на другой класс изображается ассоциацией, а не атрибутом</td></tr>
+    <tr><td>Производный атрибут</td><td><code>/nom</code></td><td><code>- /yosh: Integer</code></td><td>вычисляется из других атрибутов (из даты рождения)</td></tr>
+    <tr><td>Операция</td><td><code>ko‘rinish nom(parametr: Tip): QaytuvchiTip</code></td><td><code>+ bahoQoy(talaba: Talaba, ball: Integer): Baho</code></td><td>не пишите getter/setter на диаграмме — это шум</td></tr>
+    <tr><td>Статический член</td><td>подчёркивается</td><td><u><code>+ maxBall: Integer = 100</code></u></td><td>принадлежит классу, а не объекту</td></tr>
+    <tr><td>Абстрактный класс</td><td>имя курсивом или с пометкой «abstract»</td><td><i>Foydalanuvchi</i></td><td>объект напрямую не создаётся</td></tr>
   </tbody></table></div>
 
-  <h3>Типовое задание 1 . ПОЛНОСТЬ: от текста до концептуальной модели</h3>
-  <p><b>Условие (описание предметной области):</b> В университете <u>студенты</u> <u>в группы</u> Каждая группа состоит из нескольких студентов, учащихся одновременно в одной группе. <u>Преподаватели</u> <u>из дисциплин</u> преподает: один предмет может быть изучен несколькими учителями. Учитель обучает студента по предмету <u>стоимость</u> Записывает оценку и сохраняет балл и дату оценки. <u>логин</u> и <u>пароль</u> Деканат в конце семестра <u>отчетность</u> Составьте диаграмму класса.</p>
+  <h3>Пример 1. HEMIS: от текста к концептуальной модели</h3>
+  <p><b>Условие (описание предметной области):</b> «В университете <u>студенты</u> прикрепляются к <u>группам</u>; в каждой группе несколько студентов, студент одновременно учится в одной группе. <u>Преподаватели</u> ведут занятия по <u>предметам</u>: один предмет могут преподавать несколько преподавателей. Преподаватель ставит студенту <u>оценку</u> по предмету; балл и дата оценки сохраняются. Студент и преподаватель входят в систему по <u>логину</u> и <u>паролю</u>. В конце семестра деканат формирует <u>отчёт</u>». Составьте диаграмму классов.</p>
   <ol class="steps">
-    <li><div class="st-title">Отделите лошадей</div><p>Ученик, группа, учитель, предмет, оценка, балл, дата, логин, пароль, декан, отчет. <b>перечень кандидатов</b>Но это не класс.</p></li>
-    <li><div class="st-title">Класс или атрибут?</div><p>Ball и sana не имеют собственного идентификатора, они <code>Baho</code>атрибуты. Login, password пользовательские атрибуты. <code>HisobotGenerator</code> будет сервис-класс.</p></li>
-    <li><div class="st-title">Выделить общую часть</div><p>Студент и преподаватель входят с логином общий родитель-класс <i>Пользователь</i> Проверка: Студент это Пользователь, верно? Да → Обобщение.</p></li>
-    <li><div class="st-title">Нарисуйте отношения</div><p>Группа ◇ Студент (агрегация: студент выходит из группы, но остается в живых).</p></li>
-    <li><div class="st-title">Читать множественное число в предложении</div><p>Ученик в одной группе одновременно → В конце группы по сравнению со студентом <code>1</code>. Несколько студентов в группе → Студент на конце <code>1..*</code>. Один предмет несколько учителей → Учитель в конце <code>1..*</code>. Обосновывайте каждое множество бизнес-правилом , затем обосновывайте его в базе <code>NOT NULL</code> и превращаются в внешние ключи.</p></li>
+    <li><div class="st-title">Выделите существительные</div><p>Студент, группа, преподаватель, предмет, оценка, балл, дата, логин, пароль, деканат, отчёт. Это <b>список кандидатов</b>, ещё не классы.</p></li>
+    <li><div class="st-title">Класс или атрибут?</div><p>У «балла» и «даты» нет своего идентификатора — это атрибуты <code>Baho</code>. «Логин», «пароль» — атрибуты пользователя. «Деканат» — актёр вне системы (в Use Case занятия a09 он был актёром), а не класс. «Отчёт» — не сохраняемый, временно формируемый результат: будет сервисный класс <code>HisobotGenerator</code>, который его создаёт.</p></li>
+    <li><div class="st-title">Выделите общую часть</div><p>И студент, и преподаватель входят по логину — появляется общий родительский класс <i>Foydalanuvchi</i> (абстрактный). Проверка: верна ли фраза «Студент — это Пользователь»? Да → обобщение.</p></li>
+    <li><div class="st-title">Начертите отношения</div><p>Guruh ◇— Talaba (агрегация: студент существует, даже выйдя из группы). Talaba — Baho, Baho — Fan (ассоциации). Oqituvchi — Fan. Для вопроса «кто поставил оценку?» можно добавить и ассоциацию Baho — Oqituvchi.</p></li>
+    <li><div class="st-title">Прочитайте кратность из предложения</div><p>«Студент одновременно в одной группе» → если смотреть со стороны Talaba, на конце Guruh стоит <code>1</code>. «В группе несколько студентов» → на конце Talaba — <code>1..*</code>. «Один предмет — несколько преподавателей» → на конце Oqituvchi — <code>1..*</code>. Обосновывайте каждую кратность бизнес-правилом — позже она превратится в базе в <code>NOT NULL</code> и внешние ключи.</p></li>
   </ol>
-  <div class="callout tip"><span class="ct">Консультация проектировщика</span><p>Правило чтения множества: строка <b>В конце Б</b> число Битта A на сколько B. На рисунке 12.1 Ученик В конце линии Баха <code>*</code>: Каждый студент имеет нуль или множество значений. <code>1</code>Каждая оценка относится только к одному ученику.</p></div>
+  <div class="callout tip"><span class="ct">Совет проектировщика</span><p>Правило чтения кратности: число на <b>конце B</b> линии отвечает на вопрос «сколько B приходится на один объект A». На рис. 12.1 на конце Baho линии Talaba—Baho стоит <code>*</code>: «у одного студента ноль или много оценок». На конце Talaba — <code>1</code>: «каждая оценка принадлежит ровно одному студенту».</p></div>
 
-  <h3>Примерное задание 2 . Урожай: от Sequence к классам</h3>
-  <p><b>Условие:</b> a11 Вы нарисовали схему последовательности Оформление заявки на жильё: <code>Xaridor → Savatcha: rasmiylashtir()</code>, <code>Корзина → ЗаказСервис: создать (строки)</code>, <code>ЗаказСервис → Хранилище: занято (производство, количество)</code>, <code>ЗаказСервис → ОписаниеШлюз: ссылка (сумма)</code>. С данной диаграммой <b>последовательно</b> Составьте классную диаграмму.</p>
+  <h3>Пример 2. Uzum: от Sequence к классам</h3>
+  <p><b>Условие:</b> на занятии a11 вы чертили диаграмму Sequence «Оформление заказа»: <code>Xaridor → Savatcha: rasmiylashtir()</code>, <code>Savatcha → BuyurtmaServis: yarat(qatorlar)</code>, <code>BuyurtmaServis → Ombor: bandQil(mahsulot, soni)</code>, <code>BuyurtmaServis → TolovShlyuz: tolov(summa)</code>. Составьте диаграмму классов, <b>согласованную</b> с этой диаграммой.</p>
   <ol class="steps">
-    <li><div class="st-title">Классы из жизненных линий</div><p>Каждая жизненная линия класс или интерфейс: <code>Savatcha</code>, <code>BuyurtmaServis</code>, <code>Ombor</code>, <code>TolovShlyuz</code>. Объекты данных , упомянутые в сообщениях , также относятся к классу: <code>Buyurtma</code>, <code>BuyurtmaQatori</code>, <code>Mahsulot</code>.</p></li>
-    <li><div class="st-title">Операции из сообщений</div><p>Правило: <code>A → B: amal()</code> если он узнает, <b>B</b> в классе <code>+ amal()</code> Это означает, что мы не должны делать операций. <code>Ombor</code>в декабре <code>+ bandQil(m: Mahsulot, soni: Integer): Boolean</code>, <code>TolovShlyuz</code>в декабре <code>+ tolov(summa: Integer): TolovNatija</code>.</p></li>
-    <li><div class="st-title">Определить композицию</div><p>Очередь заказов не будет перемещаться в следующую очередь , и без них заказ бессмыслен → <code>Buyurtma ◆—1..* BuyurtmaQatori</code>. Строка же связана с продуктом простой ассоциацией: продукт живет в каталоге независимо от строк (<code>BuyurtmaQatori * — 1 Mahsulot</code>).</p></li>
-    <li><div class="st-title">Внешняя система интерфейс</div><p>Платежный шлюз (Payme, Click) является внешней системой. <code>«interface» TolovShlyuz</code> Он написал: <code>PaymeAdapter</code> и <code>ClickAdapter</code> uni <b>реализация</b> В этом случае добавление новой платежной системы не изменит код OrderService Принцип инверсии зависимости из статьи 11.</p></li>
-    <li><div class="st-title">Проверить последовательность</div><p>Каждое сообщение в последовательности → операция в классе; каждый путь от отправителя к получателю - ассоциация или зависимость на диаграмме класса. <code>Savatcha</code> <code>Ombor</code>Если на диаграмме нет линии между ними, модели конфликтуют.</p></li>
+    <li><div class="st-title">Классы из линий жизни</div><p>Каждая линия жизни (lifeline) — класс или интерфейс: <code>Savatcha</code>, <code>BuyurtmaServis</code>, <code>Ombor</code>, <code>TolovShlyuz</code>. Объекты данных, упомянутые в сообщениях, — тоже классы: <code>Buyurtma</code>, <code>BuyurtmaQatori</code>, <code>Mahsulot</code>.</p></li>
+    <li><div class="st-title">Операции из сообщений</div><p>Правило: если есть сообщение <code>A → B: amal()</code>, в классе <b>B</b> обязана быть операция <code>+ amal()</code>. Значит, в <code>Ombor</code> — <code>+ bandQil(m: Mahsulot, soni: Integer): Boolean</code>, в <code>TolovShlyuz</code> — <code>+ tolov(summa: Integer): TolovNatija</code>.</p></li>
+    <li><div class="st-title">Определите композицию</div><p>Строка заказа не переносится в другой заказ и без заказа бессмысленна → <code>Buyurtma ◆—1..* BuyurtmaQatori</code>. А с товаром строка связана обычной ассоциацией: товар живёт в каталоге независимо от строк (<code>BuyurtmaQatori * — 1 Mahsulot</code>).</p></li>
+    <li><div class="st-title">Внешняя система — интерфейс</div><p>Платёжный шлюз (Payme, Click) — внешняя система. Запишите его как <code>«interface» TolovShlyuz</code>, а <code>PaymeAdapter</code> и <code>ClickAdapter</code> его <b>реализуют</b> (пунктирная линия + пустой треугольник). Тогда добавление новой платёжной системы не меняет код BuyurtmaServis — принцип инверсии зависимостей из 11-й лекции.</p></li>
+    <li><div class="st-title">Проверьте согласованность</div><p>Каждое сообщение в Sequence → операция в классе; каждый путь сообщения от отправителя к получателю → ассоциация или зависимость на диаграмме классов. Если <code>Savatcha</code> обращается к <code>Ombor</code> напрямую, а линии между ними на диаграмме нет, — модели противоречат друг другу.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">Buyurtma ◆— BuyurtmaQatori: так выглядит композиция в коде</span><span class="tk">class</span> <span class="tb">Buyurtma</span>:
     <span class="tk">def</span> <span class="tb">__init__</span>(self, raqam):
@@ -806,8 +806,8 @@ code{color:var(--accent)}
     <span class="tk">def</span> <span class="tb">qosh</span>(self, talaba):                 <span class="tc"># agregatsiya: talaba TASHQARIDA yaratilgan</span>
         self.talabalar.append(talaba)</pre>
 
-  <h3>Конструктор: настроить отношение и множитель</h3>
-  <p>Выберите тип соотношения для каждой пары классов и множитель двух третей. Рисунок сразу же перерисовывается символом UML в зависимости от вашего выбора: ромб, треугольник или длинная стрелка <b>левый класс</b> В обобщении и зависимости не используйте множественное число, выберите . Проверка дает комментарий к каждой строке.</p>
+  <h3>Конструктор: настройте отношение и кратность</h3>
+  <p>Для каждой пары классов выберите тип отношения и кратность на обоих концах. Схема сразу перерисовывается с выбранным UML-обозначением: ромб, треугольник или пунктирная стрелка стоят со стороны <b>левого класса</b>. Для обобщения и зависимости кратность не пишут — выберите «—». «Проверить» комментирует каждую строку.</p>
   <div class="card" id="a12-rel">
     <style>
       #a12-rel .a12-row{padding:10px 12px;margin:0 0 10px;border:1.5px solid rgba(125,211,252,.35);border-radius:12px;background:rgba(125,211,252,.03)}
@@ -887,20 +887,20 @@ code{color:var(--accent)}
   </script>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <div class="w-trials" data-title="Вы правильно читаете диаграмму?"><script type="application/json">
+  <div class="w-trials" data-title="Правильно ли вы читаете диаграмму?"><script type="application/json">
   [{"t":"Класс или атрибут?","task":"<p>В описании системы клиники: Больной <b>адрес</b> (область, район, улица, дом) сохраняется.</p>","predict":{"q":"Как правильно моделировать адрес?","o":["Только один строчный атрибут или отдельный класс значения , в зависимости от того , как используется адрес","Всегда отдельный класс, композиция с больным","Адрес Родитель-класс пациента","Manzil — aktyor"],"a":0},"result":"Оба подхода возможны <b>использование</b> hal qiladi.","why":"Если система выпускает отчетность по районам или использует адресную доставку, <code>Manzil</code> будет классом-значением (value object). Если сохранено только для отображения <code>- manzil: String</code> Достаточно.","more":"Вопрос на уровне магистра: Есть ли у этого понятия собственное поведение или правило? Если да, то это класс."},
    {"t":"Romb qayerda?","task":"<p>На студенческой диаграмме <code>Talaba ◆—— Guruh</code> нарисовал: наполненный ромб <b>Учащийся</b> В конце концов.</p>","predict":{"q":"Что означает этот рисунок?","o":["Группа Часть студента, и если студент отключается, то группа тоже отключается","Часть студенческой группы","Студент получает наследство от Группы","Ничего ромбовая сторона не важна"],"a":0},"result":"Ромб <b>в целом</b> Это говорит о том, что ученик является хозяином группы.","why":"Логически неверно: верно <code>Guruh ◇—— Talaba</code> (Пустой ромб, на стороне группы), потому что студент существует и без группы.","more":"Спутание стороны ромба является наиболее распространенной ошибкой."},
-   {"t":"Конфликт с Sequence","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"Что нужно делать?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Добавить занятость в класс OrderService","Ничего диаграммы независимые","Удалить диаграмму последовательности"],"a":0},"result":"Класс, принимающий сообщение, должен иметь операцию.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"Инструменты CASE (Visual Paradigm, Enterprise Architect) предлагают автоматически выбирать операцию класса при написании сообщения в Sequence таким образом сохраняется последовательность."},
+   {"t":"Противоречие с диаграммой Sequence","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"Что нужно делать?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Добавить занятость в класс OrderService","Ничего диаграммы независимые","Удалить диаграмму последовательности"],"a":0},"result":"Класс, принимающий сообщение, должен иметь операцию.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"Инструменты CASE (Visual Paradigm, Enterprise Architect) предлагают автоматически выбирать операцию класса при написании сообщения в Sequence таким образом сохраняется последовательность."},
    {"t":"Ko‘plikning oqibati","task":"<p>На диаграмме клиники <code>Qabul * —— 1 Shifokor</code> замены <code>Qabul * —— 0..1 Shifokor</code> yozildi.</p>","predict":{"q":"Что это позволяет в системе?","o":["На прием без назначения врача","На один прием - двум врачам","Shifokorsiz klinikaga","Ничего не изменится"],"a":0},"result":"<code>0..1</code> прием может быть без врача.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"Каждый множественный отвечает на один вопрос: \"Может ли здесь не быть объекта?\" Ответ - от заказчика, а не от программиста."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>Лошади → кандидаты класса/атрибута; глаголы → кандидаты операции/ассоциации.</li>
-    <li>Класс в единице лошади; ссылка на другой класс будет вычеркнута линией, а не атрибутом.</li>
-    <li>Ромб и треугольник всегда <b>целый / родитель-класс</b> В конце концов.</li>
-    <li>Пустая ромбовая часть является самостоятельной; полная ромбова часть исчезает вместе с целым.</li>
-    <li>Множество = бизнес-правило; оно становится NOT NULL и внешним ключом в базе данных.</li>
-    <li>Каждое сообщение в последовательности → операция в принимающем классе.</li>
+    <li>Существительные → кандидаты в классы/атрибуты; глаголы → кандидаты в операции/ассоциации.</li>
+    <li>Класс — существительное в единственном числе; ссылка на другой класс изображается линией, а не атрибутом.</li>
+    <li>Ромб и треугольник всегда со стороны <b>целого / родительского класса</b>.</li>
+    <li>Пустой ромб — часть самостоятельна; закрашенный — часть исчезает вместе с целым.</li>
+    <li>Кратность = бизнес-правило; в базе она превращается в NOT NULL и внешний ключ.</li>
+    <li>Каждое сообщение в Sequence → операция в классе-получателе.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>Университет</b>Благодаря агрегации Студент—Группа перевод студента в другую группу не приводит к потере его оценок.</div>
@@ -910,9 +910,9 @@ code{color:var(--accent)}
 </section>
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">10 заданий в порядке от лёгкого к сложному. 14 чтение диаграммы, 59 преобразование классной диаграммы в код Python (с автоматическими тестами, <code>input()</code> без текста предложения), 10 артефакт проекта.</p>
+  <p class="lead-p">10 заданий от простых к сложным. 1–4 — чтение диаграммы, 5–9 — превращение диаграммы классов в код на Python (с автотестами; пишите <code>input()</code> без текста приглашения), 10 — артефакт проекта.</p>
 
-  <div class="w-match" data-title="1.Отношения и их примеры"><script type="application/json">
+  <div class="w-match" data-title="1. Отношение и его пример"><script type="application/json">
   [["Kompozitsiya","Заказ и очередь заказов"],
    ["Agregatsiya","Группа и ученик"],
    ["Umumlashtirish","Пользователь и преподаватель"],
@@ -921,7 +921,7 @@ code{color:var(--accent)}
    ["Realizatsiya","interface TolovShlyuz и PaymeAdapter"]]
   </script></div>
 
-  <div class="w-tf" data-title="2.Правильно ли написан классный знак?"><script type="application/json">
+  <div class="w-tf" data-title="2. Правильно ли записано обозначение класса?"><script type="application/json">
   [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> Public означает частный <code>+</code>."},
    {"s":"<code>Talabalar</code> хороший выбор для названия класса.","a":false,"e":"Наименование класса в единицах: <code>Talaba</code>. Совокупное множество (<code>*</code>), в том числе:"},
    {"s":"<code>- guruh: Guruh</code> Напишите атрибут и снова нарисуйте StudentGroups повторять.","a":true,"e":"Укажите ссылку на другой класс один раз , обычно по линии ассоциации."},
@@ -930,7 +930,7 @@ code{color:var(--accent)}
    {"s":"Вы также должны записать геттеры и сеттеры на диаграмме класса.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Читать множественное"><script type="application/json">
+  <div class="w-quiz" data-title="3. Прочитайте кратность"><script type="application/json">
   [{"q":"<code>Reys 1 —— * Chipta</code>Какие из этих утверждений верны?","o":["На одном рейсе может быть продано ноль или много билетов, каждый билет относится к одному рейсу","На каждом рейсе имеется не менее одного билета","Один билет на несколько рейсов","Одинаковое количество рейсов и билетов"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
    {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> что это значит?","o":["Студент может не иметь платно-контрактного договора (гранта) или иметь один","У студента имеется не менее одного договора","Договор может быть невостребованным","У студента есть сколько угодно договоров"],"a":0,"e":"0..1 произвольный, максимум один."},
    {"q":"Как пишется правило \"в автобусе от 20 до 50 мест\"?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Количество Сидячих мест: Сколько сидений в одном автобусе?"},
@@ -938,7 +938,7 @@ code{color:var(--accent)}
    {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> Каким может быть множественное число на конечном значении в композиции?","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"В композиции часть относится только к одному целому в одно время."}]
   </script></div>
 
-  <div class="w-order" data-title="4 . Порядок составления классной диаграммы"><script type="application/json">
+  <div class="w-order" data-title="4. Порядок построения диаграммы классов"><script type="application/json">
   ["Сбор текста поля предмета и описаний Use Case",
    "Выделение лошадей и составление списка кандидатов в классы",
    "Отбор кандидатов: класс, атрибут, актер или ненужное",
@@ -948,7 +948,7 @@ code{color:var(--accent)}
    "Добавление операций из диаграмм последовательности и проверка последовательности"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . От класса к коду: Студент" data-desc="Диаграмма: Ученик { - фио: String; - группа: String; + info(): String }. Напишите класс: info() чтобы он вернул строку фио (группа). Введите две строки: фио и группа" data-stdin="Karimova Madina\nAT-21">
+  <div class="w-py" id="py-1" data-title="5. От класса к коду: Talaba" data-desc="Диаграмма: Talaba { - fio: String; - guruh: String; + info(): String }. Напишите класс: info() должен возвращать строку «fio (guruh)». Вводятся две строки: fio и guruh." data-stdin="Karimova Madina\nAT-21">
   <script type="text/plain" class="kod">
 class Talaba:
     def __init__(self, fio, guruh):
@@ -978,7 +978,7 @@ t = Talaba(fio, guruh)
 print(t.info())
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6. Обобщение: Пользователь, Студент, Учитель" data-desc="Abstract В классе &quot;Пользователь (вход) &quot; возвращается роль (((пользователь, привет)) и login: роль. Ученик () переопределяет роль () в качестве ученика, Учитель () учителя. Ввод логина и типа (ученик / преподаватель / другое). Создать соответствующий объект, вывести результат hello () и isinstance (объект, пользователь)." data-stdin="sardor\ntalaba">
+  <div class="w-py" id="py-2" data-title="6. Обобщение: Foydalanuvchi, Talaba, Oqituvchi" data-desc="В абстрактном классе Foydalanuvchi(login) метод rol() возвращает «foydalanuvchi», а salom() — «login: rol». Talaba(Foydalanuvchi) переопределяет rol() как «talaba», Oqituvchi(Foydalanuvchi) — как «o‘qituvchi». Вводятся логин и тип (talaba / oqituvchi / boshqa). Создайте соответствующий объект и выведите результат salom() и значение isinstance(obj, Foydalanuvchi)." data-stdin="sardor\ntalaba">
   <script type="text/plain" class="kod">
 class Foydalanuvchi:
     def __init__(self, login):
@@ -1027,7 +1027,7 @@ print(obj.salom())
 print(isinstance(obj, Foydalanuvchi))
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="7 . Композиция: Заказ и Порядок заказа" data-desc="Buyurtma ◆—1..* BuyurtmaQatori. В BuyurtmaQatori(nom, narx, soni) summa() = narx*soni. Buyurtma САМ создаёт строки: qator_qosh(nom, narx, soni); jami() — сумма всех строк. Сначала вводится число строк n, затем n строк «nom narx soni». Выведите «Qatorlar: N» и «Jami: X»." data-stdin="2\nNon 4000 3\nSut 12000 2">
+  <div class="w-py" id="py-3" data-title="7. Композиция: Buyurtma и BuyurtmaQatori" data-desc="Buyurtma ◆—1..* BuyurtmaQatori. В BuyurtmaQatori(nom, narx, soni) summa() = narx*soni. Buyurtma САМ создаёт строки: qator_qosh(nom, narx, soni); jami() — сумма всех строк. Сначала вводится число строк n, затем n строк «nom narx soni». Выведите «Qatorlar: N» и «Jami: X»." data-stdin="2\nNon 4000 3\nSut 12000 2">
   <script type="text/plain" class="kod">
 class BuyurtmaQatori:
     def __init__(self, nom, narx, soni):
@@ -1069,7 +1069,7 @@ print(f"Qatorlar: {len(b.qatorlar)}")
 print(f"Jami: {b.jami()}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="8. Множественное ограничение: Групповая емкость" data-desc="Группа 0..1 ◇ 0..класс Ученик. Группа ((классы) в классе (классы) метод: если имя уже есть уже есть, если места не осталось нет мест, в противном случае прибавить и вернуть добавлено. Ввод: класс, количество студентов n, затем имена n. Для каждого из них изм: результат, в конце в группе: К." data-stdin="2\n3\nAli\nVali\nSoli">
+  <div class="w-py" id="py-4" data-title="8. Ограничение кратности: вместимость Guruh" data-desc="Guruh 0..1 ◇— 0..sig‘im Talaba. Метод qosh(ism) класса Guruh(sigim) должен вернуть «allaqachon bor», если имя уже есть, «joy yo‘q», если мест не осталось, иначе добавить и вернуть «qo‘shildi». Ввод: вместимость, число студентов n, затем n имён. Для каждого выведите «ism: natija», в конце — «Guruhda: K»." data-stdin="2\n3\nAli\nVali\nSoli">
   <script type="text/plain" class="kod">
 class Guruh:
     def __init__(self, sigim):
@@ -1106,7 +1106,7 @@ for _ in range(n):
 print(f"Guruhda: {len(g.talabalar)}")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="9 . Ассоциация: Студент 1 * Цена" data-desc="Список оценок в классе студента: оценка_дополнительная ((дисциплина, балл), средняя ((() и отрицательные ((() (науки с баллом ниже 55, в порядке включения). Введите: n, затем n строк предметный балл (в названии предмета может быть пустое место последнее слово балл). Средний: X.X и Отрицательные: A, B или Отрицательные: нет ." data-stdin="3\nMatematika 87\nFizika 48\nTarix 61">
+  <div class="w-py" id="py-5" data-title="9. Ассоциация: Talaba 1 — * Baho" data-desc="В классе Talaba хранится список оценок; есть baho_qosh(fan, ball), ortacha() и qarzlar() (предметы с баллом ниже 55, в порядке ввода). Ввод: n, затем n строк «fan ball» (в названии предмета могут быть пробелы — последнее слово это балл). Выведите «O‘rtacha: X.X» и «Qarzlar: A, B» или «Qarzlar: yo‘q»." data-stdin="3\nMatematika 87\nFizika 48\nTarix 61">
   <script type="text/plain" class="kod">
 class Baho:
     def __init__(self, fan, ball):
@@ -1150,40 +1150,40 @@ q = t.qarzlar()
 print("Qarzlar: " + (", ".join(q) if q else "yo‘q"))
   </script></div>
 
-  <h3>10 . Артефакт проекта: классная диаграмма вашей системы</h3>
-  <p>Нарисуйте классную диаграмму для вашей системы (в разделе "Свободная работа" ниже) на draw.io, Visual Paradigm или PlantUML. Сделать ее последовательной с использованием Case, Activity и Sequence diagrams в a09a11-процедурах. Определите, что вы сделали:</p>
+  <h3>10. Артефакт проекта: диаграмма классов вашей системы</h3>
+  <p>Начертите в draw.io, Visual Paradigm или PlantUML диаграмму классов для системы вашего варианта (раздел «Самостоятельная работа» ниже). Она должна быть согласована с вашими диаграммами Use Case, Activity и Sequence из занятий a09–a11. Отметьте выполненное:</p>
   <ul class="checklist">
-    <li data-pts="1">Описание предметной области (5 8 предложений) и список выделенных из нее кандидатов</li>
-    <li data-pts="2">710 классов: названия в единице, атрибуты с типом и знаком вида</li>
-    <li data-pts="2">Как минимум одно обобщение, одна композиция или агрегация и несколько ассоциаций</li>
-    <li data-pts="2">множественное во всех концах ассоциации; каждое из них обозначено бизнес-правилом</li>
-    <li data-pts="1">Каждое сообщение в диаграмме последовательности представлено как операция соответствующего класса</li>
-    <li data-pts="1">Внешняя система (платеж, SMS) выделена в качестве интерфейса</li>
-    <li data-pts="1">Один или два основных класса написаны в Python как скелетный код</li>
+    <li data-pts="1">Описание предметной области (5–8 предложений) и выделенный из него список кандидатов</li>
+    <li data-pts="2">7–10 классов: названия в единственном числе, атрибуты с типом и знаком видимости</li>
+    <li data-pts="2">Хотя бы одно обобщение, одна композиция или агрегация и несколько ассоциаций</li>
+    <li data-pts="2">Кратности на всех концах ассоциаций; каждая объяснена бизнес-правилом</li>
+    <li data-pts="1">Каждое сообщение диаграммы Sequence есть в соответствующем классе в виде операции</li>
+    <li data-pts="1">Внешняя система (платежи, SMS) выделена в виде интерфейса</li>
+    <li data-pts="1">Один-два основных класса написаны на Python в виде скелетного кода</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Почему это ошибка</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Ромб или треугольник с неправильной стороны</td><td>будет иметь обратное значение: владелец группы студентов</td><td>знак на стороне целого / родительского класса; проверьте с фразой ...</td></tr>
-    <tr><td>Композиция повсюду</td><td>Удалите студента - и его оценки, удалите группу - и ученики.</td><td>если композиция не имеет смысла только частично</td></tr>
-    <tr><td>Классификация актера (Деканат, Админ)</td><td>актор вне системы; класс нужен только тогда , когда его данные сохранены</td><td>моделируйте то, что система хранит (например, <code>Xodim</code> с атрибутом <code>rol</code>)</td></tr>
-    <tr><td>Не включено множественное число</td><td>В базе данных NULL/NOT нет решений о NULL и промежуточных таблицах</td><td>множественное обоим концам каждой ассоциации</td></tr>
-    <tr><td>Ссылка с атрибутом и строкой</td><td>одна и та же ссылка указана дважды, есть конфликт при редактировании</td><td>либо атрибут, либо линия обычно линия</td></tr>
-    <tr><td>Наследие для has-a</td><td><code>Talaba(Guruh)</code> не студенческая группа</td><td>Наследие только в том случае , если ис-а верно ассоциация</td></tr>
-    <tr><td>Конфликт с Sequence</td><td>операций , соответствующих сообщению , нет или они не в правильном классе</td><td>таблица последовательности: сообщение → приемник → операция</td></tr>
+    <tr><td>Ромб или треугольник не с той стороны</td><td>смысл переворачивается: «студент — владелец группы»</td><td>значок ставится со стороны целого / родительского класса; проверьте фразой «… состоит из»</td></tr>
+    <tr><td>Композиция повсюду</td><td>удалите студента — пропадут оценки, удалите группу — пропадут студенты</td><td>композиция — только если часть без целого бессмысленна</td></tr>
+    <tr><td>Делать актёра классом («Деканат», «Админ»)</td><td>актёр вне системы; класс нужен, только если хранятся его данные</td><td>моделируйте то, что система хранит (например, <code>Xodim</code> с атрибутом <code>rol</code>)</td></tr>
+    <tr><td>Кратности не проставлены</td><td>нет решения о NULL/NOT NULL и промежуточных таблицах в базе</td><td>кратность на обоих концах каждой ассоциации</td></tr>
+    <tr><td>Атрибут-ссылка и линия одновременно</td><td>одна связь показана дважды, при изменениях возникнет противоречие</td><td>либо атрибут, либо линия — обычно линия</td></tr>
+    <tr><td>Наследование для «has-a»</td><td><code>Talaba(Guruh)</code> — студент не является группой</td><td>наследование — только если фраза «is-a» верна; иначе ассоциация</td></tr>
+    <tr><td>Противоречие с диаграммой Sequence</td><td>операции, соответствующей сообщению, нет или она не в том классе</td><td>таблица согласованности: сообщение → класс-получатель → операция</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Внимание</span><p>Диаграмма класса не является схемой базы данных. <code>id</code>, <code>talaba_id</code> Не используйте технические столбцы, например: объекты узнают друг друга по ссылке. Ключи и внешние ключи могут быть отображены на диаграмме классов в процедурах 1314 <b>картографирование</b> (mapping) и так далее.</p></div>
+  <div class="callout warn"><span class="ct">Внимание</span><p>Диаграмма классов — не схема базы данных. Не пишите на ней технические столбцы вроде <code>id</code>, <code>talaba_id</code>: объекты знают друг друга по ссылкам. Ключи и внешние ключи появятся на 13–14-м занятиях путём <b>отображения</b> (mapping) из диаграммы классов.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: классы автовокзального рейса</h3>
-    <p>Классная диаграмма для системы автовокзала в эксплуатации a09: <code>Reys 1 ◆—— 0..sig‘im Chipta</code>, <code>Chipta</code>в декабре <code>joy: Integer</code>. <code>Reys(sigim)</code> в классе <code>sot(joy)</code> и <code>qaytar(joy)</code> записывать операции; хранить билеты в словаре (место → Билет). Ввод: первая строка емкость, затем <code>tamom</code> дословные команды: <code>sot N</code> либо <code>qayt N</code>. Ответы: <code>N-joy sotildi</code>, <code>Пункт No</code>, <code>Место N не существует</code> (если не в диапазоне 1-го сигма), <code>N-joy qaytarildi</code>, <code>N-joy sotilmagan</code>. В конце <code>Band: K/sig‘im</code>. <span class="xp">+ 50 очко</span></p>
-    <p><b>Совет:</b> Сначала проверьте пробег (валидацию), затем занятость. Композиционный смысл: билет создается только самолетом и удаляется из словаря при возврате вне рейса пропущенного билета не будет.</p>
-    <div class="w-py" id="py-6" data-title="Рейсы и Билеты" data-stdin="4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom" data-rows="16">
+    <h3>Boss level: классы рейса автовокзала</h3>
+    <p>Диаграмма классов для системы автовокзала из занятия a09: <code>Reys 1 ◆—— 0..sig‘im Chipta</code>, в <code>Chipta</code> — <code>joy: Integer</code>. В классе <code>Reys(sigim)</code> напишите операции <code>sot(joy)</code> и <code>qaytar(joy)</code>; билеты храните в словаре (joy → Chipta). Ввод: первая строка — вместимость, затем команды до слова <code>tamom</code>: <code>sot N</code> или <code>qayt N</code>. Ответы: <code>N-joy sotildi</code>, <code>N-joy band</code>, <code>N-joy mavjud emas</code> (если вне диапазона 1..sig‘im), <code>N-joy qaytarildi</code>, <code>N-joy sotilmagan</code>. В конце — <code>Band: K/sig‘im</code>. <span class="xp">+50 XP</span></p>
+    <p><b>Совет:</b> сначала проверьте диапазон мест (валидация), затем занятость. Смысл композиции: билет создаёт только сам рейс и при возврате удаляет его из словаря — «повисшего» вне рейса билета не бывает.</p>
+    <div class="w-py" id="py-6" data-title="Рейс и Билет" data-stdin="4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom" data-rows="16">
     <script type="text/plain" class="kod">
 class Chipta:
     def __init__(self, joy):
@@ -1252,20 +1252,20 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Классная диаграмма - это что такое UML-диаграмма и что она показывает?</summary><p>Структурная (статическая) диаграмма: классы, их атрибуты, операции и отношения между классами.</p></details>
-    <details class="qa"><summary>Как выделить классы из текста предметной области?</summary><p>Концы являются кандидатами в классы или атрибуты, глаголы - кандидатами в операции или ассоциации. Затем выделяются понятия со своим идентификатором и жизненным циклом как класс, простые значения как атрибут, внешние участники как актор.</p></details>
-    <details class="qa"><summary>В чем разница между агрегацией и композицией?</summary><p>Оба целость часть. В агрегации часть живет самостоятельно и может принадлежать нескольким целям (пустой ромб); в композиции часть принадлежит только одному целому и исчезает вместе с ним (наполненный ромб).</p></details>
-    <details class="qa"><summary>Как вы читаете множитель? <code>Talaba 1 —— * Baho</code> Например, в книге "Ответы на вопросы".</summary><p>Количество бит на кончике B равно количеству B на A. У одного студента есть ноль или много оценок; каждая оценка относится только к одному ученику.</p></details>
-    <details class="qa"><summary>Что означают знаки (+, -, #, ~)?</summary><p>public, private, protected и package. Атрибуты для инкапсуляции обычно являются частными, а операции службы - публичными.</p></details>
-    <details class="qa"><summary>Чем зависимость отличается от ассоциации?</summary><p>Связь временное использование (параметр метода, локальная переменная), вычеркнута короткой линией; ассоциация объект признает другой как атрибут постоянный.</p></details>
-    <details class="qa"><summary>Как проверять последовательность диаграмм класса и последовательности?</summary><p>Каждая жизненная линия соответствует классу; каждое сообщение является операцией в принимающем классе; каждая пара, к которой отправляется сообщение, имеет ассоциацию или связь.</p></details>
-    <details class="qa"><summary>Почему полезно моделировать платежный шлюз как интерфейс?</summary><p>Сервис подключается к интерфейсу, а не к конкретной платежной системе; адаптеры Payme или Click реализуют его. Добавление новой платежной системы не изменяет исходный код (инверсия зависимости).</p></details>
+    <details class="qa"><summary>К какому типу диаграмм UML относится диаграмма классов и что она показывает?</summary><p>Структурная (статическая) диаграмма: классы, их атрибуты, операции и отношения между классами.</p></details>
+    <details class="qa"><summary>Как выделить классы из описания предметной области?</summary><p>Существительные — кандидаты в классы или атрибуты, глаголы — в операции или ассоциации. Затем понятия с собственным идентификатором и жизненным циклом выделяют в классы, простые значения — в атрибуты, внешних участников — в актёров.</p></details>
+    <details class="qa"><summary>В чём разница между агрегацией и композицией?</summary><p>Обе — «целое — часть». При агрегации часть живёт самостоятельно и может принадлежать нескольким целым (пустой ромб); при композиции часть принадлежит только одному целому и исчезает вместе с ним (закрашенный ромб).</p></details>
+    <details class="qa"><summary>Как читать кратность? Объясните на примере <code>Talaba 1 —— * Baho</code>.</summary><p>Число на конце B — «сколько B на один A». У одного студента ноль или много оценок; каждая оценка принадлежит ровно одному студенту.</p></details>
+    <details class="qa"><summary>Что означают знаки видимости (+, -, #, ~)?</summary><p>public, private, protected и package. Ради инкапсуляции атрибуты обычно private, а сервисные операции — public.</p></details>
+    <details class="qa"><summary>Чем зависимость отличается от ассоциации?</summary><p>Зависимость — временное использование (параметр метода, локальная переменная), изображается пунктирной линией; при ассоциации объект постоянно знает другой как атрибут.</p></details>
+    <details class="qa"><summary>Как проверяют согласованность диаграмм классов и Sequence?</summary><p>Каждая линия жизни соответствует классу; каждое сообщение — операция в классе-получателе; между каждой парой, обменивающейся сообщением, есть ассоциация или зависимость.</p></details>
+    <details class="qa"><summary>Почему полезно моделировать платёжный шлюз как интерфейс?</summary><p>Сервис зависит не от конкретной платёжной системы, а от интерфейса; его реализуют адаптеры Payme или Click. Добавление новой платёжной системы не меняет основной код (инверсия зависимостей).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>изучение основных типов диаграмм UML и подготовка практических примеров</b> В этом упражнении вы выполните часть его классовой диаграммы: описание предметной области для системы вашего выбора, таблицу кандидатов. <b>Диаграмма класса 710</b> (с комментариями к множителям и типам отношений), таблица последовательностей с диаграммой Sequence в процедуре a11 и скелетный код Python двух основных классов.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Изучение основных видов диаграмм UML и подготовка практических примеров»</b> (10 часов). На этом занятии вы выполняете часть о диаграмме классов: для системы вашего варианта описание предметной области, таблицу кандидатов, <b>диаграмму классов из 7–10 классов</b> (с кратностями и пояснениями типов отношений), таблицу согласованности с диаграммой Sequence из занятия a11 и скелетный код двух основных классов на Python.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Автовокзальная билетная система: Рейс, Йоналиш, Автобус, Орындык, Типта, Яловчи, Кассир, Толов.",
    "Система очередности поликлиники: Пациент, Врач, Специальность, График работы, Прием, Диагноз, Рецепт.",
@@ -1282,24 +1282,24 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Описание области предмета и таблица кандидатов (класс / атрибут / актер / исключен по причине )</td><td>1</td></tr>
-    <tr><td>Знаки класса правильные: названия, атрибуты с типом и формой, бизнес-целевые операции</td><td>1</td></tr>
-    <tr><td>Отношения и все множества правильные, каждый основан на бизнес-правиле.</td><td>1</td></tr>
-    <tr><td>Таблица последовательности с диаграммой Sequence (сообщение → класс → операция)</td><td>1</td></tr>
-    <tr><td>Код скелета Python совпадает с диаграммой (показывает наследование, композицию, ассоциацию)</td><td>1</td></tr>
+    <tr><td>Описание предметной области и таблица кандидатов (класс / атрибут / актёр / исключён — с причиной)</td><td>1</td></tr>
+    <tr><td>Обозначения классов верны: имена, атрибуты с типом и видимостью, операции с бизнес-смыслом</td><td>1</td></tr>
+    <tr><td>Типы отношений и все кратности верны, каждая обоснована бизнес-правилом</td><td>1</td></tr>
+    <tr><td>Таблица согласованности с диаграммой Sequence (сообщение → класс → операция)</td><td>1</td></tr>
+    <tr><td>Скелетный код на Python соответствует диаграмме (видны наследование, композиция, ассоциация)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Статический скелет</b>Классная диаграмма показывает понятия в системе и постоянные связи между ними.</div>
-    <div><b>Из текста в шаблон</b>Лошади → класс/атрибут, глаголы → операция/ассоциация; кандидаты отбираются.</div>
-    <div><b>Пять отношений</b>Ассоциация, агрегация, композиция, обобщение, зависимость имеют свой символ.</div>
-    <div><b>Сторона знака</b>Ромб по всей стороне, треугольник в сторону родитель-класса, стрелка зависимости к поставщику.</div>
-    <div><b>Множество = правило</b>1, 0..1, *, 1..* - правила заказчика; в базе NOT NULL, внешний ключ и промежуточная таблица.</div>
-    <div><b>Последовательность</b>Каждое сообщение в последовательности должно содержать операцию в принимающем классе.</div>
-    <div><b>Следующий шаг</b>В практике 13 мы будем проектировать структуру базы данных из этой диаграммы класса.</div>
+    <div><b>Статический скелет</b>Диаграмма классов показывает понятия системы и постоянные связи между ними.</div>
+    <div><b>От текста к модели</b>Существительные → классы/атрибуты, глаголы → операции/ассоциации; кандидаты отсеиваются.</div>
+    <div><b>Пять отношений</b>Ассоциация, агрегация, композиция, обобщение, зависимость — у каждого своё обозначение.</div>
+    <div><b>С какой стороны значок</b>Ромб — со стороны целого, треугольник — со стороны родительского класса, стрелка зависимости — к поставщику.</div>
+    <div><b>Кратность = правило</b>1, 0..1, *, 1..* — правила заказчика; в базе превращаются в NOT NULL, внешний ключ и промежуточную таблицу.</div>
+    <div><b>Согласованность</b>Каждое сообщение в Sequence обязано быть операцией в классе-получателе.</div>
+    <div><b>Следующий шаг</b>На 13-м занятии по этой диаграмме классов спроектируем структуру базы данных.</div>
   </div>
 </section>
 <section class="final" id="natija">

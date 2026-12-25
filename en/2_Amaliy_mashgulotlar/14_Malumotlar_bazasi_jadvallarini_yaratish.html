@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "Creating database tables", "lead": "In the last practical class we drew the data model of the clinic queue system. Today we turn it into <b>real tables</b>: we choose a type for each attribute and “install” the business rules into the database itself with PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT and FOREIGN KEY constraints. The result is your project’s <b>DDL script</b>, which you will run and test right here in the browser.", "duration": "2 academic hours (80 minutes)", "goals": ["You can select the appropriate data type for each attribute in a logical model", "You can write the CREATE TABLE operator with the constraints PRIMARY KEY, NOT NULL, UNIQUE, CHECK and DEFAULT", "You can turn business rules into constraints (price is positive, status is verifiable, you cannot double-book)", "You can use FOREIGN KEY to link tables and test link integrity", "You can change the schema using ALTER TABLE and DROP TABLE", "you can create a full DDL script for your project and check it against the test data"], "plan": ["Creating database tables"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "Creating database tables", "lead": "In the last practical class we drew the data model of the clinic queue system. Today we turn it into <b>real tables</b>: we choose a type for each attribute and “install” the business rules into the database itself with PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT and FOREIGN KEY constraints. The result is your project’s <b>DDL script</b>, which you will run and test right here in the browser.", "duration": "2 academic hours (80 minutes)", "goals": ["choose a suitable data type for each attribute in the logical model", "write a CREATE TABLE statement with PRIMARY KEY, NOT NULL, UNIQUE, CHECK and DEFAULT constraints", "turn business rules (positive price, status from a list, no double booking) into constraints", "link tables with FOREIGN KEY and test referential integrity", "change a schema using ALTER TABLE and DROP TABLE", "write a complete DDL script for your own project and check it with test data"], "plan": ["Creating database tables"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can select the appropriate data type for each attribute in a logical model</li><li>You can write the CREATE TABLE operator with the constraints PRIMARY KEY, NOT NULL, UNIQUE, CHECK and DEFAULT</li><li>You can turn business rules into constraints (price is positive, status is verifiable, you cannot double-book)</li><li>You can use FOREIGN KEY to link tables and test link integrity</li><li>You can change the schema using ALTER TABLE and DROP TABLE</li><li>you can create a full DDL script for your project and check it against the test data</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating database tables</li></ol></div></div><div class="pyto"><p>It's easy to bypass a check in the application code: another app, an import script, or a manually typed administrator request. <b>Base level restriction</b> So write that important business rule in two places: on the form (for ease of listening) and on a spreadsheet.</p></div></section>
-<div class="hook"><b class="q">Could the patient have been born in 2099?</b><p>The clinic's system has the following: birth date 2099-08-18, admission status arrived?, cardiologist cost −150000, one doctor two patients at a time. All because the programmers said "check in form". Then it was imported from Excel and the form was omitted. <b>not acceptable</b> And then we're going to do a little bit of that, and make tables.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>choose a suitable data type for each attribute in the logical model</li><li>write a CREATE TABLE statement with PRIMARY KEY, NOT NULL, UNIQUE, CHECK and DEFAULT constraints</li><li>turn business rules (positive price, status from a list, no double booking) into constraints</li><li>link tables with FOREIGN KEY and test referential integrity</li><li>change a schema using ALTER TABLE and DROP TABLE</li><li>write a complete DDL script for your own project and check it with test data</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating database tables</li></ol></div></div><div class="pyto"><p>A check in application code is easy to bypass: another application, an import script or a query typed by hand by an administrator. A <b>database-level constraint</b>, however, works the same for everyone. So write an important business rule in two places: in the form (for convenience) and in the table (for a guarantee).</p></div></section>
+<div class="hook"><b class="q">Can a patient be born in 2099?</b><p>The clinic system contains records like these: date of birth “2099-08-18”, visit status “keldi?”, price of a cardiologist visit “−150000”, two patients booked with one doctor at the same time. All because the developers said “we will check it in the form”. Then data was imported from Excel — and the form was bypassed. Today we create tables in such a way that the database itself <b>does not accept</b> such data.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">The 8 basic concepts of DDL (Data Definition Language). Try to remember the SQL syntax for each.</p>
+  <p class="lead-p">8 basic concepts of DDL (Data Definition Language). Try to recall the SQL syntax of each.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"DDL (Data Definition Language)","d":"SQL commands to define schema: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>It's not data. <b>the structure</b> It's going to change you."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Creating a table</strong> Physical design stage: each element in a logical model <code>CREATE TABLE</code> to the operator, each attribute column with types and constraints, each link <code>FOREIGN KEY</code> constraints business rules that are built into the base: they <b>integrity of data</b> (integrity) provides the integrity of the entity (PK), the integrity of the reference (FK), and the integrity of the field (type, CHECK, NOT NULL).</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Creating tables</strong> is the physical design stage: every entity of the logical model becomes a <code>CREATE TABLE</code> statement, every attribute a column with a type and constraints, every relationship a <code>FOREIGN KEY</code>. Constraints are business rules built into the database: they ensure <b>data integrity</b> (integrity) — entity integrity (PK), referential integrity (FK) and domain integrity (type, CHECK, NOT NULL).</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 270" role="img" aria-label="Switching from logical model to CREATE TABLE">
+    <svg viewBox="0 0 720 270" role="img" aria-label="From the logical model to CREATE TABLE">
       <defs>
         <pattern id="a14-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a14-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -677,41 +677,41 @@ code{color:var(--accent)}
         <rect x="20" y="30" width="200" height="200" rx="4" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="30" width="200" height="24" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="120" y="47" fill="#7DD3FC" text-anchor="middle" font-weight="600">BEMOR (logical)</text>
-        <text x="32" y="78" fill="#FDE68A">The name of the patient</text>
-        <text x="32" y="100">   and compulsory</text>
-        <text x="32" y="122">   jshshir single, 14 characters</text>
-        <text x="32" y="144">   phone is optional</text>
-        <text x="32" y="166">   date of birth 1900...today</text>
-        <text x="32" y="188">   status is active / archive</text>
-        <text x="32" y="210" fill="#34D399">   (rules from the register)</text>
+        <text x="32" y="78" fill="#FDE68A">PK bemor_id</text>
+        <text x="32" y="100">   fio      required</text>
+        <text x="32" y="122">   jshshir  unique, 14 characters</text>
+        <text x="32" y="144">   telefon  optional</text>
+        <text x="32" y="166">   tug_sana 1900…today</text>
+        <text x="32" y="188">   holat    faol/arxiv</text>
+        <text x="32" y="210" fill="#34D399">   (rules from the dictionary)</text>
         <path d="M224 130H276" stroke="#FDE68A" stroke-width="2" marker-end="url(#a14-ar)"/>
         <text x="250" y="120" fill="#FDE68A" text-anchor="middle" font-size="10">DDL</text>
         <rect x="280" y="30" width="420" height="200" rx="4" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
-        <text x="292" y="54" fill="#FDE68A">CREATE TABLE is disabled (</text>
-        <text x="292" y="76"><tspan fill="#EAF4FF">  bemor_id</tspan> INTEGER <tspan fill="#FDE68A">Primary Key</tspan>,</text>
-        <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">Not Null</tspan>,</text>
-        <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">Not Null Unique</tspan></text>
-        <text x="292" y="142">           <tspan fill="#FDE68A">CHECK</tspan> (length ((jshshir) = 14),</text>
-        <text x="292" y="164"><tspan fill="#EAF4FF">  phone</tspan>  and TEXT,</text>
-        <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> (date of birth) &gt;= '1900-01-01'),</text>
-        <text x="292" y="208"><tspan fill="#EAF4FF">  status</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> " active ";</text>
-        <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">each rule guaranteed limit in the base</text>
+        <text x="292" y="54" fill="#FDE68A">CREATE TABLE bemor (</text>
+        <text x="292" y="76"><tspan fill="#EAF4FF">  bemor_id</tspan> INTEGER <tspan fill="#FDE68A">PRIMARY KEY</tspan>,</text>
+        <text x="292" y="98"><tspan fill="#EAF4FF">  fio</tspan>      TEXT <tspan fill="#FDE68A">NOT NULL</tspan>,</text>
+        <text x="292" y="120"><tspan fill="#EAF4FF">  jshshir</tspan>  TEXT <tspan fill="#FDE68A">NOT NULL UNIQUE</tspan></text>
+        <text x="292" y="142">           <tspan fill="#FDE68A">CHECK</tspan> (length(jshshir) = 14),</text>
+        <text x="292" y="164"><tspan fill="#EAF4FF">  phone</tspan>  TEXT,</text>
+        <text x="292" y="186"><tspan fill="#EAF4FF">  tug_sana</tspan> TEXT <tspan fill="#FDE68A">CHECK</tspan> (tug_sana &gt;= '1900-01-01'),</text>
+        <text x="292" y="208"><tspan fill="#EAF4FF">  status</tspan>    TEXT <tspan fill="#FDE68A">DEFAULT</tspan> 'faol' );</text>
+        <text x="360" y="256" fill="#34D399" text-anchor="middle" font-size="11">every rule is a constraint guaranteed in the database</text>
       </g>
     </svg>
-    <figcaption><b>Figure 14.1 is shown below.</b> Rules in the data dictionary are converted to CREATE TABLE constraints</figcaption>
+    <figcaption><b>Figure 14.1.</b> The rules in the data dictionary become CREATE TABLE constraints</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 14.1 - Restrictions and the Business Rules They Protect</div>
-  <table><thead><tr><th>Restriction</th><th>The syntax (SQLite)</th><th>Policy in the clinic</th><th>Error when broken</th></tr></thead><tbody>
-    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>unique number of each patient</td><td>UNIQUE constraint has failed</td></tr>
-    <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>anonymous patient will not be recorded</td><td>The constraint failed</td></tr>
-    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>one person one card; one reception at a time</td><td>UNIQUE constraint has failed</td></tr>
-    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>price is positive, status from the list</td><td>CHECK constraint failed</td></tr>
-    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>new intake is awaited</td><td>(to be filled in as value , not error)</td></tr>
-    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>no admission to a non-existent patient</td><td>FOREIGN KEY constraint has failed</td></tr>
+  <div class="table-wrap"><div class="cap">Table 14.1. Constraints and the business rules they protect</div>
+  <table><thead><tr><th>Limitation</th><th>Syntax (SQLite)</th><th>Rule in the clinic</th><th>Error when violated</th></tr></thead><tbody>
+    <tr><td><b>PRIMARY KEY</b></td><td><code>bemor_id INTEGER PRIMARY KEY</code></td><td>every patient has a unique number</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>NOT NULL</b></td><td><code>fio TEXT NOT NULL</code></td><td>a patient without a name is not recorded</td><td>NOT NULL constraint failed</td></tr>
+    <tr><td><b>UNIQUE</b></td><td><code>jshshir TEXT UNIQUE</code>, <code>UNIQUE(shifokor_id, sana, vaqt)</code></td><td>one person — one record card; one visit per time slot</td><td>UNIQUE constraint failed</td></tr>
+    <tr><td><b>CHECK</b></td><td><code>CHECK (narx &gt; 0)</code></td><td>the price is positive, the status comes from a list</td><td>CHECK constraint failed</td></tr>
+    <tr><td><b>DEFAULT</b></td><td><code>holat TEXT DEFAULT 'kutilmoqda'</code></td><td>a new visit is entered as “kutilmoqda”</td><td>(not an error — the value is filled in)</td></tr>
+    <tr><td><b>FOREIGN KEY</b></td><td><code>REFERENCES bemor(bemor_id)</code></td><td>no visit for a patient who does not exist</td><td>FOREIGN KEY constraint failed</td></tr>
   </tbody></table></div>
 
-  <div class="callout note"><span class="ct">SQLite Properties</span><p>Browser exercises run in SQLite. Remember three things: (1) types based on proximity <code>TEXT</code> You can also write a number in the column, so it's important to put <code>CHECK</code> (2) date is not a separate type <code>'YYYY-MM-DD'</code> TEXT , it is sorted correctly; (3) FK check <code>PRAGMA foreign_keys = ON;</code> In PostgreSQL, the keyword is used to define a string. <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code> And the LCD is always on.</p></div>
+  <div class="callout note"><span class="ct">SQLite specifics</span><p>The exercises in the browser run on SQLite. Remember three things: (1) types work by “affinity” — a number can also be written into a <code>TEXT</code> column, so put a <code>CHECK</code> where it matters; (2) there is no separate date type — it is TEXT of the form <code>'YYYY-MM-DD'</code>, which sorts correctly; (3) FK checking is turned on with <code>PRAGMA foreign_keys = ON;</code>. PostgreSQL has <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code>, and FKs are always on.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>CREATE TABLE</code> A DML (data management) command is used.","a":false,"e":"This is the DDL: determines the structure."},
@@ -723,15 +723,15 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Creating tables" data-sub="Practical 14">
   <h2>Creating database tables</h2>
-  <p class="lead-p">Artifact of the operation <b>DDL scripted</b>Step 13: CREATE TABLE for each table in your data model, a constraint statement and a list of bad INSERT's that test each constraint.</p>
+  <p class="lead-p">The artifact of this practical class is the <b>“DDL script”</b>: CREATE TABLE for every table of your data model from practical class 13, an explanation of the constraints and a list of “bad” INSERTs testing each constraint. First we write two examples together, then in a simulator we “switch constraints on and off”.</p>
 
-  <h3>Model assignment 1 . Specialty and physician schedules</h3>
-  <p><b>Condition:</b> according to the information dictionary: specialty name is mandatory and not duplicated, price is mandatory and positive; physician's F.I.S. is mandatory, phone number is unique (no two doctors have the same number), each doctor belongs to an existing specialty.</p>
+  <h3>Worked example 1. The Mutaxassislik and Shifokor tables</h3>
+  <p><b>Task:</b> according to the data dictionary: the specialty name is required and unique, the price is required and positive; the doctor's full name is required, the phone is unique (two doctors cannot have the same number), and every doctor belongs to an existing specialty.</p>
   <ol class="steps">
-    <li><div class="st-title">Order: first ota table</div><p>A doctor refers to a specialty, so <code>mutaxassislik</code> tables are created first . In a DDL script , tables are written in the FK dependency order (and vice versa for deletion).</p></li>
-    <li><div class="st-title">Select Types</div><p>Identifier <code>INTEGER</code>; name, F.I.S., telephone <code>TEXT</code> (not a phone number: +998... and the leading zeros should be kept, not arithmetic with it); price whole in soums <code>INTEGER</code> (Real is not used for money rounding errors).</p></li>
-    <li><div class="st-title">Convert words in the dictionary to constraints</div><p>compulsory → <code>NOT NULL</code>; not repeated → <code>UNIQUE</code>; matched → <code>CHECK (narx &gt; 0)</code>; related to the existing specialty → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
-    <li><div class="st-title">Think about the test</div><p>Write one INSERT for each constraint that violates it: value 0, anonymous doctor, repeat telephone, nonexistent expert_id = 99. If the database accepts any of these then either no constraint or invalid.</p></li>
+    <li><div class="st-title">Order: the “parent” table first</div><p>A doctor refers to a specialty, so <code>mutaxassislik</code> is created first. In a DDL script tables are written in the order of FK dependency (and dropped in the reverse order).</p></li>
+    <li><div class="st-title">Choose the types</div><p>Identifier — <code>INTEGER</code>; name, full name, phone — <code>TEXT</code> (a phone is not a number: “+998…” and leading zeros must be preserved, and no arithmetic is done on it); price — a whole <code>INTEGER</code> in soum (REAL is not used for money because of rounding errors).</p></li>
+    <li><div class="st-title">Turn the words of the dictionary into constraints</div><p>“required” → <code>NOT NULL</code>; “unique” → <code>UNIQUE</code>; “positive” → <code>CHECK (narx &gt; 0)</code>; “belongs to an existing specialty” → <code>REFERENCES mutaxassislik(mutax_id)</code>.</p></li>
+    <li><div class="st-title">Think about testing</div><p>For every constraint write one INSERT that violates it: price 0, a doctor without a name, a repeated phone, a non-existent mutax_id = 99. If the database accepts any of them, the constraint is missing or wrong.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">klinika.sql — part 1</span><span class="tk">CREATE TABLE</span> mutaxassislik (
     mutax_id  <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
@@ -745,8 +745,8 @@ code{color:var(--accent)}
     mutax_id    <span class="tb">INTEGER</span> <span class="tk">NOT NULL REFERENCES</span> mutaxassislik(mutax_id)
 );</pre>
 
-  <p>Now try it. The script will create the tables, add valid entries and finally <b>intentional error</b> Does INSERT. Read the error message, then change the values in the last row to check for other constraints: <code>-5</code>, name <code>NULL</code>, the user_id <code>99</code> Please do.</p>
-  <div class="w-sql" data-bug data-title="Test the Restrictions" data-rows="14" data-desc="PRAGMA foreign_keys = ON Enables SQLite to check for foreign keys. The script stops after each string INSERT: see how many lines are typed with the Tables key.">
+  <p>Now try it. The script creates the tables, adds correct records and at the end runs a <b>deliberately wrong</b> INSERT. Read the error message, then change the values in the last line and “hit” the other constraints too: make the price <code>-5</code>, the name <code>NULL</code>, mutax_id <code>99</code>.</p>
+  <div class="w-sql" data-bug data-title="Try out the constraints" data-rows="14" data-desc="PRAGMA foreign_keys = ON turns on FK checking in SQLite. After each erroneous INSERT the script stops: use the “Tables” button to see how many rows were written.">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -769,13 +769,13 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Karimov Anvar', '+9989011
 INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+998902220022', 99);
   </script></div>
 
-  <h3>Model assignment 2 . Schedule of reception: prohibition of double occupancy</h3>
-  <p><b>Condition:</b> the admission refers to the patient and doctor; date and time are mandatory; status can only be in progress, arrived, did not arrive, cancelled, new admission is automatically committed; <b>one doctor is not prescribed two patients at a time</b>No patient can be in two places at the same time.</p>
+  <h3>Worked example 2. The Qabul table: forbidding double booking</h3>
+  <p><b>Task:</b> a visit refers to a patient and a doctor; date and time are required; the status can only be “kutilmoqda”, “keldi”, “kelmadi” or “bekor”, and a new visit is automatically “kutilmoqda”; <b>two patients cannot be booked with one doctor for the same time</b>; nor can one patient be in two places at once.</p>
   <ol class="steps">
-    <li><div class="st-title">The value from the register → CHECK ... IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. Alternativa separately <code>qabul_holati</code> reference table and FK: if the list changes frequently, that's convenient.</p></li>
-    <li><div class="st-title">One at a time → UNIQUE with content</div><p>It's not about one column. <b>three-column combination</b> about: <code>UNIQUE (shifokor_id, sana, vaqt)</code> and <code>UNIQUE (bemor_id, sana, vaqt)</code>This requirement is written in the application code as SELECT first, then INSERT so that when two registers click for one second both records are passed; and a base limit guarantees race condition.</p></li>
-    <li><div class="st-title">Checking the format</div><p>Since the date is TEXT , you can also block invalid entries with CHECK: <code>CHECK (sana = date(sana))</code> Rejects a non-existent date such as 2026-02-30 (in SQLite <code>date()</code> returns NULL for a date that is not valid).</p></li>
-    <li><div class="st-title">Links base only</div><p>So far , FKs have only been <code>REFERENCES</code> What happens when the parent record is deleted (<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>), 1:1 and M: N connections <b>The 15th operation</b>This is the topic of this article.</p></li>
+    <li><div class="st-title">A value from a list → CHECK … IN</div><p><code>holat TEXT NOT NULL DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi','kelmadi','bekor'))</code>. An alternative is a separate <code>qabul_holati</code> reference table and an FK: it is more convenient if the list changes often.</p></li>
+    <li><div class="st-title">“One per time slot” → composite UNIQUE</div><p>The rule is not about a single column but about a <b>combination of three columns</b>: <code>UNIQUE (shifokor_id, sana, vaqt)</code> and <code>UNIQUE (bemor_id, sana, vaqt)</code>. If this requirement is coded in the application as “SELECT first, then INSERT”, then when two registrars click in the same second both records get through; a database constraint guarantees it even in a race condition.</p></li>
+    <li><div class="st-title">Format check</div><p>Since a date is TEXT, wrong entries can also be blocked with CHECK: <code>CHECK (sana = date(sana))</code> rejects a non-existent date such as “2026-02-30” (in SQLite <code>date()</code> returns NULL for an invalid date).</p></li>
+    <li><div class="st-title">Relationships — only the basics</div><p>For now we write FKs with a plain <code>REFERENCES</code>. What happens when a parent record is deleted (<code>ON DELETE CASCADE / RESTRICT / SET NULL</code>) and how to implement 1:1 and M:N relationships is the topic of <b>practical class 15</b>.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">klinika.sql — part 2</span><span class="tk">CREATE TABLE</span> qabul (
     qabul_id    <span class="tb">INTEGER</span> <span class="tk">PRIMARY KEY</span>,
@@ -790,8 +790,8 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     <span class="tk">UNIQUE</span> (bemor_id, sana, vaqt)
 );</pre>
 
-  <h3>Simulator: enable restrictions and perform INSERTs</h3>
-  <p>On the left <code>bemor</code> the table's constraints. Turn them on and off On the right, DDL automatically updates. Performing 8 INSERTs The button will add 8 entries from the registry, import, and mobile app in sequence: which ones are rejected and why? <b>blocking all bad entries and transferring good ones</b>.</p>
+  <h3>Simulator: turn constraints on and “push through” the INSERTs</h3>
+  <p>On the left are the constraints of the <code>bemor</code> table. Switch them on and off — the DDL on the right updates automatically. The “Run 8 INSERTs” button adds, one after another, 8 records coming from the registry desk, an import and a mobile app: which are rejected and why? The goal is to <b>block all the bad records and let the good ones through</b>.</p>
   <div class="card" id="a14-sim">
     <style>
       #a14-sim .a14-g{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:12px}
@@ -813,7 +813,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
       <div class="a14-opts"></div>
       <pre class="a14-ddl"></pre>
     </div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a14-run" type="button">Performing 8 INSERTs at a time</button><button class="btn sm a14-all" type="button">Activate all</button><button class="btn sm a14-none" type="button">Delete all of them</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a14-run" type="button">Run 8 INSERTs</button><button class="btn sm a14-all" type="button">Switch everything on</button><button class="btn sm a14-none" type="button">Turn all off</button></div>
     <div class="a14-tw"><div class="table-wrap"><table class="a14-res"></table></div></div>
     <div class="a14-fb"></div>
   </div>
@@ -846,7 +846,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
       l.querySelector('input').onchange=function(e){ on[c.k]=e.target.checked; drawDDL(); res.innerHTML=''; fb.textContent=''; }; opts.appendChild(l); }); }
     function B(s){ return '<b>'+s+'</b>'; }
     function drawDDL(){
-      var L=['CREATE TABLE is disabled (',
+      var L=['CREATE TABLE bemor (',
         '  bemor_id INTEGER'+(on.pk?' '+B('PRIMARY KEY'):'')+',',
         '  fio      TEXT'+(on.nn?' '+B('NOT NULL'):'')+',',
         '  jshshir  TEXT'+(on.uq?' '+B('UNIQUE'):'')+(on.len?' '+B('CHECK')+' (length(jshshir) = 14)':'')+',',
@@ -882,20 +882,20 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   })();
   </script>
 
-  <div class="callout tip"><span class="ct">Advice of the designer</span><p>Notice line 5 in the simulator: <code>bemor_id</code> is not given, but SQLite automatically assigned a number to it when the PRIMARY KEY was enabled. That's why you don't typically type an artificial key in INSERT: <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. When PK is deactivated, both id replication and NULL id are lost the record cannot be retrieved or deleted.</p></div>
+  <div class="callout tip"><span class="ct">Designer's tip</span><p>Pay attention to row 5 in the simulator: <code>bemor_id</code> is not given, but with PRIMARY KEY turned on SQLite assigned it a number automatically. That is why you usually do not write a surrogate key in INSERTs: <code>INSERT INTO bemor (fio, jshshir, …) VALUES (…)</code>. With the PK turned off, both a repeated id and a NULL id get through — such a record can later be neither identified nor deleted.</p></div>
 
-  <h3>Changing Schema: ALTER and DROP</h3>
-  <p>The requirements change after the system starts: add email to patient, delete old table. You don't have to re-create a table for this <b>migration</b> You write it down.</p>
-  <div class="table-wrap"><div class="cap">Table 14.2 - Scheme change commands</div>
-  <table><thead><tr><th>Task</th><th>SQL</th><th>Warning</th></tr></thead><tbody>
-    <tr><td>add column</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>DEFAULT is required for older rows if NOT NULL column is included</td></tr>
-    <tr><td>rename the column</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>the application code and queries will also be updated</td></tr>
-    <tr><td>rename the table</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>Check the links in FK</td></tr>
-    <tr><td>Delete the table</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>disappears with the data; first , a backup copy</td></tr>
+  <h3>Changing the schema: ALTER and DROP</h3>
+  <p>Requirements change even after a system is running: “add an email to the patient”, “remove the old table”. You do not recreate the table for this — you write a <b>migration</b>.</p>
+  <div class="table-wrap"><div class="cap">Table 14.2. Schema change commands</div>
+  <table><thead><tr><th>Task</th><th>SQL</th><th>Watch out</th></tr></thead><tbody>
+    <tr><td>add column</td><td><code>ALTER TABLE bemor ADD COLUMN email TEXT;</code></td><td>if a NOT NULL column is added, old rows require a DEFAULT</td></tr>
+    <tr><td>rename a column</td><td><code>ALTER TABLE bemor RENAME COLUMN tug_sana TO tugilgan_sana;</code></td><td>application code and queries must be updated too</td></tr>
+    <tr><td>rename a table</td><td><code>ALTER TABLE eski RENAME TO yangi;</code></td><td>check the FK references</td></tr>
+    <tr><td>drop a table</td><td><code>DROP TABLE IF EXISTS vaqtincha;</code></td><td>lost together with the data; make a backup first</td></tr>
   </tbody></table></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="What does Baze say?"><script type="application/json">
+  <div class="w-trials" data-title="What does the database say?"><script type="application/json">
   [{"t":"UNIQUE and NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"What happens to the second INSERT?","o":["Successful NULLs are not equal to each other","UNIQUE xatosi","NOTE NULL error was encountered","Jadval o‘chadi"],"a":0},"result":"Both rows will be written.","why":"In the SQL standard, NULL unknown is not equal to two unknowns. UNIQUE compares only known values (like SQLite, PostgreSQL, MySQL).","more":"If the phone is mandatory, <code>NOT NULL UNIQUE</code> together."},
    {"t":"TEXT column number","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"What does SQLite do?","o":["Receives: name as '123' text, price as 'price' text","Returns the type error","the value is written as 0","Only the name is written"],"a":0},"result":"The row is written no errors.","why":"SQLite supports types by proximity: text that cannot be converted to a number will remain as text in the INTEGER column. PostgreSQL gives an error here.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
    {"t":"Add column not null","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["Error: NOT NULL column is required to be DEFAULT","Column is added, 500 rows empty row","500 rows to be deleted","A column is added, with the value 'city'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"We don't know what value the old 500-row will take in the new column NOT NULL is corrupted.","more":"It is correct: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, then write the actual values with UPDATE."},
@@ -903,11 +903,11 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Must have → NOT NULL, not repeated → UNIQUE, only this → CHECK ... IN, if not given → DEFAULT.</li>
-    <li>The multi-column rule (one admission at a time) is UNIQUE in content (doctor_id, date, time).</li>
-    <li>Money INTEGER, phone and country TEXT, date is 'YYY-MM-DD'.</li>
-    <li>Tables are created in the FK order: first parent, then child. In SQLite PRAGMA foreign_keys = ON</li>
-    <li>For each constraint, write one test INSERT that breaks it.</li>
+    <li>“Required” → NOT NULL, “no repeats” → UNIQUE, “only these” → CHECK … IN, “if not given” → DEFAULT.</li>
+    <li>A multi-column rule (“one visit per time slot”) — composite UNIQUE (shifokor_id, sana, vaqt).</li>
+    <li>Money — INTEGER (tiyin/soum), phone and national ID number — TEXT, date — 'YYYY-MM-DD'.</li>
+    <li>Tables are created in FK order: parent first, then child. In SQLite, PRAGMA foreign_keys = ON.</li>
+    <li>For every constraint write one test INSERT that violates it.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>HEMIS</b><code>CHECK (ball BETWEEN 0 AND 100)</code> — if a teacher accidentally types 870, the database rejects it.</div>
@@ -918,9 +918,9 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">10 tasks in easy → hard order. In SQL queries , the query is to check that you have created tables <b>the structure of</b> (column names and order, types, number of NOT NULL, PK, UNIQUE, and CHECKs) so write the names exactly as they're conditioned.</p>
+  <p class="lead-p">10 tasks ordered from easy to hard. In the SQL tasks the check compares the <b>structure</b> of the tables you created (column names and order, types, NOT NULL, PK, the number of UNIQUE and CHECK constraints), so write the names exactly as in the task. Task 10 is your project's DDL script.</p>
 
-  <div class="w-match" data-title="1 . Business rules and restrictions"><script type="application/json">
+  <div class="w-match" data-title="1. Business rule and constraint"><script type="application/json">
   [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
    ["Two patient cards cannot be opened with the same JSHIR","UNIQUE"],
    ["Accept price must be positive","CHECK (narx > 0)"],
@@ -930,7 +930,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
    ["Unique number of each admission","PRIMARY KEY"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2.Which INSERT is rejected?"><script type="application/json">
+  <div class="w-quiz" data-title="2. Which INSERT is rejected?"><script type="application/json">
   [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'therapeutic' is repeated UNIQUE. NULL passes the CHECK (NULL &gt; 0 is unknown, not rejected), and the NULL id gets an automatic number."},
    {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> What was the result?","o":["CHECK error capital other value","is written as ' came '","is written as ' pending '","NULL yoziladi"],"a":0,"e":"The text is sensitive to the letter of comparison: 'Came' ≠ 'came'. It's important that values are selected from a list in the application."},
    {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","Returns the CHECK","0 ga almashtiriladi","Replaced by DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
@@ -938,7 +938,7 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
    {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"Patient 5 does not exist link integrity is broken. NULL FK is considered to be still unlinked"}]
   </script></div>
 
-  <div class="w-sql" data-title="3 . Schedule of specialties" data-rows="7" data-desc="Create a table: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — required and unique, narx INTEGER — required and positive). The columns must be in exactly this order." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
+  <div class="w-sql" data-title="3. The specialty table" data-rows="7" data-desc="Create a table: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — required and unique, narx INTEGER — required and positive). The columns must be in exactly this order." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -956,7 +956,7 @@ CREATE TABLE mutaxassislik (
 );
   </script></div>
 
-  <div class="w-sql" data-title="4 . Schedule of patient" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT required, jshshir TEXT required, unique and exactly 14 characters long, telefon TEXT optional, tug_sana TEXT required and not earlier than 1900-01-01). 2 CHECKs in total." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
+  <div class="w-sql" data-title="4. The patient table" data-rows="9" data-desc="bemor(bemor_id INTEGER PRIMARY KEY, fio TEXT required, jshshir TEXT required, unique and exactly 14 characters long, telefon TEXT optional, tug_sana TEXT required and not earlier than 1900-01-01). 2 CHECKs in total." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('bemor')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='bemor') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -976,7 +976,7 @@ CREATE TABLE bemor (
 );
   </script></div>
 
-  <div class="w-sql" data-title="5.Receiving table: DEFAULT, CHECK and UNIQUE with content" data-rows="12" data-desc="The tables bemor and shifokor are ready. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER required FK → bemor, shifokor_id INTEGER required FK → shifokor, sana TEXT required, vaqt TEXT required, holat TEXT required, default value 'kutilmoqda', only 'kutilmoqda','keldi','kelmadi','bekor'). One appointment per doctor for a given date and time (composite UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
+  <div class="w-sql" data-title="5. The visit table: DEFAULT, CHECK and composite UNIQUE" data-rows="12" data-desc="The tables bemor and shifokor are ready. qabul(qabul_id INTEGER PRIMARY KEY, bemor_id INTEGER required FK → bemor, shifokor_id INTEGER required FK → shifokor, sana TEXT required, vaqt TEXT required, holat TEXT required, default value 'kutilmoqda', only 'kutilmoqda','keldi','kelmadi','bekor'). One appointment per doctor for a given date and time (composite UNIQUE)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('qabul')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS unique_soni, (SELECT group_concat(t, ',') FROM (SELECT [table]||'.'||[to] AS t FROM pragma_foreign_key_list('qabul') ORDER BY t)) AS fk, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS standart, (SELECT instr(upper(sql),'CHECK')&gt;0 FROM sqlite_master WHERE name='qabul') AS check_bor">
   <script type="text/plain" class="baza">
 CREATE TABLE bemor (bemor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT NOT NULL);
@@ -1000,7 +1000,7 @@ CREATE TABLE qabul (
 );
   </script></div>
 
-  <div class="w-sql" data-title="6 . HEMIS: the schedule of students" data-rows="8" data-desc="student ((student_id INTEGER PRIMARY KEY, fio TEXT is mandatory, group TEXT is required, course INTEGER is mandatory, 1 to 4 (BETWEEN), email TEXT is optional but not repeated)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('talaba')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('talaba') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='talaba') AS check_soni">
+  <div class="w-sql" data-title="6. HEMIS: the student table" data-rows="8" data-desc="talaba(talaba_id INTEGER PRIMARY KEY, fio TEXT required, guruh TEXT required, kurs INTEGER required, from 1 to 4 (BETWEEN), email TEXT optional but not repeated)." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('talaba')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('talaba') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='talaba') AS check_soni">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -1019,7 +1019,7 @@ CREATE TABLE talaba (
 );
   </script></div>
 
-  <div class="w-sql" data-title="7 . Grapes: the product table" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT required, narx INTEGER required and positive, qoldiq INTEGER required, default value 0, cannot be negative). 2 CHECKs in total. The check also compares the default value of qoldiq." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
+  <div class="w-sql" data-title="7. Uzum: the product table" data-rows="8" data-desc="mahsulot(mahsulot_id INTEGER PRIMARY KEY, nomi TEXT required, narx INTEGER required and positive, qoldiq INTEGER required, default value 0, cannot be negative). 2 CHECKs in total. The check also compares the default value of qoldiq." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mahsulot')) AS ustunlar, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mahsulot') AS check_soni, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('mahsulot') WHERE name='qoldiq') AS standart">
   <script type="text/plain" class="baza">
 SELECT 1;
   </script>
@@ -1037,7 +1037,7 @@ CREATE TABLE mahsulot (
 );
   </script></div>
 
-  <div class="w-sql" data-title="8 . The bus station: the ALTER TABLE migration" data-rows="5" data-desc="there are 3 flights on the flight schedule. Add an INTEGER column to it: compulsory, default value of 50 (older flights should get 50 as well). Then change it to 45 for AND-TSH-07 UPDATE" data-tekshir="SELECT r.reys_kodi, r.orinlar_soni, (SELECT [notnull] FROM pragma_table_info('reys') WHERE name='orinlar_soni') AS majburiy FROM reys r ORDER BY r.reys_kodi">
+  <div class="w-sql" data-title="8. Bus station: an ALTER TABLE migration" data-rows="5" data-desc="The reys table has 3 trips. Add an orinlar_soni INTEGER column to it: required, default value 50 (old trips must get 50 too). Then change it to 45 for trip AND-TSH-07 (UPDATE)." data-tekshir="SELECT r.reys_kodi, r.orinlar_soni, (SELECT [notnull] FROM pragma_table_info('reys') WHERE name='orinlar_soni') AS majburiy FROM reys r ORDER BY r.reys_kodi">
   <script type="text/plain" class="baza">
 CREATE TABLE reys (reys_id INTEGER PRIMARY KEY, reys_kodi TEXT NOT NULL UNIQUE, yonalish TEXT NOT NULL, jonash TEXT NOT NULL);
 INSERT INTO reys (reys_kodi, yonalish, jonash) VALUES ('AND-TSH-07','Andijon – Toshkent','2026-04-01 07:00'),('AND-FAR-09','Andijon – Farg‘ona','2026-04-01 09:30'),('AND-NAM-11','Andijon – Namangan','2026-04-01 11:00');
@@ -1050,7 +1050,7 @@ ALTER TABLE reys ADD COLUMN orinlar_soni INTEGER NOT NULL DEFAULT 50;
 UPDATE reys SET orinlar_soni = 45 WHERE reys_kodi = 'AND-TSH-07';
   </script></div>
 
-  <div class="w-sql" data-title="9 . Restrictions doorkeeper: only correct entries" data-rows="10" data-desc="The script has 6 INSERT entries; some of them will violate the constraints and stop the script. Perform, read out the error, and delete any INSERT that violates the constraint (do not change the correct ones). As a result, only valid entries should remain in the patient table." data-tekshir="SELECT fio, jshshir FROM bemor ORDER BY jshshir">
+  <div class="w-sql" data-title="9. Constraints as “gatekeepers”: correct records only" data-rows="10" data-desc="The script has 6 INSERTs; some of them violate constraints and stop the script. Run it, read the error and delete the INSERTs that violate a constraint (do not change the correct ones). As a result only correct records must remain in the bemor table." data-tekshir="SELECT fio, jshshir FROM bemor ORDER BY jshshir">
   <script type="text/plain" class="baza">
 CREATE TABLE bemor (
     bemor_id INTEGER PRIMARY KEY,
@@ -1073,39 +1073,39 @@ INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Karimov Anvar', '31203990000
 INSERT INTO bemor (fio, jshshir, tug_sana) VALUES ('Nazarova Dilfuza', '42005871112223', '1987-05-20');
   </script></div>
 
-  <h3>10 . Project artifact: the DDL script of your system</h3>
-  <p>Based on your data model in Application 13 <code>loyiha.sql</code> Prepare the file and run it in any SQL window on this page or in DB Browser for SQLite . Check that you are done:</p>
+  <h3>10. Project artifact: the DDL script of your own system</h3>
+  <p>Based on your data model from practical class 13, prepare a <code>loyiha.sql</code> file and run it in any SQL window on this page or in DB Browser for SQLite. Tick what you have done:</p>
   <ul class="checklist">
-    <li data-pts="1">Note at the beginning of a script: system name, author, date; <code>PRAGMA foreign_keys = ON;</code></li>
-    <li data-pts="2">CREATE TABLE for each table in the model, in FK order (parent tables first)</li>
-    <li data-pts="2">The type based on each column; money INTEGER, phone/LAND TEXT, date 'YYY-MM-DD'</li>
-    <li data-pts="2">At least 3 CHECK, 2 UNIQUE (one of which is composite), 1 DEFAULT</li>
-    <li data-pts="1">35 correct test entries for each table (INSERT)</li>
-    <li data-pts="2">For each constraint , INSERT bad and the resulting error message that violates it (as a reference)</li>
+    <li data-pts="1">A comment at the top of the script: system name, author, date; <code>PRAGMA foreign_keys = ON;</code></li>
+    <li data-pts="2">CREATE TABLE for every table of the model, in FK order (parent tables first)</li>
+    <li data-pts="2">A justified type for every column; money — INTEGER, phone/national ID number — TEXT, date — 'YYYY-MM-DD'</li>
+    <li data-pts="2">At least 3 CHECK, 2 UNIQUE (one of them composite), 1 DEFAULT</li>
+    <li data-pts="1">3–5 correct test records (INSERT) for each table</li>
+    <li data-pts="2">For each constraint a “bad” INSERT that violates it and the error message received (as a comment)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Create a child table before the parent</td><td>Error in PostgreSQL/MySQL: there is no reference table</td><td>In accordance with the Civil Code: specialty → doctor → patient → reception</td></tr>
-    <tr><td>Money is <code>REAL</code> to save</td><td>0.1 + 0.2 ≠ 0.3 The report is missing tiles</td><td><code>INTEGER</code> (soum or tyin) or <code>NUMERIC(12,2)</code></td></tr>
-    <tr><td>The phone <code>INTEGER</code> to do</td><td>+ and the leading 0 disappear, filling up with large numbers.</td><td><code>TEXT</code> + format CHECK if needed</td></tr>
-    <tr><td>CHECK is present, NOT NULL is absent</td><td>The NULL value passes the CHECK</td><td>in the mandatory column <code>NOT NULL CHECK (…)</code></td></tr>
-    <tr><td>Check only one reception at a time in the app</td><td>Two requests received at the same time two receptions (state of play)</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
-    <tr><td>In SQLite <code>PRAGMA foreign_keys</code> forget about</td><td>appointments referral to a non-existent patient</td><td>the first command on each connection</td></tr>
-    <tr><td><code>CHECK</code> within <code>date('now')</code></td><td>SQLite: a non-deterministic function is forbidden in CHECK</td><td>hard boundary or transfer the check to trigger/append</td></tr>
+    <tr><td>Creating the child table before the parent</td><td>an error in PostgreSQL/MySQL: the referenced table does not exist</td><td>in FK order: mutaxassislik → shifokor → bemor → qabul</td></tr>
+    <tr><td>Storing money as <code>REAL</code></td><td>0.1 + 0.2 ≠ 0.3 — tiyins get “lost” in the report</td><td><code>INTEGER</code> (soum or tiyin) or <code>NUMERIC(12,2)</code></td></tr>
+    <tr><td>Making a phone number <code>INTEGER</code></td><td>the “+” and leading 0 are lost, large numbers overflow</td><td><code>TEXT</code> + a format CHECK if needed</td></tr>
+    <tr><td>There is a CHECK but no NOT NULL</td><td>a NULL value slips through CHECK</td><td>on a required column use <code>NOT NULL CHECK (…)</code></td></tr>
+    <tr><td>Checking “one visit per time slot” only in the application</td><td>two requests arriving at once — two visits (race condition)</td><td><code>UNIQUE (shifokor_id, sana, vaqt)</code></td></tr>
+    <tr><td>Forgetting <code>PRAGMA foreign_keys</code> in SQLite</td><td>“orphan” visits — references to a patient who does not exist</td><td>the first command on every connection</td></tr>
+    <tr><td><code>date('now')</code> inside <code>CHECK</code></td><td>SQLite: a non-deterministic function is forbidden in CHECK</td><td>use a fixed boundary or move the check to a trigger/the application</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>On a working database <code>DROP TABLE</code> and column deletion irreversible action. schematic changes in the real project <b>migration files</b> The first version of the database is released to the public, and then it's tested on a test base.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>On a running database <code>DROP TABLE</code> and dropping a column are irreversible. In a real project schema changes are versioned as <b>migration files</b> (Flyway, Liquibase, Django/Laravel migrations) and tested on a test database first.</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: full DDL script of the clinic database</h3>
+    <h3>Boss level: the complete DDL script of a clinic database</h3>
     <p>Create five tables following the ER diagram of practical class 13 (Figure 13.2): <b>mutaxassislik</b>(mutax_id, nomi UNIQUE, narx CHECK &gt; 0), <b>shifokor</b>(shifokor_id, fio, mutax_id FK), <b>bemor</b>(bemor_id, fio, jshshir UNIQUE and 14 characters, telefon), <b>xona</b>(xona_raqami PK, qavat), <b>qabul</b>(qabul_id, bemor_id FK, shifokor_id FK, xona_raqami FK, sana, vaqt, holat DEFAULT 'kutilmoqda' and a CHECK list). qabul has <b>two</b> composite UNIQUEs: one for the doctor and one for the room (one appointment per room at a time). Finally, add exactly <b>3</b> valid records to the <code>qabul</code> table (fill the parent tables first). <span class="xp">+50 XP</span></p>
-    <p><b>Suggestion:</b> check compares the list of tables, the number of FKs, the number of UNIQUE constraints, the status default value, and the number of receptions. Once you've written a script, try one double-business INSERT yourself it should give an error (then delete it and check).</p>
-    <div class="w-sql" data-title="The clinic: full scheme" data-rows="16" data-tekshir="SELECT (SELECT group_concat(name, ',') FROM (SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name)) AS jadvallar, (SELECT count(*) FROM pragma_foreign_key_list('shifokor')) AS fk_shifokor, (SELECT count(*) FROM pragma_foreign_key_list('qabul')) AS fk_qabul, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS uq_qabul, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS uq_bemor, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS uq_mutax, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS holat_standart, (SELECT count(*) FROM qabul) AS qabullar">
+    <p><b>Tip:</b> the check compares the list of tables, the number of FKs, the number of UNIQUE constraints, the default value of holat and the number of visits. When you have written the script, try one “double booking” INSERT yourself — it must raise an error (then delete it and run the check).</p>
+    <div class="w-sql" data-title="Clinic: the complete schema" data-rows="16" data-tekshir="SELECT (SELECT group_concat(name, ',') FROM (SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name)) AS jadvallar, (SELECT count(*) FROM pragma_foreign_key_list('shifokor')) AS fk_shifokor, (SELECT count(*) FROM pragma_foreign_key_list('qabul')) AS fk_qabul, (SELECT count(*) FROM pragma_index_list('qabul') WHERE origin='u') AS uq_qabul, (SELECT count(*) FROM pragma_index_list('bemor') WHERE origin='u') AS uq_bemor, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS uq_mutax, (SELECT replace(replace(dflt_value,'''',''),char(34),'') FROM pragma_table_info('qabul') WHERE name='holat') AS holat_standart, (SELECT count(*) FROM qabul) AS qabullar">
     <script type="text/plain" class="baza">
 SELECT 1;
     </script>
@@ -1174,20 +1174,20 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What's the difference between DDL and DML?</summary><p>The DDL is used to define the structure of a table (CREATE TABLE, ALTER TABLE, DROP TABLE), and it also handles the data in DML (INSERT, UPDATE, DELETE, SELECT).</p></details>
-    <details class="qa"><summary>What types of data integrity are there, and what limitations do they have?</summary><p>The integrity of the content is PRIMARY KEY; that of the link is FOREIGN KEY; that of a domain is type, NOT NULL, CHECK, UNIQUE; that of user rules is CHECK, trigger.</p></details>
-    <details class="qa"><summary>Why are phone number and TIN stored as TEXT?</summary><p>No arithmetic is done with them; the leading + and zeros should be preserved; length and format are conveniently checked by CHECK.</p></details>
-    <details class="qa"><summary>What is a structured UNIQUE, and what problem does it solve in the clinic?</summary><p>The uniqueness of multiple column combinations: UNIQUE (doctor_id, date, time) prevents two patients from being enrolled in the same doctor at the same time, even for simultaneous requests.</p></details>
-    <details class="qa"><summary>How does the CHECK constraint relate to NULL?</summary><p>CHECK rejects only the FALSE result; a condition with NULL is NULL (unknown) and the string is accepted. Therefore, NOT NULL will be written separately in the mandatory column.</p></details>
-    <details class="qa"><summary>When does DEFAULT apply and when does it not?</summary><p>INSERT only works when a column is not specified at all. DEFAULT does not apply if an explicit value (even NULL) is given.</p></details>
-    <details class="qa"><summary>What's so special about the SQLite FK check?</summary><p>Open by default for backward compatibility: every connection <code>PRAGMA foreign_keys = ON;</code> In PostgreSQL and MySQL (InnoDB), the FK is always checked.</p></details>
-    <details class="qa"><summary>How to safely change the schema in a running system?</summary><p>With ALTER TABLE-based migration files: versioned, tested in a test database, backed up first; DEFAULT is given when NOT NULL column is added.</p></details>
+    <details class="qa"><summary>What is the difference between DDL and DML? Give an example of each.</summary><p>DDL defines the structure (CREATE TABLE, ALTER TABLE, DROP TABLE), DML works with the data (INSERT, UPDATE, DELETE, SELECT).</p></details>
+    <details class="qa"><summary>What kinds of data integrity are there, and which constraints ensure them?</summary><p>Entity integrity — PRIMARY KEY; referential integrity — FOREIGN KEY; domain integrity — type, NOT NULL, CHECK, UNIQUE; user-defined rules — CHECK, triggers.</p></details>
+    <details class="qa"><summary>Why are the phone number and national ID number stored as TEXT?</summary><p>No arithmetic is done with them; the leading “+” and zeros must be preserved; length and format are easy to check with CHECK.</p></details>
+    <details class="qa"><summary>What is a composite UNIQUE and which problem does it solve in the clinic?</summary><p>Uniqueness of a combination of several columns: UNIQUE (shifokor_id, sana, vaqt) prevents two patients from being booked with one doctor at the same time, even when the requests arrive simultaneously.</p></details>
+    <details class="qa"><summary>How does a CHECK constraint treat a NULL value?</summary><p>CHECK rejects only a FALSE result; with NULL the condition is NULL (unknown) and the row is accepted. That is why NOT NULL is written separately on a required column.</p></details>
+    <details class="qa"><summary>When does DEFAULT apply and when does it not?</summary><p>It works when the column is not mentioned in the INSERT at all. If an explicit value (even NULL) is given, DEFAULT is not applied.</p></details>
+    <details class="qa"><summary>What is special about FK checking in SQLite?</summary><p>For backward compatibility it is off by default: <code>PRAGMA foreign_keys = ON;</code> must be run on every connection. In PostgreSQL and MySQL (InnoDB) FKs are always checked.</p></details>
+    <details class="qa"><summary>How should the schema of a running system be changed safely?</summary><p>With migration files based on ALTER TABLE: they are versioned, tested on a test database, a backup is made beforehand; a DEFAULT is given when adding a NOT NULL column.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Design a database, create tables and links between them</b> (10 hours). In this exercise , you do the second part of it: For your data model (or option below) that you constructed in Exercise 13 <b>full DDL script</b>, test data and <b>limitation test schedule</b> (expected → violated INSERT → received error) Expand the relationships between tables (ON DELETE rules, M:N interval tables) in method 15.</p>
+  <p>Independent study topic from the course syllabus: <b>“Designing a database, creating tables and the relationships between them”</b> (10 hours). In this practical class you complete its second part: for the data model you built in practical class 13 (or the variant below), a <b>complete DDL script</b>, test data and a <b>constraint test table</b> (constraint → the INSERT that violates it → the error received). You will expand the relationships between tables (ON DELETE rules, M:N junction tables) in practical class 15.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
    "Outpatient: Patient, physician, specialty, admission, prescription one appointment at a time, condition DEFAULT, LFS is 14 characters.",
@@ -1204,23 +1204,23 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The script runs flawlessly; all tables are in FK order, types based</td><td>2</td></tr>
-    <tr><td>The business rules in the variant are fully represented by PK, NOT NULL, UNIQUE, CHECK, DEFAULT, FK</td><td>1</td></tr>
-    <tr><td>Test data and constraint test table (bad INSERT and error for each constraint)</td><td>1</td></tr>
-    <tr><td>At least one ALTER TABLE migration and decision note (why this type/limitation)</td><td>1</td></tr>
+    <tr><td>The script runs without errors; all tables are in FK order, the types are justified</td><td>2</td></tr>
+    <tr><td>The business rules of the variant are fully expressed with PK, NOT NULL, UNIQUE, CHECK, DEFAULT and FK</td><td>1</td></tr>
+    <tr><td>Test data and a constraint test table (a bad INSERT and the error for each constraint)</td><td>1</td></tr>
+    <tr><td>At least one ALTER TABLE migration and an explanation of decisions (why this type/constraint)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>From Model to DDL</b>Content → CREATE TABLE, attribute → type and bounding column, link → FOREIGN KEY.</div>
-    <div><b>Vocabulary → restriction</b>Must have → NOT NULL, Unique → UNIQUE, Only these → CHECK, If not provided → DEFAULT.</div>
-    <div><b>UNIQUE with structure</b>One admission at a time, one ticket per seat guaranteed even in the event of race.</div>
-    <div><b>True type</b>Money INTEGER, telephone and country TEXT, date 'YYY-MM-DD'.</div>
-    <div><b>NULL is trapped</b>Does not block CHECK and UNIQUE NULL NOT NULL from the required column.</div>
-    <div><b>Procedure and FC</b>Parent tables first; in SQLite PRAGMA foreign_keys = ON.</div>
-    <div><b>Try it</b>For each constraint, INSERT is the best test of DDL that violates it. Next step: links (method 15).</div>
+    <div><b>From model to DDL</b>Entity → CREATE TABLE, attribute → a column with type and constraint, relationship → FOREIGN KEY.</div>
+    <div><b>Dictionary → constraint</b>“Required” → NOT NULL, “unique” → UNIQUE, “only these” → CHECK, “if not given” → DEFAULT.</div>
+    <div><b>Composite UNIQUE</b>One visit per time slot, one ticket per seat — guaranteed even in a race condition.</div>
+    <div><b>The right type</b>Money — INTEGER, phone and national ID number — TEXT, date — 'YYYY-MM-DD'.</div>
+    <div><b>The NULL trap</b>CHECK and UNIQUE do not block NULL — put NOT NULL on a required column.</div>
+    <div><b>Order and FK</b>Parent tables first; in SQLite, PRAGMA foreign_keys = ON.</div>
+    <div><b>Try it out</b>An INSERT that violates each constraint is the best test of DDL. Next step: relationships (practical class 15).</div>
   </div>
 </section>
 <section class="final" id="natija">

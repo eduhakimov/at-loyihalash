@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "Проектирование структуры базы данных", "lead": "Сегодня мы начертим <b>схему базы данных</b> системы очереди клиники: выделим из требований сущности, обозначим атрибуты и ключи, определим кардинальность связей и превратим «одну большую таблицу Excel» в чистую структуру по шагам 1NF → 2NF → 3NF. Результат — ER-диаграмма вашего проекта и список таблиц, которые на следующем практическом занятии превратятся в CREATE TABLE.", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете выделить сущности , атрибуты и связи из описания области предмета", "Вы можете выбрать первичный ключ для каждого значения и установить внешние ключи", "вы сможете обосновывать кардинальность связей (1:1, 1:N, M:N) и разрешать M:N с помощью промежуточной сущности", "Вы можете найти функциональные зависимости и привести таблицу в 1NF, 2NF и 3NF.", "вы можете указать аномалии добавления, обновления и удаления с помощью запросов SQL", "вы можете создать для своего проекта артефакт ER-диаграммы и словарь данных"], "plan": ["Проектирование структуры базы данных"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "Проектирование структуры базы данных", "lead": "Сегодня мы начертим <b>схему базы данных</b> системы очереди клиники: выделим из требований сущности, обозначим атрибуты и ключи, определим кардинальность связей и превратим «одну большую таблицу Excel» в чистую структуру по шагам 1NF → 2NF → 3NF. Результат — ER-диаграмма вашего проекта и список таблиц, которые на следующем практическом занятии превратятся в CREATE TABLE.", "duration": "2 академических часа (80 минут)", "goals": ["выделять из описания предметной области сущности (entity), атрибуты и связи", "выбирать первичный ключ для каждой сущности и размещать внешние ключи", "обосновывать кардинальность связей (1:1, 1:N, M:N) и разрешать M:N с помощью промежуточной сущности", "находить функциональные зависимости и приводить таблицу к 1NF, 2NF и 3NF", "показывать аномалии вставки, обновления и удаления с помощью SQL-запросов", "готовить артефакты ER-диаграммы и словаря данных для собственного проекта"], "plan": ["Проектирование структуры базы данных"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Проектирование информационных систем</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете выделить сущности , атрибуты и связи из описания области предмета</li><li>Вы можете выбрать первичный ключ для каждого значения и установить внешние ключи</li><li>вы сможете обосновывать кардинальность связей (1:1, 1:N, M:N) и разрешать M:N с помощью промежуточной сущности</li><li>Вы можете найти функциональные зависимости и привести таблицу в 1NF, 2NF и 3NF.</li><li>вы можете указать аномалии добавления, обновления и удаления с помощью запросов SQL</li><li>вы можете создать для своего проекта артефакт ER-диаграммы и словарь данных</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Проектирование структуры базы данных</li></ol></div></div><div class="pyto"><p>Золотое правило магистерского проекта: <b>каждый факт должен жить только в одном месте в базе данных</b>Если у пациента есть три телефона, то завтра они будут на трех разных номерах.</p></div></section>
-<div class="hook"><b class="q">Почему у одного пациента три разных телефона в базе данных?</b><p>Маленькая частная клиника, которая годами вела записи в одном Excel-таблице: имя пациента, номер телефона, врач, специальность, комната, стоимость на каждой строке. Пациент сменил номер телефона регистратор исправил только последний ряд. Теперь SMS-напоминание идет на старый номер, а стоимость кардиолога - 150 000 сумов на одной строке и 180 000 сумов на другой. Это не ошибка разработчика , это <b>структура базы данных</b>Сегодня мы будем изучать, как исправить эти ошибки на стадии проектирования, еще до того, как будет написан код.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>выделять из описания предметной области сущности (entity), атрибуты и связи</li><li>выбирать первичный ключ для каждой сущности и размещать внешние ключи</li><li>обосновывать кардинальность связей (1:1, 1:N, M:N) и разрешать M:N с помощью промежуточной сущности</li><li>находить функциональные зависимости и приводить таблицу к 1NF, 2NF и 3NF</li><li>показывать аномалии вставки, обновления и удаления с помощью SQL-запросов</li><li>готовить артефакты ER-диаграммы и словаря данных для собственного проекта</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Проектирование структуры базы данных</li></ol></div></div><div class="pyto"><p>Золотое правило проектировщика-магистра: <b>каждый факт должен жить в базе только в одном месте</b>. Если телефон пациента лежит в трёх таблицах, завтра их будет три разных. Нормализация — всего лишь способ системно проверять это правило.</p></div></section>
+<div class="hook"><b class="q">Почему у одного пациента в базе три разных телефона?</b><p>Небольшая частная клиника годами вела приёмы в одной таблице Excel: в каждой строке имя пациента, телефон, врач, специальность, кабинет, цена. Пациент сменил телефон — регистратор исправил только последнюю строку. Теперь SMS-напоминание уходит на старый номер, а цена кардиолога в одной строке 150 000, в другой — 180 000 сумов. Это не «ошибка программиста» — это ошибка <b>структуры базы данных</b>. Сегодня мы научимся устранять такие ошибки ещё на этапе проектирования, до написания кода.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
   <h2>Ключевые понятия</h2>
-  <p class="lead-p">Вот 8 терминов, которые помогут вам в практике: сначала опишите каждый из них, а затем откройте карту.</p>
+  <p class="lead-p">8 терминов, на которые опирается занятие. Сначала дайте определение каждому сами, потом открывайте карточку.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Содержание (entity, сущность)","d":"Категория отделяемых объектов, в которых система должна хранить данные: <b>Больной</b>, <b>Врач</b>, <b>Принять</b>. Преобразуется в таблицу"},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Проектирование структуры базы данных</strong> процесс преобразования требований к предметной области в совокупность сущностей, атрибутов, ключей и связей и приведения их в схему таблиц с отсутствием дублирования и целостностью. <b>Концептуальный</b> (ER-модель, независимая от технологии), <b>логическое</b> (реляционные таблицы, ключи, нормальные формы) и <b>физический</b> (Определенные СНВ: виды, индексы, ограничения Операция 14).</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Проектирование структуры базы данных</strong> — это процесс превращения требований о предметной области в набор сущностей, атрибутов, ключей и связей и приведения его к схеме таблиц без повторов и с обеспеченной целостностью. Он идёт в три слоя: <b>концептуальный</b> (ER-модель, не зависит от технологии), <b>логический</b> (реляционные таблицы, ключи, нормальные формы) и <b>физический</b> (конкретная СУБД: типы, индексы, ограничения — 14-е занятие).</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 250" role="img" aria-label="Три уровня проектирования баз данных">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Три слоя проектирования базы данных">
       <defs>
         <pattern id="a13-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a13-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -676,38 +676,38 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
         <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
-        <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ЭР-модель</text>
-        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Больной&lt; Принять &gt;Врач</text>
-        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">почему хранится?</text>
-        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">согласовывается с заказчиком</text>
+        <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER-модель</text>
+        <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
+        <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">«что хранится?»</text>
+        <text x="120" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">согласуется с заказчиком</text>
         <rect x="260" y="50" width="200" height="140" rx="6" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
         <text x="360" y="76" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="13">ЛОГИЧЕСКИЙ</text>
-        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">таблицы, ПК, ФК</text>
+        <text x="360" y="100" fill="#AFC6E2" text-anchor="middle">таблицы, PK, FK</text>
         <text x="360" y="122" fill="#AFC6E2" text-anchor="middle">1NF → 2NF → 3NF</text>
-        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">как это делается?</text>
-        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">Независимая от ОБСЕ</text>
+        <text x="360" y="146" fill="#AFC6E2" text-anchor="middle">«как устроено?»</text>
+        <text x="360" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">не зависит от СУБД</text>
         <rect x="500" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="6 4"/>
         <text x="600" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">ФИЗИЧЕСКИЙ</text>
-        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">Создать таблицу, типы</text>
+        <text x="600" y="100" fill="#AFC6E2" text-anchor="middle">CREATE TABLE, типы</text>
         <text x="600" y="122" fill="#AFC6E2" text-anchor="middle">ограничения, индексы</text>
-        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">Где, как?</text>
-        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">Операция No 14</text>
+        <text x="600" y="146" fill="#AFC6E2" text-anchor="middle">«где и как?»</text>
+        <text x="600" y="172" fill="#EAF4FF" text-anchor="middle" font-size="11">14-е занятие</text>
         <path d="M222 120H257" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
         <path d="M462 120H497" stroke="#FDE68A" stroke-width="2" marker-end="url(#a13-ar)"/>
-        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">ПРАКТИКА СЕГОДНЯ: концептуальный + логический слой</text>
+        <text x="360" y="30" fill="#34D399" text-anchor="middle" font-size="12">СЕГОДНЯШНЕЕ ЗАНЯТИЕ: концептуальный + логический слой</text>
         <path d="M20 215H460" stroke="#34D399" stroke-width="2"/>
-        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">вытекает из требований (процедура 57) и диаграммы класса (процедура 12)</text>
+        <text x="240" y="236" fill="#34D399" text-anchor="middle" font-size="11">берётся из требований (5–7-е занятия) и диаграммы классов (12-е занятие)</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 13.1</b> Три уровня проектирования баз данных и место современной практики</figcaption>
+    <figcaption><b>Рис. 13.1.</b> Три слоя проектирования базы данных и место сегодняшнего занятия</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Таблица 13.1 Нормальные формы Краткий Просмотрный лист</div>
+  <div class="table-wrap"><div class="cap">Таблица 13.1. Нормальные формы — краткий «лист осмотра»</div>
   <table><thead><tr><th>Форма</th><th>Требование</th><th>Признак нарушения</th><th>Пример из клиники</th></tr></thead><tbody>
-    <tr><td><b>1NF</b></td><td>в каждой ячейке одно атомное значение; нет повторяющихся групп; есть ПК</td><td>телефоны: 90..., 93... в одной ячейке; столбцы tel1, tel2, tel3</td><td>два телефона пациента в одной ячейке запятой</td></tr>
-    <tr><td><b>2NF</b></td><td>1NF + каждый атрибут не ключа <b>в целом</b> в зависимости от ключа содержимого</td><td>атрибут , связанный с частью ключа</td><td>если ключ (patient_id, дата, время), patient_fio зависит только от patient_id</td></tr>
-    <tr><td><b>3NF</b></td><td>2NF + неключевые атрибуты не взаимосвязаны (нет транзитных зависимостей)</td><td><code>A → B → C</code> цепочка в одной таблице</td><td>врач_id → специальность_id → наименование</td></tr>
-    <tr><td><b>BCNF</b></td><td>левая сторона каждого ФД суперкалит</td><td>Определяет часть ключа атрибута , не являющегося ключом</td><td>редко; дополнительное обучение для магистров</td></tr>
+    <tr><td><b>1NF</b></td><td>в каждой ячейке одно атомарное значение; нет повторяющихся групп; есть PK</td><td>«телефоны: 90…, 93…» в одной ячейке; столбцы tel1, tel2, tel3</td><td>два телефона пациента записаны в одну ячейку через запятую</td></tr>
+    <tr><td><b>2NF</b></td><td>1NF + каждый неключевой атрибут зависит от <b>всего</b> составного ключа</td><td>атрибут, зависящий от части составного ключа</td><td>при ключе (bemor_id, sana, vaqt) bemor_fio зависит только от bemor_id</td></tr>
+    <tr><td><b>3NF</b></td><td>2NF + неключевые атрибуты не зависят друг от друга (нет транзитивной зависимости)</td><td>цепочка <code>A → B → C</code> в одной таблице</td><td>shifokor_id → mutaxassislik_id → mutaxassislik_nomi</td></tr>
+    <tr><td><b>BCNF</b></td><td>левая часть каждой FD — суперключ</td><td>неключевой атрибут определяет часть ключа</td><td>встречается редко; дополнительное чтение для магистрантов</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
@@ -718,22 +718,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Структура MB" data-sub="Практическое занятие 13">
+<section class="sec" data-toc="Структура БД" data-sub="Практическое занятие 13">
   <h2>Проектирование структуры базы данных</h2>
-  <p class="lead-p">Артефакт действия <b>Модель данных</b>: ER-диаграмма, словарь данных (каждый атрибут: название, содержание, тип, обязательность, ключевой символ) и список FD с обоснованием того, что они приведены в 3NF.</p>
+  <p class="lead-p">Артефакт занятия — <b>«Модель данных»</b>: ER-диаграмма, словарь данных (по каждому атрибуту: название, содержание, тип, обязательность, признак ключа) и список FD, обосновывающий приведение к 3NF. Два примера выполним вместе, затем вы соберёте модель сами в конструкторах.</p>
 
-  <h3>Типовое задание 1 . Система клинической очереди: от требований к ЭР-модели</h3>
-  <p><b>Условие (описание предметной области):</b> В клинике работают несколько врачей; у каждого врача одна основная специальность (терапевт, кардиолог, педиатр...), а в одной специальности может быть несколько врачей. Прием происходит в состоянии ожидается, приходит, не приходит или неизвестно, после приема врач пишет диагноз.</p>
+  <h3>Пример 1. Система очереди клиники: от требований к ER-модели</h3>
+  <p><b>Условие (описание предметной области):</b> «В клинике работают несколько врачей; у каждого врача одна основная специальность (терапевт, кардиолог, педиатр…), а по одной специальности может быть несколько врачей. Цена приёма устанавливается по специальности. Пациент записывается к любому врачу на любое свободное время. Каждый приём проходит в определённом кабинете. Приём находится в состоянии «ожидается», «пришёл», «не пришёл» или «отменён», после приёма врач записывает диагноз».</p>
   <ol class="steps">
-    <li><div class="st-title">Отделите лошадей</div><p>Концы в тексте кандидаты на сущность: <i>клиника, врач, специальность, цена, пациент, время, прием, комната, состояние, диагноз</i>. Клиника система сама (разница), цена, время, состояние, диагноз что-то другое <b>собственность</b>. Остальные сущности: <b>Специальность, Врач, Больной, Комната, Прием</b>.</p></li>
-    <li><div class="st-title">Присвоить атрибут и PK каждому</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana); Shifokor(<u>shifokor_id</u>, fio, telefon); Mutaxassislik(<u>mutax_id</u>, nomi, narx); Xona(<u>xona_raqami</u>, qavat); Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis). Номер кабинета стабилен и уникален — может быть естественным ключом; в остальных — искусственные ключи.</p></li>
-    <li><div class="st-title">Найти соотношения в глаголах</div><p>Врач имеет специальность → Специальность 1:Н Врач; больной записывается к врачу → Больной М:Н Врач;проходит в приемной комнате → Комната 1:Н Прием.</p></li>
-    <li><div class="st-title">Разблокировать M: N</div><p>Взаимодействие между пациентом и врачом имеет свои атрибуты (дата, время, состояние, диагноз) то есть оно имеет особое значение: <b>Принять</b>Она делится на два 1:N: Пациент 1:N Приём, Доктор 1:N Прием.</p></li>
-    <li><div class="st-title">Поместить ФК по сторонам</div><p>В 1:N ФК всегда находится на N (много) сторонах: Doctor.patient_id, Admission.patient_id , Admission.doctor_id, Reception.room_number. Одна сторона не будет записана это нарушит 1NF .</p></li>
+    <li><div class="st-title">Выделите существительные</div><p>Существительные из текста — кандидаты в сущности: <i>клиника, врач, специальность, цена, пациент, время, приём, кабинет, статус, диагноз</i>. Клиника — сама система (она одна), а цена, время, статус, диагноз — <b>свойства</b> чего-то другого. Остаются сущности: <b>Mutaxassislik, Shifokor, Bemor, Xona, Qabul</b>.</p></li>
+    <li><div class="st-title">Дайте каждой атрибуты и PK</div><p>Bemor(<u>bemor_id</u>, fio, telefon, tugilgan_sana); Shifokor(<u>shifokor_id</u>, fio, telefon); Mutaxassislik(<u>mutax_id</u>, nomi, narx); Xona(<u>xona_raqami</u>, qavat); Qabul(<u>qabul_id</u>, sana, vaqt, holat, tashxis). Номер кабинета стабилен и уникален — может быть естественным ключом; в остальных — искусственные ключи.</p></li>
+    <li><div class="st-title">Найдите связи по глаголам</div><p>«у врача есть специальность» → Mutaxassislik 1:N Shifokor; «пациент записывается к врачу» → Bemor M:N Shifokor; «приём проходит в кабинете» → Xona 1:N Qabul.</p></li>
+    <li><div class="st-title">Разрешите M:N</div><p>У связи M:N между Bemor и Shifokor есть собственные атрибуты (дата, время, статус, диагноз) — значит, это отдельная сущность: <b>Qabul</b>. Она распадается на две связи 1:N: Bemor 1:N Qabul, Shifokor 1:N Qabul.</p></li>
+    <li><div class="st-title">Ставьте FK на стороне «много»</div><p>В 1:N внешний ключ всегда стоит на стороне N (много): Shifokor.mutax_id, Qabul.bemor_id, Qabul.shifokor_id, Qabul.xona_raqami. На стороне «один» список не пишут — это нарушает 1NF.</p></li>
   </ol>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 330" role="img" aria-label="ЭР-диаграмма системы дежурства клиники">
+    <svg viewBox="0 0 720 330" role="img" aria-label="ER-диаграмма системы очереди клиники">
       <defs>
         <pattern id="a13-grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
       </defs>
@@ -743,36 +743,36 @@ code{color:var(--accent)}
         <rect x="20" y="20" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="105" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">MUTAXASSISLIK</text>
         <text x="30" y="60" fill="#FDE68A">PK mutax_id</text>
-        <text x="30" y="78">   название</text>
-        <text x="30" y="96">   цена</text>
+        <text x="30" y="78">   имя</text>
+        <text x="30" y="96">   narx</text>
         <rect x="20" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="20" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="105" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">SHIFOKOR</text>
-        <text x="30" y="230" fill="#FDE68A">ID врача ПК</text>
+        <text x="30" y="230" fill="#FDE68A">PK shifokor_id</text>
         <text x="30" y="248">   fio</text>
         <text x="30" y="266">   телефон</text>
-        <text x="30" y="284" fill="#34D399">ID специалиста</text>
+        <text x="30" y="284" fill="#34D399">FK mutax_id</text>
         <rect x="275" y="150" width="180" height="160" rx="4" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.8"/>
         <rect x="275" y="150" width="180" height="22" rx="4" fill="rgba(253,230,138,.16)"/>
         <text x="365" y="165" fill="#FDE68A" text-anchor="middle" font-weight="600" font-size="12">ПРИЁМ</text>
-        <text x="285" y="190" fill="#FDE68A">Прием_ид ПК</text>
-        <text x="285" y="208" fill="#34D399">ФК больный_id</text>
-        <text x="285" y="226" fill="#34D399">id врача ФК</text>
-        <text x="285" y="244" fill="#34D399">Номер комнаты ФК</text>
-        <text x="285" y="262">   дата, время</text>
+        <text x="285" y="190" fill="#FDE68A">PK qabul_id</text>
+        <text x="285" y="208" fill="#34D399">FK bemor_id</text>
+        <text x="285" y="226" fill="#34D399">FK shifokor_id</text>
+        <text x="285" y="244" fill="#34D399">FK xona_raqami</text>
+        <text x="285" y="262">   sana, vaqt</text>
         <text x="285" y="280">   статус</text>
         <text x="285" y="298">   диагноз</text>
         <rect x="530" y="190" width="170" height="110" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="530" y="190" width="170" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="615" y="205" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">BEMOR</text>
-        <text x="540" y="230" fill="#FDE68A">Идентификатор пациента</text>
+        <text x="540" y="230" fill="#FDE68A">PK bemor_id</text>
         <text x="540" y="248">   fio</text>
         <text x="540" y="266">   телефон</text>
         <text x="540" y="284">   tugilgan_sana</text>
         <rect x="290" y="20" width="150" height="74" rx="4" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.6"/>
         <rect x="290" y="20" width="150" height="22" rx="4" fill="rgba(125,211,252,.18)"/>
         <text x="365" y="35" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="12">КАБИНЕТ</text>
-        <text x="300" y="60" fill="#FDE68A">Номер комнаты PK</text>
+        <text x="300" y="60" fill="#FDE68A">PK xona_raqami</text>
         <text x="300" y="78">   этаж</text>
         <g stroke="#EAF4FF" stroke-width="1.5" fill="none">
           <path d="M105 112V190"/><path d="M98 120h14M98 124h14"/><path d="M105 182l-8 8M105 182l8 8"/>
@@ -780,22 +780,22 @@ code{color:var(--accent)}
           <path d="M530 245H455"/><path d="M522 238v14M518 238v14"/><path d="M463 245l-8 -7M463 245l-8 7"/>
           <path d="M365 94V150"/><path d="M358 102h14M358 106h14"/><path d="M365 142l-8 8M365 142l8 8"/>
         </g>
-        <text x="112" y="152" fill="#EAF4FF">1 . Номер</text>
-        <text x="210" y="236" fill="#EAF4FF">1 . Номер</text>
-        <text x="470" y="236" fill="#EAF4FF">Номер: 1</text>
-        <text x="372" y="126" fill="#EAF4FF">1 . Номер</text>
-        <text x="560" y="60" fill="#34D399" font-size="11">Пациент М: Н Врач</text>
-        <text x="560" y="78" fill="#34D399" font-size="11">= С помощью QABUL</text>
+        <text x="112" y="152" fill="#EAF4FF">1 : N</text>
+        <text x="210" y="236" fill="#EAF4FF">1 : N</text>
+        <text x="470" y="236" fill="#EAF4FF">N : 1</text>
+        <text x="372" y="126" fill="#EAF4FF">1 : N</text>
+        <text x="560" y="60" fill="#34D399" font-size="11">Bemor M:N Shifokor</text>
+        <text x="560" y="78" fill="#34D399" font-size="11">= через QABUL</text>
         <text x="560" y="96" fill="#AFC6E2" font-size="10">|| — один, &lt; — много</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 13.2</b> Логическая ЭР-диаграмма клинической системы очередности (в виде коленного сустава ): М:Н связь разрешена по существу приема</figcaption>
+    <figcaption><b>Рис. 13.2.</b> Логическая ER-диаграмма системы очереди клиники (нотация «вороньи лапки»): связь M:N разрешена через сущность Qabul</figcaption>
   </figure>
 
-  <div class="callout tip"><span class="ct">Консультация проектировщика</span><p>Диаграмма <b>читать предложениями</b> проверьте: Один врач проводит много приемов; один прием относится именно к одному врачу. Если заказчику кажется странным (например, два доктора в одном приеме консилиум), кардинальность неверна и модель меняется. Этот разговор должен быть до написания CREATE TABLE.</p></div>
+  <div class="callout tip"><span class="ct">Совет проектировщика</span><p>Проверьте диаграмму, <b>читая её предложениями</b>: «Один врач проводит много приёмов; один приём относится ровно к одному врачу». Если фраза кажется заказчику странной (например, «два врача на одном приёме — консилиум»), кардинальность неверна и модель меняется. Этот разговор должен состояться до написания CREATE TABLE.</p></div>
 
-  <h3>Конструктор 1: определить кардинальность</h3>
-  <p>Прочитайте бизнес-правила для каждой пары и выберите кардинальное значение. Проверка объясняет каждый ответ и указывает, где будет падать ФК.</p>
+  <h3>Конструктор 1: определите кардинальность</h3>
+  <p>Для каждой пары прочитайте бизнес-правило и выберите кардинальность. «Проверить» комментирует каждый ответ и подсказывает, куда ставится FK.</p>
   <div class="card" id="a13-kard">
     <style>
       #a13-kard .a13-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:7px;background:rgba(125,211,252,.03)}
@@ -853,18 +853,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Примерная задача 2. Возвращение Excel в 3NF</h3>
-  <p><b>Условие:</b> старый журнал клиники , одна таблица: <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>Приведите его в нормальные формы.</p>
+  <h3>Пример 2. Приведение «большого Excel» к 3NF</h3>
+  <p><b>Условие:</b> старый журнал клиники — одна таблица: <code>qabul_jurnal(qabul_id, sana, vaqt, bemor_id, bemor_fio, bemor_tel, shifokor_id, shifokor_fio, mutax_nomi, narx, xona, qavat, holat)</code>. Приведите её к нормальным формам.</p>
   <ol class="steps">
-    <li><div class="st-title">Записать функциональные зависимости</div><p>Это - серьезная проблема нормализации. <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>комната → этаж</code>.</p></li>
-    <li><div class="st-title">Проверка 1NF</div><p>Каждая ячейка содержит одно значение и PK (<code>qabul_id</code>находится в 1NF. Если patient_tel содержит 90 123..., 93 456..., то отдельно <i>bemor_telefon</i> И в конце концов, это было не так.</p></li>
-    <li><div class="st-title">Проверка 2NF</div><p>ПК состоит из одной колонки (<code>qabul_id</code>) не может быть частичной зависимостью, таблица автоматически находится в 2NF. <code>(bemor_id, sana, vaqt)</code> в случае <code>bemor_fio</code> Это было бы нарушением 2NF, если бы зависимость от ключа зависела только от части.</p></li>
-    <li><div class="st-title">3NF: протяжение транзитивных цепей</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> это транзитивные зависимости. У каждой цепи есть свой собственный средний звенья (детерминант): Пациент, Доктор, Специализация, Комната. В таблице приема остаются только свои собственные свойства и ФК.</p></li>
-    <li><div class="st-title">Проверка разделов без потерь</div><p>Если вы JOIN-те новые таблицы по ФК, старый журнал должен быть восстановлен точно так же без лишних и отсутствующих строк. Это практический тест правильности деления.</p></li>
+    <li><div class="st-title">Выпишите функциональные зависимости</div><p>Это - серьезная проблема нормализации. <code>qabul_id → sana, vaqt, bemor_id, shifokor_id, xona, holat</code>; <code>bemor_id → bemor_fio, bemor_tel</code>; <code>shifokor_id → shifokor_fio, mutax_nomi</code>; <code>mutax_nomi → narx</code>; <code>комната → этаж</code>.</p></li>
+    <li><div class="st-title">Проверка 1NF</div><p>В каждой ячейке одно значение и есть PK (<code>qabul_id</code>) — таблица в 1NF. Если бы в ячейке bemor_tel было «90 123…, 93 456…», телефоны вынесли бы в отдельную таблицу <i>bemor_telefon</i>.</p></li>
+    <li><div class="st-title">Проверка 2NF</div><p>PK состоит из одного столбца (<code>qabul_id</code>) — частичной зависимости быть не может, таблица автоматически в 2NF. Внимание: если бы PK был <code>(bemor_id, sana, vaqt)</code>, то <code>bemor_fio</code> зависел бы только от части ключа и 2NF нарушалась бы.</p></li>
+    <li><div class="st-title">3NF: разорвите транзитивные цепочки</div><p><code>qabul_id → bemor_id → bemor_fio</code>, <code>qabul_id → shifokor_id → mutax_nomi → narx</code>, <code>qabul_id → xona → qavat</code> — это транзитивные зависимости. Среднее звено (детерминант) каждой цепочки выносится в свою таблицу: Bemor, Shifokor, Mutaxassislik, Xona. В таблице Qabul остаются только её собственные свойства и FK.</p></li>
+    <li><div class="st-title">Проверьте, что разложение без потерь</div><p>Если соединить новые таблицы через JOIN по FK, старый журнал должен восстановиться в точности — без лишних и пропавших строк. Это практический тест правильности разложения.</p></li>
   </ol>
 
-  <p>Вот небольшая копия старого журнала. <b>аномалии обновления</b> Затем откройте вопрос 2 в пояснении и узнайте, есть ли у вас две разные ставки за одну специальность.</p>
-  <div class="w-sql" data-title="Просмотр аномалий" data-rows="9" data-desc="Эти запросы обнаруживают, есть ли несколько различных значений для одного пациента_id или специальности Типичное заболевание в таблице не 3NF.">
+  <p>Ниже — маленькая копия старого журнала. Сначала выполните запрос и увидьте <b>аномалию обновления</b>: у одного пациента два разных телефона. Затем раскомментируйте 2-й запрос и обнаружьте, что у одной специальности тоже две разные цены.</p>
+  <div class="w-sql" data-title="Посмотрите на аномалии" data-rows="9" data-desc="Эти запросы находят, нет ли для одного bemor_id или специальности нескольких разных значений, — это типичная болезнь таблицы не в 3NF.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, vaqt TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_id INTEGER, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES
@@ -887,15 +887,15 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 -- SELECT mutax_nomi, group_concat(DISTINCT narx) FROM qabul_jurnal GROUP BY mutax_nomi;
   </script></div>
 
-  <div class="table-wrap"><div class="cap">Таблица 13.2 Три аномалии и их решение в 3NF</div>
-  <table><thead><tr><th>Аномалия</th><th>Старый журнал</th><th>Схема 3NF</th></tr></thead><tbody>
-    <tr><td><b>Добавить ...</b></td><td>не может быть введен новый врач (пока нет приема) отсутствует очередь без приема</td><td>Записывается в график врача самостоятельно</td></tr>
-    <tr><td><b>Обновление</b></td><td>стоимость телефона пациента или кардиолога должна быть изменена в десятках рядов; один останется</td><td>изменяется один раз в строке</td></tr>
-    <tr><td><b>Удалить</b></td><td>Если убрать единый прием педиатра, то исчезнет тот факт, что педиатр стоит 110 000.</td><td>Специальность остается в таблице</td></tr>
+  <div class="table-wrap"><div class="cap">Таблица 13.2. Три аномалии и их решение в 3NF</div>
+  <table><thead><tr><th>Аномалия</th><th>В старом журнале</th><th>В схеме 3NF</th></tr></thead><tbody>
+    <tr><td><b>Вставка</b></td><td>нового врача (у которого ещё нет приёмов) внести нельзя — без приёма нет строки</td><td>записывается в таблицу Shifokor самостоятельно</td></tr>
+    <tr><td><b>Обновление</b></td><td>телефон пациента или цену кардиолога нужно менять в десятках строк; какую-то пропустят</td><td>меняется один раз, в одной строке</td></tr>
+    <tr><td><b>Удаление</b></td><td>если удалить единственный приём у педиатра, пропадёт и факт «приём педиатра стоит 110 000»</td><td>остаётся в таблице Mutaxassislik</td></tr>
   </tbody></table></div>
 
-  <h3>Конструктор 2: Нормирующая подставка</h3>
-  <p>Распределите свойства старого журнала по пяти таблицам в 3NF. Ключевые столбцы (..._id, номер_комнаты) уже помещены в таблицу какая из них соответствует данной таблице <b>PK</b> Нажмите на "Атрибут" (все остальные - ФК), затем выберите карточку атрибутов вверху и щелкните соответствующую таблицу.</p>
+  <h3>Конструктор 2: пазл нормализации</h3>
+  <p>Распределите атрибуты старого журнала по пяти таблицам в 3NF. Ключевые столбцы (…_id, xona_raqami) уже поставлены в таблицы — отметьте нажатием, какой из них является <b>PK</b> этой таблицы (остальные останутся FK). Затем выберите карточку атрибута сверху и нажмите на нужную таблицу.</p>
   <div class="card" id="a13-norm">
     <style>
       #a13-norm .a13-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:1px dashed var(--line-2);border-radius:12px;margin-bottom:10px}
@@ -968,10 +968,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   })();
   </script>
 
-  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Теория нормальных форм была предложена Эдгаром Кодом, создателем реляционной модели. <b>на ключ</b> (1NF), <b>на целый ключ</b> (2NF) и <b>ничего , кроме ключа</b> В аналитических системах (складах данных, OLAP) используются специально денормализованные звездочные схемы но это другая задача.</p></div>
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Теорию нормальных форм начал автор реляционной модели Эдгар Кодд. Студенты запоминают её так: каждый атрибут должен зависеть от <b>ключа</b> (1NF), от <b>всего ключа</b> (2NF) и <b>ни от чего, кроме ключа</b> (3NF). А в аналитических системах (хранилища данных, OLAP) намеренно используют денормализованные схемы «звезда» — но это уже другая задача.</p></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <div class="w-trials" data-title="Проектные решения"><script type="application/json">
+  <div class="w-trials" data-title="Решения проектировщика"><script type="application/json">
   [{"t":"Yoshni saqlash","task":"<p>Включить программиста в график больного <code>tugilgan_sana</code> совместно с <code>yosh</code> Я бы добавил столбец: удобный в отчетах.</p>","predict":{"q":"Как дизайнер, что вы скажете?","o":["Не обязательно: возраст исчисляется с даты рождения и устаревает через год","Хорошая идея - это и то, и другое.","Пусть он останется молодым, тебе не нужно","Следует вывести возраст в отдельную таблицу"],"a":0},"result":"<b>Атрибут производной</b> не сохраняется.","why":"<code>tugilgan_sana → yosh</code> Функциональная зависимость постепенно изменяется со временем, и если она сохранена, то может оказаться неверной.","more":"Возраст рассчитывается в запросе или видении (VIEW). Исключение: если расчет слишком дорогой с механизмом умной денормализации и обновления."},
    {"t":"Narx qayerda?","task":"<p>Клиника ежегодно повышает цены. Бухгалтерия просит: Приёмы за прошлый год обязательно отражаются в отчетности по цене прошлого года.</p>","predict":{"q":"Как правильно хранить цену?","o":["Текущая цена по специальности + Приемная начисленная_сумма (ценность на тот момент)","Faqat Mutaxassislikda","Только в Приемной, не в Специальности","Не сохранять цену"],"a":0},"result":"Оба но <b>различные факты</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"Это принцип сохранения исторической стоимости (snapshot). Цена в строке чека и заказа всегда сохраняется таким образом."},
    {"t":"Ikki telefon","task":"<p>Некоторые пациенты дают два номера телефона. <code>telefon1</code>, <code>telefon2</code> присоединены колонки.</p>","predict":{"q":"Какую нормальную форму это нарушит?","o":["1NF (повторяющаяся группа)","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
@@ -979,11 +979,11 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>Имена → сущности, качества → атрибуты, глаголы → связи.</li>
-    <li>1:N в FK много сторон; M:N решается с помощью промежуточной таблицы.</li>
-    <li>Сырье нормализации - список функциональных связей.</li>
-    <li>1NF атомное значение; 2NF целое число; 3NF отсутствует транзитная зависимость.</li>
-    <li>Производный атрибут (возраст, сумма) не сохраняется; историческое значение (выплаченная сумма) сохраняется.</li>
+    <li>Существительные → сущности, прилагательные → атрибуты, глаголы → связи.</li>
+    <li>В 1:N внешний ключ на стороне «много»; M:N решается промежуточной таблицей.</li>
+    <li>Сырьё нормализации — список функциональных зависимостей.</li>
+    <li>1NF — атомарное значение; 2NF — от всего ключа; 3NF — нет транзитивной зависимости.</li>
+    <li>Производный атрибут (возраст, итог) не хранят; историческое значение (уплаченную сумму) хранят.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-talaba:</span><b>HEMIS</b>Название предмета хранится не в записи об оценке, а в таблице «предмет»: при смене названия тысячи оценок не затрагиваются.</div>
@@ -994,9 +994,9 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">Девять заданий в порядке от простого к сложному. 18 заданий проверяются автоматически, 9 артефакт модели данных вашего проекта.</p>
+  <p class="lead-p">Девять заданий от простых к сложным. Задания 1–8 проверяются автоматически, а 9-е — артефакт вашего проекта «Модель данных».</p>
 
-  <div class="w-match" data-title="1 . Состояние и нарушенная нормальная форма"><script type="application/json">
+  <div class="w-match" data-title="1. Ситуация и нарушенная нормальная форма"><script type="application/json">
   [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF: неатомное значение"],
    ["В таблице студентов столбцы предмет1_бола, предмет2_бола и предмет3_бола","1NF: повторяющаяся группа"],
    ["Ключ (student_id, fan_id), атрибут студент_fio","2NF: зависимость от части содержательного ключа"],
@@ -1006,7 +1006,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","Нет нарушений: 3NF"]]
   </script></div>
 
-  <div class="w-tf" data-title="2 . Ключи и ссылки"><script type="application/json">
+  <div class="w-tf" data-title="2. Ключи и связи"><script type="application/json">
   [{"s":"Первичный ключ может принимать значение NULL, если запись еще не завершена.","a":false,"e":"PK всегда однозначен и уникален: если NULL, запись не может быть определена (целостность значения)."},
    {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
    {"s":"Кандидат на естественный ключ может быть ИИН (персональный идентификационный номер) студента.","a":true,"e":"Но персональный часто является искусственным ключом PK, в то время как JSHIR - уникальным альтернативным ключом."},
@@ -1015,7 +1015,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"s":"Если таблица ПК имеет один столбец и находится в 1NF, то она также будет в 2NF.","a":true,"e":"Частичная зависимость может быть только в содержательном ключе."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Кардинальность и ключи"><script type="application/json">
+  <div class="w-quiz" data-title="3. Кардинальность и ключи"><script type="application/json">
   [{"q":"HEMIS: У студента несколько предметов, у многих студентов много дисциплин, и в каждой паре есть оценка.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","Список предметов в таблице","Графа student_id в таблице предметов","Одна общая таблица"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
    {"q":"Гроздь: каждый заказ принадлежит одному покупателю, у которого много заказов.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
    {"q":"Автобусный вокзал: много билетов на рейс, билет на один рейс. Один пассажир получает много билетов. Какова связь между пассажиром и рейсом?","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
@@ -1023,7 +1023,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    {"q":"Какой из них <b>искусственный</b> Заместительный ключ?","o":["Автоинкрементированный прием_id","Серия и номер","Государственный номер авто","ISBN"],"a":0,"e":"Искусственный ключ не имеет никакого бизнес-значения, только созданный номер для идентификации."}]
   </script></div>
 
-  <div class="w-order" data-title="4 . Порядок проектирования структуры ЦБ"><script type="application/json">
+  <div class="w-order" data-title="4. Порядок проектирования структуры БД"><script type="application/json">
   ["Сбор характеристик и требований предметной сферы",
    "Выделение содержаний (осой)",
    "Определение атрибутов и первичного ключа для каждой сущности",
@@ -1033,7 +1033,7 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
    "Создать словарь данных и утвердить модель с заказчиком"]
   </script></div>
 
-  <div class="w-sql" data-title="5.Отделить список пациентов" data-rows="5" data-desc="Выберите список пациентов, которые не повторяются из старого журнала: patient_id, patient_fio (телефон пока не нужен он противоречив). Порядуйте по patient_id.">
+  <div class="w-sql" data-title="5. Выделите список пациентов" data-rows="5" data-desc="Выведите из старого журнала список пациентов без повторов: bemor_id, bemor_fio (телефон пока не нужен — он противоречив). Отсортируйте по bemor_id.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, bemor_tel TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1053,7 +1053,7 @@ FROM qabul_jurnal
 ORDER BY bemor_id;
   </script></div>
 
-  <div class="w-sql" data-title="6.Найдите ценовую аномалию" data-rows="5" data-desc="Найдите специальности с несколькими различными ценами. столбцы: специалист_имя, цена_число (COUNT(DISTINCT price)). только те, где цена_число больше 1.">
+  <div class="w-sql" data-title="6. Найдите аномалию цены" data-rows="5" data-desc="Найдите специальности, записанные с несколькими разными ценами. Столбцы: mutax_nomi, narxlar_soni (COUNT(DISTINCT narx)). Только те, где narxlar_soni больше 1.">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, bemor_id INTEGER, bemor_fio TEXT, shifokor_fio TEXT, mutax_nomi TEXT, narx INTEGER);
 INSERT INTO qabul_jurnal VALUES
@@ -1074,7 +1074,7 @@ GROUP BY mutax_nomi
 HAVING COUNT(DISTINCT narx) > 1;
   </script></div>
 
-  <div class="w-sql" data-title="7 . Заполнение таблицы комнаты" data-rows="5" data-desc="Создана таблица пустых комнат ((номер_комнаты, этаж). Заполните ее с неповторяющимися комнатами в старом журнале через INSERT ... SELECT DISTINCT. Проверка сравнивает окончательное состояние таблицы комнат." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
+  <div class="w-sql" data-title="7. Заполните таблицу Xona" data-rows="5" data-desc="Создана пустая таблица xona(xona_raqami, qavat). Заполните её неповторяющимися кабинетами из старого журнала через INSERT … SELECT DISTINCT. Проверка сравнивает итоговое состояние таблицы xona." data-tekshir="SELECT xona_raqami, qavat FROM xona ORDER BY xona_raqami">
   <script type="text/plain" class="baza">
 CREATE TABLE qabul_jurnal (qabul_id INTEGER PRIMARY KEY, sana TEXT, xona INTEGER, qavat INTEGER, holat TEXT);
 INSERT INTO qabul_jurnal VALUES (1,'2026-03-02',101,1,'keldi'),(2,'2026-03-02',204,2,'keldi'),(3,'2026-03-05',204,2,'kelmadi'),(4,'2026-03-06',101,1,'keldi'),(5,'2026-03-07',105,1,'kutilmoqda'),(6,'2026-03-07',310,3,'kutilmoqda'),(7,'2026-03-08',204,2,'keldi');
@@ -1089,7 +1089,7 @@ INSERT INTO xona (xona_raqami, qavat)
 SELECT DISTINCT xona, qavat FROM qabul_jurnal;
   </script></div>
 
-  <div class="w-sql" data-title="8. Докажите деление без потерь" data-rows="7" data-desc="Восстановить старый журнал из четырех таблиц в 3NF: по ID приема, дате, пациенту (patient.fio), врачу (physician.fio), специальности (speciality.name), цене. ID приема. Количество строк должно быть равно количеству приемов.">
+  <div class="w-sql" data-title="8. Докажите разложение без потерь" data-rows="7" data-desc="Восстановите старый журнал из четырёх таблиц в 3NF: qabul_id, sana, bemor (bemor.fio), shifokor (shifokor.fio), mutaxassislik (mutaxassislik.nomi), narx. Отсортируйте по qabul_id. Число строк должно равняться числу приёмов.">
   <script type="text/plain" class="baza">
 CREATE TABLE mutaxassislik (mutax_id INTEGER PRIMARY KEY, nomi TEXT, narx INTEGER);
 CREATE TABLE shifokor (shifokor_id INTEGER PRIMARY KEY, fio TEXT, mutax_id INTEGER);
@@ -1112,28 +1112,28 @@ JOIN mutaxassislik m ON m.mutax_id = s.mutax_id
 ORDER BY q.qabul_id;
   </script></div>
 
-  <h3>9 . Артефакт проекта: модель данных вашей системы</h3>
-  <p>Создайте ER-диаграмму и словарь данных для вашей системы на draw.io (diagrams.net) или другом инструменте CASE (в разделе " Самостоятельная работа " ниже). Отметьте , что вы сделали:</p>
+  <h3>9. Артефакт проекта: модель данных вашей системы</h3>
+  <p>Для системы вашего варианта (раздел «Самостоятельная работа» ниже) начертите ER-диаграмму в draw.io (diagrams.net) или другом CASE-средстве и составьте словарь данных. Отметьте выполненное:</p>
   <ul class="checklist">
-    <li data-pts="1">Описание предметной области (5 8 предложений) и список выделенных из нее лошадей / фелей</li>
-    <li data-pts="2">По крайней мере 5 сущностей, каждая с атрибутами и ПК</li>
-    <li data-pts="2">Все соединения разрешены с кардинальностью; С: Н - с промежуточной сущностью</li>
-    <li data-pts="1">ФК совпадают с PK, к которому их названия относятся</li>
-    <li data-pts="2">Список функциональных связей и причины , по которым каждая таблица находится в 3NF</li>
-    <li data-pts="1">Словарь данных: атрибут, значение, приблизительный тип, обязательное/опциональное, символ ключа</li>
-    <li data-pts="1">По крайней мере одно разумное решение, объясняемое (например, сохранение исторической цены или разделение 1:1)</li>
+    <li data-pts="1">Описание предметной области (5–8 предложений) и выделенный из него список существительных/глаголов</li>
+    <li data-pts="2">Не менее 5 сущностей, каждая с атрибутами и PK</li>
+    <li data-pts="2">Все связи с кардинальностью; M:N разрешены через промежуточные сущности</li>
+    <li data-pts="1">FK на стороне «много», названия совпадают с PK, на который ссылаются</li>
+    <li data-pts="2">Список функциональных зависимостей и обоснование, что каждая таблица в 3NF</li>
+    <li data-pts="1">Словарь данных: атрибут, содержание, примерный тип, обязательный/необязательный, признак ключа</li>
+    <li data-pts="1">Объяснено хотя бы одно осознанное решение (например, хранение исторической цены или выделение 1:1)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Почему это ошибка</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Таблицы для каждой лошади (таблицы Клиника, Цена, Состояние)</td><td>Свойства становятся сущностью, и схема становится чрезмерно сложной.</td><td>сущность только того , что имеет свои атрибуты и множество копий</td></tr>
-    <tr><td>Нарисуй M: N с двумя прямыми ФК</td><td>не может содержать много значений в одной ячейке</td><td>промежуточная таблица: Прием, Цена, Билет, Заказ_катарь</td></tr>
-    <tr><td>Поставить ФК в одну сторону (неприемлемо)</td><td>перечень в одной ячейке 1NF</td><td>ФК много стороны: прием.bemor_id</td></tr>
-    <tr><td>Ф.И.О. или ПК телефона</td><td>повторяется и изменяется</td><td>искусственный id + UNIQUE естественный ключ , если требуется</td></tr>
-    <tr><td>Сохранение производных атрибутов (возраст, сумма)</td><td>со временем или с изменением ряда становится несовместимым</td><td>расчет по запросу; исключение обоснованная денормализация</td></tr>
-    <tr><td>Утрата исторической стоимости как нормализация</td><td>старые чеки меняются при изменении цены</td><td>сумма на тот момент отдельный факт, хранящийся в приеме/заказе</td></tr>
+    <tr><td>Делать таблицу из каждого существительного (таблицы «Клиника», «Цена», «Статус»)</td><td>свойства превращаются в сущности, схема излишне усложняется</td><td>сущность — только то, что имеет свои атрибуты и много экземпляров</td></tr>
+    <tr><td>Изображать M:N напрямую двумя FK</td><td>в реляционной таблице в одну ячейку много значений не помещается</td><td>промежуточная таблица: Qabul, Baho, Chipta, Buyurtma_qatori</td></tr>
+    <tr><td>Ставить FK на стороне «один» (bemor.qabullar)</td><td>список в одной ячейке — нарушается 1NF</td><td>FK на стороне «много»: qabul.bemor_id</td></tr>
+    <tr><td>Делать PK из Ф.И.О. или телефона</td><td>они повторяются и меняются</td><td>суррогатный id + при необходимости естественный ключ с UNIQUE</td></tr>
+    <tr><td>Хранить производные атрибуты (возраст, итог)</td><td>со временем или при изменении строк они перестают соответствовать</td><td>вычисляйте в запросе; исключение — обоснованная денормализация</td></tr>
+    <tr><td>Потерять историческое значение, «нормализовав» его</td><td>при изменении цены меняются и старые чеки</td><td>«сумма на тот момент» — отдельный факт, хранится в приёме/заказе</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Внимание</span><p>Медицинские данные (диагноз, рецепт) — персональные данные особой категории. Отметьте их в модели отдельно: кто может читать, сколько хранятся. Это понадобится в лекции 13 (безопасность) и на практическом занятии 19.</p></div>
 </section>
@@ -1141,10 +1141,10 @@ ORDER BY q.qabul_id;
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: нормализовать журнал билетов на автовокзале</h3>
-    <p>Автовокзальная продажа в течение года составила <code>chipta_jurnal</code> в графе No 1: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. ФД обязаны: <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. <code>CREATE TABLE … AS SELECT DISTINCT …</code> создать три таблицы в 3NF: <b>reys ((reys_код, привязка, возвращение)</b>, <b>отправитель ((паспорт, фио)</b>, <b>билет ((ticket_id, reys_code, паспорт, сумка, цена)</b> это название колонки. <span class="xp">+ 50 очко</span></p>
-    <p><b>Совет:</b> <code>yolovchi_fio AS fio</code> Проверка сравнивает количество строк в таблицах, названия столбцов и восстановление всех билетов при объединении трех таблиц.</p>
-    <div class="w-sql" data-title="Журнал билетов в 3НФ" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
+    <h3>Boss level: нормализуйте журнал билетов автовокзала</h3>
+    <p>Автовокзал годами вёл продажи в одной таблице <code>chipta_jurnal</code>: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. FD: <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. С помощью <code>CREATE TABLE … AS SELECT DISTINCT …</code> создайте три таблицы в 3NF: <b>reys(reys_kodi, yonalish, jonash)</b>, <b>yolovchi(pasport, fio)</b>, <b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b> — названия столбцов должны быть именно такими. <span class="xp">+50 XP</span></p>
+    <p><b>Совет:</b> <code>yolovchi_fio AS fio</code> даёт столбцу новое имя. Проверка сравнивает число строк в таблицах, названия столбцов и то, восстанавливаются ли все билеты при JOIN трёх таблиц.</p>
+    <div class="w-sql" data-title="Журнал билетов — в 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
     <script type="text/plain" class="baza">
 CREATE TABLE chipta_jurnal (chipta_id INTEGER PRIMARY KEY, reys_kodi TEXT, yonalish TEXT, jonash TEXT, pasport TEXT, yolovchi_fio TEXT, orindiq INTEGER, narx INTEGER);
 INSERT INTO chipta_jurnal VALUES
@@ -1165,7 +1165,7 @@ CREATE TABLE reys AS SELECT DISTINCT reys_kodi, yonalish, jonash FROM chipta_jur
 CREATE TABLE yolovchi AS SELECT DISTINCT pasport, yolovchi_fio AS fio FROM chipta_jurnal;
 CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM chipta_jurnal;
     </script></div>
-    <p>Бонусный вопрос (для устной защиты): <code>narx</code> Что, если есть скидка для студентов и детей? Подтвердите свой ответ на финском языке.</p>
+    <p>Бонусный вопрос (для устной защиты): <code>narx</code> зависит от рейса или от билета? А если есть скидка для студентов и детей? Обоснуйте ответ на языке FD.</p>
   </div>
 </section>
 
@@ -1183,20 +1183,20 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>В чем разница между концептуальной, логической и физической моделью?</summary><p>Концептуальные сущности и связи (ER), без технологий; логические реляционные таблицы, ПК/ФК, нормальные формы; физические виды, ограничения, индексы и параметры хранения в конкретных СВМД.</p></details>
-    <details class="qa"><summary>Как выделить сущности от описания области предмета?</summary><p>Лошади - это кандидаты на сущность; те, у кого есть свой атрибут и множество копий, остаются в качестве атрибута, тогда как те, кто принадлежит чему-то другому.</p></details>
-    <details class="qa"><summary>Объясните на примере разницу между искусственным и естественным ключом.</summary><p>Естественный имеет бизнес-значение (комнатный номер, ИНН, ISBN); искусственный предназначен только для идентификации (автоинкремент bemor_id).</p></details>
-    <details class="qa"><summary>1:Почему при соединении N ФК ставится в много сторон?</summary><p>Каждая запись на много стороне будет соответствовать точно одной записи с одной стороны. Одна цифра в каждую ячейку. В противном случае необходимо сохранить список, и 1NF нарушается.</p></details>
-    <details class="qa"><summary>М: Как вы решаете эту проблему?</summary><p>Через промежуточную таблицу: Qabul(bemor_id, shifokor_id, sana, …), Baho(talaba_id, fan_id, ball). Промежуточная таблица хранит и атрибуты связи.</p></details>
-    <details class="qa"><summary>Что такое функциональная зависимость?</summary><p>Значение A является единственным обозначением B: patient_id → fio; room_number → floor; flight_code → recovery time.</p></details>
-    <details class="qa"><summary>Вкратце опишите требования 1НФ, 2НФ, 3НФ.</summary><p>1NF атомные значения, нет повторяющейся группы, есть ПК; 2NF неключевые атрибуты зависят от целого ключа; 3NF неключные атрибуты не имеют транзитивной зависимости.</p></details>
-    <details class="qa"><summary>Когда денормализация оправдана, а когда "историческая ценность" не является повторением?</summary><p>Если скорость отчета важна, и механизм управления изменениями - это умная денормализация. Историческая стоимость, такая как цена покупки, является отдельным фактом, который естественно отличается от текущего тарифа.</p></details>
+    <details class="qa"><summary>В чём разница между концептуальной, логической и физической моделями?</summary><p>Концептуальная — сущности и связи (ER), без технологии; логическая — реляционные таблицы, PK/FK, нормальные формы; физическая — типы, ограничения, индексы и параметры хранения конкретной СУБД.</p></details>
+    <details class="qa"><summary>Как выделяют сущности из описания предметной области?</summary><p>Существительные — кандидаты в сущности; то, что имеет свои атрибуты и много экземпляров, — сущность, а то, что является свойством другого, остаётся атрибутом. Глаголы указывают на связи.</p></details>
+    <details class="qa"><summary>Объясните на примере разницу между суррогатным и естественным ключом.</summary><p>Естественный — с бизнес-смыслом (номер кабинета, ПИНФЛ, ISBN); суррогатный — только для идентификации (автоинкрементный bemor_id). Суррогатный ключ не меняется и короткий, а естественный сохраняют с ограничением UNIQUE.</p></details>
+    <details class="qa"><summary>Почему в связи 1:N внешний ключ ставят на стороне «много»?</summary><p>Каждой записи на стороне «много» соответствует ровно одна запись со стороны «один» — одно значение в одной ячейке. Иначе пришлось бы хранить список, что нарушает 1NF.</p></details>
+    <details class="qa"><summary>Как разрешается связь M:N? Приведите примеры из клиники и HEMIS.</summary><p>Через промежуточную таблицу: Qabul(bemor_id, shifokor_id, sana, …), Baho(talaba_id, fan_id, ball). Промежуточная таблица хранит и атрибуты связи.</p></details>
+    <details class="qa"><summary>Что такое функциональная зависимость? Приведите три примера.</summary><p>Значение A однозначно определяет B: bemor_id → fio; xona_raqami → qavat; reys_kodi → время отправления.</p></details>
+    <details class="qa"><summary>Кратко назовите требования 1NF, 2NF, 3NF.</summary><p>1NF — атомарные значения, нет повторяющихся групп, есть PK; 2NF — неключевые атрибуты зависят от всего составного ключа; 3NF — неключевые атрибуты не зависят друг от друга (транзитивно).</p></details>
+    <details class="qa"><summary>Когда денормализация оправданна и когда «историческое значение» не считается повтором?</summary><p>Если важна скорость отчётов и есть механизм управления изменениями — это осознанная денормализация. Историческое значение вроде цены на момент покупки — отдельный факт, и его отличие от действующего тарифа естественно.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Проектирование баз данных, создание таблиц и связей между ними</b> (10 часов). В этом упражнении вы выполните его первую часть: для вашей системы <b>ЭР-диаграмма</b> (не менее 56 сущности), <b>словарь данных</b>, <b>Список ФД</b> В следующем упражнении вы напишете скрипт CREATE TABLE из этой модели.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). На этом занятии вы выполняете её первую часть: для системы вашего варианта <b>ER-диаграмму</b> (не менее 5–6 сущностей), <b>словарь данных</b>, <b>список FD</b> и обоснование 3NF. На следующем занятии по этой модели вы напишете скрипт CREATE TABLE.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Областной автовокзал: рейсы, автобусы, водители, пассажиры, билеты, возврата.",
    "Семейная поликлиника: пациенты, врачи, специальности, приемы, диагнозы, рецепты.",
@@ -1213,23 +1213,23 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Свойства, атрибуты и ПК правильные; предмет соответствует описанию области</td><td>2</td></tr>
-    <tr><td>Ссылки и кардинальность верны, М:Н разрешены промежуточной таблицей, ФК на месте</td><td>1</td></tr>
-    <tr><td>Список FD и обоснованность в 3NF (указан как минимум один шаг нормализации)</td><td>1</td></tr>
-    <tr><td>Полный словарь данных, чётко очерченная диаграмма в CASE</td><td>1</td></tr>
+    <tr><td>Сущности, атрибуты и PK верны и соответствуют описанию предметной области</td><td>2</td></tr>
+    <tr><td>Связи и кардинальность верны, M:N разрешены промежуточными таблицами, FK на месте</td><td>1</td></tr>
+    <tr><td>Список FD и приведение к 3NF обоснованы (показан хотя бы один шаг нормализации)</td><td>1</td></tr>
+    <tr><td>Словарь данных полный, диаграмма аккуратно начерчена в CASE-средстве</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Сначала рисовать</b>Структура ПК согласовывается с заказчиком в концептуальной модели до написания кода.</div>
-    <div><b>Концы и глаголы</b>Лошади сущности, свойства атрибуты, глаголы связи.</div>
-    <div><b>Ключи</b>PK является единым и стабильным; часто искусственный ключ, а естественный - UNIQUE.</div>
-    <div><b>Кардинализм</b>1:N в FK много сторон; M:N промежуточная таблица (Кабул, Бахо, Чипта).</div>
-    <div><b>ФД сырье</b>Нормализация начинается со списка функциональных связей.</div>
-    <div><b>3NF</b>Ключ, весь ключ и только ключ - все в одном месте.</div>
-    <div><b>Умные исключения</b>Историческое значение сохраняется, а производное - нет; денормализация является только обоснованным решением.</div>
+    <div><b>Сначала схема</b>Структуру БД согласуют с заказчиком на концептуальной модели ещё до написания кода.</div>
+    <div><b>Существительные и глаголы</b>Существительные — сущности, свойства — атрибуты, глаголы — связи.</div>
+    <div><b>Ключи</b>PK уникален и стабилен; чаще всего суррогатный id, а естественный ключ — UNIQUE.</div>
+    <div><b>Кардинальность</b>В 1:N внешний ключ на стороне «много»; M:N — промежуточная таблица (Qabul, Baho, Chipta).</div>
+    <div><b>FD — это сырьё</b>Нормализация начинается со списка функциональных зависимостей.</div>
+    <div><b>3NF</b>Ключ, весь ключ и ничего, кроме ключа, — каждый факт в одном месте.</div>
+    <div><b>Осознанные исключения</b>Историческое значение хранят, производное — нет; денормализация — только обоснованное решение.</div>
   </div>
 </section>
 <section class="final" id="natija">

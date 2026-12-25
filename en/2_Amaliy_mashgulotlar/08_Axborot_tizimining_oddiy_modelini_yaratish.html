@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "atl", "title": "Creating a simple model of an information system", "lead": "In the lecture you saw what a model is and how IDEF0, DFD and the CRUD matrix work. Today you pick up the pencil (more precisely, the mouse): you will draw a <b>context diagram</b>, a <b>level 1 DFD</b> and a <b>CRUD matrix</b> for the clinic queue system, and an <b>IDEF0 A-0</b> diagram for the bus station ticketing system. The DFD builder checks each of your arrows against the rules — like a strict chief architect.", "duration": "2 academic hours (80 minutes)", "goals": ["you can define the system boundary and draw a context diagram (level 0)", "You can decompose the context diagram into a level 1 DFD to correctly locate processes, warehouses, external objects and flows", "You can use the DFD rules (disorderly flow, black hole, miracle, equilibrium) to find errors in your model.", "You can distinguish the input, control, output and mechanism (ICOM) arrows of an IDEF0 block", "You can check the integrity of a model using CRUD matrix and automate it with SQL query", "you can make a Simple model artifact (3 diagrams + matrix) for your project"], "plan": ["Creating a simple model of an information system"], "file": "08_Axborot_tizimining_oddiy_modelini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "atl", "title": "Creating a simple model of an information system", "lead": "In the lecture you saw what a model is and how IDEF0, DFD and the CRUD matrix work. Today you pick up the pencil (more precisely, the mouse): you will draw a <b>context diagram</b>, a <b>level 1 DFD</b> and a <b>CRUD matrix</b> for the clinic queue system, and an <b>IDEF0 A-0</b> diagram for the bus station ticketing system. The DFD builder checks each of your arrows against the rules — like a strict chief architect.", "duration": "2 academic hours (80 minutes)", "goals": ["define the system boundary and draw a context diagram (level 0)", "decompose a context diagram into a level 1 DFD and place processes, data stores, external entities and flows correctly", "find errors in a model by applying DFD rules (flow without a process, “black hole”, “miracle”, balancing)", "tell apart the input, control, output and mechanism (ICOM) arrows of an IDEF0 box", "check model completeness with a CRUD matrix and automate the check with an SQL query", "prepare a “Simple model” artefact (3 diagrams + matrix) for your own project"], "plan": ["Creating a simple model of an information system"], "file": "08_Axborot_tizimining_oddiy_modelini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,19 +642,19 @@ code{color:var(--accent)}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can define the system boundary and draw a context diagram (level 0)</li><li>You can decompose the context diagram into a level 1 DFD to correctly locate processes, warehouses, external objects and flows</li><li>You can use the DFD rules (disorderly flow, black hole, miracle, equilibrium) to find errors in your model.</li><li>You can distinguish the input, control, output and mechanism (ICOM) arrows of an IDEF0 block</li><li>You can check the integrity of a model using CRUD matrix and automate it with SQL query</li><li>you can make a Simple model artifact (3 diagrams + matrix) for your project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a simple model of an information system</li></ol></div></div><div class="pyto"><p>Rule of thumb: Ask yourself two questions before you draw each comma <b>What is the data in this stream?</b> and <b>Who's going to change it?</b> If the answer is "nobody", there's no process at one end of the arrow, so it's a drawing error.</p></div></section>
-<div class="hook"><b class="q">Why do architects make drawings before they cut a brick, and programmers often don't?</b><p>A private clinic in Andijan ordered an online queue system, and the developers took two months to build a website: you'd have a patient sign up, they'd send you an SMS. <b>the Registrar</b> There's no place to enter phone records, there's no record of medical reports, there's no data for the "no-shows" report that the chief physician asks for. <b>simple model</b> So today, we're going to draw this sheet.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define the system boundary and draw a context diagram (level 0)</li><li>decompose a context diagram into a level 1 DFD and place processes, data stores, external entities and flows correctly</li><li>find errors in a model by applying DFD rules (flow without a process, “black hole”, “miracle”, balancing)</li><li>tell apart the input, control, output and mechanism (ICOM) arrows of an IDEF0 box</li><li>check model completeness with a CRUD matrix and automate the check with an SQL query</li><li>prepare a “Simple model” artefact (3 diagrams + matrix) for your own project</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating a simple model of an information system</li></ol></div></div><div class="pyto"><p>Practical class rule: before drawing each arrow, ask yourself two questions — <b>what data is in this flow?</b> and <b>who changes it?</b> If the answer is “nobody”, there is no process at either end of the arrow, so the diagram is wrong.</p></div></section>
+<div class="hook"><b class="q">Why do builders draw plans before laying bricks, while programmers often do not?</b><p>A private clinic in Andijan ordered an online queue system. The programmers built a site in two months: the patient books, an SMS arrives. On launch day it turned out that <b>the registrar</b> had nowhere to enter patients who book by phone, the doctor’s conclusion was not stored anywhere, and no data at all had been collected for the “no-show report” the chief physician was asking for. A <b>simple model</b> on one sheet of paper would have shown all of this on the very first day. Today we will draw that sheet.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">Eight illustrations of today's drawings. Tell me the definition before you open the map.</p>
+  <p class="lead-p">The 8 “bricks” of today’s diagrams. Before opening a card, try saying the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Context diagram (context diagram) is used","d":"Top of the DFD, level 0: whole system <b>one process</b> It's the boundary of a system, and it defines the outer layers of the system."},
    {"t":"External entity","d":"It's a person, an organization, or another system that is outside the system and either feeds it or receives information from it: patient, doctor, SMS gateway."},
    {"t":"Jarayon (process)","d":"Kiruvchi ma’lumotni chiquvchiga aylantiruvchi amal. Nomi — fe’l + ot: «Qabulga yozish», «Hisobot tuzish». Raqamlanadi: 1, 2, 3 yoki 1.1, 1.2."},
-   {"t":"The data store","d":"A temporary or permanent storage location for data: a table, file, folder. The label is D1, D2... Later it often becomes an MB table."},
-   {"t":"Flow of data","d":"The data that moves between two elements. <b>horse</b> There's always a process at one end of each stream."},
+   {"t":"Data store (data store)","d":"A temporary or permanent storage location for data: a table, file, folder. The label is D1, D2... Later it often becomes an MB table."},
+   {"t":"Data flow (data flow)","d":"The data that moves between two elements. <b>horse</b> There's always a process at one end of each stream."},
    {"t":"Balancing rule","d":"Low-level diagram of the relationship between high-level flows and the external world <b>exactly</b> It doesn't add or subtract."},
    {"t":"ICOM strelkalari","d":"The four sides of an IDEF0 block are Input (left, input), Control (top, control rule, norm), Output (right, output), Mechanism (bottom, performer person, program, device)."},
    {"t":"CRUD-matritsa","d":"A table of processes × data objects: C (create), R (read), U (update), D (delete) in each cell. Finds the leftover data in the model."}
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Simple model of the information system</strong> A simplified representation of a system that shows where data comes from, how it is processed, where it's stored and to whom. <b>the context diagram</b> (border), <b>DFD level one</b> (internal processes and warehouses) and <b>The CRUD matrix</b> IDEF0 opens a function from the perspective of what and who does it.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>A simple model of an information system</strong> is a simplified picture showing where the system’s data comes from, how it is processed, where it is stored and to whom it goes. In this practical class it has three layers: the <b>context diagram</b> (the boundary), a <b>level-1 DFD</b> (internal processes and data stores) and a <b>CRUD matrix</b> (a completeness check). IDEF0, meanwhile, opens up one function from the viewpoint of “what controls it and who performs it”.</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 210" role="img" aria-label="DFD characters: external object, process, store, flow">
+    <svg viewBox="0 0 720 210" role="img" aria-label="DFD symbols: external entity, process, data store, data flow">
       <defs>
         <pattern id="a08-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -676,16 +676,16 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="13">
         <rect x="25" y="55" width="130" height="60" fill="none" stroke="#7DD3FC" stroke-width="1.8"/>
         <path d="M31 61h130v60" fill="none" stroke="#7DD3FC" stroke-opacity=".5"/>
-        <text x="90" y="90" fill="#EAF4FF" text-anchor="middle">The patient</text>
-        <text x="90" y="160" fill="#7DD3FC" text-anchor="middle" font-size="12">The object of the experiment</text>
+        <text x="90" y="90" fill="#EAF4FF" text-anchor="middle">Patient</text>
+        <text x="90" y="160" fill="#7DD3FC" text-anchor="middle" font-size="12">EXTERNAL ENTITY</text>
         <text x="90" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">outside the system</text>
         <rect x="205" y="40" width="130" height="90" rx="14" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
         <path d="M205 66h130" stroke="#FDE68A" stroke-opacity=".7"/>
         <text x="270" y="59" fill="#FDE68A" text-anchor="middle" font-size="12">1</text>
-        <text x="270" y="95" fill="#EAF4FF" text-anchor="middle">Accepted</text>
+        <text x="270" y="95" fill="#EAF4FF" text-anchor="middle">Appointment</text>
         <text x="270" y="113" fill="#EAF4FF" text-anchor="middle">write</text>
         <text x="270" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">PROCESS</text>
-        <text x="270" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">verb + name</text>
+        <text x="270" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">verb + noun</text>
         <path d="M385 65h150M385 105h150M385 65v40M425 65v40" fill="none" stroke="#EAF4FF" stroke-width="1.6"/>
         <text x="405" y="90" fill="#7DD3FC" text-anchor="middle">D1</text>
         <text x="478" y="90" fill="#EAF4FF" text-anchor="middle">Table</text>
@@ -694,18 +694,18 @@ code{color:var(--accent)}
         <path d="M575 85H700" stroke="#FDE68A" stroke-width="2" marker-end="url(#a08-ar)"/>
         <text x="637" y="75" fill="#AFC6E2" text-anchor="middle" font-size="11">booking request</text>
         <text x="637" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">OQIM</text>
-        <text x="637" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">is named after a horse</text>
+        <text x="637" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">named with a noun</text>
       </g>
     </svg>
-    <figcaption><b>Figure 8.1 is shown below.</b> The four DFD symbols (GaneSarson style; the process is drawn with a circle in Yourdon style)</figcaption>
+    <figcaption><b>Figure 8.1.</b> The four symbols of a DFD (Gane–Sarson style; in Yourdon style a process is drawn as a circle)</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 8.1: The three models the three questions</div>
-  <table><thead><tr><th>Model</th><th>Which question it answers</th><th>Main rule</th><th>Where the result will be used</th></tr></thead><tbody>
-    <tr><td><b>Contextual chart</b></td><td>What does the system exchange with whom?</td><td>one process, no repositories shown</td><td>project scope , list of integrations</td></tr>
-    <tr><td><b>DFD level one</b></td><td>How does data move through the system?</td><td>37 process; process in each stream; equilibrium</td><td>modules, database tables and more</td></tr>
-    <tr><td><b>IDEF0 A-0 / A0 is</b></td><td>What controls the function, and who does it?</td><td>ICOM: left-handed access, top-down control, right-handed exit and bottom-up mechanism</td><td>business rules, roles and resources</td></tr>
-    <tr><td><b>The CRUD matrix</b></td><td>Who creates, reads, modifies and deletes each piece of data?</td><td>each object must have at least C and R</td><td>verify the model, access rights</td></tr>
+  <div class="table-wrap"><div class="cap">Table 8.1. Three models — three questions</div>
+  <table><thead><tr><th>Model</th><th>Which question it answers</th><th>Main rule</th><th>Where the result is used</th></tr></thead><tbody>
+    <tr><td><b>Context diagram</b></td><td>What does the system exchange, and with whom? Where is the boundary?</td><td>one process, data stores not shown</td><td>project scope, list of integrations</td></tr>
+    <tr><td><b>Level-1 DFD</b></td><td>How does data move inside the system?</td><td>3–7 processes; a process on every flow; balancing</td><td>modules, database tables</td></tr>
+    <tr><td><b>IDEF0 A-0 / A0</b></td><td>What controls the function and who performs it?</td><td>ICOM: input from the left, control from the top, output to the right, mechanism from the bottom</td><td>business rules, roles, resources</td></tr>
+    <tr><td><b>CRUD matrix</b></td><td>Who creates, reads, updates and deletes each piece of data?</td><td>every object must have at least C and R</td><td>checking the model, access rights</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
@@ -718,17 +718,17 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Simple model" data-sub="Practical 8">
   <h2>Creating a simple model of an information system</h2>
-  <p class="lead-p">Artifact of the operation <b>Simple model sheet</b>Here's a diagram: context diagram, DFD level 1, CRUD matrix and one IDEF0 block. first we draw it together for the clinic, then IDEF0 for the bus station, then you assemble the DFD in the constructor yourself.</p>
+  <p class="lead-p">The artefact of this practical class is the <b>“Simple model” sheet</b>: a context diagram, a level-1 DFD, a CRUD matrix and one IDEF0 block. First we draw it together for a clinic, then an IDEF0 for a bus station, and then you assemble a DFD yourself in the builder.</p>
 
-  <h3>Sample assignment 1 . Clinical queue system: from context to DFD</h3>
-  <p><b>Condition:</b> A private clinic is ordering an online queue system. The patient signs up via a website or bot, the registrar enters his phone records, the doctor enters the admission result, the system sends out a reminder via SMS through a gateway, and the registrar receives reports of "no-shows" once a month.</p>
+  <h3>Worked task 1. Clinic queue system: from context to DFD</h3>
+  <p><b>Task:</b> a private clinic is ordering an online queue system. A patient books through the website or a bot, the registrar enters those who book by phone, the doctor enters the result of the visit, the system sends a reminder through an SMS gateway, and once a month the registrar receives a “no-show” report. Build a simple model.</p>
   <ol class="steps">
-    <li><div class="st-title">Select System Boundary</div><p>Who logged out <b>outside</b>The patient, the doctor, the registrar (these people give and receive information to the system) and the SMS gateway. Who creates a doctor's schedule? If it is created in Excel and imported to us this is also an external source. Today for simplicity let's say that the registrar inserts the table.</p></li>
-    <li><div class="st-title">Draw the context diagram</div><p>One process in the center 0. Clinic queue system. What flows are there with each external object? Patient → Enrollment request, system → patient Acknowledgement (talon). Registrar → Telephone enrollment, system → registrar Report of absentees. Doctor → Diagnosis and conclusion, system → doctor Daily appointments list. The system → SMS-slut text of the note (Figure 8.2).</p></li>
-    <li><div class="st-title">Separate into processes (decomposition)</div><p>Group the flows in a context diagram by who recycles them?: writing flows → <b>1 . Writing on the receipt</b>; medical → <b>2.Conduct of admission</b>; report → <b>3 . Compilation of reports</b>. 3 processes are within the norm for grade 1 (37).</p></li>
-    <li><div class="st-title">Locate Storages</div><p>What information is waiting between processes? <b>D1 Schedule</b>; written and passed admissions <b>D2 Receipts</b>; details of the patient <b>D3 Patients with</b>. Rule: Processes don't talk to each other directly, but often through the warehouse. Procedure 1 reads today's input and procedure 2 reads it tomorrow.</p></li>
-    <li><div class="st-title">Connect flows and check balance</div><p>Each of the 7 outflows in the context diagram is level 1 <b>with the same name</b> When a new outflow occurs (e.g., payment) either add it to the context diagram or remove it from level 1.</p></li>
-    <li><div class="st-title">Check with CRUD matrix</div><p>Complete Table 8.2.There should be at least one in each storage column. <b>C</b> (who creates) and one <b>R</b> If it's just C, then that's an unnecessary archive; if it's R, then that's data coming down from the sky.</p></li>
+    <li><div class="st-title">Define the system boundary</div><p>Who is <b>outside</b> the system? The patient, the doctor, the registrar (they are people: they give data to the system and receive it) and the SMS gateway (an external service). Who draws up the doctor’s work schedule? If it is made in Excel and imported to us, that is an external source too. For simplicity today we assume the registrar enters the schedule.</p></li>
+    <li><div class="st-title">Draw the context diagram</div><p>In the centre, one process — “0. Clinic queue system”. Which flows exist with each external entity? Patient → “booking request”, system → patient “confirmation (voucher)”. Registrar → “booking by phone”, system → registrar “no-show report”. Doctor → “diagnosis and conclusion”, system → doctor “list of the day’s appointments”. System → SMS gateway “reminder text” (Figure 8.2).</p></li>
+    <li><div class="st-title">Break it into processes (decomposition)</div><p>Group the flows of the context diagram by the question “who processes them?”: flows about booking → <b>1. Book an appointment</b>; about the doctor → <b>2. Conduct the appointment</b>; the report → <b>3. Produce the report</b>. 3 processes is within the norm for level 1 (3–7).</p></li>
+    <li><div class="st-title">Find the data stores</div><p>Which data “waits” between processes? Free time slots — <b>D1 Schedule</b>; booked and completed appointments — <b>D2 Appointments</b>; patient data — <b>D3 Patients</b>. Rule: processes usually “talk” not directly but through a data store — an appointment written by process 1 today is read by process 2 tomorrow.</p></li>
+    <li><div class="st-title">Connect the flows and check the balancing</div><p>Each of the 7 external flows of the context diagram must be present at level 1 <b>under exactly the same name</b>. If a new external flow appears (for example, “payment”), either add it to the context diagram or remove it from level 1.</p></li>
+    <li><div class="st-title">Check it with a CRUD matrix</div><p>Fill in Table 8.2. Each data store column must have at least one <b>C</b> (someone creates) and one <b>R</b> (someone reads). Only C means a useless archive; only R means the data is “falling from the sky”.</p></li>
   </ol>
 
   <figure class="fig">
@@ -742,18 +742,18 @@ code{color:var(--accent)}
         <rect x="270" y="115" width="180" height="100" rx="16" fill="rgba(253,230,138,.06)" stroke="#FDE68A" stroke-width="2"/>
         <path d="M270 142h180" stroke="#FDE68A" stroke-opacity=".7"/>
         <text x="360" y="134" fill="#FDE68A" text-anchor="middle">0</text>
-        <text x="360" y="170" fill="#EAF4FF" text-anchor="middle" font-size="13">The clinic line</text>
+        <text x="360" y="170" fill="#EAF4FF" text-anchor="middle" font-size="13">Clinic queue</text>
         <text x="360" y="190" fill="#EAF4FF" text-anchor="middle" font-size="13">system</text>
-        <rect x="30" y="40" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="67" fill="#EAF4FF" text-anchor="middle">The patient</text>
-        <rect x="30" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="272" fill="#EAF4FF" text-anchor="middle">Registrar of</text>
+        <rect x="30" y="40" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="67" fill="#EAF4FF" text-anchor="middle">Patient</text>
+        <rect x="30" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="90" y="272" fill="#EAF4FF" text-anchor="middle">Registrar</text>
         <rect x="570" y="40" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="630" y="67" fill="#EAF4FF" text-anchor="middle">SMS gateway</text>
-        <rect x="570" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="630" y="272" fill="#EAF4FF" text-anchor="middle">Doctor of Medicine</text>
+        <rect x="570" y="245" width="120" height="44" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><text x="630" y="272" fill="#EAF4FF" text-anchor="middle">Doctor</text>
         <path d="M150 58C220 60 250 100 285 118" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="200" y="48" fill="#AFC6E2" font-size="11">booking request</text>
         <path d="M272 140C230 120 190 90 152 78" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="160" y="120" fill="#AFC6E2" font-size="11">tasdiq (talon)</text>
         <path d="M150 262C210 250 245 225 280 213" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
-        <text x="160" y="232" fill="#AFC6E2" font-size="11">recording by telephone</text>
+        <text x="160" y="232" fill="#AFC6E2" font-size="11">booking by phone</text>
         <path d="M300 217C280 260 220 285 152 282" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="215" y="312" fill="#AFC6E2" font-size="11">no-show report</text>
         <path d="M450 130C500 100 530 80 568 66" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
@@ -763,33 +763,33 @@ code{color:var(--accent)}
         <path d="M452 185C500 200 540 230 568 250" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="505" y="195" fill="#AFC6E2" font-size="11">daily list</text>
         <rect x="255" y="20" width="210" height="300" fill="none" stroke="#34D399" stroke-dasharray="6 5" stroke-opacity=".7"/>
-        <text x="360" y="36" fill="#34D399" text-anchor="middle" font-size="11">The boundary of the system</text>
+        <text x="360" y="36" fill="#34D399" text-anchor="middle" font-size="11">SYSTEM BOUNDARY</text>
       </g>
     </svg>
-    <figcaption><b>Figure 8.2 is the result.</b> Context diagram: 4 external objects, 7 streams. These streams should stay at level 1 with exactly the same names</figcaption>
+    <figcaption><b>Figure 8.2.</b> Context diagram: 4 external entities, 7 flows. These flows must keep exactly the same names at level 1</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 8.2: CRUD-matrix for the first degree of clinical DFD</div>
-  <table><thead><tr><th>Process</th><th>D1 Schedule</th><th>D2 Receipts</th><th>D3 Patients with</th></tr></thead><tbody>
-    <tr><td>1. Book an appointment</td><td>R, U (occupies the free time)</td><td>C from</td><td>C, R</td></tr>
-    <tr><td>2. Conduct the appointment</td><td>—</td><td>R, U (writes out the result)</td><td>R is</td></tr>
+  <div class="table-wrap"><div class="cap">Table 8.2. CRUD matrix for the clinic’s level-1 DFD</div>
+  <table><thead><tr><th>Process</th><th>D1 Schedule</th><th>D2 Appointments</th><th>D3 Patients</th></tr></thead><tbody>
+    <tr><td>1. Book an appointment</td><td>R, U (books a free slot)</td><td>C from</td><td>C, R</td></tr>
+    <tr><td>2. Conduct the appointment</td><td>—</td><td>R, U (result is written)</td><td>R is</td></tr>
     <tr><td>3. Prepare a report</td><td>—</td><td>R is</td><td>R is</td></tr>
-    <tr><td><i>Who creates D1?</i></td><td><b style="color:var(--bad)">? found!</b></td><td></td><td></td></tr>
+    <tr><td><i>Who creates D1?</i></td><td><b style="color:var(--bad)">? — found it!</b></td><td></td><td></td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">The Discovery of the Designer</span><p>The matrix returned an error on the first attempt: <b>D1 Schedule</b>There are two solutions: (a) a fourth process 4. The table is entered by the registry; (b) the table is imported from an external system (the frame section), and a new external object is added to the context diagram. <b>is agreed with the customer</b> This is the real benefit of modeling: the question was born before any code had been written.</p></div>
+  <div class="callout tip"><span class="ct">Designer’s finding</span><p>The matrix showed an error on the first attempt: <b>D1 Schedule</b> has no C — no process creates the doctor’s schedule. There are two solutions: (a) add a fourth process, “4. Maintain the schedule” (the registrar enters it); (b) import the schedule from an external system (the HR department) and add a new external entity to the context diagram. Whichever is chosen, it is <b>agreed with the customer</b> — this is the real benefit of modelling: the question arose before any code was written.</p></div>
 
-  <h3>Model assignment 2 . The bus station is located in block IDEF0 A-0</h3>
-  <p><b>Condition:</b> Describe the function of a regional bus station's In-Shop in IDEF0 notation: what goes in, what comes out, what is controlled and who does it.</p>
+  <h3>Worked task 2. Bus station: an IDEF0 A-0 block</h3>
+  <p><b>Task:</b> depict the “Sell tickets” function of a regional bus station in IDEF0 notation: what goes in, what comes out, what controls it and who performs it.</p>
   <ol class="steps">
-    <li><div class="st-title">Name the function with a verb</div><p>A0. Ticketing is one active action. Cashier or Ticket system are not names, they're mechanisms.</p></li>
-    <li><div class="st-title">Separate input and output</div><p>The entry (what can be changed) is the passenger request (direction, date), payment. The exit (outcome): ticket, checkout report, and a list of passengers for the driver.</p></li>
-    <li><div class="st-title">Find the control</div><p>What determines how a function is executed, but not consumed itself? Flight schedules, fares, ticket refund policies, policy on benefits. Test question: If this thing changes, does the outcome change, but will it be spent? If it's not spent, that's control.</p></li>
-    <li><div class="st-title">Write the mechanism</div><p>Who does it and with what: the cashier, ticketing software, POS-terminal, ticket printer. The mechanism then becomes an actor or deployment end in UML.</p></li>
-    <li><div class="st-title">Decompose to A0</div><p>Within A0, blocks 36 are: A1 Choosing a flight and place → A2 Calculating the price → A3 Accepting payment → A4 Booking a ticket.</p></li>
+    <li><div class="st-title">Name the function with a verb</div><p>“A0. Sell tickets” — one active action. “Ticket desk” or “Ticketing system” are not names; they are mechanisms.</p></li>
+    <li><div class="st-title">Separate input and output</div><p>Input (what gets transformed): the passenger’s request (route, date), payment. Output (the result): ticket, desk report, passenger list for the driver.</p></li>
+    <li><div class="st-title">Find the control</div><p>What determines how the function is performed but is not itself consumed? The trip schedule, fares, ticket refund rules, the regulation on concessions. Test question: “If this changes, does the result change while the thing itself is not used up?” — if it is not used up, it is a control.</p></li>
+    <li><div class="st-title">Write the mechanism</div><p>Who performs it and with what: cashier, ticket sales program, POS terminal, ticket printer. A mechanism later becomes an actor or a deployment node in UML.</p></li>
+    <li><div class="st-title">Decompose into A0</div><p>3–6 blocks inside A0: A1 Choose a trip and seat → A2 Calculate the price → A3 Accept payment → A4 Issue the ticket. The blocks are placed in a staircase, and the output of one becomes the input or control of the next.</p></li>
   </ol>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="Diagram IDEF0 A-0 of the ticketing function at a bus station">
+    <svg viewBox="0 0 720 300" role="img" aria-label="IDEF0 A-0 diagram of the bus station ticket sales function">
       <defs>
         <pattern id="a08-grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a08-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -797,34 +797,34 @@ code{color:var(--accent)}
       <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a08-grid3)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="270" y="105" width="180" height="90" fill="rgba(125,211,252,.05)" stroke="#7DD3FC" stroke-width="2"/>
-        <text x="360" y="148" fill="#EAF4FF" text-anchor="middle" font-size="14" font-weight="600">Sale of tickets</text>
+        <text x="360" y="148" fill="#EAF4FF" text-anchor="middle" font-size="14" font-weight="600">Sell tickets</text>
         <text x="440" y="188" fill="#7DD3FC" text-anchor="end">A0</text>
         <path d="M60 135H268M60 165H268" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
-        <text x="60" y="128" fill="#AFC6E2">request from a passenger</text>
+        <text x="60" y="128" fill="#AFC6E2">passenger request</text>
         <text x="60" y="158" fill="#AFC6E2">payment</text>
-        <text x="20" y="100" fill="#FDE68A" font-size="11">I ENTRY is</text>
+        <text x="20" y="100" fill="#FDE68A" font-size="11">I — INPUT</text>
         <path d="M452 125H660M452 150H660M452 175H660" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
-        <text x="470" y="119" fill="#AFC6E2">the ticket (QR)</text>
-        <text x="470" y="144" fill="#AFC6E2">cash account</text>
-        <text x="470" y="169" fill="#AFC6E2">list of passengers</text>
-        <text x="600" y="100" fill="#FDE68A" font-size="11">O EXIT</text>
+        <text x="470" y="119" fill="#AFC6E2">ticket (QR)</text>
+        <text x="470" y="144" fill="#AFC6E2">desk report</text>
+        <text x="470" y="169" fill="#AFC6E2">passenger list</text>
+        <text x="600" y="100" fill="#FDE68A" font-size="11">O — OUTPUT</text>
         <path d="M300 30V103M360 30V103M420 30V103" stroke="#34D399" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
-        <text x="300" y="22" fill="#AFC6E2" text-anchor="middle">flight schedule</text>
+        <text x="300" y="22" fill="#AFC6E2" text-anchor="middle">trip schedule</text>
         <text x="380" y="50" fill="#AFC6E2" text-anchor="middle">tariflar</text>
-        <text x="470" y="40" fill="#AFC6E2" text-anchor="start">return rule</text>
-        <text x="560" y="70" fill="#34D399" font-size="11">C BOSHKARUV is</text>
+        <text x="470" y="40" fill="#AFC6E2" text-anchor="start">refund rule</text>
+        <text x="560" y="70" fill="#34D399" font-size="11">C — CONTROL</text>
         <path d="M300 270V197M360 270V197M420 270V197" stroke="#7DD3FC" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
         <text x="300" y="288" fill="#AFC6E2" text-anchor="middle">kassir</text>
         <text x="380" y="262" fill="#AFC6E2" text-anchor="start">software</text>
-        <text x="440" y="288" fill="#AFC6E2" text-anchor="start">POS-terminal is</text>
-        <text x="40" y="262" fill="#7DD3FC" font-size="11">M MECHANISM is</text>
+        <text x="440" y="288" fill="#AFC6E2" text-anchor="start">POS terminal</text>
+        <text x="40" y="262" fill="#7DD3FC" font-size="11">M — MECHANISM</text>
       </g>
     </svg>
-    <figcaption><b>Figure 8.3 is shown below.</b> IDEF0 A-0: input from left, control from top, output from right, mechanism from bottom</figcaption>
+    <figcaption><b>Figure 8.3.</b> IDEF0 A-0: input from the left, control from the top, output to the right, mechanism from the bottom</figcaption>
   </figure>
 
-  <h3>Constructor: assemble the clinical DFD level 1</h3>
-  <p>Where the elements are arranged, you just draw streams. <b>Click the first element, then the second</b> arrow is drawn from the source to the receiver and named with the name of the sample (if there is no sample, then ?). You press the arrow. It's also possible to draw an illegal arrow. Check will capture it. Goal: Find all 15 required streams without breaking any rules.</p>
+  <h3>Builder: assemble the clinic’s level-1 DFD</h3>
+  <p>The elements are already placed — you only draw the flows. <b>Click the first element, then the second</b> — an arrow is drawn from source to receiver and labelled with the name from the sample (if it is not in the sample, with “?”). Click an arrow to delete it. You can also draw arrows that break the rules — “Check” will catch them. Goal: find all 15 required flows without breaking a single rule.</p>
   <div class="card" id="a08-dfd">
     <style>
       #a08-dfd svg{width:100%;height:auto;display:block;border-radius:12px;background:#0B1B33;touch-action:manipulation}
@@ -837,9 +837,9 @@ code{color:var(--accent)}
       #a08-dfd .a08-fb:empty{display:none}
       #a08-dfd .a08-st{font-family:var(--f-mono);color:var(--accent-2);font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">:ik-pazl: DFD constructor and rule checker</h4>
-    <svg viewBox="0 0 760 450" role="img" aria-label="The DFD constructor"></svg>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Check</button><button class="btn sm a08-ref" type="button">Show the template</button><button class="btn sm a08-rst" type="button">:ik-takror: Again</button><span class="a08-st"></span></div>
+    <h4 style="margin-top:0">:ik-pazl: DFD builder and rule checker</h4>
+    <svg viewBox="0 0 760 450" role="img" aria-label="DFD builder"></svg>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Check</button><button class="btn sm a08-ref" type="button">Show the sample</button><button class="btn sm a08-rst" type="button">:ik-takror: Again</button><span class="a08-st"></span></div>
     <div class="a08-fb"></div>
   </div>
   <script>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
       D3:{t:'D',nom:'D3 Bemorlar',x:190,y:272,w:150,h:34}
     };
     var REF={
-      'E1>P1':'booking request','P1>E1':'tasdiq (talon)','E3>P1':'recording by telephone',
+      'E1>P1':'booking request','P1>E1':'tasdiq (talon)','E3>P1':'booking by phone',
       'D1>P1':'bo‘sh vaqtlar','P1>D1':'time of occupancy','P1>D2':'yangi qabul','P1>D3':'yangi bemor',
       'P1>E4':'reminder text','D2>P2':'kunlik qabullar','D3>P2':'bemor kartasi','E2>P2':'diagnosis and conclusion',
       'P2>D2':'qabul natijasi','P2>E2':'daily list','D2>P3':'qabullar statistikasi','P3>E3':'no-show report'
@@ -953,7 +953,7 @@ code{color:var(--accent)}
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Browse through the model"><script type="application/json">
+  <div class="w-trials" data-title="Try to “break” the model"><script type="application/json">
   [{"t":"New external flow","task":"<p>In the context diagram, the patient only sends writing request. At level 1, the analyst added 1 to the receipt writing process by adding a flow of payment from the patient.</p>","predict":{"q":"Which rule was broken?","o":["Muvozanat qoidasi","The black hole rule","Hech qaysi","Omborlar qoidasi"],"a":0},"result":"<b>Muvozanat</b> buzildi.","why":"The bottom level is a non-flow exchange with the outside world at the top, and these two models are in conflict.","more":"Solution: If payment is really needed, add it to the context diagram and tell the client that this is an extension of the project scope (integration with a payment system separate workload)."},
    {"t":"Hisobot jarayoni","task":"<p>3. The reporting process involves flow from the D2 Inbox, but no flow out of it.</p>","predict":{"q":"What is this error called?","o":["Qora tuynuk","Mo‘jiza","Muvozanat buzilishi","This is not an error"],"a":0},"result":"<b>The Black Hole</b> This is a black hole .","why":"It's a process that is \"eating away\" information, and the result isn't getting to anyone.","more":"The forgotten output is Unattended Report → Registrar, and the reverse connection runs through this stream."},
    {"t":"IDEF0 strelkasi","task":"<p>New rule: 50% discount on tickets for children under 7 years old.</p>","predict":{"q":"In what way does this rule apply?","o":["Tepadan — boshqaruv (C)","Chapdan — kirish (I)","Pastdan — mexanizm (M)","O‘ngdan — chiqish (O)"],"a":0},"result":"<b>Boshqaruv</b> (Control).","why":"The rule determines how the ticket price is calculated, but it's not spent or changed in the process of selling.","more":"Project control arrows <b>business rules</b> Instead of hardcoding them, you store them as settings."},
@@ -961,11 +961,11 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Context diagram: system single process, surrounded by external objects; no warehouses.</li>
-    <li>At least one end of each stream in DFD <b>process</b> bo‘ladi.</li>
-    <li>A process without entrance is a miracle, without exit it's a black hole.</li>
-    <li>Balance: outflows of degree 1 = flows in the context diagram.</li>
-    <li>IDEF0: I from left, C from top, O from right, M from bottom.</li>
+    <li>Context diagram: the system is one process with external entities around it; no data stores.</li>
+    <li>In a DFD every flow has a <b>process</b> at one end at least.</li>
+    <li>A process without input is a “miracle”, one without output is a “black hole”.</li>
+    <li>Balancing: external flows at level 1 = flows of the context diagram.</li>
+    <li>IDEF0: I from the left, C from the top, O to the right, M from the bottom. CRUD: every object needs C and R.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-yurak:</span><b>Clinic</b>The CRUD matrix showed, before any code was written, that no one would be entering the doctor’s schedule.</div>
@@ -976,9 +976,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Eight tasks in easy → hard order. 17 tasks are checked automatically; 57 tasks automate model checking with SQL CASE tools work the same way internally. 8th task is an artifact of your project.</p>
+  <p class="lead-p">8 tasks in order from easy to hard. Tasks 1–7 are checked automatically; in tasks 5–7 you automate the model check with SQL — this is exactly how CASE tools work inside. Task 8 is your own project artefact.</p>
 
-  <div class="w-match" data-title="1 . The symbol and its meaning"><script type="application/json">
+  <div class="w-match" data-title="1. Symbol and its meaning"><script type="application/json">
   [["Rectangle (with shadow)","External object Source or receiver outside the system"],
    ["Round rectangle with numbers","Process action that changes the data (GaneSarson)"],
    ["Two parallel lines, left side closed","Ma’lumotlar ombori (D1, D2…)"],
@@ -988,7 +988,7 @@ code{color:var(--accent)}
    ["The single process in the context diagram","The whole system as a black box"]]
   </script></div>
 
-  <div class="w-tf" data-title="2. DFD rules: is that correct?"><script type="application/json">
+  <div class="w-tf" data-title="2. DFD rules: is it correct?"><script type="application/json">
   [{"s":"The flow between two external objects (Patient → Doctor) is shown in the DFD because it's important clinically.","a":false,"e":"This flow passes outside the boundary of the system and is not seen or processed by the system. The model shows only those flows in which the system participates."},
    {"s":"You cannot draw a direct stream from the D2 Receptionist store to the D3 Patient store.","a":true,"e":"The store is inactive: a process is needed to move the data."},
    {"s":"The name of the process could be Bemors.","a":false,"e":"Process name verb + noun: Registration of the vessel. Vessels Name of a warehouse or facility."},
@@ -997,7 +997,7 @@ code{color:var(--accent)}
    {"s":"The same warehouse may be drawn twice on the diagram (so that lines do not intersect), but with the same name and number.","a":true,"e":"Bu qabul qilingan amaliyot; takror nusxa odatda qo‘shimcha vertikal chiziq bilan belgilanadi."}]
   </script></div>
 
-  <div class="w-quiz" data-title="3 , Locate the ICOM train station ."><script type="application/json">
+  <div class="w-quiz" data-title="3. Bus station: identify the ICOM arrow"><script type="application/json">
   [{"q":"Direction and date request from a passenger for a block of retail sales","o":["Kirish (I)","Boshqaruv (C)","Chiqish (O)","Mexanizm (M)"],"a":0,"e":"The function converts that exact query into a ticket which is processed."},
    {"q":"Regulation of benefits for children and pensioners","o":["Boshqaruv (C)","Kirish (I)","Mexanizm (M)","Chiqish (O)"],"a":0,"e":"The rule affects the outcome, but it's not spent."},
    {"q":"Final report of the cashier ' s shift","o":["Chiqish (O)","Kirish (I)","Boshqaruv (C)","Mexanizm (M)"],"a":0,"e":"The result of the function is output."},
@@ -1006,7 +1006,7 @@ code{color:var(--accent)}
    {"q":"What happens when one thing is the output in the first block and control in the second?","o":["A1 Tariffing Output A2 Tariffs for retail sales","The numerator works on both A1 and A2.","A passenger query is included in both blocks","This cannot be true"],"a":0,"e":"In the A0 diagram, blocks are connected in such a way that the outcome of one function controls the next."}]
   </script></div>
 
-  <div class="w-order" data-title="4 . The procedure for building a simple model"><script type="application/json">
+  <div class="w-order" data-title="4. Order of building a simple model"><script type="application/json">
   ["Describe the purpose and limit of a system in one sentence",
    "Identification of external objects (who gives and receives information)",
    "Drawing a context diagram: single process and external flows",
@@ -1017,7 +1017,7 @@ code{color:var(--accent)}
    "Completeness check with CRUD-matrix and agreement with the customer"]
   </script></div>
 
-  <div class="w-sql" data-title="5 . CRUD-matrix: the coverage of objects" data-rows="6" data-desc="In the crude table, each process × object cell of the bus station model is (c, r, u, d 0 or 1). Find the coverage for each object: columns object, c, r, u, and d (with MAX). Sort by object name.">
+  <div class="w-sql" data-title="5. CRUD matrix: coverage of objects" data-rows="6" data-desc="The crud table holds every process × object cell of the bus station model (c, r, u, d are 0 or 1). Find the coverage for each object: columns obyekt, c, r, u, d (using MAX). Sort by object name.">
   <script type="text/plain" class="baza">
 CREATE TABLE crud (jarayon TEXT, obyekt TEXT, c INTEGER, r INTEGER, u INTEGER, d INTEGER);
 INSERT INTO crud VALUES
@@ -1041,7 +1041,7 @@ GROUP BY obyekt
 ORDER BY obyekt;
   </script></div>
 
-  <div class="w-sql" data-title="6. CRUD: omitted data" data-rows="7" data-desc="Find the objects that no process creates (no c) or no process reads (no r). Columns: object, problem 'C' if it doesn't exist, otherwise 'R' (with CASE). Sort by object.">
+  <div class="w-sql" data-title="6. CRUD: “abandoned” data" data-rows="7" data-desc="Find the objects that no process creates (no c) or no process reads (no r). Columns: obyekt, muammo — 'C yo‘q' if there is no c, otherwise 'R yo‘q' (using CASE). Sort by object.">
   <script type="text/plain" class="baza">
 CREATE TABLE crud (jarayon TEXT, obyekt TEXT, c INTEGER, r INTEGER, u INTEGER, d INTEGER);
 INSERT INTO crud VALUES
@@ -1068,9 +1068,9 @@ GROUP BY obyekt
 HAVING MAX(c) = 0 OR MAX(r) = 0
 ORDER BY obyekt;
   </script></div>
-  <div class="callout info"><span class="ct">Explain the result</span><p>No C for Flight The model requires a process of Flight Scheduling. No R for Payment Charges are written, but not used in the checkout report: either Accounting should read payments or this information is redundant. <b>the question</b>It's not a decision of the programmer.</p></div>
+  <div class="callout info"><span class="ct">Interpret the result</span><p>“Reys” has no C — the model needs a process “Maintain the trip schedule”. “To‘lov” has no R — payments are recorded but not used in the desk report: either “Produce the report” must read the payments, or this data is redundant. Both findings are <b>questions</b> to put to the customer, not decisions for the programmer to take alone.</p></div>
 
-  <div class="w-sql" data-title="7 . Balance examiner" data-rows="8" data-desc="In the flow chart, there is a context diagram of the clinic (degree = 0) and 1st-degree flows (degree = 1; external = 1 outer object related flow). Find the imbalance-disrupting flows: column name, state. Existing at degree 0, but absent in 1st-degree outer flows 'missing'; external flow at degree 1, but not present in 0th-degree 'missing'. Combine the two queries with UNION ALL.">
+  <div class="w-sql" data-title="7. Balancing checker" data-rows="8" data-desc="The oqim table holds the flows of the clinic’s context diagram (daraja = 0) and of level 1 (daraja = 1; tashqi = 1 marks a flow connected to an external entity). Find the flows that break the balancing: columns nom, holat. Present at level 0 but not among the external flows of level 1 — 'yo‘qolgan'; an external flow at level 1 that is not at level 0 — 'ortiqcha'. Combine the two queries with UNION ALL.">
   <script type="text/plain" class="baza">
 CREATE TABLE oqim (daraja INTEGER, manba TEXT, qabul TEXT, nom TEXT, tashqi INTEGER);
 INSERT INTO oqim VALUES
@@ -1103,45 +1103,45 @@ SELECT nom, 'ortiqcha' FROM oqim
 WHERE daraja = 1 AND tashqi = 1 AND nom NOT IN (SELECT nom FROM oqim WHERE daraja = 0);
   </script></div>
 
-  <h3>8.Artefact of the project: Simple model sheet</h3>
-  <p>Draw a model for your system (or the one below) where you wrote AT passport in procedure 1 on draw.io (diagrams.net) or another CASE tool. Mark what you have done:</p>
+  <h3>8. Project artefact: the “Simple model” sheet</h3>
+  <p>For the system whose “IS passport” you wrote in Practical class 1 (or the variant below), draw the model in draw.io (diagrams.net) or another CASE tool. Tick off what you have done:</p>
   <ul class="checklist">
-    <li data-pts="1">System boundary and purpose written in a single sentence</li>
-    <li data-pts="2">Context diagram: at least 3 external objects, each stream named (with a name)</li>
-    <li data-pts="2">DFD level 1: 37 numbered processes (fail + horse), at least 2 warehouses</li>
-    <li data-pts="1">No idle flow, no black hole and miracle every element has been checked</li>
-    <li data-pts="1">Balance: Level 1 external flows are the same as in context diagram</li>
-    <li data-pts="2">A CRUD matrix is constructed, with C and R for each repository (or space-explained)</li>
-    <li data-pts="1">IDEF0 A-0 block for one main function (with quadratic ICOM side)</li>
+    <li data-pts="1">The system boundary and purpose are written in one sentence</li>
+    <li data-pts="2">Context diagram: at least 3 external entities, every flow named (with a noun)</li>
+    <li data-pts="2">Level-1 DFD: 3–7 numbered processes (verb + noun), at least 2 data stores</li>
+    <li data-pts="1">No flow without a process, no “black hole” and no “miracle” — every element has been checked</li>
+    <li data-pts="1">Balancing: the external flows at level 1 are the same as in the context diagram</li>
+    <li data-pts="2">A CRUD matrix is built, with C and R for every data store (or the gap is explained)</li>
+    <li data-pts="1">An IDEF0 A-0 block for one main function (with all four ICOM sides)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Why error</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Drawing the DFD as a block diagram (if... then)</td><td>DFD shows data movement, not control</td><td>leave the conditions and order in the Activity diagram</td></tr>
-    <tr><td>The stream has no name or just information</td><td>unknown what ' s moving then MB cannot be designed</td><td>specific name: registration request, acceptance result</td></tr>
-    <tr><td>External object → repository</td><td>information is written without verification, who's responsible unknown</td><td>insert process between</td></tr>
-    <tr><td>Warehouses in the context diagram</td><td>internal structure opened without defining the boundary</td><td>warehouses starting from the 1st level</td></tr>
-    <tr><td>Draw the registry inside the system</td><td>The person is using the system, but not the process.</td><td>user external object; its work process</td></tr>
-    <tr><td>Draw a rule as an entry in IDEF0</td><td>entry is changed, but the rule does not change</td><td>Will it be spent? test: if not Control</td></tr>
-    <tr><td>Fill the CRUD matrix then</td><td>spaces appear after the code is written expensive</td><td>the condition for saying that matrix model is finished</td></tr>
+    <tr><td>Drawing a DFD like a flowchart (“if… then”)</td><td>a DFD shows the movement of data, not control</td><td>leave conditions and ordering to the Activity diagram</td></tr>
+    <tr><td>A flow with no name, or just “data”</td><td>nobody knows what is moving — the database cannot be designed later</td><td>a precise noun: “booking request”, “visit result”</td></tr>
+    <tr><td>External entity → data store</td><td>data is written without checking, and who is responsible is unknown</td><td>put a process between them</td></tr>
+    <tr><td>Data stores in the context diagram</td><td>the internal structure was opened up before the boundary was defined</td><td>data stores start from level 1</td></tr>
+    <tr><td>Drawing the registrar “inside the system”</td><td>a person uses the system but is not one of its processes</td><td>a user is an external entity; their work is a process</td></tr>
+    <tr><td>Drawing a rule as an input in IDEF0</td><td>an input is transformed, but a rule does not change</td><td>the “is it consumed?” test: if not, it is a control</td></tr>
+    <tr><td>“We will fill in the CRUD matrix later”</td><td>the gaps surface after the code is written — expensive</td><td>the matrix is a condition for saying “the model is finished”</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>A nice drawing doesn't necessarily mean it's a good drawing, but like the checker in the constructor, check each diagram before you hand it to him with three questions: Is there a process in every stream, is there an input and output in every flow, is there a C and R in every warehouse?</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>A handsome drawing is not necessarily a correct one. Like the checker in the builder, check every diagram yourself with three questions before submitting it: does every flow have a process, does every process have an input and an output, does every data store have C and R?</p></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: automated auditor of DFDs at the bus station</h3>
-    <p>The intern drew a DFD of the bus ticketing system and exported it in CASE as a table: <code>tugun(kod, nom, tur)</code> type: <code>E</code> the external object, <code>P</code> the process, <code>D</code> ombor; <code>oqim(id, manba, qabul, nom)</code>. Find all violations with a single query. Columns: <b>the object</b>, <b>cause</b>. <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: an automatic auditor for the bus station DFD</h3>
+    <p>A trainee drew a DFD of the bus station ticketing system and exported it from a CASE tool as tables: <code>tugun(kod, nom, tur)</code> — tur: <code>E</code> external entity, <code>P</code> process, <code>D</code> data store; <code>oqim(id, manba, qabul, nom)</code>. Find all rule violations with a single query. Columns: <b>obyekt</b>, <b>sabab</b>. <span class="xp">+50 XP</span></p>
     <ul>
       <li>a flow with no process at either end: obyekt = <code>'oqim ' || id</code>, sabab = <code>'jarayonsiz oqim'</code>;</li>
-      <li>no outflow process: object = name of the process, cause = <code>'qora tuynuk'</code>;</li>
-      <li>process without input: object = name of the process, cause = <code>'mo‘jiza'</code>.</li>
+      <li>a process with no outgoing flow: obyekt = the process name, sabab = <code>'qora tuynuk'</code>;</li>
+      <li>a process with no incoming flow: obyekt = the process name, sabab = <code>'mo‘jiza'</code>.</li>
     </ul>
-    <p><b>Suggestion:</b> double the flow <code>tugun</code> (for source and receiver); for processes <code>NOT EXISTS</code>three parts; <code>UNION ALL</code> This query is a small model validator, the check button itself in CASE tools.</p>
-    <div class="w-sql" data-title="DFD auditor is" data-rows="10">
+    <p><b>Tip:</b> join oqim with <code>tugun</code> twice (for the source and the receiver); use <code>NOT EXISTS</code> for processes; combine the three parts with <code>UNION ALL</code>. This query is a small “model validator”, the very same thing as the check button in CASE tools.</p>
+    <div class="w-sql" data-title="DFD auditor" data-rows="10">
     <script type="text/plain" class="baza">
 CREATE TABLE tugun (kod TEXT PRIMARY KEY, nom TEXT, tur TEXT);
 CREATE TABLE oqim (id INTEGER PRIMARY KEY, manba TEXT, qabul TEXT, nom TEXT);
@@ -1175,7 +1175,7 @@ UNION ALL
 SELECT t.nom, 'mo‘jiza' FROM tugun t
 WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
     </script></div>
-    <p>The query should return 5 rows. Then write the intern a correction request for each: For example, Cassir → 5. Add Flight Handling → D1 Flights process to stream 9; Round 4 should include Request Return from Passenger</p>
+    <p>The query should return 5 rows. Then write the trainee a proposed fix for each: for example, for flow 9 add the process “Cashier → 5. Maintain trips → D1 Trips”; process 4 needs an incoming “refund request” from the passenger.</p>
   </div>
 </section>
 
@@ -1193,20 +1193,20 @@ WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Why do we need a context diagram, and what doesn't it show?</summary><p>It defines the boundary of a system, the external objects and flows that they interact with i.e., it defines the scope of the project.</p></details>
-    <details class="qa"><summary>Name the four elements of DFD, and give an example from a clinic for each.</summary><p>External object Patient; process 1. write to receipt; warehouse D2 Receipts; flow Writing request.</p></details>
-    <details class="qa"><summary>What are black hole and miracle errors?</summary><p>A black hole is a process that has no outflow and no inflow, and a miracle is a process that produces output without any inflow, both of which imply that something was left behind in the model.</p></details>
-    <details class="qa"><summary>Explain the principle of balance.</summary><p>A bottom-level diagram is supposed to be an exchange of the top-level flows with the outside world: no new ones are added, and none are taken away.</p></details>
-    <details class="qa"><summary>Why can't an external object write directly to the store?</summary><p>The task of a process is to verify, modify, and be accountable for data.</p></details>
-    <details class="qa"><summary>State the ICOM arrows in IDEF0 on a bus station example.</summary><p>The entry is a passenger request, payment; the control is a flight schedule, fares, refund policy; the exit is a ticket, checkout; the mechanism is a cashier, program, POS-terminal.</p></details>
-    <details class="qa"><summary>How do you differentiate between access and control?</summary><p>Serve or change? Test: if a function re-engineers it into an output Entry; only if it specifies how to execute and itself doesn't change Control.</p></details>
-    <details class="qa"><summary>What kind of errors does the CRUD matrix find in a model?</summary><p>Data that no one creates (no C) or reads (no R), objects for which the deletion rule is undefined, and processes overallocated.</p></details>
+    <details class="qa"><summary>What is a context diagram for, and what does it not show?</summary><p>It shows the system boundary, the external entities and the flows exchanged with them — that is, it defines the project scope. Internal processes and data stores are not shown.</p></details>
+    <details class="qa"><summary>List the four elements of a DFD and give a clinic example of each.</summary><p>External entity — Patient; process — “1. Book an appointment”; data store — “D2 Appointments”; flow — “booking request”.</p></details>
+    <details class="qa"><summary>What are the “black hole” and “miracle” errors?</summary><p>A black hole is a process that has an incoming flow but no outgoing one. A miracle is a process that produces a result without any incoming flow. Both mean that something has been forgotten in the model.</p></details>
+    <details class="qa"><summary>Explain the balancing rule.</summary><p>A lower-level diagram must exchange with the outside world exactly the same flows as the upper level: none added, none lost.</p></details>
+    <details class="qa"><summary>Why can an external entity not write directly to a data store?</summary><p>Checking data, transforming it and being responsible for it is the job of a process. Writing without a process means unverified data and a security hole.</p></details>
+    <details class="qa"><summary>Name the ICOM arrows of IDEF0 using the bus station example.</summary><p>Input — passenger request, payment; control — trip schedule, fares, refund rules; output — ticket, desk report; mechanism — cashier, program, POS terminal.</p></details>
+    <details class="qa"><summary>How do you tell an input from a control?</summary><p>The “is it consumed or transformed?” test: if the function processes it into a result, it is an input; if it only determines how to perform and does not change itself, it is a control.</p></details>
+    <details class="qa"><summary>What errors in a model does a CRUD matrix find?</summary><p>Data that nobody creates (no C) or nobody reads (no R), objects with no defined deletion rule, and places where processes have been given excessive rights.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Learning methods of analysis and modeling of information systems</b> (10 hours) For your system <b>The Simple model sheet</b> Prepare: a context diagram, DFD level 1 (process 37), CRUD-matrix, IDEF0 A-0 and A0 (34 blocks) for one main function, and 3 questions to the client on found gaps.</p>
+  <p>The independent study topic in the course syllabus: <b>“Studying methods of analysing and modelling information systems”</b> (10 hours). For the system in your variant, prepare a <b>“Simple model” sheet</b>: a context diagram, a level-1 DFD (3–7 processes), a CRUD matrix, IDEF0 A-0 and A0 (3–4 blocks) for one main function, and 3 questions to the customer on the gaps you find. Draw the diagrams in draw.io (diagrams.net) or another CASE tool.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The online ticketing system of the regional bus station (flight, place, payment, return, driver list).",
    "The queue system of the family clinic (registration, doctor's schedule, SMS reminder, report of absentees).",
@@ -1223,10 +1223,10 @@ WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Context diagram: boundary line, external objects and named streams complete</td><td>1</td></tr>
-    <tr><td>DFD level 1: no violation of the rules (no flow, black hole, miracle), equilibrium is maintained</td><td>2</td></tr>
-    <tr><td>CRUD matrix constructed, gaps found and interpreted</td><td>1</td></tr>
-    <tr><td>IDEF0 A-0/A0: ICOM allocated correctly; reasonable questions to the customer</td><td>1</td></tr>
+    <tr><td>Context diagram: correct boundary, complete external entities and named flows</td><td>1</td></tr>
+    <tr><td>Level-1 DFD: no rules broken (no flow without a process, black hole or miracle), balancing preserved</td><td>2</td></tr>
+    <tr><td>CRUD matrix built, gaps found and explained</td><td>1</td></tr>
+    <tr><td>IDEF0 A-0/A0: ICOM correctly separated; well-founded questions to the customer</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1234,12 +1234,12 @@ WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Boundary first</b>A context diagram shows the project scope and all integration points at a glance.</div>
-    <div><b>Process in each stream</b>External objects and warehouses only "talk" through processes.</div>
-    <div><b>Entry and exit</b>A process without entrance is a miracle, and one without exit is a black hole; both are signs of something forgotten.</div>
-    <div><b>The Balance</b>As the scale goes down, detail is added while external flows remain constant.</div>
-    <div><b>ICOM</b>IDEF0 represents the function along with rules (C) and performers (M) source of business rules and roles.</div>
-    <div><b>CRUD-checking is</b>Every piece of data has to be created by someone and read by someone; the gap is a question to the customer.</div>
-    <div><b>The next step</b>External objects in the DFD become Use Case actors and processes become precedents in Process 9.</div>
+    <div><b>A process on every flow</b>External entities and data stores “talk” only through a process.</div>
+    <div><b>Input and output</b>A process without input is a miracle, without output a black hole; both are signs of something forgotten.</div>
+    <div><b>Balancing</b>As you go down a level, detail is added, while the external flows do not change.</div>
+    <div><b>ICOM</b>IDEF0 shows a function together with its rules (C) and performers (M) — a source of business rules and roles.</div>
+    <div><b>CRUD check</b>Every piece of data must be created by someone and read by someone; a gap is a question for the customer.</div>
+    <div><b>Next step</b>In Practical class 9 the external entities of the DFD turn into Use Case actors and the processes into use cases.</div>
   </div>
 </section>
 <section class="final" id="natija">

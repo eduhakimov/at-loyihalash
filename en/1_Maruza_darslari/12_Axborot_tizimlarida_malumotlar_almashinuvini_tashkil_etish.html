@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "Organizing data exchange in information systems", "lead": "When you press the “Place order” button on Uzum, dozens of messages fly within a second: the cart becomes an order, the warehouse reserves stock, the payment system debits your card, the courier service receives a task, and an SMS arrives on your phone. In this lesson, with validators, simulators and builders, we study how <b>data exchange</b> is organized between the parts of an information system and external systems — formats, protocols, synchronous and asynchronous transfer, REST API, message queues, ETL and reliability patterns.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concept of data exchange, its elements (sender, receiver, channel, format, protocol, contract) and levels", "You can compare JSON, XML, CSV and Protobuf formats to check the message contract against a schema", "Distinguish between synchronous and asynchronous transmission to calculate the response time and total availability of a call chain", "You can choose the REST API resources, HTTP methods and status codes correctly", "You can choose the integration methods (file sharing, shared MB, RPC, messages, ETL, webhook, API gateway) that are appropriate for the task.", "you can use the retry, idempotent key, timeout, circuit breaker and outbox defaults to securely switch"], "plan": ["The concept of data exchange", "Transferring data between system components", "Methods of organizing data exchange"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "Organizing data exchange in information systems", "lead": "When you press the “Place order” button on Uzum, dozens of messages fly within a second: the cart becomes an order, the warehouse reserves stock, the payment system debits your card, the courier service receives a task, and an SMS arrives on your phone. In this lesson, with validators, simulators and builders, we study how <b>data exchange</b> is organized between the parts of an information system and external systems — formats, protocols, synchronous and asynchronous transfer, REST API, message queues, ETL and reliability patterns.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of data exchange, its elements (sender, receiver, channel, format, protocol, contract) and its levels", "compare the JSON, XML, CSV and Protobuf formats and validate a message contract against a schema", "distinguish between synchronous and asynchronous transfer and calculate the response time and overall availability of a call chain", "choose REST API resources, HTTP methods and status codes correctly", "choose integration methods (file exchange, shared database, RPC, messaging, ETL, webhook, API gateway) to suit the task", "apply the retry, idempotency key, timeout, circuit breaker and outbox patterns for reliable data exchange"], "plan": ["The concept of data exchange", "Data transfer between parts of a system", "Ways of organising data exchange"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>Information Systems Design</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concept of data exchange, its elements (sender, receiver, channel, format, protocol, contract) and levels</li><li>You can compare JSON, XML, CSV and Protobuf formats to check the message contract against a schema</li><li>Distinguish between synchronous and asynchronous transmission to calculate the response time and total availability of a call chain</li><li>You can choose the REST API resources, HTTP methods and status codes correctly</li><li>You can choose the integration methods (file sharing, shared MB, RPC, messages, ETL, webhook, API gateway) that are appropriate for the task.</li><li>you can use the retry, idempotent key, timeout, circuit breaker and outbox defaults to securely switch</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of data exchange</li><li>Transferring data between system components</li><li>Methods of organizing data exchange</li></ol></div></div><div class="pyto"><p>The basic rule in integration is: <b>network is always untrusted</b>Each time you draw the arrow, ask what happens if this message doesn't arrive or arrives twice?</p></div></section>
-<div class="hook"><b class="q">Why was the same customer charged twice?</b><p>At 9 p.m., a customer clicked on the "Pay" button in Marketplace, and the app waited 10 seconds for a response, but it said "network error". double billing, angry customer and queue at the call center. The code is spelled correct, but data exchange <b>untrusted network</b> And the problem is that it's not designed to solve problems in a way where there's no idempotent key, and there's no rule of retry.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concept of data exchange, its elements (sender, receiver, channel, format, protocol, contract) and its levels</li><li>compare the JSON, XML, CSV and Protobuf formats and validate a message contract against a schema</li><li>distinguish between synchronous and asynchronous transfer and calculate the response time and overall availability of a call chain</li><li>choose REST API resources, HTTP methods and status codes correctly</li><li>choose integration methods (file exchange, shared database, RPC, messaging, ETL, webhook, API gateway) to suit the task</li><li>apply the retry, idempotency key, timeout, circuit breaker and outbox patterns for reliable data exchange</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of data exchange</li><li>Data transfer between parts of a system</li><li>Ways of organising data exchange</li></ol></div></div><div class="pyto"><p>The basic rule of integration: <b>the network is always unreliable</b>. A message may be lost, arrive twice or be delayed, or the receiver may be switched off. Whenever you draw an arrow, ask: “what happens if this message doesn't arrive, or arrives twice?”</p></div></section>
+<div class="hook"><b class="q">Why was one customer charged twice?</b><p>21:00 in the evening. A sale is on at the “Bozor” marketplace and the server is under strain. A customer pressed “Pay”, the app waited 10 seconds for a response and showed “network error”. The customer pressed again. In fact the first request had reached the payment system and the money had been taken — only the response was lost on the way back. Result: a double payment, an angry customer and a queue at the call centre. The code was written “correctly”, but the data exchange was not designed for an <b>unreliable network</b>: there was no idempotency key and no retry rule. Today we learn how to solve such problems at the design stage.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to remember the meaning of the name yourself, and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Exchange of data","d":"The process of transmitting and receiving information based on agreed formats and rules between system components or different systems."},
@@ -664,56 +664,56 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The concept of exchange" data-sub="Topic 12.1">
+<section class="sec" data-toc="The concept of data exchange" data-sub="Topic 12.1">
   <h2>The concept of data exchange</h2>
-  <p class="lead-p">In lesson 11, we divided the system into modules and drew arrows between them, and now let's look at each of these three arrows: what exactly flows through them, in what form, and according to what rules?</p>
+  <p class="lead-p">In Lecture 11 we divided the system into modules and drew arrows between them. Now we look “inside” the arrows: what exactly flows along them, in what form and by what rules?</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Exchange of data</strong> pre-agreed between components of an information system or independent information systems <b>formatting</b>, <b>the protocol</b> and <b>the contract</b> The process of transmitting, receiving and interpreting data on a contract basis. The purpose of the exchange is to use information without re-entering it where necessary by entering it once.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Data exchange</strong> is the process of transmitting, receiving and interpreting data between the components of an information system or between independent information systems on the basis of a previously agreed <b>format</b>, <b>protocol</b> and <b>contract</b>. The aim of exchange is to enter data once and use it wherever needed without re-entering it.</p></div>
 
-  <h3>Replaceable elements</h3>
+  <h3>Elements of exchange</h3>
   <figure class="fig">
-    <svg viewBox="0 0 720 220" role="img" aria-label="The data exchange elements">
+    <svg viewBox="0 0 720 220" role="img" aria-label="Elements of data exchange">
       <defs>
         <pattern id="m12-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="m12-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
       </defs>
       <rect width="720" height="220" fill="#0B1B33"/><rect width="720" height="220" fill="url(#m12-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
-        <rect x="20" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="95" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">SENDER is</text><text x="95" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">Order service</text>
+        <rect x="20" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="95" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">SENDER</text><text x="95" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">Order service</text>
         <rect x="550" y="70" width="150" height="70" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="625" y="98" fill="#7DD3FC" text-anchor="middle" font-weight="600">RECEIVER</text><text x="625" y="118" fill="#AFC6E2" text-anchor="middle" font-size="11">Warehouse service</text>
         <path d="M172 105H548" stroke="#FDE68A" stroke-width="2" marker-end="url(#m12-ar)"/>
         <rect x="270" y="86" width="180" height="38" fill="#0B1B33" stroke="#FDE68A"/><text x="360" y="104" fill="#FDE68A" text-anchor="middle">MESSAGE</text><text x="360" y="118" fill="#AFC6E2" text-anchor="middle" font-size="10">{"sku":"A12","soni":2}</text>
-        <text x="360" y="30" fill="#EAF4FF" text-anchor="middle">CONTRACT: which fields, types, commitment, version</text>
+        <text x="360" y="30" fill="#EAF4FF" text-anchor="middle">CONTRACT: which fields, types, required or not, version</text>
         <path d="M360 38V82" stroke="#AFC6E2" stroke-dasharray="4 3"/>
-        <text x="130" y="175" fill="#EAF4FF">This is the file format: JSON / XML / CSV</text>
-        <text x="130" y="195" fill="#EAF4FF">This is a list of all the different ways HTTP (S) is credited in the database.</text>
-        <text x="430" y="175" fill="#EAF4FF">CHANNEL: network, queue or file</text>
-        <text x="430" y="195" fill="#EAF4FF">Mode: synchronous or asynchronous</text>
+        <text x="130" y="175" fill="#EAF4FF">FORMAT: JSON / XML / CSV / Protobuf</text>
+        <text x="130" y="195" fill="#EAF4FF">PROTOCOL: HTTP(S), AMQP, gRPC, SFTP</text>
+        <text x="430" y="175" fill="#EAF4FF">CHANNEL: network, queue, file</text>
+        <text x="430" y="195" fill="#EAF4FF">MODE: synchronous / asynchronous</text>
       </g>
     </svg>
-    <figcaption><b>Figure 12.1 is shown below.</b> Key elements of data exchange</figcaption>
+    <figcaption><b>Fig. 12.1.</b> The main elements of data exchange</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 12.1 Elements of exchange and design questions</div>
-  <table><thead><tr><th>Element</th><th>The question to be answered in the project</th><th>Example (Healing clinic)</th></tr></thead><tbody>
-    <tr><td>Participants</td><td>Who sends, who receives, who has knowledge?</td><td>Shift service → SMS provider</td></tr>
-    <tr><td>The contract</td><td>What fields, what types, which are mandatory, and how do you version?</td><td><code>telefon</code> (optional, +998...) and <code>matn</code> (≤ 160 characters)</td></tr>
-    <tr><td>Format</td><td>What format is the data encoded in (serialization)?</td><td>JSON and UTF-8</td></tr>
-    <tr><td>Protocol and channel</td><td>How is it transported?</td><td>REST API over HTTPS is used</td></tr>
-    <tr><td>Mode</td><td>Do we expect a response?</td><td>Asynchronous: the SMS is sent in 1 minute</td></tr>
-    <tr><td>Reliability</td><td>What happens if a message is lost or duplicated?</td><td>Try again 3 times, repeat <code>xabar_id</code> to drop</td></tr>
-    <tr><td>Security</td><td>Who can send it? Is it encrypted?</td><td>API key, TLS and privacy minimization</td></tr>
+  <div class="table-wrap"><div class="cap">Table 12.1. Exchange elements and design questions</div>
+  <table><thead><tr><th>Element</th><th>The question the design must answer</th><th>Example (Shifo clinic)</th></tr></thead><tbody>
+    <tr><td>Participants</td><td>Who sends, who receives, who is the “data owner”?</td><td>Queue service → SMS provider</td></tr>
+    <tr><td>Tuition contract</td><td>Which fields, which types, which are required? How is versioning done?</td><td><code>telefon</code> (required, +998…), <code>matn</code> (≤ 160 characters)</td></tr>
+    <tr><td>Format</td><td>In what form is the data encoded (serialization)?</td><td>JSON, UTF-8</td></tr>
+    <tr><td>Protocol and channel</td><td>By which transport is it sent?</td><td>A REST API over HTTPS</td></tr>
+    <tr><td>Mode</td><td>Is a response expected? How quickly?</td><td>Asynchronous: it's enough if the SMS goes out within 1 minute</td></tr>
+    <tr><td>Reliability</td><td>What happens if a message is lost or duplicated?</td><td>Retry 3 times, discard duplicates by <code>xabar_id</code></td></tr>
+    <tr><td>Security</td><td>Who is allowed to send? Is the data protected?</td><td>API key, TLS, minimising personal data</td></tr>
   </tbody></table></div>
 
-  <h3>Degrees of substitution</h3>
+  <h3>Levels of exchange</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">:ik-kubik: Within a system</h4><p style="margin:0;font-size:.92rem">Among the modules and services: Order → Warehouse. The contract is controlled by a single team, relatively easy to modify.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-bino: Within an organization</h4><p style="margin:0;font-size:.92rem">The different systems of an organization: the HEMIS at a university, the library, accounting, access control.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-globus: Tashkilotlararo</h4><p style="margin:0;font-size:.92rem">B2B, G2B, G2G: marketplays banks, clinics insurance companies, interagency e-government exchanges.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kubik: Within a system</h4><p style="margin:0;font-size:.92rem">Between modules and services: Order → Warehouse. One team controls the contract, so changing it is relatively easy.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-bino: Within an organization</h4><p style="margin:0;font-size:.92rem">Different systems of one organisation: at a university, HEMIS, the library, accounting, the access control system.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Tashkilotlararo</h4><p style="margin:0;font-size:.92rem">B2B, G2B, G2G: marketplace ↔ bank, clinic ↔ insurance company, interagency e-government exchange. The contract is an official document and changes slowly.</p></div>
   </div>
-  <div class="callout info"><span class="ct">Semantic compatibility</span><p>The same format doesn't necessarily mean the same understanding. <code>status: 2</code> So, the contract of exchange is a contract between two parties that has been signed by one party. <b>references</b> (classifiers), units of measure (soum or tiyin?), date format (ISO 8601: <code>2026-11-28T14:30:00+05:00</code>) and the time zone is accurate. <b>semantic interoperability</b> It says,</p></div>
+  <div class="callout info"><span class="ct">Semantic compatibility</span><p>The same format doesn't yet mean understanding. In one system <code>status: 2</code> may mean “paid”, in another “cancelled”. So the exchange contract states precisely the <b>reference data</b> (classifiers), units of measurement (soum or tiyin?), the date format (ISO 8601: <code>2026-11-28T14:30:00+05:00</code>) and the time zone. This is called <b>semantic interoperability</b>.</p></div>
 
-  <h3>Formats of data</h3>
-  <p>Compare how the same information UniSystem student looks in different formats:</p>
+  <h3>Data formats</h3>
+  <p>Compare how the same data — “a student in UniTizim” — looks in different formats:</p>
   <div class="tabs">
     <div class="tab" data-label="JSON">
       <pre class="code"><span class="code-cap">JSON</span>{
@@ -724,7 +724,7 @@ code{color:var(--accent)}
   "grant": true,
   "fanlar": ["Axborot tizimlarini loyihalash", "Bulutli texnologiyalar"]
 }</pre>
-      <p>Compact, easy to read, browser friendly and supports almost all languages natively. <b>JSON Schema is</b>This is standard practice in REST APIs.</p>
+      <p>Compact, easy to read, supported natively by browsers and almost all languages. The schema is <b>JSON Schema</b>. Standard practice in REST APIs.</p>
     </div>
     <div class="tab" data-label="XML">
       <pre class="code"><span class="code-cap">XML</span>&lt;talaba id="105"&gt;
@@ -737,13 +737,13 @@ code{color:var(--accent)}
     &lt;fan&gt;Bulutli texnologiyalar&lt;/fan&gt;
   &lt;/fanlar&gt;
 &lt;/talaba&gt;</pre>
-      <p>Large but rigid schematic (<b>XSD</b>It is still widely used in banking, government and corporate systems (SOAP services).</p>
+      <p>Large in size, but offers a strict schema (<b>XSD</b>), namespaces and digital signatures (XML Signature). Still widely used in banking, government and corporate systems (SOAP services).</p>
     </div>
     <div class="tab" data-label="CSV">
       <pre class="code"><span class="code-cap">CSV</span>id;fio;guruh;kurs;grant
 105;Karimova Madina;KI-21;2;1
 106;Toshpo‘latov Jasur;KI-21;2;0</pre>
-      <p>The simplest format for bulk data in tabular form (Excel, reports, bank transfers). Cannot represent internal structures; separator and encoding (UTF-8 or other) must be agreed upon separately.</p>
+      <p>The simplest format for bulk tabular data (Excel, reports, bank statements). It cannot express nested structures; the delimiter and encoding (UTF-8 or other) are agreed separately.</p>
     </div>
     <div class="tab" data-label="Protobuf">
       <pre class="code"><span class="code-cap">talaba.proto</span>syntax = "proto3";
@@ -755,18 +755,18 @@ message Talaba {
   bool   grant  = 5;
   repeated string fanlar = 6;
 }</pre>
-      <p>Developed by Google <b>binary (binary)</b> format: the fields are encoded by a number rather than a name, so it's very compact and fast. gRPC's basic format. Disadvantage: human readability is limited, no schema interpretation possible.</p>
+      <p>A <b>binary</b> format developed by Google: fields are encoded by numbers rather than names, so it is very compact and fast. The main format of gRPC. Drawback: a person cannot read it, and it cannot be interpreted without the schema.</p>
     </div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 12.2 - Comparison of the formats</div>
-  <table><thead><tr><th>Criterion</th><th>JSON</th><th>XML</th><th>CSV</th><th>The prototype</th></tr></thead><tbody>
-    <tr><td>Reading (for human)</td><td>Good</td><td>Mean</td><td>Good (table)</td><td>None (two)</td></tr>
+  <div class="table-wrap"><div class="cap">Table 12.2. Comparing formats</div>
+  <table><thead><tr><th>Criterion</th><th>JSON</th><th>XML</th><th>CSV</th><th>Protobuf</th></tr></thead><tbody>
+    <tr><td>Readability (for humans)</td><td>Good</td><td>Moderately often</td><td>Good (table)</td><td>No (binary)</td></tr>
     <tr><td>Size</td><td>Medium</td><td>Large</td><td>Small</td><td>Smallest</td></tr>
-    <tr><td>The internal structure</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
-    <tr><td>Schema</td><td>JSON Schema (optional) This is the</td><td>XSD (secondary)</td><td>No</td><td>.proto (required)</td></tr>
-    <tr><td>Typical use</td><td>REST API and mobile apps</td><td>SOAP, banking and government systems</td><td>Mass exports, reports</td><td>Internal microservices (gRPC) is the</td></tr>
+    <tr><td>Nested structure</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Schema</td><td>JSON Schema (optional)</td><td>XSD (strict)</td><td>No</td><td>.proto (required)</td></tr>
+    <tr><td>Typical use</td><td>REST APIs, mobile apps</td><td>SOAP, banks, government systems</td><td>Bulk export, reports</td><td>Internal microservices (gRPC)</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-1" data-title="One object three formats" data-desc="The student object is serialized to JSON, XML and CSV and sized in bytes. Try changing the number of students (n).">
+  <div class="w-py" id="py-1" data-title="One object — three formats" data-desc="A student object is serialized to JSON, XML and CSV, and their sizes in bytes are compared. Try changing the number of students (n).">
   <script type="text/plain" class="kod">
 import json, csv, io
 import xml.etree.ElementTree as ET
@@ -793,8 +793,8 @@ for nom, s in (("JSON", j), ("XML", x), ("CSV", c)):
     print(f"{nom:5} {len(s.encode('utf-8')):6} bayt")
   </script></div>
 
-  <h3>Contract validator: check the message by schema</h3>
-  <p>The most common error in an exchange is contract violation: text instead of number, no mandatory field, sum not matching. <b>checks according to scheme</b> And here's a marketplace that says, "I don't know. <code>BuyurtmaYaratildi</code> The contract and error events are fully reported. Correct the message and <b>Checking out</b>You can click on it.</p>
+  <h3>Contract validator: check a message against the schema</h3>
+  <p>The most common error in exchange is a contract violation: text instead of a number, a missing required field, a total that doesn't add up. So the receiver <b>validates every message against the schema</b> and rejects a faulty one. Below are the contract of Bozor's <code>BuyurtmaYaratildi</code> event and a message full of errors. Fix the message and press <b>Check</b>.</p>
   <div class="card" id="m12-json">
     <style>
       #m12-json .m12-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -807,8 +807,8 @@ for nom, s in (("JSON", j), ("XML", x), ("CSV", c)):
     </style>
     <h4 style="margin-top:0">:ik-hujjat: Contract validator: BuyurtmaYaratildi v1</h4>
     <div class="m12-g">
-      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">Message (may be edited):</div><textarea class="m12-ta" spellcheck="false"></textarea></div>
-      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">The contract (scheme):</div><pre class="m12-sx">buyurtma_id : butun son, &gt; 0       (majburiy)
+      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">Message (you can edit it):</div><textarea class="m12-ta" spellcheck="false"></textarea></div>
+      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">Contract (schema):</div><pre class="m12-sx">buyurtma_id : butun son, &gt; 0       (majburiy)
 mijoz_id    : butun son, &gt; 0       (majburiy)
 valyuta     : "UZS"                 (majburiy)
 summa       : son, ≥ 0, so‘mda      (majburiy)
@@ -870,43 +870,43 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </script></div>
 </section>
 
-<section class="sec" data-toc="Pass between sections" data-sub="Topic 12.2">
-  <h2>Transferring data between system components</h2>
-  <p class="lead-p">Data is transmitted between sections in two main modes: <b>synchronous</b> Call and wait for a response, and <b>asynchronously</b> Leave a message on Telegram. Choosing which one determines the speed, reliability and user experience of the system.</p>
+<section class="sec" data-toc="Transfer between parts" data-sub="Topic 12.2">
+  <h2>Data transfer between parts of a system</h2>
+  <p class="lead-p">Data moves between parts in two basic modes: <b>synchronous</b> — “call and wait for the answer” — and <b>asynchronous</b> — “leave a message on Telegram”. Which one you choose determines the system's speed, reliability and user experience.</p>
 
-  <h3>Synchronously transmit: request response</h3>
-  <p>In synchronous mode, the caller sends a request and waits for a response (or timeout). The most common types are:</p>
+  <h3>Synchronous transfer: request–response</h3>
+  <p>In synchronous mode the caller sends a request and waits until a response arrives (or the timeout expires). Its most widespread forms are:</p>
   <ul>
-    <li><b>REST over HTTP (S)</b> resources and HTTP methods; JSON. A standard for open and mobile APIs.</li>
-    <li><b>gRPC</b> Remote procedure call (RPC) with Protobuf over HTTP/2; fast and tightly typed between internal services.</li>
-    <li><b>SOAP</b> An XML-based protocol, defined by WSDL; found in banking and government integrations.</li>
-    <li><b>GraphQL is</b> the client indicates which fields are required in the query; convenient for complex mobile screens.</li>
+    <li><b>REST over HTTP(S)</b> — resources and HTTP methods; JSON. The standard for public and mobile APIs.</li>
+    <li><b>gRPC</b> — remote procedure calls (RPC) with Protobuf over HTTP/2; fast and strictly typed between internal services.</li>
+    <li><b>SOAP</b> is an XML-based protocol described with WSDL; you will meet it in banking and government integrations.</li>
+    <li><b>GraphQL</b> lets the client state in the request exactly which fields it needs; convenient for complex mobile screens.</li>
   </ul>
 
   <h3>REST and HTTP: methods and status codes</h3>
   <div class="grid c2">
-    <div class="table-wrap"><div class="cap">Table 12.3 HTTP methods</div>
-    <table><thead><tr><th>Method</th><th>Meaning</th><th>Safe and secure</th><th>The Idempotent</th></tr></thead><tbody>
-      <tr><td><code>GET</code></td><td>Read the resource</td><td>Yes</td><td>Yes</td></tr>
-      <tr><td><code>POST</code></td><td>Creating a new resource / action</td><td>No</td><td>No</td></tr>
-      <tr><td><code>PUT</code></td><td>Overwrite the entire resource</td><td>No</td><td>Yes</td></tr>
-      <tr><td><code>PATCH</code></td><td>Partial change of the resource</td><td>No</td><td>Not Guaranteed</td></tr>
-      <tr><td><code>DELETE</code></td><td>Delete the resource</td><td>No</td><td>Yes</td></tr>
+    <div class="table-wrap"><div class="cap">Table 12.3. HTTP methods</div>
+    <table><thead><tr><th>Method</th><th>Meaning</th><th>Safe</th><th>Idempotent</th></tr></thead><tbody>
+      <tr><td><code>GET</code></td><td>Read a resource</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td><code>POST</code></td><td>Create a new resource / perform an action</td><td>No</td><td>No</td></tr>
+      <tr><td><code>PUT</code></td><td>Replace a resource completely</td><td>No</td><td>Yes</td></tr>
+      <tr><td><code>PATCH</code></td><td>Modify a resource partially</td><td>No</td><td>Not guaranteed</td></tr>
+      <tr><td><code>DELETE</code></td><td>Delete a resource</td><td>No</td><td>Yes</td></tr>
     </tbody></table></div>
-    <div class="table-wrap"><div class="cap">Table 12.4 - Codes of basic condition</div>
+    <div class="table-wrap"><div class="cap">Table 12.4. Main status codes</div>
     <table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>
-      <tr><td><code>200 OK</code></td><td>Successfully, there's a response body.</td></tr>
-      <tr><td><code>201 Created</code></td><td>New resource created</td></tr>
-      <tr><td><code>204 No Content</code></td><td>Successful, no body (e.g., when deleting)</td></tr>
-      <tr><td><code>400 Bad Request</code></td><td>The query is invalid (contract broken)</td></tr>
-      <tr><td><code>401 Unauthorized</code></td><td>Unauthenticated or invalid</td></tr>
-      <tr><td><code>403 Forbidden</code></td><td>User identified but not authorized</td></tr>
+      <tr><td><code>200 OK</code></td><td>Success, the response has a body</td></tr>
+      <tr><td><code>201 Created</code></td><td>A new resource has been created</td></tr>
+      <tr><td><code>204 No Content</code></td><td>Success, no body (for example, on deletion)</td></tr>
+      <tr><td><code>400 Bad Request</code></td><td>Bad request (the contract is violated)</td></tr>
+      <tr><td><code>401 Unauthorized</code></td><td>Authentication is missing or invalid</td></tr>
+      <tr><td><code>403 Forbidden</code></td><td>The user is identified but has no permission</td></tr>
       <tr><td><code>404 Not Found</code></td><td>Resource not found</td></tr>
-      <tr><td><code>409 Conflict</code></td><td>Conflict of state (re-recording, unoccupied seat)</td></tr>
-      <tr><td><code>5xx</code></td><td>Server error (503 is temporarily unavailable)</td></tr>
+      <tr><td><code>409 Conflict</code></td><td>State conflict (duplicate record, seat already taken)</td></tr>
+      <tr><td><code>5xx</code></td><td>Server error (503 means temporarily unavailable)</td></tr>
     </tbody></table></div>
   </div>
-  <p>URL in REST <b>the resource</b> (name) and the verb <b>method</b> (feel) is given by: <code>POST /students</code>, not <code>/createStudent</code>Resources can be hierarchical: <code>/students/105/grades</code> The grades of 105 students.</p>
+  <p>In REST the URL names the <b>resource</b> (a noun), while the action is given by the <b>method</b> (a verb): <code>POST /students</code>, not <code>/createStudent</code>. Resources can be hierarchical: <code>/students/105/grades</code> means the grades of student 105.</p>
 
   <div class="card" id="m12-rest">
     <style>
@@ -920,7 +920,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       @media(max-width:640px){#m12-rest .m12-row{grid-template-columns:1fr 1fr}#m12-rest .m12-row .tx{grid-column:1/-1}}
     </style>
     <h4 style="margin-top:0">:ik-asbob: REST builder: UniTizim API</h4>
-    <p style="margin-top:0;font-size:.9rem">Proper for each action <b>HTTP method</b> and the server should return <b>state code</b>Select the number.</p>
+    <p style="margin-top:0;font-size:.9rem">For each operation, choose the right <b>HTTP method</b> and the <b>status code</b> the server should return.</p>
     <div class="m12-list"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m12-rchk" type="button">:ik-tekshir: Check</button><button class="btn sm m12-rrs" type="button">:ik-takror: Again</button></div>
     <div class="m12-res"></div>
@@ -963,11 +963,11 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   })();
   </script>
 
-  <h3>Asynchronous transmission: messages and events</h3>
-  <p>The sender of an asynchronous message <b>to the mediator</b> There are two main models: one is the message broker, which sends a message to a recipient and then receives it when the recipient wants it.</p>
+  <h3>Asynchronous transfer: messages and events</h3>
+  <p>In asynchronous mode the sender hands a message to an <b>intermediary</b> (a message broker) and carries on with its work. The receiver picks the message up when it is convenient. There are two main models:</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Queue (point-to-point)</h4><p style="margin:0;font-size:.92rem">Each message is <b>one</b> To distribute tasks: PDF-document creation is divided among 3 workers, for example the RabbitMQ queue, Amazon SQS.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Publish/subscribe</h4><p style="margin:0;font-size:.92rem">The event <b>all of them</b> Subscribe to Storage, Notifications and Analytics for the event ContactCreated.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Queue (point-to-point)</h4><p style="margin:0;font-size:.92rem">Each message is received by <b>one</b> consumer. It is used to distribute tasks: “generate a PDF certificate” jobs are split among 3 workers. Examples: a RabbitMQ queue, Amazon SQS.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Publish/subscribe</h4><p style="margin:0;font-size:.92rem">An event is received by <b>all</b> subscribers. Warehouse, Notifications and Analytics subscribe to the “OrderCreated” event. The sender knows nothing about them, so coupling is as low as it gets. Example: Kafka topics.</p></div>
   </div>
   <figure class="fig">
     <svg viewBox="0 0 720 300" role="img" aria-label="Synchronous and asynchronous order flow">
@@ -977,8 +977,8 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       </defs>
       <rect width="720" height="300" fill="#0B1B33"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11">
-        <text x="20" y="22" fill="#FDE68A" font-weight="600">A) The chain of sinks</text>
-        <rect x="20" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="51" fill="#EAF4FF" text-anchor="middle">Application</text>
+        <text x="20" y="22" fill="#FDE68A" font-weight="600">A) SYNCHRONOUS CHAIN</text>
+        <rect x="20" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="51" fill="#EAF4FF" text-anchor="middle">App</text>
         <rect x="140" y="34" width="90" height="26" fill="none" stroke="#EAF4FF"/><text x="185" y="51" fill="#EAF4FF" text-anchor="middle">Order</text>
         <rect x="270" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="310" y="51" fill="#EAF4FF" text-anchor="middle">Warehouse</text>
         <rect x="390" y="34" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="430" y="51" fill="#EAF4FF" text-anchor="middle">Payment</text>
@@ -989,25 +989,25 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
         <path d="M187 102H428" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
         <path d="M187 116H548" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
         <path d="M183 132H62" stroke="#FDE68A" stroke-dasharray="5 3" marker-end="url(#m12-a1)"/>
-        <text x="600" y="80" fill="#AFC6E2">Response time =</text><text x="600" y="96" fill="#AFC6E2">all calls</text><text x="600" y="112" fill="#AFC6E2">and SMS</text><text x="600" y="128" fill="#AFC6E2">if deleted error</text>
-        <text x="20" y="172" fill="#7DD3FC" font-weight="600">B) ASINCHRON (BETWEEN the two conditions)</text>
-        <rect x="20" y="184" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="201" fill="#EAF4FF" text-anchor="middle">Application</text>
+        <text x="600" y="80" fill="#AFC6E2">Response time =</text><text x="600" y="96" fill="#AFC6E2">the sum of all</text><text x="600" y="112" fill="#AFC6E2">calls; if SMS</text><text x="600" y="128" fill="#AFC6E2">is down, error</text>
+        <text x="20" y="172" fill="#7DD3FC" font-weight="600">B) ASYNCHRONOUS (VIA EVENT)</text>
+        <rect x="20" y="184" width="80" height="26" fill="none" stroke="#EAF4FF"/><text x="60" y="201" fill="#EAF4FF" text-anchor="middle">App</text>
         <rect x="140" y="184" width="90" height="26" fill="none" stroke="#EAF4FF"/><text x="185" y="201" fill="#EAF4FF" text-anchor="middle">Order</text>
-        <rect x="280" y="226" width="150" height="34" rx="16" fill="none" stroke="#7DD3FC"/><text x="355" y="247" fill="#7DD3FC" text-anchor="middle">The Broker (topic)</text>
+        <rect x="280" y="226" width="150" height="34" rx="16" fill="none" stroke="#7DD3FC"/><text x="355" y="247" fill="#7DD3FC" text-anchor="middle">Broker (topic)</text>
         <rect x="480" y="190" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="206" fill="#EAF4FF" text-anchor="middle">Warehouse</text>
         <rect x="480" y="230" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="246" fill="#EAF4FF" text-anchor="middle">SMS</text>
         <rect x="480" y="270" width="90" height="24" fill="none" stroke="#EAF4FF"/><text x="525" y="286" fill="#EAF4FF" text-anchor="middle">Analytics</text>
         <path d="M102 197H138" stroke="#FDE68A" marker-end="url(#m12-a1)"/>
-        <path d="M200 212L300 228" stroke="#7DD3FC" marker-end="url(#m12-a2)"/><text x="196" y="236" fill="#7DD3FC" font-size="10">Order created</text>
+        <path d="M200 212L300 228" stroke="#7DD3FC" marker-end="url(#m12-a2)"/><text x="196" y="236" fill="#7DD3FC" font-size="10">OrderCreated</text>
         <path d="M432 238L478 204M432 243H478M432 250L478 280" stroke="#7DD3FC" marker-end="url(#m12-a2)"/>
-        <text x="600" y="200" fill="#AFC6E2">Appendix only</text><text x="600" y="216" fill="#AFC6E2">Order reply</text><text x="600" y="232" fill="#AFC6E2">waits; if SMS is off,</text><text x="600" y="248" fill="#AFC6E2">message is in queue</text><text x="600" y="264" fill="#AFC6E2">waits</text>
+        <text x="600" y="200" fill="#AFC6E2">The app waits</text><text x="600" y="216" fill="#AFC6E2">only for the Order</text><text x="600" y="232" fill="#AFC6E2">reply; if SMS is down,</text><text x="600" y="248" fill="#AFC6E2">message stays queued</text><text x="600" y="264" fill="#AFC6E2">waits</text>
       </g>
     </svg>
-    <figcaption><b>Figure 12.2 is shown below.</b> Same ordering process: synchronous chain (A) and asynchronous distribution through event (B)</figcaption>
+    <figcaption><b>Fig. 12.2.</b> The same ordering process: a synchronous chain (A) and asynchronous distribution via an event (B)</figcaption>
   </figure>
 
-  <h3>Simulator: the cost of a synchronous chain</h3>
-  <p>A synchronous call chain has two tasks: <b>response times are added</b> and <b>increases availability</b>. If each service in the chain runs 99.9% of the time, five together is about 0.999<sup>5</sup> ≈ 99.5% yields about 3.6 hours of downtime per month. Below is the result of synchronizing or asynchronizing each call for a request to give an order in Marketplace. <b>the model</b>.</p>
+  <h3>Simulator: the price of a synchronous chain</h3>
+  <p>A chain of synchronous calls pays two “taxes”: <b>response times add up</b> and <b>availability multiplies</b>. If every service in the chain is up 99.9% of the time, five of them together give roughly 0.999<sup>5</sup> ≈ 99.5%, which is close to 3.6 hours of downtime a month. Below, make each call of Bozor's “Place order” request synchronous or asynchronous and watch the result. The figures are <b>illustrative</b>.</p>
   <div class="card" id="m12-zanjir">
     <style>
       #m12-zanjir .m12-sv{display:flex;flex-direction:column;gap:6px}
@@ -1028,9 +1028,9 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     <div class="m12-sv"></div>
     <div class="m12-k">
       <div><b class="m12-t">0</b><span>user waiting time, ms</span></div>
-      <div><b class="m12-a">0</b><span>Whether to Give a Call</span></div>
-      <div><b class="m12-d">0</b><span>stopping (30 days), minute</span></div>
-      <div><b class="m12-q">0</b><span>asynchronous calls</span></div>
+      <div><b class="m12-a">0</b><span>availability of “Place order”</span></div>
+      <div><b class="m12-d">0</b><span>downtime per month (30 days), minutes</span></div>
+      <div><b class="m12-q">0</b><span>asynchronous (queued) calls</span></div>
     </div>
     <div class="m12-o"></div>
   </div>
@@ -1065,64 +1065,64 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     draw();
   })();
   </script>
-  <div class="callout warn"><span class="ct">Attention</span><p>Asynchrony is not a coincidence. <b>finally compatibility</b>This leads to eventual consistency: in a few seconds, different services can see the data differently. A synchronous call or a clear hold is needed where the user must know the result immediately (payment outcome, seat reservation).</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>Asynchrony is not free. It leads to <b>eventual consistency</b>: for a few seconds different services may see the data differently. You also have to design for message ordering, duplicate delivery and dead letters (DLQ). Where the user must know the result at once (a payment outcome, a seat booking), you need a synchronous call or an explicit waiting state.</p></div>
 
-  <h3>Other transmission methods</h3>
-  <div class="table-wrap"><div class="cap">Table 12.5 - Additional mechanisms</div>
+  <h3>Other transfer methods</h3>
+  <div class="table-wrap"><div class="cap">Table 12.5. Additional mechanisms</div>
   <table><thead><tr><th>Mechanism</th><th>How it works</th><th>When convenient</th></tr></thead><tbody>
-    <tr><td><b>The Webhook</b> (reverse call)</td><td>The external system sends an HTTP POST to our URL when there is an event</td><td>The payment system sends the message Payment received; Telegram-bot receives new messages</td></tr>
-    <tr><td><b>Polling</b> (requested)</td><td>The customer asks, "Is there something new every N seconds?"</td><td>Simple, but too many unnecessary requests; without a webhook</td></tr>
-    <tr><td><b>WebSocket or SSE</b></td><td>Server sends to client in real-time over a persistent connection</td><td>Courier movement on the map, chat, online queue table</td></tr>
-    <tr><td><b>File exchanges</b></td><td>CSV/XML file to be inserted into SFTP or object store</td><td>Late bank registers, mass exports</td></tr>
-    <tr><td><b>Streaming of data</b></td><td>Events are processed as a continuous stream (Kafka)</td><td>Click analytics and real-time fraud detection</td></tr>
+    <tr><td><b>Webhook</b> (callback)</td><td>When an event happens, the external system sends an HTTP POST to our URL</td><td>A payment system sends a “payment successful” message; a Telegram bot receives new messages</td></tr>
+    <tr><td><b>Polling</b> (repeated asking)</td><td>The client asks “anything new?” every N seconds</td><td>Simple, but with many needless requests; used when there is no webhook</td></tr>
+    <tr><td><b>WebSocket / SSE</b></td><td>The server pushes data to the client in real time over a persistent connection</td><td>A courier moving on a map, chat, a live queue board</td></tr>
+    <tr><td><b>File exchange</b></td><td>A CSV/XML file is placed on SFTP or in object storage</td><td>Nightly bank registers, bulk export</td></tr>
+    <tr><td><b>Data streaming</b></td><td>Events are processed as a continuous stream (Kafka)</td><td>Click analytics, real-time fraud detection</td></tr>
   </tbody></table></div>
 
-  <div class="w-match" data-title="Pair status and transmission method"><script type="application/json">
+  <div class="w-match" data-title="Match each situation with a transfer method"><script type="application/json">
   [["Click should immediately report the payment to marketplays","Webhook (HTTP POST to our URL)"],["The mobile app opens the list of student grades","Synchronous REST: GET /students/105/grades is also supported"],["Storage, SMS and Analytics should receive the event CreatedSignup","Publisher (topic)"],["Sending a register of 20,000 contract payments to the bank at night","File exchange (CSV, SFTP)"],["The queue number is updated in real time on the clinic table","WebSocket / SSE"],["1000 PDFs to be distributed among 4 workers","Queue (point-to-point)"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Methods of organization" data-sub="Topic 12.3">
-  <h2>Methods of organizing data exchange</h2>
-  <p class="lead-p">Now we move from the question "How do two services talk?" to the question "How does the entire landscape of systems integrate, and how reliable is this exchange?"</p>
+<section class="sec" data-toc="Ways of organising integration" data-sub="Topic 12.3">
+  <h2>Ways of organising data exchange</h2>
+  <p class="lead-p">Now we move from the question “how do two services talk?” to “how is a whole landscape of systems integrated, and how is that exchange made reliable?”</p>
 
-  <h3>The Four Classical Modes of Integration</h3>
-  <p>In their book Enterprise Integration Patterns (2003), G. Hohpe and B. Woolf identified four main ways to integrate enterprise systems, which are still the starting point of any integration project today:</p>
-  <div class="table-wrap"><div class="cap">Table 12.6 - Methods of integration</div>
-  <table><thead><tr><th>Style</th><th>Description</th><th>Advantage</th><th>Drawback</th></tr></thead><tbody>
-    <tr><td><b>File exchanges</b></td><td>One system writes, the other reads</td><td>Simple, self-contained systems, large scale</td><td>Delay (days), format conflict, and file half-written</td></tr>
-    <tr><td><b>General data base</b></td><td>Systems use one MB</td><td>The data is always relevant, fast</td><td>Strong dependence, difficult to change the pattern, clash of clans</td></tr>
-    <tr><td><b>Calling from a distance (RPC / API)</b></td><td>The system calls someone else ' s function over the network</td><td>Real time, specific contract</td><td>Time dependence, chain failure</td></tr>
-    <tr><td><b>Exchange of messages</b></td><td>Messages are sent asynchronously through the broker</td><td>Low dependence, load alignment and reliability</td><td>Complexity, eventually consistency, hard to follow.</td></tr>
+  <h3>Four classic integration styles</h3>
+  <p>In “Enterprise Integration Patterns” (2003), G. Hohpe and B. Woolf identified four basic styles of integrating enterprise systems. They are still the starting point of any integration project:</p>
+  <div class="table-wrap"><div class="cap">Table 12.6. Integration styles</div>
+  <table><thead><tr><th>Style</th><th>Contents</th><th>Advantage</th><th>Drawback</th></tr></thead><tbody>
+    <tr><td><b>File exchange</b></td><td>One system writes a file, another reads it</td><td>Simple, systems stay independent, good for large volumes</td><td>Delay (daily), format agreements, risk of a half-written file</td></tr>
+    <tr><td><b>Shared database</b></td><td>The systems use a single database</td><td>Data is always consistent, fast</td><td>Tight coupling, the schema is hard to change, “lock wars”</td></tr>
+    <tr><td><b>Remote invocation (RPC / API)</b></td><td>A system calls another system's function over the network</td><td>Real time, a clear contract</td><td>Temporal coupling, failures spread along the chain</td></tr>
+    <tr><td><b>Messaging</b></td><td>Messages are passed asynchronously through a broker</td><td>Loose coupling, load levelling, reliability</td><td>Complexity, eventual consistency, hard to monitor</td></tr>
   </tbody></table></div>
 
-  <h3>The infrastructure of integration</h3>
+  <h3>Integration infrastructure</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-server: API Gateway</h4><p style="margin:0;font-size:.92rem">A single entry point for all external requests: routing, authentication, rate limiting, logs, versions. A mobile app knows one gateway instead of 15 service addresses. Examples: Kong, Nginx, AWS API Gateway.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: Enterprise service bus (ESB)</h4><p style="margin:0;font-size:.92rem">A central intermediary for routing messages between systems, changing formats (XML JSON), and coordinating protocols. Used in large corporate and governmental integrations; when too clever, it becomes a single node.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-baza: ETL / ELT</h4><p style="margin:0;font-size:.92rem">Extract data from transactional systems, clean and transform it, load it to the reporting warehouse. UniSystem prices are sent every night via ETL to the ministry's analytical warehouse.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-takror: CDC (Change Data Capture)</h4><p style="margin:0;font-size:.92rem">MB is a way to read changes from the transaction log and distribute them as events (e.g., Debezium + Kafka).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-server: API Gateway</h4><p style="margin:0;font-size:.92rem">A single entry point for all external requests: routing, authentication, rate limiting, logging, versioning. The mobile app knows one gateway, not the addresses of 15 services. Examples: Kong, Nginx, AWS API Gateway.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: Enterprise service bus (ESB)</h4><p style="margin:0;font-size:.92rem">A central intermediary that routes messages between systems, converts formats (XML ↔ JSON) and adapts protocols. It is used in large corporations and government integrations; if it becomes too “smart”, it turns into a single bottleneck.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-baza: ETL / ELT</h4><p style="margin:0;font-size:.92rem">Taking data from transactional systems (Extract), cleaning and converting it (Transform) and loading it into a reporting warehouse (Load). UniTizim grades are sent to the ministry's analytical warehouse every night through ETL. In ELT the data is loaded first and transformed inside the warehouse afterwards.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: CDC (Change Data Capture)</h4><p style="margin:0;font-size:.92rem">Reading changes from the database transaction log and distributing them as events (for example, Debezium + Kafka). A way to deliver an old system's data to new services in real time without modifying that system.</p></div>
   </div>
-  <div class="callout tip"><span class="ct">Local context</span><p>In Uzbekistan, the exchange between information systems of state bodies is organized through interdepartmental integration mechanisms within "Electronic government": for example, when providing a public service, without requiring a reference from a citizen, the necessary information can be obtained by electronic request from another department system. If your project is going to be integrated into the government system, then the contract, security and log requirements will all be defined by these official regulations.</p></div>
+  <div class="callout tip"><span class="ct">Local context</span><p>In Uzbekistan, exchange between government agencies' information systems is organised through the interagency integration mechanisms of “Electronic Government”: for example, when a public service is provided, the citizen is not asked for a certificate, and the necessary data is obtained from another agency's system by an electronic request. If your project integrates with a government system, the contract, security and logging requirements are set by these official regulations.</p></div>
 
-  <h3>Default Trusted Switches</h3>
-  <p>The list of "eight mistakes in predictive computation" by P. Deutsch et al. begins with the idea that "the network is reliable".</p>
-  <div class="table-wrap"><div class="cap">Table 12.7 Confidence defaults are</div>
+  <h3>Patterns for reliable exchange</h3>
+  <p>The “eight fallacies of distributed computing” (P. Deutsch and others) begin with the belief that “the network is reliable”. A project assumes the opposite and applies the following patterns:</p>
+  <div class="table-wrap"><div class="cap">Table 12.7. Reliability patterns</div>
   <table><thead><tr><th>Template</th><th>Problem</th><th>Solution</th></tr></thead><tbody>
-    <tr><td><b>Timeout is</b></td><td>If there's no response, the caller waits forever and the thread ends.</td><td>Specific time limit for each call (e.g., 3 s)</td></tr>
-    <tr><td><b>Retry + wait exponentially</b></td><td>Temporary error (503, network failure)</td><td>Wait 1 s, 2 s, 4 s ... to try again with random jitter; limited number of attempts</td></tr>
-    <tr><td><b>The idempotent key</b></td><td>The action is executed twice for a repeat attempt (two payments in the queue)</td><td>The client provides a unique key for each transaction (<code>Idempotency-Key</code>), the server recognizes a duplicate and returns the previous result</td></tr>
-    <tr><td><b>The circuit breaker</b> (Automatically deactivated)</td><td>Continuously sending requests to a service that isn ' t working will only make it worse</td><td>Calls will be paused and a backup response given if there are more errors</td></tr>
-    <tr><td><b>Outbox from</b> (transition outbox)</td><td>Written to MB, but the event was not sent to a broker (or vice versa)</td><td>Event in a single transaction with business information <code>outbox</code> A separate process sends it to a broker.</td></tr>
-    <tr><td><b>Dead letter queue (DLQ) is</b></td><td>The message cannot be reworked after multiple attempts</td><td>The message is passed to a separate queue and analyzed by the operator; the main stream does not stop</td></tr>
+    <tr><td><b>Timeout</b></td><td>No response arrives, the caller waits forever and threads run out</td><td>A clear time limit for every call (for example, 3 s)</td></tr>
+    <tr><td><b>Retry + exponential backoff</b></td><td>A temporary error (503, network interruption)</td><td>Retry after 1 s, 2 s, 4 s … with random “jitter”; the number of attempts is limited</td></tr>
+    <tr><td><b>Idempotency key</b></td><td>On a retry the operation runs twice (the two payments in the hook)</td><td>The client gives every operation a unique key (<code>Idempotency-Key</code>); the server recognises the repeat and returns the earlier result</td></tr>
+    <tr><td><b>Circuit breaker</b></td><td>Endlessly sending requests to a failing service “chokes” it even more</td><td>When errors pile up, calls are stopped for a while and a fallback response is given</td></tr>
+    <tr><td><b>Outbox</b> (transactional outbox)</td><td>Written to the database, but the event never reached the broker (or the reverse)</td><td>The event is written to the <code>outbox</code> table in the same transaction as the business data, and a separate process sends it to the broker</td></tr>
+    <tr><td><b>Dead letter queue (DLQ)</b></td><td>A message cannot be processed even after several attempts</td><td>The message is moved to a separate queue and analysed by an operator; the main flow does not stop</td></tr>
   </tbody></table></div>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Maximum one time</h4><p><b>At- most- once</b>: the message may be lost, but not duplicated.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>At least once</h4><p><b>At least once</b>: the message is not lost, but can be replicated. The most common; the recipient must be idempotent.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Exactly once</h4><p><b>Exactly- once</b>: in practice achieved by at least once + idempotent processing.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>At most once</h4><p><b>At-most-once</b>: a message may be lost but is never repeated. Good enough for analytics clicks.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>At least once</h4><p><b>At-least-once</b>: a message is not lost but may be repeated. The most widespread option; the receiver must be idempotent.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Exactly once</h4><p><b>Exactly-once</b>: in practice achieved through “at least once” + idempotent processing. Required for money transfers.</p></div>
   </div>
-  <p>The following model simulates a payment in an untrusted network: some of the requests reach the server, but there is no response. <code>KALIT_BILAN = False</code> start in the mode, and then <code>True</code> And then compare the results.</p>
-  <div class="w-py" id="py-2" data-title="Idempotent key and retry" data-desc="Because of random.seed, the result is always the same. Try changing KALIT_BILAN">
+  <p>The model below simulates a payment over an unreliable network: some requests reach the server, but the response is lost. The client retries. Run it first with <code>KALIT_BILAN = False</code>, then set it to <code>True</code> and compare the results.</p>
+  <div class="w-py" id="py-2" data-title="Idempotency key and retries" data-desc="Thanks to random.seed the result is the same every time. Try changing KALIT_BILAN.">
   <script type="text/plain" class="kod">
 import random, uuid
 random.seed(7)
@@ -1166,8 +1166,8 @@ for n in range(3):
 print("Mijoz balansi:", balans["mijoz"], " (kutilgan: 625000)")
   </script></div>
 
-  <h3>Documentation and versioning of the API contract</h3>
-  <p>The integration contract should be in a machine-readable document, not at the beginning of the startup. de facto standard for REST APIs <b>OpenAPI is</b> Swagger's specification, which automatically creates documentation, client code and tests.</p>
+  <h3>Documenting and versioning an API contract</h3>
+  <p>An integration contract should live in a machine-readable document, not “in the developer's head”. For REST APIs the de facto standard is the <b>OpenAPI</b> specification (formerly Swagger): documentation, client code and tests are generated from it automatically.</p>
   <pre class="code"><span class="code-cap">openapi.yaml (excerpt)</span>openapi: 3.0.3
 info: { title: Shifo API, version: 1.2.0 }
 paths:
@@ -1191,16 +1191,16 @@ paths:
       responses:
         "201": { description: Yozildi }
         "409": { description: Bu vaqt band }</pre>
-  <div class="table-wrap"><div class="cap">Table 12.8 Changing a Contract: Which Change is Safe?</div>
-  <table><thead><tr><th>Changing</th><th>Compatibility</th><th>What to do</th></tr></thead><tbody>
-    <tr><td>Add a new optional field to the answer</td><td>Backward compatible</td><td>Subversion (1.2 → 1.3)</td></tr>
-    <tr><td>New to query <b>is optional</b> adding a parameter</td><td>Backward compatible</td><td>Sub-version is</td></tr>
-    <tr><td>Delete or rename the field</td><td>Breaking</td><td>New basic version (<code>/v2/</code>), keeping the old version with a deadline</td></tr>
-    <tr><td>Change the field type (number → text)</td><td>Breaking</td><td>Add a new field and mark the old one as deprecated</td></tr>
-    <tr><td>The New <b>compulsory</b> query field</td><td>Breaking</td><td>Optional with new version or default value</td></tr>
+  <div class="table-wrap"><div class="cap">Table 12.8. Changing a contract: which changes are safe?</div>
+  <table><thead><tr><th>Change</th><th>Compatibility</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>Adding a new optional field to a response</td><td>Backward compatible</td><td>Minor version (1.2 → 1.3)</td></tr>
+    <tr><td>Adding a new <b>optional</b> parameter to a request</td><td>Backward compatible</td><td>Minor version</td></tr>
+    <tr><td>Removing or renaming a field</td><td>Breaking</td><td>A new major version (<code>/v2/</code>), keeping the old one for a set period</td></tr>
+    <tr><td>Changing a field's type (number → text)</td><td>Breaking</td><td>Add a new field and mark the old one as deprecated</td></tr>
+    <tr><td>A new <b>required</b> request field</td><td>Breaking</td><td>A new version, or make it optional with a default value</td></tr>
   </tbody></table></div>
 
-  <div class="w-quiz" data-title="Quick check: subject 12.3"><script type="application/json">
+  <div class="w-quiz" data-title="Quick check: topic 12.3"><script type="application/json">
   [{"q":"What standard is needed so that the customer does not receive money twice when resending a request for redemption?","o":["Idempotentlik kaliti","Polling","CSV file exchange","Umumiy MB"],"a":0,"e":"The server recognizes the key duplicate and returns the previous result."},
    {"q":"The transaction data is written to MB, but the event cannot be sent to the broker.","o":["Outbox","Circuit breaker","API shlyuzi","GraphQL"],"a":0,"e":"The event data is written to the outbox table in a single transaction and then securely sent."},
    {"q":"What is the process of moving data from transactional MB to report storage every night?","o":["ETL","Webhook","RPC","Circuit breaker"],"a":0,"e":"ExtractTransformLoad"},
@@ -1211,23 +1211,23 @@ paths:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct approach</th></tr></thead><tbody>
-    <tr><td>External call without timeout</td><td>If the external service is missing, all system threads are busy and the site will crash</td><td>Timeout for each call, circuit breaker</td></tr>
-    <tr><td>Retry without idempotence</td><td>Repeated charges, SMS sent twice</td><td>Idempotent key, throwing duplicates by message ID</td></tr>
-    <tr><td>Synchronize all of them</td><td>Total response time, availability factor slow and sluggish system</td><td>Asynchronize user actions that are not expected by the event</td></tr>
-    <tr><td>Agreement without a contract (We can send JSON)</td><td>Domain renamed integration silently broken</td><td>OpenAPI/JSON Schema, contract testing and versioning</td></tr>
-    <tr><td>No date / currency specified</td><td>5 hours difference, confusion between tiyin and soum</td><td>ISO 8601 + region, units in the contract</td></tr>
-    <tr><td>Direct access to another system MB for integration</td><td>Hidden connection, security hole</td><td>Share via API or events</td></tr>
+    <tr><td>An external call without a timeout</td><td>If the external service “hangs”, all threads of the whole system stay busy and the site stops</td><td>A timeout and a circuit breaker on every call</td></tr>
+    <tr><td>Retries without idempotency</td><td>Duplicate payments, an SMS sent twice</td><td>An idempotency key, discarding duplicates by message ID</td></tr>
+    <tr><td>Making everything synchronous</td><td>Response times add up, availabilities multiply: a slow and fragile system</td><td>Make actions the user does not wait for asynchronous, via events</td></tr>
+    <tr><td>An “agreement” without a contract (“we'll just send JSON”)</td><td>A field was renamed, and the integration broke silently</td><td>OpenAPI/JSON Schema, contract tests, versioning</td></tr>
+    <tr><td>Date and currency units not specified</td><td>A 5-hour difference, tiyin confused with soum</td><td>ISO 8601 + time zone, units stated in the contract</td></tr>
+    <tr><td>Accessing another system's database directly for integration</td><td>Hidden coupling, a security hole</td><td>Exchange through APIs or events</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Exchange is equal to participants + contract + format + protocol + mode + reliability + security.</li>
-    <li>The format is JSON (API), XML (SOAP, banking), CSV (mass), and Protobuf (gRPC) which can be used to encode the data.</li>
-    <li>A synchronous chain: times add up, existence multiplies; asynchronous subordinate, eventually consistent.</li>
-    <li>REST: the resource URL, the action method; 201, 204, 400, 401, 403, 404, and 409.</li>
-    <li>Reliability: timeout, retry + backoff, idempotent key, circuit breaker, outbox, DLQ. This is the most common type of reliability.</li>
+    <li>Exchange = participants + contract + format + protocol + mode + reliability + security.</li>
+    <li>Formats: JSON (APIs), XML (SOAP, banking), CSV (bulk), Protobuf (gRPC).</li>
+    <li>Synchronous chain: times add up, availabilities multiply; asynchronous: loose coupling, eventual consistency.</li>
+    <li>REST: the resource is the URL, the action is the method; 201, 204, 400, 401, 403, 404, 409.</li>
+    <li>Reliability: timeout, retry + backoff, idempotency key, circuit breaker, outbox, DLQ.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-pul:</span><b>Payment apps</b>Systems such as Payme/Click send the payment result to the shop via a webhook, and the shop recognizes a repeated message by the transaction ID.</div>
@@ -1254,7 +1254,7 @@ paths:
    {"q":"Multiple services need to receive the event CreatedBuilder.","o":["Publish/subscribe","Point-to-point navbat","Polling","Umumiy MB"],"a":0,"e":"Each subscriber receives a copy of the event."},
    {"q":"What is used to make an external payment system report the result of a payment instantly to our system?","o":["Webhook","ETL","CSV eksport","Circuit breaker"],"a":0,"e":"The external system sends an HTTP POST to our URL."},
    {"q":"What is the default that pauses requests for a service that isn't working and returns to the backup?","o":["Circuit breaker","Outbox","Idempotentlik kaliti","ETL"],"a":0,"e":"Automatic shut-off Does not overload faulty service and prevents cascade failure."},
-   {"q":"Which of the four ways of integrating that Hohpe and Woolf distinguished does not apply?","o":["Manually insert via GUI","Fayl almashinuvi","General data base","Xabarlar almashinuvi"],"a":0,"e":"There are four modes: file, shared MB, long-distance calling, messages."},
+   {"q":"Which of the four ways of integrating that Hohpe and Woolf distinguished does not apply?","o":["Manually insert via GUI","Fayl almashinuvi","Shared database","Xabarlar almashinuvi"],"a":0,"e":"There are four modes: file, shared MB, long-distance calling, messages."},
    {"q":"You need to remove the field from your API response. What is the correct way?","o":["Release a new major version (v2) and save the old one with an expiration date","Jimgina o‘chirish","Only write to the log","Always null the value of a field"],"a":0,"e":"This disruptive change gives customers a transition period."}]
   </script></div>
 </section>
@@ -1262,53 +1262,53 @@ paths:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is data exchange and what are its elements?</summary><p>The transmission of information based on agreed rules between system components or systems; elements: participants, contract, format, protocol and channel, mode, reliability and security requirements.</p></details>
-    <details class="qa"><summary>What's the difference between syntactic and semantic matching?</summary><p>The syntactic format is the same (JSON); the semantic meaning is understood in the same way (status codes, units, date range, classifiers).</p></details>
-    <details class="qa"><summary>Compare the formats of JSON, XML, CSV and Protobuf.</summary><p>JSON compact, readable, for the API; XML large, with a rigid XSD and signature; CSV table, mass export; Protobuf binary, most compact, schema is mandatory.</p></details>
-    <details class="qa"><summary>What are the advantages and disadvantages of synchronous and asynchronous transmission?</summary><p>Synchronous is simple, the result is immediate, but time adds up and failure spreads down the chain. asynchronous is low dependence, load levelling out, but ultimately compatibility and complexity.</p></details>
-    <details class="qa"><summary>How do we calculate the existence of a synchronous chain?</summary><p>The availability of services in the chain is multiplied: A = A1 × A2 × ... × An .</p></details>
-    <details class="qa"><summary>How do you select a resource and method in a REST API?</summary><p>URL name (resource), method verb: <code>GET /students/105</code>, <code>POST /students</code>, <code>PATCH /students/105</code>, <code>DELETE /students/105</code>.</p></details>
-    <details class="qa"><summary>What's the difference between a queue and a printed page model?</summary><p>In a queue, each message is received by one consumer (assignment); in the newsletter, each subscriber receives a copy of the event.</p></details>
-    <details class="qa"><summary>What is idempotence, and why is it important in integration?</summary><p>Repeating an action does not change the outcome. Retry attempts on a network are inevitable, idempotence prevents repeated charges and writes.</p></details>
-    <details class="qa"><summary>What problem does the default Outbox solve?</summary><p>It's important to note that writing to the MB and sending an event to a broker isn't atomic: the event is stored in one transaction with data, and a separate process sends it securely.</p></details>
-    <details class="qa"><summary>How to change the API contract, and which changes are violative?</summary><p>Adding an optional field backwards compatible; deleting a field, changing its name or type, breaking the new mandatory field requires a new basic version.</p></details>
+    <details class="qa"><summary>What is data exchange? List its elements.</summary><p>Transferring data between parts of a system or between systems according to agreed rules; its elements are the participants, contract, format, protocol and channel, mode, and reliability and security requirements.</p></details>
+    <details class="qa"><summary>What is the difference between syntactic and semantic interoperability?</summary><p>Syntactic means the format is the same (JSON); semantic means the meaning is understood the same way (status codes, units, date time zone, classifiers).</p></details>
+    <details class="qa"><summary>Compare the JSON, XML, CSV and Protobuf formats.</summary><p>JSON is compact and readable, used for APIs; XML is bulky, with strict XSD and signatures; CSV is tabular, for bulk export; Protobuf is binary, the most compact, with a mandatory schema.</p></details>
+    <details class="qa"><summary>What are the pros and cons of synchronous and asynchronous transfer?</summary><p>Synchronous is simple and gives the result at once, but times add up and a failure spreads along the chain. Asynchronous gives loose coupling and load levelling, but brings eventual consistency and complexity.</p></details>
+    <details class="qa"><summary>How is the availability of a synchronous chain calculated?</summary><p>The availabilities of the services in the chain are multiplied: A = A1 × A2 × … × An.</p></details>
+    <details class="qa"><summary>How are the resource and method chosen in a REST API? Give an example.</summary><p>The URL is a noun (the resource), the method is a verb: <code>GET /students/105</code>, <code>POST /students</code>, <code>PATCH /students/105</code>, <code>DELETE /students/105</code>.</p></details>
+    <details class="qa"><summary>What is the difference between the queue and publish–subscribe models?</summary><p>In a queue each message is received by one consumer (task distribution); in publish–subscribe every subscriber receives a copy of the event.</p></details>
+    <details class="qa"><summary>What is idempotency and why is it important in integration?</summary><p>It means that repeating an operation does not change the result. Retries are inevitable on a network, and idempotency prevents duplicate payments and records.</p></details>
+    <details class="qa"><summary>What problem does the outbox pattern solve?</summary><p>The fact that writing to the database and sending an event to the broker are not atomic: the event is saved in the same transaction as the data, and a separate process delivers it reliably.</p></details>
+    <details class="qa"><summary>How can an API contract be changed, and which changes are breaking?</summary><p>Adding an optional field is backward compatible; removing a field, changing its name or type, or adding a required field is breaking and needs a new major version.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Study of the software structure and organization of information exchange in an information system</b> If you've designed the software architecture in lesson 11, now the second part of this topic is working on how these components interact with external systems.</p>
+  <p>Independent work topic from the course syllabus: <b>“Studying the software structure of an information system and the organisation of data exchange”</b> (12 hours). If you designed the software structure in Lecture 11, you now work on the second part of the topic: the exchange between the parts of that structure and external systems.</p>
   <ol class="num-list">
-    <li>For your system variant <b>map of integration</b>outline: internal services, external systems (payment, SMS, government services etc.), format, protocol and mode for each communication (synchronous/asynchronous).</li>
-    <li>Write an OpenAPI snippet for at least 6 REST endpoint projects (method, URL, query and response example, status codes) and one of them.</li>
-    <li>Create a JSON message contract (in the form of a JSON Schema or table) for one main event.</li>
-    <li>Calculate the presence of a synchronous chain and response time for the master process; determine which calls need to be asynchronized.</li>
-    <li>Indicate where you'll apply at least 3 trust standards (timeout, idempotence, outbox, DLQ, etc.).</li>
+    <li>Draw an <b>integration map</b> for the system in your variant: internal services, external systems (payments, SMS, government services, etc.), and the format, protocol and mode (synchronous/asynchronous) of each link.</li>
+    <li>Design at least 6 REST endpoints (method, URL, sample request and response, status codes) and write an OpenAPI fragment for one of them.</li>
+    <li>Create a JSON message contract (as a JSON Schema or a table) for one key event.</li>
+    <li>Calculate the availability and response time of the main process's synchronous chain; justify which calls should be made asynchronous.</li>
+    <li>Show where you would apply at least 3 reliability patterns (timeout, idempotency, outbox, DLQ, etc.).</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: a system for an exchange project"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: a data exchange design for a system"><script type="application/json">
   ["Electronic book delivery system of the University library (integrated with HEMIS)","System of student accommodation (with payment and access control)","Fitness club system (with online payment and mobile application)","Residual system of pharmacy network (with suppliers)","City taxi service (with map, payment and driver's license)","Hotel booking system (with bronze aggregators)","School electronic diary (with Telegram-bot for parents)","Cinema ticketing system (with payment and QR-entry)","Construction materials store (with warehouse and accounting)","System of communal payments (with banks and counters)","Recruitment portal (with e-mail and notifications)","Autoservice system (with suppliers of spare parts)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The integration map is complete: format, protocol, mode for all communications</td><td>1</td></tr>
-    <tr><td>REST endpoints are properly designed (resources, methods, codes), OpenAPI fragment</td><td>1,5</td></tr>
-    <tr><td>The message contract is clear, with semantic details (unit, date, commitment)</td><td>1</td></tr>
-    <tr><td>Availability/response time calculation and reliability standards are supported</td><td>1</td></tr>
-    <tr><td>Formalisation, language literacy and references</td><td>0,5</td></tr>
+    <tr><td>The integration map is complete: format, protocol and mode for every link</td><td>1</td></tr>
+    <tr><td>REST endpoints are designed correctly (resources, methods, codes), with an OpenAPI fragment</td><td>1,5</td></tr>
+    <tr><td>The message contract is precise, with semantic details (units, dates, required fields) stated</td><td>1</td></tr>
+    <tr><td>The availability/response time calculation and the reliability patterns are justified</td><td>1</td></tr>
+    <tr><td>Presentation, language accuracy, references to sources</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Replacing</b>Use data in multiple locations by entering it once based on an agreed contract, format and protocol.</div>
-    <div><b>Semantics of</b>It's not enough to have a uniform format: units, date ranges, classifiers are agreed upon.</div>
-    <div><b>Formats are</b>This is the case for JSON API, XML corporate/state, CSV public, Protobuf fast internal connection.</div>
-    <div><b>Synchronized</b>REST, gRPC, SOAP: the result is immediate, but it adds time, increases availability.</div>
-    <div><b>Asynchronously</b>Queuing and editing: low dependence, load leveling, eventually compatibility.</div>
-    <div><b>REST</b>Resource URL, action method; status codes give the client a clear signal.</div>
-    <div><b>Methods of integration</b>The file, shared MB, RPC, messages; the API gateway, ESB, ETL, CDC, webhook are also included.</div>
-    <div><b>Reliability</b>Timeout, back-off with retry, idempotence, circuit breaker, outbox, DLQ, versioning is the name of this.</div>
+    <div><b>Exchange</b>Enter data once and use it in many places, based on an agreed contract, format and protocol.</div>
+    <div><b>Semantics</b>A shared format is not enough: units, date time zones and classifiers must be agreed.</div>
+    <div><b>Formats</b>JSON for APIs, XML for corporate/government use, CSV for bulk data, Protobuf for fast internal communication.</div>
+    <div><b>Synchronous</b>REST, gRPC, SOAP: the result comes at once, but times add up and availabilities multiply.</div>
+    <div><b>Asynchronous</b>Queue and publish–subscribe: loose coupling, load levelling, eventual consistency.</div>
+    <div><b>REST</b>The resource is the URL, the action is the method; status codes give the client a clear signal.</div>
+    <div><b>Integration methods</b>File, shared database, RPC, messaging; API gateway, ESB, ETL, CDC, webhook.</div>
+    <div><b>Reliability</b>Timeout, retry with backoff, idempotency, circuit breaker, outbox, DLQ, versioning.</div>
   </div>
 </section>
 <section class="final" id="natija">

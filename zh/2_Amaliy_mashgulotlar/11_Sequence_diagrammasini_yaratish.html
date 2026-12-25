@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "创建时序图（Sequence）", "lead": "用例图（实践课 9）展示了“谁做什么”，活动图（实践课 10）展示了“按什么顺序”。今天回答最细致的问题：<b>哪个对象在何时向谁发送什么消息？</b> 你将用时序图画出在 Uzum Market 点击“下单”按钮时系统内部发生的对话——购物车、控制器、仓库、Payme/Click 网关和通知服务之间的消息——检查它，并从中提取未来各个类的方法。", "duration": "2 个学时（80 分钟）", "goals": ["您可以从使用案例和活动图中分辨出序列图中的参与者 （lifeline） 和消息", "能够用正确的符号绘制同步、异步、返回（return）和创建（create）消息", "您可以识别使用alt，opt，loop和par片段的时间，从而正确地编写条件 （guard）", "您可以根据边界控制实体 （BCE） 标准将消息流分为层", "您可以检查图的连续性 （对每个同步调用进行响应，没有层跳转）", "您可以从序列图中的消息中生成类图的方法列表"], "plan": ["创建时序图（Sequence）"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "创建时序图（Sequence）", "lead": "用例图（实践课 9）展示了“谁做什么”，活动图（实践课 10）展示了“按什么顺序”。今天回答最细致的问题：<b>哪个对象在何时向谁发送什么消息？</b> 你将用时序图画出在 Uzum Market 点击“下单”按钮时系统内部发生的对话——购物车、控制器、仓库、Payme/Click 网关和通知服务之间的消息——检查它，并从中提取未来各个类的方法。", "duration": "2 个学时（80 分钟）", "goals": ["从用例场景和activity图中提取序列图的参与者（生命线）和消息", "用正确的符号绘制同步、异步、返回（return）和创建（create）消息", "区分alt、opt、loop和par组合片段的适用场合，并正确书写守卫条件（guard）", "按边界–控制–实体（BCE）模式将消息流分配到各层", "检查图的一致性（每个同步调用都有返回，没有跨层跳跃）", "根据序列图中的消息生成类图的方法列表"], "plan": ["创建时序图（Sequence）"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以从使用案例和活动图中分辨出序列图中的参与者 （lifeline） 和消息</li><li>能够用正确的符号绘制同步、异步、返回（return）和创建（create）消息</li><li>您可以识别使用alt，opt，loop和par片段的时间，从而正确地编写条件 （guard）</li><li>您可以根据边界控制实体 （BCE） 标准将消息流分为层</li><li>您可以检查图的连续性 （对每个同步调用进行响应，没有层跳转）</li><li>您可以从序列图中的消息中生成类图的方法列表</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建时序图（Sequence）</li></ol></div></div><div class="pyto"><p>在绘制序列图之前 ，请回答一个问题： <b>这张图是哪个用例的哪一个场景？</b> 一个图表，一个场景. 试着把所有东西都放在一个图表里，这是教师们经常陷入的陷.</p></div></section>
-<div class="hook"><b class="q">按下"发送"按后的 2 秒内会发生什么？</b><p>你只需要点击一下，然后你会看到"选项被验收". 购物篮的屏幕会让控制器创建订单，控制器要求仓储员在货库里装满货物，然后它会让Payme或Click提现，等待回复，如果成功的话，它会告诉通知服务提供者"发短信"，并给你返回一个号码. 如果拒绝付款，那么仓库的存储必须被取消，否则商品将会被弃. <b>错误地预测消息序列</b> 一个序列图可以让你把这段对话写在纸上.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>从用例场景和activity图中提取序列图的参与者（生命线）和消息</li><li>用正确的符号绘制同步、异步、返回（return）和创建（create）消息</li><li>区分alt、opt、loop和par组合片段的适用场合，并正确书写守卫条件（guard）</li><li>按边界–控制–实体（BCE）模式将消息流分配到各层</li><li>检查图的一致性（每个同步调用都有返回，没有跨层跳跃）</li><li>根据序列图中的消息生成类图的方法列表</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建时序图（Sequence）</li></ol></div></div><div class="pyto"><p>画顺序图之前先回答一个问题：<b>这张图是哪个用例的哪个场景？</b>一张图只画一个场景。试图“把所有东西塞进一张图”，是连硕士生也常掉进去的陷阱。</p></div></section>
+<div class="hook"><b class="q">你点击“下单”后的 2 秒里发生了什么？</b><p>对你来说，这只是一次点击和一句“订单已受理”。而在系统内部进行着一整场对话：购物车界面请控制器创建订单，控制器请仓库预留商品，再请 Payme 或 Click 网关扣款，等待回应，扣款成功就告诉通知服务“发短信”，然后不等任何人就把订单号返回给你。如果支付被拒，仓库的预留必须取消，否则商品就会一直“挂着”。这类错误并非产生在代码里，而是源于<b>对消息顺序的错误设想</b>。顺序图正是在纸上“预演”这场对话的工具。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">这里有八个术语，我们会用在实践中. 在点击卡片之前，请给我一个定义.</p>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <p class="lead-p">本次实践课用到的 8 个术语。点击卡片之前，先试着自己说出定义。</p>
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"序列图 （顺序图）","d":"UML 的交互图： 参与者之间的信息 <b>从上到下</b> tartiblab ko‘rsatadi."},
    {"t":"生命线（lifeline）","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
@@ -664,10 +664,10 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="callout def"><span class="ct">定义</span><p><strong>序列图</strong> 一个UML交互图表，描述一个场景中与会者之间交换的消息以时间顺序排列.水平箭头 <b>是谁</b> （参与者），垂直轴 <b>什么时候</b> （时间从上流向下）. 图表显示了系统的动态行为 ，并且是第7讲中所述的四步之路中的第二步：Use Case → <b>序列</b> → 类 → 国家</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>顺序图</strong>是一种 UML 交互图，描绘一个场景内各参与者之间交换的消息及其时间先后顺序。横轴表示<b>谁</b>（参与者），纵轴表示<b>何时</b>（时间自上而下流动）。它展示系统的动态行为，也是第7讲中四步路径的第二步：Use Case → <b>Sequence</b> → Class → State。</p></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 340" role="img" aria-label="诊所接班次序图">
+    <svg viewBox="0 0 720 340" role="img" aria-label="诊所排队预约的顺序图">
       <defs>
         <pattern id="a11-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
         <marker id="a11-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker>
@@ -677,24 +677,24 @@ code{color:var(--accent)}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <circle cx="90" cy="18" r="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
         <path d="M90 24V38M80 30H100M90 38L82 48M90 38L98 48" stroke="#7DD3FC" stroke-width="1.5" fill="none"/>
-        <text x="90" y="62" fill="#7DD3FC" text-anchor="middle">一个病人</text>
+        <text x="90" y="62" fill="#7DD3FC" text-anchor="middle">患者</text>
         <rect x="195" y="30" width="130" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
         <text x="260" y="52" fill="#7DD3FC" text-anchor="middle">:YozilishUI</text>
         <rect x="375" y="30" width="150" height="34" rx="3" fill="#0B1B33" stroke="#FDE68A" stroke-width="1.5"/>
-        <text x="450" y="52" fill="#FDE68A" text-anchor="middle">： 轮控器</text>
+        <text x="450" y="52" fill="#FDE68A" text-anchor="middle">:NavbatController</text>
         <rect x="570" y="30" width="120" height="34" rx="3" fill="#0B1B33" stroke="#7DD3FC" stroke-width="1.5"/>
-        <text x="630" y="52" fill="#7DD3FC" text-anchor="middle">时间表：</text>
+        <text x="630" y="52" fill="#7DD3FC" text-anchor="middle">:Jadval</text>
         <path d="M90 68V325M260 64V325M450 64V325M630 64V325" stroke="#AFC6E2" stroke-opacity=".55" stroke-dasharray="5 5"/>
         <rect x="253" y="78" width="14" height="230" fill="#13284A" stroke="#7DD3FC"/>
         <rect x="443" y="108" width="14" height="182" fill="#13284A" stroke="#FDE68A"/>
         <rect x="623" y="138" width="14" height="36" fill="#13284A" stroke="#7DD3FC"/>
         <rect x="623" y="220" width="14" height="30" fill="#13284A" stroke="#7DD3FC"/>
         <path d="M92 84H250" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="170" y="78" fill="#EAF4FF" text-anchor="middle" font-size="11">1：注释 （（医生，日期）</text>
+        <text x="170" y="78" fill="#EAF4FF" text-anchor="middle" font-size="11">1: yozil(shifokor, sana)</text>
         <path d="M268 114H440" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="355" y="108" fill="#EAF4FF" text-anchor="middle" font-size="11">2： 在空中 （）</text>
+        <text x="355" y="108" fill="#EAF4FF" text-anchor="middle" font-size="11">2: bandQil(slot)</text>
         <path d="M458 144H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="540" y="138" fill="#EAF4FF" text-anchor="middle" font-size="11">3： 项数 （（slot））</text>
+        <text x="540" y="138" fill="#EAF4FF" text-anchor="middle" font-size="11">3: bandmi(slot)</text>
         <path d="M622 170H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
         <text x="540" y="164" fill="#AFC6E2" text-anchor="middle" font-size="11">false</text>
         <rect x="235" y="188" width="465" height="125" fill="none" stroke="#34D399" stroke-width="1.4"/>
@@ -702,31 +702,31 @@ code{color:var(--accent)}
         <text x="252" y="202" fill="#34D399" font-weight="600" font-size="11">alt</text>
         <text x="290" y="203" fill="#34D399" font-size="11">[时段空闲]</text>
         <path d="M458 226H620" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a11-fa)"/>
-        <text x="540" y="220" fill="#EAF4FF" text-anchor="middle" font-size="11">4： 保存 （接受）</text>
+        <text x="540" y="220" fill="#EAF4FF" text-anchor="middle" font-size="11">4: saqla(qabul)</text>
         <path d="M622 248H460" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
         <text x="540" y="243" fill="#AFC6E2" text-anchor="middle" font-size="11">qabul_id</text>
         <path d="M235 262H700" stroke="#34D399" stroke-dasharray="7 5"/>
         <text x="290" y="277" fill="#34D399" font-size="11">[else]</text>
         <path d="M442 290H270" stroke="#AFC6E2" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a11-fo)"/>
-        <text x="355" y="285" fill="#AFC6E2" text-anchor="middle" font-size="11">时间封闭</text>
+        <text x="355" y="285" fill="#AFC6E2" text-anchor="middle" font-size="11">“时段已占用”</text>
       </g>
     </svg>
-    <figcaption><b>图 11.1 这里</b> 临床上注册：演员，三条生命线，活动块，同步和回复邮件以及 <code>alt</code> 一段时间</figcaption>
+    <figcaption><b>图 11.1</b> 诊所预约：参与者、三条生命线、激活条、同步消息与返回消息以及 <code>alt</code> 片段</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表11.1. 序列图的符号</div>
+  <div class="table-wrap"><div class="cap">表 11.1 顺序图符号</div>
   <table><thead><tr><th>元素</th><th>标志</th><th>何时使用</th></tr></thead><tbody>
-    <tr><td><b>生命线</b></td><td>四角形 （或演员间） + 斜线</td><td>每个参与者一张;名称 <code>nom:Klass</code> 或根据 <code>:Klass</code></td></tr>
-    <tr><td><b>活动区块</b></td><td>线上的一条细长方形</td><td>在该方法执行或等待响应的间隔</td></tr>
-    <tr><td><b>同步消息</b></td><td>一条连续线， <b>已填写</b> 三个</td><td>需要和期望的结果： <code>zaxiralash()</code>, <code>tolovSorash()</code></td></tr>
-    <tr><td><b>不同步消息</b></td><td>一条连续线， <b>打开的</b> 三个</td><td>发送和忘记：短信，推送，事件</td></tr>
-    <tr><td><b>答案是</b></td><td>长线，开放的三</td><td>同步调用结果;如果不加精度 ，可以省略</td></tr>
-    <tr><td><b>创建一个</b></td><td>在新的 lifeline 开始时使用长线create</td><td>在此情景中创建一个对象： <code>b1:Buyurtma</code></td></tr>
-    <tr><td><b>删除</b></td><td>生命线末尾的大 <b>X</b></td><td>在场景中消失 （临时篮子，会话）</td></tr>
-    <tr><td><b>部分内容</b></td><td>框，左边的操作员</td><td><code>alt</code> 竞选活动 <code>opt</code> 是自愿的 <code>loop</code> 重复一次 <code>par</code> 平行 <code>ref</code> 链接到其他图表</td></tr>
+    <tr><td><b>生命线</b></td><td>矩形（或参与者小人）+ 向下的虚线</td><td>每个参与者一条；名称写作<code>名称:类</code>或<code>:Klass</code></td></tr>
+    <tr><td><b>激活条</b></td><td>生命线上的细长矩形</td><td>对象执行方法或等待回应的时间段</td></tr>
+    <tr><td><b>同步消息</b></td><td>实线加<b>实心</b>箭头</td><td>需要结果并等待结果：<code>zaxiralash()</code>、<code>tolovSorash()</code></td></tr>
+    <tr><td><b>异步消息</b></td><td>实线加<b>开放式</b>箭头</td><td>“发后即忘”：短信、推送、投入队列的事件（event）</td></tr>
+    <tr><td><b>返回消息</b></td><td>虚线加开放式箭头</td><td>同步调用的结果；如果不能让图更清楚，可以省略</td></tr>
+    <tr><td><b>创建（create）</b></td><td>标有“create”的虚线指向新生命线的头部</td><td>对象在场景进行中诞生：<code>b1:Buyurtma</code></td></tr>
+    <tr><td><b>销毁</b></td><td>生命线末端的大号 <b>X</b></td><td>对象在场景中消亡（临时购物车、会话）</td></tr>
+    <tr><td><b>组合片段</b></td><td>左上角标有操作符的框</td><td><code>alt</code>——选择，<code>opt</code>——可选，<code>loop</code>——循环，<code>par</code>——并行，<code>ref</code>——引用另一张图</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">标准为 BCE</span><p>保持序列图的最简单方法是将参与者从左到右分为三个角色：演员 → <b>边界</b> （屏幕，API，外接口插件） → <b>在Controle</b> （场景控制器或服务） → <b>在实体中</b> （数据对象或它们的存储库，如选择，接收，查看）. <b>演员只与边界交谈</b>不是直接进入边界实体，而是通过控制来实现. 这将直接转化为第11讲的层架构.</p></div>
+  <div class="callout info"><span class="ct">BCE 模式</span><p>让顺序图保持整洁的最简单办法，是按三种角色从左到右排列参与者：参与者（actor）→ <b>Boundary</b>（界面、API、外部网关适配器）→ <b>Control</b>（驱动场景的控制器或服务）→ <b>Entity</b>（订单、预约、成绩等数据对象或其仓储）。规则是：<b>参与者只与 boundary 对话</b>，boundary 不直接访问 entity——一切都经由 control。这以后会直接演变为第11讲中的分层架构。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在序列图中，时间从左向右流动.","a":false,"e":"时间 <b>从上到下</b> 横向的箭头上的人站着."},
@@ -736,29 +736,29 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="时序图（Sequence diagram）" data-sub="实践课 11">
+<section class="sec" data-toc="顺序图" data-sub="实践课 11">
   <h2>创建时序图（Sequence）</h2>
-  <p class="lead-p">实践文物  是您的项目 <b>互动模式</b> 部分：至少一个使用案例的基本场景序列图， <code>alt</code> 首先，我们将两个样本绘制在一起，然后在构造器中自行组装.</p>
+  <p class="lead-p">本次实践课的成果是你项目中的<b>“交互模型”</b>一节：至少一个用例基本场景的顺序图、一个 <code>alt</code> 片段，以及由此得出的方法清单。我们先一起画两个范例，然后你在构建器中自己搭建。</p>
 
-  <div class="table-wrap"><div class="cap">表 11.2 从用例到序列图： 6 步的配方</div>
-  <table><thead><tr><th>№</th><th>步骤</th><th>来源</th><th>结果</th></tr></thead><tbody>
-    <tr><td>1</td><td>选择一个脚本</td><td>使用案例规范 （实践9）</td><td>UC-03 订购，主要流程</td></tr>
-    <tr><td>2</td><td>分离参与者</td><td>场景中的马 + BCE</td><td>行为者，边界，控制</td></tr>
-    <tr><td>3</td><td>输入消息</td><td>场景步骤，活动动作 （实践10）</td><td>谁 → 为谁：什么列表</td></tr>
-    <tr><td>4</td><td>选择邮件类型</td><td>我需要答案，我需要等待？</td><td>同步 / 非同步 / 回复</td></tr>
-    <tr><td>5</td><td>添加片段</td><td>活动中的决策和周期</td><td><code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></td></tr>
-    <tr><td>6</td><td>一致性检查</td><td>类图，使用案例</td><td>每个消息 方法; 对每一个同步调用回复</td></tr>
+  <div class="table-wrap"><div class="cap">表 11.2 从用例到顺序图：六步法</div>
+  <table><thead><tr><th>№</th><th>单步</th><th>来源</th><th>结果</th></tr></thead><tbody>
+    <tr><td>1</td><td>选定场景</td><td>用例规约（第 9 次实践课）</td><td>“UC-03 下单，基本流程”</td></tr>
+    <tr><td>2</td><td>识别参与者</td><td>场景中的名词 + BCE</td><td>参与者、boundary、control、entity/服务</td></tr>
+    <tr><td>3</td><td>写出消息</td><td>场景步骤、活动图动作（第 10 次实践课）</td><td>“谁 → 给谁 : 什么”清单</td></tr>
+    <tr><td>4</td><td>确定消息类型</td><td>需要回应吗？必须等待吗？</td><td>同步 / 异步 / 返回</td></tr>
+    <tr><td>5</td><td>添加组合片段</td><td>活动图中的判断和循环</td><td><code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></td></tr>
+    <tr><td>6</td><td>检查一致性</td><td>类图、用例</td><td>每条消息对应一个方法；每个同步调用都有返回</td></tr>
   </tbody></table></div>
 
-  <h3>范例任务 1.葡萄市场 提供包装</h3>
-  <p><b>条件：</b> 订单的基本流程是：客户在购物篮上点击"注册";系统创建订单，将货物放在仓库中，通过支付口 （Pay/Click） 取款，向客户发送短信并显示订单号码.</p>
+  <h3>范例任务 1：Uzum Market——“下单”</h3>
+  <p><b>题目：</b>用例“下单”的基本流程：买家在购物车中点击“结算”；系统创建订单，在仓库预留商品，通过支付网关（Payme/Click）扣款，给买家发短信并显示订单号。备选流程：如果支付被拒，取消预留并向买家显示提示。</p>
   <ol class="steps">
-    <li><div class="st-title">按照 BCE 分类参与者</div><p>从左到右： <b>购买者</b> （演员） → <code>:SavatchaUI</code> （边界） → <code>:BuyurtmaController</code> （控制） → <code>:OmborServis</code>, <code>:ToluvShlyuzi</code>, <code>:BildirishnomaServis</code>支付关是一个外部系统，它的接口也是边界，但只有控制器可以与它交谈.</p></li>
-    <li><div class="st-title">第一个消息来自演员</div><p><code>1: rasmiylashtirish()</code> 客户 → 仓库UI.演员的消息总是在界面上;客户无法调用存储服务器.</p></li>
-    <li><div class="st-title">控制器可以操作脚本</div><p><code>2: buyurtmaYarat(savat)</code> UI → 控制器. 然后控制器顺序： <code>3: zaxiralash(tovarlar)</code> → 存储，回复 <code>zaxira_ok</code>; <code>4: tolovSorash(summa)</code> → 门，一个答案 <code>tasdiq_id</code>两者是同步的：没有结果，你就不能继续下一步.</p></li>
-    <li><div class="st-title">不期望的任务不同步执行</div><p><code>5: smsYubor(buyurtma)</code> → 通知服务开放的三角箭头.即使短信延迟了几秒钟，客户也应该立即看到数字.对异步消息没有回复箭头.</p></li>
-    <li><div class="st-title">下片段： 付款结果</div><p>第四条第五款 <code>alt</code> 在下面的框中 <code>[tasdiqlandi]</code> 短信和号码; <code>[rad etildi]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → 存储器和用户界面的付费未完成.忘记第二部分是现实项目中的遗漏备份错误的原因.</p></li>
-    <li><div class="st-title">通过链回复</div><p><code>buyurtma_raqami</code> 控制器 → UI，然后UI向客户表示"订单已收到". 每个活动块都会随着其回复而关闭.</p></li>
+    <li><div class="st-title">按 BCE 排列参与者</div><p>从左到右：<b>买家</b>（参与者）→ <code>:SavatchaUI</code>（boundary）→ <code>:BuyurtmaController</code>（control）→ <code>:OmborServis</code>、<code>:ToluvShlyuzi</code>、<code>:BildirishnomaServis</code>。支付网关是外部系统，它的适配器也算作 boundary，但只有控制器与它对话。</p></li>
+    <li><div class="st-title">第一条消息来自参与者</div><p><code>1: rasmiylashtirish()</code>——买家 → SavatchaUI。参与者的消息总是发给界面；买家“无法调用”仓库服务。</p></li>
+    <li><div class="st-title">控制器驱动场景</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller。然后控制器依次发送：<code>3: zaxiralash(tovarlar)</code> → 仓库，返回 <code>zaxira_ok</code>；<code>4: tolovSorash(summa)</code> → 网关，返回 <code>tasdiq_id</code>。两者都是同步的：没有结果就无法进入下一步。</p></li>
+    <li><div class="st-title">无需等待的工作设为异步</div><p><code>5: smsYubor(buyurtma)</code> → BildirishnomaServis——开放式箭头。即使短信晚几秒到达，买家也应当立刻看到订单号。异步消息不画返回箭头。</p></li>
+    <li><div class="st-title">alt 片段：支付结果</div><p>把第 4 条消息之后的部分放进 <code>alt</code> 框：<code>[tasdiqlandi]</code>——发短信并返回订单号；<code>[rad etildi]</code>——向仓库发送 <code>zaxiraniBekorQil(tovarlar)</code>，并向 UI 返回“支付失败”。忘记第二个分区，正是真实项目中“预留挂起”错误的根源。</p></li>
+    <li><div class="st-title">沿调用链返回结果</div><p><code>buyurtma_raqami</code> Controller → UI，随后 UI 向买家显示“订单 №… 已受理”。每个激活条都以自己的返回消息结束。</p></li>
   </ol>
 
   <pre class="code"><span class="code-cap">PlantUML 文本（可在 diagrams.net 或 planttext.com 中绘制）</span>@startuml
@@ -783,19 +783,19 @@ else natija = rad etildi
 end
 UI --&gt; Xaridor : natija ekrani
 @enduml</pre>
-  <div class="callout tip"><span class="ct">设计师的建议</span><p>在 PlantUML <code>-&gt;</code> 同步 <code>-&gt;&gt;</code> 异步 （开放式）， <code>--&gt;</code> 答案：文本图表存储在 Git 中，更容易比较变化. 建议您在研究生项目中以此方式对图表进行版本修改.</p></div>
+  <div class="callout tip"><span class="ct">设计者提示</span><p>在 PlantUML 中，<code>-&gt;</code> 表示同步消息，<code>-&gt;&gt;</code> 表示异步消息（开放式箭头），<code>--&gt;</code> 表示返回消息。文本形式的图可以保存在 Git 中，便于比较改动——建议在硕士项目中用这种方式对图进行版本管理。</p></div>
 
-  <h3>模范任务 2. HEMIS  教师给出评价 （循环和opt）</h3>
-  <p><b>条件：</b> 系统会检查每个分数，从0到100;如果分数低于55，它将向校长发送异步消息.</p>
+  <h3>范例任务 2：HEMIS——教师录入成绩（loop 与 opt）</h3>
+  <p><b>题目：</b>教师打开成绩单，为组内每位学生录入分数，然后点击“保存”。系统检查每个分数是否在 0–100 范围内并保存；如果分数低于 55，就向院系办公室发送一条异步消息。</p>
   <ol class="steps">
-    <li><div class="st-title">参与者</div><p><b>教师：</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code> （实体存储） 和 <code>:DekanatXabar</code>.</p></li>
-    <li><div class="st-title">循环片段</div><p><code>loop [har bir talaba uchun]</code> 在： <code>bahoSaqla(talaba_id, ball)</code> 在 UI → 控制器中， <code>tekshir(ball)</code> 控制器的 <b>给自己发送消息</b> （self-message： 箭头回到了生命线）， <code>saqla(baho)</code> → 报告和答案.</p></li>
-    <li><div class="st-title">在循环中选择片段</div><p><code>opt [ball &lt; 55]</code>: <code>qarzdorXabari(talaba_id)</code> → 校长信息，异步. <code>opt</code> 没有else部分 <code>alt</code>如果条件没有被满足，就什么都不会发生.</p></li>
-    <li><div class="st-title">考虑优化</div><p>30名学生在一个循环中 <code>saqla()</code>设计师提出了一个问题： <code>saqlaRoyxat(baholar)</code> 序列图可以在编码之前显示出问题.</p></li>
+    <li><div class="st-title">参与方</div><p><b>教师</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code>（entity 仓储）以及 <code>:DekanatXabar</code>。</p></li>
+    <li><div class="st-title">loop 片段</div><p>在 <code>loop [har bir talaba uchun]</code> 内部：<code>bahoSaqla(talaba_id, ball)</code> 由 UI 发给 Controller，<code>tekshir(ball)</code> 是控制器<b>发给自身的消息</b>（自消息：箭头回到自己的生命线），<code>saqla(baho)</code> 发给 Repo 并返回结果。</p></li>
+    <li><div class="st-title">loop 内的 opt 片段</div><p><code>opt [ball &lt; 55]</code>：<code>qarzdorXabari(talaba_id)</code> → DekanatXabar，异步。<code>opt</code> 就是没有 else 分区的 <code>alt</code>；条件不满足时什么也不发生。</p></li>
+    <li><div class="st-title">考虑一下优化</div><p>30 名学生意味着循环内要调用 30 次 <code>saqla()</code>。设计者在这里要问：能否用一次 <code>saqlaRoyxat(baholar)</code> 调用把它们全部发送出去？顺序图在代码写出之前就能暴露性能问题。</p></li>
   </ol>
 
-  <h3>构建器：按顺序发送消息</h3>
-  <p>选择一个场景.请使用下面的卡片 <b>时间顺序</b> 按将每个图标分为下一个箭头. <b>干扰者</b> 有：层跳转，异步消息响应等. 检查为每个箭头提供解释， 执行给每一个信息进行反复播放.</p>
+  <h3>构建器：按顺序放置消息</h3>
+  <p>选择一个场景。<b>按时间顺序</b>点击下方卡片——每张卡片会作为下一条箭头出现在图中。卡片里混有<b>干扰项</b>：跨层调用、对异步消息的返回等。“检查”会对每条箭头给出说明，“播放”会逐条演示消息。</p>
   <div class="card" id="a11-seq">
     <style>
       #a11-seq .a11-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -817,7 +817,7 @@ UI --&gt; Xaridor : natija ekrani
     <div class="a11-tabs"></div>
     <div class="a11-svg"></div>
     <div class="a11-pool"></div>
-    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: 检查</button><button class="btn sm a11-play" type="button">:ik-ijro: 运行</button><button class="btn sm a11-undo" type="button">← 获取最新的</button><button class="btn sm a11-rst" type="button">:ik-takror: 重来</button><span class="a11-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
+    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: 检查</button><button class="btn sm a11-play" type="button">:ik-ijro: 运行</button><button class="btn sm a11-undo" type="button">← 撤销最后一条</button><button class="btn sm a11-rst" type="button">:ik-takror: 重来</button><span class="a11-sc" style="font-family:var(--f-mono);color:var(--accent-2)"></span></div>
     <div class="a11-fb"></div>
   </div>
   <script>
@@ -920,7 +920,7 @@ UI --&gt; Xaridor : natija ekrani
   </script>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="测试消息逻辑"><script type="application/json">
+  <div class="w-trials" data-title="检验消息的逻辑"><script type="application/json">
   [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"顾客会有什么感受？","o":["按下\"发送\"，屏幕将会被关闭10秒","没有任何内容的背景模式","创建订单两次","无法发送任何短信"],"a":0},"result":"显示屏 <b>在等待</b>： 在控制器等待短信回复之前，它不会将数字返回UI.","why":"同步消息  在发送方的活动被封锁后继续进行，直到收到回复. 外部缓慢服务会停止整个链条.","more":"解决方案是异步消息，这是第12讲中数据交换方法的实用原因."},
    {"t":"被遗忘的 alt 部分","task":"<p>在图表中 <code>alt [to‘lov ok]</code> 是的，但是 <code>[else]</code> 没有划线的部分.程序员根据图表编写了代码.</p>","predict":{"q":"如果赎金被拒绝，存储库中的钱会怎么样？","o":["商品将被关闭或删除","自动取消","Xaridorga yetkaziladi","存储器自动清理"],"a":0},"result":"备份时间 <b>挂在上面</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"这种错误在测试阶段 （第14讲） 能够被检测到，但在图表上更便宜."},
    {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"最大的问题是什么？","o":["业务规则 （限制，折扣，检查） 将扩散到 UI","图表不会很漂亮","存储服务无法工作","矢印保持长"],"a":0},"result":"逻辑表示 <b>它们会散落</b> 手机应用程序，网站和收银台每一个都会单独复制它.","why":"根据BCE规则，边界只与控制器交谈. 控制器是场景规则的唯一位置.","more":"这就是第11讲的\"低依赖，高内部统一\"原理."},
@@ -928,11 +928,11 @@ UI --&gt; Xaridor : natija ekrani
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>一个图表，一个使用场景;时间从上到下.</li>
-    <li>同步填满三个，等待;异步开放三个，不等待;答案长线.</li>
-    <li>alt=ifelse，opt=if，loop=重复，par=平行;条件是平方括号.</li>
-    <li>BCE：演员 → 边界 → 控制 → 实体;层跳转错误符号.</li>
-    <li>每个接收到的消息都显示在类图中的方法.</li>
+    <li>一张图对应一个用例的一个场景；时间自上而下。</li>
+    <li>同步消息——实心箭头，要等待；异步消息——开放式箭头，不等待；返回消息——虚线。</li>
+    <li>alt = if–else，opt = if，loop = 循环，par = 并行；条件写在方括号里。</li>
+    <li>BCE：参与者 → boundary → control → entity；跨层调用是出错的信号。</li>
+    <li>接收方收到的每条消息，在类图中都是它的一个方法。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-savat:</span><b>电商平台</b>付款被拒时取消库存预留就是 alt 中的 else 分支；漏掉它，商品就“丢”了。</div>
@@ -943,9 +943,9 @@ UI --&gt; Xaridor : natija ekrani
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">七个任务，顺序是轻易→难度. 一6个任务会自动检查，7个就是你的项目交互模型.</p>
+  <p class="lead-p">7 道题由易到难。第 1–6 题自动批改，第 7 题是你项目的交互模型。</p>
 
-  <div class="w-match" data-title="1. 标志和含义"><script type="application/json">
+  <div class="w-match" data-title="1. 符号及其含义"><script type="application/json">
   [["一条连续的直线，三个","同步消息： 发送者正在等待回复"],
    ["连续线，一个开放的三角形","异步消息： 发送者不会等待"],
    ["一条直线，一个开放的三角形","javob (return) xabari"],
@@ -956,7 +956,7 @@ UI --&gt; Xaridor : natija ekrani
    ["Ramka «par»","同时执行的消息组"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2. 需要哪个片段？"><script type="application/json">
+  <div class="w-quiz" data-title="2. 需要哪种片段？"><script type="application/json">
   [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"每个元素的重复是循环."},
    {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"只有一个条件分数，没有else."},
    {"q":"诊所：一旦检测结果准备好，患者会同时收到短信和医生的推送通知.","o":["par","loop","opt","alt"],"a":0,"e":"两个独立的流是平行对."},
@@ -965,7 +965,7 @@ UI --&gt; Xaridor : natija ekrani
    {"q":"快递应用程序每30秒向服务器查询订单的状态，直到订单到达.","o":["loop","par","alt","opt"],"a":0,"e":"重复 循环 [状态≠实现] 直到条件满足."}]
   </script></div>
 
-  <div class="w-order" data-title="3. 使用case到sequence： 步骤顺序"><script type="application/json">
+  <div class="w-order" data-title="3. 从用例到顺序图：步骤顺序"><script type="application/json">
   ["选择一个用例和其中的一个情景",
    "从左到右排序 BCE，从场景中分离参与者",
    "将演员的第一个消息绘制为边界",
@@ -975,7 +975,7 @@ UI --&gt; Xaridor : natija ekrani
    "检查连续性，将消息与类图中的方法进行比较"]
   </script></div>
 
-  <div class="w-tf" data-title="4. 这个图有什么错误吗？"><script type="application/json">
+  <div class="w-tf" data-title="4. 这张图有错误吗？"><script type="application/json">
   [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
    {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
    {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
@@ -984,7 +984,7 @@ UI --&gt; Xaridor : natija ekrani
    {"s":"如果一个对象是在写作过程中被创建的，那么它的生命线是从\"创建\"消息开始的地方，而不是在图表上方.","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 ， 邮件统计" data-desc="第一行是消息数 n，接下来 n 行是消息：«kimdan;kimga;tur;nom»（tur 为 sync、async 或 return）。输出三行：«sync: X»、«async: Y»、«return: Z»。" data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <div class="w-py" id="py-1" data-title="5. 消息统计" data-desc="第一行是消息数 n，接下来 n 行是消息：«kimdan;kimga;tur;nom»（tur 为 sync、async 或 return）。输出三行：«sync: X»、«async: Y»、«return: Z»。" data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
   <script type="text/plain" class="kod">
 n = int(input())
 for _ in range(n):
@@ -1002,7 +1002,7 @@ for t in ("sync", "async", "return"):
     print(f"{t}: {son[t]}")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6 ， 连续性检查员：应对每一个调用" data-desc="格式与任务 5 相同。同步调用像栈一样工作：A→B sync 入栈；return 只能针对栈顶的调用，且方向相反（B→A）。async 忽略。如果出现意外的 return，输出 «Xato: kutilmagan javob B->A» 并停止。如果最后还有未得到应答的调用，按调用顺序逐个输出 «Javobsiz: A->B»。若一切正确，输出 «Izchil»。" data-stdin="4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
+  <div class="w-py" id="py-2" data-title="6. 一致性检查器：每个调用都要有返回" data-desc="格式与任务 5 相同。同步调用像栈一样工作：A→B sync 入栈；return 只能针对栈顶的调用，且方向相反（B→A）。async 忽略。如果出现意外的 return，输出 «Xato: kutilmagan javob B->A» 并停止。如果最后还有未得到应答的调用，按调用顺序逐个输出 «Javobsiz: A->B»。若一切正确，输出 «Izchil»。" data-stdin="4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
   <script type="text/plain" class="kod">
 n = int(input())
 stek = []
@@ -1034,29 +1034,29 @@ if not xato:
         print("Izchil")
   </script></div>
 
-  <h3>7. 项目文物：交互模型</h3>
-  <p>在练习9中，在draw.io，PlantUML或StarUML中绘制您选择的系统最重要的使用案例 （或者您的"独立工作"） 的序列图. 标记您完成了什么：</p>
+  <h3>7. 项目成果：交互模型</h3>
+  <p>用 draw.io、PlantUML 或 StarUML 为你在第 9 次实践课所选系统中最重要的用例（或你的“自主学习”变体）绘制顺序图。勾选已完成的项目：</p>
   <ul class="checklist">
-    <li data-pts="1">图表名称显示使用案例和场景 （UC-03，主流）</li>
-    <li data-pts="1">参与者在 BCE 的位置上，演员只与边界交谈.</li>
-    <li data-pts="2">至少8个消息;与每个邮件相匹配 （同步/异步），对同步响应</li>
-    <li data-pts="2">至少一个 <code>alt</code> （失败） 和一个 <code>opt</code> 或根据 <code>loop</code></li>
-    <li data-pts="1">活动区块已划线，内部呼叫正确排列</li>
-    <li data-pts="1">外部系统 （支付，SMS，国家注册） 在独立的生命线上</li>
-    <li data-pts="2">从这些信息中构建了一个表： Class → Methods （准备第12实践）</li>
+    <li data-pts="1">图名中标明用例和场景（“UC-03，基本流程”）</li>
+    <li data-pts="1">参与者按 BCE 排列，参与者（actor）只与 boundary 对话</li>
+    <li data-pts="2">至少 8 条消息，每条类型恰当（同步/异步），同步消息都有返回</li>
+    <li data-pts="2">至少一个 <code>alt</code>（包含失败情形）和一个 <code>opt</code> 或 <code>loop</code></li>
+    <li data-pts="1">画出了激活条，嵌套调用位置正确</li>
+    <li data-pts="1">外部系统（支付、短信、国家登记库）单独占一条生命线</li>
+    <li data-pts="2">根据消息编制了“类 → 方法”表（为第 12 次实践课做准备）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>为什么错</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>整个系统在一个图表中</td><td>不能读取，消息超过50个</td><td>一个场景; 复杂的部分 <code>ref</code> 分别为</td></tr>
-    <tr><td>演员调用内部服务器</td><td>这就是 BCE 崩的原因，逻辑传输到接口.</td><td>演员 → 边界 → 控制</td></tr>
-    <tr><td>所有消息同步</td><td>缓慢的外部服务会停止整个进程</td><td>现在需要结果吗？;如果不需要，请问异步</td></tr>
-    <tr><td>对异步消息的回复箭头</td><td>语义冲突：发送者不会等待</td><td>删除回复或单独通知回调</td></tr>
-    <tr><td>只有幸福的路</td><td>在代码中也可以忘记错误情况</td><td><code>alt</code> 拒绝，时间过去了，没有信息</td></tr>
-    <tr><td>邮件名称 句子 （创建订单）</td><td>不能转换为方法</td><td>动词 + 参数： <code>buyurtmaYarat(savat)</code></td></tr>
-    <tr><td>与类图不一致</td><td>模型是矛盾的，没有可观察性.</td><td>让每一个接收类的方法</td></tr>
+    <tr><td>一张图画整个系统</td><td>无法阅读，消息超过 50 条</td><td>只画一个场景；复杂部分用 <code>ref</code> 拆出去</td></tr>
+    <tr><td>参与者直接调用内部服务</td><td>破坏了 BCE，业务逻辑扩散到界面中</td><td>参与者 → boundary → control</td></tr>
+    <tr><td>所有消息都是同步的</td><td>一个缓慢的外部服务会让整个流程停住</td><td>问一句“结果现在就需要吗？”；不需要就用异步</td></tr>
+    <tr><td>给异步消息画返回箭头</td><td>语义矛盾：发送方并不等待</td><td>删掉返回箭头，或改成单独的回调消息</td></tr>
+    <tr><td>只写“顺利路径”</td><td>错误情形在代码里也会被遗忘</td><td>用 <code>alt</code> 表示拒绝、超时、找不到数据</td></tr>
+    <tr><td>消息名是一句话（“请帮忙创建订单”）</td><td>无法变成方法</td><td>动词 + 参数：<code>buyurtmaYarat(savat)</code></td></tr>
+    <tr><td>与类图不一致</td><td>模型之间相互矛盾，没有可追踪性</td><td>每条消息都应是接收类的一个方法</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">注意</span><p>在图的消息中把<b>敏感数据</b>作为参数时要谨慎：像 <code>tolovSorash(kartaRaqami, CVV)</code> 这样的消息说明设计在安全上是错误的——银行卡数据应保留在支付系统一侧，你的系统只接收令牌（第 13 讲）。</p></div>
 </section>
@@ -1064,10 +1064,10 @@ if not xato:
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>从主级： 序列图到类图</h3>
-    <p>序列图的最有价值的产品是课堂方法清单.编写一个程序：将消息输入到第5任务中的格式中. <b>时间：</b> 和第 <b>async 没有</b> 变为参与者接收消息的方法， <b>return</b> 而不是一种方法. <code>:</code> 删除标记. 每个类别只取一个行： <code>Klass: metod1, metod2</code> 类是按字母顺序排列的，方法是按照第一次遇到的方式排列而不是重复.没有任何方法的参与者 （比如演员） 不会出现. <span class="xp">+ 50 XP 的时间</span></p>
-    <p><b>建议：</b> 字典 （<code>dict</code>） 类名称 → 方法列表;重复 <code>if m not in ...</code> 检查的情况; <code>sorted()</code> 结果直接进入了第12实践中的类图的"操作".</p>
-    <div class="w-py" id="py-3" data-title="方法生成器" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
+    <h3>终极关卡：从顺序图到类图</h3>
+    <p>顺序图最有价值的“副产品”是各个类的方法清单。编写一个程序：消息按第 5 题的格式输入。<b>sync</b> 和 <b>async</b> 消息成为接收方参与者的方法，而 <b>return</b> 不是方法。去掉参与者名称前的 <code>:</code> 号。每个类输出一行：<code>Klass: metod1, metod2</code>——类按字母顺序排列，方法按首次出现顺序排列且不重复。没有收到任何方法的参与者（例如 actor）不输出。<span class="xp">+50 XP</span></p>
+    <p><b>提示：</b>用字典（<code>dict</code>）——类名 → 方法列表；用 <code>if m not in ...</code> 检查重复；用 <code>sorted()</code> 按字母排序。结果可直接填入第 12 次实践课类图的“操作”栏。</p>
+    <div class="w-py" id="py-3" data-title="方法提取器" data-stdin="9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
 metodlar = {}
@@ -1094,7 +1094,7 @@ for klass in sorted(metodlar):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"序列图的垂直轴表示什么？","o":["时间： 上向下","Ishtirokchilar ro‘yxatini","Ma’lumotlar hajmini","Qatlamlar ierarxiyasini"],"a":0,"e":"纵向的是谁，垂直的是什么时候."},
    {"q":"如何绘制\"发送和等待\"信息？","o":["连续线，一个开放的三角形","一条连续的直线，三个","一条直线，一个开放的三角形","双向箭头"],"a":0,"e":"Asinxron xabar — ochiq uch; to‘ldirilgan uch — sinxron, uzuq chiziq — javob."},
    {"q":"什么是ECB的默认消息 <b>是的</b>?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Yo‘lovchi → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary faqat control bilan gaplashadi; aktyor faqat boundary bilan."},
@@ -1106,20 +1106,20 @@ for klass in sorted(metodlar):
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>序列图与用例和活动图有什么不同？</summary><p>使用案例是：谁从系统中得到什么;活动是：动作和决策的流程;序列是：特定对象之间的消息以及它们的时间顺序.它回答了"谁调用哪种方法给谁".</p></details>
-    <details class="qa"><summary>如何选择同步和异步的消息？</summary><p>如果发送者现在需要一个结果来进行下一步，那么它是同步的 （备份，付款）.如果这个结果不必要或服务缓慢/不可靠，则它是异步的 （短信，push，日志，分析）.</p></details>
-    <details class="qa"><summary>活动区块显示了什么，以及饮料在何时被绘制？</summary><p>对象正在执行任务或等待呼叫回复的时间. 在自我消息或递归调用中，将第二个块放在主区块上.</p></details>
-    <details class="qa"><summary>alt 和 opt 片段的区别是什么？</summary><p>alt 是几个相互排斥的分数 （ifelse ifelse）;opt 是一个有条件的分数，如果没有条件就什么都不会发生 （只有 if）.</p></details>
-    <details class="qa"><summary>在葡萄的例子中，说明 BCE 默认中的三个角色.</summary><p>边界 <code>:SavatchaUI</code> 和支付门适配器; 控制 <code>:BuyurtmaController</code>; 实体 <code>Buyurtma</code>, <code>Tovar</code>, <code>Zaxira</code> 它们的服务/存储库.</p></details>
-    <details class="qa"><summary>序列图是如何补充类图的？</summary><p>每个生命线都是一个类 （或它的副本），每条传入的消息是该类的方法，参数是该方法的参数，响应值是返回的类型.</p></details>
-    <details class="qa"><summary>为什么一个图表只能描述一种情况？</summary><p>否则，邮件数量会急剧增加，碎片会相互叠加，图表将无法阅读. <code>ref</code> 通过一个单独的图表.</p></details>
-    <details class="qa"><summary>在图中，我们可以看到生产力问题是什么？</summary><p>循环中的外部调用 （到基地，网络），对缓慢的外部服务的同步消息，以及不必要的多层estafeta都显示在箭头数中.</p></details>
+    <details class="qa"><summary>顺序图与用例图、活动图有什么不同？</summary><p>用例图说明谁从系统得到什么；活动图表示动作与判断的流程；顺序图表示具体对象之间的消息及其时间顺序。它回答“谁调用谁的哪个方法”。</p></details>
+    <details class="qa"><summary>如何在同步消息和异步消息之间做选择？</summary><p>如果发送方当下就需要结果才能进行下一步，用同步（预留、支付）。如果结果并非必需，或服务缓慢、不可靠，用异步（短信、推送、日志、分析）。</p></details>
+    <details class="qa"><summary>激活条表示什么？什么时候画成嵌套的？</summary><p>表示对象正在工作或等待调用返回的时间。发给自身的消息（自消息）或递归调用时，在主激活条之上再叠加第二个激活条。</p></details>
+    <details class="qa"><summary>alt 片段和 opt 片段有什么区别？</summary><p>alt 有多个互斥的分区（if–else if–else）；opt 只有一个带条件的分区，条件不满足则什么也不发生（只有 if）。</p></details>
+    <details class="qa"><summary>以 Uzum 为例说明 BCE 模式的三种角色。</summary><p>Boundary——<code>:SavatchaUI</code> 和支付网关适配器；Control——<code>:BuyurtmaController</code>；Entity——<code>Buyurtma</code>、<code>Tovar</code>、<code>Zaxira</code> 对象或其服务/仓储。</p></details>
+    <details class="qa"><summary>顺序图如何充实类图？</summary><p>每条生命线是一个类（或其实例），发给它的每条消息是该类的一个方法，参数就是方法参数，返回值决定返回类型。</p></details>
+    <details class="qa"><summary>为什么一张图只描绘一个场景？</summary><p>否则消息数量急剧增加，片段层层嵌套，图就无法阅读了。复杂部分通过 <code>ref</code> 拆到单独的图中。</p></details>
+    <details class="qa"><summary>怎样从图中看出性能问题？</summary><p>循环内的外部调用（访问数据库、网络）、发给缓慢外部服务的同步消息、不必要的多层“接力”——这些都体现在箭头数量上。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>学习主要类型的UML图表并准备实用示例</b> （10小时）. 在这次练习中 ，你将完成它的交互图部分： <b>主场景的序列图</b> （至少8个消息，一个 <code>alt</code>，一个 <code>opt</code> 或根据 <code>loop</code>） 另类场景的第二图或 <code>alt</code> Class →方法表，从该部分和消息中删除</p>
+  <p>课程大纲中的自主学习课题：<b>“学习 UML 图的主要类型并编写实践示例”</b>（10 学时）。本次实践课完成其中交互图部分：为你所选变体中的一个用例绘制<b>基本场景的顺序图</b>（至少 8 条消息、一个 <code>alt</code>、一个 <code>opt</code> 或 <code>loop</code>），为备选场景画第二张图或一个 <code>alt</code> 分区，并根据消息编制“类 → 方法”表。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["公交车站： 网上购票 选择航班，预订座位，付款 （通过验证），发送QR-ticket.",
    "诊所：取消接待患者取消了接待，空缺时间，发短信给排队的病人.",
@@ -1135,24 +1135,24 @@ for klass in sorted(metodlar):
    "公共交通卡：在线填写卡 查看卡号，支付，更新余额，与验证器同步 （非同步）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>剧本是明确的，演员在 BCE 中是正确的，他只与边界交谈.</td><td>1</td></tr>
-    <tr><td>消息类型 （同步/异步/响应） 和活动块是正确的;名称以方法形式</td><td>2</td></tr>
-    <tr><td>部分 （alt，opt/loop） 有正确的条件，显示失败状态</td><td>1</td></tr>
-    <tr><td>Class → methods表与图形连续，使用案例具有可观察性</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>场景明确，参与者按 BCE 划分正确，参与者（actor）只与 boundary 对话</td><td>1</td></tr>
+    <tr><td>消息类型（同步/异步/返回）和激活条正确；名称采用方法形式</td><td>2</td></tr>
+    <tr><td>组合片段（alt、opt/loop）条件正确，体现了失败情形</td><td>1</td></tr>
+    <tr><td>“类 → 方法”表与图一致，并可追踪到用例</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>一个脚本</b>序列图是一个使用场景，时间从上向下流动.</div>
-    <div><b>三种类型的箭头</b>同步等待，异步不等待，答案是长线;异步没有回复.</div>
-    <div><b>部分内容</b>在消息中看到的alt，opt，loop，par 活动中的决策和循环.</div>
-    <div><b>BCE</b>演员 → 边界 → 控制 → 实体;层跳转是设计错误的标志.</div>
-    <div><b>不幸的一条路</b>拒绝的付款，忙碌的时间和未找到的信息都不会在代码中存在.</div>
-    <div><b>显示没有效果</b>循环中的外部呼叫和缓慢服务的同步消息在图表中立即显现.</div>
-    <div><b>桥梁到类</b>每个接收到的邮件都是一个类方法;在练习12中，我们将从这个列表构建一个类图.</div>
+    <div><b>一个场景</b>一张顺序图对应一个用例的一个场景；时间自上而下流动。</div>
+    <div><b>三种箭头</b>同步要等待，异步不等待，返回用虚线；异步消息不画返回。</div>
+    <div><b>组合片段</b>alt、opt、loop、par——活动图中的判断和循环在消息层面的表现。</div>
+    <div><b>BCE</b>参与者 → boundary → control → entity；跨层调用是设计有误的信号。</div>
+    <div><b>异常路径也要画</b>支付被拒、时段被占、数据找不到——如果不用 alt 表示出来，代码里也不会有。</div>
+    <div><b>性能一目了然</b>循环内的外部调用和发给慢速服务的同步消息，在图上一眼就能看出来。</div>
+    <div><b>通往类图的桥梁</b>收到的每条消息都是类的一个方法；第 12 次实践课我们将依据这份清单构建类图。</div>
   </div>
 </section>
 <section class="final" id="natija">
