@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, на которые опирается занятие. Сначала дайте определение каждому сами, потом открывайте карточку.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Содержание (entity, сущность)","d":"Категория отделяемых объектов, в которых система должна хранить данные: <b>Больной</b>, <b>Врач</b>, <b>Принять</b>. Преобразуется в таблицу"},
-   {"t":"Atribut (attribute)","d":"Mohiyatning xossasi: bemorning F.I.Sh., telefoni, tug‘ilgan sanasi. Jadvalda ustunga aylanadi."},
-   {"t":"Первичный ключ (primary key, PK)","d":"Har bir yozuvni yagona aniqlaydigan atribut(lar): <code>bemor_id</code>. Takrorlanmaydi va bo‘sh bo‘lmaydi."},
-   {"t":"Внешний ключ (foreign key, FK)","d":"Boshqa jadvalning PK siga havola qiluvchi ustun: <code>qabul.bemor_id → bemor.bemor_id</code>. Bog‘lanishni amalga oshiradi."},
-   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir tomondagi bitta yozuvga ikkinchi tomondan nechta yozuv mos kelishi: 1:1, 1:N, M:N."},
-   {"t":"Функциональная зависимость (FD)","d":"<code>A → B</code>: Значение A определяет единственность B. <code>bemor_id → telefon</code>, но <code>telefon ↛ tashxis</code>."},
-   {"t":"Normalizatsiya (normalization)","d":"Процесс деления таблиц на FD для устранения дублирования и аномалий: 1NF → 2NF → 3NF (→ BCNF)."},
-   {"t":"Anomaliya (anomaly)","d":"Проблема , возникающая из-за неправильной структуры: добавление (нельзя включить нового врача без приема), обновление (телефон меняется в одном месте), удаление (последним приемом также исчезает врач)."}
+   {"t":"Сущность (entity)","d":"Категория различимых объектов, о которых система должна хранить данные: <b>Bemor</b>, <b>Shifokor</b>, <b>Qabul</b>. Превращается в таблицу."},
+   {"t":"Атрибут (attribute)","d":"Свойство сущности: Ф.И.О. пациента, телефон, дата рождения. В таблице становится столбцом."},
+   {"t":"Первичный ключ (primary key, PK)","d":"Атрибут(ы), однозначно определяющие каждую запись: <code>bemor_id</code>. Не повторяется и не бывает пустым."},
+   {"t":"Внешний ключ (foreign key, FK)","d":"Столбец, ссылающийся на PK другой таблицы: <code>qabul.bemor_id → bemor.bemor_id</code>. Реализует связь."},
+   {"t":"Кардинальность (cardinality)","d":"Сколько записей другой стороны соответствует одной записи одной стороны связи: 1:1, 1:N, M:N."},
+   {"t":"Функциональная зависимость (FD)","d":"<code>A → B</code>: значение A однозначно определяет B. <code>bemor_id → telefon</code>, но <code>telefon ↛ tashxis</code>."},
+   {"t":"Нормализация (normalization)","d":"Процесс разделения таблиц на основе FD для устранения избыточности и аномалий: 1NF → 2NF → 3NF (→ BCNF)."},
+   {"t":"Аномалия (anomaly)","d":"Проблема из-за неверной структуры: вставки (нового врача нельзя внести без приёма), обновления (телефон меняется только в одном месте), удаления (с последним приёмом пропадает и врач)."}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a13-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
+        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">КОНЦЕПТУАЛЬНЫЙ</text>
         <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER-модель</text>
         <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
         <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">«что хранится?»</text>
@@ -711,10 +711,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"При создании ER-модели необходимо сначала определить, какой MBBT (PostgreSQL или MySQL) будет использоваться.","a":false,"e":"ЭР-модель <b>Концептуальный</b> слой технологически независимый."},
-   {"s":"Bemorning F.I.Sh. birlamchi kalit uchun yaxshi tanlov.","a":false,"e":"Имя повторяется и может измениться. Искусственный ключ (<code>bemor_id</code>) или устойчивый естественный ключ (JShShIR)."},
-   {"s":"M:N bog‘lanish relyatsion modelda oraliq (bog‘lovchi) jadval orqali amalga oshiriladi.","a":true,"e":"Masalan, Bemor M:N Shifokor bog‘lanishi <b>Qabul</b> jadvali orqali: unda ikkala FK bor."},
-   {"s":"3NF всегда будет работать быстрее всего.","a":false,"e":"3NF yaxlitlik va to‘g‘rilikni ta’minlaydi; ba’zan hisobotlar uchun ongli ravishda denormalizatsiya qilinadi. Lekin bu — asoslangan qaror bo‘lishi kerak."}]
+  [{"s":"Прежде чем рисовать ER-модель, обязательно нужно определить, какая СУБД (PostgreSQL или MySQL) будет использоваться.","a":false,"e":"ER-модель — это <b>концептуальный</b> уровень, не зависящий от технологии. СУБД выбирают на физическом проектировании."},
+   {"s":"Ф.И.О. пациента — хороший выбор для первичного ключа.","a":false,"e":"Имена повторяются и могут меняться. Выбирают искусственный ключ (<code>bemor_id</code>) или устойчивый естественный (ПИНФЛ)."},
+   {"s":"Связь M:N в реляционной модели реализуется через промежуточную (связующую) таблицу.","a":true,"e":"Например, связь Bemor M:N Shifokor — через таблицу <b>Qabul</b>: в ней оба FK."},
+   {"s":"База, приведённая к 3NF, всегда работает быстрее всего.","a":false,"e":"3NF обеспечивает целостность и корректность; иногда для отчётов сознательно денормализуют. Но это должно быть обоснованное решение."}]
   </script></div>
 </section>
 
@@ -819,14 +819,14 @@ code{color:var(--accent)}
     var w=document.getElementById('a13-kard'); if(!w) return;
     var OPT=['1:1','1:N','M:N'];
     var D=[
-      ['Mutaxassislik — Shifokor','Har bir shifokorning bitta asosiy mutaxassisligi bor; bir mutaxassislikda ko‘p shifokor.',1,'ФК (mutax_id) В таблице врача много сторон.'],
-      ['Bemor — Qabul','Bemor ko‘p marta yoziladi; har bir qabul bitta bemorniki.',1,'ФК (bemor_id) в таблице приема'],
-      ['Bemor — Shifokor','Пациенты посещают разных врачей, а врачи - разных пациентов.',2,'M:N — to‘g‘ridan-to‘g‘ri amalga oshirilmaydi, Qabul oraliq jadvali orqali yechiladi.'],
-      ['Xona — Qabul','Bir xonada kun bo‘yi ko‘p qabul o‘tadi; qabul bitta xonada.',1,'ФК (номер комнаты) в таблице приема.'],
-      ['Врач Учет пользователя (логин)','Каждый врач имеет одну учетную запись для входа в систему, только у одного врача.',0,'1:1 — FK istalgan tomonda UNIQUE cheklov bilan; jadvallarni birlashtirish ham mumkin, lekin xavfsizlik uchun ko‘pincha ajratiladi.'],
-      ['Прием Платежный чек','За каждый прием выписывается один чек, который относится к одному приему.',0,'1:1 — chek jadvalida qabul_id UNIQUE FK.'],
-      ['Прием Лекарство (рецепт)','Bir qabulda bir nechta dori yoziladi; bir dori ko‘p qabullarda yoziladi.',2,'M:N — oraliq «retsept» jadvali (qabul_id, dori_id, doza).'],
-      ['Врач График работы (смена)','Shifokorning haftalik ko‘p smenasi bor; smena bitta shifokorga tegishli.',1,'ФК (врач_id) в таблице смены.']
+      ['Mutaxassislik — Shifokor','У каждого врача одна основная специальность; в одной специальности много врачей.',1,'FK (mutax_id) в таблице Shifokor — на стороне «много».'],
+      ['Пациент — Приём','Пациент записывается много раз; каждый приём относится к одному пациенту.',1,'FK (bemor_id) в таблице Qabul.'],
+      ['Пациент — Врач','Пациент ходит к разным врачам, а врач принимает разных пациентов.',2,'M:N не реализуется напрямую, а разрешается через промежуточную таблицу Qabul.'],
+      ['Кабинет — Приём','В одном кабинете за день проходит много приёмов; приём — в одном кабинете.',1,'FK (xona_raqami) в таблице Qabul.'],
+      ['Shifokor — учётная запись Foydalanuvchi (логин)','У каждого врача одна учётная запись для входа в систему, и она принадлежит только одному врачу.',0,'1:1 — FK на любой стороне с ограничением UNIQUE; таблицы можно и объединить, но ради безопасности их часто разделяют.'],
+      ['Qabul — чек об оплате','На каждый приём выдаётся один чек, и чек относится к одному приёму.',0,'1:1 — в таблице chek поле qabul_id — UNIQUE FK.'],
+      ['Qabul — Dori (рецепт)','На одном приёме выписывают несколько лекарств; одно лекарство выписывают на многих приёмах.',2,'M:N — промежуточная таблица «retsept» (qabul_id, dori_id, doza).'],
+      ['Shifokor — график работы (смена)','У врача много смен в неделю; смена принадлежит одному врачу.',1,'FK (shifokor_id) в таблице Smena.']
     ];
     var ans={}, list=w.querySelector('.a13-list'), sc=w.querySelector('.a13-sc');
     function render(){
@@ -843,10 +843,10 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').onclick=function(){
       var ok=0;
       list.querySelectorAll('.a13-row').forEach(function(r){ var i=+r.dataset.i, d=D[i], e=r.querySelector('.a13-ex');
-        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='Javob tanlanmagan.'; return; }
-        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ To‘g‘ri. '+d[3]; }
-        else { r.className='a13-row bad'; e.textContent='✗ Bu yerda '+OPT[d[2]]+'. '+d[3]; } });
-      sc.textContent=ok+' / '+D.length+(ok===D.length?' все ссылки верны':'');
+        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='Ответ не выбран.'; return; }
+        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ Верно. '+d[3]; }
+        else { r.className='a13-row bad'; e.textContent='✗ Здесь '+OPT[d[2]]+'. '+d[3]; } });
+      sc.textContent=ok+' / '+D.length+(ok===D.length?' — все связи верны':'');
     };
     w.querySelector('.a13-rst').onclick=function(){ ans={}; sc.textContent=''; render(); };
     render();
@@ -922,20 +922,20 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <script>
   (function(){
     var w=document.getElementById('a13-norm'); if(!w) return;
-    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Qabul'];
+    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Приёмочное'];
     var K=[['bemor_id',0,1],['shifokor_id',1,1],['mutax_id',1,0],['mutax_id',2,1],['xona_raqami',3,1],['qabul_id',4,1],['bemor_id',4,0],['shifokor_id',4,0],['xona_raqami',4,0]];
     var A=[
-      ['bemor_fio',0,'patient_id → patient_fio. Если принимается: patient_id → patient-id → patient_fio транзитивный'],
-      ['bemor_tel',0,'Телефон принадлежит пациенту, а не врачу: в противном случае звонок повторяется при каждом приеме.'],
-      ['tugilgan_sana',0,'Зависит только от patient_id'],
-      ['shifokor_fio',1,'врач_id → врач_фио.'],
-      ['mutax_nomi',2,'doctor_id → specialist_id → specialist_name: транзитивный, поэтому отдельная таблица.'],
-      ['narx',2,'Согласно бизнес-правилам, цена зависит от специальности. Аномалия обновления (150 000 / 180 000), если она сохраняется при приеме .'],
-      ['qavat',3,'room_number → этаж. Если на прием, повторяется при каждом приеме.'],
-      ['sana',4,'Свойство приема: прием_id → дата'],
-      ['vaqt',4,'Свойство приемки.'],
-      ['holat',4,'Каждый прием имеет отдельный статус: прибыл/не пришел.'],
-      ['tashxis',4,'Диагноз ставится в конкретном приеме, а не как "постоянный" атрибут пациента.']
+      ['bemor_fio',0,'bemor_id → bemor_fio. Если стоит в Qabul: qabul_id → bemor_id → bemor_fio — транзитивность.'],
+      ['bemor_tel',0,'Телефон принадлежит пациенту, а не приёму: иначе он повторялся бы в каждом приёме.'],
+      ['tugilgan_sana',0,'Зависит только от bemor_id.'],
+      ['shifokor_fio',1,'shifokor_id → shifokor_fio.'],
+      ['mutax_nomi',2,'shifokor_id → mutax_id → mutax_nomi: транзитивность, поэтому отдельная таблица.'],
+      ['narx',2,'По бизнес-правилу цена зависит от специальности. Если хранить в приёме — аномалия обновления (150 000 / 180 000).'],
+      ['qavat',3,'xona_raqami → qavat. Если стоит в Qabul, повторяется в каждом приёме.'],
+      ['sana',4,'Собственное свойство приёма: qabul_id → sana.'],
+      ['vaqt',4,'Собственное свойство приёма.'],
+      ['holat',4,'У каждого приёма свой статус: пришёл / не пришёл.'],
+      ['tashxis',4,'Диагноз ставится на конкретном приёме, это не «постоянный» атрибут пациента.']
     ];
     var place={}, pk={}, sel=null;
     var pool=w.querySelector('.a13-pool'), bins=w.querySelector('.a13-bins'), fb=w.querySelector('.a13-fb'), sc=w.querySelector('.a13-sc2');
@@ -943,24 +943,24 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
     function render(){
       pool.innerHTML=''; var left=0;
       A.forEach(function(a,i){ if(place[i]==null){ left++; var b=btn(a[0],sel===i?'sel':''); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b);} });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Все атрибуты установлены. Проверьте, что вы выбрали ПК и нажмите Проверка</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Все атрибуты размещены. Проверьте, что отметили PK, и нажмите «Проверить».</span>';
       bins.innerHTML='';
       T.forEach(function(t,ti){
         var d=document.createElement('div'); d.className='a13-bin'; d.innerHTML='<h5>'+t+'</h5>';
         K.forEach(function(k,ki){ if(k[1]!==ti) return; var b=btn((pk[ki]?'PK ':'FK? ')+k[0],'a13-k'+(pk[ki]?' pk':'')); b.dataset.k=ki;
           b.onclick=function(e){ e.stopPropagation(); pk[ki]=!pk[ki]; render(); }; d.appendChild(b); });
         A.forEach(function(a,i){ if(place[i]===ti){ var b=btn(a[0]); b.dataset.a=i; b.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(b);} });
-        d.onclick=function(){ if(sel==null){ fb.textContent='Сначала выберите карточку атрибута сверху (клик на столбец ключа заменяет символ PK).'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='Сначала выберите сверху карточку атрибута (нажатие на ключевой столбец переключает отметку PK).'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
         bins.appendChild(d);
       });
     }
     w.querySelector('.a13-chk2').onclick=function(){
       var ok=0, tot=A.length+K.length, msg=[];
       A.forEach(function(a,i){ if(place[i]===a[1]) ok++; else msg.push('✗ '+a[0]+' → '+T[a[1]]+' jadvali: '+a[2]); });
-      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'ПК этой таблицы (определяет каждую запись как уникальную).':'Это ссылка на другую таблицу, которая может повториться здесь.')); });
+      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'это PK таблицы (однозначно определяет каждую запись).':'это FK: ссылка на другую таблицу, здесь может повторяться.')); });
       bins.querySelectorAll('.a13-c').forEach(function(c){ if(c.dataset.a!=null){ var i=+c.dataset.a; c.classList.add(place[i]===A[i][1]?'ok':'bad'); } else if(c.dataset.k!=null){ var ki=+c.dataset.k; c.classList.add(!!pk[ki]===!!K[ki][2]?'ok':'bad'); } });
       sc.textContent=ok+' / '+tot;
-      if(ok===tot) fb.innerHTML=':ik-kubok: Sxema 3NF da! Har bir kalit bo‘lmagan atribut «kalitga, butun kalitga va faqat kalitga» bog‘liq. Qabul jadvalida faqat o‘z xossalari va 3 ta FK qoldi.';
+      if(ok===tot) fb.innerHTML=':ik-kubok: Схема в 3NF! Каждый неключевой атрибут зависит «от ключа, от всего ключа и только от ключа». В таблице Qabul остались лишь её свойства и 3 FK.';
       else fb.innerHTML=msg.join('<br>');
     };
     w.querySelector('.a13-rst2').onclick=function(){ place={}; pk={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
@@ -972,10 +972,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Решения проектировщика"><script type="application/json">
-  [{"t":"Yoshni saqlash","task":"<p>Включить программиста в график больного <code>tugilgan_sana</code> совместно с <code>yosh</code> Я бы добавил столбец: удобный в отчетах.</p>","predict":{"q":"Как дизайнер, что вы скажете?","o":["Не обязательно: возраст исчисляется с даты рождения и устаревает через год","Хорошая идея - это и то, и другое.","Пусть он останется молодым, тебе не нужно","Следует вывести возраст в отдельную таблицу"],"a":0},"result":"<b>Атрибут производной</b> не сохраняется.","why":"<code>tugilgan_sana → yosh</code> Функциональная зависимость постепенно изменяется со временем, и если она сохранена, то может оказаться неверной.","more":"Возраст рассчитывается в запросе или видении (VIEW). Исключение: если расчет слишком дорогой с механизмом умной денормализации и обновления."},
-   {"t":"Narx qayerda?","task":"<p>Клиника ежегодно повышает цены. Бухгалтерия просит: Приёмы за прошлый год обязательно отражаются в отчетности по цене прошлого года.</p>","predict":{"q":"Как правильно хранить цену?","o":["Текущая цена по специальности + Приемная начисленная_сумма (ценность на тот момент)","Faqat Mutaxassislikda","Только в Приемной, не в Специальности","Не сохранять цену"],"a":0},"result":"Оба но <b>различные факты</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"Это принцип сохранения исторической стоимости (snapshot). Цена в строке чека и заказа всегда сохраняется таким образом."},
-   {"t":"Ikki telefon","task":"<p>Некоторые пациенты дают два номера телефона. <code>telefon1</code>, <code>telefon2</code> присоединены колонки.</p>","predict":{"q":"Какую нормальную форму это нарушит?","o":["1NF (повторяющаяся группа)","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
-   {"t":"Konsilium","task":"<p>Клиника открыла новую услугу: в сложных случаях на одном приеме участвуют 2-3 врача.</p>","predict":{"q":"Что изменится в модели ER?","o":["Qabul — Shifokor bog‘lanishi M:N bo‘ladi va oraliq jadval kerak","Ничего не изменится","Добавить врач_id2 в приемник , врач_id3","Удалить расписание врача"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"Бизнес-правило изменилось кардинальность изменилась. столбцы doctor_id2/3 нарушают 1NF","more":"В связи с этим кардинализм совместно <b>через предложения</b> подтверждается: всегда один врач в одном приеме?"}]
+  [{"t":"Хранение возраста","task":"<p>Программист хочет добавить в таблицу Bemor вместе с <code>tugilgan_sana</code> ещё и столбец <code>yosh</code>: «удобно для отчётов».</p>","predict":{"q":"Что вы скажете как проектировщик?","o":["Не нужно: возраст вычисляется из даты рождения и через год устаревает","Хорошая идея, пусть будут оба","Оставить только возраст, дата не нужна","Возраст нужно вынести в отдельную таблицу"],"a":0},"result":"<b>Производный атрибут</b> не хранят.","why":"Это функциональная зависимость <code>tugilgan_sana → yosh</code>, к тому же значение меняется со временем. Сохранённое завтра станет неверным.","more":"Возраст вычисляют в запросе или представлении (VIEW). Исключение: если вычисление очень дорогое — сознательная денормализация с механизмом обновления."},
+   {"t":"Где цена?","task":"<p>Клиника ежегодно повышает цены. Бухгалтерия требует: «Прошлогодние приёмы должны попадать в отчёт по прошлогодней цене».</p>","predict":{"q":"Как правильно хранить цену?","o":["Текущая цена в Mutaxassislik + «tolangan_summa» в Qabul (значение на тот момент)","Только в Mutaxassislik","Только в Qabul, в Mutaxassislik не надо","Вообще не хранить цену"],"a":0},"result":"Оба — но это <b>разные факты</b>.","why":"Mutaxassislik.narx — «текущий тариф». Qabul.tolangan_summa — «деньги, взятые именно на этом приёме», позже они не меняются. Это не избыточность: две разные FD.","more":"Это принцип хранения исторического значения (snapshot). Цена в чеке и строке заказа всегда хранится так."},
+   {"t":"Два телефона","task":"<p>Часть пациентов даёт два номера телефона. В таблицу добавили столбцы <code>telefon1</code> и <code>telefon2</code>.</p>","predict":{"q":"Какую нормальную форму это нарушает?","o":["1NF (повторяющаяся группа)","2NF","3NF","Ни один"],"a":0},"result":"Нарушена <b>1NF</b>.","why":"telefon1, telefon2 — повторяющаяся группа с одним смыслом. Появится третий номер — меняется схема; поиск идёт по двум столбцам.","more":"Решение: таблица <code>bemor_telefon(bemor_id, telefon, turi)</code>, связь 1:N."},
+   {"t":"Konsilium","task":"<p>Клиника открыла новую услугу: в сложных случаях в одном приёме участвуют 2–3 врача.</p>","predict":{"q":"Что изменится в ER-модели?","o":["Связь Qabul — Shifokor станет M:N и потребует промежуточной таблицы","Ничего не изменится","В Qabul добавляют shifokor_id2, shifokor_id3","Таблицу Shifokor удаляют"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"Изменилось бизнес-правило — изменилась кардинальность. Столбцы shifokor_id2/3 нарушают 1NF.","more":"Поэтому кардинальность подтверждают с заказчиком <b>фразами</b>: «на одном приёме всегда один врач?»"}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -997,40 +997,40 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <p class="lead-p">Девять заданий от простых к сложным. Задания 1–8 проверяются автоматически, а 9-е — артефакт вашего проекта «Модель данных».</p>
 
   <div class="w-match" data-title="1. Ситуация и нарушенная нормальная форма"><script type="application/json">
-  [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF: неатомное значение"],
-   ["В таблице студентов столбцы предмет1_бола, предмет2_бола и предмет3_бола","1NF: повторяющаяся группа"],
-   ["Ключ (student_id, fan_id), атрибут студент_fio","2NF: зависимость от части содержательного ключа"],
-   ["Ключ (order_id , product_id), атрибут продукт_название","2NF: product_name зависит только от product_id"],
-   ["Специалист_ид и специалист_название в таблице врача","3NF: транзитная зависимость"],
-   ["Номер_автобуса и номер_автобуса в расписании","3NF: емкость зависит от автобуса, а не от рейса"],
-   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","Нет нарушений: 3NF"]]
+  [["В ячейке пациента «90 111 22 33, 93 444 55 66»","1NF: неатомарное значение"],
+   ["Столбцы fan1_ball, fan2_ball, fan3_ball в таблице Talaba","1NF: повторяющаяся группа"],
+   ["Ключ (talaba_id, fan_id), атрибут talaba_fio","2NF: зависимость от части составного ключа"],
+   ["Ключ (buyurtma_id, mahsulot_id), атрибут mahsulot_nomi","2NF: mahsulot_nomi зависит только от mahsulot_id"],
+   ["mutax_id и mutax_nomi в таблице Shifokor","3NF: транзитивная зависимость"],
+   ["avtobus_raqami и avtobus_sigimi в таблице Reys","3NF: вместимость зависит от автобуса, а не от рейса"],
+   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","Нарушения нет: 3NF"]]
   </script></div>
 
   <div class="w-tf" data-title="2. Ключи и связи"><script type="application/json">
-  [{"s":"Первичный ключ может принимать значение NULL, если запись еще не завершена.","a":false,"e":"PK всегда однозначен и уникален: если NULL, запись не может быть определена (целостность значения)."},
-   {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
-   {"s":"Кандидат на естественный ключ может быть ИИН (персональный идентификационный номер) студента.","a":true,"e":"Но персональный часто является искусственным ключом PK, в то время как JSHIR - уникальным альтернативным ключом."},
-   {"s":"Номер телефона - идеальный ключ для пациента.","a":false,"e":"Нет обмена номерами, все члены семьи используют один номер нет одиночества и стабильности."},
-   {"s":"Ключ PK промежуточной таблицы обычно состоит из двух ФК.","a":true,"e":"Masalan, retsept(qabul_id, dori_id). Yoki sun’iy id + (qabul_id, dori_id) UNIQUE."},
-   {"s":"Если таблица ПК имеет один столбец и находится в 1NF, то она также будет в 2NF.","a":true,"e":"Частичная зависимость может быть только в содержательном ключе."}]
+  [{"s":"Первичный ключ может принимать NULL, если запись ещё не полная.","a":false,"e":"PK всегда определён и уникален: при NULL запись не идентифицировать (целостность сущности)."},
+   {"s":"В связи 1:N внешний ключ ставят в таблицу на стороне «много».","a":true,"e":"Qabul.bemor_id — одно значение на приём. Записывать пациенту список приёмов — нарушить 1NF."},
+   {"s":"ПИНФЛ (персональный идентификационный номер) студента может быть кандидатом в естественный ключ.","a":true,"e":"Он уникален и устойчив. Но это персональные данные — часто PK делают искусственным, а ПИНФЛ — альтернативным ключом UNIQUE."},
+   {"s":"Номер телефона — идеальный первичный ключ для пациента.","a":false,"e":"Номер меняется, члены семьи пользуются одним номером — нет ни уникальности, ни устойчивости."},
+   {"s":"PK промежуточной таблицы часто — составной ключ из двух FK.","a":true,"e":"Например, retsept(qabul_id, dori_id). Или искусственный id + UNIQUE (qabul_id, dori_id)."},
+   {"s":"Если PK таблицы — один столбец и она в 1NF, то она и в 2NF.","a":true,"e":"Частичная зависимость возможна только при составном ключе."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Кардинальность и ключи"><script type="application/json">
-  [{"q":"HEMIS: У студента несколько предметов, у многих студентов много дисциплин, и в каждой паре есть оценка.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","Список предметов в таблице","Графа student_id в таблице предметов","Одна общая таблица"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
-   {"q":"Гроздь: каждый заказ принадлежит одному покупателю, у которого много заказов.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
-   {"q":"Автобусный вокзал: много билетов на рейс, билет на один рейс. Один пассажир получает много билетов. Какова связь между пассажиром и рейсом?","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
-   {"q":"Какой атрибут <b>производная</b> И как часто они не сохраняются?","o":["Общая сумма заказа (из строк)","Mahsulot narxi","Дата рождения пациента","Время отправления рейса"],"a":0,"e":"Jami = SUM(soni × narx). Faqat hisobot tezligi kerak bo‘lsa, ongli ravishda saqlanadi."},
-   {"q":"Какой из них <b>искусственный</b> Заместительный ключ?","o":["Автоинкрементированный прием_id","Серия и номер","Государственный номер авто","ISBN"],"a":0,"e":"Искусственный ключ не имеет никакого бизнес-значения, только созданный номер для идентификации."}]
+  [{"q":"HEMIS: студент изучает несколько предметов, предмет изучают многие студенты, у каждой пары есть оценка. Какая структура?","o":["Talaba, Fan и промежуточная таблица Baho(talaba_id, fan_id, ball)","Столбец со списком предметов в таблице Talaba","Столбец talaba_id в таблице Fan","Одна общая таблица"],"a":0,"e":"M:N + атрибут связи (балл) → промежуточная таблица."},
+   {"q":"Uzum: каждый заказ принадлежит одному покупателю, у покупателя много заказов. Где FK?","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","в обеих таблицах","в отдельной таблице"],"a":0,"e":"1:N — FK на стороне «много», то есть в заказе."},
+   {"q":"Автовокзал: на один рейс много билетов, билет — на один рейс. Один пассажир берёт много билетов. Какая связь между Yo‘lovchi и Reys?","o":["M:N, через Билет","1:1","1:N, FK на стороне Рейса","Связи нет"],"a":0,"e":"Chipta — сущность, разрешающая M:N между Yo‘lovchi и Reys (с атрибутами «место», «цена»)."},
+   {"q":"Какой атрибут <b>производный</b> и обычно не хранится?","o":["Общая сумма заказа (вычисляется по строкам)","Цена товара","Дата рождения пациента","Время отправления рейса"],"a":0,"e":"Итого = SUM(количество × цена). Хранят сознательно, только если нужна скорость отчётов."},
+   {"q":"Что из этого — <b>искусственный</b> (surrogate) ключ?","o":["Автоинкрементный qabul_id","Серия и номер паспорта","Государственный номер автомобиля","ISBN"],"a":0,"e":"Искусственный ключ — номер без бизнес-смысла, созданный только для идентификации."}]
   </script></div>
 
   <div class="w-order" data-title="4. Порядок проектирования структуры БД"><script type="application/json">
-  ["Сбор характеристик и требований предметной сферы",
-   "Выделение содержаний (осой)",
-   "Определение атрибутов и первичного ключа для каждой сущности",
-   "Определение соединений и их кардинальности",
-   "M:N bog‘lanishlarni oraliq mohiyatlar bilan yechish, FK larni joylash",
-   "Описание функциональных связей и приведение таблиц в 3NF",
-   "Создать словарь данных и утвердить модель с заказчиком"]
+  ["Собрать описание предметной области и требования",
+   "Выделить сущности (существительные)",
+   "Определить атрибуты и первичный ключ каждой сущности",
+   "Определить связи и их кардинальность",
+   "Разрешить связи M:N промежуточными сущностями и расставить FK",
+   "Записать функциональные зависимости и привести таблицы к 3NF",
+   "Составить словарь данных и утвердить модель с заказчиком"]
   </script></div>
 
   <div class="w-sql" data-title="5. Выделите список пациентов" data-rows="5" data-desc="Выведите из старого журнала список пациентов без повторов: bemor_id, bemor_fio (телефон пока не нужен — он противоречив). Отсортируйте по bemor_id.">
@@ -1142,7 +1142,7 @@ ORDER BY q.qabul_id;
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: нормализуйте журнал билетов автовокзала</h3>
-    <p>Автовокзал годами вёл продажи в одной таблице <code>chipta_jurnal</code>: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. FD: <code>chipta_id → hamma narsa</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. С помощью <code>CREATE TABLE … AS SELECT DISTINCT …</code> создайте три таблицы в 3NF: <b>reys(reys_kodi, yonalish, jonash)</b>, <b>yolovchi(pasport, fio)</b>, <b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b> — названия столбцов должны быть именно такими. <span class="xp">+50 XP</span></p>
+    <p>Автовокзал годами вёл продажи в одной таблице <code>chipta_jurnal</code>: <code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>. FD: <code>chipta_id → всё</code>, <code>reys_kodi → yonalish, jonash</code>, <code>pasport → yolovchi_fio</code>. С помощью <code>CREATE TABLE … AS SELECT DISTINCT …</code> создайте три таблицы в 3NF: <b>reys(reys_kodi, yonalish, jonash)</b>, <b>yolovchi(pasport, fio)</b>, <b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b> — названия столбцов должны быть именно такими. <span class="xp">+50 XP</span></p>
     <p><b>Совет:</b> <code>yolovchi_fio AS fio</code> даёт столбцу новое имя. Проверка сравнивает число строк в таблицах, названия столбцов и то, восстанавливаются ли все билеты при JOIN трёх таблиц.</p>
     <div class="w-sql" data-title="Журнал билетов — в 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
     <script type="text/plain" class="baza">
@@ -1172,11 +1172,11 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какой уровень модели ЭР обсуждается независимо от ВОЗ и с заказчиком?","o":["Konseptual","Fizik","Indekslar darajasi","Tranzaksiyalar darajasi"],"a":0,"e":"Концептуальная модель - это ответ без технологии на вопрос: \"Что хранится?\""},
-   {"q":"Что не хватает для того, чтобы таблица была в 3NF: 2NF, но <code>shifokor_id → mutax_id → mutax_nomi</code> Есть?","o":["Потеря транзитных связей","Atomar qiymatlar","Добавить PK","Indeks qo‘shish"],"a":0,"e":"mutax_name выводится в отдельную таблицу , связанную с ключом через mutax_id ."},
-   {"q":"Bemor M:N Shifokor bog‘lanishi qanday amalga oshiriladi?","o":["График интервалов приёма (с ФК пациента_id , врача_id)","Графа врачей в таблице больного","ID пациента в таблице врача","Объединить обе таблицы"],"a":0,"e":"M:N ikki 1:N ga ajraladi."},
-   {"q":"Когда в старом журнале был исключен единственный педиатрический прием, исчезли и педиатрические расходы.","o":["O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Yangilash anomaliyasi","Normal holat"],"a":0,"e":"Удаление одного факта устранило другой (не связанный) факт."},
-   {"q":"Что нужно записать, прежде чем начать нормализацию?","o":["Список функциональных связей","SQL indekslari","Foydalanuvchi interfeysi","Server konfiguratsiyasi"],"a":0,"e":"Нормальные формы определяются на основе FDs FD вы остаетесь нормализационным предположением."}]
+  [{"q":"Какой уровень ER-модели не зависит от СУБД и обсуждается с заказчиком?","o":["Концептуальный","Физическая","Уровень индексов","Уровень транзакций"],"a":0,"e":"Концептуальная модель отвечает на вопрос «что хранится?» без технологий."},
+   {"q":"Чего не хватает, чтобы таблица была в 3NF: она в 2NF, но есть <code>shifokor_id → mutax_id → mutax_nomi</code>?","o":["Устранить транзитивную зависимость","Атомарные значения","Добавить PK","Добавить индекс"],"a":0,"e":"mutax_nomi зависит от ключа через mutax_id — выносится в отдельную таблицу."},
+   {"q":"Как реализуется связь Bemor M:N Shifokor?","o":["Промежуточная таблица Qabul (с FK bemor_id и shifokor_id)","Столбец врачей в таблице Bemor","Поле bemor_id в таблице Shifokor","Объединить обе таблицы"],"a":0,"e":"M:N разбивается на две связи 1:N."},
+   {"q":"В старом журнале при удалении единственного приёма педиатра пропала и цена педиатра. Это…","o":["Аномалия удаления","Аномалия вставки","Аномалия обновления","Нормальное состояние"],"a":0,"e":"Удаление одного факта уничтожило и другой (не связанный с ним) факт."},
+   {"q":"Что обязательно записать перед началом нормализации?","o":["Список функциональных зависимостей","SQL-индексы","Пользовательский интерфейс","Конфигурация сервера"],"a":0,"e":"Нормальные формы определяются на основе FD — без FD нормализация превращается в догадки."}]
   </script></div>
 </section>
 
@@ -1198,18 +1198,18 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). На этом занятии вы выполняете её первую часть: для системы вашего варианта <b>ER-диаграмму</b> (не менее 5–6 сущностей), <b>словарь данных</b>, <b>список FD</b> и обоснование 3NF. На следующем занятии по этой модели вы напишете скрипт CREATE TABLE.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Областной автовокзал: рейсы, автобусы, водители, пассажиры, билеты, возврата.",
-   "Семейная поликлиника: пациенты, врачи, специальности, приемы, диагнозы, рецепты.",
-   "Universitet axborot-resurs markazi: kitoblar, mualliflar (M:N), nusxalar, o‘quvchilar, berish va qaytarish.",
-   "Маркетплейс-кабинет продавцов: продавцы, продукты, категории, заказы, строки заказа.",
-   "Модуль HEMIS: студенты, группы, предметы, учителя, учебный план, оценки.",
-   "Фитнес-клуб: члены, абонентские виды, тренеры, расписание занятий, посещения.",
-   "Гостиница: номера, типы номеров, гости, бронирование, платежи, дополнительные услуги.",
+  ["Областной автовокзал: рейсы, автобусы, водители, пассажиры, билеты, возвраты.",
+   "Семейная поликлиника: пациенты, врачи, специальности, приёмы, диагнозы, рецепты.",
+   "Информационно-ресурсный центр университета: книги, авторы (M:N), экземпляры, читатели, выдача и возврат.",
+   "Кабинет продавца маркетплейса: продавцы, товары, категории, заказы, строки заказов.",
+   "Модуль HEMIS: студенты, группы, предметы, преподаватели, учебный план, оценки.",
+   "Фитнес-клуб: члены клуба, виды абонементов, тренеры, расписание занятий, посещения.",
+   "Гостиница: номера, типы номеров, гости, брони, платежи, дополнительные услуги.",
    "Доставка еды: рестораны, меню, клиенты, курьеры, заказы, состав заказа.",
-   "Автошкола: ученики, группы, инструкторы, машины, практические уроки вождения, экзамены.",
-   "Сеть аптек: филиалы, лекарства, производители, партии (срок годности), торги.",
-   "Городская транспортная карта: карты, владельцы, заполнения, валидаторы, маршруты, транзакции.",
-   "Центр IT-курсов: курсы, модули, преподаватели, аудитория, группы, плата, сертификаты."]
+   "Автошкола: ученики, группы, инструкторы, автомобили, уроки практического вождения, экзамены.",
+   "Сеть аптек: филиалы, лекарства, производители, партии (срок годности), продажи.",
+   "Городская транспортная карта: карты, владельцы, пополнения, валидаторы, маршруты, транзакции.",
+   "Центр IT-курсов: курсы, модули, преподаватели, слушатели, группы, платежи, сертификаты."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1429,7 +1429,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1552,7 +1552,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

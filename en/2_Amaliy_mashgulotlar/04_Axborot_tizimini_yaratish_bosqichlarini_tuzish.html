@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Life cycle (SDLC)","d":"The sequence and complexity of the system's stages from idea to decommissioning."},
-   {"t":"Life cycle model","d":"A diagram of how the steps are performed in order, frequency and interaction: bubble, V, spiral, iterative, agile."},
-   {"t":"Sharshara (waterfall)","d":"Bosqichlar qat’iy ketma-ket bajariladi; keyingisi oldingisi tugagach boshlanadi. Talablar barqaror bo‘lganda qulay."},
-   {"t":"V-model","d":"Extension of the curve: a testing phase is planned for each design stage (requirements acceptance test)."},
-   {"t":"Spiral model","d":"Each cycle: goal → risk analysis → development → evaluation. for projects of high uncertainty and risk (B. Boehm)."},
-   {"t":"Agile / Scrum","d":"Short iterations (sprints, 14 weeks), a working part in each one, constant communication with the customer, willingness to change."},
-   {"t":"WBS (Work Breakdown Structure) is the","d":"Divide the project work into smaller tasks that are performed and evaluated in a hierarchical way."},
-   {"t":"Critical path","d":"It's the longest chain of related tasks on a network graph, and any delay in it will cause delays to the entire project."},
-   {"t":"Slack and float","d":"How long the work can be delayed without breaking the project deadline: LS − ES. 0 for critical work."},
-   {"t":"COCOMO","d":"Constructive Cost Model (B. Boehm, 1981): an empirical model that estimates labor costs and time in terms of the size of a program (KLOC)."}
+   {"t":"Life cycle (SDLC)","d":"The set and sequence of a system's stages from the idea to decommissioning."},
+   {"t":"Life cycle model","d":"A scheme defining in what order, how many times and with what feedback the stages are performed: waterfall, V, spiral, iterative, Agile."},
+   {"t":"Waterfall","d":"Stages are performed strictly one after another; the next starts when the previous one ends. Convenient when requirements are stable."},
+   {"t":"V-model","d":"An extension of the waterfall: for every design stage a matching testing stage is planned (requirements ↔ acceptance test)."},
+   {"t":"Spiral model","d":"Each loop: goal → risk analysis → development → evaluation. For highly uncertain and risky projects (B. Boehm)."},
+   {"t":"Agile / Scrum","d":"Short iterations (sprints of 1–4 weeks), each with a working part, constant contact with the customer, readiness for change."},
+   {"t":"WBS (Work Breakdown Structure)","d":"Hierarchically breaking project work down into small tasks that can be performed and estimated."},
+   {"t":"Critical path","d":"The longest chain of dependent tasks in the network diagram. Any delay in it delays the whole project."},
+   {"t":"Slack (float)","d":"How long a task can be delayed without breaking the project deadline: LS − ES. It equals 0 for critical tasks."},
+   {"t":"COCOMO","d":"Constructive Cost Model (B. Boehm, 1981): an empirical model estimating effort and schedule from software size (KLOC)."}
   ]
   </script></div>
 </section>
@@ -699,10 +699,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In a crossover model, testing only begins after development.","a":true,"e":"In classical analysis, the test is a separate next step."},
-   {"s":"Agile means working without documents.","a":false,"e":"The Agile Manifesto prefers a program that runs on extensive documentation, but does not reject the document."},
-   {"s":"The critical path work reserve time is 0.","a":true,"e":"Its delay directly delays the project deadline."},
-   {"s":"A risk analysis is performed on each spin of the spiral model.","a":true,"e":"This is the main feature of the spiral pattern."}]
+  [{"s":"In the waterfall model testing starts only after development.","a":true,"e":"In the classic waterfall testing is a separate later stage. The V-model softens exactly this weakness."},
+   {"s":"Agile means working without documents.","a":false,"e":"The Agile Manifesto prefers “working software over comprehensive documentation”, but does not reject documentation."},
+   {"s":"The slack of a task on the critical path is 0.","a":true,"e":"Its delay directly delays the project deadline."},
+   {"s":"Risk analysis is performed in every loop of the spiral model.","a":true,"e":"This is the main feature of the spiral model."}]
   </script></div>
 </section>
 
@@ -743,10 +743,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a04-mod'); if(!w) return;
-    var F=[['Talablar barqarorligi','1 changes frequently, 5 is fixed in the contract'],['Technical risk and uncertainty','1 known technology, 5 new, untested'],['Loyiha hajmi','1 small module, 5 large corporate system'],['Buyurtmachi ishtiroki','1 only at the beginning and end, 5 every week'],['Normative and safety requirements','1 low, 5 rigorous testing and certification'],['The need for a quick result (MVP)','1 not necessary, 5 in a month']];
-    var P=[['Avtovokzal (tender)',[5,2,3,2,4,2]],['The clinic shift (MVP)',[2,2,2,5,3,5]],['The core of bank payments',[4,3,4,2,5,2]],['Large system with new technology',[3,5,5,3,4,2]],['New functionality to Marketplays',[2,3,3,4,2,4]]];
+    var F=[['Stability of requirements','1 — changes often, 5 — fixed in the contract'],['Technical risk and uncertainty','1 — familiar technology, 5 — new, untested'],['Project size','1 — small module, 5 — large corporate system'],['Customer involvement','1 — only at the start and end, 5 — every week'],['Regulatory and safety requirements','1 — low, 5 — strict audit, certification'],['Need for a quick result (MVP)','1 — not needed, 5 — needed within a month']];
+    var P=[['Bus station (tender)',[5,2,3,2,4,2]],['Clinic queue (MVP)',[2,2,2,5,3,5]],['Bank payment core',[4,3,4,2,5,2]],['A large system with new technology',[3,5,5,3,4,2]],['A new feature for a marketplace',[2,3,3,4,2,4]]];
     var M=['Sharshara','V-model','Spiral','Iterativ','Agile (Scrum)'];
-    var WHY=['The demands must be consistent, the variation is minimal, and the outcome and budget are predictable.','Strict requirements and strong quality control: Testing is scheduled for each design phase.','High uncertainty and risk, high volume: in every cycle, minimizing risk comes first.','A large system is implemented in stages, with a working part at each iteration.','The demands are fluid, the customer is nearby, you need an MVP fast: short sprints and constant reflection.'];
+    var WHY=['Requirements are stable, little change, the result and budget must be clear in advance.','Strict requirements and strong quality control: a matching test is planned for every design stage.','Uncertainty and risk are high, the size is large: reducing risk comes first in every loop.','A large system is implemented in stages, with a working part in every iteration.','Requirements change, the customer is close by, an MVP is needed fast: short sprints and constant feedback.'];
     var v=[3,3,3,3,3,3];
     var pre=w.querySelector('.a04-pre'), sl=w.querySelector('.a04-sl'), bars=w.querySelector('.a04-bars'), why=w.querySelector('.a04-why');
     P.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=p[0]; b.onclick=function(){ v=p[1].slice(); sync(); }; pre.appendChild(b); });
@@ -760,7 +760,7 @@ code{color:var(--accent)}
       var s=sc(), top=0; s.forEach(function(x,i){ if(x>s[top]) top=i; });
       bars.innerHTML=M.map(function(m,i){ return '<div class="a04-r'+(i===top?' top':'')+'"><span>'+m+'</span><div class="a04-b"><i style="width:'+s[i]+'%"></i></div><span>'+s[i]+'%</span></div>'; }).join('');
       var srt=s.slice().sort(function(a,b){return b-a;});
-      why.innerHTML='<b>Tavsiya: '+M[top]+'.</b> '+WHY[top]+(srt[0]-srt[1]<=5?' <br>Note: The model in the second position is also a very close hybrid approach.':'');
+      why.innerHTML='<b>Recommendation: '+M[top]+'.</b> '+WHY[top]+(srt[0]-srt[1]<=5?' <br>Note: the second-ranked model is also very close — consider a hybrid approach.':'');
     }
     sync();
   })();
@@ -769,15 +769,15 @@ code{color:var(--accent)}
   <h3>Worked task 2. Task network and critical path</h3>
   <p>The project tasks (the top level of the WBS), their durations (in working days) and dependencies:</p>
   <div class="table-wrap"><div class="cap">Table 4.4. Tasks of the bus station ticketing system project</div>
-  <table><thead><tr><th>Code</th><th>Task</th><th>Day</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Backup</th></tr></thead><tbody>
-    <tr><td>The</td><td>Requirements analysis and SRS</td><td>5</td><td>—</td><td>0</td><td>5</td><td>0</td><td>5</td><td><b>0</b></td></tr>
-    <tr><td>B. Other</td><td>UI prototype</td><td>10</td><td>The</td><td>5</td><td>15</td><td>22</td><td>32</td><td>17</td></tr>
-    <tr><td>C from</td><td>Architecture and database design</td><td>15</td><td>The</td><td>5</td><td>20</td><td>5</td><td>20</td><td><b>0</b></td></tr>
-    <tr><td>D. Other</td><td>Frontend (website and ticket desk screen)</td><td>8</td><td>B. Other</td><td>15</td><td>23</td><td>32</td><td>40</td><td>17</td></tr>
-    <tr><td>E and</td><td>Backend and payment integration</td><td>20</td><td>C from</td><td>20</td><td>40</td><td>20</td><td>40</td><td><b>0</b></td></tr>
-    <tr><td>and F</td><td>System testing</td><td>6</td><td>D, E</td><td>40</td><td>46</td><td>40</td><td>46</td><td><b>0</b></td></tr>
-    <tr><td>G by</td><td>Pilot operation</td><td>10</td><td>and F</td><td>46</td><td>56</td><td>46</td><td>56</td><td><b>0</b></td></tr>
-    <tr><td>and H</td><td>Deployment and cashier training</td><td>4</td><td>G by</td><td>56</td><td>60</td><td>56</td><td>60</td><td><b>0</b></td></tr>
+  <table><thead><tr><th>Code</th><th>Task</th><th>Day</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Reserve</th></tr></thead><tbody>
+    <tr><td>A</td><td>Requirements analysis and SRS</td><td>5</td><td>—</td><td>0</td><td>5</td><td>0</td><td>5</td><td><b>0</b></td></tr>
+    <tr><td>B</td><td>UI prototype</td><td>10</td><td>A</td><td>5</td><td>15</td><td>22</td><td>32</td><td>17</td></tr>
+    <tr><td>C</td><td>Architecture and database design</td><td>15</td><td>A</td><td>5</td><td>20</td><td>5</td><td>20</td><td><b>0</b></td></tr>
+    <tr><td>D</td><td>Frontend (website and ticket desk screen)</td><td>8</td><td>B</td><td>15</td><td>23</td><td>32</td><td>40</td><td>17</td></tr>
+    <tr><td>E</td><td>Backend and payment integration</td><td>20</td><td>C</td><td>20</td><td>40</td><td>20</td><td>40</td><td><b>0</b></td></tr>
+    <tr><td>F</td><td>System testing</td><td>6</td><td>D, E</td><td>40</td><td>46</td><td>40</td><td>46</td><td><b>0</b></td></tr>
+    <tr><td>G</td><td>Pilot operation</td><td>10</td><td>F</td><td>46</td><td>56</td><td>46</td><td>56</td><td><b>0</b></td></tr>
+    <tr><td>H</td><td>Deployment and cashier training</td><td>4</td><td>G</td><td>56</td><td>60</td><td>56</td><td>60</td><td><b>0</b></td></tr>
   </tbody></table></div>
   <ol class="steps">
     <li><div class="st-title">Forward pass (ES, EF)</div><p>For each task ES = the largest EF of its predecessors, EF = ES + duration. F depends on two tasks: max(23, 40) = 40.</p></li>
@@ -804,7 +804,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a04-gnt'); if(!w) return;
-    var T=[['A','Talablar tahlili',5,[]],['B','UI prototipi',10,['A']],['C','Architecture and MB',15,['A']],['D','Frontend',8,['B']],['E','Backend + to‘lov',20,['C']],['F','System testing',6,['D','E']],['G','Tajriba ekspl.',10,['F']],['H','Joriy etish',4,['G']]];
+    var T=[['A','Requirements analysis',5,[]],['B','UI prototipi',10,['A']],['C','Architecture and database',15,['A']],['D','Frontend',8,['B']],['E','Backend + payments',20,['C']],['F','System testing',6,['D','E']],['G','Trial operation',10,['F']],['H','Deployment',4,['G']]];
     var inp=w.querySelector('.a04-in'), box=w.querySelector('.a04-svg'), res=w.querySelector('.a04-res');
     T.forEach(function(t,i){ var l=document.createElement('label'); l.innerHTML='<span><b>'+t[0]+'</b> '+t[1]+'</span><input type="number" min="1" max="60" value="'+t[2]+'" data-i="'+i+'">'; inp.appendChild(l); });
     inp.addEventListener('input',function(e){ var i=+e.target.dataset.i, x=parseInt(e.target.value,10); if(x>0&&x<=60){ T[i][2]=x; calc(); } });
@@ -824,7 +824,7 @@ code{color:var(--accent)}
         if(sl>0){ s+='<line x1="'+(L+EF[k]*sc)+'" y1="'+(y+16)+'" x2="'+(L+LF[k]*sc)+'" y2="'+(y+16)+'" stroke="#7DD3FC" stroke-dasharray="4 3"/><text x="'+(L+LF[k]*sc+4)+'" y="'+(y+20)+'" fill="#7690B2" font-size="10">+'+sl+'</text>'; }
       });
       s+='</svg>'; box.innerHTML=s;
-      res.innerHTML='Loyiha davomiyligi: <span style="color:var(--accent-2)">'+end+' working day</span> · Critical path: <span style="color:var(--accent-2)">'+crit.join(' → ')+'</span>';
+      res.innerHTML='Project duration: <span style="color:var(--accent-2)">'+end+' working days</span> · Critical path: <span style="color:var(--accent-2)">'+crit.join(' → ')+'</span>';
     }
     calc();
   })();
@@ -832,10 +832,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="A prediction about the plan"><script type="application/json">
-  [{"t":"Frontend kechikdi","task":"<p>4.4-jadvaldagi loyihada D (frontend) 8 kun o‘rniga 20 kun davom etdi.</p>","predict":{"q":"How will the project timeline change?","o":["O‘zgarmaydi — 60 kun","72 kun","64 kun","68 kun"],"a":0},"result":"<b>60 kun</b> — o‘zgarmaydi.","why":"D ning zaxirasi 17 kun; 12 kunlik kechikish zaxiradan oshmaydi.","more":"If the delay is more than 17 days (e.g., 26 days), the D-B chain becomes critical, and the deadline is extended."},
-   {"t":"Backend kechikdi","task":"<p>Now E (backend and payment integration) took 25 days instead of 20.</p>","predict":{"q":"Loyiha muddati?","o":["65 kun","60 kun","62 kun","70 kun"],"a":0},"result":"<b>65 kun</b>.","why":"E on the critical path each day of delay is directly added to the time period.","more":"So it's important to test early prototypes when the risky work (integration) is at a critical path."},
-   {"t":"Frequently changing requirements","task":"<p>The clinic has a new idea every week, and they want to see the working version in one month.</p>","predict":{"q":"Which model is better?","o":["Agile (Scrum)","Sharshara","V-model","The model is not important"],"a":0},"result":"<b>Agile (Scrum)</b>.","why":"Variable requirements, an active customer and a fast MVP Agile's classic condition.","more":"But that doesn't mean we don't think about architecture and the MB schematic: they are deliberately designed in the first few sprints."},
-   {"t":"COCOMO intuitsiyasi","task":"<p>For the basic COCOMO (organic regime) 10 KLOC program, it is about 27 man-months of work.</p>","predict":{"q":"If volume is 2 times (20 KLOC), how does the labor change?","o":["Slightly more than 2 times","Aynan 2 baravar","2 baravardan kam","O‘zgarmaydi"],"a":0},"result":"Approximately <b>2,07 times</b> (≈ 55.8 people-month).","why":"Formula E = 2,4·KLOC<sup>1,05</sup>: daraja 1 dan katta, ya’ni katta loyihada «miqyos noqulayligi» bor — muloqot va integratsiya xarajati oshadi.","more":"In semi-detached and embedded modes, the level is even higher: 1.12 and 1.20."}]
+  [{"t":"Frontend is late","task":"<p>In the project in Table 4.4, D (frontend) took 20 days instead of 8.</p>","predict":{"q":"How does the project duration change?","o":["It does not change — 60 days","72 days","64 days","68 days"],"a":0},"result":"<b>60 days</b> — unchanged.","why":"D has 17 days of slack; a 12-day delay does not exceed it.","more":"If the delay exceeds 17 days (for example, 26 days), the D-B chain becomes critical and the duration grows too."},
+   {"t":"Backend is late","task":"<p>Now E (backend and payment integration) took 25 days instead of 20.</p>","predict":{"q":"Project deadline?","o":["65 days","60 days","62 days","70 days"],"a":0},"result":"<b>65 days</b>.","why":"E is on the critical path — every day of delay is added directly to the duration.","more":"That is why, if risky tasks (integration) are on the critical path, it is important to test them early with a prototype."},
+   {"t":"Frequently changing requirements","task":"<p>The clinic management comes up with a new idea every week and wants to see a working version in 1 month.</p>","predict":{"q":"Which model fits better?","o":["Agile (Scrum)","Waterfall","V-model","The model does not matter"],"a":0},"result":"<b>Agile (Scrum)</b>.","why":"Changing requirements, an active customer and a quick MVP are the classic conditions for Agile.","more":"But “everything changes” does not mean not thinking about the architecture and database schema: they are deliberately designed in the first sprints."},
+   {"t":"COCOMO intuitsiyasi","task":"<p>By basic COCOMO (organic mode), a 10 KLOC program takes about 27 person-months.</p>","predict":{"q":"If the size doubles (20 KLOC), how does the effort change?","o":["It grows by slightly more than 2 times","Exactly 2 times","By less than 2 times","Does not change"],"a":0},"result":"About <b>2.07 times</b> (≈ 55.8 person-months).","why":"The formula E = 2.4·KLOC<sup>1.05</sup>: the exponent is greater than 1, so a large project has “diseconomy of scale” — communication and integration costs grow.","more":"In the semi-detached and embedded modes the exponent is even larger: 1.12 and 1.20."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -856,53 +856,53 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks: ordering, matching, choosing a model, a COCOMO and network calculation in Python, a project artefact.</p>
 
   <div class="w-order" data-title="1. General SDLC stages"><script type="application/json">
-  ["Planning: the project layout and technical-economic justification",
-   "Analysis: specification of requirements",
-   "Design: architecture, MB and UI models",
+  ["Planning: project charter and feasibility study",
+   "Analysis: requirements specification",
+   "Design: architecture, database and UI models",
    "Development: code and unit tests",
    "Testing: system and acceptance tests",
-   "Running: installing, moving data and training",
-   "Watch: monitoring and change requests"]
+   "Implementation: installation, data migration, training",
+   "Maintenance: monitoring and change requests"]
   </script></div>
 
   <div class="w-order" data-title="2. GOST 34.601 stages"><script type="application/json">
   ["Formulating requirements for the AS",
    "Developing the AS concept",
-   "Texnik topshiriq",
+   "Terms of reference",
    "Preliminary design",
    "Technical design",
    "Working documentation",
    "Commissioning (implementation)",
-   "Tracking the IT"]
+   "Maintaining the information system"]
   </script></div>
 
   <div class="w-match" data-title="3. Stage and artefact"><script type="application/json">
-  [["Rejalashtirish","Charter of the project"],
-   ["Tahlil","Software requirements specification (SRS)"],
-   ["Loyihalash","Architectural document and ER-model"],
-   ["Ishlab chiqish","Program code and unit tests"],
-   ["Testlash","Defect list and test report"],
-   ["Joriy etish","Acceptance act and training materials"],
-   ["Kuzatish","Change requests and monitoring reports"],
-   ["Texnik topshiriq","Document of requirements and acceptance conditions agreed with the customer"]]
+  [["Planning","Project charter"],
+   ["Analytics","Software requirements specification (SRS)"],
+   ["Design","Architecture document and ER model"],
+   ["Development","Program code and unit tests"],
+   ["Testing","Defect list and test report"],
+   ["Deployment","Acceptance certificate and training materials"],
+   ["Observation","Change requests and monitoring reports"],
+   ["Terms of reference","A document of requirements and acceptance conditions agreed with the customer"]]
   </script></div>
 
   <div class="w-quiz" data-title="4. A model to fit the situation"><script type="application/json">
-  [{"q":"The state agency held a tender: the requirements are fixed at TT, the budget does not change, with a step-by-step act of acceptance.","o":["Summary (or V-model)","Scrum","Spiral","Prototiplash"],"a":0,"e":"Stable requirements and a firm contract sequential model."},
-   {"q":"A system for a hospital with medical equipment: every claim must be documented to prove that it has been tested.","o":["V-model","Scrum","Kod-va-tuzat","Sharsharasiz model"],"a":0,"e":"Testing for each requirement is a strength of the V-model."},
-   {"q":"The university is moving to a whole new platform (new technology, big scale), the risks are unknown.","o":["Spiral","Sharshara","Kod-va-tuzat","Faqat Kanban"],"a":0,"e":"High uncertainty and volume is a spiral of risk."},
-   {"q":"The startup wants to release the MVP of its food delivery app in 5 weeks, and the investor sees results every week.","o":["Agile (Scrum)","Sharshara","V-model","GOST full cycle"],"a":0,"e":"Fast MVP, active customer, fluctuating needs."},
-   {"q":"The system will be implemented in 14 polyclinics of the region sequentially every quarter from 3 to 4 units.","o":["Iterativ-inkremental","Sharshara","Spiral","No model needed"],"a":0,"e":"In each increment, a running portion of the system and a new set of users."},
-   {"q":"When is a hybrid approach appropriate?","o":["When the underlying requirements are stable, but one component (integration) is unclear","Hech qachon","Only in the subproject","Only if the team is large"],"a":0,"e":"For example, a V-model + an early prototype for the unknown part."}]
+  [{"q":"A government agency held a tender: requirements are fixed in the terms of reference, the budget does not change, acceptance is in stages with signed certificates.","o":["Waterfall (or V-model)","Scrum","Spiral","Prototyping"],"a":0,"e":"Stable requirements and a strict contract — a sequential model."},
+   {"q":"A system for a hospital working with medical devices: documents must prove that every requirement has been tested.","o":["V-model","Scrum","Code-and-fix","A model without a waterfall"],"a":0,"e":"A matching test for every requirement is the strength of the V-model."},
+   {"q":"A university wants to move to a completely new platform (new technology, large size); the risks are unknown.","o":["Spiral","Waterfall","Code-and-fix","Only Kanban"],"a":0,"e":"High uncertainty and size — the risk-driven spiral."},
+   {"q":"A startup wants to release the MVP of a food delivery app in 5 weeks; the investor sees results weekly.","o":["Agile (Scrum)","Waterfall","V-model","The full GOST cycle"],"a":0,"e":"A quick MVP, an active customer, changing requirements."},
+   {"q":"The system is rolled out to 14 polyclinics of the region one after another — 3–4 each quarter.","o":["Iterative-incremental","Waterfall","Spiral","No model is needed"],"a":0,"e":"Each increment brings a working part of the system and a new group of users."},
+   {"q":"When is a hybrid approach appropriate?","o":["When the main requirements are stable but one part (integration) is unclear","Never","Only in a small project","Only if the team is large"],"a":0,"e":"For example, V-model + an early prototype for the unclear part."}]
   </script></div>
 
   <div class="w-tf" data-title="5. About the critical path"><script type="application/json">
-  [{"s":"The critical path is the chain with the most jobs.","a":false,"e":"It's not the number of jobs. <b>overall duration</b> The longest chain in the universe."},
-   {"s":"A project can have multiple critical paths.","a":true,"e":"When two chains are the same length, they're both critical."},
-   {"s":"Accelerating non-critical work reduces project time.","a":false,"e":"It's just that shortening the work on a critical path affects the timeline."},
-   {"s":"If a project is delayed 3 days from the original 5 days, the project deadline remains unchanged.","a":true,"e":"The delay is less than the reserve."},
-   {"s":"The COCOMO result is written into the contract as a specific project duration.","a":false,"e":"COCOMO — taxminiy model; natijani tajriba va boshqa usullar bilan solishtirish kerak."},
-   {"s":"Having a \"readiness criteria\" for each stage makes planning control easier.","a":true,"e":"The criterion defines exactly when the phase is over."}]
+  [{"s":"The critical path is the chain with the largest number of tasks.","a":false,"e":"It is the longest chain by <b>total duration</b>, not by the number of tasks."},
+   {"s":"A project can have several critical paths.","a":true,"e":"If two chains are of equal length, both are critical."},
+   {"s":"Speeding up a non-critical task shortens the project duration.","a":false,"e":"Only shortening tasks on the critical path affects the duration."},
+   {"s":"If a task with 5 days of slack is 3 days late, the project duration does not change.","a":true,"e":"The delay is smaller than the slack."},
+   {"s":"The COCOMO result is written into the contract as the exact project duration.","a":false,"e":"COCOMO is an approximate model; the result must be compared with experience and other methods."},
+   {"s":"A “readiness criterion” for every stage makes plan control easier.","a":true,"e":"The criterion states clearly when a stage is finished."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="6. COCOMO: organic mode" data-desc="The program size in KLOC (thousand lines of code) is entered. Basic COCOMO, organic mode: E = 2.4 · KLOC^1.05 (person-months), T = 2.5 · E^0.38 (months), team P = E / T. Print all three values with 1 decimal place, as in the sample." data-stdin="10">
@@ -929,7 +929,7 @@ for _ in range(n):
     p = input().split()
     # p[0] — kod, p[1] — davomiylik, p[2] — oldingilar
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 -\nC 4 A,B\nD 1 C","out":"Davomiylik: 8"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60","nom":"avtovokzal loyihasi"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58","nom":"klinika loyihasi"},{"in":"1\nX 7 -","out":"Davomiylik: 7","nom":"bitta ish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 -\nC 4 A,B\nD 1 C","out":"Davomiylik: 8"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60","nom":"bus station project"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58","nom":"clinic project"},{"in":"1\nX 7 -","out":"Davomiylik: 7","nom":"a single activity"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ef = {}
@@ -982,7 +982,7 @@ for _ in range(n):
     old[p[0]] = [] if p[2] == "-" else p[2].split(",")
 # to‘g‘ri yurish, teskari yurish, zaxira va kritik yo‘l
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nA 4 -\nB 6 -\nC 3 A\nD 5 A,B\nE 7 C\nF 2 D,E","out":"Davomiylik: 16\nA: zaxira 0\nB: zaxira 3\nC: zaxira 0\nD: zaxira 3\nE: zaxira 0\nF: zaxira 0\nKritik yo‘l: A-C-E-F"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60\nA: zaxira 0\nB: zaxira 17\nC: zaxira 0\nD: zaxira 17\nE: zaxira 0\nF: zaxira 0\nG: zaxira 0\nH: zaxira 0\nKritik yo‘l: A-C-E-F-G-H","nom":"avtovokzal loyihasi"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58\nT: zaxira 0\nL: zaxira 0\nM: zaxira 3\nD: zaxira 0\nS: zaxira 0\nKritik yo‘l: T-L-D-S","nom":"klinika loyihasi"},{"in":"3\nX 2 -\nY 9 -\nZ 1 X,Y","out":"Davomiylik: 10\nX: zaxira 7\nY: zaxira 0\nZ: zaxira 0\nKritik yo‘l: Y-Z","nom":"ikki boshlang‘ich ish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nA 4 -\nB 6 -\nC 3 A\nD 5 A,B\nE 7 C\nF 2 D,E","out":"Davomiylik: 16\nA: zaxira 0\nB: zaxira 3\nC: zaxira 0\nD: zaxira 3\nE: zaxira 0\nF: zaxira 0\nKritik yo‘l: A-C-E-F"},{"in":"8\nA 5 -\nB 10 A\nC 15 A\nD 8 B\nE 20 C\nF 6 D,E\nG 10 F\nH 4 G","out":"Davomiylik: 60\nA: zaxira 0\nB: zaxira 17\nC: zaxira 0\nD: zaxira 17\nE: zaxira 0\nF: zaxira 0\nG: zaxira 0\nH: zaxira 0\nKritik yo‘l: A-C-E-F-G-H","nom":"bus station project"},{"in":"5\nT 10 -\nL 15 T\nM 12 T\nD 25 L,M\nS 8 D","out":"Davomiylik: 58\nT: zaxira 0\nL: zaxira 0\nM: zaxira 3\nD: zaxira 0\nS: zaxira 0\nKritik yo‘l: T-L-D-S","nom":"clinic project"},{"in":"3\nX 2 -\nY 9 -\nZ 1 X,Y","out":"Davomiylik: 10\nX: zaxira 7\nY: zaxira 0\nZ: zaxira 0\nKritik yo‘l: Y-Z","nom":"two starting activities"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 kod, dav, old = [], {}, {}
@@ -1012,11 +1012,11 @@ print("Kritik yo‘l:", "-".join(k for k in kod if ls[k] == es[k]))
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In the V-model, which test step corresponds to the requirements analysis stage?","o":["Qabul testi","Birlik testi","Integratsiya testi","Regressiya testi"],"a":0,"e":"The top step on V's left shoulder corresponds to the top step on his right shoulder in the admission test."},
-   {"q":"Ish uchun ES = 12, LS = 18. Zaxira vaqti?","o":["6","12","18","30"],"a":0,"e":"Zaxira = LS − ES = 6."},
-   {"q":"In what situation is the spiral model most relevant?","o":["A large, high-risk new technology project","Small, specific module","A landing page for one week","Preparing a document only"],"a":0,"e":"At the heart of this spiral model is risk analysis."},
-   {"q":"GOST 34.601 bo‘yicha «Texnik topshiriq» qaysi bosqichdan keyin keladi?","o":["Developing the AS concept","Preliminary design","Working documentation","Ishga tushirish"],"a":0,"e":"Requirements → concept → TT → sketch project → engineering design → working documents → commissioning → observation."},
-   {"q":"What does it mean when the KLOC value in COCOMO's formula is greater than 1 (1.05)?","o":["Large project will grow faster than labor volume","Large project is cheaper","Volume does not affect labor","Model for small projects only"],"a":0,"e":"Mental discomfort: the increased cost of communication and integration."}]
+  [{"q":"Which testing stage corresponds to “requirements analysis” in the V-model?","o":["Acceptance test","Unit test","Integration test","Regression test"],"a":0,"e":"The top stage of the left arm of the V corresponds to the top stage of the right arm — the acceptance test."},
+   {"q":"For a task ES = 12, LS = 18. What is the slack?","o":["6","12","18","30"],"a":0,"e":"Zaxira = LS − ES = 6."},
+   {"q":"In which case is the spiral model most appropriate?","o":["A large, high-risk project with new technology","A small module with clear requirements","A one-week landing page","Only preparing documents"],"a":0,"e":"Risk analysis is at the centre of the spiral model."},
+   {"q":"According to GOST 34.601, after which stage do the “Terms of reference” come?","o":["Developing the AS concept","Preliminary design","Working documentation","Start it"],"a":0,"e":"Requirements → concept → terms of reference → preliminary design → technical design → working documentation → commissioning → maintenance."},
+   {"q":"What does it mean that the KLOC exponent (1.05) in the COCOMO formula is greater than 1?","o":["In a large project effort grows faster than size","A large project is cheaper","Size does not affect effort","The model is only for small projects"],"a":0,"e":"Diseconomy of scale: communication and integration costs grow."}]
   </script></div>
 </section>
 
@@ -1038,18 +1038,18 @@ print("Kritik yo‘l:", "-".join(k for k in kod if ls[k] == es[k]))
   <h2>Independent work</h2>
   <p>The independent study topic in the course syllabus: <b>“Analysing the stages of creating information systems”</b> (10 hours). For the project in your variant: choose and justify a life cycle model; prepare a table of stages and artefacts, a network diagram of at least 10 tasks, a critical path calculation and a Gantt chart; give a rough COCOMO estimate and compare it with your own expert estimate.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The bus station online ticketing system (tender, 4 months, about 25 KLOC).",
-   "System of queueing and reminder for family polyclinic (MVP 6 weeks, then development, 12 KLOC).",
-   "Module for allocation of dormitory spaces to the university (8 KLOC, up to the beginning of the semester).",
-   "Marketplaces is an analytics dashboard for marketers (Agile, 18 KLOC).",
-   "Electronic diaries for 14 schools in the region (incremental implementation, 30 KLOC).",
-   "A module for scoring loan applications to a bank (higher normative requirements, 20 KLOC).",
-   "The system of completing the city transport card (payment integration, 22 KLOC).",
-   "Application for the start of food delivery (MVP 5 weeks, 15 KLOC).",
-   "Warehouse accounting of pharmacy chain (12 branches, 28 KLOCs).",
-   "The hotel chain has a reservation system (new technology, high ambiguity, 40 KLOC).",
-   "The library electronic catalog and the delivery of books with RFID (10 KLOC).",
-   "Automated school curriculum and examination system (9 KLOC, rapid implementation)."]
+  ["Online ticket system for a bus station (tender, 4 months, about 25 KLOC).",
+   "Queue and reminder system for a family polyclinic (MVP in 6 weeks, then further development, 12 KLOC).",
+   "Module for allocating university dormitory places (8 KLOC, before the semester starts).",
+   "Analytics panel for marketplace sellers (Agile, 18 KLOC).",
+   "Electronic gradebook for 14 schools of a region (incremental rollout, 30 KLOC).",
+   "Module scoring loan applications for a bank (high regulatory requirements, 20 KLOC).",
+   "City transport card top-up system (payment integration, 22 KLOC).",
+   "Food delivery startup app (MVP in 5 weeks, 15 KLOC).",
+   "Warehouse accounting for a pharmacy chain (12 branches, 28 KLOC).",
+   "Booking system for a hotel chain (new technology, high uncertainty, 40 KLOC).",
+   "Library electronic catalogue and RFID book lending (10 KLOC).",
+   "Driving school study process and exam system (9 KLOC, rapid rollout)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1269,7 +1269,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1281,7 +1281,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1392,7 +1392,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

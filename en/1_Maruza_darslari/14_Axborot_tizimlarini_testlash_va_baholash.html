@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Testlash (testing)","d":"The process of finding defects and gaining quality information by running a system or its components under planned conditions, comparing the actual result with the expected result."},
-   {"t":"Verifikatsiya (verification)","d":"Are we building the system correctly? Checking that products meet specifications and requirements."},
-   {"t":"Validatsiya (validation)","d":"Are we building the right system? Checking if a product meets the real user needs."},
-   {"t":"Error (error or mistake)","d":"Human error: the programmer misunderstood a boundary, and the analyst wrote an unclear requirement."},
-   {"t":"Defect (bug)","d":"Xato natijasida kod yoki hujjatda paydo bo‘lgan kamchilik: <code>&gt;</code> o‘rniga <code>&gt;=</code> bo‘lishi kerak edi."},
-   {"t":"Nosozlik (failure)","d":"The deviation of the system from its expected behavior when running decimal code: 4 to 86 points."},
-   {"t":"The test case","d":"It's a precise check of the initial conditions, the inputs, the steps to be performed and the expected outcome."},
-   {"t":"Regressiya testi","d":"Re-run tests to verify that previously working functions are not affected by the change."},
-   {"t":"Analysis of the boundary values","d":"The method of selecting test values at and near the boundaries of equivalence classes is that defects are often on the boundary."},
-   {"t":"Sifat (quality)","d":"Tizimning belgilangan va nazarda tutilgan ehtiyojlarni qondirish darajasi; ISO/IEC 25010 bo‘yicha xarakteristikalar to‘plami bilan baholanadi."}
+   {"t":"Testing","d":"The process of finding defects and learning about quality by running a system or its parts under planned conditions and comparing the actual result with the expected one."},
+   {"t":"Verification","d":"“Are we building the system right?”: checking that the product conforms to the specification and requirements."},
+   {"t":"Validation","d":"“Are we building the right system?”: checking that the product meets the user's real need."},
+   {"t":"Error (mistake)","d":"A wrong human action: a programmer misunderstood a boundary, an analyst wrote a requirement vaguely."},
+   {"t":"Defect (bug)","d":"A flaw that appears in code or a document as a result of an error: it should have been <code>&gt;=</code> instead of <code>&gt;</code>."},
+   {"t":"Failure","d":"A deviation of the system from expected behaviour when defective code runs: 86 points being given a “4”."},
+   {"t":"Test case","d":"A specific check made up of preconditions, input data, execution steps and an expected result."},
+   {"t":"Regression test","d":"Running tests again to check that functions that worked before are not broken after a change."},
+   {"t":"Boundary value analysis","d":"A method of choosing test values at and near the boundaries of equivalence classes, since defects often sit right at a boundary."},
+   {"t":"Quality","d":"The degree to which a system satisfies stated and implied needs; evaluated by a set of characteristics under ISO/IEC 25010."}
   ]
   </script></div>
 </section>
@@ -738,10 +738,10 @@ Bog‘liq nuqson : BUG-2291</pre>
   <div class="callout tip"><span class="ct">Traceability</span><p>Every test case is linked to a requirement (<code>SRS-FR-031</code>). The result is a <b>requirements–tests matrix</b>: you can see which requirement is covered by which tests and which ones have not been checked at all. This answers why it matters that the requirements you wrote in Lecture 4 are “verifiable”.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 14.1"><script type="application/json">
-  [{"s":"If all the tests are successful, then it is proven that there is no defect in the system.","a":false,"e":"Stage 1: Testing shows that there is a defect, it doesn't prove that there isn't one."},
-   {"s":"Validation is about asking, \"Are we building the right system?\"","a":true,"e":"Validatsiya — real ehtiyojga moslik; verifikatsiya — spetsifikatsiyaga moslik."},
-   {"s":"A negative is an incorrect result that appears on the screen when the system is running.","a":false,"e":"It's a failure, a flaw in the code or document itself."},
-   {"s":"It is also possible and useful to test (review) the requirements document.","a":true,"e":"Stage 3: Early testing. Defects in requirements are fixed at the lowest cost."}]
+  [{"s":"If all tests have passed, it is proven that the system has no defects.","a":false,"e":"Principle 1: testing shows the presence of defects, not their absence."},
+   {"s":"Validation answers the question “are we building the right system?”.","a":true,"e":"Validation is fitness for the real need; verification is conformance to the specification."},
+   {"s":"A defect is the wrong result seen on the screen when the system runs.","a":false,"e":"That is a failure. A defect is the flaw itself in the code or document."},
+   {"s":"It is possible and useful to test (review) the requirements document too.","a":true,"e":"Principle 3: early testing. A defect in the requirements is the cheapest to fix."}]
   </script></div>
 </section>
 
@@ -811,7 +811,7 @@ Bog‘liq nuqson : BUG-2291</pre>
 
   <h3>Stages of the testing process</h3>
   <div class="w-order" data-title="Put the stages of the testing process in order" data-desc="The sequence of the main activities in ISTQB/ISO 29119."><script type="application/json">
-  ["Planning: purpose, scope, risks, resources and closure criteria (test plan)","Analysis: studying the test base (SRS, Use Case) and determining what to test","Designing: creating test cases and test data using methods","Preparation: test environment, data and automated scripts","Performance: conducting tests, recording results and defect reports","Concluding: checking the completion criteria, test report, lessons"]
+  ["Planning: goal, scope, risks, resources, exit criteria (test plan)","Analysis: study the test basis (SRS, Use Case) and determine what to test","Design: create test cases and test data using techniques","Preparation: test environment, data, automated scripts","Execution: run the tests, record results, write defect reports","Closure: check exit criteria, test report, lessons learned"]
   </script></div>
   <p>Exit criteria are written in advance, for example: “100% of high-priority tests executed, no open critical or high-severity defects, requirements coverage ≥ 95%”.</p>
 
@@ -866,21 +866,21 @@ Bog‘liq nuqson : BUG-2291</pre>
     function kutilgan(t){ var s=sinf(t); return {S1:'xato',S2:'2',S3:'3',S4:'4',S5:'5',S6:'xato',S7:'xato'}[s]; }
     function haqiqiy(t){ var b=parseFloat(t); if(isNaN(b)||b<0) return 'xato'; if(b>86) return '5'; if(b>=71) return '4'; if(b>=55) return '3'; return '2'; }
     function nuqson(t,e,h){ if(e===h) return null; if(butun(t)&&+t===86) return 'N1'; if(butun(t)&&+t>100) return 'N2'; if(!butun(t)) return 'N3'; return 'N?'; }
-    var NQ={N1:'N1: 86 ball «4» beradi (shart > 86 o‘rniga >= 86 bo‘lishi kerak)',N2:'N2: more than 100 points are accepted (the upper limit is not checked)',N3:'N3: kasr ball (masalan, 70.5) qabul qilinadi — butun son tekshiruvi yo‘q'};
+    var NQ={N1:'N1: 86 points gives a “4” (the condition should be >= 86 instead of > 86)',N2:'N2: a score above 100 is accepted (the upper bound is not checked)',N3:'N3: a fractional score (for example, 70.5) is accepted: there is no integer check'};
     function run(){
       var tk=w.querySelector('.m14-in').value.split(/[,;\s]+/).filter(function(x){return x.length;});
-      var ss={}, cc={}, bb={}, h='<div class="table-wrap"><table><thead><tr><th>Entry of</th><th>The class</th><th>Expected</th><th>True or False</th><th>The result</th></tr></thead><tbody>';
+      var ss={}, cc={}, bb={}, h='<div class="table-wrap"><table><thead><tr><th>Input</th><th>Class</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>';
       tk.forEach(function(t){ var s=sinf(t), e=kutilgan(t), a=haqiqiy(t), n=nuqson(t,e,a); ss[s]=1; if(butun(t)&&CH.indexOf(+t)>=0) cc[+t]=1; if(n) bb[n]=1;
-        h+='<tr'+(n?' class="f"':'')+'><td>'+t.replace(/</g,'&lt;')+'</td><td>'+s+'</td><td>'+e+'</td><td>'+a+'</td><td>'+(n?'MUVAFFAQIYATSIZ':'o‘tdi')+'</td></tr>'; });
+        h+='<tr'+(n?' class="f"':'')+'><td>'+t.replace(/</g,'&lt;')+'</td><td>'+s+'</td><td>'+e+'</td><td>'+a+'</td><td>'+(n?'MUVAFFAQIYATSIZ':'passed')+'</td></tr>'; });
       h+='</tbody></table></div>';
       w.querySelector('.m14-tab').innerHTML=tk.length?h:'';
       var ns=Object.keys(ss).length, nc=Object.keys(cc).length, nb=Object.keys(bb).filter(function(k){return k!=='N?';}).length;
       w.querySelector('.m14-n').textContent=tk.length; w.querySelector('.m14-s').textContent=ns+'/7'; w.querySelector('.m14-c').textContent=nc+'/10'; w.querySelector('.m14-b').textContent=nb+'/3';
-      w.querySelector('.m14-ch').innerHTML='Chegaralar: '+CH.map(function(c){return '<span'+(cc[c]?' class="on"':'')+'>'+c+'</span>';}).join('');
+      w.querySelector('.m14-ch').innerHTML='Boundaries: '+CH.map(function(c){return '<span'+(cc[c]?' class="on"':'')+'>'+c+'</span>';}).join('');
       var o=Object.keys(bb).filter(function(k){return NQ[k];}).map(function(k){return ':ik-xato: '+NQ[k];}).join('<br>');
-      if(nb===3&&ns===7&&nc===10) o+='<br>:ik-kubok: <b>Mukammal test to‘plami!</b> '+tk.length+' The test covered all grades, boundaries and disabilities.'+(tk.length<=11?' That\'s almost the minimum set: 10 bounds + 1 non-integer.':' Now try removing the redundant tests (repeated in one class).');
-      else if(!nb) o=':ik-info: Hech bir nuqson topilmadi — lekin bu nuqson yo‘q degani emas (1-tamoyil). Chegaralar ro‘yxatiga qarang: qaysilari kulrang?';
-      else o+='<br>:ik-info: Davom eting: qamrab olinmagan sinflar va chegaralarni qo‘shing.';
+      if(nb===3&&ns===7&&nc===10) o+='<br>:ik-kubok: <b>A perfect test set!</b> '+tk.length+' test(s) cover all classes, boundaries and defects.'+(tk.length<=11?' This is an almost minimal set: 10 boundaries + 1 non-integer value.':' Now try removing the redundant tests (repeats within one class).');
+      else if(!nb) o=':ik-info: No defects were found, but that does not mean there are none (principle 1). Look at the list of boundaries: which ones are grey?';
+      else o+='<br>:ik-info: Keep going: add the classes and boundaries not yet covered.';
       w.querySelector('.m14-o').innerHTML=o;
     }
     w.querySelector('.m14-run').addEventListener('click',run);
@@ -947,7 +947,7 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
   <h3>Severity and priority</h3>
   <p>These two concepts are often confused. <b>Severity</b> is the defect's <b>technical impact</b> on the system (set by the tester). <b>Priority</b> is <b>how quickly</b> it has to be fixed (set by the business, the product owner). They do not always match:</p>
   <div class="w-match" data-title="Match the defect with its severity/priority pair"><script type="application/json">
-  [["The name of the university is misspelled on the homepage (Andjon)","Low severity, high priority reputation issue"],["Old reporting , which is rarely used , will fall in 2015 data","High severity, low priority"],["System crashes when saving ratings on session day","Critical severity, the highest priority"],["The button is moved 2 pixels on the settings page","Low severity, low priority"],["Contract payment will be charged twice","Critical severity, highest priority (money)"]]
+  [["The university's name is misspelled on the home page (“Andjon”)","Low severity, high priority: a matter of reputation"],["A very rarely used old report crashes on 2015 data","High severity, low priority"],["On exam session day the system crashes completely when saving grades","Critical severity, highest priority"],["A button on the settings page is shifted by 2 pixels","Low severity, low priority"],["The tuition fee payment is debited twice","Critical severity, highest priority (money)"]]
   </script></div>
 
   <h3>The defect life cycle</h3>
@@ -972,10 +972,10 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
   <script>
   (function(){
     var w=document.getElementById('m14-hs'); if(!w) return;
-    var S={Y:['Yangi',75,45],T:['Tayinlandi',220,45],I:['Ishlanmoqda',370,45],Z:['Tuzatildi',520,45],Q:['Qayta test',665,45],K:['Keyinga qoldirildi',75,165],R:['Rad etildi',370,165],O:['Qayta ochildi',520,165],X:['Yopildi',665,165]};
-    var E=[['Y','T','Head of QA appointed responsible programmer'],['Y','R','not duplicate or defective (in accordance with the requirements)'],['Y','K','postponed to the next release'],['K','T','navbati keldi'],['T','I','the programmer has started'],['I','Z','corrected code, added unit test'],['I','R','the developer has verified: this is not a bug'],['Z','Q','the tester is testing in a new build'],['Q','X','retested, regression is clean'],['Q','O','Repeated failure in retest'],['O','I','the programmer is running again']];
+    var S={Y:['New',75,45],T:['Tayinlandi',220,45],I:['Ishlanmoqda',370,45],Z:['Tuzatildi',520,45],Q:['Retest',665,45],K:['Postponed',75,165],R:['Rejected',370,165],O:['Reopened',520,165],X:['Yopildi',665,165]};
+    var E=[['Y','T','The QA lead assigned it to the responsible developer'],['Y','R','cannot be reproduced or is not a defect (matches the requirement)'],['Y','K','postponed to the next release'],['K','T','its turn has come'],['T','I','the developer started work'],['I','Z','the code is fixed and a unit test added'],['I','R','the developer proved it is not a defect'],['Z','Q','the tester is checking it in a new build'],['Q','X','the retest passed, regression is clean'],['Q','O','the failure recurred on retest'],['O','I','the developer is working on it again']];
     var cur, log;
-    function reset(){ cur='Y'; log=['Yangi']; draw(); msg('Current state: <b>New</b>. Press the next state.'); }
+    function reset(){ cur='Y'; log=['New']; draw(); msg('Current state: <b>New</b>. Press the next state.'); }
     function msg(h){ w.querySelector('.m14-msg').innerHTML=h; }
     function draw(){
       var h='';
@@ -988,16 +988,16 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
       Object.keys(S).forEach(function(k){ var s=S[k], on=k===cur, fin=(k==='X'||k==='R');
         h+='<g class="nd" data-k="'+k+'"><rect x="'+(s[1]-62)+'" y="'+(s[2]-18)+'" width="124" height="36" rx="'+(fin?18:5)+'" fill="'+(on?'#FDE68A':'#0B1B33')+'" stroke="'+(on?'#FDE68A':'#7DD3FC')+'" stroke-width="1.5"/><text x="'+s[1]+'" y="'+(s[2]+5)+'" text-anchor="middle" fill="'+(on?'#0B1B33':'#EAF4FF')+'" font-family="IBM Plex Mono, monospace" font-size="12">'+s[0]+'</text></g>'; });
       w.querySelector('.m14-n').innerHTML=h;
-      w.querySelector('.m14-log').textContent='Yo‘l: '+log.join(' → ');
+      w.querySelector('.m14-log').textContent='Path: '+log.join(' → ');
     }
     w.querySelector('.m14-n').addEventListener('click',function(ev){
       var g=ev.target.closest('g.nd'); if(!g) return; var k=g.getAttribute('data-k'); if(k===cur) return;
       var t=E.filter(function(e){return e[0]===cur&&e[1]===k;})[0];
-      if(!t){ msg(':ik-xato: <b>'+S[cur][0]+' → '+S[k][0]+'</b> is not allowed to pass. '+(k==='X'?'You can\'t close a flaw without re-checking it with the tester.':'Move along the arrows (yellow arrows possible transitions from current state).')); return; }
+      if(!t){ msg(':ik-xato: <b>'+S[cur][0]+' → '+S[k][0]+'</b>: this transition is not allowed. '+(k==='X'?'A defect cannot be closed without the tester rechecking it.':'Move along the arrows (yellow arrows are the transitions possible from the current state).')); return; }
       cur=k; log.push(S[k][0]); draw();
       var h=':ik-ok: '+S[k][0]+': '+t[2]+'.';
-      if(k==='X'){ h+= log.indexOf('Qayta ochildi')>=0 ? '<br>:ik-kubok: <b>Vazifa bajarildi!</b> Nuqson qayta ochilib, takroriy tuzatishdan keyin yopildi. Har bir o‘tish nuqson kuzatish tizimida (Jira, YouTrack, GitLab Issues) vaqti va muallifi bilan saqlanadi — bu jarayon metrikalari uchun manba.' : '<br>:ik-info: Nuqson yopildi, lekin vazifadagi ssenariy (qayta ochilish) bajarilmadi. «Qaytadan» bosib urinib ko‘ring.'; }
-      if(k==='R') h+='<br>:ik-info: Rad etilgan nuqson ham yakuniy holat. Vazifa ssenariysi uchun «Qaytadan» bosing.';
+      if(k==='X'){ h+= log.indexOf('Reopened')>=0 ? '<br>:ik-kubok: <b>Task completed!</b> The defect was reopened and, after a second fix, closed. Every transition is stored in the defect tracking system (Jira, YouTrack, GitLab Issues) with its time and author: this is a source of process metrics.' : '<br>:ik-info: The defect is closed, but the scenario in the task (reopening) was not carried out. Press “Start over” and try.'; }
+      if(k==='R') h+='<br>:ik-info: Rejected is also a final state of a defect. For the task scenario, press “Start over”.';
       msg(h);
     });
     w.querySelector('.m14-hrs').addEventListener('click',reset);
@@ -1026,7 +1026,7 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
     <tr><td>Defect removal efficiency (DRE)</td><td>D<sub>before release</sub> / (D<sub>before release</sub> + D<sub>after release</sub>)</td><td>What share of defects the testing process caught</td></tr>
     <tr><td>Requirements coverage</td><td>tested requirements / all requirements</td><td>What remains unchecked</td></tr>
     <tr><td>Test pass rate</td><td>passed tests / executed tests</td><td>A signal of readiness for release</td></tr>
-    <tr><td>Kod qamrovi</td><td>executed statements (branches) / total</td><td>What part of the code the tests reach</td></tr>
+    <tr><td>Code coverage</td><td>executed statements (branches) / total</td><td>What part of the code the tests reach</td></tr>
     <tr><td>Availability</td><td>MTBF / (MTBF + MTTR)</td><td>Reliability in terms of mean time between failures and mean time to repair</td></tr>
   </tbody></table></div>
 
@@ -1050,18 +1050,18 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
   <script>
   (function(){
     var w=document.getElementById('m14-met'); if(!w) return;
-    var F=[['kloc','The code size, KLOC',48],['dpre','Defects detected before release',184],['dpost','Defects detected post-release',21],['tb','Bajarilgan testlar',620],['to','Ulardan o‘tganlari',597],['rj','Jami talablar',140],['rt','Requirements Covered by Tests',131],['mtbf','MTBF, soat',300],['mttr','MTTR, soat',0.5]];
+    var F=[['kloc','Code size, KLOC',48],['dpre','Defects found before release',184],['dpost','Defects found after release',21],['tb','Tests executed',620],['to','Of which passed',597],['rj','Total requirements',140],['rt','Requirements covered by tests',131],['mtbf','MTBF, hours',300],['mttr','MTTR, hours',0.5]];
     var v={}, inb=w.querySelector('.m14-in');
     F.forEach(function(f){ v[f[0]]=f[2]; var d=document.createElement('div'); d.innerHTML='<label>'+f[1]+'</label><input type="number" min="0" step="any" value="'+f[2]+'" data-k="'+f[0]+'">';
       d.querySelector('input').addEventListener('input',function(e){ v[f[0]]=parseFloat(e.target.value)||0; calc(); }); inb.appendChild(d); });
     function col(x,g,y,hi){ var good=hi?x>=g:x<=g, mid=hi?x>=y:x<=y; return good?'var(--ok)':mid?'#FDE68A':'var(--bad)'; }
     function calc(){
       var dens=v.kloc?(v.dpre+v.dpost)/v.kloc:0, dre=(v.dpre+v.dpost)?v.dpre/(v.dpre+v.dpost)*100:0, pass=v.tb?v.to/v.tb*100:0, cov=v.rj?v.rt/v.rj*100:0, av=(v.mtbf+v.mttr)?v.mtbf/(v.mtbf+v.mttr)*100:0, dt=(100-av)/100*30*24*60;
-      var K=[[dens.toFixed(2),'nuqson / KLOC',col(dens,3,6,false)],[dre.toFixed(1)+'%','DRE',col(dre,95,85,true)],[pass.toFixed(1)+'%','share of passing tests',col(pass,98,95,true)],[cov.toFixed(1)+'%','talablar qamrovi',col(cov,95,85,true)],[av.toFixed(3)+'%','mavjudlik',col(av,99.9,99.5,true)],[Math.round(dt)+' daq','stopping (30 days) per month',col(dt,44,216,false)]];
+      var K=[[dens.toFixed(2),'defects / KLOC',col(dens,3,6,false)],[dre.toFixed(1)+'%','DRE',col(dre,95,85,true)],[pass.toFixed(1)+'%','test pass rate',col(pass,98,95,true)],[cov.toFixed(1)+'%','requirements coverage',col(cov,95,85,true)],[av.toFixed(3)+'%','mavjudlik',col(av,99.9,99.5,true)],[Math.round(dt)+' daq','downtime per month (30 days)',col(dt,44,216,false)]];
       w.querySelector('.m14-k').innerHTML=K.map(function(k){return '<div><b style="color:'+k[2]+'">'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join('');
       var bad=K.filter(function(k){return k[2]==='var(--bad)';}).length, mid=K.filter(function(k){return k[2]==='#FDE68A';}).length;
-      var o=bad?':ik-xato: <b>Relizga tayyor emas.</b> '+bad+' in the metric red zone, termination criteria are not fulfilled.':mid?':ik-ogoh: <b>Shartli tayyor.</b> Sariq metrikalar bo‘yicha risklar mahsulot egasi bilan muhokama qilinib, qaror hujjatlashtirilsin.':':ik-ok: <b>Relizga tayyor.</b> Barcha metrikalar maqsadli zonada.';
-      o+=' <span style="color:var(--text-2)">DRE = '+dre.toFixed(1)+'% means: every 100 points '+Math.round(100-dre)+' In the industry, it\'s often reported that DRE is around 85 percent, and on top teams, over 95 percent.</span>';
+      var o=bad?':ik-xato: <b>Not ready for release.</b> '+bad+' metric(s) in the red zone — exit criteria are not met.':mid?':ik-ogoh: <b>Conditionally ready.</b> Discuss the risks behind the yellow metrics with the product owner and document the decision.':':ik-ok: <b>Ready for release.</b> All metrics are in the target zone.';
+      o+=' <span style="color:var(--text-2)">DRE = '+dre.toFixed(1)+'% means: out of every 100 defects, users found '+Math.round(100-dre)+' of them. In industry, DRE is often reported at around 85%, and above 95% for the best teams.</span>';
       w.querySelector('.m14-o').innerHTML=o;
     }
     calc();
@@ -1070,10 +1070,10 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
   <div class="pyto"><p>Do not “worship” a single metric. 100% code coverage does not guarantee that the tests <b>actually check</b> for the right result, and defect density depends on how you count the code. Metrics are signals for asking questions, not verdicts. Always watch them as a set and over time.</p></div>
 
   <div class="w-quiz" data-title="Quick check: topic 14.3"><script type="application/json">
-  [{"q":"Reliz oldidan 90 ta, relizdan keyin 10 ta nuqson topildi. DRE = ?","o":["90%","10%","9%","100%"],"a":0,"e":"90 / (90 + 10) = 0,9."},
-   {"q":"MTBF = 199 soat, MTTR = 1 soat. Mavjudlik qancha?","o":["99,5%","99,0%","99,9%","95%"],"a":0,"e":"199 / (199 + 1) = 0,995."},
-   {"q":"Who/what determines how quickly a defect needs to be fixed?","o":["Priority (business decision)","Jiddiylik","Kod qamrovi","DRE"],"a":0,"e":"Ustuvorlik — biznes nuqtai nazaridan tezlik; jiddiylik — texnik ta’sir."},
-   {"q":"What is the characteristic of ease of learning in ISO/IEC 25010?","o":["Foydalanuvchanlik","Ishonchlilik","Ko‘chiriluvchanlik","Unumdorlik"],"a":0,"e":"Usability: ease of learning, ease of use and so on."}]
+  [{"q":"90 defects were found before release and 10 after it. DRE = ?","o":["90%","10%","9%","100%"],"a":0,"e":"90 / (90 + 10) = 0,9."},
+   {"q":"MTBF = 199 hours, MTTR = 1 hour. What is the availability?","o":["99,5%","99,0%","99,9%","95%"],"a":0,"e":"199 / (199 + 1) = 0,995."},
+   {"q":"Who or what determines how quickly a defect must be fixed?","o":["Priority (a business decision)","Severity","Code coverage","DRE"],"a":0,"e":"Priority is urgency from the business point of view; severity is the technical impact."},
+   {"q":"Which ISO/IEC 25010 characteristic does “learnability” belong to?","o":["Usability","Reliability","Portability","Performance"],"a":0,"e":"Usability: learnability, ease of use and others."}]
   </script></div>
 </section>
 
@@ -1104,27 +1104,27 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
     <div><span class="e">:ik-talaba:</span><b>University</b>Grade table boundaries (54/55, 70/71, 85/86) — automated regression tests in every release.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Integration testing tests the interfaces and connections between modules.","a":true,"e":"Test base architecture and API contracts."},
-   {"s":"The admission test is usually administered by the programmers themselves.","a":false,"e":"UAT is performed by the customer and real users, based on business requirements."},
-   {"s":"The pesticide paradox is that the same tests over time fail to detect new contaminants.","a":true,"e":"Tests need to be updated regularly."},
-   {"s":"A smoke test is an in-depth examination of all system functions.","a":false,"e":"Smoke A quick check to see if the new build is up and running."},
-   {"s":"The higher the DRE, the fewer defects users experience.","a":true,"e":"DRE is the fraction of defects caught before release."}]
+  [{"s":"Integration testing checks the interfaces and links between modules.","a":true,"e":"The test basis is the architecture and the API contracts."},
+   {"s":"Acceptance testing is usually performed by the developers themselves.","a":false,"e":"UAT is performed by the customer and real users, based on business requirements."},
+   {"s":"The pesticide paradox: over time the same tests stop finding new defects.","a":true,"e":"Tests need to be updated regularly."},
+   {"s":"A smoke test is an in-depth check of all the system's functions.","a":false,"e":"Smoke testing is a short check of whether a new build is usable at all."},
+   {"s":"The higher the DRE, the fewer defects reach users.","a":true,"e":"DRE is the share of defects caught before release."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 14"><script type="application/json">
-  [{"q":"The question \"Are we building the right system?\" is relevant to which activity?","o":["Validatsiya","Verifikatsiya","Regressiya","Statik tahlil"],"a":0,"e":"Validation is matching a real need."},
-   {"q":"Kodda <code>&gt;</code> o‘rniga <code>&gt;=</code> bo‘lishi kerak edi. Bu nima?","o":["Nuqson (defect)","Nosozlik (failure)","Error Human action","Test holati"],"a":0,"e":"Kamchilik koddagi — nuqson; u ishlaganda ko‘ringan noto‘g‘ri natija — nosozlik."},
-   {"q":"What level of testing tests individual functions and classes?","o":["Modulli (unit)","Tizimli","Qabul","Integratsion"],"a":0,"e":"Modular tests are the lowest level, usually automatic."},
-   {"q":"What is the primary test base for systematic testing in Model V?","o":["System requirements (SRS)","Kod","Modul loyihasi","Biznes rejasi"],"a":0,"e":"System requirements system testing."},
-   {"q":"The score should be between 0100. Which set is the most correct according to the boundary value method?","o":["-1, 0, 100, 101","50, 60, 70","0, 50, 100","10, 20, 30, 40"],"a":0,"e":"Each boundary and the adjacent value outside it."},
-   {"q":"What's the name for checking that a change doesn't interfere with previously working functions?","o":["Regressiya testi","Smoke testi","Stress testi","Alfa-test"],"a":0,"e":"Regression is a prime candidate for automation."},
-   {"q":"What kind of test is it to check the response time on 8,000 concurrent users?","o":["Testing for unloading","Funksional test","Foydalanuvchanlik testi","Statik test"],"a":0,"e":"Non-functional Productivity efficiency is a measure of the degree to which"},
-   {"q":"How does the homepage rate a spelling error in the name of the university?","o":["Low severity, high priority","Critical severity, low priority","High severity, high priority","Nuqson emas"],"a":0,"e":"The technical impact is small, but it needs to be corrected quickly for reputation."},
-   {"q":"In ISO/IEC 25010, which characteristics are modularity and testability?","o":["Maintainability","Ko‘chiriluvchanlik","Functional suitability","Compatibility"],"a":0,"e":"Maintainability: modularity, reuse, analyzing, modifying and testing."},
-   {"q":"We have 60 defects in the 120 KLOC system.","o":["0,5 nuqson/KLOC","2 nuqson/KLOC","60 nuqson/KLOC","7 200"],"a":0,"e":"60 / 120 = 0,5."}]
+  [{"q":"Which activity does the question “Are we building the right system?” belong to?","o":["Validation","Verification","Regression","Static analysis"],"a":0,"e":"Validation means conformance to the real need."},
+   {"q":"The code should have had <code>&gt;=</code> instead of <code>&gt;</code>. What is this?","o":["Defect","Failure","An error — a human action","Test status"],"a":0,"e":"The flaw in the code is a defect; the wrong result seen when it runs is a failure."},
+   {"q":"Which testing level checks individual functions and classes?","o":["Unit","System","Acceptance","Integration"],"a":0,"e":"Unit tests are the lowest level and are usually automated."},
+   {"q":"In the V-model, what is the main test basis for system testing?","o":["System requirements (SRS)","Code","Module design","Business plan"],"a":0,"e":"System requirements ↔ system test."},
+   {"q":"The score must be between 0 and 100. Which set is the most correct by boundary value analysis?","o":["-1, 0, 100, 101","50, 60, 70","0, 50, 100","10, 20, 30, 40"],"a":0,"e":"Each boundary and the adjacent value just outside it."},
+   {"q":"What is it called to check after a change that previously working functions are not broken?","o":["Regression test","Smoke test","Stress test","Alpha test"],"a":0,"e":"Regression testing is the prime candidate for automation."},
+   {"q":"What type of test is checking response time with 8,000 concurrent users?","o":["Performance (load) testing","Functional test","Usability testing","Static test"],"a":0,"e":"Non-functional — performance efficiency."},
+   {"q":"How is a spelling mistake in the university name on the home page rated?","o":["Low severity, high priority","Critical severity, low priority","High severity, high priority","Not a defect"],"a":0,"e":"The technical impact is small, but it must be fixed quickly for the sake of reputation."},
+   {"q":"Which ISO/IEC 25010 characteristic do modularity and testability belong to?","o":["Maintainability","Portability","Functional suitability","Compatibility"],"a":0,"e":"Maintainability: modularity, reusability, analysability, modifiability, testability."},
+   {"q":"60 defects were found in a 120 KLOC system. What is the defect density?","o":["0.5 defects/KLOC","2 defects/KLOC","60 defects/KLOC","7 200"],"a":0,"e":"60 / 120 = 0,5."}]
   </script></div>
 </section>
 
@@ -1155,7 +1155,7 @@ Ilova        : skrinshot, so‘rov/javob (HAR fayl)</pre>
     <li>Write 5 measurable quality requirements for your system based on ISO/IEC 25010 and how to check them.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the system and function for the test plan"><script type="application/json">
-  ["Library of the University: calculation of time and penalty for returning books","Student accommodation: room allocation and monthly payment","Fitness club: subscription period and freezing rules","Pharmacy industry: restrictions on prescription drug sales","City taxi: calculation of fares by distance and time","Hotel: booking and cancellation penalties","School electronic diary: calculation of the quarterly price","Cinema: seat selection and discounted tickets","Shop of construction materials: wholesale discount stalls","Utility bills: calculator indicator and tariff points","Recruitment portal: resume filters and matching ball","Auto service: repair estimate and warranty period"]
+  ["University library: book return deadlines and fine calculation","Student dormitory: room allocation and monthly fee calculation","Fitness club: membership term and freeze rules","Pharmacy chain: restrictions on selling prescription drugs","City taxi: fare calculation by distance and time","Hotel: booking and cancellation penalties","School electronic gradebook: calculating the term grade","Cinema: seat selection and discounted tickets","Building materials store: wholesale discount tiers","Utility payments: meter readings and tariff tiers","Recruitment portal: résumé filters and match score","Car service: repair estimate and warranty period"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1377,7 +1377,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1500,7 +1500,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

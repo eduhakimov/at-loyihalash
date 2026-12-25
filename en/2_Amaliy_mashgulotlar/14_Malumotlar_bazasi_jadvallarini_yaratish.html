@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 basic concepts of DDL (Data Definition Language). Try to recall the SQL syntax of each.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"DDL (Data Definition Language)","d":"SQL commands to define schema: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>It's not data. <b>the structure</b> It's going to change you."},
-   {"t":"Data type","d":"Ustun qiymatlari turi: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite «tur yaqinligi» (type affinity) bilan ishlaydi; PostgreSQL/MySQL qat’iyroq."},
-   {"t":"PRIMARY KEY","d":"Primary key constraint: value is unique and not empty. In SQLite <code>INTEGER PRIMARY KEY</code> It's automatically numbered."},
-   {"t":"NOT NULL","d":"Column cannot be left blank: <code>fio TEXT NOT NULL</code>. Mandatory field"},
-   {"t":"UNIQUE","d":"Ustun (yoki ustunlar to‘plami) qiymati takrorlanmaydi: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
-   {"t":"CHECK","d":"Logical condition for each row: <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
-   {"t":"DEFAULT","d":"The default value to enter if no value is given: <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
-   {"t":"Foreign Key (REFERENCES) is","d":"Ustun boshqa jadvalning kalitiga havola qiladi: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. SQLite’da <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi."}
+   {"t":"DDL (Data Definition Language)","d":"SQL commands that define the schema: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>. They change the <b>structure</b>, not the data."},
+   {"t":"Data type","d":"The type of column values: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite uses “type affinity”; PostgreSQL/MySQL are stricter."},
+   {"t":"PRIMARY KEY","d":"Primary key constraint: the value is unique and not empty. In SQLite <code>INTEGER PRIMARY KEY</code> gets an automatic number."},
+   {"t":"NOT NULL","d":"The column cannot be left empty: <code>fio TEXT NOT NULL</code>. A required field."},
+   {"t":"UNIQUE","d":"The value of a column (or set of columns) is not repeated: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
+   {"t":"CHECK","d":"A logical condition for every row: <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
+   {"t":"DEFAULT","d":"The default value used when none is given: <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
+   {"t":"FOREIGN KEY (REFERENCES)","d":"The column references the key of another table: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. In SQLite it is switched on with <code>PRAGMA foreign_keys = ON</code>."}
   ]
   </script></div>
 </section>
@@ -714,10 +714,10 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">SQLite specifics</span><p>The exercises in the browser run on SQLite. Remember three things: (1) types work by “affinity” — a number can also be written into a <code>TEXT</code> column, so put a <code>CHECK</code> where it matters; (2) there is no separate date type — it is TEXT of the form <code>'YYYY-MM-DD'</code>, which sorts correctly; (3) FK checking is turned on with <code>PRAGMA foreign_keys = ON;</code>. PostgreSQL has <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code>, and FKs are always on.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>CREATE TABLE</code> A DML (data management) command is used.","a":false,"e":"This is the DDL: determines the structure."},
-   {"s":"The UNIQUE constraint can also be applied to multiple column sets.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — har bir ustun alohida takrorlanadi, lekin uchtasining birikmasi yagona."},
-   {"s":"A user cannot enter another value in the DEFAULT column.","a":false,"e":"DEFAULT faqat qiymat <b>berilmaganda</b> ishlaydi; aniq qiymat berilsa, o‘sha yoziladi (CHECK ga mos bo‘lsa)."},
-   {"s":"All you have to do is check the business rule in a web form.","a":false,"e":"Import bypasses another application or manual query form. Important rules must also be in the database."}]
+  [{"s":"<code>CREATE TABLE</code> is a DML (data manipulation) command.","a":false,"e":"It is DDL: it defines the structure. DML is INSERT, UPDATE, DELETE, SELECT."},
+   {"s":"A UNIQUE constraint can also be placed on a set of several columns.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — each column may repeat on its own, but the combination of the three is unique."},
+   {"s":"A user cannot write another value into a column that has a DEFAULT.","a":false,"e":"DEFAULT works only when a value is <b>not given</b>; if an explicit value is given, that one is written (if it passes CHECK)."},
+   {"s":"Checking a business rule only in the web form is enough.","a":false,"e":"An import, another application or a manual query bypasses the form. Important rules must be in the database too."}]
   </script></div>
 </section>
 
@@ -821,24 +821,24 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   (function(){
     var w=document.getElementById('a14-sim'); if(!w) return;
     var C=[
-      {k:'pk',t:'the primary key',d:'yagona raqam; NULL bo‘lsa avtomatik beriladi'},
-      {k:'nn',t:'The number of bits in the file',d:'no anonymous entry'},
-      {k:'uq',t:'jshshir — UNIQUE',d:'one person one card'},
-      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'JShShIR 14 raqam'},
-      {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'actual date of birth'},
-      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'faqat E yoki A'},
-      {k:'df',t:'holat — DEFAULT \'faol\'',d:'berilmasa «faol»'}
+      {k:'pk',t:'bemor_id — PRIMARY KEY',d:'unique number; assigned automatically if NULL'},
+      {k:'nn',t:'fio — NOT NULL',d:'no records without a name'},
+      {k:'uq',t:'jshshir — UNIQUE',d:'one person — one card'},
+      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'PINFL, 14 digits'},
+      {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'a real date of birth'},
+      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'only E or A'},
+      {k:'df',t:'holat — DEFAULT \'faol\'',d:'«faol» if not supplied'}
     ];
     // [id, fio, jshshir, tug_sana, jins, manba, yaxshimi]
     var R=[
       [1,'Aliyeva Gulnoza','30101995123456','1995-01-10','A','registratura',true],
-      [2,null,'31502001234567','2001-02-15','E','the mobile application (empty field)',false],
-      [3,'Karimov Anvar','30101995123456','1988-07-01','E','import (copy of the FIR)',false],
-      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','import (repeat of id)',false],
-      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','the registration (id siz)',true],
-      [6,'Tursunov Jasur','3150','2003-09-09','E','mobile application (abbreviated as JShShIR)',false],
-      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','import (date is incorrect)',false],
-      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','old system (genus code)',false]
+      [2,null,'31502001234567','2001-02-15','E','mobile app (empty field)',false],
+      [3,'Karimov Anvar','30101995123456','1988-07-01','E','import (duplicate JShShIR)',false],
+      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','import (duplicate id)',false],
+      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','reception desk (no id)',true],
+      [6,'Tursunov Jasur','3150','2003-09-09','E','mobile app (short JShShIR)',false],
+      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','import (wrong date)',false],
+      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','old system (gender code)',false]
     ];
     var on={pk:true,nn:false,uq:false,len:false,dt:false,js:false,df:false};
     var opts=w.querySelector('.a14-opts'), ddl=w.querySelector('.a14-ddl'), res=w.querySelector('.a14-res'), fb=w.querySelector('.a14-fb');
@@ -858,23 +858,23 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     }
     function esc(s){ return s==null?'<i>NULL</i>':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     w.querySelector('.a14-run').onclick=function(){
-      var tab=[], h='<tr><th>#</th><th>Manba</th><th>INSERT qiymatlari</th><th>Natija</th></tr>', goodIn=0, badIn=0, goodOut=0;
+      var tab=[], h='<tr><th>#</th><th>Source</th><th>INSERT values</th><th>Result</th></tr>', goodIn=0, badIn=0, goodOut=0;
       R.forEach(function(r,i){
         var id=r[0], why=null;
         if(on.pk){ if(id==null){ id=tab.reduce(function(m,x){ return Math.max(m,x.id||0); },0)+1; } else if(tab.some(function(x){ return x.id===id; })) why='UNIQUE constraint failed: bemor.bemor_id'; }
         if(!why && on.nn && r[1]==null) why='NOT NULL constraint failed: bemor.fio';
         if(!why && on.uq && tab.some(function(x){ return x.j===r[2]; })) why='UNIQUE constraint failed: bemor.jshshir';
         if(!why && on.len && r[2].length!==14) why='CHECK constraint failed: length(jshshir) = 14';
-        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint has failed: tug_date BETWEEN ...';
-        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: the genus IN (...)';
+        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint failed: tug_sana BETWEEN …';
+        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: jins IN (…)';
         var vals='('+[id==null?'NULL':id,esc(r[1]),esc(r[2]),r[3],r[4]].join(', ')+')';
         if(why){ h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="bad">✗ '+why+'</td></tr>'; if(r[6]) goodOut++; }
-        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ yozildi'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
+        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ written'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
       });
       res.innerHTML=h;
-      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Mukammal! 6 ta yomon yozuv to‘sildi, 2 ta to‘g‘ri yozuv o‘tdi va holat standart qiymat oldi. Bu — mohiyat (entity) va soha (domain) yaxlitligi amalda; havola yaxlitligi (FOREIGN KEY) — keyingi bosqichda.';
-      else if(badIn===0 && goodOut===0) fb.innerHTML='All bad entries have been blocked. But please also enable the NULL DEFAULT constraint on the status of registered patients.';
-      else fb.innerHTML='Bazaga <b>'+badIn+'</b> a bad entry has been entered'+(goodOut?' va '+goodOut+' correct entry was rejected':'')+'. Qizil bo‘lmagan, lekin «xato» manbali qatorlarni toping va qaysi cheklov ularni to‘sishini o‘ylang.';
+      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Excellent! 6 bad records were blocked, 2 valid ones got through and the status received its default value. This is entity and domain integrity in practice; referential integrity (FOREIGN KEY) comes at the next stage.';
+      else if(badIn===0 && goodOut===0) fb.innerHTML='All the bad records were blocked. But the status of the saved patients is NULL — switch on the DEFAULT constraint too.';
+      else fb.innerHTML='To the database <b>'+badIn+'Bad records that got in: </b>'+(goodOut?' va '+goodOut+' valid record(s) rejected':'')+'. Find the rows from an “error” source that are not red and think which constraint would block them.';
     };
     w.querySelector('.a14-all').onclick=function(){ C.forEach(function(c){ on[c.k]=true; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
     w.querySelector('.a14-none').onclick=function(){ C.forEach(function(c){ on[c.k]=false; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
@@ -896,10 +896,10 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="What does the database say?"><script type="application/json">
-  [{"t":"UNIQUE and NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"What happens to the second INSERT?","o":["Successful NULLs are not equal to each other","UNIQUE xatosi","NOTE NULL error was encountered","Jadval o‘chadi"],"a":0},"result":"Both rows will be written.","why":"In the SQL standard, NULL unknown is not equal to two unknowns. UNIQUE compares only known values (like SQLite, PostgreSQL, MySQL).","more":"If the phone is mandatory, <code>NOT NULL UNIQUE</code> together."},
-   {"t":"TEXT column number","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"What does SQLite do?","o":["Receives: name as '123' text, price as 'price' text","Returns the type error","the value is written as 0","Only the name is written"],"a":0},"result":"The row is written no errors.","why":"SQLite supports types by proximity: text that cannot be converted to a number will remain as text in the INTEGER column. PostgreSQL gives an error here.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
-   {"t":"Add column not null","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["Error: NOT NULL column is required to be DEFAULT","Column is added, 500 rows empty row","500 rows to be deleted","A column is added, with the value 'city'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"We don't know what value the old 500-row will take in the new column NOT NULL is corrupted.","more":"It is correct: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, then write the actual values with UPDATE."},
-   {"t":"FK yoqilmagan","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 999-bemor yo‘q</pre>","predict":{"q":"Does SQLite accept it?","o":["Yes SQLite has FK checking open by default","No FOREIGN KEY error was found","Creating a patient automatically","Faqat ogohlantirish"],"a":0},"result":"The line is written yetim and the reception appears.","why":"Orqaga moslik uchun SQLite FK ni har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqishni talab qiladi.","more":"When an application connects to a database, it is written as the first command. In PostgreSQL and MySQL (InnoDB), FK always runs."}]
+  [{"t":"UNIQUE and NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"What happens to the second INSERT?","o":["It succeeds — NULLs are not considered equal to each other","UNIQUE error","A NOT NULL error","The table is deleted"],"a":0},"result":"Both rows are written.","why":"In the SQL standard NULL means “unknown”, and two unknowns are not equal. UNIQUE compares only known values (SQLite, PostgreSQL and MySQL do so).","more":"If the phone is mandatory, <code>NOT NULL UNIQUE</code> are written together."},
+   {"t":"A number into a TEXT column","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"What will SQLite do?","o":["It accepts: nomi is stored as the text '123', narx as the text 'qimmat'","It raises a type error","narx is stored as 0","Only nomi is stored"],"a":0},"result":"The row is written — no error.","why":"SQLite applies types by “affinity”: text that cannot be converted to a number stays text in an INTEGER column. PostgreSQL raises an error here.","more":"Protection: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> or <code>STRICT</code> tables (SQLite 3.37+)."},
+   {"t":"Adding a NOT NULL column","task":"<pre class=\"code\">-- the table has 500 patients\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Result?","o":["Error: a NOT NULL column needs a DEFAULT","The column is added, 500 rows get an empty string","The 500 rows are deleted","The column is added with the value 'shahar'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"It is unknown what value the old 500 rows get in the new column — NOT NULL is violated.","more":"The correct way: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, then write the real values with UPDATE."},
+   {"t":"FK is not enabled","task":"<pre class=\"code\">-- PRAGMA foreign_keys is not written\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- there is no patient 999</pre>","predict":{"q":"Will SQLite accept it?","o":["Yes — FK checking is off by default in SQLite","No — a FOREIGN KEY error","The patient is created automatically","Only a warning"],"a":0},"result":"The row is written — an “orphan” appointment appears.","why":"For backward compatibility SQLite requires FKs to be switched on for every connection with <code>PRAGMA foreign_keys = ON</code>.","more":"It is written as the first command when the application connects to the database. In PostgreSQL and MySQL (InnoDB) FKs always work."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -921,21 +921,21 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   <p class="lead-p">10 tasks ordered from easy to hard. In the SQL tasks the check compares the <b>structure</b> of the tables you created (column names and order, types, NOT NULL, PK, the number of UNIQUE and CHECK constraints), so write the names exactly as in the task. Task 10 is your project's DDL script.</p>
 
   <div class="w-match" data-title="1. Business rule and constraint"><script type="application/json">
-  [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
-   ["Two patient cards cannot be opened with the same JSHIR","UNIQUE"],
-   ["Accept price must be positive","CHECK (narx > 0)"],
-   ["Automatically awaiting new intake","DEFAULT 'kutilmoqda'"],
-   ["The admission is made only to an existing doctor","FOREIGN KEY ... REFERENCES physician"],
-   ["One appointment per doctor at a time","UNIQUE (doctor_id, date and time)"],
-   ["Unique number of each admission","PRIMARY KEY"]]
+  [["The patient’s full name is required","NOT NULL"],
+   ["Two patient cards are not opened with one JShShIR","UNIQUE"],
+   ["The appointment price must be positive","CHECK (narx > 0)"],
+   ["A new appointment automatically has the status “pending”","DEFAULT 'kutilmoqda'"],
+   ["An appointment is only booked with an existing doctor","FOREIGN KEY … REFERENCES shifokor"],
+   ["One appointment per doctor at a given time","UNIQUE (shifokor_id, sana, vaqt)"],
+   ["A unique number for each appointment","PRIMARY KEY"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Which INSERT is rejected?"><script type="application/json">
-  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'therapeutic' is repeated UNIQUE. NULL passes the CHECK (NULL &gt; 0 is unknown, not rejected), and the NULL id gets an automatic number."},
-   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> What was the result?","o":["CHECK error capital other value","is written as ' came '","is written as ' pending '","NULL yoziladi"],"a":0,"e":"The text is sensitive to the letter of comparison: 'Came' ≠ 'came'. It's important that values are selected from a list in the application."},
-   {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","Returns the CHECK","0 ga almashtiriladi","Replaced by DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
-   {"q":"<code>UNIQUE (shifokor_id, sana, vaqt)</code> Which of the two pairs will give an error in the second INSERT?","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"A conjunction is repeated only when all three values are the same."},
-   {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"Patient 5 does not exist link integrity is broken. NULL FK is considered to be still unlinked"}]
+  [{"q":"Table: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, it already contains 'terapevt'. Which INSERT raises an error?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' is repeated — UNIQUE. A NULL price passes CHECK (NULL &gt; 0 is unknown, not rejected), and a NULL id gets an automatic number."},
+   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> What was the result?","o":["A CHECK error — a capital letter makes a different value","It is written as 'keldi'","It is written as 'kutilmoqda'","NULL is written"],"a":0,"e":"Text comparison is case-sensitive: 'Keldi' ≠ 'keldi'. That is why it matters that values are chosen from a list (select) in the application."},
+   {"q":"The <code>CHECK (narx &gt; 0)</code> column has no NOT NULL. A row with <code>narx = NULL</code>…","o":["it gets written","Raises a CHECK error","Is replaced with 0","Is replaced with DEFAULT"],"a":0,"e":"CHECK rejects only a FALSE result; NULL &gt; 0 is NULL (unknown). If the value is mandatory, add NOT NULL too."},
+   {"q":"There is <code>UNIQUE (shifokor_id, sana, vaqt)</code>. Which pair raises an error on the second INSERT?","o":["(1,'2026-03-10','10:00') and (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') and (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') and (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') and (1,'2026-03-11','10:00')"],"a":0,"e":"The combination repeats only when all three values are the same."},
+   {"q":"<code>PRAGMA foreign_keys = ON</code> and qabul.bemor_id REFERENCES bemor. The bemor table has 1 and 2. Which INSERT is rejected?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (if not NOT NULL)"],"a":0,"e":"Patient 5 does not exist — referential integrity is violated. A NULL FK is read as “not linked yet”."}]
   </script></div>
 
   <div class="w-sql" data-title="3. The specialty table" data-rows="7" data-desc="Create a table: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — required and unique, narx INTEGER — required and positive). The columns must be in exactly this order." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
@@ -1163,11 +1163,11 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What constraint is the rule of only one ticket per seat on a single flight at an airport?","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"A rule about the union of two columns is UNIQUE."},
-   {"q":"What commands are included in the DDL?","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL structure identification. DML, DCL and TCL other groups."},
-   {"q":"What's the most accurate definition of a price column?","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> (NOT NULL you)"],"a":0,"e":"The integer sum is positive and bounded. NOT NULL passes the NULL value CHECK."},
-   {"q":"There are 300 rows in the table. <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> What was the result?","o":["Error Requires the value of DEFAULT","Write a blank line to row 300","Add column with NULL","Re-create the table"],"a":0,"e":"Must be a value for older rows: <code>… NOT NULL DEFAULT 'Andijon'</code>."},
-   {"q":"Why are important business rules written as constraints not only in the app, but also in the database?","o":["Import, boshqa ilovalar va qo‘lda so‘rovlar formani chetlab o‘tadi; baza hammaga birdek kafolat beradi","To make the database run faster","Doesn ' t need a form","This is a SQLite request only"],"a":0,"e":"Ma’lumotlar yaxlitligi — bazaning vazifasi; ilovadagi tekshiruv esa foydalanuvchiga qulay xabar berish uchun."}]
+  [{"q":"Which constraint expresses the rule “at a bus station only one ticket per seat of one trip”?","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"The rule is about a combination of two columns — a composite UNIQUE."},
+   {"q":"Which commands belong to DDL?","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL defines the structure. DML, DCL and TCL are other groups."},
+   {"q":"Which is the most correct definition for a price column?","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> (without NOT NULL)"],"a":0,"e":"Whole soum, mandatory and positive. Without NOT NULL a NULL price slips through CHECK."},
+   {"q":"The table has 300 rows. What is the result of <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code>?","o":["An error — a DEFAULT value is required","An empty string is written to 300 rows","The column is added with NULL","The table is recreated"],"a":0,"e":"The old rows must have a value: <code>… NOT NULL DEFAULT 'Andijon'</code>."},
+   {"q":"Why are important business rules written as constraints in the database as well as in the application?","o":["Imports, other apps and manual queries bypass the form; the database gives everyone the same guarantee","So that the database runs faster","So that no form is needed","This is only a SQLite requirement"],"a":0,"e":"Data integrity is the database’s job; the check in the application is there to show the user a friendly message."}]
   </script></div>
 </section>
 
@@ -1189,18 +1189,18 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Designing a database, creating tables and the relationships between them”</b> (10 hours). In this practical class you complete its second part: for the data model you built in practical class 13 (or the variant below), a <b>complete DDL script</b>, test data and a <b>constraint test table</b> (constraint → the INSERT that violates it → the error received). You will expand the relationships between tables (ON DELETE rules, M:N junction tables) in practical class 15.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
-   "Outpatient: Patient, physician, specialty, admission, prescription one appointment at a time, condition DEFAULT, LFS is 14 characters.",
-   "Library: book, copy, reader, give inventory number UNIQUE, return date followed by the date of issue (CHECK).",
-   "Marketpleys: sotuvchi, mahsulot, kategoriya, buyurtma, buyurtma_qatori — qoldiq >= 0, soni > 0, narx > 0.",
-   "HEMIS: student, group, subject, teacher, grade score 0100, course 14, UNIQUE (student_id, subject_id, semester)  terms in English.",
-   "Fitness club: member, subscription, coach, training, visit after the beginning of the end date of the subscription.",
-   "Hotel: room, room_type, guest, reservation, payment After the check-in date, number of people 16.",
-   "Ovqat yetkazish: restoran, taom, mijoz, kuryer, buyurtma — holat ro‘yxati, yetkazish narxi >= 0, DEFAULT holat.",
-   "School car: student, group, instructor, car, class UNIQUE (instructor_id, date, time), country code is UNIQUE.",
-   "Dorixona: filial, dori, partiya, savdo — yaroqlilik muddati ishlab chiqarilgan sanadan keyin, miqdor > 0.",
-   "Transport kartasi: karta, egasi, to‘ldirish, tranzaksiya — balans >= 0, karta raqami 16 belgi, DEFAULT holat 'faol'.",
-   "IT-kurslar: kurs, guruh, o‘qituvchi, tinglovchi, to‘lov — to‘lov summasi > 0, guruh sig‘imi 5–25, email UNIQUE."]
+  ["Bus station: trip, bus, driver, passenger, ticket — UNIQUE (reys_id, orindiq), price > 0, ticket status from a list.",
+   "Polyclinic: patient, doctor, specialty, appointment, prescription — one appointment per time slot, status DEFAULT, JShShIR of 14 characters.",
+   "Library: book, copy, reader, loan — inventory number UNIQUE, return date after the loan date (CHECK).",
+   "Marketplace: seller, product, category, order, order_line — stock >= 0, quantity > 0, price > 0.",
+   "HEMIS: student, group, subject, teacher, grade — score 0–100, year 1–4, UNIQUE (talaba_id, fan_id, semestr).",
+   "Fitness club: member, membership, trainer, class, visit — the membership end date is after its start.",
+   "Hotel: room, room type, guest, booking, payment — check-out after check-in, 1–6 guests.",
+   "Food delivery: restaurant, dish, customer, courier, order — status list, delivery price >= 0, DEFAULT status.",
+   "Driving school: learner, group, instructor, car, lesson — UNIQUE (instruktor_id, sana, vaqt), registration number UNIQUE.",
+   "Pharmacy: branch, medicine, batch, sale — expiry date after the manufacture date, quantity > 0.",
+   "Transport card: card, holder, top-up, transaction — balance >= 0, card number of 16 characters, DEFAULT status 'faol'.",
+   "IT courses: course, group, teacher, trainee, payment — payment amount > 0, group capacity 5–25, email UNIQUE."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1420,7 +1420,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1543,7 +1543,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

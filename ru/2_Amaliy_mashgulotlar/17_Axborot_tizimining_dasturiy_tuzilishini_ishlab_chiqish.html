@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, используемых при документировании программной структуры.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Komponent (component)","d":"Часть программы с определенной функцией, обслуживаемая через интерфейс и подлежащая замене: <b>Служба заказа</b>, <b>Дальнейший адаптер</b>."},
-   {"t":"Interfeys (shartnoma)","d":"Komponent tashqariga beradigan operatsiyalar to‘plami: <code>tolov_yarat(summa, buyurtma_id)</code>. Ichki tuzilish yashiriladi (inkapsulyatsiya)."},
-   {"t":"Архитектура слоистая (layered)","d":"Код делится на уровни ответственности: презентация → бизнес-логика → доступ к данным."},
-   {"t":"Правило зависимости","d":"Нижний слой не знает о верхнем. Если репозиторий вызывает контроллер, то является нарушением правил."},
-   {"t":"Соединение и связь (coupling / cohesion)","d":"Coupling — modullar orasidagi bog‘liqlik darajasi (kam bo‘lishi kerak); cohesion — modul ichidagi vazifalarning bir-biriga yaqinligi (yuqori bo‘lishi kerak)."},
-   {"t":"Метрика неустойчивости (instability)","d":"<code>I = Ce / (Ca + Ce)</code>: Ce — modul bog‘liq bo‘lgan tashqi modullar, Ca — unga bog‘liq modullar. I = 0 — barqaror (ko‘pchilik unga tayanadi), I = 1 — beqaror."},
-   {"t":"C4 modeli","d":"Описание архитектуры на 4 уровнях: Context (система и внешний мир), Container (приложения, базы данных), Component (части внутри контейнера), Code (классы)."},
-   {"t":"Запись архитектурных решений (ADR)","d":"Краткое описание архитектурного решения: контекст, решение, рассмотренные альтернативы, последствия."}
+   {"t":"Компонент (component)","d":"Заменяемая часть программы с ясной задачей, предоставляющая услуги через интерфейс: <b>BuyurtmaXizmati</b>, <b>TolovAdapteri</b>."},
+   {"t":"Интерфейс (контракт)","d":"Набор операций, которые компонент предоставляет наружу: <code>tolov_yarat(summa, buyurtma_id)</code>. Внутреннее устройство скрыто (инкапсуляция)."},
+   {"t":"Слоистая архитектура (layered)","d":"Код делится на слои по ответственности: представление → бизнес-логика → доступ к данным. Зависимости направлены только сверху вниз."},
+   {"t":"Правило зависимостей (dependency rule)","d":"Нижний слой не знает о верхнем. Если репозиторий (repository) вызывает контроллер — правило нарушено."},
+   {"t":"Связанность и связность (coupling / cohesion)","d":"Coupling — степень зависимости между модулями (должна быть низкой); cohesion — близость задач внутри модуля (должна быть высокой)."},
+   {"t":"Метрика неустойчивости (instability)","d":"<code>I = Ce / (Ca + Ce)</code>: Ce — внешние модули, от которых зависит модуль, Ca — модули, зависящие от него. I = 0 — устойчивый (на него опираются многие), I = 1 — неустойчивый."},
+   {"t":"Модель C4","d":"Описание архитектуры на 4 уровнях: Context (система и внешний мир), Container (приложения, базы), Component (части внутри контейнера), Code (классы)."},
+   {"t":"ADR (Architecture Decision Record)","d":"Краткая запись архитектурного решения: контекст, решение, рассмотренные альтернативы, последствия. Отвечает на вопрос «Почему мы сделали именно так?»"}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Где здесь MVC?</span><p>MVC (Model–View–Controller) — это шаблон <b>внутри слоя представления</b>: он отделяет пользовательский интерфейс от модели данных. Слоистая же архитектура делит всю систему. Во многих веб-фреймворках (Django, Laravel, Spring MVC) «Controller» находится в слое представления, а «Model» смыкается со слоями бизнес-логики и данных.</p></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Микросервисы всегда лучше архитектуры, чем монолит.","a":false,"e":"Микросервисы увеличивают операционную сложность. Для небольшой команды и простой отрасли хорошо сконструированный монолит часто является правильным выбором."},
-   {"s":"В многоуровневой архитектуре уровень доступа к данным не должен вызывать класс на уровне представления.","a":true,"e":"Это нарушение принципа зависимости, когда нижний слой не знает того, что находится выше."},
-   {"s":"Beqarorlik I = 1 bo‘lgan modul — yomon modul.","a":false,"e":"I = 1 — modul boshqalarga tayanadi, unga hech kim tayanmaydi (masalan, UI). Bu tabiiy. Muammo — ko‘pchilik tayanadigan modulning beqaror bo‘lishi."},
-   {"s":"В ADR записываются только выбранные варианты, а не отвергнутые.","a":false,"e":"Альтернативы и причины их отказа Самая ценная часть ADR: почему мы не сделали микросервис через год?"}]
+  [{"s":"Микросервисы — всегда лучшая архитектура, чем монолит.","a":false,"e":"Микросервисы повышают операционную сложность. Для маленькой команды и простой области хорошо структурированный монолит часто разумнее."},
+   {"s":"В слоистой архитектуре слой доступа к данным не должен вызывать класс слоя представления.","a":true,"e":"Это нарушение правила зависимостей: нижний слой не знает о верхнем."},
+   {"s":"Модуль с неустойчивостью I = 1 — плохой модуль.","a":false,"e":"I = 1 — модуль опирается на другие, а на него не опирается никто (например, UI). Это естественно. Проблема — когда неустойчив модуль, на который опираются многие."},
+   {"s":"В ADR пишут только выбранный вариант, отклонённые не пишут.","a":false,"e":"Альтернативы и причины их отклонения — самая ценная часть ADR: через год ответ на вопрос «почему не сделали микросервисы?» находится здесь."}]
   </script></div>
 </section>
 
@@ -799,7 +799,7 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-lay'); if(!w) return;
-    var LAY=['Taqdimot','Biznes-mantiq','Ma’lumotlarga kirish','Integratsiya (adapterlar)'];
+    var LAY=['Представление','Biznes-mantiq','Доступ к данным','Интеграция (адаптеры)'];
     var CASES=[
       {nom:'Marketpleys',c:[['BuyurtmaKontrolleri',0],['SavatchaSahifasi',0],['BuyurtmaXizmati',1],['ChegirmaQoidalari',1],['BuyurtmaOmbori',2],['MahsulotOmbori',2],['PaymeAdapter',3],['SmsAdapter',3]],
        d:[[0,2],[1,0],[2,3],[2,4],[2,5],[2,6],[4,0],[5,1],[2,7]]},
@@ -824,11 +824,11 @@ print(xizmat.rasmiylashtir(102, 5000))
       tabs.innerHTML=''; CASES.forEach(function(c,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=c.nom; b.onclick=function(){ cur=k; place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
       pool.innerHTML=''; var left=0;
       CASES[cur].c.forEach(function(c,i){ if(place[i]==null){ left++; var b=chip(i); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Все компоненты установлены Нажмите Проверка.</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Все компоненты размещены — нажмите «Проверить».</span>';
       lays.innerHTML='';
       LAY.forEach(function(l,k){ var d=document.createElement('div'); d.className='a17-L'; d.innerHTML='<h5>'+l+'</h5>';
         CASES[cur].c.forEach(function(c,i){ if(place[i]===k){ var b=chip(i); b.onclick=function(e){ e.stopPropagation(); delete place[i]; checked=false; render(); }; d.appendChild(b); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='Сначала выберите один из компонентов, указанных выше.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='Сначала выберите один из компонентов сверху.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
         lays.appendChild(d); });
       draw();
     }
@@ -840,7 +840,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       if(ok<C.c.length){ checked=false; fb.innerHTML=msg.join('<br>'); draw(); return; }
       checked=true; draw();
       var v=C.d.filter(function(e){ return C.c[e[1]][1]<C.c[e[0]][1]; }).map(function(e){ return C.c[e[0]][0]+' → '+C.c[e[1]][0]; });
-      fb.innerHTML=':ik-ok: Joylashuv to‘g‘ri! Endi diagrammaga qarang: '+v.length+' ta зависимость вверх (красная):<br>'+v.join('<br>')+'<br><b>Идея исправления:</b> нижний слой не вызывает верхний напрямую сообщает через интерфейс (порт) или событие (событие).';
+      fb.innerHTML=':ik-ok: Размещение верное! Теперь посмотрите на диаграмму: '+v.length+' зав. направлены вверх (красные):<br>'+v.join('<br>')+'<br><b>Идея исправления:</b> нижний слой не вызывает верхний напрямую — он сообщает через интерфейс (port) или событие (event).';
     };
     w.querySelector('.a17-rst').onclick=function(){ place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -868,26 +868,26 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-adv'); if(!w) return;
-    var P=[['jamoa','Количество программистов (коллектив)',2,60,6,''],['jamoalar','Количество самостоятельных коллективов',1,10,1,''],['murakkab','Сложность сферы (количество модулей)',1,30,6,''],['farq','Разница загрузки частей (1 однородно, 5 очень разное)',1,5,2,''],['muddat','Срок до первой версии (месяц)',1,24,4,''],['devops','Опыт работы в DevOps (не менее 1 , 5 сильный)',1,5,2,'']];
+    var P=[['jamoa','Число разработчиков (команда)',2,60,6,''],['jamoalar','Число независимых команд',1,10,1,''],['murakkab','Сложность области (число модулей)',1,30,6,''],['farq','Различие нагрузки частей (1 — равномерная, 5 — очень разная)',1,5,2,''],['muddat','Срок до первой версии (месяцы)',1,24,4,''],['devops','Опыт DevOps (1 — нет, 5 — сильный)',1,5,2,'']];
     var v={}; var sl=w.querySelector('.a17-sl');
     P.forEach(function(p){ v[p[0]]=p[4]; var d=document.createElement('div'); d.className='a17-s'; d.innerHTML='<label>'+p[1]+'<input type="range" min="'+p[2]+'" max="'+p[3]+'" value="'+p[4]+'"></label><span class="a17-v">'+p[4]+'</span>'; var r=d.querySelector('input'); r.oninput=function(){ v[p[0]]=+r.value; d.querySelector('.a17-v').textContent=r.value; upd(); }; sl.appendChild(d); });
     function cl(x){ return Math.max(0,Math.min(100,Math.round(x))); }
     function upd(){
       var s={
-        'Qatlamli monolit': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
-        'Modulli monolit': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
+        'Слоистый монолит': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
+        'Модульный монолит': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
         'Mikroservislar': 10 + (v.jamoalar-1)*9 + (v.farq-1)*9 + (v.devops-1)*7 + Math.max(0,v.jamoa-20)*0.6 - Math.max(0,6-v.muddat)*5
       };
       var keys=Object.keys(s), best=keys.reduce(function(a,b){ return s[a]>=s[b]?a:b; });
       w.querySelector('.a17-res').innerHTML=keys.map(function(k){ return '<div class="a17-bar'+(k===best?' top':'')+'"><span>'+k+'</span><div class="a17-b"><i style="width:'+cl(s[k])+'%"></i></div><span>'+cl(s[k])+'</span></div>'; }).join('');
       var why=[];
-      if(v.jamoalar>=4) why.push('самостоятельных коллективов много полезно самостоятельно размещать');
-      if(v.farq>=4) why.push('загрузка деталей может быть очень разной может потребоваться отдельное масштабирование');
-      if(v.devops<=2) why.push('Мало опыта DevOps Осуществление распределенной системы может быть дорогостоящим');
-      if(v.muddat<=4) why.push('срок короткий предпочтительно единицы простого размещения');
-      if(v.murakkab>=10) why.push('необходимо четко определить границы сложного модуля области');
-      if(!why.length) why.push('параметры начинаются с модульного монолита в среднем, при необходимости можно разделить модули');
-      w.querySelector('.a17-why').innerHTML='<b>Tavsiya: '+best+'.</b> Asoslar: '+why.join('; ')+'.';
+      if(v.jamoalar>=4) why.push('независимых команд много — полезно независимое развёртывание');
+      if(v.farq>=4) why.push('нагрузка частей сильно различается — может понадобиться раздельное масштабирование');
+      if(v.devops<=2) why.push('опыта DevOps мало — сопровождать распределённую систему дорого');
+      if(v.muddat<=4) why.push('срок мал — лучше одна простая единица развёртывания');
+      if(v.murakkab>=10) why.push('область сложная — нужно строго обозначить границы модулей');
+      if(!why.length) why.push('параметры средние — начните с модульного монолита, а модули выделяйте позже при необходимости');
+      w.querySelector('.a17-why').innerHTML='<b>Рекомендация: '+best+'.</b> Основания: '+why.join('; ')+'.';
     }
     upd();
   })();
@@ -910,10 +910,10 @@ print(xizmat.rasmiylashtir(102, 5000))
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предвидьте последствия архитектуры"><script type="application/json">
-  [{"t":"Sikl","task":"<p>модуль заказов вызывает счет_склада (для уменьшения остатка), а счет_склада вызывает заказ (для прекращения заказа при исходе остатка).</p>","predict":{"q":"Каковы основные последствия?","o":["Два модуля фактически превращаются в один: их нельзя изменить, протестировать или разделить по отдельности.","Никаких проблем нет","Система будет работать быстрее","Только компиляция замедляется"],"a":0},"result":"Циклическая зависимость два модуля слипаются друг с другом.","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"Решение: объявляет событие Остаток исчерпан в учетной записи хранилища, и заказ подписывается на него (связь односторонняя)."},
-   {"t":"SQL kontrollerda","task":"<p>Прямо в контроллере <code>SELECT … FROM buyurtma</code> Теперь мне нужна та же информация для мобильного приложения в другом API.</p>","predict":{"q":"Nima bo‘ladi?","o":["SQL и бизнес-правила переносятся во второй контроллер дублирование и несоответствие","Ничего контролер для повторного использования","Автоматическое кэширование базы данных","Мобильное приложение не работает"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"Слой представления также выполнял функции доступа к данным и бизнес-логики (низкая сплоченность, отсутствие границ слоя).","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
-   {"t":"Микросервис и транзакция","task":"<p>Заказ и оплата - это отдельные микросервисы, каждый из которых имеет свою собственную базу данных.</p>","predict":{"q":"Как обстоят дела с данными?","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","Автоматически отменить оба","Базовая транзакция возвращает все","Возможно , это не проблема"],"a":0},"result":"Распределенная несоответствие: одна транзакция не включает две базы данных.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"\"Скрытая стоимость\" этих микросервисов, конечно же, будет записана в ADR."},
-   {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["Устойчивый модуль подключен к нестабильной внешней библиотеке 12 модулей в опасности , если изменяется плата","Hech narsa","Только общий модуль замедляется","Payme tezlashadi"],"a":0},"result":"Це увеличилось с 0 до 1, и самый надежный модуль стал зависимым от внешнего провайдера.","why":"Принцип устойчивой зависимости: модуль должен опираться только на более стабильные модули, чем он сам.","more":"Распространение должно оставаться только внутри узлов/адаптеров."}]
+  [{"t":"Цикл","task":"<p>Модуль buyurtma вызывает ombor_hisobi (чтобы уменьшить остаток), а ombor_hisobi вызывает buyurtma (чтобы остановить заказы, когда остаток кончится).</p>","predict":{"q":"Каково главное последствие?","o":["Два модуля фактически превращаются в один: по отдельности их не изменить, не протестировать и не разделить","Никаких проблем нет","Система работает быстрее","Замедлится только компиляция"],"a":0},"result":"Циклическая зависимость — два модуля «слиплись».","why":"Меняется один — приходится перетестировать и второй; выделить их в отдельные сервисы невозможно.","more":"Решение: ombor_hisobi публикует событие «Остаток кончился», а buyurtma подписывается на него (зависимость в одну сторону)."},
+   {"t":"SQL в контроллере","task":"<p>Прямо в контроллере написан <code>SELECT … FROM buyurtma</code>. Теперь те же данные понадобились в другом API для мобильного приложения.</p>","predict":{"q":"Что произойдёт?","o":["SQL и бизнес-правила копируются во второй контроллер — дублирование и несогласованность","Ничего — контроллер используется повторно","База автоматически кэширует","Мобильное приложение не заработает"],"a":0},"result":"Код дублируется; изменится правило в одном месте — в другом останется старым.","why":"Слой представления выполняет и доступ к данным, и бизнес-логику (низкая связность, нет границы слоёв).","more":"Запрос — в репозиторий (repository), правила — в сервис; оба контроллера вызывают сервис."},
+   {"t":"Микросервисы и транзакция","task":"<p>Заказ и оплата — отдельные микросервисы, у каждого своя база. Платёж прошёл, но сервис заказов в этот момент вышел из строя.</p>","predict":{"q":"В каком состоянии данные?","o":["Деньги списаны, заказа нет — несогласованность; нужен механизм компенсации","Оба отменятся автоматически","Транзакция базы откатит всё","Проблемы быть не может"],"a":0},"result":"Распределённая несогласованность: одна транзакция не охватывает две базы.","why":"В микросервисах нет единой ACID-транзакции; нужно спроектировать паттерн saga, повторные попытки и компенсацию (возврат денег).","more":"Это «скрытая цена» микросервисов — её обязательно фиксируют в ADR. В 18-й практике продолжим с очередью сообщений."},
+   {"t":"Устойчивый модуль","task":"<p><code>umumiy</code> используют 12 модулей (Ca = 12), сам он ни от кого не зависит (Ce = 0). Программист импортировал в него библиотеку Payme, «чтобы было быстрее».</p>","predict":{"q":"Что изменится?","o":["Устойчивый модуль привязан к неустойчивой внешней библиотеке — изменится Payme, и под угрозой 12 модулей","Ничего","Замедлится только модуль umumiy","Payme станет быстрее"],"a":0},"result":"Ce вырос с 0 до 1, самый востребованный модуль стал зависеть от внешнего провайдера.","why":"Принцип устойчивых зависимостей: модуль должен опираться только на модули устойчивее себя.","more":"Payme должен оставаться только внутри tolov/adapterlar."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -935,22 +935,22 @@ print(xizmat.rasmiylashtir(102, 5000))
   <p class="lead-p">8 заданий от простого к сложному. Задания 3–5 — маленькие «линтеры» архитектурного анализа: в реальных проектах их используют как автоматические проверки.</p>
 
   <div class="w-match" data-title="1. Понятие архитектуры и пример"><script type="application/json">
-  [["Taqdimot qatlami","CommandController: принимает HTTP запрос и отвечает на него"],
-   ["Biznes-mantiq qatlami","Скидки: бесплатная доставка более 500 000 сумов"],
-   ["Установка уровня доступа","ЗаказОбозреватель: записывает и читает заказ в базу данных"],
-   ["Integratsiya adapteri","PaymeAdapter: общение с провайдером API"],
-   ["Port (interfeys)","TolovPorti: yarat(summa, buyurtma_id)"],
-   ["ADR","Документ, отвечающий на вопрос \"Почему модульный монолит, а не микросервис?\""],
-   ["C4 konteyner diagrammasi","мобильное приложение, API-приложение, база данных, очередь сообщений и связь между ними"]]
+  [["Слой представления","BuyurtmaKontrolleri: принимает HTTP-запрос и возвращает ответ"],
+   ["Слой бизнес-логики","ChegirmaQoidalari: бесплатная доставка при сумме свыше 500 000 сумов"],
+   ["Слой доступа к данным","BuyurtmaOmbori: записывает и читает заказ из базы"],
+   ["Адаптер интеграции","PaymeAdapter: общается с API провайдера"],
+   ["Порт (интерфейс)","TolovPorti: yarat(summa, buyurtma_id)"],
+   ["ADR","Документ, отвечающий на вопрос «Почему модульный монолит, а не микросервисы?»"],
+   ["Диаграмма контейнеров C4","мобильное приложение, API-приложение, база, очередь сообщений и связи между ними"]]
   </script></div>
 
   <div class="w-order" data-title="2. Порядок разработки программной структуры"><script type="application/json">
-  ["Определение границ системы и внешних акторов (контекст C4)",
-   "Разделение единиц размещения контейнеров (приложения, базы, очереди)",
-   "Разделение основного контейнера на компоненты и запись обязанностей",
-   "Размещение компонентов в слоях и определение интерфейсов",
-   "Проверка зависимости: циклы, высотные зависимости, метрики",
-   "Запись решений и альтернатив в АДР"]
+  ["Определить границу системы и внешних актёров (контекст C4)",
+   "Выделить единицы развёртывания — контейнеры (приложения, базы, очереди)",
+   "Разделить основной контейнер на компоненты и описать их обязанности",
+   "Разложить компоненты по слоям и обозначить интерфейсы",
+   "Проверить зависимости: циклы, направленные вверх зависимости, метрики",
+   "Записать решения и альтернативы в ADR"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. Метрики связей: Ca, Ce, I" data-desc="В первой строке n — число зависимостей, затем n строк «A B» (модуль A зависит от B, то есть вызывает его). Для каждого модуля (по алфавиту названий) выведите «modul: Ca=… Ce=… I=…»; I — с точностью до 2 знаков, если Ca + Ce = 0, то I = 0." data-stdin="5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth">
@@ -979,7 +979,7 @@ for m in sorted(modullar):
 import heapq
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"uchburchak sikl"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"takroriy qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"треугольный цикл"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"повторяющаяся строка"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 n = int(input())
@@ -1013,7 +1013,7 @@ else:
 k = int(input())
 qatlam = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"toza arxitektura"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"bir qatlam ichida — qatlam qoidasi buzilmaydi (lekin sikl!)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"чистая архитектура"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"внутри одного слоя — правило слоёв не нарушено (но это цикл!)"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1031,19 +1031,19 @@ print("Buzilishlar:", soni)
   </script></div>
 
   <div class="w-quiz" data-title="6. Ситуация — архитектурное решение"><script type="application/json">
-  [{"q":"Областная поликлиника: 3 программиста, запуск через 3 месяца, небольшая и плоская нагрузка.","o":["Слоистый (или модульный) монолит","20 ta mikroservis","Отдельный сервер для каждого экрана","Бессерверные функции и 5 различных баз данных"],"a":0,"e":"Небольшая команда, короткий срок, одноразовая загрузка монолитная простота доминирует."},
-   {"q":"Поиск каталогов в Marketplace загружается 20 раз в дни акции, а модуль заказов практически не меняется.","o":["Выделение каталогового поиска в отдельно масштабируемую услугу","Переместить всю систему на один более мощный сервер","Отключить поиск","Ничего не делать"],"a":0,"e":"Основание для выделения частей и независимых коллективов с разной нагрузкой."},
-   {"q":"Каждый год в HEMIS меняются правила оценки.","o":["В отдельном компоненте \" Правила оценки \" бизнес-логического уровня (настраиваемый)","На каждом контроллере","Распределение в триггерах базы данных","Фронтэнд в JavaScript"],"a":0,"e":"Изменение стоит дешево, если оно происходит в одном месте."},
-   {"q":"В автобусном вокзале часто меняется API системы фискальных чеков.","o":["Спрятать за адаптером (порт + адаптер)","Использовать его классы непосредственно во всем коде","Копировать API и вставить его в свой код","Отказ от ограничения"],"a":0,"e":"Tashqi o‘zgaruvchanlik — adapter ichida; biznes-mantiq barqaror qoladi."},
-   {"q":"Как можно контролировать границы модуля в модульном монолите?","o":["Архитектурные тесты / линтер: автоматическая проверка запрещенных импортов","Только устное соглашение","Записать все модули в один файл","Отменить проверку кода"],"a":0,"e":"Сегодняшние 3×5 задания - это упрощенная версия таких линтеров."}]
+  [{"q":"Областная поликлиника: 3 разработчика, запуск через 3 месяца, нагрузка малая и равномерная. Самый подходящий стиль?","o":["Слоистый (или модульный) монолит","20 микросервисов","Отдельный сервер на каждый экран","Serverless-функции и 5 разных баз"],"a":0,"e":"Маленькая команда, короткий срок, равномерная нагрузка — простота монолита выигрывает."},
+   {"q":"В маркетплейсе поиск по каталогу в дни акций нагружается в 20 раз сильнее, а модуль заказов почти не меняется. Команд 6. Какое решение обосновано?","o":["Выделить поиск по каталогу в отдельно масштабируемый сервис","Перенести всю систему на один более мощный сервер","Отключить поиск","Ничего не делать"],"a":0,"e":"Часть с иной нагрузкой и независимые команды — основание для выделения."},
+   {"q":"В HEMIS положение об оценивании меняется каждый год. Где должны быть правила?","o":["В отдельном компоненте «правила оценивания» слоя бизнес-логики (настраиваемом)","В каждом контроллере","Разбросанно по триггерам базы данных","В коде JavaScript на фронтенде"],"a":0,"e":"Если меняющееся находится в одном месте, изменение стоит дёшево."},
+   {"q":"На автовокзале API системы фискальных чеков часто меняется. Как защититься?","o":["Спрятать за адаптером (port + adapter)","Использовать его классы напрямую по всему коду","Скопировать API в свой код","Отказаться от чека"],"a":0,"e":"Внешняя изменчивость — внутри адаптера; бизнес-логика остаётся стабильной."},
+   {"q":"Как контролировать границы модулей в модульном монолите?","o":["Архитектурные тесты / линтер: автоматическая проверка запрещённых импортов","Только устная договорённость","Написать все модули в одном файле","Отменить код-ревью"],"a":0,"e":"Сегодняшние задания 3–5 — это как раз простые версии таких линтеров."}]
   </script></div>
 
   <div class="w-tf" data-title="7. Проверьте правило зависимостей"><script type="application/json">
-  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"Презентация → бизнес-логика: вниз, согласно правилу."},
-   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"Доступ к данным → презентация: вверх, нарушение правил."},
-   {"s":"Смена службы → SmsPort (интерфейс), SmsAdapter","a":true,"e":"Оба опираются на абстракцию Dependency Inversion."},
-   {"s":"Служба напоминаний → Страница диагностики врача (призывает метод страницы)","a":false,"e":"Biznes-mantiq UI ni bilmasligi kerak; xabar hodisa yoki javob orqali qaytadi."},
-   {"s":"Контроллер → Хранилище (помимо сервиса, непосредственно)","a":false,"e":"В строго слоевой модели проход через слой запрещен: правила обходят стороной. Некоторые проекты разрешают это с ADR для запросов только в режиме чтения."}]
+  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"Представление → бизнес-логика: вниз, по правилу."},
+   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"Доступ к данным → представление: вверх, правило нарушено."},
+   {"s":"NavbatXizmati → SmsPorti (интерфейс), SmsAdapter → SmsPorti","a":true,"e":"Оба зависят от абстракции — Dependency Inversion."},
+   {"s":"EslatmaXizmati → ShifokorJadvaliSahifasi (вызывает метод страницы)","a":false,"e":"Бизнес-логика не должна знать UI; сообщение возвращается событием или ответом."},
+   {"s":"Контроллер → Репозиторий (минуя сервис, напрямую)","a":false,"e":"В строгой слоистой модели «перепрыгивать» слой запрещено: правила обходятся. Некоторые проекты разрешают это через ADR только для запросов на чтение."}]
   </script></div>
 
   <h3>8. Артефакт проекта: раздел «Программная структура»</h3>
@@ -1131,7 +1131,7 @@ n = int(input())
 qirralar = [tuple(input().split()) for _ in range(n)]
 # 1) buzilishlar  2) sikl  3) metrikalar
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"marketpleys"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"toza, teng I da alifbo"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"bir qatlamdagi sikl"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"маркетплейс"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"чисто, при равном I — по алфавиту"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"цикл в одном слое"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1189,11 +1189,11 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В каком направлении должна быть зависимость в многоуровневой архитектуре?","o":["От верхнего слоя к нижнему","Quyidan yuqoriga","Istalgan yo‘nalishda","Только в одном слое"],"a":0,"e":"Нижний слой не знает, что происходит сверху."},
-   {"q":"Modul uchun Ca = 3, Ce = 1. Beqarorlik I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
-   {"q":"Где разместить код для работы с Payme?","o":["В интеграционном слое адаптер, а бизнес-логика использует интерфейс порта","Kontrollerga","Включить триггер базы данных","Копировать на каждую услугу"],"a":0,"e":"Порт + адаптер: если меняется провайдер, то меняется только адаптер."},
-   {"q":"Что означает второй уровень модели C4?","o":["Контейнеры: приложения, базы данных, очереди и связь между ними","Классы и методы","Faqat foydalanuvchilarni","Дизайн серверного помещения"],"a":0,"e":"Контекст → контейнер → компонент → код."},
-   {"q":"Что является одной из наиболее ценных составляющих АРД?","o":["Рассмотренные альтернативы и причины их отклонения","Muallifning ismi","Шрифт и цвет","Количество строк кода"],"a":0,"e":"В этом и заключается контекст для пересмотра решения в будущем."}]
+  [{"q":"В каком направлении должны идти зависимости в слоистой архитектуре?","o":["От верхнего слоя к нижнему","Снизу вверх","В любом направлении","Только внутри одного слоя"],"a":0,"e":"Нижний слой не знает о верхнем."},
+   {"q":"У модуля Ca = 3, Ce = 1. Неустойчивость I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
+   {"q":"Куда правильно поместить код работы с Payme?","o":["В адаптер слоя интеграции, а бизнес-логика использует интерфейс порта","Контроллеру","В триггер базы данных","Копией в каждый сервис"],"a":0,"e":"Port + adapter: сменится провайдер — изменится только адаптер."},
+   {"q":"Что показывает второй уровень модели C4?","o":["Контейнеры: приложения, базы, очереди и связи между ними","Классы и методы","Только пользователей","План серверной комнаты"],"a":0,"e":"Context → Container → Component → Code."},
+   {"q":"Что является одной из самых ценных частей ADR?","o":["Рассмотренные альтернативы и причины их отклонения","Имя автора","Шрифт и цвет","Число строк кода"],"a":0,"e":"Когда решение будут пересматривать в будущем, контекст — здесь."}]
   </script></div>
 </section>
 
@@ -1215,18 +1215,18 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Изучение программной структуры информационной системы и организации обмена данными»</b> (12 часов). На этом занятии вы выполняете её первую часть — <b>программную структуру</b> (вторая часть — на практическом занятии 18). Для своего варианта подготовьте: C4-диаграммы контекста и контейнеров, диаграмму компонентов основного контейнера, таблицу ответственности компонентов, анализ зависимостей (Ca/Ce/I) и один ADR.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Автовокзальная билетная система: касса, онлайн-продажи, платеж, фискальный чек, приложение для водителя.",
-   "Система очередности в поликлинике: запись, расписание врача, напоминание по SMS, медицинская карточка.",
+  ["Билетная система автовокзала: касса, онлайн-продажи, оплата, фискальный чек, приложение водителя.",
+   "Система очереди поликлиники: запись, расписание врачей, SMS-напоминание, медкарта.",
    "Маркетплейс: каталог, корзина, заказ, оплата, логистика, кабинет продавца.",
-   "Система, похожая на HEMIS: контингент, учебный план, оценки, расписание уроков, отчеты.",
-   "Библиотечная система: каталог, передача/возвращение, штрафы, электронные ресурсы.",
-   "Система бронирования гостиницы: номера, бронирование, оплата, регистрация, уборка.",
-   "Доставка еды: панель ресторана, приложение для клиентов, приложение курьера, оплата.",
-   "Автошкола: группы, график практических занятий, экзамены, оплата.",
+   "Система наподобие HEMIS: контингент, учебный план, оценивание, расписание, отчёты.",
+   "Библиотечная система: каталог, выдача/возврат, штрафы, электронные ресурсы.",
+   "Система бронирования гостиницы: номера, бронь, оплата, заселение, служба уборки.",
+   "Доставка еды: панель ресторана, приложение клиента, приложение курьера, оплата.",
+   "Автошкола: группы, расписание практических занятий, экзамены, платежи.",
    "Сеть аптек: склад, продажи, проверка рецептов, поставщики.",
-   "Фитнес-клуб: абонементы, расписание занятий, турнирный билет, плата.",
-   "Городская транспортная карта: заполнение, валидаторы, тарифный учет, отчеты.",
-   "Система конференции: регистрация, обзоры докладов, программа, сертификаты."]
+   "Фитнес-клуб: абонементы, расписание занятий, входной турникет, оплата.",
+   "Городская транспортная карта: пополнение, валидаторы, расчёт тарифа, отчёты.",
+   "Система конференций: регистрация, рецензирование докладов, программа, сертификаты."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1446,7 +1446,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1569,7 +1569,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

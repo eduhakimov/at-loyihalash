@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 основных понятий DDL (Data Definition Language). Попробуйте вспомнить SQL-синтаксис каждого.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"DDL (Data Definition Language)","d":"Команды SQL для определения схемы: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>Это не информация. <b>структуру</b> Это меняет их."},
-   {"t":"Тип данных (data type)","d":"Ustun qiymatlari turi: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite «tur yaqinligi» (type affinity) bilan ishlaydi; PostgreSQL/MySQL qat’iyroq."},
-   {"t":"PRIMARY KEY","d":"Ограничение первичного ключа: значение является единственным и не пустым. <code>INTEGER PRIMARY KEY</code> и получает автоматический номер."},
-   {"t":"NOT NULL","d":"Нельзя оставить столбец пустым: <code>fio TEXT NOT NULL</code>. Обязательное поле"},
-   {"t":"UNIQUE","d":"Ustun (yoki ustunlar to‘plami) qiymati takrorlanmaydi: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
+   {"t":"DDL (Data Definition Language)","d":"SQL-команды, определяющие схему: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>. Они меняют не данные, а <b>структуру</b>."},
+   {"t":"Тип данных (data type)","d":"Тип значений столбца: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite работает по «близости типов» (type affinity); PostgreSQL/MySQL строже."},
+   {"t":"PRIMARY KEY","d":"Ограничение первичного ключа: значение уникально и не пусто. В SQLite <code>INTEGER PRIMARY KEY</code> получает номер автоматически."},
+   {"t":"NOT NULL","d":"Столбец нельзя оставить пустым: <code>fio TEXT NOT NULL</code>. Обязательное поле."},
+   {"t":"UNIQUE","d":"Значение столбца (или набора столбцов) не повторяется: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
    {"t":"CHECK","d":"Логическое условие для каждой строки: <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
-   {"t":"DEFAULT","d":"Стандартное значение , которое вставляется без присвоения значения: <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
-   {"t":"FOREIGN KEY (REFERENCES)","d":"Ustun boshqa jadvalning kalitiga havola qiladi: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. SQLite’da <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi."}
+   {"t":"DEFAULT","d":"Стандартное значение, которое подставляется, если значение не задано: <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
+   {"t":"FOREIGN KEY (REFERENCES)","d":"Столбец ссылается на ключ другой таблицы: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. В SQLite включается через <code>PRAGMA foreign_keys = ON</code>."}
   ]
   </script></div>
 </section>
@@ -714,10 +714,10 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">Особенности SQLite</span><p>Упражнения в браузере работают на SQLite. Запомните три вещи: (1) типы работают по «родству» — в столбец <code>TEXT</code> можно записать и число, поэтому в важных местах ставят <code>CHECK</code>; (2) отдельного типа даты нет — это TEXT вида <code>'YYYY-MM-DD'</code>, он правильно сортируется; (3) проверка FK включается командой <code>PRAGMA foreign_keys = ON;</code>. А в PostgreSQL есть <code>DATE</code>, <code>NUMERIC(12,2)</code>, <code>SERIAL</code>/<code>IDENTITY</code>, и FK всегда включены.</p></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"<code>CREATE TABLE</code> Команда DML (управление данными).","a":false,"e":"Это DDL: определяет структуру. DML INSERT, UPDATE, DELETE, SELECT."},
-   {"s":"Ограничение UNIQUE может быть добавлено к нескольким наборам столбцов.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — har bir ustun alohida takrorlanadi, lekin uchtasining birikmasi yagona."},
-   {"s":"Пользователь не может вводить другие значения, поскольку столбец имеет значение DEFAULT .","a":false,"e":"DEFAULT faqat qiymat <b>berilmaganda</b> ishlaydi; aniq qiymat berilsa, o‘sha yoziladi (CHECK ga mos bo‘lsa)."},
-   {"s":"Достаточно просто проверить бизнес-положение в веб-формате.","a":false,"e":"Импорт обходит другие приложения или форму запроса вручную. Важные правила также должны присутствовать в базе данных."}]
+  [{"s":"<code>CREATE TABLE</code> — команда DML (манипулирования данными).","a":false,"e":"Это DDL: определяет структуру. DML — INSERT, UPDATE, DELETE, SELECT."},
+   {"s":"Ограничение UNIQUE можно поставить и на набор из нескольких столбцов.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — каждый столбец по отдельности повторяется, но сочетание трёх уникально."},
+   {"s":"В столбец с DEFAULT пользователь не может записать другое значение.","a":false,"e":"DEFAULT срабатывает только когда значение <b>не задано</b>; если задано явно, записывается оно (при соответствии CHECK)."},
+   {"s":"Достаточно проверять бизнес-правило только в веб-форме.","a":false,"e":"Импорт, другое приложение или ручной запрос обходят форму. Важные правила должны быть и в базе."}]
   </script></div>
 </section>
 
@@ -821,24 +821,24 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   (function(){
     var w=document.getElementById('a14-sim'); if(!w) return;
     var C=[
-      {k:'pk',t:'bemor_id PRIMARY KEY (первичный ключ)',d:'yagona raqam; NULL bo‘lsa avtomatik beriladi'},
-      {k:'nn',t:'fio NOT NULL',d:'анонимная запись отсутствует'},
-      {k:'uq',t:'jshshir — UNIQUE',d:'один человек одна карта'},
-      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'JShShIR 14 raqam'},
+      {k:'pk',t:'bemor_id — PRIMARY KEY',d:'уникальный номер; при NULL присваивается автоматически'},
+      {k:'nn',t:'fio — NOT NULL',d:'записей без имени нет'},
+      {k:'uq',t:'jshshir — UNIQUE',d:'один человек — одна карта'},
+      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'ПИНФЛ, 14 цифр'},
       {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'реальная дата рождения'},
-      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'faqat E yoki A'},
-      {k:'df',t:'holat — DEFAULT \'faol\'',d:'berilmasa «faol»'}
+      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'только E или A'},
+      {k:'df',t:'holat — DEFAULT \'faol\'',d:'если не задано, «faol»'}
     ];
     // [id, fio, jshshir, tug_sana, jins, manba, yaxshimi]
     var R=[
       [1,'Aliyeva Gulnoza','30101995123456','1995-01-10','A','registratura',true],
-      [2,null,'31502001234567','2001-02-15','E','мобильное приложение (пустое место)',false],
-      [3,'Karimov Anvar','30101995123456','1988-07-01','E','импорт (копия ИПЛН)',false],
-      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','импорт (повторение id)',false],
-      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','регистрация (id siz)',true],
-      [6,'Tursunov Jasur','3150','2003-09-09','E','мобильное приложение (сокращенно - ИПДО)',false],
-      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','импорт (ошибка даты)',false],
-      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','система устаревшая (код породы)',false]
+      [2,null,'31502001234567','2001-02-15','E','мобильное приложение (пустое поле)',false],
+      [3,'Karimov Anvar','30101995123456','1988-07-01','E','импорт (копия JShShIR)',false],
+      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','импорт (повтор id)',false],
+      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','регистратура (без id)',true],
+      [6,'Tursunov Jasur','3150','2003-09-09','E','мобильное приложение (короткий JShShIR)',false],
+      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','импорт (ошибка в дате)',false],
+      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','старая система (код пола)',false]
     ];
     var on={pk:true,nn:false,uq:false,len:false,dt:false,js:false,df:false};
     var opts=w.querySelector('.a14-opts'), ddl=w.querySelector('.a14-ddl'), res=w.querySelector('.a14-res'), fb=w.querySelector('.a14-fb');
@@ -858,23 +858,23 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     }
     function esc(s){ return s==null?'<i>NULL</i>':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     w.querySelector('.a14-run').onclick=function(){
-      var tab=[], h='<tr><th>#</th><th>Manba</th><th>INSERT qiymatlari</th><th>Natija</th></tr>', goodIn=0, badIn=0, goodOut=0;
+      var tab=[], h='<tr><th>#</th><th>Источник</th><th>Значения INSERT</th><th>Результат</th></tr>', goodIn=0, badIn=0, goodOut=0;
       R.forEach(function(r,i){
         var id=r[0], why=null;
         if(on.pk){ if(id==null){ id=tab.reduce(function(m,x){ return Math.max(m,x.id||0); },0)+1; } else if(tab.some(function(x){ return x.id===id; })) why='UNIQUE constraint failed: bemor.bemor_id'; }
         if(!why && on.nn && r[1]==null) why='NOT NULL constraint failed: bemor.fio';
         if(!why && on.uq && tab.some(function(x){ return x.j===r[2]; })) why='UNIQUE constraint failed: bemor.jshshir';
         if(!why && on.len && r[2].length!==14) why='CHECK constraint failed: length(jshshir) = 14';
-        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint failed: дата BETWEEN ...';
-        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: род IN (...)';
+        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint failed: tug_sana BETWEEN …';
+        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: jins IN (…)';
         var vals='('+[id==null?'NULL':id,esc(r[1]),esc(r[2]),r[3],r[4]].join(', ')+')';
         if(why){ h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="bad">✗ '+why+'</td></tr>'; if(r[6]) goodOut++; }
-        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ yozildi'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
+        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ записано'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
       });
       res.innerHTML=h;
-      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Mukammal! 6 ta yomon yozuv to‘sildi, 2 ta to‘g‘ri yozuv o‘tdi va holat standart qiymat oldi. Bu — mohiyat (entity) va soha (domain) yaxlitligi amalda; havola yaxlitligi (FOREIGN KEY) — keyingi bosqichda.';
-      else if(badIn===0 && goodOut===0) fb.innerHTML='Все нежелательные записи заблокированы. Однако для записанных пациентов включите ограничение NULL DEFAULT.';
-      else fb.innerHTML='Bazaga <b>'+badIn+'</b> нежелательная запись'+(goodOut?' va '+goodOut+' правильная запись отклонена':'')+'. Qizil bo‘lmagan, lekin «xato» manbali qatorlarni toping va qaysi cheklov ularni to‘sishini o‘ylang.';
+      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Превосходно! 6 плохих записей отсеяны, 2 правильные прошли, а статус получил значение по умолчанию. Это целостность сущности (entity) и домена (domain) на практике; ссылочная целостность (FOREIGN KEY) — на следующем этапе.';
+      else if(badIn===0 && goodOut===0) fb.innerHTML='Все плохие записи отсеяны. Но статус записанных пациентов — NULL, включите и ограничение DEFAULT.';
+      else fb.innerHTML='В базу <b>'+badIn+'Проникло плохих записей: </b>'+(goodOut?' va '+goodOut+' правильн. зап. отклонено':'')+'. Найдите не выделенные красным строки с источником «с ошибкой» и подумайте, какое ограничение их остановит.';
     };
     w.querySelector('.a14-all').onclick=function(){ C.forEach(function(c){ on[c.k]=true; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
     w.querySelector('.a14-none').onclick=function(){ C.forEach(function(c){ on[c.k]=false; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
@@ -896,10 +896,10 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Что скажет база?"><script type="application/json">
-  [{"t":"UNIQUE и NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"Что произойдёт со вторым INSERT?","o":["Успешные NULL не равны друг другу","UNIQUE xatosi","Ошибка NOT NULL","Jadval o‘chadi"],"a":0},"result":"Вы можете записать обе строки.","why":"В стандарте SQL NULL неизвестный не равен двум неизвестным. UNIQUE сравнивает только определенные значения (такие как SQLite, PostgreSQL, MySQL).","more":"Телефон обязателен, <code>NOT NULL UNIQUE</code> вместе."},
-   {"t":"Количество столбцов TEXT","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"Что делает SQLite?","o":["Принимает: название в виде текста \"123\", цена - как текст \"цена\"","Возвращает ошибку типа","цена записывается как 0","Записывается только имя"],"a":0},"result":"Записывается строка без ошибок.","why":"SQLite поддерживает типы по близости: текст, который не может быть переведен в число, остается текстом в столбце INTEGER. PostgreSQL сообщает об ошибке здесь.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
-   {"t":"Добавить столбец NOT NULL","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["Ошибка: колонка NOT NULL требует DEFAULT","Добавляется столбец, 500 строк - пустой ряд","Удалить 500 строк","Добавляется столбец с значением \" город \""],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"Неизвестно, каким образом старый 500-й ряд будет перемещаться в новый столбец NOT NULL нарушается.","more":"Правильно: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, затем записывает истинные значения в UPDATE."},
-   {"t":"FK yoqilmagan","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 999-bemor yo‘q</pre>","predict":{"q":"Примет ли SQLite это?","o":["Да Проверка ФК в SQLite открыта по умолчанию","Ошибка FOREIGN KEY","Создать пациента автоматически","Faqat ogohlantirish"],"a":0},"result":"В строке записывается yetim и появляется прием.","why":"Orqaga moslik uchun SQLite FK ni har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqishni talab qiladi.","more":"Приложение записывается в качестве первой команды при подключении к базе данных."}]
+  [{"t":"UNIQUE и NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"Что произойдёт со вторым INSERT?","o":["Успешно — значения NULL не считаются равными друг другу","Ошибка UNIQUE","Ошибка NOT NULL","Таблица удалится"],"a":0},"result":"Записываются обе строки.","why":"В стандарте SQL NULL — «неизвестно», два неизвестных не равны. UNIQUE сравнивает только известные значения (так в SQLite, PostgreSQL, MySQL).","more":"Если телефон обязателен, пишут вместе <code>NOT NULL UNIQUE</code>."},
+   {"t":"Число в столбец TEXT","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"Что сделает SQLite?","o":["Примет: nomi запишется как текст '123', narx — как текст 'qimmat'","Выдаст ошибку типа","narx запишется как 0","Запишется только nomi"],"a":0},"result":"Строка записывается — ошибки нет.","why":"SQLite применяет типы по «близости»: текст, не преобразуемый в число, остаётся текстом в столбце INTEGER. PostgreSQL здесь выдаст ошибку.","more":"Защита: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> или таблицы <code>STRICT</code> (SQLite 3.37+)."},
+   {"t":"Добавление столбца NOT NULL","task":"<pre class=\"code\">-- в таблице 500 пациентов\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Результат?","o":["Ошибка: для столбца NOT NULL нужен DEFAULT","Столбец добавится, в 500 строках пустая строка","500 строк будут удалены","Столбец добавится со значением 'shahar'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"Неизвестно, какое значение получат в новом столбце старые 500 строк — NOT NULL нарушается.","more":"Правильно: <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>, затем записать реальные значения через UPDATE."},
+   {"t":"FK не включён","task":"<pre class=\"code\">-- PRAGMA foreign_keys не указана\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- пациента 999 нет</pre>","predict":{"q":"Примет ли SQLite?","o":["Да — в SQLite проверка FK по умолчанию выключена","Нет — ошибка FOREIGN KEY","Пациент создастся автоматически","Только предупреждение"],"a":0},"result":"Строка записывается — появляется приём-«сирота».","why":"Ради обратной совместимости SQLite требует включать FK в каждом соединении: <code>PRAGMA foreign_keys = ON</code>.","more":"Пишется первой командой при подключении приложения к базе. В PostgreSQL и MySQL (InnoDB) FK работает всегда."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -921,21 +921,21 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   <p class="lead-p">10 заданий от простых к сложным. В SQL-заданиях проверка сравнивает <b>структуру</b> созданных вами таблиц (названия и порядок столбцов, типы, NOT NULL, PK, число UNIQUE и CHECK), поэтому пишите имена точно как в условии. 10-е задание — DDL-скрипт вашего проекта.</p>
 
   <div class="w-match" data-title="1. Бизнес-правило и ограничение"><script type="application/json">
-  [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
-   ["Невозможно открыть две карты больного с одним ИВЛ","UNIQUE"],
-   ["Цена приема должна быть положительной","CHECK (narx > 0)"],
-   ["Автоматически ожидается новый прием","DEFAULT 'kutilmoqda'"],
-   ["Прием записывается только на имеющегося врача","FOREIGN KEY ... REFERENCES врач"],
-   ["Один прием на одного врача","UNIQUE (ID врача, дата и время)"],
-   ["Единый номер каждого приема","PRIMARY KEY"]]
+  [["Ф.И.О. пациента обязательно","NOT NULL"],
+   ["С одним JShShIR не заводят две карты пациента","UNIQUE"],
+   ["Цена приёма должна быть положительной","CHECK (narx > 0)"],
+   ["Новый приём автоматически получает статус «ожидается»","DEFAULT 'kutilmoqda'"],
+   ["Записаться можно только к существующему врачу","FOREIGN KEY … REFERENCES shifokor"],
+   ["У врача на одно время только один приём","UNIQUE (shifokor_id, sana, vaqt)"],
+   ["Уникальный номер каждого приёма","PRIMARY KEY"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Какой INSERT будет отклонён?"><script type="application/json">
-  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' повторяется UNIQUE. NULL цена проходит CHECK (NULL &gt; 0 неизвестно, не отклоняется), а NULL id получает автоматический номер."},
-   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> В результате?","o":["Ошибка CHECK большая буква другое значение","записывается как \" прибыл \"","записывается как &amp; quot; ожидается &amp; quot;","NULL yoziladi"],"a":0,"e":"Текст чувствителен к букве сравнения: 'Cel' ≠ 'came'. Поэтому важно, чтобы в приложении значения были выбраны из списка (select)."},
-   {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","Ошибка CHECK","0 ga almashtiriladi","Заменить на DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
-   {"q":"<code>UNIQUE (shifokor_id, sana, vaqt)</code> Какая пара дает ошибку во втором INSERT?","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"Сочетание повторяется только тогда, когда все три значения одинаковы."},
-   {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"Пациент 5 не существует нарушается целостность ссылки. NULL FK будет воспринято как все еще не связанный"}]
+  [{"q":"Таблица: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, в ней есть 'terapevt'. Какой INSERT вызовет ошибку?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' повторяется — UNIQUE. NULL в цене проходит CHECK (NULL &gt; 0 — неизвестно, не отклоняется), а NULL в id получает номер автоматически."},
+   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> В результате?","o":["Ошибка CHECK — заглавная буква даёт другое значение","Запишется как 'keldi'","Запишется как 'kutilmoqda'","Запишется NULL"],"a":0,"e":"Сравнение текста чувствительно к регистру: 'Keldi' ≠ 'keldi'. Поэтому важно, чтобы в приложении значения выбирались из списка (select)."},
+   {"q":"В столбце с <code>CHECK (narx &gt; 0)</code> нет NOT NULL. Строка с <code>narx = NULL</code>…","o":["записывается","Вызовет ошибку CHECK","Заменится на 0","Заменится на DEFAULT"],"a":0,"e":"CHECK отклоняет только результат FALSE; NULL &gt; 0 — это NULL (неизвестно). Если значение обязательно, добавьте и NOT NULL."},
+   {"q":"Есть <code>UNIQUE (shifokor_id, sana, vaqt)</code>. Какая пара даст ошибку на втором INSERT?","o":["(1,'2026-03-10','10:00') и (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') и (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') и (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') и (1,'2026-03-11','10:00')"],"a":0,"e":"Сочетание повторяется, только когда совпадают все три значения."},
+   {"q":"<code>PRAGMA foreign_keys = ON</code> и qabul.bemor_id REFERENCES bemor. В таблице bemor есть 1 и 2. Какой INSERT будет отклонён?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (если нет NOT NULL)"],"a":0,"e":"Пациента 5 нет — нарушается ссылочная целостность. NULL в FK понимается как «пока не связано»."}]
   </script></div>
 
   <div class="w-sql" data-title="3. Таблица mutaxassislik" data-rows="7" data-desc="Создайте таблицу: mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT — обязательное и уникальное, narx INTEGER — обязательное и положительное). Столбцы именно в этом порядке." data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
@@ -1163,11 +1163,11 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Каким ограничением обозначается правило Один билет на одно место в одном рейсе на аэропорту?","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"Правило о соединении двух столбцов с содержанием UNIQUE."},
-   {"q":"Какие команды входят в DDL?","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL определение структуры. DML, DCL и TCL другие группы."},
-   {"q":"Какое наиболее точное определение ценового столба?","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> (NOT NULL вы)"],"a":0,"e":"Целый сумм, обязательный и положительный. NOT NULL - это когда вы проходите CHECK с нулевым значением."},
-   {"q":"В таблице 300 строк. <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> В результате?","o":["Ошибка Требуется значение по умолчанию","Пустая строка на строку 300","Добавить NULL в столбец","Перезагрузить таблицу"],"a":0,"e":"Должно быть значение для старых строк: <code>… NOT NULL DEFAULT 'Andijon'</code>."},
-   {"q":"Почему важные бизнес-правила не только в приложении, но и в базе данных написаны как ограничения?","o":["Import, boshqa ilovalar va qo‘lda so‘rovlar formani chetlab o‘tadi; baza hammaga birdek kafolat beradi","Ускорить работу базы","Не требует формы","Это только запрос SQLite"],"a":0,"e":"Ma’lumotlar yaxlitligi — bazaning vazifasi; ilovadagi tekshiruv esa foydalanuvchiga qulay xabar berish uchun."}]
+  [{"q":"Каким ограничением выразить правило «на автовокзале на одно место одного рейса только один билет»?","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"Правило о сочетании двух столбцов — составной UNIQUE."},
+   {"q":"Какие команды входят в DDL?","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL — определение структуры. DML, DCL и TCL — другие группы."},
+   {"q":"Какое определение столбца цены самое правильное?","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> (без NOT NULL)"],"a":0,"e":"Целые сумы, обязательно и положительно. Без NOT NULL цена NULL проходит мимо CHECK."},
+   {"q":"В таблице 300 строк. Результат <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code>?","o":["Ошибка — нужно значение DEFAULT","В 300 строк запишется пустая строка","Столбец добавится с NULL","Таблица будет пересоздана"],"a":0,"e":"Для старых строк значение обязательно: <code>… NOT NULL DEFAULT 'Andijon'</code>."},
+   {"q":"Почему важные бизнес-правила записывают ограничениями не только в приложении, но и в базе?","o":["Импорт, другие приложения и ручные запросы обходят форму; база даёт всем одну и ту же гарантию","Чтобы база работала быстрее","Чтобы не нужна была форма","Это требование только SQLite"],"a":0,"e":"Целостность данных — задача базы; проверка в приложении нужна для удобного сообщения пользователю."}]
   </script></div>
 </section>
 
@@ -1189,18 +1189,18 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). На этом занятии вы выполняете её вторую часть: для модели данных, составленной на 13-м занятии (или варианта ниже), <b>полный DDL-скрипт</b>, тестовые данные и <b>таблицу проверки ограничений</b> (ограничение → нарушающий его INSERT → полученная ошибка). Связи между таблицами (правила ON DELETE, промежуточные таблицы M:N) вы расширите на 15-м занятии.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
-   "Поликлиника: пациент, врач, специальность, прием, рецепт один приём за раз, состояние DEFAULT, ПОДРЕЖДА 14 знаков.",
-   "Библиотека: книга, экземпляр, читатель, выдача инвентарный номер UNIQUE, дата возврата после даты выдачи (CHECK).",
-   "Marketpleys: sotuvchi, mahsulot, kategoriya, buyurtma, buyurtma_qatori — qoldiq >= 0, soni > 0, narx > 0.",
-   "HEMIS: студент, группа, предмет, преподаватель, оценка балл 0100, курс 14, UNIQUE (student_id, subject_id, семестр).",
-   "Фитнес-клуб: член, абонемент, тренер, тренировка, посещение после начала даты окончания абонемента.",
-   "Отель: номер, тип номера, гость, бронирование, оплата дата выезда после входа, количество человек 16.",
-   "Ovqat yetkazish: restoran, taom, mijoz, kuryer, buyurtma — holat ro‘yxati, yetkazish narxi >= 0, DEFAULT holat.",
-   "Автошкола: ученик, группа, инструктор, автомобиль, урок UNIQUE (instructor_id, дата, время), государственный номер UNIQUE.",
-   "Dorixona: filial, dori, partiya, savdo — yaroqlilik muddati ishlab chiqarilgan sanadan keyin, miqdor > 0.",
-   "Transport kartasi: karta, egasi, to‘ldirish, tranzaksiya — balans >= 0, karta raqami 16 belgi, DEFAULT holat 'faol'.",
-   "IT-kurslar: kurs, guruh, o‘qituvchi, tinglovchi, to‘lov — to‘lov summasi > 0, guruh sig‘imi 5–25, email UNIQUE."]
+  ["Автовокзал: рейс, автобус, водитель, пассажир, билет — UNIQUE (reys_id, orindiq), цена > 0, статус билета из списка.",
+   "Поликлиника: пациент, врач, специальность, приём, рецепт — один приём на одно время, статус DEFAULT, JShShIR из 14 знаков.",
+   "Библиотека: книга, экземпляр, читатель, выдача — инвентарный номер UNIQUE, дата возврата позже даты выдачи (CHECK).",
+   "Маркетплейс: продавец, товар, категория, заказ, строка заказа — остаток >= 0, количество > 0, цена > 0.",
+   "HEMIS: студент, группа, предмет, преподаватель, оценка — балл 0–100, курс 1–4, UNIQUE (talaba_id, fan_id, semestr).",
+   "Фитнес-клуб: член клуба, абонемент, тренер, занятие, посещение — дата окончания абонемента позже начала.",
+   "Гостиница: номер, тип номера, гость, бронь, платёж — дата выезда после заезда, людей 1–6.",
+   "Доставка еды: ресторан, блюдо, клиент, курьер, заказ — список статусов, цена доставки >= 0, статус DEFAULT.",
+   "Автошкола: ученик, группа, инструктор, автомобиль, урок — UNIQUE (instruktor_id, sana, vaqt), госномер UNIQUE.",
+   "Аптека: филиал, лекарство, партия, продажа — срок годности позже даты производства, количество > 0.",
+   "Транспортная карта: карта, владелец, пополнение, транзакция — баланс >= 0, номер карты 16 знаков, статус DEFAULT 'faol'.",
+   "IT-курсы: курс, группа, преподаватель, слушатель, платёж — сумма платежа > 0, вместимость группы 5–25, email UNIQUE."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1420,7 +1420,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1543,7 +1543,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

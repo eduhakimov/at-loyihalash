@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Information security","d":"The state of and measures to ensure the confidentiality, integrity and availability of information are protected from unauthorized access, alteration, destruction and other threats."},
-   {"t":"Maxfiylik (confidentiality)","d":"Only authorized people can access the data."},
-   {"t":"Yaxlitlik (integrity)","d":"The data was not altered without permission or by accident. Confusion: Someone secretly changed a student's grade."},
-   {"t":"Availability","d":"Authorized users can access data and services when they need to."},
-   {"t":"Autentifikatsiya (authentication)","d":"Verification that the user is who they claim to be: password, SMS-code, fingerprint, ERI key."},
-   {"t":"Avtorizatsiya (authorization)","d":"Identify and control what actions are allowed to an authenticated user."},
-   {"t":"Tahdid (threat)","d":"Potential event or action that could damage an asset: malfunction, employee error, fire, disk failure."},
-   {"t":"Zaiflik (vulnerability)","d":"The vulnerability that makes the threat possible: unchecked input, an outdated library, a weak password."},
-   {"t":"Risk","d":"The probability that the threat will take advantage of a vulnerability and cause harm, and the sum of this damage: risk ≈ probability × impact."},
-   {"t":"RBAC (Role-based Access Control)","d":"Huquqlar foydalanuvchilarga to‘g‘ridan-to‘g‘ri emas, rollarga beriladi; foydalanuvchi rolga biriktiriladi (talaba, o‘qituvchi, dekanat)."}
+   {"t":"Information security","d":"The state in which the confidentiality, integrity and availability of information are protected against unauthorised access, alteration, destruction and other threats, together with the measures that ensure it."},
+   {"t":"Confidentiality (confidentiality)","d":"Only authorised persons can use the data. A violation: patients' diagnoses being disclosed."},
+   {"t":"Integrity","d":"The data has not been altered without permission or by accident. A violation: someone secretly changing a student's grade."},
+   {"t":"Availability","d":"Authorised users can use data and services when they need them. A violation: the site is down because of a DDoS."},
+   {"t":"Authentication","d":"Checking that a user is who they claim to be: password, SMS code, fingerprint, electronic signature key."},
+   {"t":"Authorization","d":"Determining and controlling which actions an authenticated user is allowed to perform."},
+   {"t":"Threat","d":"A potential event or action that may harm an asset: an attacker, an employee error, fire, disk failure."},
+   {"t":"Vulnerability","d":"A weakness that lets a threat come true: unvalidated input, an outdated library, a weak password."},
+   {"t":"Risk","d":"The combination of the likelihood that a threat exploits a vulnerability and the size of the harm: risk ≈ likelihood × impact."},
+   {"t":"RBAC (Role-Based Access Control)","d":"Rights are granted to roles, not directly to users; a user is assigned to a role (student, teacher, dean's office)."}
   ]
   </script></div>
 </section>
@@ -700,7 +700,7 @@ code{color:var(--accent)}
     <tr><td>Non-repudiation</td><td>Can the action not be denied later?</td><td>Orders are confirmed with an electronic digital signature (EDS)</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Match the incident with the violated property"><script type="application/json">
-  [["Registrar sent the list of patients to his personal Telegram channel","Confidentiality"],["The student learned the teacher's password and changed his score from 55 to 85","Yaxlitlik"],["On the day of admission campaign , the site was not opened for 6 hours due to DDoS attack","Accessibility"],["The employee says, \"I didn't delete this post\", but there is nothing in the log.","Hisobdorlik"],["The intruder who entered with a password posed as the dean","Autentifikatsiya"],["Teacher gave a grade to another department group","Avtorizatsiya"]]
+  [["A registrar sent a patient list to a personal Telegram channel","Confidentiality"],["A student learned a teacher's password and changed their grade from 55 to 85","Integrity"],["On the day of the admissions campaign the site did not open for 6 hours because of a DDoS attack","Accessibility"],["An employee says “I did not delete this record”, but there is nothing in the log","Accountability"],["An attacker who logged in with one password posed as the dean","Authentication"],["A teacher was able to grade a group in another department's subject","Authorization"]]
   </script></div>
 
   <h3>Asset, vulnerability, threat, risk</h3>
@@ -729,10 +729,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Regulatory basis</span><p>In international practice an information security management system relies on the standards <b>ISO/IEC 27001</b> (requirements) and <b>ISO/IEC 27002</b> (guidance on controls). In Uzbekistan the laws “On Personal Data” (2019) and “On Cybersecurity” (2022) are in force: they set the conditions for processing personal data, the duty to protect it, and requirements for the security of critical information infrastructure facilities. Deciding which data in your design is personal is the first step in setting security requirements.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
-  [{"s":"Authentication is about what's allowed, whereas authorization is about who it is.","a":false,"e":"It's the opposite: authentication is verification of identity, authorization is permission control."},
-   {"s":"A DDoS attack is primarily a violation of availability.","a":true,"e":"The system works, the data doesn't change, but users can't access it."},
-   {"s":"Hiding a button in the menu is enough for authorization.","a":false,"e":"Full mediation principle: the request can be sent directly to the API, so permission is checked on the server."},
-   {"s":"If the right measures are taken, it's zero risk.","a":false,"e":"Har doim qoldiq risk bo‘ladi; uni rahbariyat ongli ravishda qabul qiladi."}]
+  [{"s":"Authentication answers the question “what are they allowed to do?”, and authorisation “who is this?”.","a":false,"e":"The other way round: authentication checks who it is, authorisation determines the permissions."},
+   {"s":"A DDoS attack mainly violates availability.","a":true,"e":"The system runs and the data is unchanged, but users cannot get into it."},
+   {"s":"Hiding a button in a menu is enough for authorisation.","a":false,"e":"The complete mediation principle: a request can be sent straight to the API, so permission is checked on the server."},
+   {"s":"With the right measures, risk drops to zero.","a":false,"e":"There is always residual risk, which management accepts knowingly."}]
   </script></div>
 </section>
 
@@ -767,7 +767,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 13.5. OWASP Top 10 (2021) and prevention in the design</div>
   <table><thead><tr><th>№</th><th>Vulnerability</th><th>How to prevent it in the design</th></tr></thead><tbody>
     <tr><td>A01</td><td>Broken Access Control</td><td>Permission checks on the server for every request, “deny by default”, checking who owns the object</td></tr>
-    <tr><td>A02</td><td>Kriptografik nosozliklar</td><td>TLS everywhere, encrypting sensitive data, storing passwords with a slow hash</td></tr>
+    <tr><td>A02</td><td>Cryptographic failures</td><td>TLS everywhere, encrypting sensitive data, storing passwords with a slow hash</td></tr>
     <tr><td>A03</td><td>Injection (SQL, commands, etc.)</td><td>Parameterised queries, ORM, input validation</td></tr>
     <tr><td>A04</td><td>Insecure Design</td><td>Threat modelling (STRIDE), security requirements, secure patterns</td></tr>
     <tr><td>A05</td><td>Errors in security configuration</td><td>Changing default passwords, disabling unneeded services, automating configuration</td></tr>
@@ -841,17 +841,17 @@ print("Xavfsiz natija:", xavfsiz)
     var w=document.getElementById('m13-risk'); if(!w) return;
     // [tahdid, ekspert E, ekspert T, tavsiya etilgan chora]
     var R=[
-      ['Steal the registry password through phishing',4,4,'Reducing: 2FA, training of staff, limitation of attempts'],
-      ['SQL injection from an online form',3,5,'Reducing: parameterized queries, code analysis and WAF'],
-      ['Server disk failure, backup is out of date',3,5,'Reducing: automatic daily backup (3-2-1), recovery exercise'],
-      ['Malware that encrypts (ransomware)',3,5,'Reducing: offline backup, updates and segmentation'],
-      ['Opening the employee \' s curious patient card',4,3,'Reducing: RBAC, audit journal of entries and disciplinary rules'],
-      ['DDoS to the sign-up page',2,3,'Transfer/reduction: CDN and DDoS-protection service, rate limiting'],
-      ['SMS provider down for several hours',3,2,'Receiving or backup channel (telegram-bot, e-mail)'],
-      ['Power off (UPS not included)',2,2,'Receive or install UPS']
+      ['Stealing a registrar\'s password by phishing',4,4,'Reduce: 2FA, staff training, limits on attempts'],
+      ['SQL injection through the online booking form',3,5,'Reduce: parameterised queries, code review, WAF'],
+      ['Server disk failure with an outdated backup',3,5,'Reduce: automatic daily backup (3-2-1), recovery drills'],
+      ['Encrypting malware (ransomware)',3,5,'Reduce: offline backup, updates, segmentation'],
+      ['An employee opening an acquaintance\'s patient record out of curiosity',4,3,'Reduce: RBAC, access audit log, disciplinary rules'],
+      ['DDoS on the registration page',2,3,'Transfer/reduce: CDN and DDoS protection service, rate limiting'],
+      ['The SMS provider is down for several hours',3,2,'Accept, or use a backup channel (Telegram bot, e-mail)'],
+      ['Power cut (no UPS)',2,2,'Accept, or install a UPS']
     ];
     var v=R.map(function(){return [3,3];}), list=w.querySelector('.m13-list');
-    function lvl(s){ return s>=15?['Kritik','#F87171']:s>=10?['Yuqori','#FB923C']:s>=5?['O‘rta','#FDE68A']:['Past','#86EFAC']; }
+    function lvl(s){ return s>=15?['Kritik','#F87171']:s>=10?['High','#FB923C']:s>=5?['Medium','#FDE68A']:['Low','#86EFAC']; }
     function sel(i,k){ var h='<select data-i="'+i+'" data-k="'+k+'">'; for(var x=1;x<=5;x++) h+='<option'+(x===v[i][k]?' selected':'')+'>'+x+'</option>'; return h+'</select>'; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m13-row'; d.innerHTML='<span>'+(i+1)+'. '+r[0]+'</span>'+sel(i,0)+sel(i,1); list.appendChild(d); });
     list.addEventListener('change',function(e){ var s=e.target; if(s.tagName!=='SELECT') return; v[+s.getAttribute('data-i')][+s.getAttribute('data-k')]=+s.value; draw(false); });
@@ -863,11 +863,11 @@ print("Xavfsiz natija:", xavfsiz)
       h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="m13-ax">'+t2+'</div>';
       mx.innerHTML=h;
       var idx=R.map(function(r,i){return i;}).sort(function(a,b){ return v[b][0]*v[b][1]-v[a][0]*v[a][1]; });
-      var tb='<div class="table-wrap"><table><thead><tr><th>№</th><th>Tahdid</th><th>E×T</th><th>Daraja</th>'+(ex?'<th>Ekspert</th><th>Tavsiya</th>':'')+'</tr></thead><tbody>', far=0;
+      var tb='<div class="table-wrap"><table><thead><tr><th>No.</th><th>Threat</th><th>E×T</th><th>Level</th>'+(ex?'<th>Expert</th><th>Recommendation</th>':'')+'</tr></thead><tbody>', far=0;
       idx.forEach(function(i){ var s=v[i][0]*v[i][1], L=lvl(s), es=R[i][1]*R[i][2], EL=lvl(es); if(ex&&L[0]!==EL[0]) far++;
         tb+='<tr><td>'+(i+1)+'</td><td>'+R[i][0]+'</td><td>'+s+'</td><td><span class="lv" style="background:'+L[1]+'">'+L[0]+'</span></td>'+(ex?'<td><span class="lv" style="background:'+EL[1]+'">'+es+' '+EL[0]+'</span></td><td>'+R[i][3]+'</td>':'')+'</tr>'; });
       tb+='</tbody></table></div>';
-      if(ex) tb+='<p>'+(far===0?':ik-ok: Barcha darajalar ekspert bahosi bilan mos keldi!':':ik-info: '+far+' This is normal: risk assessment is subjective, so it\'s a team effort with predetermined criteria. Discuss the differences: what evidence led you to make a different assessment?')+'</p>';
+      if(ex) tb+='<p>'+(far===0?':ik-ok: All levels match the expert assessment!':':ik-info: '+far+' threat level(s) differ from the expert assessment. This is normal: risk assessment is subjective, so it is done as a team with criteria written down in advance. Discuss the differences: which argument led you to rate it differently?')+'</p>';
       w.querySelector('.m13-reg').innerHTML=tb;
     }
     w.querySelector('.m13-ex').addEventListener('click',function(){ draw(true); });
@@ -876,10 +876,10 @@ print("Xavfsiz natija:", xavfsiz)
   </script>
 
   <div class="w-quiz" data-title="Quick check: topic 13.2"><script type="application/json">
-  [{"q":"The passenger changed the query in their browser and lowered the ticket price to 1,000 soums.","o":["Tampering (soxtalashtirish)","Spoofing","Repudiation","Denial of service"],"a":0,"e":"The data integrity is broken. Calculate the cost only on the server."},
-   {"q":"What is the number one vulnerability on OWASP's Top 10 (2021) list?","o":["Broken Access Control","SQL in’eksiya","XSS","Kriptografik nosozliklar"],"a":0,"e":"2021-yilgi nashrda A01 — Broken Access Control; in’eksiyalar A03 ga tushgan."},
-   {"q":"What is the probability of 4 and the risk of 4 in a 5×5 matrix (according to this lesson's scale)?","o":["Kritik (16)","Past (8)","O‘rta (8)","Risk emas"],"a":0,"e":"4 × 4 = 16 ≥ 15 — kritik."},
-   {"q":"What type of decision does buying a risk insurance policy involve?","o":["Riskni o‘tkazish","Accepting the Risk","Preventing the risk","Riskni kamaytirish"],"a":0,"e":"The financial consequence is passed on to a third party."}]
+  [{"q":"A passenger altered a request in the browser and lowered the ticket price to 1,000 soum. Which STRIDE threat is this?","o":["Tampering (falsification)","Spoofing","Repudiation","Denial of service"],"a":0,"e":"Data integrity is violated. The measure: calculate the price only on the server."},
+   {"q":"Which vulnerability is first in the OWASP Top 10 (2021) list?","o":["Broken Access Control","SQL injection","XSS","Cryptographic failures"],"a":0,"e":"In the 2021 edition A01 is Broken Access Control; injection moved to A03."},
+   {"q":"At what level does a risk with likelihood 4 and impact 4 fall in the 5×5 matrix (by the scale in this lesson)?","o":["Critical (16)","Low (8)","Medium (8)","Not a risk"],"a":0,"e":"4 × 4 = 16 ≥ 15 — critical."},
+   {"q":"Buying an insurance policy against a risk is which type of decision?","o":["Transferring the risk","Accepting the risk","Avoiding the risk","Reducing the risk"],"a":0,"e":"The financial consequence is passed to a third party."}]
   </script></div>
 </section>
 
@@ -954,8 +954,8 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   (function(){
     var w=document.getElementById('m13-parol'); if(!w) return;
     var LUG=['admin','password','parol','qwerty','123456','111111','andijon','toshkent','salom','iloveyou','letmein','user'];
-    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31557600*1e9,'mlrd yil'],[31557600*1e6,'mln yil'],[31557600,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
-      for(var i=0;i<u.length;i++) if(s>=u[i][0]){ var x=s/u[i][0]; return (x>=1000?'> 1000':x.toFixed(x<10?1:0))+' '+u[i][1]; } return 'bir zumda'; }
+    function vaqt(s){ if(s<1) return 'instantly'; var u=[[31557600*1e9,'mlrd yil'],[31557600*1e6,'million years'],[31557600,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++) if(s>=u[i][0]){ var x=s/u[i][0]; return (x>=1000?'> 1000':x.toFixed(x<10?1:0))+' '+u[i][1]; } return 'instantly'; }
     function hisob(){
       var p=w.querySelector('.m13-in').value, N=0;
       if(/[a-z]/.test(p)) N+=26; if(/[A-Z]/.test(p)) N+=26; if(/[0-9]/.test(p)) N+=10; if(/[^a-zA-Z0-9]/.test(p)) N+=33;
@@ -965,8 +965,8 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
       w.querySelector('.m13-n').textContent=N; w.querySelector('.m13-h').textContent=Hf.toFixed(1)+(lug.length?' *':'');
       w.querySelector('.m13-f').textContent=vaqt(kombo/1e10); w.querySelector('.m13-s').textContent=vaqt(kombo/1e4);
       var pc=Math.min(100,Hf/80*100), col=Hf<40?'#F87171':Hf<60?'#FDE68A':'#86EFAC'; var b=w.querySelector('.m13-bar div'); b.style.width=pc+'%'; b.style.background=col;
-      var o=lug.length?':ik-ogoh: Parolda lug‘atdagi so‘z bor («'+lug[0]+'Attackers test dictionaries and popular password lists first, so the actual entropy is much lower (* corrected value).':(Hf<40?':ik-xato: Juda zaif: avval uzunlikni oshiring.':(Hf<60?':ik-info: O‘rtacha. Uzunlikni 14+ belgiga yetkazing yoki 4–5 tasodifiy so‘zdan iborat «parol-ibora» ishlating.':':ik-ok: Kuchli. Endi uni boshqa saytlarda takrorlamang va 2FA yoqing.'));
-      w.querySelector('.m13-o').innerHTML=o+' <span style="color:var(--text-2)">Conclusion for the developer: a slower hash (bcrypt/Argon2) makes even the same password millions of times harder to crack.</span>';
+      var o=lug.length?':ik-ogoh: The password contains a dictionary word (“'+lug[0]+'”). Attackers try the dictionary and lists of popular passwords first, so the real entropy is much lower (* — adjusted estimate).':(Hf<40?':ik-xato: Very weak: increase the length first.':(Hf<60?':ik-info: Medium. Make it 14+ characters long or use a passphrase of 4–5 random words.':':ik-ok: Strong. Now do not reuse it on other sites and turn on 2FA.'));
+      w.querySelector('.m13-o').innerHTML=o+' <span style="color:var(--text-2)">Conclusion for the designer: a slow hash (bcrypt/Argon2) makes even the same password millions of times harder to crack.</span>';
     }
     w.querySelector('.m13-in').addEventListener('input',hisob); hisob();
   })();
@@ -1010,14 +1010,14 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   <script>
   (function(){
     var w=document.getElementById('m13-rbac'); if(!w) return;
-    var RL=['Talaba','O‘qituvchi','Dekanat','Administrator','Auditor'];
-    var PR=['See your own ratings','View group ratings','Baho qo‘yish','Change closed log','Edit the student data','User and role management','View the audit log'];
+    var RL=['Talaba','Teacher','Dekanat','Administrator','Auditor'];
+    var PR=['View own grades','View group grades','Enter grades','Change a closed grade sheet','Edit student data','Manage users and roles','View the audit log'];
     var TO=[[1,0,0,0,0,0,0],[0,1,1,0,0,0,0],[0,1,0,1,1,0,0],[0,0,0,0,0,1,0],[0,0,0,0,0,0,1]];
     var BOSH=[[1,1,0,0,0,0,0],[0,1,1,1,0,0,0],[0,1,0,1,1,0,0],[1,1,1,1,1,1,1],[0,0,0,0,0,0,1]];
     var M;
-    function reset(){ M=BOSH.map(function(r){return r.slice();}); draw(); w.querySelector('.m13-r').innerHTML='Give or take permission by clicking on the cell (permitted with a check mark).'; }
+    function reset(){ M=BOSH.map(function(r){return r.slice();}); draw(); w.querySelector('.m13-r').innerHTML='Click a cell to grant or remove a right (✓ means allowed).'; }
     function draw(mark){
-      var h='<thead><tr><th>Huquq \\ Rol</th>'+RL.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>';
+      var h='<thead><tr><th>Permission \\ Role</th>'+RL.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>';
       PR.forEach(function(p,j){ h+='<tr><td>'+p+'</td>'; RL.forEach(function(r,i){ var on=M[i][j], cl='c'+(on?' on':'');
         if(mark){ if(TO[i][j]&&!on) cl+=' miss'; if(!TO[i][j]&&on) cl+=' extra'; }
         h+='<td class="'+cl+'" data-i="'+i+'" data-j="'+j+'">'+(on?'✓':'·')+'</td>'; }); h+='</tr>'; });
@@ -1029,9 +1029,9 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
       RL.forEach(function(r,i){ PR.forEach(function(p,j){ if(TO[i][j]&&!M[i][j]) miss.push(r+': '+p); if(!TO[i][j]&&M[i][j]) extra.push(r+': '+p); }); });
       draw(true);
       var h='';
-      if(!miss.length&&!extra.length) h=':ik-ok: <b>Matritsa siyosatga to‘liq mos!</b> Eng kam imtiyoz va vazifalarni ajratish tamoyillari bajarilgan: administrator baholarni o‘zgartira olmaydi, auditor esa faqat kuzatadi. Esda tuting: «faqat o‘z guruhi» sharti RBAC bilan emas, atribut (ABAC) tekshiruvi bilan serverda amalga oshiriladi.';
-      else { if(miss.length) h+='<p>:ik-xato: <b>Yetishmayotgan huquqlar</b> (qizil ramka — funksiya ishlamaydi): '+miss.join('; ')+'.</p>';
-             if(extra.length) h+='<p>:ik-ogoh: <b>Ortiqcha huquqlar</b> (to‘q sariq ramka — eng kam imtiyoz buzilgan): '+extra.join('; ')+'.</p>'; }
+      if(!miss.length&&!extra.length) h=':ik-ok: <b>The matrix fully matches the policy!</b> The principles of least privilege and separation of duties are met: the administrator cannot change grades, and the auditor only observes. Remember: the “own group only” condition is enforced on the server by an attribute (ABAC) check, not by RBAC.';
+      else { if(miss.length) h+='<p>:ik-xato: <b>Missing rights</b> (red frame: a function does not work): '+miss.join('; ')+'.</p>';
+             if(extra.length) h+='<p>:ik-ogoh: <b>Excess rights</b> (orange frame: least privilege is violated): '+extra.join('; ')+'.</p>'; }
       w.querySelector('.m13-r').innerHTML=h;
     });
     w.querySelector('.m13-rrs').addEventListener('click',reset);
@@ -1075,7 +1075,7 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   </tbody></table></div>
 
   <div class="w-order" data-title="Put the stages of security design in order" data-desc="Restore the logical sequence from the beginning of the project to the end."><script type="application/json">
-  ["Identification of assets and personal data","Threat modeling (STRIDE) and the assessment of risks","Writing the security requirements into the SRS (2FA, RBAC, encryption, RPO/RTO)","Design of measures in architecture (TLS, key store, audit journal)","Secure coding and code analysis","Security tests (vulnerability scanner, penetration test) are performed","Monitoring, updating and incident response in operation"]
+  ["Identify assets and personal data","Model threats (STRIDE) and assess risks","Write security requirements into the SRS (2FA, RBAC, encryption, RPO/RTO)","Design measures into the architecture (TLS, key vault, audit log)","Secure coding and code analysis","Security tests (vulnerability scanner, penetration test)","Monitoring, updates and incident response in operation"]
   </script></div>
 </section>
 
@@ -1106,27 +1106,27 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
     <div><span class="e">:ik-talaba:</span><b>University</b>A grade in a closed examination record can be changed only by the dean’s office by order; the old and new values are logged.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Salt ensures that different hashes are generated for the same passwords.","a":true,"e":"This makes it inefficient to have ready-made calculation tables and many calculations at the same time."},
-   {"s":"A hash is a type of return encryption.","a":false,"e":"The hash is one-sided: you can't retrieve the original data from it, and encrypted data is decrypted with a key."},
-   {"s":"RPO = 0 talabi kunlik zaxira nusxa bilan bajariladi.","a":false,"e":"Daily backups can lose a day's worth of data."},
-   {"s":"The text entered in a parameterized query is not part of the SQL command.","a":true,"e":"The UN only accepts it as a value."},
-   {"s":"The principle of separation of duties requires that the role administrator be able to delete the audit log.","a":false,"e":"On the contrary: an administrator who can erase his or her own signature is out of control."}]
+  [{"s":"Salt ensures that identical passwords produce different hashes.","a":true,"e":"Because of this, ready-made “rainbow tables” and cracking many accounts at once become ineffective."},
+   {"s":"Hashing is a kind of reversible encryption.","a":false,"e":"A hash is one-way: the original data cannot be recovered from it. Encrypted data, however, is opened with a key."},
+   {"s":"The requirement RPO = 0 is met with a daily backup.","a":false,"e":"With a daily backup a day's data may be lost. RPO ≈ 0 needs synchronous replication."},
+   {"s":"In a parameterised query the input text is not executed as part of the SQL command.","a":true,"e":"The DBMS accepts it only as a value."},
+   {"s":"By the separation of duties principle, the administrator who manages roles should be able to delete the audit log.","a":false,"e":"The opposite: an administrator who can erase their own tracks is left uncontrolled."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 13"><script type="application/json">
-  [{"q":"The student learned the teacher's password and changed his grade.","o":["Yaxlitlik","Accessibility","Faqat maxfiylik","Hech biri"],"a":0,"e":"Data has been altered without authorization (including compromised authentication)."},
-   {"q":"Autentifikatsiya nima?","o":["Verify that the user is who they claim to be","Allow user permissions","Ma’lumotni shifrlash","Backup"],"a":0,"e":"«Bu kim?» — autentifikatsiya; «nimaga ruxsat?» — avtorizatsiya."},
-   {"q":"What is the key to countering the R (Repudiation) threat in STRIDE?","o":["Constant audit journal and digital signature","Rate limiting","AES shifrlash","CDN"],"a":0,"e":"Proof journal and signature is required to make the act irrefutable."},
-   {"q":"Which of the following is recommended for storing a password?","o":["Argon2 or bcrypt + salt","MD5","Ochiq matn","Base64"],"a":0,"e":"Slow, salty hash functions are what make bruteforce expensive -- not even base64 encryption."},
-   {"q":"What is authentication when you combine a password and a one-time code that comes to your phone?","o":["Two-factor (what you know + what you have)","Bir faktorli","Biometrik","Anonim"],"a":0,"e":"Two different types of factor 2FA."},
-   {"q":"Rights are given to roles, and roles are given to users.","o":["RBAC","DAC","MAC","ABAC"],"a":0,"e":"Role-based access control"},
-   {"q":"What is the primary way to prevent SQL injection?","o":["Parametrlangan so‘rovlar","Length of Password","HTTPS","Zaxira nusxa"],"a":0,"e":"The input value is passed as a parameter, not a command."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is stored elsewhere (offline if necessary)","One server is enough","Backup once a day","Bitta administrator"],"a":0,"e":"3 copies, 2 different media, 1 stored off-site."},
-   {"q":"What does RTO stand for?","o":["Maximum time to restore the system","The amount of data you agreed to lose","Parol uzunligini","Encryption key length"],"a":0,"e":"Recovery Time Objective; RPO esa ma’lumot yo‘qotish chegarasi."},
-   {"q":"What is meant by fail-safe defaults from the Saltzer/Schroeder principles?","o":["Entry is prohibited by silence, permission granted explicitly","Allow everyone to be silent","Xatolarni yashirish","Save the password as silent"],"a":0,"e":"A new function or user cannot access anything unless explicitly authorized."}]
+  [{"q":"A student learned a teacher's password and changed their own grade. Which property was mainly violated?","o":["Integrity","Accessibility","Confidentiality only","None of them"],"a":0,"e":"The data was changed without permission (authentication was also broken)."},
+   {"q":"What is authentication?","o":["Checking that a user is who they claim to be","Granting permissions to a user","Encrypting the data","Backup"],"a":0,"e":"“Who is this?” is authentication; “What is allowed?” is authorization."},
+   {"q":"What is the main measure against the “R” (Repudiation) threat in STRIDE?","o":["An immutable audit log and a digital signature","Rate limiting","AES encryption","CDN"],"a":0,"e":"Proof is needed so that an action cannot be denied: a log and a signature."},
+   {"q":"Which of the following is recommended for storing passwords?","o":["Argon2 or bcrypt with salt","MD5","Plain text","Base64"],"a":0,"e":"Slow salted hash functions make brute force expensive. Base64 is not even encryption."},
+   {"q":"What kind of authentication is a password together with a one-time code sent to a phone?","o":["Two-factor (something known + something possessed)","Single-factor","Biometric","Anonymous"],"a":0,"e":"Two different kinds of factor: 2FA."},
+   {"q":"“Rights are given to roles, and roles to users”: which model is this?","o":["RBAC","DAC","MAC","ABAC"],"a":0,"e":"Role-based access control"},
+   {"q":"What is the main way to prevent SQL injection?","o":["Parameterised queries","Making the password longer","HTTPS","Backup copy"],"a":0,"e":"The input value is passed as a parameter, not as a command."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is kept in another place (offline if possible)","One server is enough","Backup once a day","One administrator"],"a":0,"e":"3 copies, 2 different media, 1 stored off-site."},
+   {"q":"What does RTO mean?","o":["The maximum time within which the system must be restored","The amount of data one agrees to lose","Password length","The length of the encryption key"],"a":0,"e":"Recovery Time Objective; RPO is the data loss limit."},
+   {"q":"What does “fail-safe defaults” mean among the Saltzer–Schroeder principles?","o":["Access is denied by default, permission is granted explicitly","Everyone is allowed by default","Hiding errors","Storing the password by default"],"a":0,"e":"A new function or user can access nothing until permission is explicitly granted."}]
   </script></div>
 </section>
 
@@ -1157,7 +1157,7 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
     <li>Write security requirements in SRS style for the password policy, encryption (in transit/at rest), audit log and backup (3-2-1, RPO/RTO).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a security design for a system"><script type="application/json">
-  ["Electronic book delivery system of the University library","Student accommodation and payment system","Fitness club subscriptions and schedule system","Prescription and drug residue system of the pharmacy chain","Order and dispatch system of the city taxi service","Reservation system for hotel rooms","Electronic school diary and communication system with parents","Online system for the sale of cinema tickets","Warehouse and trading system of construction materials store","System for acceptance of utility charges and metering indicators","The system of recruitment portal (vacation and resume)","Auto service repair orders and spare parts system"]
+  ["University library e-book lending system","Student dormitory accommodation and payment system","Fitness club membership and class schedule system","Prescription and medicine stock system of a pharmacy chain","City taxi service ordering and dispatch system","Hotel room booking system","School electronic diary and parent communication system","Online cinema ticket sales system","Building materials store warehouse and sales system","System for utility payments and meter reading submission","Job portal system (vacancies and CVs)","Car service repair order and spare parts system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1379,7 +1379,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, нужных при проектировании обмена данными.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"API (Application Programming Interface)","d":"Официальная точка входа, которую система предоставляет другим приложениям: набор операций, форматов данных и правил."},
-   {"t":"REST","d":"Стиль архитектуры HTTP: <b>ресурсы</b> (<code>/qabullar/15</code>) и стандартом <b>методы</b> (GET, POST, PUT, PATCH, DELETE), запросы без состояния, стандартные коды состояния."},
-   {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
-   {"t":"Контракт API, OpenAPI","d":"Это официальный документ с конечными точками, схемами запросов и ответов, кодами ошибок."},
-   {"t":"Синхронная и асинхронная связь","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
-   {"t":"Очередь сообщений / брокер","d":"Xabarlarni vaqtincha saqlab, qabul qiluvchiga yetkazuvchi oraliq tizim (RabbitMQ, Kafka va h.k.). Ishlab chiqaruvchi va iste’molchini vaqt bo‘yicha ajratadi."},
-   {"t":"Idempotentlik (idempotency)","d":"Если вы отправляете один и тот же запрос несколько раз, это не повлияет на результат. <b>idempotentный ключ</b> Это позволяет избежать двойного выброса денег."},
-   {"t":"Webhook","d":"При возникновении события внешняя система автоматически отправляет HTTP-запрос на ваш URL: 101 заказ оплачен. Подлинность обычно проверяется подписью (HMAC)."}
+   {"t":"API (Application Programming Interface)","d":"Официальная точка входа, которую система предоставляет другим программам: набор операций, форматов данных и правил."},
+   {"t":"REST","d":"Архитектурный стиль поверх HTTP: <b>ресурсы</b> (<code>/qabullar/15</code>) и стандартные <b>методы</b> (GET, POST, PUT, PATCH, DELETE), запросы без состояния, стандартные коды ответа."},
+   {"t":"JSON","d":"Текстовый формат обмена данными: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Читается человеком, поддерживается почти всеми языками."},
+   {"t":"Контракт (API contract, OpenAPI)","d":"Официальный документ с эндпоинтами, схемами запросов и ответов и кодами ошибок. Две команды опираются на него и работают параллельно."},
+   {"t":"Синхронная и асинхронная связь","d":"Синхронно — вызывающий ждёт ответа (HTTP-запрос). Асинхронно — сообщение кладётся в очередь, получатель заберёт его позже; вызывающий не ждёт."},
+   {"t":"Очередь сообщений (message queue / broker)","d":"Промежуточная система, временно хранящая сообщения и доставляющая их получателю (RabbitMQ, Kafka и т. п.). Разделяет производителя и потребителя во времени."},
+   {"t":"Идемпотентность (idempotency)","d":"Многократная отправка одного запроса не должна менять результат по сравнению с однократной. При оплате <b>ключ идемпотентности</b> не даёт списать деньги дважды."},
+   {"t":"Вебхук (Webhook)","d":"Когда происходит событие, внешняя система сама шлёт HTTP-запрос на ваш URL: «заказ 101 оплачен». Подлинность обычно проверяют подписью (HMAC)."}
   ]
   </script></div>
 </section>
@@ -675,27 +675,27 @@ code{color:var(--accent)}
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a18-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
         <text x="90" y="26" fill="#FDE68A" font-weight="600">1. ОБМЕН ФАЙЛАМИ</text>
-        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">А . В</text>
-        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">Б . В</text>
+        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">A</text>
+        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B</text>
         <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">CSV ночью</text>
         <text x="90" y="116" fill="#AFC6E2" font-size="10">просто, но с задержкой</text>
 
         <text x="270" y="26" fill="#FDE68A" font-weight="600">2. ОБЩАЯ БАЗА</text>
-        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">А . В</text>
-        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">Б . В</text>
+        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">A</text>
+        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B</text>
         <path d="M245 90h50v28h-50z" fill="none" stroke="#FB7185"/><text x="270" y="108" fill="#FB7185">DB</text>
         <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">быстро, но жёсткая связь</text>
 
         <text x="450" y="26" fill="#FDE68A" font-weight="600">3. API (RPC/REST)</text>
-        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">А . В</text>
-        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">Б . В</text>
+        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">A</text>
+        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B</text>
         <path d="M432 52H467" stroke="#FDE68A" marker-end="url(#a18-ar)"/><path d="M467 64H435" stroke="#34D399" marker-end="url(#a18-ar)"/>
         <text x="450" y="96" fill="#AFC6E2" font-size="10">запрос → ответ</text><text x="450" y="116" fill="#AFC6E2" font-size="10">понятно, но B должна работать</text>
 
         <text x="630" y="26" fill="#FDE68A" font-weight="600">4. ОЧЕРЕДЬ СООБЩЕНИЙ</text>
-        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">А . В</text>
+        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">A</text>
         <rect x="610" y="44" width="40" height="26" rx="4" fill="none" stroke="#34D399"/><path d="M618 50v14M626 50v14M634 50v14" stroke="#34D399"/>
-        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">Б . В</text>
+        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B</text>
         <path d="M600 57h8M650 57h8" stroke="#FDE68A"/>
         <text x="630" y="96" fill="#AFC6E2" font-size="10">A не ждёт, B заберёт позже</text><text x="630" y="116" fill="#AFC6E2" font-size="10">устойчиво, но сложно</text>
 
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   <p>Коды ошибок: <b>400</b> — неверный запрос (валидация), <b>401</b> — нет аутентификации, <b>403</b> — нет прав, <b>404</b> — ресурс не найден, <b>409</b> — конфликт (время уже заняли), <b>429</b> — слишком много запросов, <b>5xx</b> — ошибка на стороне сервера (можно повторить).</p>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Подключение двух систем к одной общей базе данных самый простой и, следовательно, лучший способ интеграции.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
-   {"s":"Запрос GET не должен изменять состояние ресурса.","a":true,"e":"GET безопасный метод: его может повторять браузер, кэш или поисковый робот."},
-   {"s":"Наиболее подходящий ответный код при создании нового приема - 201 Created.","a":true,"e":"201 и возвращает местоположение или изображение ресурса."},
-   {"s":"В асинхронной связи очередь сообщений гарантирует, что сообщение не будет потеряно, поэтому получателю не нужно проверять дублирование.","a":false,"e":"Большинство очередей посылают по крайней мере один раз (at-least-once) сообщение может приходить дважды."}]
+  [{"s":"Подключить две системы к одной общей базе — самый простой и потому лучший способ интеграции.","a":false,"e":"Просто, но если одна система изменит таблицу, другая сломается; теряются границы безопасности и ответственности. Обычно это крайний вариант."},
+   {"s":"GET-запрос не должен менять состояние ресурса.","a":true,"e":"GET — безопасный метод: браузер, кэш или поисковый робот могут повторять его сколько угодно."},
+   {"s":"При успешном создании нового приёма самый подходящий код ответа — 201 Created.","a":true,"e":"Возвращаются 201 и адрес нового ресурса (Location) или его представление."},
+   {"s":"Очередь сообщений гарантирует, что при асинхронной связи сообщения не теряются, поэтому получателю не нужно проверять дубликаты.","a":false,"e":"Многие очереди доставляют «хотя бы один раз» (at-least-once) — сообщение может прийти дважды. Получатель обязан быть идемпотентным."}]
   </script></div>
 </section>
 
@@ -776,29 +776,29 @@ code{color:var(--accent)}
     function run(){
       var asin=w.querySelector('input[name=a18-m]:checked').value==='a', smsOff=w.querySelector('.a18-sms').checked, logSlow=w.querySelector('.a18-log').checked;
       var TIMEOUT=5000;
-      var S=[['Buyurtma yaratish',120,1],['To‘lov (provayder)',450,1],['Хранить: освободить остаток',100,1],['SMS yuborish',smsOff?TIMEOUT:200,0,smsOff],['Logistikaga topshirish',logSlow?3000:300,0,false]];
+      var S=[['Создание заказа',120,1],['Оплата (провайдер)',450,1],['Склад: резервирование остатка',100,1],['Отправка SMS',smsOff?TIMEOUT:200,0,smsOff],['Передача в логистику',logSlow?3000:300,0,false]];
       var t=0, bars=[], userWait=0, ok=true, note=[];
       if(!asin){
-        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('SMS-shlyuz '+TIMEOUT/1000+' s ошибка с тайм-аутом весь запрос закончился 500 ошибками. Деньги ушли, статус заказа неясен: требуется компенсация.'); break; } }
+        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('SMS-шлюз '+TIMEOUT/1000+' с: ошибка по тайм-ауту — весь запрос завершился ошибкой 500. Деньги списаны, статус заказа неясен: нужна компенсация.'); break; } }
         userWait=t;
-        if(ok&&logSlow) note.push('Логистическая задержка напрямую связана с ожиданием пользователя.');
+        if(ok&&logSlow) note.push('Медлительность логистики напрямую добавилась ко времени ожидания пользователя.');
       } else {
         for(var j=0;j<3;j++){ var c=S[j]; bars.push([c[0],t,c[1],'#7DD3FC']); t+=c[1]; }
-        userWait=t+30; bars.push(['Оставить событие в очереди',t,30,'#FDE68A']); var q=t+30;
-        if(smsOff){ bars.push(['SMS: 1-остановка (ошибка)',q,TIMEOUT,'#FB7185']); bars.push(['SMS: очередь, попытка повторная',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('SMS-шлюз не сработал, но сообщение было сохранено в очереди и перенаправлено при помощи backoff.'); }
-        else bars.push(['SMS yuborish',q,200,'#34D399']);
-        bars.push(['Logistikaga topshirish',q,logSlow?3000:300,'#34D399']);
-        if(logSlow) note.push('Логистика медленная, но это фоновый процесс пользователь не ждёт.');
+        userWait=t+30; bars.push(['Постановка события в очередь',t,30,'#FDE68A']); var q=t+30;
+        if(smsOff){ bars.push(['SMS: 1-я попытка (ошибка)',q,TIMEOUT,'#FB7185']); bars.push(['SMS: в очереди, повторная попытка',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('SMS-шлюз не работал, но сообщение сохранилось в очереди и было повторно отправлено с backoff. Покупатель этого не заметил.'); }
+        else bars.push(['Отправка SMS',q,200,'#34D399']);
+        bars.push(['Передача в логистику',q,logSlow?3000:300,'#34D399']);
+        if(logSlow) note.push('Логистика медленная, но это фоновый процесс — пользователь не ждёт.');
       }
       var maxT=Math.max.apply(null,bars.map(function(b){return b[1]+b[2];}))||1, sc=520/maxT;
       var h='<rect width="720" height="230" fill="#0B1B33"/>';
       for(var g=0;g<=5;g++){ var x=180+g*104; h+='<path d="M'+x+' 10V200" stroke="#7DD3FC" stroke-opacity=".12"/><text x="'+x+'" y="218" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+Math.round(maxT*g/5)+' ms</text>'; }
       var rh=Math.min(24,180/bars.length);
       bars.forEach(function(b,k){ var y=12+k*(rh+4); h+='<text x="174" y="'+(y+rh*0.7)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">'+b[0]+'</text><rect x="180" y="'+y+'" width="0" height="'+rh+'" rx="3" fill="'+b[3]+'" fill-opacity=".8"><animate attributeName="x" from="180" to="'+(180+b[1]*sc)+'" dur=".6s" fill="freeze"/><animate attributeName="width" from="0" to="'+Math.max(2,b[2]*sc)+'" dur=".6s" fill="freeze"/></rect>'; });
-      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">foydalanuvchi javob oldi</text>';
+      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">пользователь получил ответ</text>';
       svg.innerHTML=h;
-      res.innerHTML='<div class="a18-k">Foydalanuvchi kutdi<b>'+userWait+' ms (всего)</b></div><div class="a18-k">Результат заказа<b>'+(ok?'qabul qilindi':'xato (500)')+'</b></div><div class="a18-k">Все работы завершены<b>'+maxT+' ms</b></div>';
-      msg.innerHTML=(asin?'<b>Asinxron:</b> ':'<b>Sinxron:</b> ')+(note.length?note.join(' '):'Никаких проблем разница только в времени ожидания.');
+      res.innerHTML='<div class="a18-k">Пользователь ждал<b>'+userWait+' мс</b></div><div class="a18-k">Результат заказа<b>'+(ok?'принято':'ошибка (500)')+'</b></div><div class="a18-k">Все работы завершены<b>'+maxT+' ms</b></div>';
+      msg.innerHTML=(asin?'<b>Асинхронно:</b> ':'<b>Синхронно:</b> ')+(note.length?note.join(' '):'Сбоя нет — разница только во времени ожидания. Теперь попробуйте «отключить» SMS-шлюз.');
     }
     w.querySelector('.a18-go').onclick=run;
     run();
@@ -842,13 +842,13 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
     var U=['—','/qabullar','/qabullar/{id}','/shifokorlar/{id}/bosh-vaqtlar','/bemorlar/{id}/qabullar','/getQabullar','/qabullar/yaratish','/qabullar/{id}/ochirish'];
     var C=['—','200','201','204','400','404','409','500'];
     var T=[
-      ['Снятие 14 марта свободного времени врача','GET','/shifokorlar/{id}/bosh-vaqtlar','200','O‘qish — GET, ichki resurs shifokor ostida; ?sana=… so‘rov parametri.'],
-      ['Создать новый прием','POST','/qabullar','201','Создание коллекция POST, ответ 201 Created.'],
-      ['Изменить только время приема','PATCH','/qabullar/{id}','200','Частичное изменение PATCH (PUT заменяет весь ресурс).'],
-      ['Отменить прием','DELETE','/qabullar/{id}','204','DELETE + 204 No Content. Bazada bu «yumshoq o‘chirish» (holat = bekor) bo‘lishi mumkin — API buni yashiradi.'],
-      ['Список всех приемов пациента','GET','/bemorlar/{id}/qabullar','200','Коллекция, принадлежащая пациенту питьевой ресурс.'],
-      ['Попытка записаться на время , когда другой пациент был недавно занят','POST','/qabullar','409','Конфликт состояния ресурса 409 Conflict (не 400: правильный формат запроса).'],
-      ['Mavjud bo‘lmagan qabulni (id = 999999) o‘qish','GET','/qabullar/{id}','404','Resurs topilmadi — 404.']
+      ['Получить свободное время врача на 14 марта','GET','/shifokorlar/{id}/bosh-vaqtlar','200','Чтение — GET, вложенный ресурс у врача; ?sana=… — параметр запроса.'],
+      ['Создать новый приём','POST','/qabullar','201','Создание — POST в коллекцию, ответ 201 Created.'],
+      ['Изменить только время приёма','PATCH','/qabullar/{id}','200','Частичное изменение — PATCH (PUT заменяет весь ресурс).'],
+      ['Отменить приём','DELETE','/qabullar/{id}','204','DELETE + 204 No Content. В базе это может быть «мягкое удаление» (статус = отменён) — API это скрывает.'],
+      ['Список всех приёмов пациента','GET','/bemorlar/{id}/qabullar','200','Коллекция, принадлежащая пациенту, — вложенный ресурс.'],
+      ['Попытка записаться на время, только что занятое другим пациентом','POST','/qabullar','409','Конфликт с состоянием ресурса — 409 Conflict (не 400: формат запроса верен).'],
+      ['Чтение несуществующего приёма (id = 999999)','GET','/qabullar/{id}','404','Ресурс не найден — 404.']
     ];
     var ans=[], rows=w.querySelector('.a18-rows');
     function mk(list,k,f){ var s=document.createElement('select'); list.forEach(function(x){ var o=document.createElement('option'); o.textContent=x; s.appendChild(o); }); s.onchange=function(){ ans[k]=ans[k]||{}; ans[k][f]=s.value; }; return s; }
@@ -857,7 +857,7 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
       var ok=0, m=[], rs=rows.querySelectorAll('.a18-r');
       T.forEach(function(t,k){ var a=ans[k]||{}; var g=a.m===t[1]&&a.u===t[2]&&a.c===t[3]; rs[k].classList.remove('ok','bad'); rs[k].classList.add(g?'ok':'bad'); if(g) ok++; else m.push('✗ '+(k+1)+': '+t[1]+' '+t[2]+' → '+t[3]+'. '+t[4]); });
       w.querySelector('.a18-sc').textContent=ok+' / '+T.length;
-      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: Shartnoma toza! Endi uni OpenAPI faylga aylantirish mumkin.' : m.join('<br>');
+      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: Контракт чистый! Теперь его можно превратить в файл OpenAPI.' : m.join('<br>');
     };
   })();
   </script>
@@ -872,10 +872,10 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Сеть ненадёжна — что тогда?"><script type="application/json">
-  [{"t":"Javob yo‘qoldi","task":"<p>Мобильное приложение <code>POST /tolovlar</code> Сервер произвёл платеж, но потерял ответ (метро, сигнал отключен). Приложение через 10 с снова отправило тот же запрос, без ключа idempotence.</p>","predict":{"q":"Natija?","o":["Двойная оплата","Bitta to‘lov","Оба запроса отклонены","Сервер сообщает об ошибке"],"a":0},"result":"<b>Двойной платеж.</b>","why":"Сервер принял второй запрос как новую операцию POST не является импотентом.","more":"Решение: <code>Idempotency-Key</code> заголовок и таблицу ключей на сервере (сегодняшнее задание 6)."},
-   {"t":"Повторить все одновременно","task":"<p>API-интерфейс логистики вышел из строя на одну минуту. 20 000 клиентов каждый пытается вернуться ровно через секунду.</p>","predict":{"q":"Что произойдет, когда API будет запущен снова?","o":["Вдруг у него появилось 20 000 запросов, и он снова упал.","Груз распределяется равномерно","Hech narsa","Отменить запрос автоматически"],"a":0},"result":"Приближающийся грохот (thundering herd) Сервис снова останавливается.","why":"Повторные попытки с одинаковым интервалом синхронизируются.","more":"Экспоненциальный бэккофф + случайный джиттер + предел попыток."},
-   {"t":"Format o‘zgardi","task":"<p>ВСЕ в экспорте <code>fio</code> площадь <code>familiya</code> и <code>ism</code> Банковская система использует старое картографирование и не проверяет.</p>","predict":{"q":"Самый опасный результат?","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","Банковская система сразу же выдает четкую ошибку","Hech narsa","Только уменьшает скорость"],"a":0},"result":"Джим: ошибочные данные переходят в следующую систему.","why":"Без валидации получатель не замечает, что договор изменился.","more":"Валидация по схеме при входе (задача 3) + версия API: нарушительная модификация новая версия."},
-   {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Заказ без оплаты оплачен и товар отправлен","Ничего URL конфиденциальный","Провайдер заблокирует это","Автоматический отказ сервера"],"a":0},"result":"Мошенничество: товар отправляется бесплатно.","why":"Шифрование URL не является безопасным. Источник сообщения может быть подтвержден только подписью (HMAC) или другим криптографическим механизмом.","more":"На уровне босса вы записываете именно эту защиту."}]
+  [{"t":"Ответ потерялся","task":"<p>Мобильное приложение отправило <code>POST /tolovlar</code>. Сервер выполнил платёж, но ответ потерялся по дороге (метро, пропал сигнал). Через 10 с приложение повторно отправило тот же запрос, ключа идемпотентности нет.</p>","predict":{"q":"Результат?","o":["Двойная оплата","Одна оплата","Оба запроса отклоняются","Сервер выдаст ошибку"],"a":0},"result":"<b>Двойная оплата.</b>","why":"Сервер принял второй запрос за новую операцию — POST не идемпотентен.","more":"Решение: заголовок <code>Idempotency-Key</code> и таблица ключей на сервере (сегодняшнее задание 6)."},
+   {"t":"Все повторяют запрос одновременно","task":"<p>API логистики не работал 1 минуту. Каждый из 20 000 клиентов повторяет попытку ровно через 1 секунду.</p>","predict":{"q":"Что произойдёт после перезапуска API?","o":["Разом придут 20 000 запросов, и он снова упадёт","Нагрузка распределится равномерно","Ничего","Запросы отменятся автоматически"],"a":0},"result":"«Грохочущее стадо» (thundering herd) — сервис снова остановится.","why":"Повторы с одинаковым интервалом синхронизируются.","more":"Экспоненциальный backoff + случайный jitter + ограничение числа попыток."},
+   {"t":"Формат изменился","task":"<p>В экспорте HEMIS поле <code>fio</code> разделили на <code>familiya</code> и <code>ism</code>. Банковская система использует сопоставление (mapping) под старый формат и не делает валидацию.</p>","predict":{"q":"Самое опасное последствие?","o":["В список на стипендию уходят записи с пустым Ф.И.О., и ошибка обнаруживается поздно","Банковская система сразу выдаст понятную ошибку","Ничего","Только снизится скорость"],"a":0},"result":"Тихое искажение: неверные данные уходят в следующую систему.","why":"Получатель без валидации не замечает, что контракт изменился.","more":"Валидация по схеме на входе (задание 3) + версионирование API: ломающее изменение — новая версия."},
+   {"t":"Поддельный webhook","task":"<p>Кто-то узнал ваш адрес <code>/webhook/tolov</code> и отправил <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code>. Подпись не проверяется.</p>","predict":{"q":"Что произойдёт?","o":["Неоплаченный заказ станет «оплачен», и товар отправят","Ничего — URL секретный","Провайдер это заблокирует","Сервер отклонит автоматически"],"a":0},"result":"Мошенничество: товар отправляется без денег.","why":"Секретность URL — не защита. Источник сообщения подтверждает только подпись (HMAC) или другой криптографический механизм.","more":"В Boss level вы напишете именно эту защиту. В 19-й практике продолжим тему безопасности."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -897,20 +897,20 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
   <p class="lead-p">8 заданий от простого к сложному. Задания 3–6 — самые частые «кирпичики» интеграционного кода: валидация, маппинг, backoff и идемпотентность.</p>
 
   <div class="w-match" data-title="1. Ситуация и способ интеграции"><script type="application/json">
-  [["Покупатель должен увидеть результат оплаты немедленно","Синхронный вызов API (с тайм- аутом)"],
-   ["СМС о заказе с опозданием, но не исчезнет","Асинхронно через очередь сообщений"],
-   ["Ежедневный торговый отчет продавцам","Обмен файлами (CSV, ночной)"],
-   ["Платежный провайдер сообщает об изменении статуса платежа","Webhook (imzoli)"],
-   ["Две старые внутренние системы читают одну и ту же таблицу (временное решение)","Общая база данных"],
-   ["Одно событие (создание заказа) требует множества получателей: SMS, логистика, аналитика","Публиковать/подписаться"]]
+  [["Покупатель должен сразу увидеть результат оплаты","Синхронный вызов API (с таймаутом)"],
+   ["SMS о заказе — пусть задержится, но не потеряется","Асинхронно через очередь сообщений"],
+   ["Ежедневный отчёт о продажах для продавцов","Обмен файлами (CSV, ночью)"],
+   ["Платёжный провайдер сообщает об изменении статуса платежа","Webhook (с подписью)"],
+   ["Две старые внутренние системы читают одну таблицу (временное решение)","Общая база данных"],
+   ["Одно событие (заказ создан) нужно многим получателям: SMS, логистика, аналитика","Публикация/подписка (publish/subscribe)"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Коды состояния HTTP"><script type="application/json">
-  [{"q":"Формат номера телефона в запросе неверен. Какой код?","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"Данные, отправленные клиентом, не были проверены."},
-   {"q":"Токен отсутствует или истек.","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — kimligingiz aniqlanmadi; 403 — aniqlandi, lekin huquq yo‘q."},
-   {"q":"Студент спрашивает оценку другого студента (токен правильный).","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"Иногда, чтобы скрыть это существование, возвращается ошибка 404."},
-   {"q":"Клиент отправлял 1000 запросов в минуту, предел - 100.","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"Tezlik chegarasi (rate limit); javobda Retry-After berilishi mumkin."},
-   {"q":"При каких ошибках автоматическая попытка имеет смысл?","o":["503 и тайм- аут","400 (noto‘g‘ri so‘rov)","401 (token yo‘q)","404 (resurs yo‘q)"],"a":0,"e":"4xx ошибка клиента: переадресация не изменит результат."}]
+  [{"q":"Неверный формат номера телефона в запросе. Какой код?","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"Данные, присланные клиентом, не прошли валидацию."},
+   {"q":"Токен отсутствует или просрочен.","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — ваша личность не установлена; 403 — установлена, но нет прав."},
+   {"q":"Студент запросил оценки другого студента (токен верный).","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"Личность известна, но прав на ресурс нет. Иногда возвращают 404, чтобы скрыть сам факт существования."},
+   {"q":"Клиент отправил 1000 запросов за минуту, лимит 100.","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"Ограничение частоты (rate limit); в ответе может быть Retry-After."},
+   {"q":"При каких ошибках автоматический повтор обычно имеет смысл?","o":["503 и таймаут (временный сбой)","400 (неверный запрос)","401 (нет токена)","404 (нет ресурса)"],"a":0,"e":"4xx — ошибка клиента: повторная отправка не изменит результат."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Валидация входящего JSON" data-desc="В одной строке приходит JSON заказа. Правила (проверяйте в этом порядке): buyurtma_id — положительное целое число; mijoz_tel — строка из 12 цифр, начинающаяся с «998»; summa — положительное целое число; qatorlar — непустой список. Для каждого нарушения выведите отдельную строку (тексты как в примере), если всё верно — «OK». Если JSON не читается — «XATO: JSON buzilgan». Примечание: в Python True тоже считается int — отклоняйте bool отдельно." data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
@@ -923,11 +923,11 @@ matn = input()
 # XATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak
   </script>
   <script type="application/json" class="testlar">[
-   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"to‘g‘ri xabar"},
-   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"satr id, + belgisi, bo‘sh qatorlar"},
-   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"maydonlar yo‘q"},
+   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"правильное сообщение"},
+   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"строковый id, знак +, пустые строки"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"полей нет"},
    {"in":"{\"buyurtma_id\": 5, \"summa\": 10","out":"XATO: JSON buzilgan"},
-   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true — son emas"}
+   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true — не число"}
   ]</script>
   <script type="text/plain" class="yechim">
 import json
@@ -964,9 +964,9 @@ talabalar = json.loads(input())
 print("JSHSHIR;F.I.SH.;SUMMA")
   </script>
   <script type="application/json" class="testlar">[
-   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"aralash ro‘yxat"},
-   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"bo‘sh ro‘yxat"},
-   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"chegara 4.5"}
+   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"смешанный список"},
+   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"пустой список"},
+   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"граница 4.5"}
   ]</script>
   <script type="text/plain" class="yechim">
 import json
@@ -985,7 +985,7 @@ asos = int(input())
 n = int(input())
 chek = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"chegaraga yetadi"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"chegarada to‘xtaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"достигает порога"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"останавливается на пороге"}]</script>
   <script type="text/plain" class="yechim">
 asos = int(input())
 n = int(input())
@@ -1002,7 +1002,7 @@ print(f"Jami kutish: {jami} ms")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"uch marta qayta urinish"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"три повторные попытки"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -1067,7 +1067,7 @@ while urinish <= n:
         break
 print(f"Natija: {natija}, urinishlar: {urinish}")
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400 — qayta urinilmaydi"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"chegara n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"javoblar tugadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400 — повторных попыток нет"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"граница n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"ответы закончились"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 javoblar = input().split()
@@ -1105,9 +1105,9 @@ for _ in range(n):
     # 1) imzo  2) takror  3) holat o‘tishi  4) qabul
     </script>
     <script type="application/json" class="testlar">[
-     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"aralash oqim"},
-     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"yangi id, lekin takroriy holat"},
-     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"noto‘g‘ri kalit"}
+     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"смешанный поток"},
+     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"новый id, но повторный статус"},
+     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"неверный ключ"}
     ]</script>
     <script type="text/plain" class="yechim">
 import json, hmac, hashlib
@@ -1144,11 +1144,11 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Как правильно отправлять SMS-уведомления на Marketplace?","o":["Асинхронно, вставляя событие в очередь","Синхронный в запросе заказа, без тайм-аута","Через общую базу данных","С файлом CSV на день"],"a":0,"e":"Второй уровень, может задержаться, но не должен исчезнуть очередь."},
-   {"q":"Какой URL подходит для стиля REST?","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /прием/15/открытие","GET /прием/пропуск/15"],"a":0,"e":"Ресурс URL, действие метод."},
-   {"q":"Какова функция ключа эдемпотентности?","o":["Обеспечение того , чтобы перенаправленный запрос не выполнял операцию во второй раз","So‘rovni shifrlash","Аутентификация пользователя","Javobni tezlashtirish"],"a":0,"e":"Сервер запоминает ключ и возвращает предыдущий результат."},
-   {"q":"Ожидание до третьего выхода в экспоненциальном бэккофе (в основном 400 мс, без ограничения)?","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
-   {"q":"Что подтверждает подлинность сообщения Webhook?","o":["Совместимость HMAC","URL’ning maxfiyligi","Правильность формата JSON","Время прибытия сообщения"],"a":0,"e":"Если вы не знаете ключа, вы не можете правильно подписаться."}]
+  [{"q":"Как правильно отправить SMS-уведомление в маркетплейсе?","o":["Асинхронно, положив событие в очередь","Синхронно внутри запроса заказа, без таймаута","Через общую базу","Ежедневным CSV-файлом"],"a":0,"e":"Второстепенно, может задержаться, но не должно потеряться — очередь."},
+   {"q":"Какой URL соответствует стилю REST?","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /qabullar/15/ochirish","GET /qabullar/ochir/15"],"a":0,"e":"Ресурс — это URL, действие — метод."},
+   {"q":"Для чего нужен ключ идемпотентности?","o":["Чтобы повторно отправленный запрос не выполнил операцию второй раз","Шифрование запроса","Аутентификация пользователя","Ускорение ответа"],"a":0,"e":"Сервер запоминает ключ и при повторе возвращает прежний результат."},
+   {"q":"Ожидание перед 3-й попыткой при экспоненциальном backoff (основа 400 мс, без ограничения)?","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
+   {"q":"Что подтверждает подлинность webhook-сообщения?","o":["Совпадение подписи (HMAC), вычисленной секретным ключом","Секретность URL","Правильность формата JSON","Время прихода сообщения"],"a":0,"e":"Не зная ключа, правильную подпись не подделать."}]
   </script></div>
 </section>
 
@@ -1170,18 +1170,18 @@ else:
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Изучение программной структуры информационной системы и организации обмена данными»</b> (12 часов). На этом занятии вы выполняете её вторую часть — <b>обмен данными</b> (первая часть — на практическом занятии 17). Для своего варианта подготовьте: карту интеграций, REST-контракт (не менее 5 эндпоинтов), диаграмму последовательности основного процесса (с синхронной и асинхронной частями), таблицу маппинга форматов и политику надёжности.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Автовокзал: онлайн билет провайдер оплаты, фискальный чек, SMS, список пассажиров на планшет водителя.",
-   "Поликлиника: очередь SMS-уведомление, государственный медицинский реестр (обязательный), результаты лабораторных исследований.",
-   "Marketplays: заказ платежный webhook, логистика, кабинет продавца, файл ежедневного отчета.",
-   "Система, похожая на HEMIS: список стипендий в банке, библиотечная система, Telegram-боты для уведомлений.",
-   "Библиотека: электронный каталог, синхронизация с студенческой базой данных университета, уведомления.",
-   "Гостиница: агрегаторы бронирования, оплата, регистрация гостей (условно).",
-   "Доставка еды: панель управления рестораном, приложение для доставки пищевых продуктов, платежный сервис, карта.",
-   "Автошкола: результаты экзаменов, платежи, СМС-ки, расписание инструкторов.",
-   "Сеть аптек: файл цен поставщика, синхронизация складских остатков, электронный рецепт (условно).",
-   "Фитнес-клуб: турниковые входные события, оплата, мобильное приложение, график тренеров.",
-   "Транспортная карта: валидатор событий (с оффлайн буфером), пополнение, тарифный сервер.",
-   "Конференция: регистрация, оплата, генерация сертификата, отправка электронной почты."]
+  ["Автовокзал: онлайн-билет — платёжный провайдер, фискальный чек, SMS, список пассажиров на планшет водителя.",
+   "Поликлиника: очередь — SMS-напоминание, государственный медреестр (условно), результаты лаборатории.",
+   "Маркетплейс: заказ — webhook оплаты, логистика, кабинет продавца, файл ежедневного отчёта.",
+   "Система наподобие HEMIS: список на стипендию в банк, библиотечная система, уведомления Telegram-бота.",
+   "Библиотека: электронный каталог, синхронизация с базой студентов университета, напоминания.",
+   "Гостиница: агрегаторы бронирования, оплата, служба регистрации гостей (условно).",
+   "Доставка еды: панель ресторана, приложение курьера, оплата, картографический сервис.",
+   "Автошкола: результаты экзаменов, платежи, SMS, расписание инструкторов.",
+   "Сеть аптек: файл цен поставщика, синхронизация остатков, электронный рецепт (условно).",
+   "Фитнес-клуб: события прохода через турникет, оплата, мобильное приложение, расписание тренеров.",
+   "Транспортная карта: события валидаторов (с офлайн-буфером), пополнение, тарифный сервер.",
+   "Конференция: регистрация, оплата, генерация сертификатов, рассылка e-mail."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1401,7 +1401,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1524,7 +1524,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

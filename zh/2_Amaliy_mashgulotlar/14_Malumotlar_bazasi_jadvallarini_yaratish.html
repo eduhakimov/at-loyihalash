@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/14_Malumotlar_bazasi_jadvallarini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "创建数据库表", "lead": "上一次实践课我们画出了诊所排队系统的数据模型。今天把它变成<b>真正的数据表</b>：为每个属性选择类型，并用 PRIMARY KEY、NOT NULL、UNIQUE、CHECK、DEFAULT 和 FOREIGN KEY 约束把业务规则“装进”数据库本身。成果是你项目的<b>DDL 脚本</b>，你可以直接在浏览器中运行并检验它。", "duration": "2 个学时（80 分钟）", "goals": ["为逻辑模型中的每个属性选择合适的数据类型", "编写带有PRIMARY KEY、NOT NULL、UNIQUE、CHECK和DEFAULT约束的CREATE TABLE语句", "将业务规则（价格为正、状态取自列表、不可重复预订）转化为约束", "用FOREIGN KEY关联各表，并测试参照完整性", "使用ALTER TABLE和DROP TABLE修改模式", "为自己的项目编写完整的DDL脚本，并用测试数据验证"], "plan": ["创建数据库表"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "atl", "title": "创建数据库表", "lead": "上一次实践课我们画出了诊所排队系统的数据模型。今天把它变成<b>真正的数据表</b>：为每个属性选择类型，并用 PRIMARY KEY、NOT NULL、UNIQUE、CHECK、DEFAULT 和 FOREIGN KEY 约束把业务规则“装进”数据库本身。成果是你项目的<b>DDL 脚本</b>，你可以直接在浏览器中运行并检验它。", "duration": "2课时（80分钟）", "goals": ["为逻辑模型中的每个属性选择合适的数据类型", "编写带有PRIMARY KEY、NOT NULL、UNIQUE、CHECK和DEFAULT约束的CREATE TABLE语句", "将业务规则（价格为正、状态取自列表、不可重复预订）转化为约束", "用FOREIGN KEY关联各表，并测试参照完整性", "使用ALTER TABLE和DROP TABLE修改模式", "为自己的项目编写完整的DDL脚本，并用测试数据验证"], "plan": ["创建数据库表"], "file": "14_Malumotlar_bazasi_jadvallarini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">DDL（Data Definition Language，数据定义语言）的 8 个基本概念。试着回忆每一个的 SQL 语法。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"DDL（Data Definition Language，数据定义语言）","d":"查找模式的 SQL 指令： <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>不是数据，而是信息. <b>组织结构</b> 这会改变我们的生活."},
-   {"t":"数据类型（data type）","d":"Ustun qiymatlari turi: INTEGER, REAL, TEXT, DATE/TEXT, NUMERIC. SQLite «tur yaqinligi» (type affinity) bilan ishlaydi; PostgreSQL/MySQL qat’iyroq."},
-   {"t":"PRIMARY KEY","d":"主键限制：值是唯一的，不是空. 在 SQLite 中 <code>INTEGER PRIMARY KEY</code> 接收到一个自动编号."},
-   {"t":"NOT NULL","d":"不能让列空： <code>fio TEXT NOT NULL</code>. 这是一个强制性的字段."},
-   {"t":"UNIQUE","d":"Ustun (yoki ustunlar to‘plami) qiymati takrorlanmaydi: JShShIR, email, <code>UNIQUE(shifokor_id, sana, vaqt)</code>."},
-   {"t":"CHECK","d":"每个行的逻辑条件： <code>CHECK (narx &gt; 0)</code>, <code>CHECK (holat IN ('keldi','kelmadi'))</code>."},
-   {"t":"DEFAULT","d":"没有值的标准值： <code>holat TEXT DEFAULT 'kutilmoqda'</code>."},
-   {"t":"外键 （引用）","d":"Ustun boshqa jadvalning kalitiga havola qiladi: <code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>. SQLite’da <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi."}
+   {"t":"DDL（Data Definition Language，数据定义语言）","d":"定义模式的 SQL 命令：<code>CREATE</code>、<code>ALTER</code>、<code>DROP</code>。它们改变的是<b>结构</b>，而不是数据。"},
+   {"t":"数据类型（data type）","d":"列值的类型：INTEGER、REAL、TEXT、DATE/TEXT、NUMERIC。SQLite 采用“类型亲和性”（type affinity）；PostgreSQL/MySQL 更严格。"},
+   {"t":"PRIMARY KEY","d":"主键约束：值唯一且非空。在 SQLite 中 <code>INTEGER PRIMARY KEY</code> 会自动编号。"},
+   {"t":"NOT NULL","d":"该列不能留空：<code>fio TEXT NOT NULL</code>。必填字段。"},
+   {"t":"UNIQUE","d":"列（或列组合）的值不重复：JShShIR、email、<code>UNIQUE(shifokor_id, sana, vaqt)</code>。"},
+   {"t":"CHECK","d":"每一行都要满足的逻辑条件：<code>CHECK (narx &gt; 0)</code>、<code>CHECK (holat IN ('keldi','kelmadi'))</code>。"},
+   {"t":"DEFAULT","d":"未提供值时填入的默认值：<code>holat TEXT DEFAULT 'kutilmoqda'</code>。"},
+   {"t":"FOREIGN KEY (REFERENCES)","d":"该列引用另一张表的键：<code>bemor_id INTEGER REFERENCES bemor(bemor_id)</code>。在 SQLite 中用 <code>PRAGMA foreign_keys = ON</code> 启用。"}
   ]
   </script></div>
 </section>
@@ -714,10 +714,10 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">SQLite 的特点</span><p>浏览器中的练习运行在 SQLite 上。记住三点：(1) 类型按“亲和性”处理——<code>TEXT</code> 列里也能写入数字，所以重要之处要加 <code>CHECK</code>；(2) 没有单独的日期类型——日期是 <code>'YYYY-MM-DD'</code> 形式的 TEXT，可以正确排序；(3) FK 检查用 <code>PRAGMA foreign_keys = ON;</code> 开启。PostgreSQL 则有 <code>DATE</code>、<code>NUMERIC(12,2)</code>、<code>SERIAL</code>/<code>IDENTITY</code>，FK 始终启用。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"<code>CREATE TABLE</code> DML （数据管理） 指令","a":false,"e":"这就是DDL： 定义结构. DML是INSERT，UPDATE，DELETE，SELECT."},
-   {"s":"UNIQUE 限制也可以放在多个列集上.","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code> — har bir ustun alohida takrorlanadi, lekin uchtasining birikmasi yagona."},
-   {"s":"用户不能在已有DEFAULT值的列中输入其他值.","a":false,"e":"DEFAULT faqat qiymat <b>berilmaganda</b> ishlaydi; aniq qiymat berilsa, o‘sha yoziladi (CHECK ga mos bo‘lsa)."},
-   {"s":"您只需要在网上查看商业规则.","a":false,"e":"导入会绕过其他应用程序或手动查询表单. 重要的规则也必须存在于数据库中."}]
+  [{"s":"<code>CREATE TABLE</code> 是 DML（数据操纵）命令。","a":false,"e":"它属于 DDL：定义结构。DML 包括 INSERT、UPDATE、DELETE、SELECT。"},
+   {"s":"UNIQUE 约束也可以施加在多个列的组合上。","a":true,"e":"<code>UNIQUE(shifokor_id, sana, vaqt)</code>——每一列单独可以重复，但三者的组合必须唯一。"},
+   {"s":"设置了 DEFAULT 的列，用户无法写入其他值。","a":false,"e":"DEFAULT 仅在<b>未提供</b>值时生效；若给出了明确的值，则写入该值（须满足 CHECK）。"},
+   {"s":"业务规则只在网页表单中校验就够了。","a":false,"e":"导入、其他应用或手工查询都会绕过表单。重要规则在数据库中也必须有。"}]
   </script></div>
 </section>
 
@@ -821,24 +821,24 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   (function(){
     var w=document.getElementById('a14-sim'); if(!w) return;
     var C=[
-      {k:'pk',t:'患者_ id  主键',d:'yagona raqam; NULL bo‘lsa avtomatik beriladi'},
-      {k:'nn',t:'已删除的',d:'没有匿名条目'},
-      {k:'uq',t:'jshshir — UNIQUE',d:'一人  一张卡'},
-      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'JShShIR 14 raqam'},
-      {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'实际出生日期'},
-      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'faqat E yoki A'},
-      {k:'df',t:'holat — DEFAULT \'faol\'',d:'berilmasa «faol»'}
+      {k:'pk',t:'bemor_id — PRIMARY KEY',d:'唯一编号；为 NULL 时自动分配'},
+      {k:'nn',t:'fio — NOT NULL',d:'没有无姓名的记录'},
+      {k:'uq',t:'jshshir — UNIQUE',d:'一人一卡'},
+      {k:'len',t:'CHECK (length(jshshir) = 14)',d:'个人识别号（PINFL）14 位数字'},
+      {k:'dt',t:'CHECK (tug_sana BETWEEN \'1900-01-01\' AND \'2026-12-31\')',d:'真实的出生日期'},
+      {k:'js',t:'CHECK (jins IN (\'E\',\'A\'))',d:'只能是 E 或 A'},
+      {k:'df',t:'holat — DEFAULT \'faol\'',d:'未提供时为“faol”'}
     ];
     // [id, fio, jshshir, tug_sana, jins, manba, yaxshimi]
     var R=[
       [1,'Aliyeva Gulnoza','30101995123456','1995-01-10','A','registratura',true],
-      [2,null,'31502001234567','2001-02-15','E','移动应用程序 （空白）',false],
-      [3,'Karimov Anvar','30101995123456','1988-07-01','E','进口 （JShRIR的副本）',false],
-      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','导入 （id重复）',false],
-      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','注册 （您的身份）',true],
-      [6,'Tursunov Jasur','3150','2003-09-09','E','移动应用程序 （简称JShShIR）',false],
-      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','导入 （日期错误）',false],
-      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','旧系统 （品种代码）',false]
+      [2,null,'31502001234567','2001-02-15','E','移动应用（空字段）',false],
+      [3,'Karimov Anvar','30101995123456','1988-07-01','E','导入（JShShIR 重复）',false],
+      [1,'Ergashev Sardor','31203990000111','1990-03-12','E','导入（id 重复）',false],
+      [null,'Nazarova Dilfuza','42005871112223','1987-05-20','A','挂号处（无 id）',true],
+      [6,'Tursunov Jasur','3150','2003-09-09','E','移动应用（JShShIR 位数不足）',false],
+      [7,'Rahimova Nilufar','41808992223334','2099-08-18','A','导入（日期错误）',false],
+      [8,'Sobirov Bekzod','31111111111111','2000-01-01','X','旧系统（性别代码）',false]
     ];
     var on={pk:true,nn:false,uq:false,len:false,dt:false,js:false,df:false};
     var opts=w.querySelector('.a14-opts'), ddl=w.querySelector('.a14-ddl'), res=w.querySelector('.a14-res'), fb=w.querySelector('.a14-fb');
@@ -858,23 +858,23 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
     }
     function esc(s){ return s==null?'<i>NULL</i>':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     w.querySelector('.a14-run').onclick=function(){
-      var tab=[], h='<tr><th>#</th><th>Manba</th><th>INSERT qiymatlari</th><th>Natija</th></tr>', goodIn=0, badIn=0, goodOut=0;
+      var tab=[], h='<tr><th>#</th><th>来源</th><th>INSERT 的值</th><th>结果</th></tr>', goodIn=0, badIn=0, goodOut=0;
       R.forEach(function(r,i){
         var id=r[0], why=null;
         if(on.pk){ if(id==null){ id=tab.reduce(function(m,x){ return Math.max(m,x.id||0); },0)+1; } else if(tab.some(function(x){ return x.id===id; })) why='UNIQUE constraint failed: bemor.bemor_id'; }
         if(!why && on.nn && r[1]==null) why='NOT NULL constraint failed: bemor.fio';
         if(!why && on.uq && tab.some(function(x){ return x.j===r[2]; })) why='UNIQUE constraint failed: bemor.jshshir';
         if(!why && on.len && r[2].length!==14) why='CHECK constraint failed: length(jshshir) = 14';
-        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK 约束失败： 在 tug_date BETWEEN ...';
-        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK 约束失败： IN （...） 的类型';
+        if(!why && on.dt && !(r[3]>='1900-01-01' && r[3]<='2026-12-31')) why='CHECK constraint failed: tug_sana BETWEEN …';
+        if(!why && on.js && ['E','A'].indexOf(r[4])<0) why='CHECK constraint failed: jins IN (…)';
         var vals='('+[id==null?'NULL':id,esc(r[1]),esc(r[2]),r[3],r[4]].join(', ')+')';
         if(why){ h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="bad">✗ '+why+'</td></tr>'; if(r[6]) goodOut++; }
-        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ yozildi'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
+        else { tab.push({id:id,j:r[2]}); h+='<tr><td>'+(i+1)+'</td><td>'+r[5]+'</td><td><code>'+vals+'</code></td><td class="ok">✓ 已写入'+(on.df?', holat = \'faol\'':', holat = NULL')+'</td></tr>'; if(r[6]) goodIn++; else badIn++; }
       });
       res.innerHTML=h;
-      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: Mukammal! 6 ta yomon yozuv to‘sildi, 2 ta to‘g‘ri yozuv o‘tdi va holat standart qiymat oldi. Bu — mohiyat (entity) va soha (domain) yaxlitligi amalda; havola yaxlitligi (FOREIGN KEY) — keyingi bosqichda.';
-      else if(badIn===0 && goodOut===0) fb.innerHTML='已阻止所有不良记录. 但是，请同时启用NULL  DEFAULT对记录病人的状态的限制.';
-      else fb.innerHTML='Bazaga <b>'+badIn+'</b> 错误的输入'+(goodOut?' va '+goodOut+' 正确的输入被拒绝':'')+'. Qizil bo‘lmagan, lekin «xato» manbali qatorlarni toping va qaysi cheklov ularni to‘sishini o‘ylang.';
+      if(badIn===0 && goodOut===0 && on.df) fb.innerHTML=':ik-kubok: 太出色了！6 条错误记录被拦截，2 条正确记录通过，状态取得了默认值。这就是实体完整性和域完整性的实际效果；参照完整性（FOREIGN KEY）在下一阶段。';
+      else if(badIn===0 && goodOut===0) fb.innerHTML='所有错误记录都已拦截。但写入的患者状态为 NULL——请同时启用 DEFAULT 约束。';
+      else fb.innerHTML='写入数据库 <b>'+badIn+'混入的错误记录数：</b>'+(goodOut?' va '+goodOut+' 条正确记录被拒绝':'')+'。请找出来源标为“错误”但未标红的行，想一想哪个约束能拦住它们。';
     };
     w.querySelector('.a14-all').onclick=function(){ C.forEach(function(c){ on[c.k]=true; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
     w.querySelector('.a14-none').onclick=function(){ C.forEach(function(c){ on[c.k]=false; }); drawOpts(); drawDDL(); res.innerHTML=''; fb.textContent=''; };
@@ -896,10 +896,10 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="数据库会怎么说？"><script type="application/json">
-  [{"t":"UNIQUE 与 NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"第二条 INSERT 会怎样？","o":["成功的 NULL 值不等同","UNIQUE xatosi","NOT NULL 错误","Jadval o‘chadi"],"a":0},"result":"这两行都能写出来.","why":"在SQL标准中，NULL 未知不等于两个未知值.UNIQUE只能比较已知的值 （如SQLite，PostgreSQL，MySQL）.","more":"如果电话是强制性的， <code>NOT NULL UNIQUE</code> 它们可以被拼写在一起."},
-   {"t":"TEXT 列数","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"什么是SQLite？","o":["接收：名称为'123'，价格为'价格'","返回类错误","将价格写为0","仅写名称"],"a":0},"result":"编写行没有错误.","why":"SQLite 支持类型以近距离为准：不能转换成数值的文本将会成为 INTEGER 列中的文本. PostgreSQL 在此处会出现错误.","more":"Himoya: <code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> yoki <code>STRICT</code> jadvallar (SQLite 3.37+)."},
-   {"t":"添加一个 NOT NULL 行","task":"<pre class=\"code\">-- jadvalda 500 ta bemor bor\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"Natija?","o":["错误： NOT NULL 列需要 DEFAULT","添加列，500行为空的行","删除 500 行","添加值为\"城市\"的列"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"不知道旧的500行将如何被新列中的值取代.  NOT NULL 被打破了","more":"正确时间： <code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>然后将实际值写成UPDATE."},
-   {"t":"FK yoqilmagan","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 999-bemor yo‘q</pre>","predict":{"q":"在 SQLite 里面？","o":["是的  SQLite 在默认情况下打开FK检查","没有 Foreign Key 的错误","自动创建患者","Faqat ogohlantirish"],"a":0},"result":"这里写的是  yetim 的接收.","why":"Orqaga moslik uchun SQLite FK ni har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqishni talab qiladi.","more":"当应用程序连接到数据库时，它被写成第一个命令. 在PostgreSQL和MySQL （InnoDB） 中，FK总是运行."}]
+  [{"t":"UNIQUE 与 NULL","task":"<pre class=\"code\">CREATE TABLE shifokor (id INTEGER PRIMARY KEY, telefon TEXT UNIQUE);\nINSERT INTO shifokor (telefon) VALUES (NULL);\nINSERT INTO shifokor (telefon) VALUES (NULL);</pre>","predict":{"q":"第二条 INSERT 会怎样？","o":["执行成功——NULL 彼此不视为相等","UNIQUE 错误","NOT NULL 错误","表被删除"],"a":0},"result":"两行都会写入。","why":"在 SQL 标准中 NULL 表示“未知”，两个未知值并不相等。UNIQUE 只比较已知值（SQLite、PostgreSQL、MySQL 均如此）。","more":"如果电话是必填项，就把 <code>NOT NULL UNIQUE</code> 写在一起。"},
+   {"t":"向 TEXT 列写入数字","task":"<pre class=\"code\">CREATE TABLE mutaxassislik (nomi TEXT, narx INTEGER);\nINSERT INTO mutaxassislik VALUES (123, 'qimmat');</pre>","predict":{"q":"SQLite 会怎么做？","o":["接受：nomi 存为文本 '123'，narx 存为文本 'qimmat'","报类型错误","narx 存为 0","只写入 nomi"],"a":0},"result":"该行会写入——不报错。","why":"SQLite 按“亲和性”处理类型：无法转换为数字的文本在 INTEGER 列中仍保存为文本。PostgreSQL 在此会报错。","more":"防护：<code>CHECK (typeof(narx) = 'integer' AND narx &gt; 0)</code> 或 <code>STRICT</code> 表（SQLite 3.37+）。"},
+   {"t":"添加 NOT NULL 列","task":"<pre class=\"code\">-- 表中有 500 名患者\nALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL;</pre>","predict":{"q":"结果是什么？","o":["报错：NOT NULL 列需要 DEFAULT","列添加成功，500 行填空字符串","删除这 500 行","列添加成功，值为 'shahar'"],"a":0},"result":"<b>Cannot add a NOT NULL column with default value NULL</b>","why":"原有的 500 行在新列中应取什么值不明确——违反 NOT NULL。","more":"正确做法：<code>ADD COLUMN shahar TEXT NOT NULL DEFAULT 'Andijon'</code>，然后用 UPDATE 写入真实值。"},
+   {"t":"外键未启用","task":"<pre class=\"code\">-- 未写 PRAGMA foreign_keys\nINSERT INTO qabul (bemor_id, shifokor_id, sana, vaqt)\nVALUES (999, 1, '2026-03-10', '10:00');  -- 没有 999 号患者</pre>","predict":{"q":"SQLite 会接受吗？","o":["会——SQLite 默认关闭 FK 检查","不会——FOREIGN KEY 错误","自动创建该患者","只给出警告"],"a":0},"result":"该行会写入——出现一条“孤儿”就诊记录。","why":"为了向后兼容，SQLite 要求在每个连接中用 <code>PRAGMA foreign_keys = ON</code> 启用 FK。","more":"应在应用连接数据库后作为第一条命令执行。PostgreSQL 和 MySQL（InnoDB）中 FK 始终有效。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -921,21 +921,21 @@ INSERT INTO shifokor (fio, telefon, mutax_id) VALUES ('Yusupova Lola', '+9989022
   <p class="lead-p">10 道题由易到难。在 SQL 题中，系统会比对你所建表的<b>结构</b>（列名及顺序、类型、NOT NULL、PK、UNIQUE 和 CHECK 的数量），因此名称要与题目完全一致。第 10 题是你项目的 DDL 脚本。</p>
 
   <div class="w-match" data-title="1. 业务规则与约束"><script type="application/json">
-  [["Bemorning F.I.Sh. kiritilishi shart","NOT NULL"],
-   ["不能打开两个同一个JSHIR的病名卡","UNIQUE"],
-   ["接收价格必须是正值","CHECK (narx > 0)"],
-   ["在自动待新接收状态下","DEFAULT 'kutilmoqda'"],
-   ["只有现有医生可录取","FOREIGN KEY ... REFERENCES 医生"],
-   ["一次一次的医生","UNIQUE （医生_id，日期，时间）"],
-   ["每次接收的唯一号码","PRIMARY KEY"]]
+  [["患者姓名必须填写","NOT NULL"],
+   ["同一 JShShIR 不能建两张患者卡","UNIQUE"],
+   ["就诊价格必须为正数","CHECK (narx > 0)"],
+   ["新预约自动处于“待就诊”状态","DEFAULT 'kutilmoqda'"],
+   ["只能预约实际存在的医生","FOREIGN KEY … REFERENCES shifokor"],
+   ["同一医生同一时间只能有一个预约","UNIQUE (shifokor_id, sana, vaqt)"],
+   ["每次就诊的唯一编号","PRIMARY KEY"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 哪条 INSERT 会被拒绝？"><script type="application/json">
-  [{"q":"Jadval: <code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>, unda 'terapevt' bor. Qaysi INSERT xato beradi?","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt'重复了  UNIQUE. NULL 的价格通过 CHECK （NULL &gt; 0  不知，不被拒绝），而 NULL id 会自动编号."},
-   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> 结果是什么？","o":["CHECK 错误  大写 不同值","写为 ' 来了 '","写为 '正在等待'","NULL yoziladi"],"a":0,"e":"文本是对比字母敏感的： 'Keldi' ≠ 'keldi'. 在应用程序中，从列表中选择值很重要."},
-   {"q":"<code>CHECK (narx &gt; 0)</code> ustunda NOT NULL yo‘q. <code>narx = NULL</code> qatori…","o":["yoziladi","返回一个CHECK错误","0 ga almashtiriladi","将其替换为 DEFAULT"],"a":0,"e":"CHECK faqat FALSE natijani rad etadi; NULL &gt; 0 — NULL (noma’lum). Majburiy bo‘lsa, NOT NULL ham qo‘shing."},
-   {"q":"<code>UNIQUE (shifokor_id, sana, vaqt)</code> 在第二个INSERT中，哪一对是错误的？","o":["(1,'2026-03-10','10:00') va (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') va (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') va (1,'2026-03-11','10:00')"],"a":0,"e":"只有当这三个值都相同时，这个词才会重复."},
-   {"q":"<code>PRAGMA foreign_keys = ON</code> va qabul.bemor_id REFERENCES bemor. bemor jadvalida 1, 2 bor. Qaysi INSERT rad etiladi?","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL (agar NOT NULL bo‘lmasa)"],"a":0,"e":"第5位患者不存在 链接完整性被破坏. NULL FK 被认为仍未连接"}]
+  [{"q":"表：<code>mutaxassislik(mutax_id INTEGER PRIMARY KEY, nomi TEXT NOT NULL UNIQUE, narx INTEGER CHECK (narx &gt; 0))</code>，其中已有 'terapevt'。哪条 INSERT 会报错？","o":["<code>VALUES (NULL, 'terapevt', 100000)</code>","<code>VALUES (NULL, 'nevrolog', 150000)</code>","<code>VALUES (NULL, 'pediatr', NULL)</code>","<code>VALUES (7, 'LOR', 90000)</code>"],"a":0,"e":"'terapevt' 重复——违反 UNIQUE。价格为 NULL 能通过 CHECK（NULL &gt; 0 结果未知，不会被拒绝），id 为 NULL 则自动编号。"},
+   {"q":"<code>holat TEXT DEFAULT 'kutilmoqda' CHECK (holat IN ('kutilmoqda','keldi'))</code>. <code>INSERT INTO qabul (holat) VALUES ('Keldi')</code> 结果是什么？","o":["CHECK 错误——大写字母是另一个值","写成 'keldi'","写成 'kutilmoqda'","写入 NULL"],"a":0,"e":"文本比较区分大小写：'Keldi' ≠ 'keldi'。因此应用中让用户从列表（select）选值很重要。"},
+   {"q":"带 <code>CHECK (narx &gt; 0)</code> 的列没有 NOT NULL。<code>narx = NULL</code> 的行……","o":["会被写入","报 CHECK 错误","被替换为 0","被替换为 DEFAULT"],"a":0,"e":"CHECK 只拒绝结果为 FALSE 的情况；NULL &gt; 0 的结果是 NULL（未知）。如果必填，还要加上 NOT NULL。"},
+   {"q":"已有 <code>UNIQUE (shifokor_id, sana, vaqt)</code>。哪一对在第二条 INSERT 时会报错？","o":["(1,'2026-03-10','10:00') 和 (1,'2026-03-10','10:00')","(1,'2026-03-10','10:00') 和 (2,'2026-03-10','10:00')","(1,'2026-03-10','10:00') 和 (1,'2026-03-10','10:30')","(1,'2026-03-10','10:00') 和 (1,'2026-03-11','10:00')"],"a":0,"e":"只有三个值全部相同时，组合才算重复。"},
+   {"q":"<code>PRAGMA foreign_keys = ON</code>，且 qabul.bemor_id REFERENCES bemor。bemor 表中有 1、2。哪条 INSERT 会被拒绝？","o":["bemor_id = 5","bemor_id = 1","bemor_id = 2","bemor_id = NULL（若无 NOT NULL）"],"a":0,"e":"5 号患者不存在——违反参照完整性。FK 为 NULL 视为“尚未关联”。"}]
   </script></div>
 
   <div class="w-sql" data-title="3. 专业表" data-rows="7" data-desc="创建表：mutaxassislik(mutax_id INTEGER PRIMARY KEY，nomi TEXT——必填且不重复，narx INTEGER——必填且为正数)。列必须严格按此顺序。" data-tekshir="SELECT (SELECT group_concat(name||':'||upper(type)||':'||([notnull] OR pk&gt;0)||':'||pk, ',') FROM pragma_table_info('mutaxassislik')) AS ustunlar, (SELECT count(*) FROM pragma_index_list('mutaxassislik') WHERE origin='u') AS unique_soni, (SELECT (length(upper(sql))-length(replace(upper(sql),'CHECK','')))/5 FROM sqlite_master WHERE name='mutaxassislik') AS check_soni">
@@ -1163,11 +1163,11 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是\"一个机场一张票，一张航班座位的限制\"？","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"规则是关于两个列的组合，它包含了 UNIQUE."},
-   {"q":"哪些命令可以包含在DDL中？","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"确定DLL结构. DML，DCL和TCL其他组."},
-   {"q":"什么是价格柱的最准确定义？","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code> （没有NULL）"],"a":0,"e":"整数是假的，正值. NOT NULL 将会让你通过一个NULL-value CHECK."},
-   {"q":"这张表有300行. <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> 结果是什么？","o":["错误 需要默认值","在300行写空一行","将 NULL 加入列","重建表格"],"a":0,"e":"必须是旧行值： <code>… NOT NULL DEFAULT 'Andijon'</code>."},
-   {"q":"为什么重要的商业规则不仅在应用程序中，而且在数据库中也被写成限制？","o":["Import, boshqa ilovalar va qo‘lda so‘rovlar formani chetlab o‘tadi; baza hammaga birdek kafolat beradi","为了更快地运行数据库","不需要格式","这只是 SQLite 的要求"],"a":0,"e":"Ma’lumotlar yaxlitligi — bazaning vazifasi; ilovadagi tekshiruv esa foydalanuvchiga qulay xabar berish uchun."}]
+  [{"q":"“汽车站一个班次的一个座位只能有一张票”这条规则用哪个约束表达？","o":["<code>UNIQUE (reys_id, orindiq)</code>","<code>NOT NULL orindiq</code>","<code>CHECK (orindiq &gt; 0)</code>","<code>DEFAULT 1</code>"],"a":0,"e":"这条规则涉及两列的组合——复合 UNIQUE。"},
+   {"q":"哪些命令属于 DDL？","o":["CREATE, ALTER, DROP","SELECT, INSERT, UPDATE","GRANT, REVOKE","COMMIT, ROLLBACK"],"a":0,"e":"DDL 用于定义结构。DML、DCL 和 TCL 是其他类别。"},
+   {"q":"价格列的哪种定义最正确？","o":["<code>narx INTEGER NOT NULL CHECK (narx &gt; 0)</code>","<code>narx REAL</code>","<code>narx TEXT</code>","<code>narx INTEGER CHECK (narx &gt; 0)</code>（无 NOT NULL）"],"a":0,"e":"整数苏姆、必填且为正数。没有 NOT NULL，价格为 NULL 会绕过 CHECK。"},
+   {"q":"表中有 300 行。执行 <code>ALTER TABLE bemor ADD COLUMN shahar TEXT NOT NULL</code> 的结果是什么？","o":["报错——需要 DEFAULT 值","300 行写入空字符串","列以 NULL 添加","重建该表"],"a":0,"e":"旧行必须有值：<code>… NOT NULL DEFAULT 'Andijon'</code>。"},
+   {"q":"为什么重要的业务规则除应用外还要在数据库中写成约束？","o":["导入、其他应用和手工查询会绕过表单；数据库对所有来源给出同样的保证","为了让数据库运行更快","为了不需要表单","这只是 SQLite 的要求"],"a":0,"e":"数据完整性是数据库的职责；应用中的校验用于给用户友好的提示。"}]
   </script></div>
 </section>
 
@@ -1189,18 +1189,18 @@ INSERT INTO qabul (bemor_id, shifokor_id, xona_raqami, sana, vaqt) VALUES
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“数据库设计：创建表及表间联系”</b>（10 学时）。本次实践课完成它的第二部分：针对第 13 次实践课建立的数据模型（或下面的变体），编写<b>完整的 DDL 脚本</b>、测试数据和<b>约束测试表</b>（约束 → 违反它的 INSERT → 得到的错误）。表间联系（ON DELETE 规则、M:N 中间表）将在第 15 次实践课中扩展。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Avtovokzal: reys, avtobus, haydovchi, yo‘lovchi, chipta — UNIQUE (reys_id, orindiq), narx > 0, chipta holati ro‘yxatdan.",
-   "诊所：患者，医生，专业，接待处方 一次只有一次接待情况 DEFAULT， JSHIR 14个符号.",
-   "图书馆：本，副本，读者，发放库存号码UNIQUE，退货日期在发放日期之后 （CHECK）.",
-   "Marketpleys: sotuvchi, mahsulot, kategoriya, buyurtma, buyurtma_qatori — qoldiq >= 0, soni > 0, narx > 0.",
-   "HEMIS： 学生，组，科目，教师，评分 0100 分，课程 14， UNIQUE （student_id，科目_id，学期）.",
-   "健身俱乐部：会员，订阅，教练，训练，参观  订阅结束日期开始后.",
-   "酒店：房间，房间类型，客人，预订，付款 退出日期后，人数为16.",
-   "Ovqat yetkazish: restoran, taom, mijoz, kuryer, buyurtma — holat ro‘yxati, yetkazish narxi >= 0, DEFAULT holat.",
-   "汽车学校：学生，小组，教练，汽车，课程  UNIQUE （教师_id，日期，时间），国家号码UNIQUE.",
-   "Dorixona: filial, dori, partiya, savdo — yaroqlilik muddati ishlab chiqarilgan sanadan keyin, miqdor > 0.",
-   "Transport kartasi: karta, egasi, to‘ldirish, tranzaksiya — balans >= 0, karta raqami 16 belgi, DEFAULT holat 'faol'.",
-   "IT-kurslar: kurs, guruh, o‘qituvchi, tinglovchi, to‘lov — to‘lov summasi > 0, guruh sig‘imi 5–25, email UNIQUE."]
+  ["汽车站：班次、客车、司机、乘客、车票——UNIQUE (reys_id, orindiq)、价格 > 0、车票状态取自列表。",
+   "门诊部：患者、医生、专业、就诊、处方——同一时间只能一个预约、状态设 DEFAULT、JShShIR 为 14 位。",
+   "图书馆：图书、副本、读者、借阅——财产编号 UNIQUE、归还日期晚于借出日期（CHECK）。",
+   "电商平台：卖家、商品、类别、订单、订单行——库存 >= 0，数量 > 0，价格 > 0。",
+   "HEMIS：学生、班级、课程、教师、成绩——分数 0–100、年级 1–4、UNIQUE (talaba_id, fan_id, semestr)。",
+   "健身俱乐部：会员、会员卡、教练、课程、到访——会员卡到期日晚于开始日。",
+   "酒店：客房、房型、客人、预订、付款——退房日期晚于入住日期、人数 1–6。",
+   "外卖配送：餐厅、菜品、顾客、骑手、订单——状态列表、配送费 >= 0、默认状态（DEFAULT）。",
+   "驾校：学员、班组、教练、车辆、课程——UNIQUE (instruktor_id, sana, vaqt)、车牌号 UNIQUE。",
+   "药店：门店、药品、批次、销售——有效期晚于生产日期、数量 > 0。",
+   "交通卡：卡片、持卡人、充值、交易——余额 >= 0、卡号 16 位、默认状态 'faol'。",
+   "IT 培训：课程、班级、教师、学员、缴费——缴费金额 > 0、班级容量 5–25、email UNIQUE。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1397,7 +1397,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1411,7 +1411,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1420,7 +1420,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1543,7 +1543,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

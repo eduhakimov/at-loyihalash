@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Прежде чем открыть карточку, попробуйте вспомнить определение.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Tizim tahlili (system analysis)","d":"Tashkilot faoliyati, jarayonlari va ma’lumotlarini o‘rganib, muammolar, ularning sabablari va tizim talablarini aniqlash faoliyati."},
-   {"t":"AS-IS modeli","d":"Jarayonning hozirgi («qanday bor») holati: kim, nima, qachon, qanday hujjat bilan qiladi."},
-   {"t":"TO-BE modeli","d":"Jarayonning kelajakdagi («qanday bo‘lishi kerak») holati — yangi tizim joriy etilgandan keyin."},
-   {"t":"Gap-tahlil (gap analysis)","d":"AS-IS va TO-BE o‘rtasidagi farqlarni aniqlash va ularni yopish uchun zarur o‘zgarishlarni belgilash."},
-   {"t":"DFD","d":"Data Flow Diagram — ma’lumotlar oqimi diagrammasi: jarayonlar, ma’lumotlar omborlari, tashqi ob’ektlar va ular orasidagi ma’lumot oqimlari."},
-   {"t":"Kontekst diagramma","d":"DFD ning eng yuqori (0-) darajasi: butun tizim bitta jarayon sifatida va uning tashqi ob’ektlar bilan almashadigan oqimlari."},
-   {"t":"IDEF0","d":"Funksional modellashtirish metodologiyasi (SADT asosida): funksiyalar bloklar, ularning kirish, boshqaruv, chiqish va mexanizmlari strelkalar bilan tasvirlanadi."},
-   {"t":"ICOM","d":"IDEF0 strelkalari: Input (kirish, chapdan), Control (boshqaruv, tepadan), Output (chiqish, o‘ngdan), Mechanism (mexanizm, pastdan)."},
-   {"t":"Tor joy (bottleneck)","d":"Jarayonning butun oqim tezligini cheklovchi bosqichi. Uni yaxshilamasdan boshqa bosqichlarni tezlatish natija bermaydi."},
-   {"t":"Dekompozitsiya","d":"Murakkab funksiya yoki jarayonni kichikroq, tushunarliroq qismlarga ierarxik bo‘lish."}
+   {"t":"Системный анализ (system analysis)","d":"Деятельность по изучению работы организации, её процессов и данных с целью выявить проблемы, их причины и требования к системе."},
+   {"t":"Модель AS-IS","d":"Текущее («как есть») состояние процесса: кто, что, когда и с какими документами делает."},
+   {"t":"Модель TO-BE","d":"Будущее («как должно быть») состояние процесса — после внедрения новой системы."},
+   {"t":"Gap-анализ (gap analysis)","d":"Выявление различий между AS-IS и TO-BE и определение изменений, необходимых для их устранения."},
+   {"t":"DFD","d":"Data Flow Diagram — диаграмма потоков данных: процессы, хранилища данных, внешние сущности и потоки данных между ними."},
+   {"t":"Контекстная диаграмма","d":"Верхний (нулевой) уровень DFD: вся система как один процесс и потоки, которыми она обменивается с внешними сущностями."},
+   {"t":"IDEF0","d":"Методология функционального моделирования (на основе SADT): функции изображаются блоками, а их входы, управление, выходы и механизмы — стрелками."},
+   {"t":"ICOM","d":"Стрелки IDEF0: Input (вход, слева), Control (управление, сверху), Output (выход, справа), Mechanism (механизм, снизу)."},
+   {"t":"Узкое место (bottleneck)","d":"Этап, ограничивающий общую пропускную способность процесса. Ускорять другие этапы, не улучшив его, бесполезно."},
+   {"t":"Декомпозиция","d":"Иерархическое разделение сложной функции или процесса на более мелкие и понятные части."}
   ]
   </script></div>
 </section>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 5.1"><script type="application/json">
-  [{"s":"AS-IS modeli jarayonning nizomda yozilgan ideal holatini tasvirlaydi.","a":false,"e":"AS-IS — hayotda haqiqatan qanday ekanligi. U nizomdan farq qilishi mumkin va aynan shu farq muhim."},
-   {"s":"Strukturaviy tahlilda tizim funksiyalar bo‘yicha dekompozitsiya qilinadi.","a":true,"e":"Ob’ektli tahlilda esa ob’ektlar bo‘yicha."},
-   {"s":"Gap-tahlil faqat dasturiy o‘zgarishlarni o‘z ichiga oladi.","a":false,"e":"Tashkiliy, huquqiy, kadrlar bilan bog‘liq o‘zgarishlar ham gap-tahlil natijasi."},
-   {"s":"Process mining tizim jurnallari asosida haqiqiy jarayonni tiklaydi.","a":true,"e":"Masalan, PM4Py yoki Celonis yordamida."}]
+  [{"s":"Модель AS-IS описывает идеальное состояние процесса, записанное в положении.","a":false,"e":"AS-IS — то, как всё происходит на самом деле. Это может отличаться от положения, и именно эта разница важна."},
+   {"s":"В структурном анализе система декомпозируется по функциям.","a":true,"e":"А в объектном анализе — по объектам."},
+   {"s":"Гэп-анализ охватывает только программные изменения.","a":false,"e":"Результатом гэп-анализа являются и организационные, правовые и кадровые изменения."},
+   {"s":"Process mining восстанавливает реальный процесс по системным журналам.","a":true,"e":"Например, с помощью PM4Py или Celonis."}]
   </script></div>
 </section>
 
@@ -808,23 +808,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m05-dfd'); if(!w) return;
     var F=[
-      ['Bemor → P1: «yozilish so‘rovi»',1,'Tashqi ob’ektdan jarayonga — to‘g‘ri.'],
-      ['P1 → D1: «yangi navbat»',1,'Jarayon omborga yozadi — to‘g‘ri.'],
-      ['Bemor → D2: «shaxsiy ma’lumotlar»',0,'Tashqi ob’ekt omborga to‘g‘ridan-to‘g‘ri yoza olmaydi: oraliqda jarayon (masalan, «Bemorni ro‘yxatga olish») bo‘lishi kerak.'],
-      ['Sug‘urta → Bemor: «polis»',0,'Ikki tashqi ob’ekt orasidagi oqim tizimga tegishli emas — DFD da ko‘rsatilmaydi.'],
-      ['D1 → D2: «navbat nusxasi»',0,'Ombordan omborga oqim bo‘lmaydi — ma’lumotni jarayon ko‘chiradi.'],
-      ['D1 → P2: «kunlik navbat»',1,'Jarayon ombordan o‘qiydi — to‘g‘ri.'],
-      ['P2 → Shifokor: «bemorlar ro‘yxati»',1,'Jarayondan tashqi ob’ektga — to‘g‘ri.'],
-      ['P3 → Bosh shifokor: «oylik hisobot»',0,'Oqimning o‘zi to‘g‘ri, lekin P3 ga hech qanday kirish yo‘q — «mo‘jiza» jarayoni: hisobot ma’lumotsiz paydo bo‘lmaydi (D1 dan o‘qish oqimi yetishmaydi).']
+      ['Пациент → P1: «запрос на запись»',1,'От внешней сущности к процессу — правильно.'],
+      ['P1 → D1: «новая запись в очередь»',1,'Процесс записывает в хранилище — правильно.'],
+      ['Пациент → D2: «личные данные»',0,'Внешняя сущность не может писать напрямую в хранилище: между ними должен быть процесс (например, «Регистрация пациента»).'],
+      ['Страховая → Пациент: «полис»',0,'Поток между двумя внешними сущностями не относится к системе — на DFD его не показывают.'],
+      ['D1 → D2: «копия очереди»',0,'Потока из хранилища в хранилище не бывает — данные переносит процесс.'],
+      ['D1 → P2: «очередь на день»',1,'Процесс читает из хранилища — правильно.'],
+      ['P2 → Врач: «список пациентов»',1,'От процесса к внешней сущности — правильно.'],
+      ['P3 → Главный врач: «ежемесячный отчёт»',0,'Сам поток правильный, но у P3 нет ни одного входа — это процесс-«чудо»: отчёт не появится без данных (не хватает потока чтения из D1).']
     ];
     var list=w.querySelector('.m05-list'), v=[];
     F.forEach(function(f,i){ v[i]=-1; var d=document.createElement('div'); d.className='m05-f';
-      d.innerHTML='<div class="tx"><b>'+(i+1)+'.</b> '+f[0]+'</div><button type="button" class="g">Qoidaga mos</button><button type="button" class="b">Qoida buzilgan</button>';
+      d.innerHTML='<div class="tx"><b>'+(i+1)+'.</b> '+f[0]+'</div><button type="button" class="g">По правилу</button><button type="button" class="b">Нарушает правило</button>';
       var bs=d.querySelectorAll('button'); bs.forEach(function(b,j){ b.addEventListener('click',function(){ bs.forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); v[i]=(j===0?1:0); d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); }); });
       list.appendChild(d); });
     w.querySelector('.m05-chk').addEventListener('click',function(){
-      var ok=0; list.querySelectorAll('.m05-f').forEach(function(d,i){ var g=v[i]===F[i][1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.textContent=(g?'To‘g‘ri. ':'Aslida: '+(F[i][1]?'qoidaga mos':'qoida buzilgan')+'. ')+F[i][2]; d.querySelector('.tx').appendChild(m); });
-      w.querySelector('.m05-out').innerHTML='Natija: <b>'+ok+' / '+F.length+'</b>. Diagrammada 4 ta xato bor edi: ob’ekt → ombor, ob’ekt → ob’ekt, ombor → ombor va «mo‘jiza» jarayon.';
+      var ok=0; list.querySelectorAll('.m05-f').forEach(function(d,i){ var g=v[i]===F[i][1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.textContent=(g?'Верно. ':'На самом деле: '+(F[i][1]?'соответствует правилу':'нарушает правило')+'. ')+F[i][2]; d.querySelector('.tx').appendChild(m); });
+      w.querySelector('.m05-out').innerHTML='Результат: <b>'+ok+' / '+F.length+'</b>. На диаграмме было 4 ошибки: сущность → хранилище, сущность → сущность, хранилище → хранилище и процесс-«чудо».';
     });
   })();
   </script>
@@ -861,10 +861,10 @@ code{color:var(--accent)}
         <g font-family="IBM Plex Mono, monospace" font-size="12">
           <rect x="130" y="110" width="160" height="100" fill="rgba(125,211,252,.12)" stroke="#7DD3FC" stroke-width="2"/>
           <text x="210" y="150" fill="#EAF4FF" text-anchor="middle">Выставить студенту</text><text x="210" y="168" fill="#EAF4FF" text-anchor="middle">итоговую оценку</text><text x="282" y="204" fill="#7690B2" text-anchor="end" font-size="10">A0</text>
-          <g class="m05-side" data-s="C"><rect class="hit" x="130" y="0" width="160" height="108" fill="transparent"/><path d="M190 20V106M230 20V106" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="210" y="14" fill="#FDE68A" text-anchor="middle" font-weight="700">С . В</text><text class="lb" x="210" y="60" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
+          <g class="m05-side" data-s="C"><rect class="hit" x="130" y="0" width="160" height="108" fill="transparent"/><path d="M190 20V106M230 20V106" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="210" y="14" fill="#FDE68A" text-anchor="middle" font-weight="700">C</text><text class="lb" x="210" y="60" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
           <g class="m05-side" data-s="I"><rect class="hit" x="0" y="110" width="128" height="100" fill="transparent"/><path d="M20 140H126M20 180H126" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="10" y="164" fill="#FDE68A" font-weight="700">I</text><text class="lb" x="70" y="132" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
-          <g class="m05-side" data-s="O"><rect class="hit" x="292" y="110" width="128" height="100" fill="transparent"/><path d="M292 140H396M292 180H396" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="404" y="164" fill="#FDE68A" font-weight="700">О</text><text class="lb" x="346" y="132" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
-          <g class="m05-side" data-s="M"><rect class="hit" x="130" y="212" width="160" height="108" fill="transparent"/><path d="M190 300V214M230 300V214" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="210" y="316" fill="#FDE68A" text-anchor="middle" font-weight="700">М . С</text><text class="lb" x="210" y="262" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
+          <g class="m05-side" data-s="O"><rect class="hit" x="292" y="110" width="128" height="100" fill="transparent"/><path d="M292 140H396M292 180H396" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="404" y="164" fill="#FDE68A" font-weight="700">O</text><text class="lb" x="346" y="132" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
+          <g class="m05-side" data-s="M"><rect class="hit" x="130" y="212" width="160" height="108" fill="transparent"/><path d="M190 300V214M230 300V214" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#m05-c)"/><text x="210" y="316" fill="#FDE68A" text-anchor="middle" font-weight="700">M</text><text class="lb" x="210" y="262" fill="#EAF4FF" text-anchor="middle" font-size="10"></text></g>
         </g>
       </svg>
       <div class="m05-pool"></div>
@@ -875,17 +875,17 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m05-icom'); if(!w) return;
-    var E=[['Talabaning joriy va oraliq nazorat ballari','I','Funksiya ularni yakuniy bahoga aylantiradi — kirish.'],['Yakuniy nazorat (imtihon) javoblari','I','Baholanadigan, o‘zgartiriladigan material — kirish.'],['Baholash tartibi to‘g‘risidagi nizom','C','Qanday baholashni belgilaydi, o‘zi o‘zgarmaydi — boshqaruv.'],['Fan sillabusi va baholash mezonlari','C','Mezonlar — boshqaruv.'],['O‘qituvchi','M','Funksiyani bajaradigan shaxs — mexanizm.'],['UniTizim (HEMIS kabi tizim)','M','Funksiyani bajarish vositasi — mexanizm.'],['Yakuniy baholar qaydnomasi','O','Funksiya natijasi — chiqish.'],['Talabaga baho haqida bildirishnoma','O','Natija — chiqish.']];
+    var E=[['Баллы студента за текущий и промежуточный контроль','I','Функция превращает их в итоговую оценку — это вход.'],['Ответы итогового контроля (экзамена)','I','Оцениваемый, преобразуемый материал — это вход.'],['Положение о порядке оценивания','C','Определяет, как оценивать, а само не меняется — это управление.'],['Силлабус дисциплины и критерии оценивания','C','Критерии — это управление.'],['Преподаватель','M','Лицо, выполняющее функцию, — механизм.'],['UniTizim (система типа HEMIS)','M','Средство выполнения функции — это механизм.'],['Ведомость итоговых оценок','O','Результат функции — это выход.'],['Уведомление студенту об оценке','O','Результат — это выход.']];
     var pool=w.querySelector('.m05-pool'), sel=null, pl={};
-    function lbl(){ ['I','C','O','M'].forEach(function(s){ var n=0; E.forEach(function(e,i){ if(pl[i]===s) n++; }); w.querySelector('.m05-side[data-s='+s+'] .lb').textContent=n?n+' ta element':''; }); }
+    function lbl(){ ['I','C','O','M'].forEach(function(s){ var n=0; E.forEach(function(e,i){ if(pl[i]===s) n++; }); w.querySelector('.m05-side[data-s='+s+'] .lb').textContent=n?n+' эл.':''; }); }
     function mk(){ pool.innerHTML=''; sel=null; pl={}; w.querySelector('.m05-out').textContent='';
       E.map(function(e,i){return i;}).sort(function(){return Math.random()-.5;}).forEach(function(i){ var b=document.createElement('button'); b.type='button'; b.className='m05-it'; b.setAttribute('data-i',i); b.innerHTML=E[i][0]+'<span class="tg"></span>';
         b.addEventListener('click',function(){ pool.querySelectorAll('.m05-it').forEach(function(x){x.classList.remove('sel');}); sel=(sel===b?null:b); if(sel) b.classList.add('sel'); }); pool.appendChild(b); }); lbl(); }
     w.querySelectorAll('.m05-side').forEach(function(g){ g.addEventListener('click',function(){ if(!sel) return; var i=+sel.getAttribute('data-i'), s=g.getAttribute('data-s'); pl[i]=s; sel.querySelector('.tg').textContent=s; sel.classList.remove('sel','ok','no'); sel=null; lbl(); }); });
     w.querySelector('.m05-chk').addEventListener('click',function(){
       var ok=0, n=0; pool.querySelectorAll('.m05-it').forEach(function(b){ var i=+b.getAttribute('data-i'); if(!pl[i]) return; n++; var g=pl[i]===E[i][1]; if(g) ok++; b.classList.toggle('ok',g); b.classList.toggle('no',!g); b.title=E[i][2]; });
-      var o=w.querySelector('.m05-out'); if(n<E.length){ o.textContent='Hali '+(E.length-n)+' ta element joylanmagan.'; return; }
-      o.innerHTML='Natija: <b>'+ok+' / '+E.length+'</b>. '+(ok===E.length?':ik-kubok: Ajoyib! Eslab qoling: nizom va mezonlar — doim boshqaruv (tepadan), odam va dastur — mexanizm (pastdan).':'Qizil elementlar ustiga sichqonchani olib boring — izohni ko‘rasiz. Kalit savol: element funksiya ichida <b>o‘zgaradimi</b> (I), <b>qoida beradimi</b> (C), <b>natijami</b> (O) yoki <b>bajaruvchimi</b> (M)?');
+      var o=w.querySelector('.m05-out'); if(n<E.length){ o.textContent='Пока '+(E.length-n)+' эл. не размещено.'; return; }
+      o.innerHTML='Результат: <b>'+ok+' / '+E.length+'</b>. '+(ok===E.length?':ik-kubok: Отлично! Запомните: положение и критерии — всегда управление (сверху), человек и программа — механизм (снизу).':'Наведите мышь на красные элементы — увидите пояснение. Ключевой вопрос: элемент внутри функции <b>изменяется</b> (I), <b>задаёт правило</b> (C), является <b>результатом</b> (O) или <b>исполнителем</b> (M)?');
     });
     w.querySelector('.m05-rs').addEventListener('click',mk);
     mk();
@@ -918,7 +918,7 @@ code{color:var(--accent)}
     <tr><td>Gap-анализ</td><td>Список проектных работ и план внедрения</td><td>Электронная карта, SMS, обучение</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Свяжите элемент анализа с элементом проекта"><script type="application/json">
-  [["DFD dagi «Chiptalar» ombori","<code>tickets</code> jadvali"],["Tashqi ob’ekt «To‘lov tizimi»","To‘lov integratsiyasi moduli"],["DFD jarayoni «Chiptani qaytarish»","Use case va <code>RefundService</code>"],["IDEF0 boshqaruvi «Qaytarish qoidalari»","Biznes-qoidalar va validatsiya"],["Oqim «chipta so‘rovi»","<code>POST /tickets</code> so‘rovi formati"],["Cho‘qqi yuklama: bayram oldi kunlari","Nofunksional talab va masshtablash qarori"]]
+  [["Хранилище «Билеты» на DFD","Таблица <code>tickets</code>"],["Внешняя сущность «Платёжная система»","Модуль интеграции платежей"],["Процесс DFD «Возврат билета»","Use case и <code>RefundService</code>"],["Управление IDEF0 «Правила возврата»","Бизнес-правила и валидация"],["Поток «запрос на билет»","Формат запроса <code>POST /tickets</code>"],["Пиковая нагрузка: предпраздничные дни","Нефункциональное требование и решение о масштабировании"]]
   </script></div>
 
   <h3>Количественный анализ: расчёт «узкого места»</h3>
@@ -962,9 +962,9 @@ code{color:var(--accent)}
       var p=''; for(var k=1;k<=98;k++){ var rr=k/100, v=Math.min(ymax,(rr*rr/(1-rr))/(rr*M)*60); p+=(k===1?'M':'L')+(X0+rr*WW).toFixed(1)+' '+(Y0-v/ymax*HH).toFixed(1); }
       s+='<path d="'+p+'" fill="none" stroke="#7DD3FC" stroke-width="2"/>';
       if(rho<1){ var cx=X0+rho*WW, cy=Y0-Math.min(ymax,W)/ymax*HH; s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#FDE68A"/><text x="'+(cx+8)+'" y="'+(cy-8)+'" fill="#FDE68A">'+(W>ymax?'> '+ymax:W.toFixed(1))+' daq</text>'; }
-      else s+='<text x="'+(X0+WW-6)+'" y="40" fill="#FB7185" text-anchor="end" font-size="12">ρ ≥ 1: navbat cheksiz o‘sadi!</text>';
+      else s+='<text x="'+(X0+WW-6)+'" y="40" fill="#FB7185" text-anchor="end" font-size="12">ρ ≥ 1: очередь растёт бесконечно!</text>';
       sv.innerHTML=s+'</g>';
-      w.querySelector('.m05-r').innerHTML='<div'+(rho>=0.85?' class="bad"':'')+'>Yuklama ρ<b>'+(rho).toFixed(2)+'</b></div><div>Registraturaga kelayotganlar<b>'+le.toFixed(1)+'/soat</b></div><div'+(rho>=1?' class="bad"':'')+'>Navbatdagi o‘rtacha odam Lq<b>'+(rho<1?Lq.toFixed(1):'∞')+'</b></div><div'+(W>20?' class="bad"':'')+'>O‘rtacha kutish Wq<b>'+(rho<1?W.toFixed(1)+' daq':'∞')+'</b></div>';
+      w.querySelector('.m05-r').innerHTML='<div'+(rho>=0.85?' class="bad"':'')+'>Загрузка ρ<b>'+(rho).toFixed(2)+'</b></div><div>Приходящие в регистратуру<b>'+le.toFixed(1)+'/soat</b></div><div'+(rho>=1?' class="bad"':'')+'>Среднее число людей в очереди Lq<b>'+(rho<1?Lq.toFixed(1):'∞')+'</b></div><div'+(W>20?' class="bad"':'')+'>Среднее время ожидания Wq<b>'+(rho<1?W.toFixed(1)+' daq':'∞')+'</b></div>';
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',draw); });
     draw();
@@ -979,7 +979,7 @@ lam = int(input())
 mu = int(input())
 # rho = lam / mu, Lq = rho**2 / (1 - rho), Wq = Lq / lam (soat) -> daqiqa
   </script>
-  <script type="application/json" class="testlar">[{"in":"18\n20","out":"Yuklama: 0.90\nO‘rtacha kutish: 27.0 daqiqa","nom":"Cho‘qqi soat"},{"in":"10\n20","out":"Yuklama: 0.50\nO‘rtacha kutish: 3.0 daqiqa","nom":"Tushdan keyin"},{"in":"25\n20","out":"Tizim barqaror emas","nom":"Ortiqcha yuklama"},{"in":"20\n20","out":"Tizim barqaror emas","nom":"Chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"18\n20","out":"Yuklama: 0.90\nO‘rtacha kutish: 27.0 daqiqa","nom":"Час пик"},{"in":"10\n20","out":"Yuklama: 0.50\nO‘rtacha kutish: 3.0 daqiqa","nom":"После обеда"},{"in":"25\n20","out":"Tizim barqaror emas","nom":"Перегрузка"},{"in":"20\n20","out":"Tizim barqaror emas","nom":"Граница"}]</script>
   <script type="text/plain" class="yechim">
 lam = int(input())
 mu = int(input())
@@ -1032,27 +1032,27 @@ else:
     <div><span class="e">:ik-avtobus:</span><b>Автовокзал</b>В предпраздничные дни λ резко растёт — это основание для NFR и решения о масштабировании.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"DFD jarayonlarning bajarilish ketma-ketligini ko‘rsatadi.","a":false,"e":"DFD faqat ma’lumot oqimini ko‘rsatadi; ketma-ketlik — BPMN yoki Activity diagrammasi vazifasi."},
-   {"s":"Kontekst diagrammada butun tizim bitta jarayon sifatida tasvirlanadi.","a":true,"e":"U tizim chegarasi va tashqi ob’ektlarni ko‘rsatadi."},
-   {"s":"IDEF0 da mexanizm strelkasi blokning tepasiga ulanadi.","a":false,"e":"Tepadan — boshqaruv (Control), pastdan — mexanizm (Mechanism)."},
-   {"s":"Yuklama ρ = 0,95 bo‘lganda kutish vaqti ρ = 0,5 dagidan ancha ko‘p bo‘ladi.","a":true,"e":"Lq = ρ²/(1−ρ): 0,5 da 0,5, 0,95 da 18 dan ortiq."},
-   {"s":"DFD dagi ma’lumotlar ombori odatda loyihada ma’lumotlar bazasi jadvaliga aylanadi.","a":true,"e":"Ombor → mohiyat → jadval."}]
+  [{"s":"DFD показывает последовательность выполнения процессов.","a":false,"e":"DFD показывает только поток данных; последовательность — задача BPMN или диаграммы Activity."},
+   {"s":"На контекстной диаграмме вся система изображается одним процессом.","a":true,"e":"Она показывает границу системы и внешние сущности."},
+   {"s":"В IDEF0 стрелка механизма подключается к верхней стороне блока.","a":false,"e":"Сверху — управление (Control), снизу — механизм (Mechanism)."},
+   {"s":"При загрузке ρ = 0,95 время ожидания намного больше, чем при ρ = 0,5.","a":true,"e":"Lq = ρ²/(1−ρ): при 0,5 это 0,5, при 0,95 — более 18."},
+   {"s":"Хранилище данных из DFD в проекте обычно превращается в таблицу базы данных.","a":true,"e":"Хранилище → сущность → таблица."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 5"><script type="application/json">
-  [{"q":"AS-IS modeli nimani tasvirlaydi?","o":["Jarayonning hozirgi haqiqiy holatini","Kelajakdagi ideal jarayonni","Faqat dastur arxitekturasini","Faqat ma’lumotlar bazasini"],"a":0,"e":"Hozir qanday bo‘lsa, shunday."},
-   {"q":"Strukturaviy tahlilda tizim nimaga ko‘ra dekompozitsiya qilinadi?","o":["Funksiyalar bo‘yicha","Ob’ektlar (sinflar) bo‘yicha","Serverlar bo‘yicha","Foydalanuvchi interfeysi bo‘yicha"],"a":0,"e":"Funksional dekompozitsiya; ob’ektli tahlilda — ob’ektlar bo‘yicha."},
-   {"q":"Qaysi DFD oqimi qoidaga mos?","o":["Bemor → «Navbatga yozish» jarayoni","Bemor → «Kartalar» ombori","«Navbatlar» ombori → «Kartalar» ombori","Sug‘urta kompaniyasi → Bemor"],"a":0,"e":"Har bir oqim kamida bir uchida jarayonga ulanadi."},
-   {"q":"DFD da kirishi bor, lekin chiqishi yo‘q jarayon qanday ataladi?","o":["«Qora tuynuk»","«Mo‘jiza»","Kontekst","Ombor"],"a":0,"e":"Kirishsiz jarayon esa «mo‘jiza»."},
-   {"q":"IDEF0 da «Baholash tartibi to‘g‘risidagi nizom» qaysi strelka?","o":["Boshqaruv (C)","Kirish (I)","Chiqish (O)","Mexanizm (M)"],"a":0,"e":"Funksiyani boshqaradi, o‘zi o‘zgarmaydi."},
-   {"q":"IDEF0 da funksiyani bajaruvchi xodim yoki dastur qaysi tomondan ulanadi?","o":["Pastdan (Mechanism)","Chapdan (Input)","O‘ngdan (Output)","Tepadan (Control)"],"a":0,"e":"Mexanizm — pastdan."},
+  [{"q":"Что описывает модель AS-IS?","o":["Текущее фактическое состояние процесса","Идеальный процесс будущего","Только архитектуру программы","Только базу данных"],"a":0,"e":"Как есть сейчас."},
+   {"q":"По какому признаку декомпозируется система в структурном анализе?","o":["По функциям","По объектам (классам)","По серверам","По пользовательскому интерфейсу"],"a":0,"e":"Функциональная декомпозиция; в объектном анализе — по объектам."},
+   {"q":"Какой поток DFD соответствует правилу?","o":["Пациент → процесс «Запись в очередь»","Пациент → хранилище «Карты»","Хранилище «Очереди» → хранилище «Карты»","Страховая компания → Пациент"],"a":0,"e":"Каждый поток хотя бы одним концом соединён с процессом."},
+   {"q":"Как называется процесс в DFD, у которого есть вход, но нет выхода?","o":["«Чёрная дыра»","«Чудо»","Контекст","Склад"],"a":0,"e":"А процесс без входа — «чудо»."},
+   {"q":"Какой стрелкой в IDEF0 является «Положение о порядке оценивания»?","o":["Управление (C)","Вход (I)","Выход (O)","Механизм (M)"],"a":0,"e":"Управляет функцией, а само не меняется."},
+   {"q":"С какой стороны в IDEF0 подключается сотрудник или программа, выполняющие функцию?","o":["Снизу (Mechanism)","Слева (Input)","Справа (Output)","Сверху (Control)"],"a":0,"e":"Механизм — снизу."},
    {"q":"λ = 15 bemor/soat, μ = 20 bemor/soat. Yuklama ρ = ?","o":["0,75","1,33","0,25","35"],"a":0,"e":"ρ = λ/μ = 15/20."},
-   {"q":"M/M/1 modelida ρ ≥ 1 bo‘lsa nima bo‘ladi?","o":["Navbat cheksiz o‘sadi","Navbat yo‘qoladi","Kutish nolga teng","Model ishlamaydi, lekin navbat o‘zgarmaydi"],"a":0,"e":"Kelish xizmatdan tez — barqaror holat yo‘q."},
-   {"q":"DFD dagi tashqi ob’ekt «To‘lov tizimi» loyihada odatda nimaga aylanadi?","o":["Integratsiya moduli (tashqi interfeys)","Ma’lumotlar bazasi jadvali","Foydalanuvchi interfeysi ranglari","Test holati"],"a":0,"e":"Tashqi tizim — integratsiya."},
-   {"q":"Faoliyatlar ketma-ketligi va qaror shartlarini ko‘rsatish uchun eng mos model qaysi?","o":["BPMN yoki UML Activity","DFD","Kontekst diagramma","ER-diagramma"],"a":0,"e":"DFD ketma-ketlikni ko‘rsatmaydi."}]
+   {"q":"Что происходит в модели M/M/1, если ρ ≥ 1?","o":["Очередь растёт бесконечно","Очередь исчезает","Ожидание равно нулю","Модель не работает, но очередь не меняется"],"a":0,"e":"Прибытие быстрее обслуживания — установившегося состояния нет."},
+   {"q":"Во что в проекте обычно превращается внешняя сущность DFD «Платёжная система»?","o":["Модуль интеграции (внешний интерфейс)","Таблица базы данных","Цвета пользовательского интерфейса","Статус теста"],"a":0,"e":"Внешняя система — интеграция."},
+   {"q":"Какая модель лучше всего показывает последовательность действий и условия принятия решений?","o":["BPMN или UML Activity","DFD","Контекстная диаграмма","ER-диаграмма"],"a":0,"e":"DFD не показывает последовательность."}]
   </script></div>
 </section>
 
@@ -1083,7 +1083,7 @@ else:
     <li>Подготовьте таблицу преобразования результатов анализа в элементы проекта (по образцу таблицы 5.6).</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: процесс"><script type="application/json">
-  ["Universitet kutubxonasida kitob berish va qaytarish","Talabani yotoqxonaga joylashtirish","Dorixonada retsept bo‘yicha dori sotish","Avtovokzalda chipta sotish va qaytarish","Bank filialida kredit arizasini qabul qilish","Avtoservisda ta’mirlash buyurtmasini qabul qilish va bajarish","Onlayn do‘konda buyurtmani yig‘ish va yetkazib berish","Dekanatda ma’lumotnoma (spravka) berish","Poliklinikada laboratoriya tahlili natijasini berish","Mehmonxonada mehmonni ro‘yxatga olish (check-in)","Fitnes-klubda abonement sotish va kirishni nazorat qilish","Kommunal xizmatda hisoblagich ko‘rsatkichini qabul qilish va hisob chiqarish"]
+  ["Выдача и возврат книг в университетской библиотеке","Заселение студента в общежитие","Отпуск лекарств по рецепту в аптеке","Продажа и возврат билетов на автовокзале","Приём заявки на кредит в отделении банка","Приём и выполнение заказа на ремонт в автосервисе","Сборка и доставка заказа интернет-магазина","Выдача справки в деканате","Выдача результата лабораторного анализа в поликлинике","Регистрация гостя в гостинице (check-in)","Продажа абонементов и контроль входа в фитнес-клубе","Приём показаний счётчика и выставление счёта в коммунальной службе"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

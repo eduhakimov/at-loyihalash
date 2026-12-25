@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 terms used in organizing the security of an information system.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"The CIA triad is Confidentiality, Integrity and Availability.","d":"The three goals of security are: <b>confidentiality</b> (do not let others see the diagnosis), <b>integrity</b> (the price may not be changed without permission), <b>availability</b> (the system shall work on the day of examination)."},
-   {"t":"Authentication and authorization","d":"Authentication Who are you? (password, SMS code, ERI) Authorization What can I do for you? (role and rules)."},
-   {"t":"STRIDE","d":"The threat classification model is Spoofing , Tampering , Repudiation , Information disclosure , Denial of service and Elevation of privilege ."},
-   {"t":"RBAC (Role-based Access Control)","d":"Huquqlar foydalanuvchiga emas, <b>rol</b>ga beriladi (bemor, shifokor, registrator); foydalanuvchi rolga biriktiriladi. Qo‘shimcha shartlar (faqat o‘z kartasi) — atributga asoslangan qoidalar (ABAC)."},
-   {"t":"Least privilege","d":"Each user and application component will only have the minimum permissions necessary for their task."},
-   {"t":"Hash and salt (hash + salt)","d":"Parol saqlanmaydi — undan bir tomonlama xesh saqlanadi. Tuz — har bir foydalanuvchi uchun tasodifiy qo‘shimcha; bir xil parollar har xil xeshga aylanadi. Sekin funksiyalar: PBKDF2, bcrypt, Argon2."},
-   {"t":"SQL injection","d":"Whether user- typed text remains part of the SQL query: <code>sardor' --</code> deactivates password checking. Protects parameterized requests."},
-   {"t":"Audit log","d":"An immutable record of who changed what, when and from which value to which."}
+   {"t":"The CIA triad (Confidentiality, Integrity, Availability)","d":"The three goals of security: <b>confidentiality</b> (no outsider sees the diagnosis), <b>integrity</b> (a grade cannot be changed without permission), <b>availability</b> (the system works on exam day)."},
+   {"t":"Authentication and authorization","d":"Authentication — “Who are you?” (password, SMS code, digital signature). Authorisation — “What may you do?” (role and rules). The error in the hook is a lack of authorisation."},
+   {"t":"STRIDE","d":"A model for classifying threats: Spoofing (posing as someone else), Tampering (altering), Repudiation (denying), Information disclosure (leaking), Denial of service (stopping the service), Elevation of privilege (raising rights)."},
+   {"t":"RBAC (Role-Based Access Control)","d":"Permissions are given not to a user but to a <b>role</b> (patient, doctor, receptionist); the user is assigned to a role. Extra conditions (only one’s own record) are attribute-based rules (ABAC)."},
+   {"t":"Least privilege","d":"Every user and program part has only the minimum permission needed for its task. A receptionist does not read diagnoses."},
+   {"t":"Hash and salt (hash + salt)","d":"The password is not stored — a one-way hash of it is. A salt is a random addition for each user; identical passwords turn into different hashes. Slow functions: PBKDF2, bcrypt, Argon2."},
+   {"t":"SQL injection","d":"Text typed by a user becomes part of the SQL query: <code>sardor' --</code> “switches off” the password check. The defence is parameterised queries."},
+   {"t":"Audit log","d":"An immutable record of who changed what, when, from which value to which. The main measure against the repudiation threat."}
   ]
   </script></div>
 </section>
@@ -696,19 +696,19 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 19.1. STRIDE: threat, violated property and usual countermeasure</div>
   <table><thead><tr><th>Threat</th><th>Violates</th><th>Clinic example</th><th>Usual countermeasure</th></tr></thead><tbody>
-    <tr><td><b>S</b>poofing</td><td>autentifikatsiya</td><td>logging in as a doctor with a stolen password</td><td>strong password, 2FA, lockout</td></tr>
-    <tr><td><b>T</b>ampering</td><td>yaxlitlik</td><td>altering a diagnosis or grade record</td><td>authorization, parameterized SQL, signature, audit</td></tr>
-    <tr><td><b>R</b>epudiation</td><td>javobgarlik</td><td>“I did not write that prescription”</td><td>tamper-proof audit log, timestamp</td></tr>
+    <tr><td><b>S</b>poofing</td><td>authentication</td><td>logging in as a doctor with a stolen password</td><td>strong password, 2FA, lockout</td></tr>
+    <tr><td><b>T</b>ampering</td><td>integrity</td><td>altering a diagnosis or grade record</td><td>authorization, parameterized SQL, signature, audit</td></tr>
+    <tr><td><b>R</b>epudiation</td><td>accountability</td><td>“I did not write that prescription”</td><td>tamper-proof audit log, timestamp</td></tr>
     <tr><td><b>I</b>nformation disclosure</td><td>confidentiality</td><td>a list of patients leaked through an open API</td><td>RBAC, encryption (TLS, at rest in the database), minimal responses</td></tr>
     <tr><td><b>D</b>enial of service</td><td>availability</td><td>a flood of requests to the booking page</td><td>rate limit, caching, scaling</td></tr>
-    <tr><td><b>E</b>levation of privilege</td><td>avtorizatsiya</td><td>a patient changes the id in the address and opens someone else's card</td><td>permission + ownership check on the server for every request</td></tr>
+    <tr><td><b>E</b>levation of privilege</td><td>authorization</td><td>a patient changes the id in the address and opens someone else's card</td><td>permission + ownership check on the server for every request</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"It is not necessary to verify the permissions for a logged-in user Authentication is sufficient.","a":false,"e":"The problem with the hook is that authentication defines who, not what."},
-   {"s":"Encrypting passwords (in a reversible way) is the best way to do it.","a":false,"e":"If the cipher key is stolen, all of the passwords are unlocked."},
-   {"s":"Hiding a button in the frontend is not an adequate access control method.","a":true,"e":"The attacker sends a direct request to the API.The permission is always checked on the server."},
-   {"s":"Measure against the threat of Repudiation in the audit journal STRIDE.","a":true,"e":"It's hard to deny an action when the who, what, and when are written in a fixed way."}]
+  [{"s":"There is no need to check permissions of a signed-in user — authentication is enough.","a":false,"e":"That is exactly the error in the hook: authentication determines “who”, not “what is allowed”."},
+   {"s":"Storing passwords encrypted (in a reversible way) is the most correct approach.","a":false,"e":"If the encryption key is stolen, every password is opened. A password is hashed one-way, slowly, with a salt."},
+   {"s":"Hiding a button in the frontend is not sufficient access control.","a":true,"e":"An attacker sends a request straight to the API. Permission is always checked on the server."},
+   {"s":"An audit log is a measure against the “Repudiation” threat in STRIDE.","a":true,"e":"If who did what and when is recorded immutably, denying an action becomes hard."}]
   </script></div>
 </section>
 
@@ -724,11 +724,11 @@ code{color:var(--accent)}
     <li><div class="st-title">Assess the risk</div><p>A simplified scale: <b>Risk = Likelihood (1–5) × Impact (1–5)</b>. Above 15 comes first. A countermeasure and an owner are written for every threat.</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">Table 19.2. Threat register (excerpt)</div>
-  <table><thead><tr><th>№</th><th>Threat</th><th>STRIDE</th><th>The EIT</th><th>Countermeasure</th></tr></thead><tbody>
+  <table><thead><tr><th>№</th><th>Threat</th><th>STRIDE</th><th>E×T</th><th>Countermeasure</th></tr></thead><tbody>
     <tr><td>T1</td><td>A patient changes the card id in the URL and opens another patient's card</td><td>E, I</td><td>4×5 = 20</td><td>ownership check on the server; unguessable ids (UUID)</td></tr>
-    <tr><td>T2</td><td>Stealing a receptionist's password through phishing</td><td>S is</td><td>3×4 = 12</td><td>2FA, staff training, alerts about unusual logins</td></tr>
+    <tr><td>T2</td><td>Stealing a receptionist's password through phishing</td><td>S</td><td>3×4 = 12</td><td>2FA, staff training, alerts about unusual logins</td></tr>
     <tr><td>T3</td><td>A doctor changes a diagnosis and later denies it</td><td>T, R</td><td>2×4 = 8</td><td>audit log (old/new value, who, when)</td></tr>
-    <tr><td>T4</td><td>A bot attack on the booking form that books up every time slot</td><td>D. Other</td><td>3×3 = 9</td><td>rate limit, CAPTCHA, limited bookings per phone number</td></tr>
+    <tr><td>T4</td><td>A bot attack on the booking form that books up every time slot</td><td>D</td><td>3×3 = 9</td><td>rate limit, CAPTCHA, limited bookings per phone number</td></tr>
   </tbody></table></div>
 
   <h3>Lab: STRIDE classifier</h3>
@@ -762,19 +762,19 @@ code{color:var(--accent)}
     var B=[['S','Spoofing'],['T','Tampering'],['R','Repudiation'],['I','Information disclosure'],['D','Denial of service'],['E','Elevation of privilege']];
     var SETS=[
       {nom:'Klinika',it:[
-        ['Someone logs in with a stolen doctor password',0,'2FA, detecting and blocking unusual access.'],
-        ['Diagnostic record is changed directly in the database',1,'Minimal access to some of the privileges, an audit trigger, integrity control.'],
-        ['The doctor says, "I didn\'t write this recipe", and there is no journal.',2,'A constant audit log: who, when, what.'],
-        ['The API response returns the complete medical history of a patient , which is not needed',3,'Minimal response (required fields only), RBAC.'],
-        ['The bot occupies all free time in the name of fake patients',4,'Rate limit, CAPTCHA, one digit restriction on the rate.'],
-        ['Bemor so‘rovdagi rol=shifokor parametrini o‘zgartirib tashxis yozadi',5,'The role is only taken from the session on the server, not the client.']]},
+        ['Someone signs in with a doctor’s stolen password',0,'2FA, detecting unusual sign-ins, blocking.'],
+        ['A diagnosis record is changed directly in the database',1,'Least-privilege database access, an audit trigger, integrity control.'],
+        ['A doctor says “I did not write this prescription”, and there is no log',2,'An immutable audit log: who, when, what.'],
+        ['An API response needlessly returns the patient’s full medical history',3,'A minimal response (only the needed fields), RBAC.'],
+        ['A bot books all free slots under fake patient names',4,'Rate limit, CAPTCHA, a limit per phone number.'],
+        ['A patient changes the rol=shifokor parameter in a request and writes a diagnosis',5,'The role is taken only from the server session, not from the client.']]},
       {nom:'HEMIS',it:[
-        ['The student creates a fake website that looks like the teacher \' s login page',0,'Anti-phishing training, 2FA, the official domain.'],
-        ['Change the value in the query parameter and send it to the server',1,'Server-side rights and value checks.'],
-        ['Teacher denies changing grade',2,'An audit journal with old and new value.'],
-        ['The phone numbers of all students are in the open export file',3,'Export role restriction, masking of the identity.'],
-        ['The site will be down the day of the test results announcement',4,'Cache, rearrange and queue.'],
-        ['Changing the student id in the URL opens a teacher edit page',5,'Role and ownership checks for each query.']]}
+        ['A student builds a fake site resembling the teacher’s login page',0,'Anti-phishing training, 2FA, an official domain.'],
+        ['A grade is altered in the request parameter and sent to the server',1,'Server-side checking of permission and value.'],
+        ['A teacher denies having changed a grade',2,'An audit log with the old and new values.'],
+        ['All students’ phone numbers are in an unprotected export file',3,'Restrict export by role, mask personal data.'],
+        ['On the day exam results are published the site falls under load',4,'Cache, scaling, a queue.'],
+        ['A student changes the id in the URL and opens the teacher’s editing page',5,'Role and ownership check on every request.']]}
     ];
     var cur=0, place={}, sel=null;
     var tabs=w.querySelector('.a19-tabs'), pool=w.querySelector('.a19-pool'), bins=w.querySelector('.a19-bins'), fb=w.querySelector('.a19-fb'), sc=w.querySelector('.a19-sc');
@@ -783,18 +783,18 @@ code{color:var(--accent)}
       tabs.innerHTML=''; SETS.forEach(function(s,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=s.nom; b.onclick=function(){ cur=k; place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
       pool.innerHTML=''; var left=0;
       SETS[cur].it.forEach(function(x,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All installed Click Check.</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Everything is placed — press “Check”.</span>';
       bins.innerHTML='';
       B.forEach(function(b,bi){ var d=document.createElement('div'); d.className='a19-bin'; d.innerHTML='<h5><b>'+b[0]+'</b> '+b[1]+'</h5>';
         SETS[cur].it.forEach(function(x,i){ if(place[i]===bi){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='First, select the threat card.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='First pick a threat card.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
         bins.appendChild(d); });
     }
     w.querySelector('.a19-chk').onclick=function(){
       var it=SETS[cur].it, ok=0, m=[];
-      it.forEach(function(x,i){ var g=place[i]===x[1]; if(g) ok++; m.push((g?'✓ ':'✗ ')+B[x[1]][0]+' — «'+x[0]+'». Chora: '+x[2]); });
+      it.forEach(function(x,i){ var g=place[i]===x[1]; if(g) ok++; m.push((g?'✓ ':'✗ ')+B[x[1]][0]+' — «'+x[0]+'”. Measure: '+x[2]); });
       bins.querySelectorAll('.a19-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===it[i][1]?'ok':'bad'); });
-      sc.textContent=ok+' / '+it.length; fb.innerHTML=(ok===it.length?':ik-kubok: Barchasi to‘g‘ri! Choralarni tahdidlar reyestriga ko‘chiring.<br>':'')+m.join('<br>');
+      sc.textContent=ok+' / '+it.length; fb.innerHTML=(ok===it.length?':ik-kubok: All correct! Copy the measures into the threat register.<br>':'')+m.join('<br>');
     };
     w.querySelector('.a19-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -826,17 +826,17 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a19-rbac'); if(!w) return;
-    var R=['Bemor','Registrator','Shifokor','Bosh shifokor','Administrator'];
-    var A=['Qabulga yozilish','View the table of admissions','Read medical card','Tashxis yozish','Statistik hisobot','Rollarni berish'];
-    var V=['—','HA','O‘ZI'];
+    var R=['Bemor','Registrator','Shifokor','Chief physician','Administrator'];
+    var A=['Book an appointment','View the appointments table','Read the medical record','Write a diagnosis','Statistical report','Assign roles'];
+    var V=['—','HA','ITSELF'];
     // to‘g‘ri siyosat [rol][amal]
     var P=[[2,2,2,0,0,0],[1,1,0,0,0,0],[0,2,2,2,0,0],[0,1,1,0,1,0],[0,0,0,0,0,1]];
     var WHY={
-      '0,0':'The patient is prescribed only for himself (or a family member).','0,1':'The patient sees only his own receptions.','0,2':'Only his card.',
-      '1,0':'The registrar writes in any patient.','1,1':'The Registrar manages the entire table.','1,2':'The registrar does not need a diagnosis minimum privilege.',
-      '2,1':'The doctor only sees his own appointments.','2,2':'Except those who are sick .','2,3':'Only to their patients.',
-      '3,1':'The head physician controls the entire schedule.','3,2':'For clinical follow-up (each reading is audited).','3,3':'The head physician doesn\'t usually write the diagnosis roles are assigned.','3,4':'Boshqaruv hisobotlari.',
-      '4,2':'Administrator technician: does not see medical information.','4,5':'Only the administrator assigns roles (and this is also in audit).','4,3':'The administrator does not write a diagnosis.'};
+      '0,0':'A patient books only for themselves (or a family member).','0,1':'A patient sees only their own appointments.','0,2':'Only their own record.',
+      '1,0':'A receptionist books any patient.','1,1':'A receptionist manages the whole table.','1,2':'A receptionist does not need diagnoses — least privilege.',
+      '2,1':'A doctor sees only their own appointments.','2,2':'Only their own patients (there is a treatment relationship).','2,3':'Only for their own patients.',
+      '3,1':'The head doctor oversees the whole table.','3,2':'For clinical oversight (every read is audited).','3,3':'The head doctor usually does not write diagnoses — the roles are separated.','3,4':'Management reports.',
+      '4,2':'An administrator is technical staff: sees no medical data.','4,5':'Only an administrator assigns roles (and this is audited too).','4,3':'An administrator does not write diagnoses.'};
     var S=R.map(function(){ return A.map(function(){ return 0; }); });
     var t=w.querySelector('.a19-t');
     function draw(){
@@ -847,10 +847,10 @@ code{color:var(--accent)}
     }
     w.querySelector('.a19-chk2').onclick=function(){
       var ok=0, n=0, m=[];
-      R.forEach(function(r,i){ A.forEach(function(a,j){ n++; var g=S[i][j]===P[i][j]; if(g) ok++; else { var kind=S[i][j]>P[i][j]||(P[i][j]===2&&S[i][j]===1)?'ortiqcha huquq':'yetishmayotgan huquq'; if(P[i][j]===1&&S[i][j]===2) kind='ortiqcha cheklov'; m.push('✗ '+r+' / '+a+': '+kind+' (kerak: '+V[P[i][j]]+'). '+(WHY[i+','+j]||'')); } }); });
+      R.forEach(function(r,i){ A.forEach(function(a,j){ n++; var g=S[i][j]===P[i][j]; if(g) ok++; else { var kind=S[i][j]>P[i][j]||(P[i][j]===2&&S[i][j]===1)?'excess permission':'missing permission'; if(P[i][j]===1&&S[i][j]===2) kind='excess restriction'; m.push('✗ '+r+' / '+a+': '+kind+' (required: '+V[P[i][j]]+'). '+(WHY[i+','+j]||'')); } }); });
       t.querySelectorAll('td[data-i]').forEach(function(td){ var i=+td.dataset.i, j=+td.dataset.j; td.classList.remove('ok','bad'); td.classList.add(S[i][j]===P[i][j]?'ok':'bad'); });
       w.querySelector('.a19-sc2').textContent=ok+' / '+n;
-      w.querySelector('.a19-fb').innerHTML= ok===n ? ':ik-kubok: Matritsa siyosatga to‘liq mos! Endi har bir «O‘ZI» katagi uchun test yozing (bemor A bemor B kartasini ocholmasligi kerak).' : m.join('<br>');
+      w.querySelector('.a19-fb').innerHTML= ok===n ? ':ik-kubok: The matrix fully matches the policy! Now write a test for every “OWN” cell (patient A must not be able to open patient B’s record).' : m.join('<br>');
     };
     draw();
   })();
@@ -859,9 +859,9 @@ code{color:var(--accent)}
   <h3>Sample task 3. Password storage: from wrong to right</h3>
   <div class="table-wrap"><div class="cap">Table 19.3. Password storage methods</div>
   <table><thead><tr><th>Method</th><th>What is in the database</th><th>If the database is stolen</th></tr></thead><tbody>
-    <tr><td>Plaintext</td><td><code>Bahor2026!</code></td><td>every password is known immediately</td></tr>
-    <tr><td>Encrypted</td><td>shifrmatn</td><td>if the key is stolen too, everything is opened</td></tr>
-    <tr><td>Fast hash (MD5, SHA-256), no salt</td><td>xesh</td><td>found quickly with precomputed tables and GPUs; identical passwords give identical hashes</td></tr>
+    <tr><td>Plain text</td><td><code>Bahor2026!</code></td><td>every password is known immediately</td></tr>
+    <tr><td>Encrypted</td><td>ciphertext</td><td>if the key is stolen too, everything is opened</td></tr>
+    <tr><td>Fast hash (MD5, SHA-256), no salt</td><td>hash</td><td>found quickly with precomputed tables and GPUs; identical passwords give identical hashes</td></tr>
     <tr><td><b>Slow hash + salt</b> (PBKDF2, bcrypt, Argon2)</td><td>algorithm, iterations, salt, hash</td><td>each password has to be guessed separately and very slowly</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-1" data-title="The effect of salt and iterations" data-desc="Run it: the same password with two different salts gives completely different hashes. Increase the number of iterations and watch how the time changes.">
@@ -882,10 +882,10 @@ for n in (1_000, 20_000, 100_000):
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="What does an attacker do?"><script type="application/json">
-  [{"t":"Entry with commentary","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"Nima bo‘ladi?","o":["Log in as administrator without a password","Sintaksis xatosi","Access is denied","Delete all users"],"a":0},"result":"Password verification becomes a comment <b>log in without password</b>.","why":"So‘rov <code>WHERE login = 'sardor' --' AND …</code> bo‘ladi; <code>--</code> dan keyingi hamma narsa izoh.","more":"Himoya: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — kiritilgan matn hech qachon SQL kod bo‘lmaydi."},
-   {"t":"Identical hashes","task":"<p>The database has been hacked. <code>parol_xesh</code> the same value unsalted SHA-256.</p>","predict":{"q":"How does an attacker use this?","o":["Bitta parolni topsa — 40 ta hisob ochiladi; ehtimol bu juda oddiy parol","Can ' t do anything","Opens only one account","Cannot restore the cache"],"a":0},"result":"A one-time guess is 40 accounts.","why":"In a saltless cache, the same password provides the same hash and there are ready-made hash tables of popular passwords.","more":"A random salt + slow function for each user."},
-   {"t":"Hidden button on the frontend","task":"<p>The Record diagnosis button on the patient page is hidden with CSS. API <code>POST /tashxislar</code> It only checks the token.</p>","predict":{"q":"Can the patient write a diagnosis?","o":["Yes Send the query directly","No button is visible","Only with the administrator’s permission","Your browser doesn ' t support this"],"a":0},"result":"<b>It is</b>(Elevation of privilege) and the other .","why":"The interface is not a security boundary. The server must verify the role and ownership of each API request.","more":"Each cell in the RBAC matrix is a server-side test key."},
-   {"t":"Cheksiz urinish","task":"<p>There is no limit to the number of login attempts, and an error will be returned immediately.</p>","predict":{"q":"The biggest threat?","o":["Auto-select the password (brute force)","There is no risk","Only the server is slowing down","Forgot the user password"],"a":0},"result":"Vocabulary and brute-force attacks.","why":"Bot soniyasiga minglab parolni sinab ko‘radi; ko‘p foydalanuvchilarning paroli mashhur ro‘yxatlarda bor.","more":"Temporary blocking after a series of errors, delay, 2FA (Task 6 today)."}]
+  [{"t":"Signing in with a comment","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"What happens?","o":["Signs in as sardor without a password","Syntax error","The sign-in is refused","All users are deleted"],"a":0},"result":"The password check turns into a comment — <b>sign-in without a password</b>.","why":"The query becomes <code>WHERE login = 'sardor' --' AND …</code>; everything after <code>--</code> is a comment.","more":"Defence: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — entered text never becomes SQL code."},
+   {"t":"Identical hashes","task":"<p>The database leaked. The <code>parol_xesh</code> value of 40 users is the same — SHA-256 without salt.</p>","predict":{"q":"How will an attacker use this?","o":["Cracking one password opens 40 accounts; it is probably a very simple password","Cannot do anything","Opens only one account","Cannot reverse the hashes"],"a":0},"result":"One guess — 40 accounts.","why":"With unsalted hashes the same password gives the same hash, and there are ready-made hash tables of popular passwords.","more":"A random salt for each user + a slow function."},
+   {"t":"The hidden button in the frontend","task":"<p>On the patient page the “Write a diagnosis” button is hidden with CSS. The API <code>POST /tashxislar</code> checks only the token.</p>","predict":{"q":"Can the patient write a diagnosis?","o":["Yes — by sending the request directly","No — the button is not visible","Only with the administrator’s permission","The browser does not allow it"],"a":0},"result":"<b>Yes</b>, an elevation of privilege.","why":"The interface is not a security boundary. On every API request the server must check the role and ownership.","more":"Each cell of the RBAC matrix is a server-side test case."},
+   {"t":"Unlimited attempts","task":"<p>The login form does not limit the number of attempts, and the error response comes back at once.</p>","predict":{"q":"The biggest risk?","o":["Automatically guessing the password (brute force)","There is no risk","The server only slows down","The user forgets the password"],"a":0},"result":"Dictionary and brute-force attacks.","why":"A bot tries thousands of passwords a second; many users’ passwords are in popular lists.","more":"Temporary blocking after consecutive failures, delays, 2FA (today’s task 6)."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -907,21 +907,21 @@ for n in (1_000, 20_000, 100_000):
   <p class="lead-p">8 tasks ordered from easy to hard. Tasks 3–7 are small but genuinely working models of security mechanisms.</p>
 
   <div class="w-match" data-title="1. Threat and countermeasure"><script type="application/json">
-  [["Automatically select passwords for the login form","Blocking after a series of errors, 2FA"],
-   ["Insert a -- in the login field","Parametrically SQL Queries"],
-   ["Change the id in the URL and open another card","Verify ownership on the server"],
-   ["Listening to traffic on Wi-Fi","TLS (HTTPS)"],
-   ["The employee says I haven ' t changed this price","An immutable audit log"],
-   ["Database copy was stolen and passwords were cracked","The salt + slow hash (PBKDF2, bcrypt, Argon2)"],
-   ["A departed employee’s account stayed active","Timely deletion of accounts, periodic review of roles"]]
+  [["Automatically guessing passwords in the login form","Blocking after consecutive failures, 2FA"],
+   ["Typing sardor' -- into the login field","Parameterised SQL queries"],
+   ["A patient changes the id in the URL and opens another record","Ownership check on the server"],
+   ["Eavesdropping on traffic in a Wi-Fi network","TLS (HTTPS)"],
+   ["An employee says “I did not change this grade”","An immutable audit log"],
+   ["A copy of the database was stolen and the passwords were exposed","Salt + slow hash (PBKDF2, bcrypt, Argon2)"],
+   ["A departed employee’s account stayed active","A procedure for closing accounts on time, periodic role review"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Security decisions"><script type="application/json">
-  [{"q":"HEMIS: The teacher can only change the grade within three days after the test.","o":["Conditional (attribute and time-based) authorization","Autentifikatsiya","Shifrlash","Zaxira nusxa"],"a":0,"e":"Role + condition (time, knowledge) ABAC rule over an RBAC."},
-   {"q":"Which user should the application connect to the database with?","o":["A unique user with the right actions for only the necessary tables","Superuser of the database (root)","Personal database account for each user","Parolsiz foydalanuvchi"],"a":0,"e":"The minimum privilege is that even if it's an injection, the damage will be limited."},
-   {"q":"Which error message is more secure?","o":["Invalid login or password","No such login","Password is incorrect, login is correct","SQL error: near Brien"],"a":0,"e":"Qaysi biri xatoligini aytmaslik — loginlarni terib chiqishni qiyinlashtiradi; texnik tafsilot oshkor qilinmaydi."},
-   {"q":"Should the reading of a medical record be included in an audit?","o":["Yes Access to confidential information is also controlled","No only write changes","Administrator only","Faqat tunda"],"a":0,"e":"In sensitive data, the question of \"who viewed\" is as important as \"who edited\"."},
-   {"q":"Xavf = Ehtimollik × Ta’sir. E = 2, T = 5 va E = 4, T = 3 tahdidlardan qaysi biri birinchi navbatda?","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","Ikkalasi teng","Hech qaysi"],"a":0,"e":"12 > 10. Lekin ta’siri halokatli (5) tahdidlar alohida ko‘rib chiqiladi — shkala qaror uchun yordamchi."}]
+  [{"q":"HEMIS: a teacher can change a grade only within 3 days after the exam. What kind of control is this?","o":["Conditional (attribute- and time-based) authorisation","Authentication","Encryption","Backup copy"],"a":0,"e":"Role + condition (time, ownership of the subject) — an ABAC rule on top of RBAC."},
+   {"q":"With which user should the application connect to the database?","o":["A separate user with rights only to the needed actions on the needed tables","The database superuser (root)","Each user’s personal DB account","A user with no password"],"a":0,"e":"Least privilege: even with an injection the damage is limited."},
+   {"q":"Which error message is safer?","o":["“Wrong login or password”","“There is no such login”","“Wrong password, the login is right”","“SQL error: near Brien”"],"a":0,"e":"Not saying which one is wrong makes harvesting logins harder; technical details are not disclosed."},
+   {"q":"Should reading a medical record be logged in the audit too?","o":["Yes — access to confidential data is also monitored","No — only changes are recorded","Only for the administrator","Only at night"],"a":0,"e":"For sensitive data the question “who saw it” matters as much as “who changed it”."},
+   {"q":"Risk = Likelihood × Impact. Which threat comes first: L = 2, I = 5 or L = 4, I = 3?","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","Both are equal","None of them"],"a":0,"e":"12 > 10. But threats with a catastrophic impact (5) are reviewed separately — the scale only helps the decision."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. Password policy checker" data-desc="A login and a password are entered. Check in this order: at least 12 characters; at least one digit; at least one uppercase letter; at least one lowercase letter; the login (ignoring case) must not be inside the password; the password (in lowercase) must not be on the leaked list: 12345678, qwerty123, password, parol123, 1234567890. If there are violations, print «ZAIF: …» (joined with «; »), otherwise «QABUL»." data-stdin="sardor\nqwerty123">
@@ -931,7 +931,7 @@ parol = input()
 SIZIB_CHIQQAN = {"12345678", "qwerty123", "password", "parol123", "1234567890"}
 xato = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\nToshkent2026bahor","out":"QABUL"},{"in":"sardor\nqwerty123","out":"ZAIF: kamida 12 belgi; kamida bitta katta harf; sizib chiqqan parollar ro‘yxatida"},{"in":"madina\nMadina2026Andijon","out":"ZAIF: login parol ichida bo‘lmasin","nom":"login parolda"},{"in":"aziz\nkuchliparol","out":"ZAIF: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf"},{"in":"bek\nUzumMarket!2026","out":"QABUL"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nToshkent2026bahor","out":"QABUL"},{"in":"sardor\nqwerty123","out":"ZAIF: kamida 12 belgi; kamida bitta katta harf; sizib chiqqan parollar ro‘yxatida"},{"in":"madina\nMadina2026Andijon","out":"ZAIF: login parol ichida bo‘lmasin","nom":"login in the password"},{"in":"aziz\nkuchliparol","out":"ZAIF: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf"},{"in":"bek\nUzumMarket!2026","out":"QABUL"}]</script>
   <script type="text/plain" class="yechim">
 login = input().strip()
 parol = input()
@@ -962,7 +962,7 @@ parol = input()
 tuz = input().strip()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"Parol2026!\na1b2c3d4e5f60718\n1000","out":"121a7bf0a9867f8c25a171a0b88ec17d"},{"in":"Parol2026!\n00112233445566778899aabbccddeeff\n1000","out":"54554c43e6825ab00e3b365a6a0686d8","nom":"boshqa tuz — boshqa xesh"},{"in":"parol2026!\na1b2c3d4e5f60718\n1000","out":"33aecf633d7f009552b8c9f3c33cc679","nom":"bitta harf farqi"},{"in":"Toshkent2026bahor\nffeeddccbbaa9988\n5000","out":"4d4b4aa674b260b11939a0d9c447c31a"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Parol2026!\na1b2c3d4e5f60718\n1000","out":"121a7bf0a9867f8c25a171a0b88ec17d"},{"in":"Parol2026!\n00112233445566778899aabbccddeeff\n1000","out":"54554c43e6825ab00e3b365a6a0686d8","nom":"different salt — different hash"},{"in":"parol2026!\na1b2c3d4e5f60718\n1000","out":"33aecf633d7f009552b8c9f3c33cc679","nom":"a one-letter difference"},{"in":"Toshkent2026bahor\nffeeddccbbaa9988\n5000","out":"4d4b4aa674b260b11939a0d9c447c31a"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 parol = input()
@@ -991,7 +991,7 @@ if qator:
 else:
     print("Login yoki parol noto‘g‘ri")
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\nBahor2026!","out":"Xush kelibsiz, Aliyev Sardor","nom":"to‘g‘ri kirish"},{"in":"sardor' --\nnimadir","out":"Login yoki parol noto‘g‘ri","nom":"izoh bilan in’eksiya"},{"in":"' OR '1'='1' --\nx","out":"Login yoki parol noto‘g‘ri","nom":"OR 1=1 in’eksiya"},{"in":"madina\nKuz2026","out":"Login yoki parol noto‘g‘ri","nom":"noto‘g‘ri parol"},{"in":"O'Brien\nx","out":"Login yoki parol noto‘g‘ri","nom":"apostrofli login xato bermasin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nBahor2026!","out":"Xush kelibsiz, Aliyev Sardor","nom":"successful login"},{"in":"sardor' --\nnimadir","out":"Login yoki parol noto‘g‘ri","nom":"injection with a comment"},{"in":"' OR '1'='1' --\nx","out":"Login yoki parol noto‘g‘ri","nom":"OR 1=1 injection"},{"in":"madina\nKuz2026","out":"Login yoki parol noto‘g‘ri","nom":"wrong password"},{"in":"O'Brien\nx","out":"Login yoki parol noto‘g‘ri","nom":"a login with an apostrophe must not cause an error"}]</script>
   <script type="text/plain" class="yechim">
 import sqlite3, hashlib
 def xesh(p):
@@ -1020,7 +1020,7 @@ for _ in range(n):
     vaqt, natija = input().split()
     vaqt = int(vaqt)
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nBLOK\nKIRDI\nXATO"},{"in":"4\n0 xato\n1 ok\n2 xato\n3 xato","out":"XATO\nKIRDI\nXATO\nXATO","nom":"muvaffaqiyat nollaydi"},{"in":"5\n10 xato\n10 xato\n11 xato\n25 ok\n26 ok","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nKIRDI","nom":"blok chegarasi 26"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nBLOK\nKIRDI\nXATO"},{"in":"4\n0 xato\n1 ok\n2 xato\n3 xato","out":"XATO\nKIRDI\nXATO\nXATO","nom":"success resets the counter"},{"in":"5\n10 xato\n10 xato\n11 xato\n25 ok\n26 ok","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nKIRDI","nom":"lockout boundary 26"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ketma = 0
@@ -1110,7 +1110,7 @@ for _ in range(m):
     else:
         print("RAD")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish","out":"RAD\nRUXSAT\nRUXSAT\nRAD"},{"in":"1\nbemor karta_oqish\n2\nbemor karta\nbemor oqish","out":"RAD\nRAD","nom":"qism-satr ruxsat emas!"},{"in":"2\nregistrator qabul_yaratish\nadmin *\n2\nregistrator qabul_yaratish\nadmin tashxis_yozish","out":"RUXSAT\nRUXSAT"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish","out":"RAD\nRUXSAT\nRUXSAT\nRAD"},{"in":"1\nbemor karta_oqish\n2\nbemor karta\nbemor oqish","out":"RAD\nRAD","nom":"a substring is not a permission!"},{"in":"2\nregistrator qabul_yaratish\nadmin *\n2\nregistrator qabul_yaratish\nadmin tashxis_yozish","out":"RUXSAT\nRUXSAT"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 rollar = {}
@@ -1156,9 +1156,9 @@ m = int(input())
 # so‘rovlarni qayta ishlang
     </script>
     <script type="application/json" class="testlar">[
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor","out":"RUXSAT\nRAD: huquq\nRUXSAT\nRAD: huquq\nRUXSAT\nRAD: foydalanuvchi yo‘q\nAudit: 3 ruxsat, 3 rad","nom":"rollar va egalik"},
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor parol1 karta_oqish sardor\nsardor parol2 karta_oqish sardor\nsardor Bahor2026!x karta_oqish sardor\nsardor a karta_oqish sardor\nsardor b karta_oqish sardor\nsardor c karta_oqish sardor","out":"RAD: parol\nRAD: parol\nRUXSAT\nRAD: parol\nRAD: parol\nRAD: parol\nAudit: 1 ruxsat, 5 rad","nom":"to‘g‘ri parol hisoblagichni nollaydi"},
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n5\ndr_karimova x tashxis_yozish sardor\ndr_karimova y tashxis_yozish sardor\ndr_karimova z tashxis_yozish sardor\ndr_karimova Shifo2026!z tashxis_yozish sardor\nreg_ali Navbat2026!q qabul_yaratish sardor","out":"RAD: parol\nRAD: parol\nRAD: parol\nRAD: bloklangan\nRUXSAT\nAudit: 1 ruxsat, 4 rad","nom":"bloklangan — to‘g‘ri parol ham yordam bermaydi"}
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor","out":"RUXSAT\nRAD: huquq\nRUXSAT\nRAD: huquq\nRUXSAT\nRAD: foydalanuvchi yo‘q\nAudit: 3 ruxsat, 3 rad","nom":"roles and ownership"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor parol1 karta_oqish sardor\nsardor parol2 karta_oqish sardor\nsardor Bahor2026!x karta_oqish sardor\nsardor a karta_oqish sardor\nsardor b karta_oqish sardor\nsardor c karta_oqish sardor","out":"RAD: parol\nRAD: parol\nRUXSAT\nRAD: parol\nRAD: parol\nRAD: parol\nAudit: 1 ruxsat, 5 rad","nom":"a correct password resets the counter"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n5\ndr_karimova x tashxis_yozish sardor\ndr_karimova y tashxis_yozish sardor\ndr_karimova z tashxis_yozish sardor\ndr_karimova Shifo2026!z tashxis_yozish sardor\nreg_ali Navbat2026!q qabul_yaratish sardor","out":"RAD: parol\nRAD: parol\nRAD: parol\nRAD: bloklangan\nRUXSAT\nAudit: 1 ruxsat, 4 rad","nom":"locked — even the correct password does not help"}
     ]</script>
     <script type="text/plain" class="yechim">
 import hashlib
@@ -1205,11 +1205,11 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The patient has changed the id in the URL and opened a different patient card.","o":["Elevation of privilege and information disclosure","Denial of service","Repudiation","Tampering"],"a":0,"e":"Unauthorized access to resources and disclosure of confidential information."},
-   {"q":"The correct way to store passwords?","o":["The salt + slow hash function (PBKDF2, bcrypt, Argon2)","Encryption with AES","MD5","Base64"],"a":0,"e":"One-way, separate salt for each user, slowly."},
-   {"q":"Basic protection against SQL injection?","o":["Parametrlangan so‘rovlar","Delete apostrophes from input","Faqat HTTPS","Uzun parollar"],"a":0,"e":"Ma’lumot va kod alohida uzatiladi; filtrlash — qo‘shimcha, lekin ishonchsiz chora."},
-   {"q":"A decision based on the principle of least privilege?","o":["The registry cannot view the diagnostics","Administrator of all employees","Patient sees other patients","The application will connect to the database as root"],"a":0,"e":"You don't give the task rights it doesn't need."},
-   {"q":"The main measure against the threat of repudiation?","o":["An immutable audit log","Rate limit","Kesh","Kontrastli dizayn"],"a":0,"e":"It gives you the opportunity to prove who did what, when."}]
+  [{"q":"A patient changed the id in the URL and opened another patient’s record. In STRIDE this is mainly…","o":["Elevation of privilege and Information disclosure","Denial of service","Repudiation","Tampering"],"a":0,"e":"Access to a resource without permission and disclosure of confidential data."},
+   {"q":"The right way to store passwords?","o":["Salt + a slow hash function (PBKDF2, bcrypt, Argon2)","Encryption with AES","MD5","Base64"],"a":0,"e":"One-way, a separate salt per user, slow."},
+   {"q":"The main defence against SQL injection?","o":["Parameterised queries","Removing apostrophes from the input","HTTPS only","Long passwords"],"a":0,"e":"Data and code are passed separately; filtering is an extra but unreliable measure."},
+   {"q":"Which decision follows the least privilege principle?","o":["A receptionist cannot see diagnoses","All staff are administrators","A patient sees other patients","The application connects to the database as root"],"a":0,"e":"A permission the task does not need is not given."},
+   {"q":"The main measure against the “Repudiation” threat?","o":["An immutable audit log","Rate limit","Cache","High-contrast design"],"a":0,"e":"It makes it possible to prove who did what and when."}]
   </script></div>
 </section>
 
@@ -1231,18 +1231,18 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Analyzing methods of security, testing and system quality assessment in information systems”</b> (12 hours). In this practical class you complete its first part, <b>security</b> (testing and quality are in Practical class 20). For your variant, prepare: assets and their CIA rating, a DFD with trust boundaries, a STRIDE threat register (at least 8 threats, L×I and countermeasure), an RBAC matrix, and an authentication and audit policy.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Avtovokzal: kassir, dispetcher, yo‘lovchi, haydovchi; to‘lov va chipta qaytarish.",
-   "Poliklinika: bemor, registrator, shifokor, laborant, bosh shifokor; tibbiy karta.",
-   "Marketplays: the buyer, the seller, the moderator, the courier, the support worker.",
-   "It's a system like HEMIS: student, teacher, dean, accountant and administrator.",
-   "Kutubxona: o‘quvchi, kutubxonachi, mudir; jarima va shaxsiy ma’lumotlar.",
-   "Mehmonxona: mehmon, administrator, tozalovchi, buxgalter; pasport ma’lumotlari.",
-   "Ovqat yetkazish: mijoz, restoran, kuryer, operator; manzillar va to‘lovlar.",
-   "The school bus: the student, the instructor, the examination board, the cashier.",
-   "Dorixonalar tarmog‘i: farmatsevt, omborchi, menejer; retseptli dorilar nazorati.",
-   "Fitnes-klub: a’zo, murabbiy, administrator; turniket va biometrik ma’lumot (shartli).",
-   "Transport kartasi: yo‘lovchi, kassir, nazoratchi, tahlilchi; safarlar tarixi maxfiyligi.",
-   "Konferensiya: ishtirokchi, ma’ruzachi, taqrizchi, tashkilotchi; anonim taqriz."]
+  ["Bus station: cashier, dispatcher, passenger, driver; payment and ticket refund.",
+   "Polyclinic: patient, registrar, doctor, lab technician, chief physician; medical record.",
+   "Marketplace: buyer, seller, moderator, courier, support agent.",
+   "A HEMIS-like system: student, teacher, dean’s office, accounting, administrator.",
+   "Library: reader, librarian, head; fines and personal data.",
+   "Hotel: guest, administrator, cleaner, accountant; passport data.",
+   "Food delivery: customer, restaurant, courier, operator; addresses and payments.",
+   "Driving school: learner, instructor, examination board, cashier.",
+   "Pharmacy chain: pharmacist, storekeeper, manager; control of prescription drugs.",
+   "Fitness club: member, trainer, administrator; turnstile and biometric data (hypothetical).",
+   "Transport card: passenger, cashier, inspector, analyst; privacy of the ride history.",
+   "Conference: participant, speaker, reviewer, organiser; anonymous peer review."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1462,7 +1462,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1585,7 +1585,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 terms used to document software structure.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Komponent (component)","d":"The part of a program that has a specific function, serves an interface and can be replaced: <b>Order service</b>, <b>Continued Adapter</b>."},
-   {"t":"Interfeys (shartnoma)","d":"Komponent tashqariga beradigan operatsiyalar to‘plami: <code>tolov_yarat(summa, buyurtma_id)</code>. Ichki tuzilish yashiriladi (inkapsulyatsiya)."},
-   {"t":"Layered architecture","d":"The code is divided into layers by responsibilities: presentation → business logic → data access."},
-   {"t":"Dependency rule","d":"The bottom layer doesn't know about the top layer. is a violation if the repository calls the controller."},
-   {"t":"Coupling and cohesion","d":"Coupling — modullar orasidagi bog‘liqlik darajasi (kam bo‘lishi kerak); cohesion — modul ichidagi vazifalarning bir-biriga yaqinligi (yuqori bo‘lishi kerak)."},
-   {"t":"The instability metric","d":"<code>I = Ce / (Ca + Ce)</code>: Ce — modul bog‘liq bo‘lgan tashqi modullar, Ca — unga bog‘liq modullar. I = 0 — barqaror (ko‘pchilik unga tayanadi), I = 1 — beqaror."},
-   {"t":"C4 modeli","d":"Describe the architecture at 4 levels: Context (the system and its external world), Container (applications, databases), Component (parts within a container), Code (classes)."},
-   {"t":"ADR (Architectural Decision Record)","d":"A summary of the architectural decision: context, decision, considered alternatives, consequences."}
+   {"t":"Component","d":"A replaceable part of a program that has a clear task and serves through an interface: <b>BuyurtmaXizmati</b>, <b>TolovAdapteri</b>."},
+   {"t":"Interface (contract)","d":"The set of operations a component exposes: <code>tolov_yarat(summa, buyurtma_id)</code>. The internal structure is hidden (encapsulation)."},
+   {"t":"Layered architecture","d":"Code is divided into layers by responsibility: presentation → business logic → data access. Dependencies point only from top to bottom."},
+   {"t":"Dependency rule","d":"A lower layer knows nothing about an upper layer. If a repository calls a controller, the rule is broken."},
+   {"t":"Coupling and cohesion","d":"Coupling is the degree of dependency between modules (should be low); cohesion is how closely the tasks inside a module belong together (should be high)."},
+   {"t":"Instability metric","d":"<code>I = Ce / (Ca + Ce)</code>: Ce is the number of outside modules the module depends on, Ca the modules that depend on it. I = 0 — stable (many rely on it), I = 1 — unstable."},
+   {"t":"C4 model","d":"Describing the architecture at 4 levels: Context (the system and the outside world), Container (applications, databases), Component (parts inside a container), Code (classes)."},
+   {"t":"ADR (Architecture Decision Record)","d":"A short record of an architectural decision: context, decision, alternatives considered, consequences. It answers “Why did we do it this way?”"}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Where does MVC fit in?</span><p>MVC (Model–View–Controller) is a pattern <b>inside the presentation layer</b>: it separates the user interface from the data model. Layered architecture, in contrast, divides the whole system. In many web frameworks (Django, Laravel, Spring MVC) the “Controller” is in the presentation layer, while the “Model” connects to the business and data layers.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Microservices are always better architecture than monolith.","a":false,"e":"Microservices increase operational complexity, and a well-designed monolith is often the right choice for a small team or industry."},
-   {"s":"In a layered architecture, the data access layer should not invoke a class in the presentation layer.","a":true,"e":"This is a violation of the law of dependence: the bottom layer doesn't know what's going on above."},
-   {"s":"Beqarorlik I = 1 bo‘lgan modul — yomon modul.","a":false,"e":"I = 1 — modul boshqalarga tayanadi, unga hech kim tayanmaydi (masalan, UI). Bu tabiiy. Muammo — ko‘pchilik tayanadigan modulning beqaror bo‘lishi."},
-   {"s":"The ADR records only the selected options, not the rejected ones.","a":false,"e":"The alternatives and why they were rejected -- the most valuable part of ADR: Why didn't we do microservices a year later?"}]
+  [{"s":"Microservices are always a better architecture than a monolith.","a":false,"e":"Microservices increase operational complexity. For a small team and a simple domain a well-structured monolith is often the better choice."},
+   {"s":"In a layered architecture the data access layer must not call a class in the presentation layer.","a":true,"e":"That breaks the dependency rule: a lower layer does not know the one above."},
+   {"s":"A module with instability I = 1 is a bad module.","a":false,"e":"I = 1 means the module relies on others and nobody relies on it (for example, the UI). That is natural. The problem is when a module many rely on is unstable."},
+   {"s":"An ADR records only the chosen option, not the rejected ones.","a":false,"e":"The alternatives and why they were rejected are the most valuable part of an ADR: a year later the answer to “why didn’t we use microservices?” is here."}]
   </script></div>
 </section>
 
@@ -799,7 +799,7 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-lay'); if(!w) return;
-    var LAY=['Taqdimot','Biznes-mantiq','Ma’lumotlarga kirish','Integratsiya (adapterlar)'];
+    var LAY=['Presentation','Biznes-mantiq','Data access','Integration (adapters)'];
     var CASES=[
       {nom:'Marketpleys',c:[['BuyurtmaKontrolleri',0],['SavatchaSahifasi',0],['BuyurtmaXizmati',1],['ChegirmaQoidalari',1],['BuyurtmaOmbori',2],['MahsulotOmbori',2],['PaymeAdapter',3],['SmsAdapter',3]],
        d:[[0,2],[1,0],[2,3],[2,4],[2,5],[2,6],[4,0],[5,1],[2,7]]},
@@ -824,11 +824,11 @@ print(xizmat.rasmiylashtir(102, 5000))
       tabs.innerHTML=''; CASES.forEach(function(c,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=c.nom; b.onclick=function(){ cur=k; place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
       pool.innerHTML=''; var left=0;
       CASES[cur].c.forEach(function(c,i){ if(place[i]==null){ left++; var b=chip(i); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All components are installed Click Check</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All components are placed — press “Check”.</span>';
       lays.innerHTML='';
       LAY.forEach(function(l,k){ var d=document.createElement('div'); d.className='a17-L'; d.innerHTML='<h5>'+l+'</h5>';
         CASES[cur].c.forEach(function(c,i){ if(place[i]===k){ var b=chip(i); b.onclick=function(e){ e.stopPropagation(); delete place[i]; checked=false; render(); }; d.appendChild(b); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='First, select one of the components above.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='First choose one of the components above.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
         lays.appendChild(d); });
       draw();
     }
@@ -840,7 +840,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       if(ok<C.c.length){ checked=false; fb.innerHTML=msg.join('<br>'); draw(); return; }
       checked=true; draw();
       var v=C.d.filter(function(e){ return C.c[e[1]][1]<C.c[e[0]][1]; }).map(function(e){ return C.c[e[0]][0]+' → '+C.c[e[1]][0]; });
-      fb.innerHTML=':ik-ok: Joylashuv to‘g‘ri! Endi diagrammaga qarang: '+v.length+' ta is upwardly oriented (red):<br>'+v.join('<br>')+'<br><b>Fixed idea:</b> the lower layer does not directly invoke the upper one it communicates through an interface (port) or event.';
+      fb.innerHTML=':ik-ok: The placement is correct! Now look at the diagram: '+v.length+' dependency(ies) pointing upward (red):<br>'+v.join('<br>')+'<br><b>Idea for the fix:</b> a lower layer does not call the upper one directly — it notifies through an interface (port) or an event.';
     };
     w.querySelector('.a17-rst').onclick=function(){ place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -868,26 +868,26 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-adv'); if(!w) return;
-    var P=[['jamoa','Number of programmers (team)',2,60,6,''],['jamoalar','Number of independent teams',1,10,1,''],['murakkab','Complexity of the field (number of modules)',1,30,6,''],['farq','Difference in part load (1 is flat, 5 is very different)',1,5,2,''],['muddat','Period until the first version (month)',1,24,4,''],['devops','DevOps experience (less than 1 , greater than 5)',1,5,2,'']];
+    var P=[['jamoa','Number of developers (team)',2,60,6,''],['jamoalar','Number of independent teams',1,10,1,''],['murakkab','Domain complexity (number of modules)',1,30,6,''],['farq','Difference in load between parts (1 — even, 5 — very different)',1,5,2,''],['muddat','Time to the first version (months)',1,24,4,''],['devops','DevOps experience (1 — none, 5 — strong)',1,5,2,'']];
     var v={}; var sl=w.querySelector('.a17-sl');
     P.forEach(function(p){ v[p[0]]=p[4]; var d=document.createElement('div'); d.className='a17-s'; d.innerHTML='<label>'+p[1]+'<input type="range" min="'+p[2]+'" max="'+p[3]+'" value="'+p[4]+'"></label><span class="a17-v">'+p[4]+'</span>'; var r=d.querySelector('input'); r.oninput=function(){ v[p[0]]=+r.value; d.querySelector('.a17-v').textContent=r.value; upd(); }; sl.appendChild(d); });
     function cl(x){ return Math.max(0,Math.min(100,Math.round(x))); }
     function upd(){
       var s={
-        'Qatlamli monolit': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
-        'Modulli monolit': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
+        'Layered monolith': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
+        'Modular monolith': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
         'Mikroservislar': 10 + (v.jamoalar-1)*9 + (v.farq-1)*9 + (v.devops-1)*7 + Math.max(0,v.jamoa-20)*0.6 - Math.max(0,6-v.muddat)*5
       };
       var keys=Object.keys(s), best=keys.reduce(function(a,b){ return s[a]>=s[b]?a:b; });
       w.querySelector('.a17-res').innerHTML=keys.map(function(k){ return '<div class="a17-bar'+(k===best?' top':'')+'"><span>'+k+'</span><div class="a17-b"><i style="width:'+cl(s[k])+'%"></i></div><span>'+cl(s[k])+'</span></div>'; }).join('');
       var why=[];
-      if(v.jamoalar>=4) why.push('many independent teams it is useful to have an independent placement');
-      if(v.farq>=4) why.push('parts load is very different may need to be scaled separately');
-      if(v.devops<=2) why.push('Low DevOps experience Running a distributed system can be expensive');
-      if(v.muddat<=4) why.push('short term simple placement unit preferred');
-      if(v.murakkab>=10) why.push('the boundaries of a complex module should be strictly defined');
-      if(!why.length) why.push('parameters start from the average modular monolith, and if necessary modules can be separated later');
-      w.querySelector('.a17-why').innerHTML='<b>Tavsiya: '+best+'.</b> Asoslar: '+why.join('; ')+'.';
+      if(v.jamoalar>=4) why.push('there are many independent teams — independent deployment helps');
+      if(v.farq>=4) why.push('the load of the parts differs greatly — separate scaling may be needed');
+      if(v.devops<=2) why.push('little DevOps experience — running a distributed system is costly');
+      if(v.muddat<=4) why.push('the deadline is short — a single simple deployment unit is preferable');
+      if(v.murakkab>=10) why.push('the domain is complex — module boundaries must be strictly defined');
+      if(!why.length) why.push('the parameters are average — start with a modular monolith and split modules off later if needed');
+      w.querySelector('.a17-why').innerHTML='<b>Recommendation: '+best+'.</b> Grounds: '+why.join('; ')+'.';
     }
     upd();
   })();
@@ -910,10 +910,10 @@ print(xizmat.rasmiylashtir(102, 5000))
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Foresee the consequences of your architecture"><script type="application/json">
-  [{"t":"Sikl","task":"<p>the order module calls the store_account (to reduce the balance), and the store_account calls the order (to stop the order when the balance runs out).</p>","predict":{"q":"What's the main consequence?","o":["The two modules become effectively one module: they cannot be modified, tested or separated.","There is no problem","The system works faster","Only compilation slows down"],"a":0},"result":"The cyclic relationship two modules overlap each other.","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"Solution: The store_account announces the event of Out of stock, and the order subscribes to it (the binding is one-sided)."},
-   {"t":"SQL kontrollerda","task":"<p>Directly inside the controller <code>SELECT … FROM buyurtma</code> Now I needed the same information in another API for a mobile app.</p>","predict":{"q":"Nima bo‘ladi?","o":["SQL and business rules are moved to the second controller Duplicates and inconsistencies","None Controller is reused","The database caches automatically","Mobile app not working"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"The presentation layer also served as data entry and business logic (low cohesion, no layer boundary).","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
-   {"t":"Microservice and transaction","task":"<p>Order and Pay are separate microservices, each with its own database. The payment is successful, but the order service crashes at that moment.</p>","predict":{"q":"What's the status of the data?","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","Both will be automatically cancelled","The base transaction returns all","This may not be a problem"],"a":0},"result":"Distributed mismatch: a single transaction does not involve two databases.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"The hidden cost of these microservices is obviously written in the ADR."},
-   {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["A stable module is linked to an unstable external library 12 modules are at risk if the payment changes","Hech narsa","Slowing down general module only","Payme tezlashadi"],"a":0},"result":"Ce went from 0 to 1, the most reliable module became dependent on an external provider.","why":"Principle of stable dependencies: a module should only rely on modules that are more stable than it.","more":"The plug should only stay inside the adapters."}]
+  [{"t":"Loop","task":"<p>The buyurtma module calls ombor_hisobi (to reduce the stock), and ombor_hisobi calls buyurtma (to stop orders when the stock runs out).</p>","predict":{"q":"What is the main consequence?","o":["The two modules in effect become one: they cannot be changed, tested or separated on their own","There is no problem","The system runs faster","Only compilation gets slower"],"a":0},"result":"A cyclic dependency — the two modules are “stuck together”.","why":"If one changes, the other must be retested too; splitting them into separate services is impossible.","more":"Solution: ombor_hisobi publishes a “Stock ran out” event and buyurtma subscribes to it (the dependency goes one way)."},
+   {"t":"SQL in the controller","task":"<p>A <code>SELECT … FROM buyurtma</code> is written directly inside a controller. Now the same data is also needed in another API for a mobile app.</p>","predict":{"q":"What happens?","o":["SQL and business rules get copied into the second controller — duplication and inconsistency","Nothing — the controller is reused","The database caches automatically","The mobile app will not work"],"a":0},"result":"The code is duplicated; if a rule changes in one place, the other stays old.","why":"The presentation layer has also been doing data access and business logic (low cohesion, no layer boundary).","more":"The query goes to the repository, the rules to a service; both controllers call the service."},
+   {"t":"Microservices and transactions","task":"<p>Order and payment are separate microservices, each with its own database. The payment succeeded, but the order service crashed at that very moment.</p>","predict":{"q":"What is the state of the data?","o":["Money taken, no order — inconsistency; a compensation mechanism is needed","Both are cancelled automatically","The database transaction rolls everything back","No problem is possible"],"a":0},"result":"Distributed inconsistency: one transaction does not cover two databases.","why":"Microservices have no single ACID transaction; a saga pattern, retries and compensation (refunding the money) must be designed.","more":"This is the “hidden price” of microservices — it must be written in the ADR. In Practical class 18 we continue with a message queue."},
+   {"t":"Stable module","task":"<p><code>umumiy</code> is used by 12 modules (Ca = 12), and it depends on nothing itself (Ce = 0). A programmer imported the Payme library into it “to make things quicker”.</p>","predict":{"q":"What changes?","o":["A stable module is now tied to an unstable external library — if Payme changes, 12 modules are at risk","Nothing","Only the umumiy module gets slower","Payme gets faster"],"a":0},"result":"Ce rose from 0 to 1; the most relied-upon module became dependent on an external provider.","why":"The stable dependencies principle: a module should depend only on modules more stable than itself.","more":"Payme must stay only inside tolov/adapterlar."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -935,22 +935,22 @@ print(xizmat.rasmiylashtir(102, 5000))
   <p class="lead-p">8 tasks ordered from easy to hard. Tasks 3–5 are small “linters” for architecture analysis: in real projects they are used as automated checks.</p>
 
   <div class="w-match" data-title="1. The concept of architecture, with an example"><script type="application/json">
-  [["Taqdimot qatlami","OrderController: Receives and responds to HTTP requests"],
-   ["Biznes-mantiq qatlami","Discounted rates: free delivery over 500 000 soums"],
-   ["Access to data layer","Order Ombori: writes and reads the order to a database"],
-   ["Integratsiya adapteri","PaymeAdapter: communicates with the provider API"],
-   ["Port (interfeys)","TolovPorti: yarat(summa, buyurtma_id)"],
-   ["ADR","A document that answers the question \"Why a modular monolith and not a microservice?\""],
-   ["C4 konteyner diagrammasi","mobile app, API app, database, message queue and the connection between them"]]
+  [["Presentation layer","BuyurtmaKontrolleri: receives the HTTP request and returns the response"],
+   ["Business logic layer","ChegirmaQoidalari: free delivery above 500,000 soum"],
+   ["Data access layer","BuyurtmaOmbori: writes and reads orders in the database"],
+   ["Integration adapter","PaymeAdapter: talks to the provider’s API"],
+   ["Port (interface)","TolovPorti: yarat(summa, buyurtma_id)"],
+   ["ADR","A document answering “Why a modular monolith and not microservices?”"],
+   ["C4 container diagram","mobile app, API application, database, message queue and the communication between them"]]
   </script></div>
 
   <div class="w-order" data-title="2. The procedure for developing software structure"><script type="application/json">
-  ["Identifying system boundaries and external actors (C4 context)",
-   "Separation of the placement units containers (annexes, bases, queues)",
-   "Divide the main container into components and write out responsibilities",
-   "Layering components and defining interfaces",
-   "Check for correlations: cycles, upward relationships, and metrics",
-   "Writing decisions and alternatives to the ADR"]
+  ["Define the system boundary and external actors (C4 context)",
+   "Separate the deployment units — containers (applications, databases, queues)",
+   "Split the main container into components and write their responsibilities",
+   "Place the components in layers and define the interfaces",
+   "Check the dependencies: cycles, upward dependencies, metrics",
+   "Record decisions and alternatives in an ADR"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. Coupling metrics: Ca, Ce, I" data-desc="The first line contains n, the number of dependencies, followed by n lines “A B” (module A depends on B, that is, calls it). For each module (in alphabetical order of names), print «modul: Ca=… Ce=… I=…»; give I to 2 decimals, and if Ca + Ce = 0, then I = 0." data-stdin="5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth">
@@ -979,7 +979,7 @@ for m in sorted(modullar):
 import heapq
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"uchburchak sikl"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"takroriy qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"triangular cycle"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"duplicate row"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 n = int(input())
@@ -1013,7 +1013,7 @@ else:
 k = int(input())
 qatlam = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"toza arxitektura"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"bir qatlam ichida — qatlam qoidasi buzilmaydi (lekin sikl!)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"clean architecture"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"within one layer — the layer rule is not broken (but it is a cycle!)"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1031,19 +1031,19 @@ print("Buzilishlar:", soni)
   </script></div>
 
   <div class="w-quiz" data-title="6. Situation: an architectural decision"><script type="application/json">
-  [{"q":"Regional polyclinic: 3 developers, three months to go, small and flat load.","o":["Layered (or modular) monolith","20 ta mikroservis","Separate server for each screen","Serverless features and 5 different databases"],"a":0,"e":"A small team, short lead time, a flat load monolithic simplicity prevails."},
-   {"q":"The catalog search on Marketplace is loaded 20 times during the promotional days, and the order module hardly changes.","o":["Separate catalog search to a separate scalable service","Move the entire system to a single , more powerful server","Delete the search","Doing nothing"],"a":0,"e":"The basis for separating subgroups and independent groups with different loads."},
-   {"q":"At HEMIS, the evaluation rules change every year.","o":["In the separate component Pricing rules of business logic layer (adjustable)","On each controller","Scattered in database triggers","Frontend JavaScript code is"],"a":0,"e":"Change is cheap when the only thing that changes is in one place."},
-   {"q":"The API for the fiscal check system at a bus station changes frequently.","o":["Hide behind the port + adapter","Use its classes directly throughout the code","Copy the API and paste it into your code","Give up the check"],"a":0,"e":"Tashqi o‘zgaruvchanlik — adapter ichida; biznes-mantiq barqaror qoladi."},
-   {"q":"How do you control the boundaries of a module in a modular monolith?","o":["Architectural tests / linter: automatically checks for banned imports","Oral agreement only","Write all modules to a single file","Cancel the code check"],"a":0,"e":"Today's 3×5 assignments are simplified versions of those same linters."}]
+  [{"q":"Regional polyclinic: 3 developers, must launch in 3 months, small and even load. The most suitable style?","o":["A layered (or modular) monolith","20 microservices","A separate server for each screen","Serverless functions and 5 different databases"],"a":0,"e":"A small team, a short deadline, even load — the simplicity of a monolith wins."},
+   {"q":"In a marketplace the catalogue search gets 20 times the load on sale days, while the order module barely changes. There are 6 teams. Which decision is justified?","o":["Split catalogue search into a separately scalable service","Move the whole system to one more powerful server","Switch search off","Doing nothing"],"a":0,"e":"A part with a different load and independent teams are grounds for splitting."},
+   {"q":"In HEMIS the grading regulations change every year. Where should the rules be?","o":["In a separate “grading rules” component of the business logic layer (configurable)","In every controller","Scattered across database triggers","In the frontend JavaScript code"],"a":0,"e":"If the changing thing is in one place, change is cheap."},
+   {"q":"At a bus station the fiscal receipt system’s API changes often. How do you protect yourself?","o":["Hide it behind an adapter (port + adapter)","Use its classes directly all over the code","Copy the API into your own code","Give up on receipts"],"a":0,"e":"External volatility stays inside the adapter; the business logic remains stable."},
+   {"q":"How can module boundaries be controlled in a modular monolith?","o":["Architecture tests / linter: automatically checking forbidden imports","Only a verbal agreement","Writing all modules in one file","Cancelling code review"],"a":0,"e":"Today’s tasks 3–5 are simple versions of exactly such linters."}]
   </script></div>
 
   <div class="w-tf" data-title="7. Check the dependency rule"><script type="application/json">
-  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"Presentation → business logic: down, consistent with the rule."},
-   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"Access to data → presentation: up, rule violation."},
-   {"s":"this feature has been enabled .","a":true,"e":"Both rely on abstraction and dependence inversion."},
-   {"s":"ReminderService → DoctorSchedulePage (called the page method)","a":false,"e":"Biznes-mantiq UI ni bilmasligi kerak; xabar hodisa yoki javob orqali qaytadi."},
-   {"s":"Controller → Warehouse (bypassing the service directly)","a":false,"e":"In a strictly layered model, it is forbidden to \"skip\" the layer: rules are skipped. Some projects allow this with ADRs for read-only requests."}]
+  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"Presentation → business logic: downward, follows the rule."},
+   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"Data access → presentation: upward, the rule is broken."},
+   {"s":"NavbatXizmati → SmsPorti (interface), SmsAdapter → SmsPorti","a":true,"e":"Both depend on an abstraction — Dependency Inversion."},
+   {"s":"EslatmaXizmati → ShifokorJadvaliSahifasi (calls a method of the page)","a":false,"e":"Business logic must not know the UI; the message returns as an event or a response."},
+   {"s":"Controller → Repository (bypassing the service, directly)","a":false,"e":"In a strict layered model “skipping” a layer is forbidden: the rules get bypassed. Some projects allow it for read-only queries through an ADR."}]
   </script></div>
 
   <h3>8. Project artifact: the “Software structure” section</h3>
@@ -1131,7 +1131,7 @@ n = int(input())
 qirralar = [tuple(input().split()) for _ in range(n)]
 # 1) buzilishlar  2) sikl  3) metrikalar
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"marketpleys"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"toza, teng I da alifbo"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"bir qatlamdagi sikl"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"marketplace"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"clean, equal I sorted alphabetically"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"cycle within one layer"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1189,11 +1189,11 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In a layered architecture, which direction should the relationship be?","o":["From top layer to bottom layer","Quyidan yuqoriga","Istalgan yo‘nalishda","Within a single layer only"],"a":0,"e":"The bottom layer doesn't know what's up there."},
-   {"q":"Modul uchun Ca = 3, Ce = 1. Beqarorlik I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
-   {"q":"Where should I put the code to work with Payme?","o":["At the integration layer, you're going to use an adapter and business logic is going to use a port interface.","Kontrollerga","Triggering the database","Copy to each service"],"a":0,"e":"Port + adapter: If you change provider, only the adapter changes."},
-   {"q":"What does the second level of C4 represent?","o":["Containers: applications, databases, queues and the connections between them","Classes and Methods","Faqat foydalanuvchilarni","Server room layout"],"a":0,"e":"Context → Container → Component → Code is the name of the file."},
-   {"q":"What's one of the most valuable parts of ADR?","o":["Considered alternatives and reasons for rejection","Muallifning ismi","Font and Color","Number of code lines"],"a":0,"e":"That's the context in which you might reconsider a decision in the future."}]
+  [{"q":"In which direction should dependencies go in a layered architecture?","o":["From the upper layer to the lower","From bottom to top","In any direction","Only within one layer"],"a":0,"e":"A lower layer does not know the one above it."},
+   {"q":"For a module Ca = 3, Ce = 1. Instability I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
+   {"q":"Where is it right to put the code that works with Payme?","o":["In an adapter in the integration layer, with business logic using the port interface","To the controller","In a database trigger","As a copy in every service"],"a":0,"e":"Port + adapter: if the provider changes, only the adapter changes."},
+   {"q":"What does the second level of the C4 model show?","o":["Containers: applications, databases, queues and the communication between them","Classes and methods","Only the users","The server room plan"],"a":0,"e":"Context → Container → Component → Code."},
+   {"q":"What is one of the most valuable parts of an ADR?","o":["The alternatives considered and why they were rejected","The author’s name","Font and colour","The number of lines of code"],"a":0,"e":"When the decision is revisited in the future, the context is here."}]
   </script></div>
 </section>
 
@@ -1215,18 +1215,18 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Studying the software structure of an information system and the organization of data exchange”</b> (12 hours). In this practical class you complete its first part, the <b>software structure</b> (the second part is in Practical class 18). For your variant, prepare: C4 context and container diagrams, a component diagram of the main container, a table of component responsibilities, a dependency analysis (Ca/Ce/I) and one ADR.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The bus ticketing system: the cash register, online sales, payment, fiscal checks and a driver app.",
-   "The outpatient queue system: a note, an appointment with the doctor, an SMS reminder, a medical card.",
-   "Marketplays: catalog, shopping cart, ordering, payment, logistics and the sales office.",
-   "It's like HEMIS: the contingent, the syllabus, the evaluation, the timetable, the reports.",
-   "The library system: catalogs, give/take backs, fines, and electronic resources are all there.",
-   "The booking system of the hotel: rooms, reservation, payment, check-in, cleaning service.",
-   "Delivery of food: the restaurant panel, the customer app, the courier app, payment.",
-   "Auto school: groups, schedule of practical classes, exams, fees.",
-   "The pharmacy chain: warehousing, sales, prescription testing, and suppliers.",
-   "Fitness club: subscriptions, schedule of classes, admission fee.",
-   "The city transport card: filling, validators, tariff calculation and reports.",
-   "The conference system: registration, reviews of the lectures, the program, and certificates."]
+  ["Bus station ticket system: ticket desk, online sales, payment, fiscal receipt, driver app.",
+   "Polyclinic queue system: booking, doctor schedule, SMS reminder, medical record.",
+   "Marketplace: catalogue, cart, order, payment, logistics, seller account.",
+   "A HEMIS-like system: student body, curriculum, grading, timetable, reports.",
+   "Library system: catalogue, lending/return, fines, electronic resources.",
+   "Hotel booking system: rooms, booking, payment, check-in, housekeeping.",
+   "Food delivery: restaurant panel, customer app, courier app, payment.",
+   "Driving school: groups, practical lesson schedule, exams, payments.",
+   "Pharmacy chain: warehouse, sales, prescription check, suppliers.",
+   "Fitness club: memberships, class schedule, entry turnstile, payment.",
+   "City transport card: top-ups, validators, fare calculation, reports.",
+   "Conference system: registration, paper review, programme, certificates."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1446,7 +1446,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1569,7 +1569,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

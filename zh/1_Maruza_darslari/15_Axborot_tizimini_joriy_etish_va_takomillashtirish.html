@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "atl", "title": "信息系统的部署与改进", "lead": "代码写完了，测试全绿了，验收单也签了。很多人以为项目到此结束——其实系统的生命才刚刚开始。本课我们借助模拟器和计算器，学习信息系统上线实施策略（一次性切换、并行、分阶段、试点）、数据迁移和用户培训、系统运行的监控与评估（监控、SLI/SLO、错误预算、KPI），以及维护类型、技术债务和通过现代化改造实现演进。", "duration": "2 个学时（80 分钟）", "goals": ["解释信息系统实施的内容与阶段（准备、培训、迁移、试运行、验收）", "从风险、成本和工期方面比较一次性切换、并行、分阶段和试点实施策略，并根据具体情况做出选择", "规划数据迁移，并编写数据清洗和核对（reconciliation）查询", "运用监控、“黄金指标”、SLI/SLO/SLA和错误预算等概念评价系统运行状况", "为实施后评审（PIR）选择技术KPI和业务KPI", "在实践中区分四类维护（纠正性、适应性、完善性、预防性）、技术债务和语义化版本控制", "论证遗留系统现代化改造方法（如“绞杀者模式”（strangler fig））以及系统退役方案"], "plan": ["信息系统的落地实施", "系统运行的监控与评价", "信息系统的发展与完善"], "file": "15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "atl", "title": "信息系统的部署与改进", "lead": "代码写完了，测试全绿了，验收单也签了。很多人以为项目到此结束——其实系统的生命才刚刚开始。本课我们借助模拟器和计算器，学习信息系统上线实施策略（一次性切换、并行、分阶段、试点）、数据迁移和用户培训、系统运行的监控与评估（监控、SLI/SLO、错误预算、KPI），以及维护类型、技术债务和通过现代化改造实现演进。", "duration": "2课时（80分钟）", "goals": ["解释信息系统实施的内容与阶段（准备、培训、迁移、试运行、验收）", "从风险、成本和工期方面比较一次性切换、并行、分阶段和试点实施策略，并根据具体情况做出选择", "规划数据迁移，并编写数据清洗和核对（reconciliation）查询", "运用监控、“黄金指标”、SLI/SLO/SLA和错误预算等概念评价系统运行状况", "为实施后评审（PIR）选择技术KPI和业务KPI", "在实践中区分四类维护（纠正性、适应性、完善性、预防性）、技术债务和语义化版本控制", "论证遗留系统现代化改造方法（如“绞杀者模式”（strangler fig））以及系统退役方案"], "plan": ["信息系统的落地实施", "系统运行的监控与评价", "信息系统的发展与完善"], "file": "15_Axborot_tizimini_joriy_etish_va_takomillashtirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"实现，部署","d":"将开发的信息系统融入到组织的实际活动中：将基础设施，数据，人员和流程转移到新系统."},
-   {"t":"数据迁移","d":"清理，修改和转移旧系统或资源中的数据到新的系统结构并验证其正确性."},
-   {"t":"引入一个试点","d":"首先在组织的某个部分 （例如学院，分支机构，车站） 启动系统，然后试点扩展到其他部门."},
-   {"t":"Tajribaviy ekspluatatsiya","d":"在现实环境下，但在有限的时间和监控之下， 发现漏洞并准备接受测试."},
-   {"t":"Monitoring","d":"持续收集，显示系统的技术和业务指标，并在异常时发出警告."},
-   {"t":"SLI / SLO / SLA 没有","d":"SLI — o‘lchanadigan ko‘rsatkich (muvaffaqiyatli so‘rovlar ulushi); SLO — unga ichki maqsad (99,9%); SLA — mijoz bilan rasmiy shartnoma va buzilganda javobgarlik."},
-   {"t":"错误预算（error budget）","d":"SLO 允许的故障时间： 30 天 99.9% 的 SLO 大约 43 分钟.当预算耗尽时，重点是稳定性而不是新功能."},
-   {"t":"进行维护","d":"修改现有系统以纠正错误，适应环境，改善和防止故障."},
-   {"t":"技术债务（technical debt）","d":"对于速度而言，这是一组被认为是\"暂时的\"解决方案：它们会使每次变化更为昂贵 （百分比） 并需要处理 （本钱）."},
-   {"t":"现代化 （遗产现代化）","d":"逐步将已过时的系统转换为新的架构和技术 （重新配置，改造，重写或更换）."}
+   {"t":"实施（implementation、deployment）","d":"将开发好的信息系统投入组织的实际业务：把基础设施、数据、人员和流程转移到新系统。"},
+   {"t":"数据迁移","d":"对旧系统或各数据源中的数据进行清洗和转换，迁移到新系统的结构中，并验证其正确性。"},
+   {"t":"试点实施","d":"先在组织的一部分（一个院系、分支机构或车站）启用系统，再根据经验推广到其他部分。"},
+   {"t":"试运行","d":"在真实环境中、但在限定期限和监控下运行系统，以发现问题并为验收测试做准备的阶段。"},
+   {"t":"监控","d":"持续采集并展示系统的技术指标和业务指标，在偏离正常范围时发出告警。"},
+   {"t":"SLI / SLO / SLA","d":"SLI 是可度量的指标（成功请求占比）；SLO 是该指标的内部目标（99.9%）；SLA 是与客户签订的正式协议，违反时要承担责任。"},
+   {"t":"错误预算（error budget）","d":"SLO 允许的故障量：SLO 为 99.9% 时，30 天内约 43 分钟。预算耗尽后，重点从新功能转向稳定性。"},
+   {"t":"维护（maintenance）","d":"为纠正错误、适应环境、改进功能和预防故障而对已实施系统进行修改的活动。"},
+   {"t":"技术债务（technical debt）","d":"为了求快而采用的一系列“临时”方案：它们使之后的每次修改都更昂贵（“利息”），并且需要返工（“本金”）。"},
+   {"t":"现代化改造（legacy modernization）","d":"将过时的系统逐步迁移到新的架构和技术上（重新托管、重构、重写或替换）。"}
   ]
   </script></div>
 </section>
@@ -710,7 +710,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-raketa: 上线实施策略模拟器</h4>
     <div class="m15-lb">KEYS</div><div class="m15-bt cs"></div>
-    <div class="m15-lb">STRATEGIYA</div><div class="m15-bt st"></div>
+    <div class="m15-lb">战略</div><div class="m15-bt st"></div>
     <svg viewBox="0 0 720 200" class="m15-g" role="img" aria-label="实施进度表"></svg>
     <div class="m15-k"></div>
     <div class="m15-o"></div>
@@ -718,19 +718,19 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m15-joriy'); if(!w) return;
-    var C=['统一系统：12个学院，20，000名学生','医生诊所：40名员工，通过纸质日志','路线图： 3个省份的14个车站','内部报告模块： 5 名用户'];
+    var C=['UniTizim：12 个院系，20 000 名学生','Shifo 诊所：40 名员工，从纸质登记簿过渡','Yo‘lChipta：3 个州的 14 个汽车站','内部报表模块：5 个用户'];
     var S=[
-      ['Bir yo‘la',{r:5,n:1,y:2},[['Tayyorgarlik',0,4],['训练',3,2],['Migratsiya',5,1],['Ishga tushirish',6,1],['Barqarorlashtirish',6,3]]],
-      ['Parallel',{r:1,n:5,y:5},[['Tayyorgarlik',0,4],['训练',3,2],['Migratsiya',5,1],['两个系统并行',6,6],['Eskisini o‘chirish',12,1]]],
-      ['Bosqichma-bosqich',{r:3,n:3,y:3},[['Tayyorgarlik',0,4],['1-bosqich: modul A',4,3],['2-bosqich: modul B',7,3],['3-bosqich: modul C',10,3],['Barqarorlashtirish',13,2]]],
-      ['Pilot',{r:2,n:3,y:2},[['Tayyorgarlik',0,4],['Pilot: 1 bo‘linma',4,4],['Tuzatishlar',8,2],['Kengaytirish',10,3],['Barqarorlashtirish',13,2]]]
+      ['一次性切换',{r:5,n:1,y:2},[['准备',0,4],['训练',3,2],['Migratsiya',5,1],['启动',6,1],['Barqarorlashtirish',6,3]]],
+      ['Parallel',{r:1,n:5,y:5},[['准备',0,4],['训练',3,2],['Migratsiya',5,1],['两套系统并行',6,6],['停用旧系统',12,1]]],
+      ['分阶段',{r:3,n:3,y:3},[['准备',0,4],['第 1 阶段：模块 A',4,3],['第 2 阶段：模块 B',7,3],['第 3 阶段：模块 C',10,3],['Barqarorlashtirish',13,2]]],
+      ['Pilot',{r:2,n:3,y:2},[['准备',0,4],['试点：1 个部门',4,4],['修正',8,2],['扩展方式',10,3],['Barqarorlashtirish',13,2]]]
     ];
     // [keys][strategiya] = [moslik 0..2, izoh]
     var F=[
-      [[0,'一天内转移2万个用户， 重复了"路线图"中的错误. 这非常危险，尤其是在登录之前.'],[0,'校长们把所有的数据放在两个系统里，这对12个学院来说是不切实际的.'],[2,'Eng mos: modullar tabiiy chegaralarga ega (Kontingent → O‘quv reja → Baholash → Kontrakt). Har bosqich alohida o‘qitish va migratsiya bilan; baholash moduli sessiyadan tashqari vaqtda ishga tushiriladi.'],[1,'还有一个更好的选择：在一个学院尝试是有用的，但是各个学院都会共享共同的信息 （课程，部门） 需要将试点与模块阶段结合起来.']],
-      [[1,'诊所很小，但是医疗记录错误是昂贵的.只有在周末有了精心的回归计划，他们才会被接纳.'],[2,'最适合：在2周的时间里，将纸质日记和系统一起运行，每天结束时进行对比. 对于40名员工来说，额外的负载是短暂且可以承受，错误会被捕捉到而不影响患者.'],[1,'可能是 （先排队，然后医疗卡），但在一个小组织中，阶段间的临时"纸张+系统乱"可能会比好处带来更多的问题.'],[0,'一个诊所几乎没有"飞行员分部"，每间病房只有一排和一张登记卡.']],
-      [[0,'错误的结论是：每天在14个车站排队，不接受培训，回到了原来的状态.'],[1,'安全，但14个车站的收银员不能在两个系统中出售每张票 （可能会有座位被重复出售）. 只有短期和一个车站才是真实的.'],[1,'您可以按功能划分 （首先是表格，然后是销售），但销售是核心函数，无法将其分割.'],[2,'最适合的是同样的14个车站，经典的试点模式：在一个车站停留4周，根据经验进行调整，然后扩展到各省.']],
-      [[2,'Eng mos: 5 foydalanuvchi, biznes uchun kritik emas, eski hisobotni bir kunda almashtirish oson; o‘qitish 1 soat, orqaga qaytish oddiy.'],[0,'对于一个5人的内部模块来说，运行两个系统是的成本.'],[1,'可能是，但是再分割一个小模块是一个不必要的复杂性.'],[1,'过量：没有分类的概念，用户很少.']]
+      [[0,'一天内迁移 20 000 名用户，就是在重复引入案例中 Yo‘lChipta 的错误。尤其是在考试季之前，风险极大。'],[0,'让各院系办公室把全部数据录入两套系统，对 12 个院系来说不现实：工作量太大，数据还是会出现不一致。'],[2,'最合适：各模块有自然的边界（学籍 → 教学计划 → 成绩评定 → 学费合同）。每个阶段单独培训和迁移；成绩评定模块避开考试季上线。'],[1,'也是不错的方案：在一个院系试用很有益处。但各院系共享公共数据（教学计划、教研室），需要把试点与按模块分阶段结合起来。']],
+      [[1,'诊所虽小，但病历出错代价很高。只有在休息日进行并备有周密的回滚方案时才可接受。'],[2,'最合适：纸质登记簿和系统并行使用 2 周，每天下班时核对。对 40 名员工来说，额外工作量时间短、可承受，错误能在影响患者之前被发现。'],[1,'可行（先排队，后病历），但在小型机构中，各阶段之间“纸质＋系统”的临时混乱可能弊大于利。'],[0,'单个诊所几乎不存在“试点部门”：各科室共用一个队列和一个挂号处。']],
+      [[0,'这正是引入案例中的错误：14 个车站一天内切换且不培训——结果是排长队并退回旧系统。'],[1,'安全，但 14 个车站的售票员不可能把每张票在两套系统里都卖一遍（座位有重复售出的风险）。只适合短期、单个车站。'],[1,'可以按功能拆分（先时刻表，后售票），但售票是核心功能，无法拆开。'],[2,'最合适：14 个同类车站是典型的试点场景。先在一个车站运行 4 周，根据经验教训修正，再按州逐步推广。']],
+      [[2,'最合适：5 个用户，对业务不关键，一天内换掉旧报表很容易；培训 1 小时，回退简单。'],[0,'为 5 个人用的内部模块维护两套系统是多余的开销。'],[1,'可行，但把小模块再拆分是不必要的复杂化。'],[1,'过度：这里不存在“部门”的概念，用户也很少。']]
     ];
     var ci=0, si=0, cs=w.querySelector('.cs'), ss=w.querySelector('.st');
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',function(){ci=i;draw();}); cs.appendChild(b); });
@@ -742,10 +742,10 @@ code{color:var(--accent)}
       var sc=480/16, h='<g font-family="IBM Plex Mono, monospace" font-size="11">';
       for(var k=0;k<=16;k+=2){ var x=200+k*sc; h+='<line x1="'+x+'" y1="18" x2="'+x+'" y2="190" stroke="#7DD3FC" stroke-opacity=".15"/><text x="'+x+'" y="14" fill="#AFC6E2" text-anchor="middle" font-size="10">'+k+'</text>'; }
       s[2].forEach(function(p,i){ var y=28+i*32; h+='<text x="10" y="'+(y+15)+'" fill="#EAF4FF">'+p[0]+'</text><rect x="'+(200+p[1]*sc)+'" y="'+y+'" width="'+(p[2]*sc)+'" height="20" rx="3" fill="'+(i%2?'#7DD3FC':'#FDE68A')+'" fill-opacity=".85"/>'; });
-      h+='<text x="710" y="196" fill="#AFC6E2" text-anchor="end" font-size="10">hafta · jami '+T+' hafta</text></g>';
+      h+='<text x="710" y="196" fill="#AFC6E2" text-anchor="end" font-size="10">周 · 总计 '+T+' 周</text></g>';
       w.querySelector('.m15-g').innerHTML=h;
-      w.querySelector('.m15-k').innerHTML=bar('Risk',s[1].r,'#F87171')+bar('Narx',s[1].n,'#FDE68A')+bar('Xodimlarga yuklama',s[1].y,'#7DD3FC')+'<div>Muddat — '+T+' hafta<i><span style="width:'+(T/16*100)+'%;background:#86EFAC"></span></i></div>';
-      var f=F[ci][si], tag=f[0]===2?':ik-ok: <b>Mos keladi.</b> ':f[0]===1?':ik-ogoh: <b>Qisman mos.</b> ':':ik-xato: <b>Mos emas.</b> ';
+      w.querySelector('.m15-k').innerHTML=bar('Risk',s[1].r,'#F87171')+bar('成本',s[1].n,'#FDE68A')+bar('员工负荷',s[1].y,'#7DD3FC')+'<div>期限—— '+T+' hafta<i><span style="width:'+(T/16*100)+'%;background:#86EFAC"></span></i></div>';
+      var f=F[ci][si], tag=f[0]===2?':ik-ok: <b>合适。</b> ':f[0]===1?':ik-ogoh: <b>部分符合。</b> ':':ik-xato: <b>不合适。</b> ';
       w.querySelector('.m15-o').innerHTML=tag+f[1];
     }
     draw();
@@ -807,10 +807,10 @@ WHERE TRIM(fio) <> '' AND CAST(kurs AS INTEGER) BETWEEN 1 AND 4;
   </ul>
 
   <div class="w-tf" data-title="快速检测：主题 15.1"><script type="application/json">
-  [{"s":"这种平行策略是最安全的，但通常也是最昂贵的.","a":true,"e":"两个系统运行，员工做了两次工作，但错误是通过比较而被捕捉到的."},
-   {"s":"大爆炸的发明并不需要回滚计划.","a":false,"e":"相反，在一路策略中，回滚计划是最重要的防御."},
-   {"s":"卡纳里岛的运行是一个非常技术化的飞行员.","a":true,"e":"新版本将首先发布给小部分用户."},
-   {"s":"在数据迁移的启动日，可以进行首次执行.","a":false,"e":"至少需要迁移和对比一些试验，否则数据就会丢失."}]
+  [{"s":"并行切换策略最安全，但通常也最昂贵。","a":true,"e":"两套系统同时运行，员工要做两遍工作，但能通过比对发现错误。"},
+   {"s":"一次性（big bang）切换不需要回滚方案。","a":false,"e":"恰恰相反：采用一次性切换策略时，回滚方案是最重要的保障。"},
+   {"s":"金丝雀发布本质上是技术层面的试点实施。","a":true,"e":"新版本先提供给一小部分用户。"},
+   {"s":"数据迁移可以等到上线当天才第一次执行。","a":false,"e":"至少需要若干次试迁移和核对——否则就会像引入案例中那样丢失数据。"}]
   </script></div>
 </section>
 
@@ -908,12 +908,12 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
       var slo=parseFloat(w.querySelector('.m15-s').value), d=parseFloat(w.querySelector('.m15-d').value)||30;
       var bud=(100-slo)/100*d*24*60, used=inc.reduce(function(a,b){return a+b;},0), left=bud-used, pc=bud?Math.max(0,left)/bud*100:0;
       var b=w.querySelector('.m15-bar div'); b.style.width=pc+'%'; b.style.background=pc>50?'#86EFAC':pc>20?'#FDE68A':'#F87171';
-      w.querySelector('.m15-bar span').textContent='Qolgan byudjet: '+Math.max(0,left).toFixed(1)+' / '+bud.toFixed(1)+' daqiqa ('+pc.toFixed(0)+'%)';
-      w.querySelector('.m15-log').textContent=inc.length?'Hodisalar: '+inc.map(function(x){return x+' daq';}).join(' + ')+' = '+used+' daq':'没有事件.';
+      w.querySelector('.m15-bar span').textContent='剩余预算： '+Math.max(0,left).toFixed(1)+' / '+bud.toFixed(1)+' 分钟（'+pc.toFixed(0)+'%)';
+      w.querySelector('.m15-log').textContent=inc.length?'事故： '+inc.map(function(x){return x+' daq';}).join(' + ')+' = '+used+' daq':'暂无事故。';
       var o;
-      if(left<0) o=':ik-xato: <b>Byudjet tugadi ('+(-left).toFixed(1)+' （这段时间不等于一分钟）</b> 在SRE实践中，在这种情况下，新功能的传递会被停止，而团队将重点放在稳定性 （消除原因，自动化） 上. 每个事件都会记录"无罪尸".';
-      else if(pc<20) o=':ik-ogoh: Byudjet oz qoldi. Xavfli relizlarni keyinga qoldiring, canary va feature flag’lardan foydalaning.';
-      else o=':ik-ok: Byudjet yetarli — jamoa yangi funksiyalarni chiqarishi mumkin. E’tibor bering: SLO’dagi har bir «to‘qqiz» byudjetni taxminan 10 baravar kamaytiradi ('+slo+'% → '+bud.toFixed(1)+' daqiqa).';
+      if(left<0) o=':ik-xato: <b>预算已耗尽（超出'+(-left).toFixed(1)+' 分钟）。</b>按照 SRE 实践，这时应暂停新功能发布，团队集中提升稳定性（消除根本原因、自动化）。每起事故都要撰写“无责”复盘（blameless postmortem）。';
+      else if(pc<20) o=':ik-ogoh: 预算所剩不多。请推迟高风险发布，并使用金丝雀发布和功能开关（feature flag）。';
+      else o=':ik-ok: 预算充足——团队可以发布新功能。请注意：SLO 中每多一个“9”，预算就大约缩小到十分之一（'+slo+'% → '+bud.toFixed(1)+' 分钟）。';
       w.querySelector('.m15-o').innerHTML=o;
     }
     w.querySelectorAll('.m15-inc button').forEach(function(b){ b.addEventListener('click',function(){ var m=+b.getAttribute('data-m'); if(b.classList.contains('m15-clr')) inc=[]; else inc.push(m); calc(); }); });
@@ -935,10 +935,10 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
   <div class="callout note"><span class="ct">没有基线就无从评价</span><p>要说“排队等待时间缩短了”，就必须测量过实施<b>之前</b>的数值（起点，即基线 baseline）。因此 KPI 及其测量方法要在需求阶段（第4–5讲）确定，基线值则在实施前记录下来。</p></div>
 
   <div class="w-quiz" data-title="快速检测：主题 15.2"><script type="application/json">
-  [{"q":"在一个30天的时间里， 99.9% SLO 允许多少停机？","o":["≈ 43 daqiqa","≈ 4,3 daqiqa","≈ 7,2 soat","≈ 3 kun"],"a":0,"e":"0,001 × 30 × 24 × 60 = 43,2 daqiqa."},
-   {"q":"哪一个不属于四个黄金信号？","o":["代码行数","Kechikish","Xatolar","To‘yinganlik"],"a":0,"e":"黄金信号：延迟，流量，错误和度."},
-   {"q":"什么是SLA与SLO的主要区别？","o":["SLA  与客户签订的正式合同及违反时的责任","SLA 内部目标","SLA  可测量的指标","Farqi yo‘q"],"a":0,"e":"SLO 内部目标，SLA 外部义务 （通常比 SLO 更温和）."},
-   {"q":"为什么SLO通常是p95/p99而不是平均值？","o":["平均缓慢隐藏了用户体验","百分比计算更容易","平均值总是大于","标准禁止"],"a":0,"e":"一些缓慢的查询几乎没有影响平均值，但用户会注意到它们."}]
+  [{"q":"以 30 天为周期，99.9% 的 SLO 允许多长停机时间？","o":["≈ 43 分钟","≈ 4.3 分钟","≈ 7.2 小时","≈ 3 天"],"a":0,"e":"0.001 × 30 × 24 × 60 = 43.2 分钟。"},
+   {"q":"下列哪一项不属于四个“黄金信号”？","o":["代码行数","时延","错误","饱和度"],"a":0,"e":"黄金信号：latency、traffic、errors、saturation。"},
+   {"q":"SLA 与 SLO 的主要区别是什么？","o":["SLA 是与客户的正式协议，违约要担责","SLA 是内部目标","SLA 是可度量的指标","没有区别"],"a":0,"e":"SLO 是内部目标，SLA 是对外承诺（通常比 SLO 宽松）。"},
+   {"q":"为什么 SLO 常按 p95/p99 而不是平均值来制定？","o":["平均值掩盖了慢速用户的体验","百分位数更容易计算","平均值总是更大","标准禁止这样做"],"a":0,"e":"少数极慢的请求几乎不影响平均值，但用户感受得到。"}]
   </script></div>
 </section>
 
@@ -980,16 +980,16 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
     var w=document.getElementById('m15-tur'); if(!w) return;
     var L=['Tuzatuvchi','Moslashtiruvchi','Takomillashtiruvchi','Profilaktik'];
     var S=[
-      ['没有添加重新提交后的评分',0,'存在的函数是错误的.'],
-      ['部批准了新的评估条例，中期监督比例发生变化',1,'外部环境 （标准） 已发生变化'],
-      ['学生要求通过 Telegram-bot查看成绩',2,'新的可能性完善.'],
-      ['框架的支持将于明年到期，转换为新版本',3,'现在没有故障，但未来的危险可以被预防.'],
-      ['银行将支付API升级到新版本，旧版本将被删除',1,'外部系统已改变 调整.'],
-      ['在会话日 ，记录时间为6秒 需缩短至1秒',2,'提高生产力是改进 （如果SLO没有被破坏，那就不是缺陷）.'],
-      ['审计日志表在 2 年内增加到 80 GB，存档之前的磁盘',3,'预防未来的故障是预防性的.'],
-      ['在PDF文档中，拉丁字母\'变为？',0,'错误的结果是缺陷.'],
-      ['办公室的新分析面板 （持续和学习图）',2,'新的功能就是改进.'],
-      ['编写一个复杂的，没有测试的评估模块代码',3,'降低技术负债，防止未来的错误.']
+      ['补考后的成绩没有计入排名',0,'现有功能运行不正确——属于缺陷。'],
+      ['部里批准了新的成绩评定规定，期中考核占比发生变化',1,'外部环境（规章文件）发生变化——属于适应性维护。'],
+      ['学生要求也能通过 Telegram 机器人查看成绩',2,'新增能力——属于完善性维护。'],
+      ['框架的支持期明年结束，需要升级到新版本',3,'目前没有故障，但能预防将来的风险——属于预防性维护。'],
+      ['银行将支付 API 升级到新版本，旧版本即将停用',1,'外部系统发生变化——属于适应性维护。'],
+      ['考试季期间成绩单打开要 6 秒——需要缩短到 1 秒',2,'提升性能属于完善性维护（如果没有违反 SLO，就不是缺陷）。'],
+      ['审计日志表 2 年内达到 80 GB，需要在磁盘写满前归档',3,'预防将来的故障——属于预防性维护。'],
+      ['PDF 证明中拉丁字符“‘”显示成了“?”',0,'结果错误——属于缺陷。'],
+      ['为院系办公室新增分析面板（出勤和学业成绩图表）',2,'新功能——属于完善性维护。'],
+      ['把成绩评定模块中复杂且无测试的代码拆分开并编写测试',3,'减少技术债务、预防将来的错误——属于预防性维护。']
     ];
     var list=w.querySelector('.m15-list'), ch={};
     function build(){ list.innerHTML=''; ch={}; w.querySelector('.m15-res').textContent='';
@@ -1000,10 +1000,10 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
     w.querySelector('.m15-chk').addEventListener('click',function(){
       var ok=0,n=0,rows=list.querySelectorAll('.m15-row');
       S.forEach(function(s,i){ var d=rows[i]; if(ch[i]===undefined) return; n++; var g=ch[i]===s[1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
-        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+L[s[1]]+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
+        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: 正确答案是： '+L[s[1]]+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
       var r=w.querySelector('.m15-res');
-      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' 没有标记.'; return; }
-      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'很好！ 分类需求是预算和优先级的基础.':(ok>=6?'好.关键的问题是：问题是当前 （修复性），环境变化 （调整性），需要新的价值 （改进性） 或未来的风险 （预防性）？':'请重新阅读表中的定义并尝试.'));
+      if(n<S.length){ r.innerHTML='尚未 '+(S.length-n)+' 项尚未标记。'; return; }
+      r.innerHTML='结果：<b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'太棒了！对请求进行分类是规划预算和优先级的基础。':(ok>=6?'不错。关键问题：问题现在就存在（纠正性）、环境变了（适应性）、需要新价值（完善性），还是将来的风险（预防性）？':'请重新阅读表中的定义，再试一次。'));
     });
     w.querySelector('.m15-rs').addEventListener('click',build);
     build();
@@ -1034,15 +1034,15 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
     <tr><td><b>修订号</b>（patch）</td><td>向后兼容的缺陷修复</td><td>2.4.1 → 2.4.2</td></tr>
   </tbody></table></div>
   <div class="w-quiz" data-title="SemVer：下一个版本号是什么？"><script type="application/json">
-  [{"q":"UniTizim 2.4.1 da 86 ball nuqsoni tuzatildi. Keyingi versiya?","o":["2.4.2","2.5.0","3.0.0","2.4.1.1"],"a":0,"e":"背面的错误修复是补丁."},
-   {"q":"2.4.2 ga Telegram-bot orqali baho ko‘rish funksiyasi qo‘shildi (eski API o‘zgarmadi). Keyingi versiya?","o":["2.5.0","2.4.3","3.0.0","2.5.2"],"a":0,"e":"小函数的新向后对应，该补丁为零."},
-   {"q":"2.5.0 da mobil API’dan eski <code>/grades</code> endpointi olib tashlandi. Keyingi versiya?","o":["3.0.0","2.6.0","2.5.1","2.5.0-b"],"a":0,"e":"大调的反向变化."}]
+  [{"q":"在 UniTizim 2.4.1 中修复了评分为 86 分的缺陷。下一个版本是？","o":["2.4.2","2.5.0","3.0.0","2.4.1.1"],"a":0,"e":"向后兼容的缺陷修复属于 patch。"},
+   {"q":"在 2.4.2 中新增了通过 Telegram 机器人查看成绩的功能（旧 API 未变）。下一个版本号是什么？","o":["2.5.0","2.4.3","3.0.0","2.5.2"],"a":0,"e":"向后兼容的新功能属于 minor，patch 归零。"},
+   {"q":"在 2.5.0 中从移动端 API 移除了旧的 <code>/grades</code> 端点。下一个版本号是什么？","o":["3.0.0","2.6.0","2.5.1","2.5.0-b"],"a":0,"e":"不向后兼容的变更属于 major。"}]
   </script></div>
 
   <h3>改进循环</h3>
   <p>系统演进不是一连串随机的需求，而是受控的循环。其基础是与 W. Deming 名字相连的 <b>PDCA</b> 思想（Plan–Do–Check–Act：计划—执行—检查—处理）：</p>
   <div class="w-order" data-title="将改进循环排序" data-desc="一次改进迭代的逻辑顺序。"><script type="application/json">
-  ["收集反：监测，申请，调查和PIR结果","分析和分类 （修改，调整，完善，预防）","优先级和路线图","影响分析：哪些模块，数据和整合将会发生变化","设计，开发和回归测试","发布 （canary或分期） 和更新文件","根据 KPI 和 SLO 来衡量结果，然后转到下一个周期"]
+  ["收集反馈：监控、用户来访记录、问卷、PIR 结果","分析请求并分类（纠正性、适应性、完善性、预防性）","确定优先级并纳入路线图（roadmap）","影响分析：哪些模块、数据和集成会发生变化","设计、开发和回归测试","发布（金丝雀或分阶段）并更新文档","按 KPI 和 SLO 衡量结果，进入下一个周期"]
   </script></div>
 
   <h3>旧系统的现代化改造与退役</h3>
@@ -1086,27 +1086,27 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
     <div><span class="e">:ik-talaba:</span><b>大学</b>每个新学年规章都会变化——适应性维护要事先列入计划。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"试点策略对于具有相同部门的网络组织来说尤为有利.","a":true,"e":"在一个分支学习，然后在其他分支重复."},
-   {"s":"如果错误的预算已经用完了，团队必须加快新功能发布.","a":false,"e":"而是关注可持续性， 阻止危险的发展."},
-   {"s":"更新代码，因为外部支付提供商改变了API版本.","a":true,"e":"系统正在适应不断变化的环境."},
-   {"s":"反应是指改变系统的外部行为.","a":false,"e":"反应会改善内部结构，而外部行为不会改变 （测试证实了这一点）."},
-   {"s":"为了评估KPI的效果，我们需要在实施前获得初始值.","a":true,"e":"没有证据证明\"无基因相似\"."}]
+  [{"s":"试点策略特别适合由同类单位组成的连锁型组织。","a":true,"e":"在一个单位总结经验，再复制到其他单位。"},
+   {"s":"如果错误预算已耗尽，团队应加快发布新功能。","a":false,"e":"恰恰相反：应关注稳定性，停止高风险发布。"},
+   {"s":"因外部支付服务商更换 API 版本而更新代码，属于适应性维护。","a":true,"e":"系统在适应变化了的外部环境。"},
+   {"s":"重构意味着改变系统的外部行为。","a":false,"e":"重构改善内部结构，外部行为不变（由测试来保证）。"},
+   {"s":"按 KPI 评估成效需要实施前的基线值。","a":true,"e":"没有基线，就无法证明“变好了”。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 15 结业测试"><script type="application/json">
-  [{"q":"哪个实施策略是最安全但通常也是最昂贵的？","o":["Parallel","一次 （大爆炸）","Pilot","Bosqichma-bosqich"],"a":0,"e":"这两种系统是协同工作的，结果被对比."},
-   {"q":"首先我们要在一个学院推出这个系统，然后把它扩展到其他学校.","o":["引入一个试点","实现并行","包含一个路径","Rollback"],"a":0,"e":"在组织的某个部门进行测试."},
-   {"q":"在迁移过程中，将旧系统和新系统的记录数量和总和进行比较是什么？","o":["Solishtirish (reconciliation)","Refaktoring","Canary","Profillash"],"a":0,"e":"调解 检查传输数据的完整性和准确性."},
-   {"q":"如何让小部分用户先获得新版本？","o":["Canary reliz","Big bang","Rehost","Hotfix"],"a":0,"e":"如果存在问题，影响只会局限于少数人群."},
-   {"q":"SLO为99.5%，周期为30天. 错误预算大约是多少？","o":["3,6 soat","43 daqiqa","36 soat","4,3 daqiqa"],"a":0,"e":"0,005 × 720 soat = 3,6 soat."},
-   {"q":"哪一个黄金信号显示了资源的充足程度？","o":["To‘yinganlik (saturation)","Kechikish","Trafik","Xatolar"],"a":0,"e":"磁盘，内存，连接和队列长度."},
-   {"q":"根据新的税收规定，改变支票格式是什么样的跟踪？","o":["Moslashtiruvchi","Tuzatuvchi","Takomillashtiruvchi","Profilaktik"],"a":0,"e":"外界的环境已经改变."},
-   {"q":"什么是技术债务的利率？","o":["由于不完美的解决方案 ，每次新变化所需的额外能量","银行贷款利率","Testlar qamrovi","Serverlar ijarasi"],"a":0,"e":"每一次变化都会更加昂贵，直到债务得到偿还."},
-   {"q":"SemVer bo‘yicha 1.8.3 versiyasida orqaga mos yangi funksiya qo‘shildi. Keyingi versiya?","o":["1.9.0","1.8.4","2.0.0","1.9.3"],"a":0,"e":"音符上升，补丁变为零."},
-   {"q":"如何在旧的系统中逐步增加新服务，并逐渐淘汰旧服务？","o":["Strangler fig","Big bang","Blue-green","Waterfall"],"a":0,"e":"福勒描述的现代化模式."}]
+  [{"q":"哪种实施策略最安全，但通常最昂贵？","o":["Parallel","一次性切换（big bang）","Pilot","分阶段"],"a":0,"e":"两套系统同时运行，并比对结果。"},
+   {"q":"先在一个院系启用系统，再推广到其他院系，这是……","o":["试点实施","并行实施","一次性实施","回滚（Rollback）"],"a":0,"e":"在组织的一个部门中试行。"},
+   {"q":"迁移时比对新旧系统的记录数和金额合计，这叫什么？","o":["核对（reconciliation）","重构","Canary","性能剖析"],"a":0,"e":"Reconciliation 是检查迁移数据的完整性和正确性。"},
+   {"q":"哪种技术是先把新版本发布给一小部分用户？","o":["金丝雀发布","Big bang","Rehost","Hotfix"],"a":0,"e":"一旦出现问题，影响仅限于小范围用户。"},
+   {"q":"SLO 为 99.5%，周期 30 天。错误预算大约是多少？","o":["3.6小时","43 分钟","36 小时","4.3 分钟"],"a":0,"e":"0.005 × 720 小时 = 3.6 小时。"},
+   {"q":"哪个黄金信号表示资源的占用饱满程度？","o":["饱和度（saturation）","时延","流量","错误"],"a":0,"e":"磁盘、内存、连接数、队列长度。"},
+   {"q":"按新的税务规定修改小票格式，属于哪类维护？","o":["适应性","纠错性","完善性","预防性"],"a":0,"e":"外部环境（法规）发生了变化。"},
+   {"q":"技术债务的“利息”指什么？","o":["因方案不完善而在每次新修改上多花的精力","银行贷款利率","测试覆盖率","服务器租赁"],"a":0,"e":"债务还清之前，每次修改都更昂贵。"},
+   {"q":"按照 SemVer，在 1.8.3 版本中增加了一个向后兼容的新功能。下一个版本号是什么？","o":["1.9.0","1.8.4","2.0.0","1.9.3"],"a":0,"e":"Minor 加一，patch 归零。"},
+   {"q":"围绕旧系统逐步构建新服务、慢慢停用旧系统的模式叫什么？","o":["Strangler fig","Big bang","Blue-green","Waterfall"],"a":0,"e":"M. Fowler 描述的一种现代化改造模式。"}]
   </script></div>
 </section>
 
@@ -1137,7 +1137,7 @@ print(f"«2 s ichida muvaffaqiyatli» SLI: {tez / len(jurnal) * 100:.2f}%  (SLO:
     <li>准备一份 10–12 页的答辩演示文稿。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：期末项目所选系统"><script type="application/json">
-  ["大学图书馆的电子书发放系统","学生住房 （宿舍） 的安排和支付","健身俱乐部订阅和训练表系统","药房网络的药品残留监测系统","城市出租车服务的订购和调度系统","预订酒店房间的系统","学校电子日记与家长联系系统","在线销售电影票","建筑材料商店的仓库和交易系统","接受公用事业费和计量指标的系统","招聘门户 （假期和简历）","汽车服务维修订单和备件系统"]
+  ["大学图书馆电子书借阅系统","学生宿舍入住与缴费系统","健身俱乐部会员卡与课程安排系统","连锁药店药品库存跟踪系统","城市出租车订单与调度系统","酒店客房预订系统","学校电子记事本与家校联系系统","影院网上售票系统","建材商店仓储与销售系统","公用事业缴费与表读数采集系统","招聘门户系统（职位与简历）","汽车维修订单与配件系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（期末项目）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1336,7 +1336,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1350,7 +1350,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1359,7 +1359,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

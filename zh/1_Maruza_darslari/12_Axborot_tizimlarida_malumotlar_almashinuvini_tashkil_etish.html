@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "当你在 Uzum 上点击“下单”按钮时，一秒内会飞出几十条消息：购物车变成订单，仓库锁定库存，支付系统从卡上扣款，快递服务收到任务，你的手机收到短信。本课我们借助验证器、模拟器和构造器，学习信息系统各部分与外部系统之间的<b>数据交换</b>是如何组织的——格式、协议、同步与异步传输、REST API、消息队列、ETL 以及可靠性模式。", "duration": "2 个学时（80 分钟）", "goals": ["解释数据交换的概念、要素（发送方、接收方、通道、格式、协议、契约）和层次", "比较JSON、XML、CSV和Protobuf格式，并依据模式校验消息契约", "区分同步传输与异步传输，并计算调用链的响应时间和整体可用性（availability）", "正确选择REST API资源、HTTP方法和状态码", "根据任务选择合适的集成方式（文件交换、共享数据库、RPC、消息、ETL、webhook、API网关）", "应用重试、幂等键、超时、断路器（circuit breaker）和outbox模式实现可靠的数据交换"], "plan": ["数据交换的概念", "系统各部分之间的数据传输", "数据交换的组织方式"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "当你在 Uzum 上点击“下单”按钮时，一秒内会飞出几十条消息：购物车变成订单，仓库锁定库存，支付系统从卡上扣款，快递服务收到任务，你的手机收到短信。本课我们借助验证器、模拟器和构造器，学习信息系统各部分与外部系统之间的<b>数据交换</b>是如何组织的——格式、协议、同步与异步传输、REST API、消息队列、ETL 以及可靠性模式。", "duration": "2课时（80分钟）", "goals": ["解释数据交换的概念、要素（发送方、接收方、通道、格式、协议、契约）和层次", "比较JSON、XML、CSV和Protobuf格式，并依据模式校验消息契约", "区分同步传输与异步传输，并计算调用链的响应时间和整体可用性（availability）", "正确选择REST API资源、HTTP方法和状态码", "根据任务选择合适的集成方式（文件交换、共享数据库、RPC、消息、ETL、webhook、API网关）", "应用重试、幂等键、超时、断路器（circuit breaker）和outbox模式实现可靠的数据交换"], "plan": ["数据交换的概念", "系统各部分之间的数据传输", "数据交换的组织方式"], "file": "12_Axborot_tizimlarida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"数据交换 （data exchange）","d":"数据传输和接收过程是指系统的各个部分之间或不同系统之间的数据传输和接收，这些信息都是根据协议形式和规则进行的."},
-   {"t":"Integratsiya (integration)","d":"在数据和功能层面上连接独立的系统，使它们可以作为一个单一的系统一起工作."},
-   {"t":"API (Application Programming Interface)","d":"一个软件系统为其它程序提供的一组指令，这些指令被定义为特定规则."},
-   {"t":"REST","d":"基于资源 （URL），HTTP方法 （GET， POST， PUT， PATCH， DELETE） 和非状态请求的Web API架构方式 （R. Fielding，2000）."},
-   {"t":"JSON","d":"JavaScript Object Notation — kalit-qiymat juftliklari va massivlardan iborat yengil matnli ma’lumot formati; veb-API’larda eng keng tarqalgan."},
-   {"t":"Sinxron uzatish","d":"发送者发出请求并等待回复 （HTTP 请求，RPC）."},
-   {"t":"Asinxron uzatish","d":"Jo‘natuvchi xabarni yuborib, javob kutmasdan ishini davom ettiradi; qabul qiluvchi xabarni keyinroq qayta ishlaydi (xabar navbati)."},
-   {"t":"消息队列","d":"传递给接收者消息的中介软件：RabbitMQ，Apache Kafka，亚马逊 SQS."},
-   {"t":"Idempotentlik (idempotency)","d":"多次执行操作与一次执行相同的结果.例如，PUT和DELETE是idempotent，而没有简单的POST."},
-   {"t":"ETL","d":"ExtractTransformLoad：从源获取，转换并将数据上传到目标存储 （例如报告存储） 的过程."}
+   {"t":"数据交换（data exchange）","d":"按约定的格式和规则在系统各部分或不同系统之间发送和接收数据的过程。"},
+   {"t":"集成（integration）","d":"在数据和功能层面连接独立系统，使其像一个整体协同工作。"},
+   {"t":"应用程序编程接口（API，Application Programming Interface）","d":"软件系统向其他程序提供的、由明确规则描述的访问点集合。"},
+   {"t":"REST","d":"一种基于资源（URL）、HTTP 方法（GET、POST、PUT、PATCH、DELETE）和无状态请求的 Web API 架构风格（R. Fielding，2000年）。"},
+   {"t":"JSON","d":"JavaScript Object Notation：由键值对和数组组成的轻量级文本数据格式，在 Web API 中应用最广。"},
+   {"t":"同步传输","d":"发送方发出请求后一直等到响应返回（HTTP 请求、RPC）。"},
+   {"t":"异步传输","d":"发送方发出消息后不等回复继续工作；接收方稍后处理（消息队列）。"},
+   {"t":"消息队列（message queue）","d":"暂存消息并投递给接收方的中间件：RabbitMQ、Apache Kafka、Amazon SQS。"},
+   {"t":"幂等性（idempotency）","d":"同一操作执行多次与执行一次结果相同。例如 PUT 和 DELETE 是幂等的，普通的 POST 不是。"},
+   {"t":"ETL","d":"Extract–Transform–Load：从数据源抽取数据、进行转换并加载到目标存储（例如报表仓库）的过程。"}
   ]
   </script></div>
 </section>
@@ -832,28 +832,28 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     function isInt(x){ return typeof x==='number' && Math.floor(x)===x; }
     function tek(){
       var d, e=[], okl=[];
-      try{ d=JSON.parse(ta.value); }catch(err){ r.innerHTML='<p class="no">:ik-xato: JSON sintaksis xatosi: '+String(err.message).replace(/</g,'&lt;')+'. Qo‘shtirnoq, vergul va qavslarni tekshiring.</p>'; return; }
-      if(typeof d!=='object'||d===null||Array.isArray(d)){ r.innerHTML='<p class="no">:ik-xato: Xabar ob’ekt ({ … }) bo‘lishi kerak.</p>'; return; }
+      try{ d=JSON.parse(ta.value); }catch(err){ r.innerHTML='<p class="no">:ik-xato: JSON 语法错误： '+String(err.message).replace(/</g,'&lt;')+'. Qo‘shtirnoq, vergul va qavslarni tekshiring.</p>'; return; }
+      if(typeof d!=='object'||d===null||Array.isArray(d)){ r.innerHTML='<p class="no">:ik-xato: 消息必须是一个对象（{ … }）。</p>'; return; }
       function chk(c,ok,bad){ if(c) okl.push(ok); else e.push(bad); }
-      chk(isInt(d.buyurtma_id)&&d.buyurtma_id>0,'订单_ id 是正确的','订单_id：必须是正整数');
-      chk(isInt(d.mijoz_id)&&d.mijoz_id>0,'客户_ id 正确','client_id： 必须是正整数 （没有括号）. 现在： '+JSON.stringify(d.mijoz_id));
-      chk(d.valyuta==='UZS','valyuta to‘g‘ri','货币：必须是"UZS"');
-      chk(typeof d.summa==='number'&&d.summa>=0,'正确的总和类型','总和必须是数字 （而不是文本）. '+JSON.stringify(d.summa));
+      chk(isInt(d.buyurtma_id)&&d.buyurtma_id>0,'buyurtma_id 正确','buyurtma_id：必须是正整数');
+      chk(isInt(d.mijoz_id)&&d.mijoz_id>0,'mijoz_id 正确','mijoz_id：必须是正整数（不带引号）。当前值： '+JSON.stringify(d.mijoz_id));
+      chk(d.valyuta==='UZS','valyuta 正确','valyuta：必须为 "UZS"');
+      chk(typeof d.summa==='number'&&d.summa>=0,'summa 的类型正确','summa：必须是数字（不能是字符串）。当前值： '+JSON.stringify(d.summa));
       var m=d.mahsulotlar, sum=0, mok=Array.isArray(m)&&m.length>0;
-      chk(mok,'有产品质量','产品：必须是非空的质量');
+      chk(mok,'mahsulotlar 数组存在','mahsulotlar：必须是非空数组');
       if(mok) m.forEach(function(p,i){
         var t='mahsulotlar['+i+']';
-        if(typeof p!=='object'||p===null){ e.push(t+': ob’ekt bo‘lishi kerak'); return; }
+        if(typeof p!=='object'||p===null){ e.push(t+'：必须是对象'); return; }
         if(typeof p.sku!=='string'||!p.sku.trim()) e.push(t+'.sku: bo‘sh bo‘lmagan matn kerak');
         if(!isInt(p.soni)||p.soni<1) e.push(t+'.soni: kamida 1 bo‘lgan butun son kerak. Hozir: '+JSON.stringify(p.soni));
         if(typeof p.narx!=='number'||p.narx<=0) e.push(t+'.narx: musbat son kerak');
         if(isInt(p.soni)&&typeof p.narx==='number') sum+=p.soni*p.narx;
       });
-      if(mok&&typeof d.summa==='number') chk(Math.abs(sum-d.summa)<0.005,'summa = Σ(soni × narx) = '+sum,'summa mos emas: Σ(soni × narx) = '+sum+', xabarda '+d.summa);
-      chk(typeof d.vaqt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(d.vaqt),'时间以ISO 8601格式','时间：强制性，必须以ISO 8601格式 （带时区）');
+      if(mok&&typeof d.summa==='number') chk(Math.abs(sum-d.summa)<0.005,'summa = Σ(soni × narx) = '+sum,'summa 不一致：Σ(soni × narx) = '+sum+'，消息中 '+d.summa);
+      chk(typeof d.vaqt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(d.vaqt),'vaqt 为 ISO 8601 格式','vaqt：必填，必须为 ISO 8601 格式（带时区）');
       var h='<ul class="clean">'+okl.map(function(x){return '<li class="ok">:ik-ok: '+x+'</li>';}).join('')+e.map(function(x){return '<li class="no">:ik-xato: '+x+'</li>';}).join('')+'</ul>';
-      h+= e.length? '<p><b>'+e.length+' 违反合同的行为.</b> 接收者将拒绝此类邮件 （HTTP 将其发送到 400 或 月度邮件队  DLQ）.</p>'
-                  : '<p class="ok"><b>:ik-kubok: Xabar kontraktga to‘liq mos!</b> E’tibor bering: <code>yetkazish</code> maydoni sxemada yo‘q, lekin rad etilmadi — bu «noma’lum maydonlarga bardoshlilik» (tolerant reader) tamoyili kontraktni versiyalashni osonlashtiradi.</p>';
+      h+= e.length? '<p><b>'+e.length+' 处违反契约。</b>接收方会拒收这样的消息（返回 HTTP 400，或投递到“死信队列”DLQ）。</p>'
+                  : '<p class="ok"><b>:ik-kubok: 消息完全符合契约！</b>请注意：<code>yetkazish</code> 字段不在模式中，但并未被拒收。这种“容忍未知字段”（tolerant reader）原则便于契约做版本演进。</p>';
       r.innerHTML=h;
     }
     w.querySelector('.m12-chk').addEventListener('click',tek);
@@ -863,10 +863,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </script>
 
   <div class="w-tf" data-title="快速检测：主题 12.1"><script type="application/json">
-  [{"s":"如果两个系统使用相同的格式 （JSON），它们肯定会对彼此进行正确理解.","a":false,"e":"格式语法.含义 （状态代码，尺寸单位，日期区） 在合同中单独商定."},
-   {"s":"一个可以被人类阅读的文本格式.","a":false,"e":"Protobuf ikkilik (binary) format; uni faqat .proto sxemasi bilan talqin qilish mumkin."},
-   {"s":"由于XSD和数字签名功能，XML在银行和政府系统中仍然广泛使用.","a":true,"e":"许多基于SOAP和XML的企业集成仍然在运行."},
-   {"s":"合同不需要指定日期格式和时间区.","a":false,"e":"塔什干 （UTC+5） 与 UTC之间的5小时差异可能会将订单日期推迟到另一个日期."}]
+  [{"s":"两个系统使用同一格式（JSON），就一定能正确理解彼此。","a":false,"e":"格式只是语法。含义（状态码、计量单位、日期时区）要在契约中另行约定，即语义兼容。"},
+   {"s":"Protobuf 是人类可读的文本格式。","a":false,"e":"Protobuf 是二进制（binary）格式，只能借助 .proto 模式解读。"},
+   {"s":"凭借严格的模式（XSD）和数字签名能力，XML 仍广泛用于银行和政府系统。","a":true,"e":"许多基于 SOAP 和 XML 的企业集成至今仍在运行。"},
+   {"s":"契约中不必指明日期格式和时区。","a":false,"e":"塔什干（UTC+5）与 UTC 相差5小时，可能使订单日期跨到另一天。"}]
   </script></div>
 </section>
 
@@ -930,16 +930,16 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     var w=document.getElementById('m12-rest'); if(!w) return;
     var M=['GET','POST','PUT','PATCH','DELETE'], K=['200','201','204','400','401','403','404','409','503'];
     var S=[
-      ['获取所有学生名单： <code>/students</code>','GET','200','阅读获得，体积200.'],
-      ['添加新学生到列表： <code>/students</code>','POST','201','新的资源  POST 和 201 Created （含位置标题）.'],
-      ['完全更换 105 位学生的信息： <code>/students/105</code>','PUT','200','To‘liq almashtirish — PUT (idempotent). 200 yoki 204 ham qo‘llaniladi; bu yerda yangilangan ob’ekt qaytariladi.'],
-      ['仅更改105学生的电话号码： <code>/students/105</code>','PATCH','200','部分修改是PATCH.'],
-      ['删除105项： <code>/students/105</code>','DELETE','204','删除成功，没有回复体 204.'],
-      ['查找没有的999代码： <code>/students/999</code>','GET','404','没有资源  404 Not Found'],
-      ['查询没有代币的报价： <code>/students/105/grades</code>','GET','401','Foydalanuvchi aniqlanmagan — 401.'],
-      ['试图用学生角色更改其他学生的值： <code>/grades/77</code>','PATCH','403','已知但未授权的用户 403.'],
-      ['我们已经有了同一个学生，再试着添加： <code>/students</code>','POST','409','状态冲突 （唯一重复值） 409 Conflict'],
-      ['在新生查询中 <code>"kurs": "ikkinchi"</code> （文字为数字）： <code>/students</code>','POST','400','合同被终止了 400个坏请求.']
+      ['获取全部学生列表：<code>/students</code>','GET','200','读取用 GET，结果在响应体中，返回 200。'],
+      ['登记新学生：<code>/students</code>','POST','201','新资源：POST 并返回 201 Created（带 Location 头）。'],
+      ['整体替换105号学生的数据：<code>/students/105</code>','PUT','200','整体替换用 PUT（幂等）。200 和 204 都可用；这里返回更新后的对象。'],
+      ['只修改105号学生的电话号码：<code>/students/105</code>','PATCH','200','部分修改用 PATCH。'],
+      ['删除105号学生：<code>/students/105</code>','DELETE','204','删除成功且无响应体：204。'],
+      ['请求不存在的999号学生：<code>/students/999</code>','GET','404','资源不存在：404 Not Found。'],
+      ['不带令牌请求成绩：<code>/students/105/grades</code>','GET','401','用户身份未确认——401。'],
+      ['以学生身份尝试修改其他学生的成绩：<code>/grades/77</code>','PATCH','403','用户身份已知但无权限：403。'],
+      ['该个人识别号（JSHSHIR）的学生已存在，又尝试添加：<code>/students</code>','POST','409','状态冲突（唯一值重复）：409 Conflict。'],
+      ['新增学生请求中含 <code>"kurs": "ikkinchi"</code>（应为数字却是文本）：<code>/students</code>','POST','400','违反契约：400 Bad Request。']
     ];
     var list=w.querySelector('.m12-list');
     function opt(a){ return '<option value="">—</option>'+a.map(function(x){return '<option>'+x+'</option>';}).join(''); }
@@ -953,10 +953,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       S.forEach(function(s,i){ var d=rows[i], m=d.querySelector('.m').value, k=d.querySelector('.k').value; if(!m||!k) return; n++;
         var g=(m===s[1]&&k===s[2]); if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
         var sm=d.querySelector('small'); if(sm) sm.remove(); var e=document.createElement('small');
-        e.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+s[1]+' / '+s[2]+'. ')+s[3]; d.appendChild(e); });
+        e.innerHTML=(g?':ik-ok: ':':ik-xato: 正确答案是： '+s[1]+' / '+s[2]+'. ')+s[3]; d.appendChild(e); });
       var r=w.querySelector('.m12-res');
-      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' 每个行没有被选中.'; return; }
-      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'很棒！你的API是可预测的移动开发人员.':(ok>=6?'好吧. 401 和 403 之间最多的混是401 "我不知道你是谁"和403 "我知道，但没有权限".':'查看表格并再次尝试.'));
+      if(n<S.length){ r.innerHTML='尚未 '+(S.length-n)+' 行尚未选择完整。'; return; }
+      r.innerHTML='结果：<b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'太棒了！你的 API 对移动端开发者来说将是可预期的。':(ok>=6?'不错。最容易混淆的是 401 和 403：401 是“不知道你是谁”，403 是“知道你是谁，但没有权限”。':'再看一遍表格，然后再试一次。'));
     });
     w.querySelector('.m12-rrs').addEventListener('click',build);
     build();
@@ -1038,7 +1038,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   (function(){
     var w=document.getElementById('m12-zanjir'); if(!w) return;
     // [nom, kechikish ms, mavjudlik %, majburiy sinxron?, izoh]
-    var X=[['API shlyuzi',15,99.99,1],['订单服务',40,99.95,1],['存储： 剩余',60,99.9,0],['支付提供商 （外部）',450,99.5,0],['SMS-shlyuz (tashqi)',300,99.0,0],['E-pochta xizmati',200,99.0,0],['Analitika',80,99.5,0],['快递服务 （外）',350,99.0,0]];
+    var X=[['API shlyuzi',15,99.99,1],['订单服务',40,99.95,1],['仓库：锁定库存',60,99.9,0],['支付服务商（外部）',450,99.5,0],['短信网关（外部）',300,99.0,0],['电子邮件服务',200,99.0,0],['Analitika',80,99.5,0],['快递服务（外部）',350,99.0,0]];
     var sy=X.map(function(){return true;}), box=w.querySelector('.m12-sv');
     function fmt(x){ return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
     X.forEach(function(x,i){ var d=document.createElement('div'); d.className='m12-s';
@@ -1056,10 +1056,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       w.querySelector('.m12-d').textContent=fmt(dm);
       w.querySelector('.m12-q').textContent=q;
       var o;
-      if(q===0) o='所有的呼叫都是同步的：用户等待所有服务，如果其中一个服务故障会破坏整个订单. 由于短信或电子邮件是开放的，所以客户无法订购是不合理的.';
-      else if(!sy[3]&&!sy[2]) o='To‘lov va Ombor ham asinxron. Javob juda tez, lekin mijoz «buyurtma qabul qilindi, tasdiq kutilmoqda» holatini ko‘radi; qoldiq yetmasa yoki to‘lov rad etilsa, keyinroq bekor qilish (kompensatsiya, saga andozasi) loyihalanishi kerak.';
-      else if(sy[4]||sy[5]||sy[6]||sy[7]) o='尽管如此，用户不必使用的服务 （如通讯，分析，快递） 都是同步的.客户不会等待它们的结果，只需通过事件将其同步.';
-      else o='<b>均衡的设计：</b> 客户只能等待必要的东西 （占用和支付余额），其余的通过"选择创建"事件轮流获得. 反应时间和停顿大大减少. 价格：经纪人基础设施和最终一致性.';
+      if(q===0) o='所有调用都是同步的：用户要等所有服务，任何一个故障都会毁掉整个订单。因为短信或邮件不可用而让客户无法下单是不合理的。';
+      else if(!sy[3]&&!sy[2]) o='支付和仓库也改为异步。响应很快，但客户看到的是“订单已接收，待确认”；若库存不足或支付被拒，需要设计事后取消（补偿，saga 模式）。';
+      else if(sy[4]||sy[5]||sy[6]||sy[7]) o='用户并不需要的服务（通知、分析、快递）仍是同步的。客户不等它们的结果，应通过事件改为异步。';
+      else o='<b>均衡的设计：</b>客户只等待必要的部分（锁定库存和支付），其余服务从队列接收“BuyurtmaYaratildi”（订单已创建）事件。响应时间和停机明显减少。代价是代理基础设施和“最终一致性”（eventual consistency）。';
       w.querySelector('.m12-o').innerHTML=o;
     }
     draw();
@@ -1078,7 +1078,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </tbody></table></div>
 
   <div class="w-match" data-title="将场景与传输方式配对"><script type="application/json">
-  [["必须立即向marketplays报告已付款","网络 （HTTP POST 到我们的 URL）"],["移动应用程序打开学生的成绩清单","同步的REST： 获取 /students/105/grades"],["存储，SMS 和 Analytics 都需要收到一个\"未创建\"事件","发布者 （话题）"],["在夜间向银行发送 20，000 个合同付款的注册表","文件交换 （CSV， SFTP）"],["实时更新临床表中的队列号","WebSocket / SSE"],["在4个工作人员之间分配1000份PDF资料","队列（点对点）"]]
+  [["Click 需在付款成功后立即通知电商平台","Webhook（向我方 URL 发送 HTTP POST）"],["手机应用正在打开学生的成绩列表","同步 REST：GET /students/105/grades"],["仓库、短信和分析服务需要接收“BuyurtmaYaratildi”事件","发布—订阅（主题）"],["夜间向银行发送2万笔学费缴款清单","文件交换（CSV、SFTP）"],["诊所叫号屏上的号码实时更新","WebSocket / SSE"],["把1000份 PDF 证明分给4个 worker 处理","队列（点对点）"]]
   </script></div>
 </section>
 
@@ -1201,10 +1201,10 @@ paths:
   </tbody></table></div>
 
   <div class="w-quiz" data-title="快速检测：12.3 节"><script type="application/json">
-  [{"q":"客户重新发送赎金请求时，需要什么标准才能避免两次支付？","o":["Idempotentlik kaliti","Polling","CSV 文件交换","Umumiy MB"],"a":0,"e":"服务器会根据密钥识别重复，并返回原始结果."},
-   {"q":"交易数据已被写入MB，但该事件无法发送到经纪人. 什么是默认的解决方案？","o":["Outbox","Circuit breaker","API shlyuzi","GraphQL"],"a":0,"e":"事件记录在一个outbox表中，然后安全地传输到一个事务中的数据."},
-   {"q":"每天晚上从交易MB转移到报告存储的过程叫什么？","o":["ETL","Webhook","RPC","Circuit breaker"],"a":0,"e":"提取转换加载"},
-   {"q":"从答案中删除一个字段是什么变化？","o":["需要一个新的基本版本 （breaking）","背面兼容  不需要做任何事情","只需要更改文档","只需要更改客户端代码"],"a":0,"e":"客户依赖这个空间就会失败."}]
+  [{"q":"为避免客户重复发送支付请求时扣两次款，需要哪种模式？","o":["幂等键","Polling","CSV 文件交换","共享数据库"],"a":0,"e":"服务器凭键识别重复请求，并返回先前的结果。"},
+   {"q":"业务数据已写入数据库，但事件没有发给消息代理。哪种模式能解决这个问题？","o":["Outbox","熔断器（Circuit breaker）","API 网关","GraphQL"],"a":0,"e":"事件与数据在同一事务中写入 outbox 表，随后可靠地发送出去。"},
+   {"q":"每晚把数据从事务数据库迁移到报表仓库的过程叫什么？","o":["ETL","Webhook","RPC","熔断器（Circuit breaker）"],"a":0,"e":"Extract–Transform–Load（抽取—转换—加载）。"},
+   {"q":"从响应中删除字段属于哪种变更？","o":["破坏性（breaking）变更，需要新的主版本","向后兼容，什么都不用做","只需修改文档","只需修改客户端代码"],"a":0,"e":"依赖该字段的客户端将无法工作。"}]
   </script></div>
 </section>
 
@@ -1235,27 +1235,27 @@ paths:
     <div><span class="e">:ik-talaba:</span><b>大学</b>成绩每晚经 ETL 进入分析数据仓库，学费合同款项由银行以文件清单或 API 方式传来。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"由于POST方法是idempotent的，所以它可以安全地转发.","a":false,"e":"每次发送可能会创建一个新的资源，而不是简单的POST idempotent. 需要一个idempotent密钥."},
-   {"s":"两个同步服务链的可用性是98%左右，每一个为99%.","a":true,"e":"0,99 × 0,99 = 0,9801."},
-   {"s":"在发布者模式下，发送者必须知道所有订阅用户.","a":false,"e":"发送者只知道主题，关联度最低."},
-   {"s":"接收者必须准备好接受重复的消息.","a":true,"e":"因此，消费者被设计成一个无能者."},
-   {"s":"401和403的状态代码是相同的.","a":false,"e":"401 — autentifikatsiya yo‘q/yaroqsiz; 403 — foydalanuvchi aniqlangan, lekin ruxsat yo‘q."}]
+  [{"s":"POST 方法是幂等的，因此可以安全地重发。","a":false,"e":"普通 POST 不是幂等的，每次发送都可能创建新资源。需要幂等键。"},
+   {"s":"两个可用性各为99%的同步服务串联，整体可用性约为98%。","a":true,"e":"0,99 × 0,99 = 0,9801."},
+   {"s":"在发布—订阅模型中，发送方必须知道所有订阅者。","a":false,"e":"发送方只知道主题，耦合度最低。"},
+   {"s":"在“至少一次”投递下，接收方必须能应对重复消息。","a":true,"e":"因此消费者要设计成幂等的。"},
+   {"s":"状态码 401 和 403 含义相同。","a":false,"e":"401：缺少身份认证或认证无效；403：用户身份已确认但没有权限。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 12 结业测试"><script type="application/json">
-  [{"q":"在数据交换中，什么是\"合同\"？","o":["信息的字段，类型和版本","仅提供服务器IP地址","仅使用编程语言","仅限网络速度"],"a":0,"e":"合同是寄件人和接收者之间关于数据结构的协议."},
-   {"q":"在二进制和gRPC中，哪个格式是基本的？","o":["Protobuf","JSON","CSV","YAML"],"a":0,"e":"协议缓冲区是一个小型的二进制格式."},
-   {"q":"每个服务都有99.9%的可用性，这三个服务都在同步链上.","o":["99,7%","99,9%","99,97%","97%"],"a":0,"e":"0,999³ ≈ 0,997."},
-   {"q":"当一个新资源成功创建时，REST API通常会返回什么代码？","o":["201 Created","200 OK","204 No Content","302 Found"],"a":0,"e":"创建了201个新资源."},
-   {"q":"用户登录了，但没有权限使用校长功能. 什么代码？","o":["403 Forbidden","401 Unauthorized","404 Not Found","409 Conflict"],"a":0,"e":"用户已被识别，但没有足够的权限."},
-   {"q":"需要多个服务接收\"CreatedNotebook\"事件. 哪一个模型是合适的？","o":["发布—订阅（publish/subscribe）","Point-to-point navbat","Polling","Umumiy MB"],"a":0,"e":"每个订阅者都会收到自己的事件副本."},
-   {"q":"外部支付系统是如何让我们的系统立即看到支付结果的？","o":["Webhook","ETL","CSV eksport","Circuit breaker"],"a":0,"e":"外部系统将发送HTTP POST到我们的URL."},
-   {"q":"哪个默认会暂停服务的请求，然后返回备份？","o":["Circuit breaker","Outbox","Idempotentlik kaliti","ETL"],"a":0,"e":"自动关机 不加载故障服务，并防止层故障."},
-   {"q":"什么是霍佩和沃尔夫所说的四种整合方式？","o":["手动通过图形界面输入","Fayl almashinuvi","共享数据库","Xabarlar almashinuvi"],"a":0,"e":"四种方式：文件，共享MB，远程通话，消息."},
-   {"q":"删除该字段的API答案. 这是正确的方式吗？","o":["创建一个新的基本版本 （v2），并将旧版本存储到期","Jimgina o‘chirish","仅写入更改记录","始终将字段值置于null"],"a":0,"e":"这是一个破坏性的变化，它给了客户一个过渡期."}]
+  [{"q":"在数据交换中，“契约”规定什么？","o":["消息字段、类型、是否必填以及版本","只有服务器的 IP 地址","只有编程语言","只有网络速度"],"a":0,"e":"契约是发送方与接收方就数据结构达成的约定。"},
+   {"q":"哪种格式是二进制的，并且是 gRPC 的主要格式？","o":["Protobuf","JSON","CSV","YAML"],"a":0,"e":"Protocol Buffers 是一种紧凑的二进制格式。"},
+   {"q":"3个可用性各为99.9%的服务组成同步链。整体可用性大约是多少？","o":["99,7%","99,9%","99,97%","97%"],"a":0,"e":"0,999³ ≈ 0,997."},
+   {"q":"成功创建新资源时，REST API 通常返回哪个状态码？","o":["201 Created","200 OK","204 No Content","302 Found"],"a":0,"e":"201：已创建新资源。"},
+   {"q":"用户已登录，但无权使用教务办公室的功能。应返回哪个状态码？","o":["403 Forbidden","401 Unauthorized","404 Not Found","409 Conflict"],"a":0,"e":"用户身份已确认，但权限不足。"},
+   {"q":"“BuyurtmaYaratildi”事件需要被多个服务接收。哪种模型合适？","o":["发布—订阅（publish/subscribe）","点对点队列","Polling","共享数据库"],"a":0,"e":"每个订阅者都收到自己的一份事件副本。"},
+   {"q":"要让外部支付系统立即把支付结果告知我方系统，应使用什么？","o":["Webhook","ETL","CSV 导出","熔断器（Circuit breaker）"],"a":0,"e":"外部系统向我方 URL 发送 HTTP POST。"},
+   {"q":"哪种模式会暂时停止向故障服务发请求，并返回备用响应？","o":["熔断器（Circuit breaker）","Outbox","幂等键","ETL"],"a":0,"e":"“熔断器”不会让故障服务过载，并能防止级联故障。"},
+   {"q":"下列哪项不属于 Hohpe 和 Woolf 划分的四种集成风格？","o":["通过图形界面手工录入","文件交换","共享数据库","消息传递"],"a":0,"e":"四种风格：文件、共享数据库、远程调用、消息。"},
+   {"q":"需要从 API 响应中删除一个字段。正确做法是什么？","o":["发布新的主版本（v2），旧版本保留一段时间","悄悄删除","只在 changelog 中记录","让该字段值恒为 null"],"a":0,"e":"这是破坏性变更，应给客户端留出迁移期限。"}]
   </script></div>
 </section>
 
@@ -1286,7 +1286,7 @@ paths:
     <li>说明你会在哪些地方应用至少 3 种可靠性模式（超时、幂等、outbox、DLQ 等）。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：为系统设计数据交换方案"><script type="application/json">
-  ["大学图书馆的电子书发送系统 （与HEMIS集成）","学生住宿系统 （有付费和入口控制）","健身俱乐部系统 （在线支付和移动应用）","药房网络残留系统 （与供应商）","城市出租车服务 （带有地图，付款和司机附件）","酒店预订系统 （含铜集成器）","学校电子日记 （为家长提供 Telegram-bot）","电影院门票系统 （有付费和QR入场）","建筑材料商店 （有仓库和会计）","公共支付系统 （与银行和计数器）","招聘门户 （包括电子邮件和通知）","自动服务系统 （与零件供应商）"]
+  ["大学图书馆电子书借阅系统（与 HEMIS 集成）","学生宿舍系统（含缴费和门禁管理）","健身俱乐部系统（含在线支付和手机应用）","连锁药店库存系统（与供应商对接）","城市出租车服务（含地图、支付和司机端应用）","酒店预订系统（对接预订聚合平台）","学校电子记事本（配家长用 Telegram 机器人）","影院票务系统（含支付和扫码入场）","建材商店（对接仓库和财务）","公用事业缴费系统（对接银行和表计）","招聘门户（含电子邮件和通知）","汽车维修系统（对接配件供应商）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1485,7 +1485,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1499,7 +1499,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1508,7 +1508,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1631,7 +1631,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

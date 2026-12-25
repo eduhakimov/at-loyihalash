@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 terms used in testing and error detection.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Test-key (test case) is","d":"A description of a single check: ID, precondition, steps, input data, and so on. <b>expected result</b>Test with no expected outcome Not a test, but a journey."},
-   {"t":"Equivalent classes (equivalence partitioning)","d":"Divide the input values into groups that are handled by the same application and take one representative from each group: age 715 → one test."},
-   {"t":"Boundary value analysis","d":"Sinflar chegarasida va uning ikki yonida test: 6 | 7, 15 | 16, 59 | 60. Xatolarning katta qismi aynan shu yerda."},
-   {"t":"Decision table","d":"Shartlar kombinatsiyalari va har biriga mos harakatlar jadvali. Har bir ustun — bitta test-keys; unutilgan kombinatsiya darhol ko‘rinadi."},
-   {"t":"Severity and priority","d":"Jiddiylik — xatoning tizimga ta’siri (texnik); ustuvorlik — uni qanchalik tez tuzatish kerakligi (biznes qarori). Ular har doim mos kelmaydi."},
-   {"t":"Regressiya testi","d":"Checks that the previously running functions are not affected by the change."},
-   {"t":"Mutation testing","d":"Kodga ataylab kichik xatolar (mutantlar) kiritiladi: <code>&lt;=</code> → <code>&lt;</code>. Testlar mutantni «o‘ldirsa» (natija farq qilsa) — kuchli. Mutatsion ball = o‘ldirilganlar / jami."},
-   {"t":"DRE (defect removal efficiency)","d":"Proportion of defects found before release: <code>oldin / (oldin + keyin) · 100%</code>. Indicator of the effectiveness of testing process"}
+   {"t":"Test case","d":"A description of one check: ID, precondition, steps, input data, <b>expected result</b>. A test without an expected result is not a test but a stroll."},
+   {"t":"Equivalence partitioning","d":"Splitting input values into groups the program treats the same way and taking one representative from each: age 7–15 → one test."},
+   {"t":"Boundary value analysis","d":"Tests at the class boundary and on both sides of it: 6 | 7, 15 | 16, 59 | 60. Most errors sit exactly here."},
+   {"t":"Decision table","d":"A table of condition combinations and the actions for each. Every column is one test case; a forgotten combination shows up at once."},
+   {"t":"Severity and priority","d":"Severity is the effect of a bug on the system (technical); priority is how quickly it must be fixed (a business decision). They do not always match."},
+   {"t":"Regression test","d":"Checking after a change that functions which used to work are not broken. Usually automated."},
+   {"t":"Mutation testing","d":"Small errors (mutants) are deliberately put into the code: <code>&lt;=</code> → <code>&lt;</code>. If the tests “kill” a mutant (the result differs), they are strong. Mutation score = killed / total."},
+   {"t":"DRE (Defect Removal Efficiency)","d":"The share of defects found before release: <code>before / (before + after) · 100%</code>. A measure of how effective the testing process is."}
   ]
   </script></div>
 </section>
@@ -679,7 +679,7 @@ code{color:var(--accent)}
           <rect x="20" y="36" width="150" height="30" rx="4"/><rect x="45" y="86" width="150" height="30" rx="4"/><rect x="70" y="136" width="150" height="30" rx="4"/><rect x="130" y="196" width="160" height="30" rx="4"/>
           <rect x="250" y="136" width="150" height="30" rx="4"/><rect x="275" y="86" width="150" height="30" rx="4"/><rect x="300" y="36" width="150" height="30" rx="4"/>
         </g>
-        <text x="95" y="56" fill="#EAF4FF">requirements</text><text x="120" y="106" fill="#EAF4FF">arxitektura</text><text x="145" y="156" fill="#EAF4FF">module design</text><text x="210" y="216" fill="#FDE68A">kod</text>
+        <text x="95" y="56" fill="#EAF4FF">requirements</text><text x="120" y="106" fill="#EAF4FF">architecture</text><text x="145" y="156" fill="#EAF4FF">module design</text><text x="210" y="216" fill="#FDE68A">kod</text>
         <text x="325" y="156" fill="#34D399">module (unit) test</text><text x="350" y="106" fill="#34D399">integration test</text><text x="375" y="56" fill="#34D399">system + acceptance test</text>
         <g stroke="#FDE68A" stroke-dasharray="4 3" fill="none"><path d="M172 51H297" marker-end="url(#a20-ar)"/><path d="M197 101H272" marker-end="url(#a20-ar)"/><path d="M222 151H247" marker-end="url(#a20-ar)"/></g>
         <text x="590" y="22" fill="#FDE68A" font-weight="600">TEST PYRAMID</text>
@@ -704,10 +704,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If it passes all the tests, there are no errors in the program.","a":false,"e":"Tests can show that an error exists, but they cannot prove that it does not."},
-   {"s":"In the boundary value method, values 6, 7, 15, and 16 are examined for a class of yosh 715.","a":true,"e":"Both sides of the boundary: the last values that don't belong to a class and the first ones that do."},
-   {"s":"A spelling error in the homepage logo may be a low priority but high priority.","a":true,"e":"There is no impact on system performance (low severity), but there are quick corrections for reputation (high priority)."},
-   {"s":"You should only schedule acceptance tests after the application has been downloaded.","a":false,"e":"In the V-model, admission tests are written at the same time as requirements which also reveals the ambiguity of requirements early on."}]
+  [{"s":"If all tests passed, the program has no errors.","a":false,"e":"A test can show that an error exists, not prove that none does. The tests may simply be weak (the example in the hook)."},
+   {"s":"With boundary values, the values 6, 7, 15 and 16 are checked for the “age 7–15” class.","a":true,"e":"Both sides of the boundary: the last value outside the class and the first inside it."},
+   {"s":"A typo in the logo on the home page can be low severity but high priority.","a":true,"e":"It does not affect the system (low severity), but is fixed fast for the sake of reputation (high priority)."},
+   {"s":"Acceptance tests should be planned only after the program has been written.","a":false,"e":"Under the V-model acceptance tests are written together with the requirements — which also exposes vague requirements early."}]
   </script></div>
 </section>
 
@@ -724,12 +724,12 @@ code{color:var(--accent)}
     <li><div class="st-title">Write the expected result in advance</div><p>For every row the result is calculated by hand from the specification, not copied from the program! Otherwise the test will “confirm” the error.</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">Table 20.2. Test cases (excerpt)</div>
-  <table><thead><tr><th>ID</th><th>Method</th><th>Age</th><th>Km from</th><th>Student</th><th>Expected</th></tr></thead><tbody>
+  <table><thead><tr><th>ID</th><th>Method</th><th>Age</th><th>km</th><th>Student</th><th>Expected</th></tr></thead><tbody>
     <tr><td>TC-01</td><td>equivalence class</td><td>30</td><td>300</td><td>no</td><td>120 000</td></tr>
     <tr><td>TC-02</td><td>boundary</td><td>6</td><td>300</td><td>no</td><td>0</td></tr>
     <tr><td>TC-03</td><td>boundary</td><td>7</td><td>300</td><td>no</td><td>60 000</td></tr>
     <tr><td>TC-04</td><td>boundary</td><td>60</td><td>300</td><td>no</td><td>84 000</td></tr>
-    <tr><td>TC-05</td><td>kombinatsiya</td><td>10</td><td>300</td><td>ha</td><td>60 000 (50% stays)</td></tr>
+    <tr><td>TC-05</td><td>combination</td><td>10</td><td>300</td><td>ha</td><td>60 000 (50% stays)</td></tr>
     <tr><td>TC-06</td><td>minimum price</td><td>30</td><td>20</td><td>no</td><td>10 000</td></tr>
     <tr><td>TC-07</td><td>invalid class</td><td>30</td><td>0</td><td>no</td><td>ERROR</td></tr>
   </tbody></table></div>
@@ -779,31 +779,31 @@ code{color:var(--accent)}
     }; }
     var ASL=mk({});
     var M=[
-      ['M1','yosh <= 6 → yosh < 6','6 yoshli bola uchun pul olinadi. O‘ldirish: yosh = 6.',mk({m1:1})],
-      ['M2','yosh <= 15 → yosh < 15','15 yoshli chegirmasiz. O‘ldirish: yosh = 15.',mk({m2:1})],
-      ['M3','yosh >= 60 → yosh > 60','60 yoshli chegirmasiz. O‘ldirish: yosh = 60.',mk({m3:1})],
-      ['M4','chegirmalar qo‘shiladi','Murder: age 715 or 60+ and student.',mk({m4:1})],
-      ['M5','no minimum price','It\'s cheaper than 10,000 at short range. &lt; 25 kilometers, he is old.',mk({m5:1})],
-      ['M6','masofa <= 0 → masofa < 0','0 km ga chipta sotiladi. O‘ldirish: masofa = 0.',mk({m6:1})],
-      ['M7','tarif 400 → 450','It\'s just that any simple test will kill you.',mk({m7:1})],
-      ['M8','talaba && ch < 20 → talaba && ch === 0','An equivalent mutant is one whose ch is only 0, 30, or 50, so the two conditions always give the same result, and it can\'t be killed by any test.',mk({m8:1})]
+      ['M1','yosh <= 6 → yosh < 6','A 6-year-old is charged. Kill it with: age = 6.',mk({m1:1})],
+      ['M2','yosh <= 15 → yosh < 15','A 15-year-old gets no discount. Kill it with: age = 15.',mk({m2:1})],
+      ['M3','yosh >= 60 → yosh > 60','A 60-year-old gets no discount. Kill it with: age = 60.',mk({m3:1})],
+      ['M4','discounts add up','a student child gets 70%. Kill it with: age 7–15 or 60+ and a student.',mk({m4:1})],
+      ['M5','no minimum fare','cheaper than 10,000 on a short distance. Kill it with: distance &lt; 25 km, an adult.',mk({m5:1})],
+      ['M6','masofa <= 0 → masofa < 0','a ticket is sold for 0 km. Kill it with: distance = 0.',mk({m6:1})],
+      ['M7','tariff 400 → 450','any ordinary test kills it.',mk({m7:1})],
+      ['M8','talaba && ch < 20 → talaba && ch === 0','An EQUIVALENT mutant: ch is only ever 0, 30 or 50, so the two conditions always give the same result. No test can kill it — it is excluded when the mutation score is calculated.',mk({m8:1})]
     ];
     var T=[], tb=w.querySelector('.a20-tb'), g=w.querySelector('.a20-g'), sc=w.querySelector('.a20-sc'), fb=w.querySelector('.a20-fb');
     function fmt(v){ return v==='XATO'?'XATO':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
     function draw(){
-      tb.innerHTML='<tr><th>#</th><th>yosh</th><th>km</th><th>talaba</th><th>kutilgan (asl)</th><th></th></tr>'+T.map(function(t,i){ return '<tr><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+(t[2]?'ha':'no')+'</td><td>'+fmt(ASL(t[0],t[1],t[2]))+'</td><td><button class="x" type="button" data-i="'+i+'">✕</button></td></tr>'; }).join('');
+      tb.innerHTML='<tr><th>#</th><th>age</th><th>km</th><th>student</th><th>expected (original)</th><th></th></tr>'+T.map(function(t,i){ return '<tr><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+(t[2]?'ha':'no')+'</td><td>'+fmt(ASL(t[0],t[1],t[2]))+'</td><td><button class="x" type="button" data-i="'+i+'">✕</button></td></tr>'; }).join('');
       tb.querySelectorAll('button.x').forEach(function(b){ b.onclick=function(){ T.splice(+b.dataset.i,1); draw(); }; });
       var dead=0;
       g.innerHTML=M.map(function(m,i){
         var killer=-1; for(var j=0;j<T.length;j++){ if(m[3](T[j][0],T[j][1],T[j][2])!==ASL(T[j][0],T[j][1],T[j][2])){ killer=j; break; } }
         if(killer>=0&&i<7) dead++;
         var st=killer>=0?'dead':(T.length?'alive':'');
-        return '<div class="a20-m '+st+'"><b>'+m[0]+(killer>=0?' — o‘ldirildi (test '+(killer+1)+')':(T.length?' — tirik':''))+'</b>'+m[1]+(killer>=0||(i===7&&dead===7)?'<br><small>'+m[2]+'</small>':'')+'</div>';
+        return '<div class="a20-m '+st+'"><b>'+m[0]+(killer>=0?' — killed (test '+(killer+1)+')':(T.length?' — alive':''))+'</b>'+m[1]+(killer>=0||(i===7&&dead===7)?'<br><small>'+m[2]+'</small>':'')+'</div>';
       }).join('');
-      sc.textContent=T.length?('Mutatsion ball: '+dead+' / 7 (ekvivalent M8 hisobga olinmaydi) · testlar: '+T.length):'';
+      sc.textContent=T.length?('Mutation score: '+dead+' / 7 (equivalent M8 not counted) · tests: '+T.length):'';
       if(!T.length) fb.innerHTML='Add at least one test. Hint: start with the boundaries in Table 20.2.';
-      else if(dead===7) fb.innerHTML=':ik-kubok: Barcha o‘ldiriladigan mutantlar yo‘q qilindi'+(T.length<=6?' — atigi '+T.length+' I\'m going to give you a test.':'. Endi testlar sonini kamaytirib ko‘ring: 6 ta yetadi.')+' Look at M8: Why is it alive?';
-      else fb.innerHTML='There are living mutants. Read their descriptions, and imagine entering the room to see exactly that error.';
+      else if(dead===7) fb.innerHTML=':ik-kubok: All killable mutants destroyed, using'+(T.length<=6?' — only '+T.length+' test(s), great!':'. Now try to reduce the number of tests: 6 are enough.')+' Look at M8: why is it alive?';
+      else fb.innerHTML='Some mutants are alive. Read their descriptions and think of the input that “sees” exactly that error.';
     }
     w.querySelector('.a20-add').onclick=function(){ var y=parseInt(w.querySelector('.a20-y').value,10), k=parseInt(w.querySelector('.a20-k').value,10); if(isNaN(y)||isNaN(k)) return; T.push([y,k,w.querySelector('.a20-t').checked]); draw(); };
     w.querySelector('.a20-clr').onclick=function(){ T=[]; draw(); };
@@ -815,9 +815,9 @@ code{color:var(--accent)}
   <p>Rule: “If the clinic cancels the appointment, 100% is refunded. If the patient cancels 24 hours or more in advance, 100%; 2–23 hours in advance, 50%; less than 2 hours before, nothing is refunded. The money is returned to the card or at the cash desk depending on the payment method.”</p>
   <div class="table-wrap"><div class="cap">Table 20.3. Decision table (each column is a test case)</div>
   <table><thead><tr><th>Condition / action</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th></tr></thead><tbody>
-    <tr><td>Who cancelled</td><td>klinika</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
+    <tr><td>Who cancelled</td><td>clinic</td><td>bemor</td><td>bemor</td><td>bemor</td><td>bemor</td></tr>
     <tr><td>Hours left before the appointment</td><td>any</td><td>≥ 24</td><td>2–23</td><td>2–23</td><td>&lt; 2</td></tr>
-    <tr><td>Payment method</td><td>any</td><td>card</td><td>card</td><td>naqd</td><td>any</td></tr>
+    <tr><td>Payment method</td><td>any</td><td>card</td><td>card</td><td>cash</td><td>any</td></tr>
     <tr><td><b>Refunded</b></td><td>100%</td><td>100% (to card)</td><td>50% (to card)</td><td>50% (at cash desk)</td><td>no</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">For a master’s student</span><p>A decision table also tests the requirements: while building it, questions arise such as “what if exactly 24 hours are left?” and “what if the clinic cancels 1 hour before?”. If the specification gives no answer, that is <b>a defect in the requirements</b>, the cheapest error of all, found before any code is written.</p></div>
@@ -834,10 +834,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="What does a test suite catch?"><script type="application/json">
-  [{"t":"The Four Good Tests","task":"<p>Tests: age 3, 10, 30, 65 (distance 300, no student) In the program <code>yosh &gt; 60</code> has an error (should be 60).</p>","predict":{"q":"Did the tests detect a bug?","o":["Yo‘q — 60 tekshirilmagan","Yes 65 holds it","Yes 30 holds it","Ma’lum emas"],"a":0},"result":"<b>Topmaydi.</b>","why":"65 takes a discount on both terms, only 60 makes the difference.","more":"The representative for each class + each limit is the minimal strong set."},
-   {"t":"Move the result out of the application","task":"<p>The tester ran the program to record expected results, and then transferred the resulting values to a table that contained student-child discounts (70%).</p>","predict":{"q":"Will this detect an error?","o":["No accepted test error as expected","Ha, avtomatik","Yes, because the test is red.","Performance test only"],"a":0},"result":"<b>Not found</b> tests the current behavior of a program.","why":"The test interval should be a specification, not an application.","more":"The expected result is calculated manually from the request , and linked to the request ID (tracking)."},
-   {"t":"Severity and priority","task":"<p>On the bus station's website, \"Annual Report\", which is used only once a year, has been dropped in large quantities (a serious mistake).</p>","predict":{"q":"What is usually the first thing to be corrected?","o":["Imlo xatosini — tez, arzon va hamma ko‘radi; hisobot keyingi rejali relizga","Faqat hisobotni","Do not fix both","Unknown, but seriousness is important"],"a":0},"result":"The superiority comes from the business context.","why":"Severity (technical impact) and priority (business urgency) are two different measures.","more":"Xato hisobotida ikkalasi alohida maydon; ustuvorlikni mahsulot egasi belgilaydi."},
-   {"t":"100% qamrov","task":"<p>All the rows of the price function were tested (row coverage 100%), but the mutation score is 4/7.</p>","predict":{"q":"What does this mean?","o":["Code executed, but tests do not adequately verify the result","Testlar mukammal","Mutation test failed","No errors in the program"],"a":0},"result":"Qamrov is necessary, but not sufficient.","why":"Completion of the line does not mean that it has been validated: boundaries and combinations may be skipped.","more":"So we measure quality by a number of metrics: coverage, mutation score, DRE."}]
+  [{"t":"Four “good” tests","task":"<p>Tests: age 3, 10, 30, 65 (distance 300, not a student). The program has the bug <code>age &gt; 60</code> (it must be 60 inclusive).</p>","predict":{"q":"Will the tests find the bug?","o":["No — 60 is not checked","Yes — 65 catches it","Yes — 30 catches it","It cannot be told"],"a":0},"result":"<b>It does not find it.</b>","why":"65 gets the discount under both conditions. Only 60 (the boundary itself) shows the difference.","more":"A representative of each class + every boundary is a minimal strong set."},
+   {"t":"Copying the result from the program","task":"<p>To fill in the expected results, the tester ran the program and copied the output values into the table. In the program the discounts add up for a student child (70%).</p>","predict":{"q":"Will this bug be found?","o":["No — the test accepted the bug as “expected”","Yes, automatically","Yes, because the test goes red","Only in a performance test"],"a":0},"result":"<b>It will not be found</b> — the test has “sealed in” the program’s current behaviour.","why":"The test oracle (the source of the expected result) must be the specification, not the program.","more":"The expected result is calculated by hand from the requirement and linked to the requirement ID (traceability)."},
+   {"t":"Severity and priority","task":"<p>On the bus station site the “annual report” export, used once a year, crashes on large volumes (a serious bug). At the same time, on the home page the word “Chipta” (ticket) is spelled “Chpita”.</p>","predict":{"q":"Which one is usually right to fix first?","o":["The typo — fast, cheap and seen by everyone; the report goes into the next planned release","Only the report","Fix neither","Cannot be told, only severity matters"],"a":0},"result":"Priority comes from the business context.","why":"Severity (technical impact) and priority (business urgency) are two different dimensions.","more":"In a bug report the two are separate fields; the product owner sets the priority."},
+   {"t":"100% coverage","task":"<p>Every line of the fare function was executed by the tests (100% line coverage). Yet the mutation score is 4/7.</p>","predict":{"q":"What does this mean?","o":["The code ran, but the tests do not check the results thoroughly enough","The tests are perfect","The mutation test worked wrongly","The program has no errors"],"a":0},"result":"Coverage is necessary but not sufficient.","why":"A line being executed does not mean its correctness was checked: boundaries and combinations may be skipped.","more":"That is why we assess quality with several measures: coverage, mutation score, DRE."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -859,21 +859,21 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks ordered from easy to hard. In task 4 you write <b>tests</b>, not code: the check measures their strength with mutants.</p>
 
   <div class="w-match" data-title="1. Test level and example"><script type="application/json">
-  [["Module (unit) testing","narx(6, 300, False) == 0 funksiyasi alohida tekshiriladi"],
-   ["Integratsiya testi","When API creates a ticket , the base and fiscal check adapter are called correctly"],
-   ["Tizim testi","A passenger gets a ticket from the website, a QR-code is sent to them, it's scanned at the checkout."],
-   ["Qabul testi","The head of the bus station will conduct 12 scenarios"],
-   ["Unumdorlik testi","response time will be measured in 1000 one-time purchases before the holiday"],
-   ["Regressiya testi","the old test suite is restarted after a tariff change"],
-   ["Xavfsizlik testi","check that another passenger returned the request 403 with ticket id number"]]
+  [["Unit test","the function narx(6, 300, False) == 0 is checked on its own"],
+   ["Integration test","when the API creates a ticket, the database and the fiscal receipt adapter are called correctly"],
+   ["System test","a passenger buys a ticket on the site, a QR code arrives, it is scanned at the ticket desk"],
+   ["Acceptance test","the head of the bus station runs the 12 agreed scenarios in person"],
+   ["Performance test","response time is measured with 1000 simultaneous purchases before a holiday"],
+   ["Regression test","the old test set is run again after a fare change"],
+   ["Security test","checking that a request with another passenger’s ticket id returns 403"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Test design techniques"><script type="application/json">
-  [{"q":"HEMIS: score 0100, threshold of 55. What is the minimum set for the boundary value method?","o":["−1, 0, 54, 55, 100, 101","0, 50, 100","55","10, 20, 30, 40"],"a":0,"e":"The two sides of each boundary: the range edges and the transition boundary."},
-   {"q":"How many columns in the full decision table for 3 independent yes/no conditional statements?","o":["8","3","6","9"],"a":0,"e":"2³ = 8 kombinatsiya; ba’zilari birlashtirilishi (qisqartirilishi) mumkin."},
-   {"q":"Order states: new → shipped → sent → delivered. Which method is the direct transition test from new to delivered?","o":["Test of state transitions (incorrect transition)","Ekvivalent sinflar","Unumdorlik","Usability"],"a":0,"e":"State transition testing checks for permitted and prohibited transitions."},
-   {"q":"What is an equivalent mutant?","o":["The code has been changed, but the behavior is identical to the original No test can kill","A mutant that kills all tests","Mutant created twice","Mutant that cannot be compiled"],"a":0,"e":"When a mutation score is calculated, equivalent mutants are excluded."},
-   {"q":"When is the test considered passed?","o":["When the actual result is equal to the predicted expected result","When the program is terminated without errors","Testchi qoniqsa","If something pops up on the screen"],"a":0,"e":"A test without an oracle is not a test."}]
+  [{"q":"HEMIS: score 0–100, pass mark 55. The minimal set by boundary value analysis?","o":["−1, 0, 54, 55, 100, 101","0, 50, 100","55","10, 20, 30, 40"],"a":0,"e":"Both sides of every boundary: the ends of the range and the pass mark."},
+   {"q":"How many columns does the full decision table have for a rule with 3 independent yes/no conditions?","o":["8","3","6","9"],"a":0,"e":"2³ = 8 combinations; some may be merged (reduced)."},
+   {"q":"Order states: yangi → tolandi → yuborildi → yetkazildi. A test of jumping straight from “yangi” to “yetkazildi” belongs to which technique?","o":["State transition testing (an invalid transition)","Equivalence classes","Performance","Usability"],"a":0,"e":"State transition testing checks both allowed and forbidden transitions."},
+   {"q":"What is an equivalent mutant?","o":["The code changed but behaves like the original — no test can kill it","A mutant that every test kills","A mutant created twice","A mutant that does not compile"],"a":0,"e":"Equivalent mutants are excluded when the mutation score is calculated."},
+   {"q":"When is a test considered “passed”?","o":["When the actual result equals the expected result written in advance","When the program ends without errors","When the tester is satisfied","When something appears on the screen"],"a":0,"e":"A test without an oracle is not a test."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Price function from the specification" data-desc="Implement the fare rule above. Input: age, distance (km), student (ha/yo‘q). Output: the price (whole soum) or XATO. Calculation: distance·400·(100 − discount) // 100, then at least 10000 (except when free). The tests check all the boundaries." data-stdin="60\n300\nyo‘q">
@@ -886,7 +886,7 @@ masofa = int(input())
 talaba = input().strip() == "ha"
 print(narx(yosh, masofa, talaba))
   </script>
-  <script type="application/json" class="testlar">[{"in":"30\n300\nyo‘q","out":"120000"},{"in":"6\n300\nyo‘q","out":"0","nom":"chegara 6"},{"in":"7\n300\nyo‘q","out":"60000","nom":"chegara 7"},{"in":"15\n300\nyo‘q","out":"60000","nom":"chegara 15"},{"in":"16\n300\nyo‘q","out":"120000","nom":"chegara 16"},{"in":"59\n300\nyo‘q","out":"120000","nom":"chegara 59"},{"in":"60\n300\nyo‘q","out":"84000","nom":"chegara 60"},{"in":"20\n300\nha","out":"96000","nom":"talaba"},{"in":"65\n300\nha","out":"84000","nom":"talaba + pensioner — 30%"},{"in":"10\n300\nha","out":"60000","nom":"talaba + bola — 50%"},{"in":"30\n20\nyo‘q","out":"10000","nom":"minimal narx"},{"in":"-1\n100\nyo‘q","out":"XATO"},{"in":"30\n0\nyo‘q","out":"XATO","nom":"0 km"},{"in":"121\n50\nyo‘q","out":"XATO"},{"in":"120\n50\nyo‘q","out":"14000","nom":"chegara 120"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30\n300\nyo‘q","out":"120000"},{"in":"6\n300\nyo‘q","out":"0","nom":"boundary 6"},{"in":"7\n300\nyo‘q","out":"60000","nom":"boundary 7"},{"in":"15\n300\nyo‘q","out":"60000","nom":"boundary 15"},{"in":"16\n300\nyo‘q","out":"120000","nom":"boundary 16"},{"in":"59\n300\nyo‘q","out":"120000","nom":"boundary 59"},{"in":"60\n300\nyo‘q","out":"84000","nom":"boundary 60"},{"in":"20\n300\nha","out":"96000","nom":"student"},{"in":"65\n300\nha","out":"84000","nom":"student + pensioner — 30%"},{"in":"10\n300\nha","out":"60000","nom":"student + child — 50%"},{"in":"30\n20\nyo‘q","out":"10000","nom":"minimum price"},{"in":"-1\n100\nyo‘q","out":"XATO"},{"in":"30\n0\nyo‘q","out":"XATO","nom":"0 km"},{"in":"121\n50\nyo‘q","out":"XATO"},{"in":"120\n50\nyo‘q","out":"14000","nom":"boundary 120"}]</script>
   <script type="text/plain" class="yechim">
 def narx(yosh, masofa, talaba):
     if yosh < 0 or yosh > 120 or masofa <= 0:
@@ -960,7 +960,7 @@ print(f"O‘ldirilgan mutantlar: {6 - len(tirik)}/6")
 if tirik:
     print("Tirik:", ", ".join(f"M{m}" for m in tirik))
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"O‘ldirilgan mutantlar: 6/6","nom":"barcha mutantlar o‘ldirildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"O‘ldirilgan mutantlar: 6/6","nom":"all mutants killed"}]</script>
   <script type="text/plain" class="yechim">
 # === SIZNING TESTLARINGIZ: (yosh, masofa_km, talaba) ===
 testlar = [
@@ -1024,7 +1024,7 @@ kim = input().strip()
 soat = int(input())
 usul = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"bemor\n48\nkarta","out":"Qaytariladi: 100% (kartaga)","nom":"R2"},{"in":"bemor\n24\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"chegara 24"},{"in":"bemor\n23\nkarta","out":"Qaytariladi: 50% (kartaga)","nom":"R3, chegara 23"},{"in":"bemor\n2\nnaqd","out":"Qaytariladi: 50% (kassada)","nom":"R4, chegara 2"},{"in":"bemor\n1\nkarta","out":"Qaytarilmaydi","nom":"R5"},{"in":"klinika\n0\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"R1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"bemor\n48\nkarta","out":"Qaytariladi: 100% (kartaga)","nom":"R2"},{"in":"bemor\n24\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"boundary 24"},{"in":"bemor\n23\nkarta","out":"Qaytariladi: 50% (kartaga)","nom":"R3, boundary 23"},{"in":"bemor\n2\nnaqd","out":"Qaytariladi: 50% (kassada)","nom":"R4, boundary 2"},{"in":"bemor\n1\nkarta","out":"Qaytarilmaydi","nom":"R5"},{"in":"klinika\n0\nnaqd","out":"Qaytariladi: 100% (kassada)","nom":"R1"}]</script>
   <script type="text/plain" class="yechim">
 kim = input().strip()
 soat = int(input())
@@ -1063,11 +1063,11 @@ print(f"O‘tish darajasi: {100 * otdi / jami:.1f}%")
   </script></div>
 
   <div class="w-match" data-title="7. Bugs: severity and priority"><script type="application/json">
-  [["After payment, money is deducted and no ticket is created (for every 10 cards)","Seriousness is critical · Priority is urgent"],
-   ["Spelling error on the home page","Severity: low · Priority: high"],
-   ["Annual archive export crashes to files larger than 1 GB (once a year)","Severity: high · Priority: medium"],
-   ["Blur one icon in night mode","Severity: low · Priority: low"],
-   ["You can open another passenger ' s ticket by id","The severity: critical (safety) · the priority: urgent"]]
+  [["After payment the money is taken but no ticket is created (every 10th purchase)","Severity: critical · Priority: urgent"],
+   ["The typo “Chpita” on the home page","Severity: low · Priority: high"],
+   ["The annual archive export crashes on a file over 1 GB (once a year)","Severity: high · Priority: medium"],
+   ["One icon is slightly dim in night mode","Severity: low · Priority: low"],
+   ["Another passenger’s ticket can be opened by id","Severity: critical (security) · Priority: urgent"]]
   </script></div>
 
   <h3>8. Project artifact: the “Testing” section</h3>
@@ -1101,7 +1101,7 @@ for daqiqa in range(9 * 60, 12 * 60 - 30, 30):
 bosh = [s for s in slotlar if s not in band]
 print(" ".join(bosh))
   </script>
-  <script type="application/json" class="testlar">[{"in":"09:30 11:00","out":"09:00 10:00 10:30 11:30","nom":"oddiy holat"},{"in":"","out":"09:00 09:30 10:00 10:30 11:00 11:30","nom":"hech kim yozilmagan (11:30 ham bor!)"},{"in":"09:00 09:30 10:00 10:30 11:00 11:30","out":"Bo‘sh vaqt yo‘q","nom":"hammasi band"}]</script>
+  <script type="application/json" class="testlar">[{"in":"09:30 11:00","out":"09:00 10:00 10:30 11:30","nom":"normal case"},{"in":"","out":"09:00 09:30 10:00 10:30 11:00 11:30","nom":"nobody is booked (11:30 is there too!)"},{"in":"09:00 09:30 10:00 10:30 11:00 11:30","out":"Bo‘sh vaqt yo‘q","nom":"all booked"}]</script>
   <script type="text/plain" class="yechim">
 band = input().split()
 slotlar = []
@@ -1132,7 +1132,7 @@ for _ in range(n):
     yozuvlar.append((tid, modul, natija, int(ms)))
 # hisobotni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400","out":"O‘tish darajasi: 50.0%\nBeqaror testlar: t2\nkatalog: 2 ta yiqilish\nbuyurtma: 1 ta yiqilish\ntolov: 1 ta yiqilish\nEng sekin: t5 (2400 ms)","nom":"marketpleys regressiyasi"},{"in":"3\na x pass 10\nb y pass 30\nc x pass 20","out":"O‘tish darajasi: 100.0%\nBeqaror testlar: yo‘q\nEng sekin: b (30 ms)","nom":"hammasi yashil"},{"in":"5\nq1 qabul fail 50\nq1 qabul fail 55\nq2 navbat fail 70\nq2 navbat pass 65\nq3 sms fail 900","out":"O‘tish darajasi: 20.0%\nBeqaror testlar: q2\nqabul: 2 ta yiqilish\nnavbat: 1 ta yiqilish\nsms: 1 ta yiqilish\nEng sekin: q3 (900 ms)","nom":"doim yiqiladigan ≠ beqaror"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nt1 tolov pass 120\nt2 tolov fail 340\nt3 buyurtma pass 80\nt4 buyurtma fail 95\nt2 tolov pass 310\nt5 katalog fail 2400\nt6 katalog fail 60\nt7 buyurtma pass 2400","out":"O‘tish darajasi: 50.0%\nBeqaror testlar: t2\nkatalog: 2 ta yiqilish\nbuyurtma: 1 ta yiqilish\ntolov: 1 ta yiqilish\nEng sekin: t5 (2400 ms)","nom":"marketplace regression"},{"in":"3\na x pass 10\nb y pass 30\nc x pass 20","out":"O‘tish darajasi: 100.0%\nBeqaror testlar: yo‘q\nEng sekin: b (30 ms)","nom":"all green"},{"in":"5\nq1 qabul fail 50\nq1 qabul fail 55\nq2 navbat fail 70\nq2 navbat pass 65\nq3 sms fail 900","out":"O‘tish darajasi: 20.0%\nBeqaror testlar: q2\nqabul: 2 ta yiqilish\nnavbat: 1 ta yiqilish\nsms: 1 ta yiqilish\nEng sekin: q3 (900 ms)","nom":"always failing ≠ flaky"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 yozuvlar = []
@@ -1164,11 +1164,11 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What are the thresholds for Age 715 50% discount rule?","o":["6, 7, 15, 16","7, 15","10","0, 100"],"a":0,"e":"Both sides of the border."},
-   {"q":"When is a mutant \"killed\"?","o":["If the result of at least one test differs from the original application","Kompilyatsiya bo‘lsa","Passed all tests","If the number of code lines changes"],"a":0,"e":"The tests detected the error, so they're strong enough."},
-   {"q":"Chiqarishdan oldin 40, keyin 10 nuqson topildi. DRE = ?","o":["80%","20%","25%","40%"],"a":0,"e":"40 / (40 + 10) = 0,8."},
-   {"q":"What document is the admission test based on?","o":["Requirements specification and acceptance criteria","Manba kodi","Baza sxemasi","Server jurnallari"],"a":0,"e":"In the V-model, admission tests are aligned with the requirements stage."},
-   {"q":"What's the most important part of an error report?","o":["Repeat steps, expected and actual result","Testchining fikri","Xatoning rangi","Dasturchining ismi"],"a":0,"e":"A non-repeatable error will not be corrected."}]
+  [{"q":"Boundary values for the rule “age 7–15 — 50% discount”?","o":["6, 7, 15, 16","7, 15","10","0, 100"],"a":0,"e":"Both sides of both boundaries."},
+   {"q":"When is a mutant considered “killed”?","o":["When at least one test gives a result different from the original program","When it compiles","When all tests pass","When the number of lines of code changes"],"a":0,"e":"The tests noticed the error — so they are strong enough."},
+   {"q":"40 defects were found before release and 10 after. DRE = ?","o":["80%","20%","25%","40%"],"a":0,"e":"40 / (40 + 10) = 0,8."},
+   {"q":"On which document are acceptance tests based?","o":["The requirements specification and acceptance criteria","Source code","Database schema","Server logs"],"a":0,"e":"In the V-model acceptance tests correspond to the requirements stage."},
+   {"q":"Which is the most important part of a bug report?","o":["Steps to reproduce, expected and actual result","The tester’s opinion","The colour of the bug","The developer’s name"],"a":0,"e":"A bug that cannot be reproduced does not get fixed."}]
   </script></div>
 </section>
 
@@ -1190,18 +1190,18 @@ print(f"Eng sekin: {eng[0]} ({eng[3]} ms)")
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Analyzing methods of security, testing and system quality assessment in information systems”</b> (12 hours). In this practical class you complete its second part, <b>testing and quality assessment</b> (security is in Practical class 19). For the business rule in your variant, prepare: equivalence classes and boundaries, a decision table, at least 15 test cases, automated tests (Python) that implement them, 2 bug reports and a quality metrics report.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Bus station: ticket refund fine depending on the time remaining until departure (limits 24 s, 6 s, 1 s).",
-   "The outpatient clinic: counting the free time work schedule, breaks, busy slots, weekends.",
-   "Marketplays: delivery cost combinations of amount, weight, region and promo code.",
-   "HEMIS: final grade current, intermediate and final control scores, boundaries of 55/71/86, retake.",
-   "Library: fine days of delay, type of book, repeated lateness.",
-   "Hotel: booking price season, number of days, children, early booking discount.",
-   "Delivery of food: delivery time and cost distance, weather, nightly rate.",
-   "Auto-school: admission to the exam theory score, practical hours, payment arrears.",
-   "Pharmacy: selling a prescription drug prescription term, quantity and age restriction.",
-   "Fitness club: freeze subscription remaining days, number of freezes, type of subscription.",
-   "Transport card: fare transfer time, preferential category and daily limit.",
-   "Conference: fee early registration, student, speaker and group discount."]
+  ["Bus station: ticket refund — the penalty depends on the time left before departure (thresholds 24 h, 6 h, 1 h).",
+   "Polyclinic: calculating free times — work schedule, breaks, booked slots, days off.",
+   "Marketplace: delivery price — combinations of amount, weight, region and promo code.",
+   "HEMIS: final grade — current, midterm and final scores, thresholds 55/71/86, retakes.",
+   "Library: fine — days overdue, type of book, repeated delay.",
+   "Hotel: booking price — season, number of days, children, early booking discount.",
+   "Food delivery: delivery time and price — distance, weather, night rate.",
+   "Driving school: admission to the exam — theory score, practical hours, payment arrears.",
+   "Pharmacy: selling a prescription drug — prescription validity, quantity, age limit.",
+   "Fitness club: freezing a membership — days left, number of freezes, membership type.",
+   "Transport card: fare — transfer time, concession category, daily limit.",
+   "Conference: participation fee — early registration, student, speaker, group discount."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1421,7 +1421,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1544,7 +1544,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

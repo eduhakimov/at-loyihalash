@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Non-functional requirement (NFR)","d":"The system functions <b>how good</b> And it's a requirement that defines what should be done: speed, reliability, security, convenience, extensibility."},
-   {"t":"ISO/IEC 25010","d":"Dasturiy mahsulot sifati modeli. 2011-yilgi tahririda 8 ta xarakteristika; 2023-yilgi tahririda 9 ta (xavfsizlik-safety qo‘shilgan, ba’zi nomlar yangilangan)."},
-   {"t":"Mavjudlik (availability)","d":"System readiness ratio at required time: 99.9% Allowed approximately 43 minutes of downtime per month."},
-   {"t":"Persentil (p95)","d":"95% of the queries are faster than this, which is a slower rate than average."},
-   {"t":"O‘tkazuvchanlik (throughput)","d":"The number of requests processed per unit time, often expressed as RPS (requests per second)."},
-   {"t":"SLA / SLO or SLI","d":"SLI is a measurable indicator (p95), SLO is an internal target (p95 ≤ 2 s), and SLA is the contractual obligation with the customer and consequences in case of violation."},
-   {"t":"RTO and RPO","d":"RTO — avariyadan keyin tiklanishgacha ruxsat etilgan vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotlarning maksimal «yoshi» (masalan, 15 daqiqa)."},
-   {"t":"Masshtablanuvchanlik (scalability)","d":"The ability to add resources when the load increases (horizontal server, vertical more powerful server) to maintain desired quality."},
-   {"t":"Planguage","d":"The way that T. Gilb proposed to write quality requirements is: Scale (unit of measure), Meter (method of measurement), Must (minimum limit), Plan (goal)."},
-   {"t":"FURPS+","d":"The requirements classification model is based on Functionality, Usability, Reliability, Performance, Supportability and + limitations (design, implementation, interface, physics)."}
+   {"t":"Non-functional requirement (NFR)","d":"A requirement defining <b>how well</b> the system must perform its functions: speed, reliability, security, usability, scalability."},
+   {"t":"ISO/IEC 25010","d":"A software product quality model. The 2011 edition has 8 characteristics; the 2023 edition has 9 (safety added, some names updated)."},
+   {"t":"Availability","d":"The share of required time the system is ready to operate: 99.9% allows about 43 minutes of downtime a month."},
+   {"t":"Percentile (p95)","d":"95% of requests are completed faster than this value. Unlike the average, it shows the slow “tail”."},
+   {"t":"Throughput","d":"The number of requests processed per unit of time, often RPS (requests per second)."},
+   {"t":"SLA / SLO / SLI","d":"SLI is a measured indicator (p95), SLO an internal target (p95 ≤ 2 s), SLA a contractual obligation to the customer with consequences if breached."},
+   {"t":"RTO and RPO","d":"RTO is the permitted time to recover after a disaster; RPO is the maximum “age” of data that may be lost (for example, 15 minutes)."},
+   {"t":"Scalability","d":"The ability to keep the required quality as load grows by adding resources (horizontal — servers, vertical — a more powerful server)."},
+   {"t":"Planguage","d":"A method of writing quality requirements proposed by T. Gilb: Scale (unit of measure), Meter (way of measuring), Must (minimum threshold), Plan (target)."},
+   {"t":"FURPS+","d":"A requirements classification model: Functionality, Usability, Reliability, Performance, Supportability and “+” — constraints (design, implementation, interface, physical)."}
   ]
   </script></div>
 </section>
@@ -668,7 +668,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 7.1. ISO/IEC 25010 characteristics and examples of measurable NFRs</div>
   <table><thead><tr><th>Characteristic</th><th>What it means</th><th>Measurable example</th></tr></thead><tbody>
     <tr><td>Functional suitability</td><td>functions are complete, correct and appropriate</td><td>GPA calculation matches the formula in the regulations 100% (500 test cases)</td></tr>
-    <tr><td>Unumdorlik samaradorligi</td><td>time, resources, capacity</td><td>grades page p95 ≤ 2 s with 8,000 concurrent users</td></tr>
+    <tr><td>Performance efficiency</td><td>time, resources, capacity</td><td>grades page p95 ≤ 2 s with 8,000 concurrent users</td></tr>
     <tr><td>Compatibility</td><td>working alongside other systems, exchanging data</td><td>exchange with the payment gateway uses the specified API format, with fewer than 0.1% errors</td></tr>
     <tr><td>Usability (2023: interaction capability)</td><td>learning, operating, protection against errors, convenience</td><td>a new registrar can book a patient in 1 minute after 30 minutes of training</td></tr>
     <tr><td>Reliability</td><td>maturity, availability, fault tolerance, recoverability</td><td>monthly availability ≥ 99.5%; RTO ≤ 1 hour; RPO ≤ 15 minutes</td></tr>
@@ -687,10 +687,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"The system must be safe A measurable non-functional requirement.","a":false,"e":"What do you measure against, what is it measured against?"},
-   {"s":"99.9% availability allows for about 43 minutes of downtime per month.","a":true,"e":"0,001 × 30 × 24 × 60 = 43,2 daqiqa."},
-   {"s":"When the average response time is good, almost all users are satisfied.","a":false,"e":"O‘rtacha sekin «dum»ni yashiradi; p95/p99 ni o‘lchang."},
-   {"s":"Non-functional requirements strongly influence architectural choices.","a":true,"e":"Masalan, yuqori mavjudlik — bir nechta server va failover; ma’lumot lokalizatsiyasi — xosting joyi."}]
+  [{"s":"“The system must be secure” is a measurable non-functional requirement.","a":false,"e":"Secure from what, against whom, and how is it checked? A specific mechanism or measure is needed."},
+   {"s":"99.9% availability allows about 43 minutes of downtime a month.","a":true,"e":"0.001 × 30 × 24 × 60 = 43.2 minutes."},
+   {"s":"If the average response time is good, almost all users are satisfied.","a":false,"e":"The average hides the slow “tail”; measure p95/p99."},
+   {"s":"Non-functional requirements strongly influence the choice of architecture.","a":true,"e":"For example, high availability — several servers and failover; data localisation — the hosting location."}]
   </script></div>
 </section>
 
@@ -737,12 +737,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a07-sla'); if(!w) return;
-    function fmt(min){ if(min>=1440) return (min/1440).toFixed(2)+' kun'; if(min>=60) return (min/60).toFixed(1)+' soat'; if(min>=1) return min.toFixed(1)+' daqiqa'; return (min*60).toFixed(0)+' soniya'; }
-    function top(){ var a=parseFloat(w.querySelector('.a07-a').value), q=(100-a)/100; w.querySelector('.a07-big').textContent='oyiga ≤ '+fmt(q*43200)+' · yiliga ≤ '+fmt(q*525600); }
+    function fmt(min){ if(min>=1440) return (min/1440).toFixed(2)+' kun'; if(min>=60) return (min/60).toFixed(1)+' h'; if(min>=1) return min.toFixed(1)+' min'; return (min*60).toFixed(0)+' s'; }
+    function top(){ var a=parseFloat(w.querySelector('.a07-a').value), q=(100-a)/100; w.querySelector('.a07-big').textContent='per month ≤ '+fmt(q*43200)+' · per year ≤ '+fmt(q*525600); }
     function calc(){ var u=1, parts=[];
       for(var i=0;i<3;i++){ var a=parseFloat(w.querySelector('.a07-x[data-i="'+i+'"]').value)/100, k=parseInt(w.querySelector('.a07-k[data-i="'+i+'"]').value,10)||1; if(!(a>0&&a<=1)) a=0.99; k=Math.max(1,Math.min(4,k)); var e=1-Math.pow(1-a,k); u*=e; parts.push((e*100).toFixed(4)+'%'); }
       var slo=parseFloat(w.querySelector('.a07-slo').value), ok=u*100>=slo, down=(1-u)*43200;
-      w.querySelector('.a07-res').innerHTML='Bo‘g‘inlar: '+parts.join(' × ')+'<br>Umumiy mavjudlik: <span class="'+(ok?'a07-ok':'a07-no')+'">'+(u*100).toFixed(3)+'%</span> · oyiga to‘xtash ≈ '+fmt(down)+'<br>'+(ok?'Now consider the cost: each copy additional server and service.':'SLO is not executed. Find the weakest node and add a parallel copy to it.');
+      w.querySelector('.a07-res').innerHTML='Links: '+parts.join(' × ')+'<br>Overall availability: <span class="'+(ok?'a07-ok':'a07-no')+'">'+(u*100).toFixed(3)+'%</span> · downtime per month ≈ '+fmt(down)+'<br>'+(ok?'The SLO is met. Now consider the price too: each copy is an extra server and service.':'The SLO is not met. Find the weakest link and add a parallel copy to it.');
     }
     w.addEventListener('input',function(){ top(); calc(); }); w.addEventListener('change',function(){ top(); calc(); });
     top(); calc();
@@ -778,7 +778,7 @@ code{color:var(--accent)}
       var s=v.slice().sort(function(a,b){return a-b;});
       function p(q){ return s[Math.ceil(q*s.length)-1]; }
       var avg=v.reduce(function(a,b){return a+b;},0)/v.length, p50=p(.5), p95=p(.95), p99=p(.99);
-      w.querySelector('.a07-u').textContent=lam+' ('+Math.round(rho*100)+'% band)';
+      w.querySelector('.a07-u').textContent=lam+' ('+Math.round(rho*100)+'% busy)';
       var B=20, mx=6000, cnt=[]; for(var b=0;b<B;b++) cnt.push(0);
       v.forEach(function(x){ var b=Math.min(B-1,Math.floor(x/mx*B)); cnt[b]++; });
       var cm=Math.max.apply(null,cnt), W=700, H=200, bw=(W-40)/B;
@@ -786,13 +786,13 @@ code{color:var(--accent)}
       cnt.forEach(function(c,i){ var bh=c/cm*(H-20); h+='<rect x="'+(20+i*bw+1)+'" y="'+(H-bh)+'" width="'+(bw-2)+'" height="'+bh+'" fill="rgba(125,211,252,.55)"/>'; });
       function line(val,col,lab,dy){ var x=20+Math.min(val,mx)/mx*(W-40); h+='<line x1="'+x+'" y1="10" x2="'+x+'" y2="'+H+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(x+4)+'" y="'+(16+dy)+'" fill="'+col+'">'+lab+'</text>'; }
       var x2=20+2000/mx*(W-40); h+='<rect x="'+x2+'" y="10" width="'+(W-20-x2)+'" height="'+(H-10)+'" fill="rgba(251,113,133,.07)"/><text x="'+(x2+4)+'" y="'+(H-6)+'" fill="#FB7185">SLO chegarasi: 2000 ms</text>';
-      line(avg,'#34D399','o‘rtacha',0); line(p95,'#FDE68A','p95',14); line(p99,'#FB7185','p99',28);
+      line(avg,'#34D399','medium',0); line(p95,'#FDE68A','p95',14); line(p99,'#FB7185','p99',28);
       for(var t=0;t<=6;t++){ h+='<text x="'+(20+t/6*(W-40))+'" y="'+(H+18)+'" fill="#7690B2" text-anchor="middle">'+(t*1000)+'</text>'; }
       h+='</svg>'; w.querySelector('.a07-svg').innerHTML=h;
-      w.querySelector('.a07-st').innerHTML='<div>o‘rtacha<b>'+Math.round(avg)+' ms</b></div><div>p50<b>'+Math.round(p50)+' ms</b></div><div>p95<b>'+Math.round(p95)+' ms</b></div><div>p99<b>'+Math.round(p99)+' ms</b></div>';
+      w.querySelector('.a07-st').innerHTML='<div>mean<b>'+Math.round(avg)+' ms</b></div><div>p50<b>'+Math.round(p50)+' ms</b></div><div>p95<b>'+Math.round(p95)+' ms</b></div><div>p99<b>'+Math.round(p99)+' ms</b></div>';
       var ok=p95<=2000, vv=w.querySelector('.a07-v');
       vv.style.background=ok?'rgba(52,211,153,.10)':'rgba(251,113,133,.12)';
-      vv.innerHTML=(ok?'<b>NFR bajarilmoqda:</b> p95 = '+Math.round(p95)+' ms ≤ 2000 ms.':'<b>NFR buzildi:</b> p95 = '+Math.round(p95)+' ms &gt; 2000 ms')+(avg<1000&&!ok?' Note: the average is still less than 1 second only the team that observes the mean will not see a problem!':'')+(rho>=0.8?' Server load is over 80%: latency is increasing dramatically this is a horizontal scaling signal.':'');
+      vv.innerHTML=(ok?'<b>The NFR is being met:</b> p95 = '+Math.round(p95)+' ms ≤ 2000 ms.':'<b>NFR buzildi:</b> p95 = '+Math.round(p95)+' ms &gt; 2000 ms')+(avg<1000&&!ok?' Note: the average is still under 1 second — a team watching only the average will not see the problem!':'')+(rho>=0.8?' Server load is above 80%: latency is rising sharply — this is the signal for horizontal scaling.':'');
     }
     sl.addEventListener('input',calc); calc();
   })();
@@ -812,10 +812,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Get a feel for the quality numbers"><script type="application/json">
-  [{"t":"Ketma-ket zanjir","task":"<p>The balance is 99.99%, the application server is 99.5%, MB is 99.9% it's all one, sequentially.</p>","predict":{"q":"What's the approximate total availability of the system?","o":["≈ 99,39%","≈ 99,99%","≈ 99,5%","≈ 99,9%"],"a":0},"result":"≈ <b>99,39%</b> (about 4.4 hours of downtime per month).","why":"Multiply the consecutive links: 0.9999 × 0.995 × 0.999 ≈ 0.9939. The chain is lower than its weakest link.","more":"Ilova serverini 2 ta qilsangiz: 1 − 0,005² = 0,999975 va umumiy ≈ 99,89% bo‘ladi."},
-   {"t":"O‘rtacha aldaydi","task":"<p>10 queries: nine in 0.3 seconds, one in 8 seconds.</p>","predict":{"q":"Average response time?","o":["1,07 s","0,3 s","8 s","4,15 s"],"a":0},"result":"<b>1,07 seconds</b> but every tenth user waited 8 seconds.","why":"(9 × 0,3 + 8) / 10 = 1,07. O‘rtacha na tipik tajribani (0,3 s), na eng yomonini (8 s) ko‘rsatadi.","more":"Therefore, SLOs are written in percentiles: p50, p95, p99."},
-   {"t":"Must and Plan","task":"<p>NFR: «Must: p95 ≤ 3 s; Plan: p95 ≤ 2 s». Yuklama testi p95 = 2,6 s ko‘rsatdi.</p>","predict":{"q":"Will the system be accepted?","o":["Yes, the minimum threshold was met but not reached","No, because the plan hasn't been executed","This requirement is not scalable","Resolves p99 only"],"a":0},"result":"<b>Accepted</b>With a mission to improve.","why":"Must — qabul chegarasi; Plan — jamoaning maqsadi. Ikki daraja muzokara uchun aniq asos beradi.","more":"Additional fields in Planguage are Past , Wish , and Fail ."},
-   {"t":"NFR → arxitektura","task":"<p>Customer: Get 99.99% capacity, but with one server and one administrator.</p>","predict":{"q":"The designer's correct answer?","o":["Suggesting price/earnings options, showing the demand and constraint conflict","Rozi bo‘lish","Silently change the requirement to 99%","Ignore the question"],"a":0},"result":"<b>Display the conflict openly</b> and options.","why":"99.99% downtime means 45 minutes per month a single server refresh takes longer than that.","more":"Variantlar: (a) 99,5% bitta server bilan; (b) 99,9% — ikkita server va replika; (c) 99,99% — ko‘p zonali arxitektura va navbatchilik. Har biriga narx."}]
+  [{"t":"Sequential chain","task":"<p>Load balancer 99.99%, application server 99.5%, database 99.9% — one of each, in series.</p>","predict":{"q":"Roughly what is the overall availability of the system?","o":["≈ 99,39%","≈ 99,99%","≈ 99,5%","≈ 99,9%"],"a":0},"result":"≈ <b>99.39%</b> (about 4.4 hours of downtime a month).","why":"Serial links are multiplied: 0.9999 × 0.995 × 0.999 ≈ 0.9939. The chain is lower than even its weakest link.","more":"With 2 application servers: 1 − 0.005² = 0.999975, and the overall figure becomes ≈ 99.89%."},
+   {"t":"The average deceives","task":"<p>10 requests: nine take 0.3 s, one takes 8 s.</p>","predict":{"q":"The average response time?","o":["1,07 s","0,3 s","8 s","4,15 s"],"a":0},"result":"<b>1.07 s</b> — yet every tenth user waited 8 s.","why":"(9 × 0.3 + 8) / 10 = 1.07. The average shows neither the typical experience (0.3 s) nor the worst (8 s).","more":"That is why SLOs are written in percentiles: p50, p95, p99."},
+   {"t":"Must and Plan","task":"<p>NFR: “Must: p95 ≤ 3 s; Plan: p95 ≤ 2 s”. A load test showed p95 = 2.6 s.</p>","predict":{"q":"Is the system accepted?","o":["Yes, the minimum threshold is met but the target is not reached","No, because Plan is not met","This requirement cannot be measured","Only p99 decides"],"a":0},"result":"<b>It is accepted</b>, with an improvement task.","why":"Must is the acceptance threshold; Plan is the team's target. Two levels give a clear basis for negotiation.","more":"Additional Planguage fields: Past (current state), Wish (dream), Fail (failure threshold)."},
+   {"t":"NFR → architecture","task":"<p>Customer: “Make availability 99.99%, but with one server and one administrator”.</p>","predict":{"q":"What is the designer's right answer?","o":["Show the conflict between requirement and constraint and offer cost/benefit options","Agree","Quietly change the requirement to 99%","Ignore the question"],"a":0},"result":"<b>Show the conflict openly</b> and give options.","why":"99.99% means 4–5 minutes of downtime a month — updating a single server alone takes longer.","more":"Options: (a) 99.5% with one server; (b) 99.9% — two servers and a replica; (c) 99.99% — multi-zone architecture and on-call duty. A price for each."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -836,32 +836,32 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks: classification, measurability, three calculation programs, an SLA query and an artefact.</p>
 
   <div class="w-match" data-title="1. Characteristic and requirement"><script type="application/json">
-  [["Functional suitability","The amount of the scholarship is calculated 100% correctly according to the formula in the statute"],
-   ["Unumdorlik samaradorligi","Search results p95 ≤ 1 s at 1000 requests per second"],
-   ["Compatibility","The system exchanges information with the state registry via a defined API"],
-   ["Usability","New user completes the order in 3 minutes without asking for assistance"],
-   ["Reliability","Monthly availability is ≥ 99.9% , RTO ≤ 30 minutes"],
-   ["Security","After 5 incorrect passwords , the account will be blocked for 15 minutes"],
-   ["Maintainability","New payment method changes and adds one module"],
-   ["Ko‘chiriluvchanlik","The system will be installed in a container on any Linux server in 2 hours"]]
+  [["Functional suitability","The scholarship amount is calculated 100% correctly by the formula in the regulations"],
+   ["Performance efficiency","Search results: p95 ≤ 1 s at 1,000 requests/s"],
+   ["Compatibility","The system exchanges data with the state register through a prescribed API"],
+   ["Usability","A new user places an order in 3 minutes without asking for help"],
+   ["Reliability","Monthly availability ≥ 99.9%, RTO ≤ 30 minutes"],
+   ["Security","After 5 wrong passwords the account is locked for 15 minutes"],
+   ["Maintainability","A new payment method is added by changing one module"],
+   ["Portability","The system is installed in a container on any Linux server in 2 hours"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Is it measurable?"><script type="application/json">
-  [{"q":"Which NFR is measured?","o":["Payment page at 500 concurrent users p95 ≤ 1.5 s","The system is running too fast","Loading pages faster","Load resistant system"],"a":0,"e":"The operation, the conditions, the metrics and the boundary are clear."},
-   {"q":"Which requirement is better than \"Make the service safe\"?","o":["Barcha parollar tuzli kriptografik xesh bilan saqlanadi; ochiq matnda saqlash taqiqlanadi","Protect the system from hackers","Make it more secure","Antivirus o‘rnatilsin"],"a":0,"e":"The exact mechanism is verifiable (code and MB view)."},
-   {"q":"RPO = 15 daqiqa nimani anglatadi?","o":["Data should not be lost for more than the last 15 minutes in a crash","System restored in 15 minutes","The server restarts every 15 minutes","Response time 15 minutes"],"a":0,"e":"RPO — ma’lumot yo‘qotish chegarasi; tiklanish vaqti — RTO."},
-   {"q":"The common denominator of two components, 99% and 99%, connected sequentially?","o":["98,01%","99%","99,99%","198%"],"a":0,"e":"0,99 × 0,99 = 0,9801."},
-   {"q":"Is there two parallel servers with the same 99% (only one running)?","o":["99,99%","98,01%","99%","100%"],"a":0,"e":"1 − 0,01² = 0,9999."},
-   {"q":"The data is stored on servers in Uzbekistan.","o":["Restriction (by law), safety related NFR","Funksional talab","Unumdorlik talabi","Ease of use requirement"],"a":0,"e":"An imperative requirement that restricts the choice of a solution."}]
+  [{"q":"Which NFR is measurable?","o":["Payment page p95 ≤ 1.5 s with 500 concurrent users","The system works very fast","Pages load quickly","The system withstands load"],"a":0,"e":"The operation, condition, metric and threshold are clear."},
+   {"q":"Which requirement is better than “the system should be secure”?","o":["All passwords are stored as salted cryptographic hashes; storing them in plain text is forbidden","The system should be protected from hackers","Security should be high","Antivirus should be installed"],"a":0,"e":"A specific mechanism that can be checked (code and database review)."},
+   {"q":"What does RPO = 15 minutes mean?","o":["In a disaster, no more than the last 15 minutes of data may be lost","The system recovers in 15 minutes","The server restarts every 15 minutes","Response time is 15 minutes"],"a":0,"e":"RPO is the limit of data loss; recovery time is RTO."},
+   {"q":"What is the overall availability of two components of 99% and 99% connected in series?","o":["98,01%","99%","99,99%","198%"],"a":0,"e":"0,99 × 0,99 = 0,9801."},
+   {"q":"What is the availability of two identical parallel servers of 99% each (one working is enough)?","o":["99,99%","98,01%","99%","100%"],"a":0,"e":"1 − 0,01² = 0,9999."},
+   {"q":"“Data is stored on servers in Uzbekistan” is…","o":["A constraint (from law), a security-related NFR","Functional requirement","Performance requirement","Usability requirement"],"a":0,"e":"A mandatory requirement limiting the choice of solution."}]
   </script></div>
 
   <div class="w-tf" data-title="3. 6 statements about NFRs"><script type="application/json">
-  [{"s":"NFR is always system-wide, not tied to a particular function.","a":false,"e":"Often linked to a specific operation: payment page, search."},
-   {"s":"p99 is always greater than or equal to p95.","a":true,"e":"In order of percentile."},
-   {"s":"A breach of an SLA can have a contractually stipulated consequence (such as compensation).","a":true,"e":"SLA — mijoz bilan shartnoma; SLO — ichki maqsad."},
-   {"s":"The only way to increase availability is to buy a more powerful server.","a":false,"e":"The primary path is redundancy (parallel copies), monitoring, and fast recovery."},
-   {"s":"Usability is also measured: the time it takes to complete a task, the number of errors, the success rate.","a":true,"e":"These metrics are collected in user testing."},
-   {"s":"NFRs can be written at the end of a project, in the testing phase.","a":false,"e":"NFR defines the architecture they should be written before the architecture."}]
+  [{"s":"An NFR always applies to the whole system and is not tied to a particular function.","a":false,"e":"It is often tied to a specific operation: “payment page”, “search”."},
+   {"s":"p99 is always greater than or equal to p95.","a":true,"e":"By the order of percentiles."},
+   {"s":"When an SLA is breached there may be a consequence set in the contract (for example, compensation).","a":true,"e":"SLA is a contract with the customer; SLO is an internal target."},
+   {"s":"The only way to raise availability is to buy a more powerful server.","a":false,"e":"The main way is redundancy (parallel copies), monitoring and fast recovery."},
+   {"s":"Usability is also measured: task completion time, number of errors, success rate.","a":true,"e":"These metrics are collected in user tests."},
+   {"s":"NFRs can be written at the end of the project, at the testing stage.","a":false,"e":"NFRs shape the architecture — they must be written before it."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="4. Turn the nines into minutes" data-desc="An availability percentage is entered (for example, 99.9). Print the allowed downtime in minutes, with 1 decimal place, for a 30-day month and a 365-day year: «Oyiga: X daqiqa», «Yiliga: Y daqiqa»." data-stdin="99.9">
@@ -883,7 +883,7 @@ v = sorted(map(int, input().split()))
 n = len(v)
 # k = ceil(95 * n / 100) — butun sonlarda: -(-95 * n // 100)
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000\n300 450 500 520 610 700 800 900 1200 2500","out":"p95: 2500 ms\nO‘rtacha: 848.0 ms\nSLO buzildi","nom":"o‘rtacha yaxshi, dum yomon"},{"in":"1000\n100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000","out":"p95: 1900 ms\nO‘rtacha: 1050.0 ms\nSLO buzildi","nom":"20 ta qiymat"},{"in":"800\n780 120 560 340","out":"p95: 780 ms\nO‘rtacha: 450.0 ms\nSLO bajarildi","nom":"saralanmagan kiritish"},{"in":"1500\n900","out":"p95: 900 ms\nO‘rtacha: 900.0 ms\nSLO bajarildi","nom":"bitta qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000\n300 450 500 520 610 700 800 900 1200 2500","out":"p95: 2500 ms\nO‘rtacha: 848.0 ms\nSLO buzildi","nom":"good average, bad tail"},{"in":"1000\n100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000","out":"p95: 1900 ms\nO‘rtacha: 1050.0 ms\nSLO buzildi","nom":"20 values"},{"in":"800\n780 120 560 340","out":"p95: 780 ms\nO‘rtacha: 450.0 ms\nSLO bajarildi","nom":"unsorted input"},{"in":"1500\n900","out":"p95: 900 ms\nO‘rtacha: 900.0 ms\nSLO bajarildi","nom":"a single value"}]</script>
   <script type="text/plain" class="yechim">
 chegara = int(input())
 v = sorted(map(int, input().split()))
@@ -900,7 +900,7 @@ print("SLO bajarildi" if p95 <= chegara else "SLO buzildi")
 n = int(input())
 umumiy = 1.0
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1","out":"Umumiy: 99.888%\nOyiga to‘xtash: 48.6 daqiqa"},{"in":"2\nilova 99.5 1\nbaza 99.9 1","out":"Umumiy: 99.401%\nOyiga to‘xtash: 259.0 daqiqa","nom":"zaxirasiz"},{"in":"3\nbalanser 99.99 2\nilova 99 2\nbaza 99.9 1","out":"Umumiy: 99.890%\nOyiga to‘xtash: 47.5 daqiqa","nom":"MB — eng zaif bo‘g‘in"},{"in":"1\nserver 98 1","out":"Umumiy: 98.000%\nOyiga to‘xtash: 864.0 daqiqa","nom":"bitta server"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1","out":"Umumiy: 99.888%\nOyiga to‘xtash: 48.6 daqiqa"},{"in":"2\nilova 99.5 1\nbaza 99.9 1","out":"Umumiy: 99.401%\nOyiga to‘xtash: 259.0 daqiqa","nom":"no reserve"},{"in":"3\nbalanser 99.99 2\nilova 99 2\nbaza 99.9 1","out":"Umumiy: 99.890%\nOyiga to‘xtash: 47.5 daqiqa","nom":"MB is the weakest link"},{"in":"1\nserver 98 1","out":"Umumiy: 98.000%\nOyiga to‘xtash: 864.0 daqiqa","nom":"a single server"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 umumiy = 1.0
@@ -969,7 +969,7 @@ r = int(input())
 c = int(input())
 h = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"8000\n6\n150\n30","out":"RPS: 800.0\nServerlar: 9","nom":"universitet natijalar kuni"},{"in":"300\n10\n50\n20","out":"RPS: 50.0\nServerlar: 3","nom":"klinika ertalabki cho‘qqi"},{"in":"20000\n3\n200\n25","out":"RPS: 1000.0\nServerlar: 8","nom":"marketpleys chegirmalar kuni"},{"in":"60\n1\n10\n0","out":"RPS: 1.0\nServerlar: 2","nom":"kichik tizim: baribir N+1"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8000\n6\n150\n30","out":"RPS: 800.0\nServerlar: 9","nom":"university results day"},{"in":"300\n10\n50\n20","out":"RPS: 50.0\nServerlar: 3","nom":"clinic morning peak"},{"in":"20000\n3\n200\n25","out":"RPS: 1000.0\nServerlar: 8","nom":"marketplace sale day"},{"in":"60\n1\n10\n0","out":"RPS: 1.0\nServerlar: 2","nom":"small system: still N+1"}]</script>
     <script type="text/plain" class="yechim">
 u = int(input())
 r = int(input())
@@ -989,11 +989,11 @@ print("Serverlar:", serverlar)
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The difference between functional and non-functional demand?","o":["FR — tizim nima qiladi; NFR — buni qanchalik yaxshi (tez, ishonchli, xavfsiz) qiladi","FR is essential, NFR is optional","FR for the user, NFR only for the programmer","Farqi yo‘q"],"a":0,"e":"NFR defines the quality characteristics and constraints."},
-   {"q":"Permitted downtime of 30 days per month at 99.9% availability?","o":["≈ 43 minutes","≈ 4 daqiqa","≈ 7 soat","≈ 1 kun"],"a":0,"e":"0,001 × 43 200 daqiqa = 43,2 daqiqa."},
-   {"q":"What is Meter in Planguage?","o":["How the value is measured (test, monitoring)","O‘lchov birligi","Minimal chegara","Maqsad qiymat"],"a":0,"e":"Scale what it measures, meter how it measures."},
-   {"q":"Why are response time requirements expressed as a percentage?","o":["Medium-slow queries hide the dumi","Percentiles are easier to calculate","The standard requires","Can ' t measure the median"],"a":0,"e":"p95/p99 indicates the worst user experience."},
-   {"q":"What availability do two parallel application servers (each 99.5%) provide in the chain?","o":["99,9975%","99,5%","99%","100%"],"a":0,"e":"1 − 0,005² = 0,999975."}]
+  [{"q":"What is the difference between functional and non-functional requirements?","o":["FR — what the system does; NFR — how well it does it (fast, reliably, securely)","FR is important, NFR is optional","FR is for the user, NFR only for the developer","It makes no difference"],"a":0,"e":"NFRs define quality attributes and constraints."},
+   {"q":"How much downtime does 99.9% availability allow in a 30-day month?","o":["≈ 43 minutes","≈ 4 minutes","≈ 7 hours","≈ 1 day"],"a":0,"e":"0.001 × 43,200 minutes = 43.2 minutes."},
+   {"q":"What is “Meter” in Planguage?","o":["The way the value is measured (test, monitoring)","Unit of measurement","Minimum threshold","Target value"],"a":0,"e":"Scale is what is measured, Meter is how it is measured."},
+   {"q":"Why are response time requirements written in percentiles?","o":["The average hides the “tail” of slow requests","Percentiles are easier to calculate","A standard requires it","The average cannot be measured"],"a":0,"e":"p95/p99 show the users with the worst experience."},
+   {"q":"What availability do two parallel application servers (99.5% each) give in the chain?","o":["99,9975%","99,5%","99%","100%"],"a":0,"e":"1 − 0,005² = 0,999975."}]
   </script></div>
 </section>
 
@@ -1015,18 +1015,18 @@ print("Serverlar:", serverlar)
   <h2>Independent work</h2>
   <p>The independent study topic in the course syllabus: <b>“Formulating functional and non-functional requirements for information systems”</b> (10 hours). In this practical class you complete its non-functional part: at least 10 NFRs in Planguage form for your variant, availability and capacity calculations, a list of constraints; you then combine them with the FRs from Practical class 6 and submit a full draft SRS.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["University AT: day of session results (8 000 concurrent users).",
-   "Marketplays: discount day, payment and catalog pages.",
-   "The bus ticket system: the peak of sales on Christmas Eve.",
-   "The clinic queue system: the morning enrollment peak and medical confidentiality.",
-   "The mobile banking app: transfers, 24/7 availability and fraud protection.",
-   "Portal of state services: the last day for submission of applications.",
-   "City transport card: offline mode of the validator and synchronization of transactions.",
-   "Meal delivery: update the lunchtime peak and courier layout.",
-   "The school's electronic diary: quarterly results and parent notifications.",
-   "An online testing platform where 2,000 students can take the test simultaneously.",
-   "Hotel reservation system: start of season and international payments.",
-   "Utility billing system: the peak of payment at the beginning of the month and accuracy of payments."]
+  ["University information system: exam results day (8,000 concurrent users).",
+   "Marketplace: sale day, payment and catalogue pages.",
+   "Bus station ticket system: sales peak before holidays.",
+   "Clinic queue system: morning booking peak and confidentiality of medical data.",
+   "Mobile banking app: transfers, 24/7 availability and fraud protection.",
+   "Public services portal: the last day of an application deadline.",
+   "City transport card: offline validator mode and transaction synchronisation.",
+   "Food delivery: lunchtime peak and courier location updates.",
+   "School electronic gradebook: end of term and notifications to parents.",
+   "Online exam platform: 2,000 students taking a test at once.",
+   "Hotel booking system: start of the season and international payments.",
+   "Utility payment system: payment peak at the start of the month and accuracy of calculations."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1246,7 +1246,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1369,7 +1369,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

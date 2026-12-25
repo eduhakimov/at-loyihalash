@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 terms you will need when working with relationships. Before flipping a card, give the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Foreign key (foreign key)","d":"Bola jadvaldagi ustun bo‘lib, ota jadvalning birlamchi (yoki UNIQUE) kalitiga havola qiladi: <code>chipta.reys_id → reys.id</code>."},
-   {"t":"Referential integrity","d":"A rule that states that each foreign key value must either refer to an existing entry in the parent table or be NULL. MBBT checks this automatically."},
-   {"t":"Parent / child table","d":"Father Reference table (<b>reys</b>), child external key holder table (<b>the ticket</b>FK is always on the \"many\" side."},
-   {"t":"1:N bog‘lanish (birga-ko‘p)","d":"A single parent label matches multiple children's labels: many tickets on one flight, many products at one retailer."},
-   {"t":"M:N bog‘lanish (ko‘pga-ko‘p)","d":"Talaba ko‘p fanga yoziladi, fanda ko‘p talaba. Relyatsion modelda to‘g‘ridan-to‘g‘ri bo‘lmaydi — <b>oraliq jadval</b> orqali ikkita 1:N ga ajratiladi."},
-   {"t":"Junction / associative table","d":"M:N ni amalga oshiruvchi jadval: <code>yozilish(talaba_id, fan_id, ...)</code>. Odatda tarkibiy PK va o‘z atributlari (sana, baho) bo‘ladi."},
-   {"t":"ON DELETE siyosati","d":"What to do with children when the father ' s voice is lost: <b>CASCADE</b> (shuts off), <b>RESTRICT</b> (prohibits deletion), <b>SET is NULL</b> (FK is NULL)."},
-   {"t":"Self- reference","d":"Jadval o‘ziga FK bilan bog‘lanadi: <code>kategoriya.ota_id → kategoriya.id</code>. Ierarxiyalar uchun: kategoriyalar daraxti, xodim–rahbar."}
+   {"t":"Foreign key","d":"A column in the child table that references the primary (or UNIQUE) key of the parent table: <code>chipta.reys_id → reys.id</code>."},
+   {"t":"Referential integrity","d":"The rule that every foreign key value must point to an existing record in the parent table or be NULL. The DBMS checks it automatically."},
+   {"t":"Parent and child tables (parent / child)","d":"The parent is the referenced table (<b>reys</b>), the child is the table holding the foreign key (<b>chipta</b>). The FK is always on the “many” side."},
+   {"t":"1:N relationship (one-to-many)","d":"Many child records correspond to one parent record: many tickets per trip, many products per seller. The most common kind."},
+   {"t":"M:N relationship (many-to-many)","d":"A student enrols in many subjects, a subject has many students. It cannot be done directly in the relational model — it is split into two 1:N through a <b>junction table</b>."},
+   {"t":"Junction table (associative table)","d":"A table that implements M:N: <code>yozilish(talaba_id, fan_id, ...)</code>. It usually has a composite PK and its own attributes (date, grade)."},
+   {"t":"ON DELETE policy","d":"What happens to the children when a parent record is deleted: <b>CASCADE</b> (deleted together), <b>RESTRICT</b> (forbids deletion), <b>SET NULL</b> (the FK becomes NULL)."},
+   {"t":"Self-reference","d":"A table links to itself with an FK: <code>kategoriya.ota_id → kategoriya.id</code>. For hierarchies: a category tree, employee–manager."}
   ]
   </script></div>
 </section>
@@ -680,17 +680,17 @@ code{color:var(--accent)}
         <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: talaba_pasport.talaba_id</text>
 
-        <text x="20" y="134" fill="#FDE68A" font-weight="600">1: N</text>
+        <text x="20" y="134" fill="#FDE68A" font-weight="600">1:N</text>
         <rect x="70" y="116" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="138" fill="#EAF4FF" text-anchor="middle">reys</text>
-        <rect x="500" y="116" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="138" fill="#EAF4FF" text-anchor="middle">chipta</text>
+        <rect x="500" y="116" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="138" fill="#EAF4FF" text-anchor="middle">ticket</text>
         <path d="M220 133H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 124V142M240 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M480 133L500 122M480 133L500 144M478 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK on the “many” side: chipta.reys_id → reys.id</text>
 
-        <text x="20" y="234" fill="#FDE68A" font-weight="600">M: N</text>
+        <text x="20" y="234" fill="#FDE68A" font-weight="600">M:N</text>
         <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">student</text>
-        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
+        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">booking</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
         <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
         <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M230 224V242M270 233L290 222M270 233L290 244M460 222L440 233L460 244M530 224V242" stroke="#FDE68A" stroke-width="1.6"/>
@@ -702,9 +702,9 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 15.1. From relationship type to SQL: implementation rules</div>
   <table><thead><tr><th>Type</th><th>Example</th><th>Where the FK goes</th><th>Extra constraint</th></tr></thead><tbody>
-    <tr><td><b>1: N</b></td><td>trip — ticket</td><td>on the “many” side: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — if a ticket cannot exist without a trip</td></tr>
+    <tr><td><b>1:N</b></td><td>trip — ticket</td><td>on the “many” side: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — if a ticket cannot exist without a trip</td></tr>
     <tr><td><b>1:1</b></td><td>student — student_passport</td><td>on the optional side (the optional part with fewer records)</td><td><code>UNIQUE</code> — otherwise it remains 1:N</td></tr>
-    <tr><td><b>M: N</b></td><td>student — subject</td><td>two FKs in a junction table</td><td>a composite PK <code>(talaba_id, fan_id)</code> forbids duplicate enrolment</td></tr>
+    <tr><td><b>M:N</b></td><td>student — subject</td><td>two FKs in a junction table</td><td>a composite PK <code>(talaba_id, fan_id)</code> forbids duplicate enrolment</td></tr>
     <tr><td><b>Hierarchy</b></td><td>category — subcategory</td><td>in the same table: <code>ota_id</code></td><td>NULL allowed for the root; on delete usually RESTRICT</td></tr>
   </tbody></table></div>
 
@@ -720,10 +720,10 @@ code{color:var(--accent)}
 <span class="tc">-- FOREIGN KEY (reys_id) REFERENCES reys(id) ON DELETE RESTRICT</span></pre>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"1:N bog‘lanishda tashqi kalit «bir» tomondagi jadvalga qo‘yiladi.","a":false,"e":"In contrast, the FK stands for multiple. When we put ticket_id in a flight schedule, it only holds one ticket per flight."},
-   {"s":"M:N bog‘lanishni ikki jadvalning birida vergul bilan ajratilgan ID lar ro‘yxati sifatida saqlash mumkin.","a":false,"e":"This violates 1NF: the row 1,5,7 cannot be indexed by JOIN and checked with FK."},
-   {"s":"1:1 bog‘lanishni oddiy FK ga UNIQUE cheklovini qo‘shib amalga oshirish mumkin.","a":true,"e":"A UNIQUE parent does not allow more than one child to be associated with a record."},
-   {"s":"SQLite’da PRAGMA foreign_keys = ON yozilmasa, FK cheklovlari tekshirilmaydi.","a":true,"e":"For backward compatibility, SQLite enables FK checking separately for each connection. PostgreSQL and MySQL (InnoDB) do not always have this option."}]
+  [{"s":"In a 1:N relationship the foreign key goes into the table on the “one” side.","a":false,"e":"The opposite: the FK is on the “many” side. If we put “chipta_id” in the Reys table, only one ticket would fit a trip."},
+   {"s":"An M:N relationship can be stored as a comma-separated list of IDs in one of the two tables.","a":false,"e":"That violates 1NF: a string “1,5,7” cannot be JOINed, indexed or checked with an FK. The right way is a junction table."},
+   {"s":"A 1:1 relationship can be implemented by adding a UNIQUE constraint to an ordinary FK.","a":true,"e":"UNIQUE does not allow more than one child to be linked to one parent record."},
+   {"s":"In SQLite, without PRAGMA foreign_keys = ON the FK constraints are not checked.","a":true,"e":"For backward compatibility FK checking in SQLite is switched on separately for each connection. In PostgreSQL and MySQL (InnoDB) it is always on."}]
   </script></div>
 </section>
 
@@ -782,10 +782,10 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <p>The same technical relationship requires different policies in different businesses. The table below is a sample <b>relationship matrix</b> that goes into the project document.</p>
   <div class="table-wrap"><div class="cap">Table 15.2. Relationship matrix (sample)</div>
   <table><thead><tr><th>Parent → child</th><th>Type</th><th>Mandatory?</th><th>ON DELETE</th><th>Grounds (business rule)</th></tr></thead><tbody>
-    <tr><td>buyurtma → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>CASCADE</b></td><td>lines are meaningless without the order — composition</td></tr>
-    <tr><td>mahsulot → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>the history of a sold product must be kept (reporting, tax)</td></tr>
-    <tr><td>kuryer → buyurtma</td><td>1: N</td><td>no</td><td><b>SET NULL</b></td><td>if a courier leaves the job, the order remains and a new courier is assigned</td></tr>
-    <tr><td>reys → chipta</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>the ticket history is needed for refunds and reporting</td></tr>
+    <tr><td>buyurtma → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>CASCADE</b></td><td>lines are meaningless without the order — composition</td></tr>
+    <tr><td>mahsulot → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>the history of a sold product must be kept (reporting, tax)</td></tr>
+    <tr><td>kuryer → buyurtma</td><td>1:N</td><td>no</td><td><b>SET NULL</b></td><td>if a courier leaves the job, the order remains and a new courier is assigned</td></tr>
+    <tr><td>reys → chipta</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>the ticket history is needed for refunds and reporting</td></tr>
     <tr><td>kategoriya → kategoriya</td><td>1:N (hierarchy)</td><td>no</td><td><b>RESTRICT</b></td><td>a section with subcategories must not be deleted by accident</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">For a master’s student</span><p>CASCADE is a powerful weapon. It is right for <b>composition</b> (the child is born and dies with the parent: an order and its lines) and dangerous for <b>association</b> (independent entities: a product and an order). The black diamond (composition) in a UML class diagram often turns precisely into CASCADE in the database — connect this with practical class 12.</p></div>
@@ -821,31 +821,31 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     var CASES=[
       {nom:'Uzum Market',ent:[['sotuvchi',40,20],['mahsulot',280,20],['kategoriya',540,20],['xaridor',40,150],['buyurtma',280,150],['buyurtma_qatori',520,150]],
        rel:[
-        {a:0,b:1,s:'Sotuvchi ko‘p mahsulot joylaydi; mahsulot bitta sotuvchiniki. Sotuvchi o‘chirilsa ham sotilgan mahsulotlar tarixi kerak.',t:'1:N',fk:'mahsulot',d:'RESTRICT',e:'FK mahsulot.sotuvchi_id; sotuv tarixi uchun RESTRICT (sotuvchi odatda bloklanadi, o‘chirilmaydi).'},
-        {a:2,b:1,s:'A product is in one category, but there are many products in the same category.',t:'1:N',fk:'mahsulot',d:'SET NULL',e:'The product lives independently category_id is NULL, the moderator then reattaches.'},
-        {a:3,b:4,s:'Xaridor ko‘p buyurtma beradi; buyurtma bitta xaridorniki. Buyurtmalar soliq hisoboti uchun saqlanadi.',t:'1:N',fk:'buyurtma',d:'RESTRICT',e:'Financial documents must not be deleted RESTRICT. The customer account is anonymized instead of being deleted.'},
-        {a:4,b:5,s:'Buyurtma bir nechta qatordan iborat; qator faqat o‘z buyurtmasi ichida ma’noga ega.',t:'1:N',fk:'buyurtma_qatori',d:'CASCADE',e:'Composition: rows do not exist without order CASCADE.'},
-        {a:1,b:4,s:'A lot of product in the order, a lot of products in the order (in quantity and price).',t:'M:N',fk:'oraliq',d:'RESTRICT',e:'M:N — oraliq jadval (buyurtma_qatori) orqali; mahsulot tomonidan RESTRICT.'}]},
+        {a:0,b:1,s:'A seller lists many products; a product belongs to one seller. The history of sold products is needed even if the seller is deleted.',t:'1:N',fk:'mahsulot',d:'RESTRICT',e:'FK mahsulot.sotuvchi_id; RESTRICT for sales history (a seller is usually blocked, not deleted).'},
+        {a:2,b:1,s:'A product is in one category, a category has many products. If a category is deleted, a product may be left “uncategorised”.',t:'1:N',fk:'mahsulot',d:'SET NULL',e:'A product lives independently — kategoriya_id becomes NULL, and a moderator reassigns it later.'},
+        {a:3,b:4,s:'A buyer places many orders; an order belongs to one buyer. Orders are kept for tax reporting.',t:'1:N',fk:'buyurtma',d:'RESTRICT',e:'Financial documents must not be deleted — RESTRICT. Instead of deleting a buyer account it is anonymised.'},
+        {a:4,b:5,s:'An order consists of several lines; a line has meaning only within its own order.',t:'1:N',fk:'buyurtma_qatori',d:'CASCADE',e:'Composition: lines do not live without an order — CASCADE.'},
+        {a:1,b:4,s:'An order has many products, a product is in many orders (with quantity and price).',t:'M:N',fk:'oraliq',d:'RESTRICT',e:'M:N — oraliq jadval (buyurtma_qatori) orqali; mahsulot tomonidan RESTRICT.'}]},
       {nom:'Avtovokzal',ent:[['yonalish',40,20],['reys',280,20],['avtobus',540,20],['haydovchi',540,150],['chipta',280,150],['yolovchi',40,150]],
        rel:[
-        {a:0,b:1,s:'Yo‘nalish bo‘yicha har kuni ko‘p reys; reys bitta yo‘nalishniki. Reyslari bor yo‘nalish o‘chirilmaydi.',t:'1:N',fk:'reys',d:'RESTRICT',e:'FK reys.yonalish_id, RESTRICT.'},
-        {a:2,b:1,s:'Avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi. Avtobus hisobdan chiqarilsa, kelgusi reyslarga boshqasi qo‘yiladi.',t:'1:N',fk:'reys',d:'SET NULL',e:'The flight is temporarily available without a bus (autobus_id NULL) the dispatcher will attach a new one.'},
-        {a:1,b:4,s:'Reysda ko‘p chipta; chipta bitta reysga. Sotilgan chiptali reys o‘chirilmaydi.',t:'1:N',fk:'chipta',d:'RESTRICT',e:'Pul qaytarish tarixi uchun RESTRICT; bekor qilish — holat ustuni.'},
-        {a:5,b:4,s:'Yo‘lovchi ko‘p chipta oladi; chipta bitta yo‘lovchiga. Yo‘lovchi o‘z hisobini o‘chirsa, chiptalar hisobot uchun qoladi.',t:'1:N',fk:'chipta',d:'SET NULL',e:'There are also unregistered (sold at the box office) tickets sender_id is optional, SET NULL.'},
-        {a:3,b:2,s:'Each bus has one regular driver, and each driver has one regular bus.',t:'1:1',fk:'avtobus',d:'SET NULL',e:'1:1 — avtobus.haydovchi_id UNIQUE; haydovchi ketsa — NULL.'}]},
+        {a:0,b:1,s:'There are many trips on a route every day; a trip belongs to one route. A route with trips is not deleted.',t:'1:N',fk:'reys',d:'RESTRICT',e:'FK reys.yonalish_id, RESTRICT.'},
+        {a:2,b:1,s:'A bus runs many trips on different days; one bus is assigned to a trip. If a bus is written off, another is put on future trips.',t:'1:N',fk:'reys',d:'SET NULL',e:'A trip may temporarily exist without a bus (avtobus_id NULL) — the dispatcher assigns a new one.'},
+        {a:1,b:4,s:'A trip has many tickets; a ticket is for one trip. A trip with sold tickets is not deleted.',t:'1:N',fk:'chipta',d:'RESTRICT',e:'RESTRICT for the refund history; cancellation is a status column.'},
+        {a:5,b:4,s:'A passenger buys many tickets; a ticket is for one passenger. If a passenger deletes the account, the tickets remain for reporting.',t:'1:N',fk:'chipta',d:'SET NULL',e:'There are also unregistered tickets (sold at the ticket desk) — yolovchi_id is optional, SET NULL.'},
+        {a:3,b:2,s:'Each bus has one permanent driver, each driver has one permanent bus.',t:'1:1',fk:'avtobus',d:'SET NULL',e:'1:1 — avtobus.haydovchi_id UNIQUE; haydovchi ketsa — NULL.'}]},
       {nom:'HEMIS',ent:[['fakultet',40,20],['guruh',280,20],['talaba',540,20],['fan',40,150],['yozilish',280,150],['talaba_pasport',520,150]],
        rel:[
-        {a:0,b:1,s:'Fakultetda ko‘p guruh; guruh bitta fakultetga tegishli. Guruhlari bor fakultet o‘chirilmaydi.',t:'1:N',fk:'guruh',d:'RESTRICT',e:'FK guruh.fakultet_id, RESTRICT.'},
-        {a:1,b:2,s:'Guruhda ko‘p talaba; talaba bitta guruhda. Guruh tarqatilsa, talabalar qayta taqsimlanguncha guruhsiz turadi.',t:'1:N',fk:'talaba',d:'SET NULL',e:'Student independent identity SET NULL, then a new group with dean\'s order.'},
-        {a:2,b:3,s:'Talaba ko‘p fanga yoziladi, fanda ko‘p talaba; yozilishda ball saqlanadi.',t:'M:N',fk:'oraliq',d:'CASCADE',e:'Oraliq jadval yozilish; talaba tomondan CASCADE (xato kiritilgan talaba bilan yozilishlari ham ketadi).'},
-        {a:2,b:5,s:'Each student has one entry in his or her passport, and it\'s unique to that student.',t:'1:1',fk:'talaba_pasport',d:'CASCADE',e:'1:1 — talaba_pasport.talaba_id UNIQUE NOT NULL; pasport talabasiz ma’nosiz — CASCADE.'},
-        {a:1,b:1,s:'Group leader One of the students in that group (the group has one leader).',t:'1:1',fk:'guruh',d:'SET NULL',e:'guruh.sardor_id → talaba.id UNIQUE; talaba ketsa sardor NULL bo‘ladi. (Diagrammada guruh–talaba ikkinchi chiziq.)',bb:2}]}
+        {a:0,b:1,s:'A faculty has many groups; a group belongs to one faculty. A faculty with groups is not deleted.',t:'1:N',fk:'guruh',d:'RESTRICT',e:'FK guruh.fakultet_id, RESTRICT.'},
+        {a:1,b:2,s:'A group has many students; a student is in one group. If a group is disbanded, students stay without a group until reassigned.',t:'1:N',fk:'talaba',d:'SET NULL',e:'A student is an independent entity — SET NULL, then a new group by order of the dean’s office.'},
+        {a:2,b:3,s:'A student enrols in many subjects, a subject has many students; the score is stored in the enrolment.',t:'M:N',fk:'oraliq',d:'CASCADE',e:'Junction table yozilish; CASCADE from the student side (a wrongly entered student takes the enrolments with them).'},
+        {a:2,b:5,s:'Every student has one passport record and it belongs only to that student.',t:'1:1',fk:'talaba_pasport',d:'CASCADE',e:'1:1 — talaba_pasport.talaba_id UNIQUE NOT NULL; pasport talabasiz ma’nosiz — CASCADE.'},
+        {a:1,b:1,s:'The group leader is one of the students of that group (a group has one leader).',t:'1:1',fk:'guruh',d:'SET NULL',e:'guruh.sardor_id → talaba.id UNIQUE; if the student leaves, the leader becomes NULL. (A second group–student line in the diagram.)',bb:2}]}
     ];
     var TUR=['—','1:1','1:N','M:N'], DEL=['—','CASCADE','RESTRICT','SET NULL'];
     var cur=0, ans=[];
     var tabs=w.querySelector('.a15-tabs'), rows=w.querySelector('.a15-rows'), svg=w.querySelector('.a15-svg'), fb=w.querySelector('.a15-fb'), sc=w.querySelector('.a15-sc');
     function fkOpts(r){ var C=CASES[cur]; var o=['—',C.ent[r.a][0],C.ent[r.bb!=null?r.bb:r.b][0],'oraliq']; return o; }
-    function opt(sel,list,val){ sel.innerHTML=''; list.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=(x==='oraliq'?'oraliq jadvalda':x); if(x===val) o.selected=true; sel.appendChild(o); }); }
+    function opt(sel,list,val){ sel.innerHTML=''; list.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=(x==='oraliq'?'in a junction table':x); if(x===val) o.selected=true; sel.appendChild(o); }); }
     function draw(){
       var C=CASES[cur], h='<rect width="720" height="230" fill="#0B1B33"/>';
       for(var gx=0;gx<720;gx+=20) h+='<path d="M'+gx+' 0V230" stroke="#7DD3FC" stroke-opacity=".08"/>';
@@ -875,7 +875,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
         var d=document.createElement('div'); d.className='a15-row';
         var p=document.createElement('p'); p.textContent=(k+1)+'. '+r.s; d.appendChild(p);
         var s1=document.createElement('select'), s2=document.createElement('select'), s3=document.createElement('select');
-        s1.setAttribute('aria-label','Bog‘lanish turi'); s2.setAttribute('aria-label','FK joyi'); s3.setAttribute('aria-label','ON DELETE');
+        s1.setAttribute('aria-label','Relationship type'); s2.setAttribute('aria-label','Placement of the FK'); s3.setAttribute('aria-label','ON DELETE');
         opt(s1,TUR,ans[k].t); opt(s2,fkOpts(r),ans[k].f); opt(s3,DEL,ans[k].d);
         s1.onchange=function(){ ans[k].t=s1.value; draw(); }; s2.onchange=function(){ ans[k].f=s2.value; }; s3.onchange=function(){ ans[k].d=s3.value; draw(); };
         d.appendChild(s1); d.appendChild(s2); d.appendChild(s3); rows.appendChild(d);
@@ -885,12 +885,12 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     w.querySelector('.a15-chk').onclick=function(){
       var C=CASES[cur], ok=0, msg=[], els=rows.querySelectorAll('.a15-row');
       C.rel.forEach(function(r,k){ var a=ans[k], e=[];
-        if(a.t!==r.t) e.push('tur: '+r.t); if(a.f!==r.fk) e.push('FK: '+(r.fk==='oraliq'?'oraliq jadvalda':r.fk)); if(a.d!==r.d) e.push('ON DELETE: '+r.d);
+        if(a.t!==r.t) e.push('tur: '+r.t); if(a.f!==r.fk) e.push('FK: '+(r.fk==='oraliq'?'in a junction table':r.fk)); if(a.d!==r.d) e.push('ON DELETE: '+r.d);
         els[k].classList.remove('ok','bad'); els[k].classList.add(e.length?'bad':'ok');
-        if(!e.length) ok++; else msg.push('✗ '+(k+1)+'-gap → to‘g‘risi '+e.join(', ')+'. '+r.e);
+        if(!e.length) ok++; else msg.push('✗ '+(k+1)+'(sentence) → correct answer: '+e.join(', ')+'. '+r.e);
       });
       sc.textContent=ok+' / '+C.rel.length;
-      fb.innerHTML= ok===C.rel.length ? ':ik-kubok: Matritsa to‘liq to‘g‘ri! «'+C.nom+'You can now convert the schema to CREATE TABLE.Try another key as well.' : msg.join('<br>');
+      fb.innerHTML= ok===C.rel.length ? ':ik-kubok: The matrix is completely correct! “'+C.nom+'” — this schema can now be turned into CREATE TABLE. Try another case too.' : msg.join('<br>');
     };
     w.querySelector('.a15-rst').onclick=function(){ ans=[]; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -932,13 +932,13 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     function init(){
       K=[{id:1,ism:'Bekzod',ok:1},{id:2,ism:'Shoxrux',ok:1}];
       B=[{id:101,kuryer:1,summa:185000,ok:1},{id:102,kuryer:1,summa:96000,ok:1},{id:103,kuryer:2,summa:420000,ok:1}];
-      Q=[{id:1,b:101,m:'Quloqchin',ok:1},{id:2,b:101,m:'G‘ilof',ok:1},{id:3,b:102,m:'Termos',ok:1},{id:4,b:103,m:'Planshet',ok:1},{id:5,b:103,m:'Stilus',ok:1}];
-      log.textContent='The database is restored. Select the policy and click Delete...'; draw();
+      Q=[{id:1,b:101,m:'Headphones',ok:1},{id:2,b:101,m:'Phone case',ok:1},{id:3,b:102,m:'Termos',ok:1},{id:4,b:103,m:'Planshet',ok:1},{id:5,b:103,m:'Stilus',ok:1}];
+      log.textContent='The database has been restored. Choose a policy and press “delete”…'; draw();
     }
     function p1(){ return w.querySelector('.a15-p1').value; } function p2(){ return w.querySelector('.a15-p2').value; }
     function tbl(el,cols,data,fkc,kind){
       var h='<tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'<th></th></tr>';
-      data.forEach(function(r){ h+='<tr class="'+(r.ok?'':'gone')+(r.nul?' nul':'')+'">'+cols.map(function(c){ var v=r[c[1]]; return '<td class="'+(c[1]===fkc?'fk':'')+'">'+(v===null?'NULL':v)+'</td>'; }).join('')+'<td>'+(r.ok&&kind?'<button class="x" type="button" data-k="'+kind+'" data-id="'+r.id+'">o‘chirish</button>':'')+'</td></tr>'; });
+      data.forEach(function(r){ h+='<tr class="'+(r.ok?'':'gone')+(r.nul?' nul':'')+'">'+cols.map(function(c){ var v=r[c[1]]; return '<td class="'+(c[1]===fkc?'fk':'')+'">'+(v===null?'NULL':v)+'</td>'; }).join('')+'<td>'+(r.ok&&kind?'<button class="x" type="button" data-k="'+kind+'" data-id="'+r.id+'">delete</button>':'')+'</td></tr>'; });
       el.innerHTML=h;
     }
     function draw(){
@@ -949,23 +949,23 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     }
     function delB(id,lines){
       var kids=Q.filter(function(q){return q.ok&&q.b===id;}), pol=p1();
-      if(kids.length&&pol==='RESTRICT'){ lines.push('✗ buyurtma '+id+' o‘chirilmadi: unga '+kids.length+' and RESTRICT .'); return false; }
-      if(pol==='CASCADE') kids.forEach(function(q){ q.ok=0; lines.push('  → buyurtma_qatori '+q.id+' ('+q.m+') is also off (CASCADE)'); });
+      if(kids.length&&pol==='RESTRICT'){ lines.push('✗ order '+id+' was not deleted: it has '+kids.length+' linked row(s) (RESTRICT).'); return false; }
+      if(pol==='CASCADE') kids.forEach(function(q){ q.ok=0; lines.push('  → buyurtma_qatori '+q.id+' ('+q.m+') was deleted too (CASCADE)'); });
       if(pol==='SET NULL') kids.forEach(function(q){ q.b=null; q.nul=1; lines.push('  → buyurtma_qatori '+q.id+'.buyurtma_id = NULL (SET NULL) — yetim qator! Bu yerda NOT NULL bo‘lishi kerak edi.'); });
-      B.forEach(function(b){ if(b.id===id) b.ok=0; }); lines.push('✓ buyurtma '+id+' o‘chdi.'); return true;
+      B.forEach(function(b){ if(b.id===id) b.ok=0; }); lines.push('✓ order '+id+' was deleted.'); return true;
     }
     function del(k,id){
       var lines=['DELETE FROM '+(k==='k'?'kuryer':'buyurtma')+' WHERE id = '+id+';'];
       if(k==='b'){ delB(id,lines); }
       else {
         var kids=B.filter(function(b){return b.ok&&b.kuryer===id;}), pol=p2();
-        if(kids.length&&pol==='RESTRICT'){ lines.push('✗ kuryer '+id+' o‘chirilmadi: '+kids.length+' (RESTRICT) and the number of orders attached to it .'); }
+        if(kids.length&&pol==='RESTRICT'){ lines.push('✗ courier '+id+' was not deleted: '+kids.length+' order(s) are attached to it (RESTRICT).'); }
         else {
-          if(pol==='SET NULL') kids.forEach(function(b){ b.kuryer=null; b.nul=1; lines.push('  → buyurtma '+b.id+'.kuryer_id = NULL (SET NULL) — buyurtma saqlandi, yangi kuryer kutilmoqda'); });
+          if(pol==='SET NULL') kids.forEach(function(b){ b.kuryer=null; b.nul=1; lines.push('  → order '+b.id+'.kuryer_id = NULL (SET NULL) — buyurtma saqlandi, yangi kuryer kutilmoqda'); });
           var stop=false;
-          if(pol==='CASCADE') kids.forEach(function(b){ if(stop) return; lines.push('  → buyurtma '+b.id+' Also deleted (CASCADE) The financial document is missing!'); if(!delB(b.id,lines)) stop=true; });
-          if(stop){ lines.push('Chain stopped: the transaction was canceled, nothing was deleted.'); init(); }
-          else { K.forEach(function(x){ if(x.id===id) x.ok=0; }); lines.push('✓ kuryer '+id+' o‘chdi.'); }
+          if(pol==='CASCADE') kids.forEach(function(b){ if(stop) return; lines.push('  → order '+b.id+' is deleted too (CASCADE) — a financial document is lost!'); if(!delB(b.id,lines)) stop=true; });
+          if(stop){ lines.push('✗ The chain stopped: the transaction was rolled back, nothing was deleted.'); init(); }
+          else { K.forEach(function(x){ if(x.id===id) x.ok=0; }); lines.push('✓ courier '+id+' was deleted.'); }
         }
       }
       log.textContent=lines.join('\n'); draw();
@@ -977,10 +977,10 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint failed","Sintaksis xatosi","77 is automatically added to the flight schedule"],"a":0},"result":"Line of code <b>will be added</b> Even if there is no 77.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"In the project document, such specific MBBT settings are written in a separate Physical Model Notes."},
-   {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"How many rows does it take out?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12 units</b> row: buyer, 3 orders and 8 order rows.","why":"A single DELETE wipes out the entire financial history.","more":"Therefore , there should be at least one RESTRICT in the chain leading to financial records (buyer → order)."},
-   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"What is the second INSERT result?","o":["Added Student 7 now has 2 passports","UNIQUE constraint failed","FOREIGN KEY constraint failed","Overwrite the first entry"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
-   {"t":"Repeat in the table","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Add both rows","The second is rejected","The second one updates the first","Sintaksis xatosi"],"a":0},"result":"The two rows are added together. student is written twice in one character.","why":"The Surrogate <code>id</code> PK does not capture duplicates. Natural key <code>(talaba_id, fan_id)</code> It must be PK or UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
+  [{"t":"PRAGMA was forgotten","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"Result of the INSERT?","o":["It is added successfully","FOREIGN KEY constraint failed","Syntax error","77 is added to the reys table automatically"],"a":0},"result":"The row <b>is added</b> — even though trip 77 does not exist.","why":"In SQLite, FK checking is switched on for each connection with <code>PRAGMA foreign_keys = ON</code>. Without it REFERENCES remains only “documentation”.","more":"In the design document such DBMS-specific settings are written in a separate item, “Physical model notes”."},
+   {"t":"CASCADE chain","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). One buyer has 3 orders with 8 lines in total. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"How many rows are deleted in total?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","It raises an error"],"a":0},"result":"<b>12</b> rows: the buyer, 3 orders and 8 order lines.","why":"CASCADE spreads along the chain. A single DELETE wiped out the whole financial history.","more":"So a chain leading to financial documents must have at least one RESTRICT (xaridor → buyurtma)."},
+   {"t":"1:1 without UNIQUE","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"The result of the second INSERT?","o":["It is added — student 7 now has 2 passports","UNIQUE constraint failed","FOREIGN KEY constraint failed","The first record is replaced"],"a":0},"result":"It <b>is added</b>: the relationship has in fact become 1:N.","why":"An FK by itself does not limit cardinality. For 1:1 a <code>UNIQUE</code> on <code>talaba_id</code> is needed.","more":"A schema drawn as “1:1” in the diagram but with no UNIQUE in the database is the most common mismatch between model and code."},
+   {"t":"A duplicate in the junction table","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"What happens?","o":["Both rows are added","The second one is rejected","The second one updates the first","Syntax error"],"a":0},"result":"Both rows are added — the student has “enrolled” in one subject twice.","why":"A surrogate <code>id</code> PK does not catch duplicates. The natural key <code>(talaba_id, fan_id)</code> must be the PK or UNIQUE.","more":"You may keep the surrogate id, but then be sure to add <code>UNIQUE(talaba_id, fan_id)</code>."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -1002,20 +1002,20 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <p class="lead-p">8 tasks ordered from easy to hard. Tasks 1–7 are checked automatically. In SQL tasks, “Check” compares the final state of the database (table structure, foreign keys, data) with the expected state.</p>
 
   <div class="w-match" data-title="1. Statement and relationship type"><script type="application/json">
-  [["There's one health card for every patient in the clinic, and that is a single patient.","1:1 (FK + UNIQUE)"],
-   ["The doctor has many appointments, and the appointment is with one doctor.","1:N (FK qabul jadvalida)"],
-   ["Patient is taking multiple medications, prescribed for multiple patients (with dosage)","M:N (oraliq jadval retsept)"],
-   ["The employee has one direct supervisor, and both the manager","Reference to itself (referent_id)"],
-   ["Order row without order meaningless","The composition is → ON DELETE CASCADE"],
-   ["The history of the sold product is stored for tax","The association is → ON DELETE RESTRICT"]]
+  [["In a clinic each patient has one medical record, a record belongs to one patient","1:1 (FK + UNIQUE)"],
+   ["A doctor holds many appointments, an appointment is with one doctor","1:N (FK in the admissions table)"],
+   ["A patient gets many medicines, a medicine is prescribed to many patients (with a dose)","M:N (junction table: prescription)"],
+   ["An employee has one direct manager, and the manager is also an employee","Self-reference (rahbar_id)"],
+   ["An order line is meaningless without its order","Composition → ON DELETE CASCADE"],
+   ["The history of sold products is kept for tax purposes","Association → ON DELETE RESTRICT"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Where does the foreign key go?"><script type="application/json">
-  [{"q":"There are many seats on a bus, and there is only one seat on a bus.","o":["orindiq.avtobus_id","avtobus.orindiq_id","oraliq jadvalda","ikkala jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda (o‘rindiq)."},
-   {"q":"The student is a member of many circles, and there are many students in the circle How does this work?","o":["azolik(talaba_id, togarak_id) oraliq jadvali","talaba.togarak_id","togarak.talaba_id","column TEXT of rows in student table"],"a":0,"e":"M:N — oraliq jadval; TEXT ro‘yxat 1NF ni buzadi."},
-   {"q":"Each store has one warehouse, and the warehouse serves only one store","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (UNIQUE’siz)","full_ storage interval table","No FK needed"],"a":0,"e":"1:1 = FK + UNIQUE. UNIQUE’siz bir do‘konga ko‘p ombor bog‘lanib qoladi."},
-   {"q":"Will there be subcategories within a category?","o":["kategoriya.ota_id → kategoriya.id","inner_category table (separately for each level)","kategoriya.ichki_idlar TEXT","mahsulot.ota_kategoriya"],"a":0,"e":"Ierarxiya — o‘z-o‘ziga havola; chuqurlik cheksiz bo‘lishi mumkin."},
-   {"q":"Under what circumstances is it permissible for an FK column to be NULL?","o":["Optional (if no courier is attached to the order yet)","Har doim","Hech qachon","Faqat M:N da"],"a":0,"e":"Obligation from a business rule: Order can be without courier → NULL permission."}]
+  [{"q":"“A bus has many seats, a seat is in one bus” — where is the FK?","o":["orindiq.avtobus_id","avtobus.orindiq_id","in a junction table","in both tables"],"a":0,"e":"1:N — the FK is on the “many” side (the seat)."},
+   {"q":"“A student belongs to many clubs, a club has many students” — how is it implemented?","o":["A junction table azolik(talaba_id, togarak_id)","talaba.togarak_id","togarak.talaba_id","A togaraklar TEXT column in the talaba table"],"a":0,"e":"M:N — a junction table; a TEXT list violates 1NF."},
+   {"q":"“Each shop has one warehouse, a warehouse serves only one shop”","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (without UNIQUE)","A dokon_ombor junction table","No FK needed"],"a":0,"e":"1:1 = FK + UNIQUE. Without UNIQUE many warehouses get linked to one shop."},
+   {"q":"“A category contains subcategories” — the FK?","o":["kategoriya.ota_id → kategoriya.id","An ichki_kategoriya table (a separate one for each level)","kategoriya.ichki_idlar TEXT","mahsulot.ota_kategoriya"],"a":0,"e":"A hierarchy is a self-reference; the depth can be unlimited."},
+   {"q":"When is an FK column allowed to be NULL?","o":["When the relationship is optional (no courier is assigned to the order yet)","Always","Never","Only in M:N"],"a":0,"e":"Obligation comes from the business rule: “an order may be without a courier” → NULL allowed."}]
   </script></div>
 
   <div class="w-sql" data-title="3. Link the chipta table to the flight" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="Create the table chipta(id INTEGER PRIMARY KEY, reys_id INTEGER, orindiq INTEGER, narx INTEGER): reys_id is mandatory (NOT NULL), references reys(id), ON DELETE RESTRICT.">
@@ -1234,11 +1234,11 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"M:N bog‘lanish relyatsion bazada qanday amalga oshiriladi?","o":["With an intermediate table with two FKs and a structural PK","Put one FK in each table","Write a list of IDs to one table","Application code only"],"a":0,"e":"M:N = ikki 1:N + oraliq jadval; tarkibiy kalit takrorni taqiqlaydi."},
-   {"q":"Is ON DELETE the best way to link between a command and its rows?","o":["CASCADE","RESTRICT","SET NULL","Hech qanday"],"a":0,"e":"Composition: rows don't exist without order."},
-   {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — muammo nimada?","o":["Cannot write NULL to column NOT NULL Error when deleting the courier","Muammo yo‘q","Do not write column name after REFERENCES","SET NULL faqat M:N uchun"],"a":0,"e":"SET NULL is meaningful only with a NULL-allowed FK."},
-   {"q":"1:1 bog‘lanishni 1:N dan nima ajratib turadi (SQL darajasida)?","o":["UNIQUE column of the FK","Whether there is a PRIMARY KEY","CHECK cheklovi","Ustun turi"],"a":0,"e":"UNIQUE prohibits more than one child from linking to the same parent."},
-   {"q":"Bus station: How is the rule you can't cancel a ticketed flight expressed in the database?","o":["chipta.reys_id … ON DELETE RESTRICT","chipta.reys_id … ON DELETE CASCADE","reys.chipta_id UNIQUE","CHECK (reys_id > 0)"],"a":0,"e":"RESTRICT bolalari bor ota yozuvni o‘chirishni rad etadi; bekor qilish — holat ustuni bilan."}]
+  [{"q":"How is an M:N relationship implemented in a relational database?","o":["With a junction table that has two FKs and a composite PK","By putting one FK in each of the two tables","By writing a list of IDs into one table","Only in program code"],"a":0,"e":"M:N = two 1:N + a junction table; a composite key forbids duplicates."},
+   {"q":"Which ON DELETE fits best for the relationship between an order and its lines?","o":["CASCADE","RESTRICT","SET NULL","None"],"a":0,"e":"Composition: lines do not live without the order."},
+   {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — what is the problem?","o":["NULL cannot be written into a NOT NULL column — an error when the courier is deleted","There is no problem","A column name is not written after REFERENCES","SET NULL is only for M:N"],"a":0,"e":"SET NULL makes sense only with an FK that allows NULL."},
+   {"q":"What distinguishes a 1:1 relationship from 1:N (at SQL level)?","o":["A UNIQUE constraint on the FK column","The presence of a PRIMARY KEY","CHECK constraint","Column type"],"a":0,"e":"UNIQUE forbids linking more than one child to one parent record."},
+   {"q":"Bus station: how is the rule “a trip with sold tickets cannot be deleted” expressed in the database?","o":["chipta.reys_id … ON DELETE RESTRICT","chipta.reys_id … ON DELETE CASCADE","reys.chipta_id UNIQUE","CHECK (reys_id > 0)"],"a":0,"e":"RESTRICT refuses to delete a parent record that has children; cancellation is done with a status column."}]
   </script></div>
 </section>
 
@@ -1260,18 +1260,18 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Database design: creating tables and the relationships between them”</b> (10 hours). For the system in your variant, prepare an ER diagram (at least 6 entities), a relationship matrix (type, optionality, ON DELETE and justification), a full SQLite script (CREATE TABLE + test INSERTs) and a “break test” report.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The bus station: the destination, the flight, the bus, the driver, the passenger, the ticket, the return of the ticket.",
-   "Oilaviy poliklinika: bemor, tibbiy karta (1:1), shifokor, mutaxassislik, qabul, tashxis, retsept (M:N dori).",
-   "Marketplays: the seller, the category (hierarchy), the product, the buyer, the order, the queue of orders, the review.",
-   "HEMIS: fakultet, kafedra, guruh, talaba, fan, o‘qituvchi, yozilish (M:N), dars jadvali.",
-   "Kutubxona: kitob, muallif (M:N), nusxa, o‘quvchi, berish yozuvi, jarima.",
-   "Mehmonxona: xona turi, xona, mehmon, bron (M:N sanalar bilan), to‘lov, qo‘shimcha xizmat.",
-   "Delivery of food: restaurant, menu department, food, customer, order, courier (SET NULL), the price.",
-   "Avtomaktab: guruh, o‘quvchi, instruktor, avtomobil (1:1 instruktor), amaliy dars, imtihon.",
-   "Dorixonalar tarmog‘i: dorixona, dori, partiya, qoldiq (M:N dorixona-dori), sotuv, sotuv qatori.",
-   "Fitnes-klub: a’zo, abonement turi, abonement, murabbiy, mashg‘ulot, yozilish (M:N).",
-   "Shahar transport kartasi: karta, yo‘lovchi (1:1 ixtiyoriy), to‘ldirish, yo‘nalish, validator, safar.",
-   "Konferensiya tizimi: tadbir, seksiya (ierarxiya), ma’ruzachi, ma’ruza (M:N mualliflar), ishtirokchi, ro‘yxatdan o‘tish."]
+  ["Bus station: route, trip, bus, driver, passenger, ticket, ticket refund.",
+   "Family polyclinic: patient, medical record (1:1), doctor, specialty, appointment, diagnosis, prescription (M:N medicine).",
+   "Marketplace: seller, category (hierarchy), product, buyer, order, order line, review.",
+   "HEMIS: faculty, department, group, student, subject, teacher, enrolment (M:N), class timetable.",
+   "Library: book, author (M:N), copy, reader, loan record, fine.",
+   "Hotel: room type, room, guest, booking (M:N with dates), payment, extra service.",
+   "Food delivery: restaurant, menu section, dish, customer, order, courier (SET NULL), rating.",
+   "Driving school: group, learner, instructor, car (1:1 instructor), practical lesson, exam.",
+   "Pharmacy chain: pharmacy, medicine, batch, stock (M:N pharmacy-medicine), sale, sale line.",
+   "Fitness club: member, membership type, membership, trainer, class, sign-up (M:N).",
+   "City transport card: card, passenger (1:1 optional), top-up, route, validator, ride.",
+   "Conference system: event, section (hierarchy), speaker, talk (M:N authors), participant, registration."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1491,7 +1491,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1614,7 +1614,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

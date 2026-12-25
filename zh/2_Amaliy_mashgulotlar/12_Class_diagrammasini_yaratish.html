@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/12_Class_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "创建类图（Class）", "lead": "用例图展示了“谁做什么”，活动图展示了“按什么顺序”，时序图展示了“谁向谁发送什么消息”。今天我们画出系统的<b>骨架</b>：有哪些类、它们有什么属性和操作、彼此如何关联。以类似 HEMIS 的大学系统和 Uzum 订单为例，我们一步步构建类图，在关系构造器中设置多重性，并把图转换为 Python 代码。", "duration": "2 个学时（80 分钟）", "goals": ["从应用领域文本中提取候选类、属性和操作", "按UML规则正确书写类图符号（可见性标记、类型、多重性）", "区分关联、聚合、组合、泛化和依赖，并用相应的表示法绘制", "根据业务规则确定关系两端的多重性（1、0..1、*、1..*）", "检查类图与Sequence图的一致性，并将类图转换为Python代码", "为自己的项目制作包含7–10个类的类图工件"], "plan": ["创建类图（Class）"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "atl", "title": "创建类图（Class）", "lead": "用例图展示了“谁做什么”，活动图展示了“按什么顺序”，时序图展示了“谁向谁发送什么消息”。今天我们画出系统的<b>骨架</b>：有哪些类、它们有什么属性和操作、彼此如何关联。以类似 HEMIS 的大学系统和 Uzum 订单为例，我们一步步构建类图，在关系构造器中设置多重性，并把图转换为 Python 代码。", "duration": "2课时（80分钟）", "goals": ["从应用领域文本中提取候选类、属性和操作", "按UML规则正确书写类图符号（可见性标记、类型、多重性）", "区分关联、聚合、组合、泛化和依赖，并用相应的表示法绘制", "根据业务规则确定关系两端的多重性（1、0..1、*、1..*）", "检查类图与Sequence图的一致性，并将类图转换为Python代码", "为自己的项目制作包含7–10个类的类图工件"], "plan": ["创建类图（Class）"], "file": "12_Class_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">本次实践课用到的 8 个术语。点击卡片之前，先试着自己说出定义。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Klass (class)","d":"一个对象集合的描述，具有相同的属性，操作和关系. 在UML中，一个三部分方形：名称，属性，操作."},
-   {"t":"Atribut (attribute)","d":"类对象的属性： <code>- fio: String</code>视觉符号包含名称，类型和任意的初始值."},
-   {"t":"Operatsiya (operation)","d":"Klass bajaradigan xizmat: <code>+ ortachaBall(): Real</code>. Sequence diagrammadagi har bir xabar qabul qiluvchi klassda operatsiya bo‘lishi kerak."},
-   {"t":"Ko‘rinish (visibility)","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. Inkapsulyatsiya qoidasi: atributlar odatda <code>-</code>, operatsiyalar <code>+</code>."},
-   {"t":"Ko‘plik (multiplicity)","d":"在关系末端有多少个对象与一个对象匹配： <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
-   {"t":"Agregatsiya (aggregation)","d":"整体与部分的关系，而部分可以在没有整体的情况下生存. <b>虚空的罗姆</b>例如，一个群体是学生."},
-   {"t":"Kompozitsiya (composition)","d":"强的整体部分：一个部分只属于一个整体，并随之消失. <b>填充的罗姆</b>. 订单  订单 行"},
-   {"t":"Umumlashtirish (generalization)","d":"is-a关系遗产. 从私人阶级到父类 <b>空三角形</b> 线：学生 → 用户"}
+   {"t":"类（class）","d":"对具有相同属性、操作和关系的一组对象的描述。在 UML 中是一个分为三栏的矩形：名称、属性、操作。"},
+   {"t":"属性（attribute）","d":"类对象的特性：<code>- fio: String</code>。由可见性符号、名称、类型和可选的初始值组成。"},
+   {"t":"操作（operation）","d":"类提供的服务：<code>+ ortachaBall(): Real</code>。顺序图中的每条消息都应是接收方类中的一个操作。"},
+   {"t":"可见性（visibility）","d":"<code>+</code> public，<code>-</code> private，<code>#</code> protected，<code>~</code> package。封装规则：属性通常为 <code>-</code>，操作为 <code>+</code>。"},
+   {"t":"多重性（multiplicity）","d":"关系一端有多少个对象与一个对象相对应：<code>1</code>、<code>0..1</code>、<code>*</code>（0..*）、<code>1..*</code>、<code>2..5</code>。"},
+   {"t":"聚合（aggregation）","d":"一种“整体—部分”关系，部分可以脱离整体而存在。整体一端画<b>空心菱形</b>。例如 Guruh — Talaba。"},
+   {"t":"组合（composition）","d":"强“整体—部分”关系：部分只属于一个整体，并随整体一起消亡。整体一端画<b>实心菱形</b>。如 Buyurtma — BuyurtmaQatori。"},
+   {"t":"泛化（generalization）","d":"“is-a”关系，即继承。从子类到父类画带<b>空心三角形</b>的线：Talaba → Foydalanuvchi。"}
   ]
   </script></div>
 </section>
@@ -750,10 +750,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"类图显示了系统在时间上的行为.","a":false,"e":"没有，它是 <b>静态的</b> 时间和序列是 Sequence 和 Activity 图表的函数."},
-   {"s":"在构成中，一个部分只能同时属于一个整体.","a":true,"e":"所以整边的乘数总是 <code>1</code> （或根据 <code>0..1</code>)."},
-   {"s":"<code>*</code> ko‘pligi «kamida bitta» degani.","a":false,"e":"<code>*</code> — bu <code>0..*</code>, ya’ni nol yoki undan ko‘p. «Kamida bitta» — <code>1..*</code>."},
-   {"s":"在一般化中，三角形在父类的侧面.","a":true,"e":"箭头从属性看一般：学生 ▷ 用户."}]
+  [{"s":"类图展示系统随时间变化的行为。","a":false,"e":"不对，它展示的是<b>静态</b>结构。时间和顺序由顺序图和活动图负责。"},
+   {"s":"在组合关系中，部分同一时间只属于一个整体。","a":true,"e":"因此整体一端的多重性总是 <code>1</code>（或 <code>0..1</code>）。"},
+   {"s":"多重性 <code>*</code> 表示“至少一个”。","a":false,"e":"<code>*</code> 就是 <code>0..*</code>，即零个或多个。“至少一个”是 <code>1..*</code>。"},
+   {"s":"泛化关系中，三角形画在父类一端。","a":true,"e":"箭头从特殊指向一般：Talaba —▷ Foydalanuvchi。"}]
   </script></div>
 </section>
 <section class="sec" data-toc="类图（Class diagram）" data-sub="实践课 12">
@@ -828,15 +828,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rel'); if(!w) return;
-    var TUR=[['','— tanlang —'],['assoc','Assotsiatsiya'],['agg','聚合 （空的圆形）'],['comp','组合 （全方位）'],['gen','Umumlashtirish (meros)'],['dep','Bog‘liqlik (use)']];
+    var TUR=[['','——请选择——'],['assoc','Assotsiatsiya'],['agg','聚合（空心菱形）'],['comp','组合（实心菱形）'],['gen','泛化（继承）'],['dep','依赖（use）']];
     var KOP=['—','1','0..1','*','1..*'];
     var P=[
-      {a:'用户',b:'Talaba',q:'学生是用户的私有类型，他们通过登录进入系统.',t:'gen',ma:['—'],mb:['—'],e:'«Talaba — bu Foydalanuvchi» (is-a). Uchburchak ota-klass tomonida, ko‘plik yozilmaydi. Kodda: class Talaba(Foydalanuvchi).'},
-      {a:'Guruh',b:'Talaba',q:'Guruhda bir necha talaba bor; talaba bitta guruhda o‘qiydi, akademik ta’tilda guruhsiz ham qoladi.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'整体是的部分，但是这个部分 （学生） 可以在没有整体的情况下生存：空罗姆斯 在小组边上. 小组端有1 （假期计算为0..1），学生端有1..*或*.'},
-      {a:'Buyurtma',b:'BuyurtmaQatori',q:'Qator faqat bitta buyurtmaga tegishli, buyurtma o‘chirilsa qatorlari ham o‘chadi; bo‘sh buyurtma rasmiylashtirilmaydi.',t:'comp',ma:['1'],mb:['1..*'],e:'强权：填充的罗姆斯 在订单侧，总是在整个边上 1. 因为没有空订单，所以在行末端 1..*. 有时： ON DELETE CASCADE.'},
-      {a:'Talaba',b:'Baho',q:'Talabaning semestr davomida ko‘p bahosi bo‘ladi (yangi talabada hali yo‘q); har bir baho aniq bir talabaniki.',t:'assoc',ma:['1'],mb:['*'],e:'简单的关联：评分不是学生的一部分，而是学生，学科和老师之间的联系. 学生在边缘上是1，价格在边缘上是* （0..*），因为新生没有评分.'},
-      {a:'Fan',b:'Oqituvchi',q:'一个科目至少有一位教师，一个教师可能会教授多个科目，或者在本学期不上课.',t:'assoc',ma:['*'],mb:['1..*'],e:'多与多的关联.教师端有1..* （没有学科老师），学科端有* （可能这个学期老师不会上课）. 有时会有一个间隔表 （a13a15）.'},
-      {a:'Baho',b:'HisobotGenerator',q:'报告生成器将获取和存储评价列表作为方法参数.',t:'dep',ma:['—'],mb:['—'],e:'暂时使用依赖性：斜线，开放的箭头指向价格 （供应商）. 因为它没有存储在属性中，所以不会写成复数而不是关联.'}
+      {a:'用户',b:'Talaba',q:'学生是用登录名进入系统的用户的一种特殊类型。',t:'gen',ma:['—'],mb:['—'],e:'“Talaba 是一种 Foydalanuvchi”（is-a）。三角形画在父类一端，不标多重性。代码中：class Talaba(Foydalanuvchi)。'},
+      {a:'Guruh',b:'Talaba',q:'一个班有多名学生；学生在一个班学习，休学期间也可以不属于任何班。',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'整体—部分，但部分（学生）可脱离整体存在：空心菱形在 Guruh 一端。Guruh 端为 1（考虑休学则为 0..1），Talaba 端为 1..* 或 *。'},
+      {a:'Buyurtma',b:'BuyurtmaQatori',q:'订单行只属于一个订单，订单删除时其订单行也一并删除；空订单不能提交。',t:'comp',ma:['1'],mb:['1..*'],e:'强拥有关系：实心菱形在 Buyurtma 一端，整体端恒为 1。因为没有空订单，订单行端为 1..*。数据库中：ON DELETE CASCADE。'},
+      {a:'Talaba',b:'成绩',q:'一名学生一学期内有很多成绩（新生暂时还没有）；每个成绩只属于一名确定的学生。',t:'assoc',ma:['1'],mb:['*'],e:'普通关联：成绩并非学生的“一部分”，而是连接学生、课程和教师的一条事实。Talaba 端为 1，Baho 端为 *（0..*），因为新生没有成绩。'},
+      {a:'Fan',b:'Oqituvchi',q:'一门课程至少由一位教师讲授；一位教师可以教多门课程，本学期也可以不授课。',t:'assoc',ma:['*'],mb:['1..*'],e:'多对多关联。Oqituvchi 端为 1..*（课程不能没有教师），Fan 端为 *（教师本学期可能不授课）。数据库中会有一张中间表（a13–a15）。'},
+      {a:'Baho',b:'HisobotGenerator',q:'报表生成器以方法参数的形式接收成绩列表，并不保存它。',t:'dep',ma:['—'],mb:['—'],e:'临时使用是依赖关系：虚线开放箭头指向 Baho（提供方）。它没有保存在属性中，因此不是关联，也不标多重性。'}
     ];
     var list=w.querySelector('.a12-list'), sc=w.querySelector('.a12-sc'), st=[];
     function opts(arr,val){ return arr.map(function(o){ var v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return '<option value="'+v+'"'+(v===val?' selected':'')+'>'+l+'</option>'; }).join(''); }
@@ -861,9 +861,9 @@ code{color:var(--accent)}
       P.forEach(function(p,i){
         var d=document.createElement('div'); d.className='a12-row';
         d.innerHTML='<p class="a12-q"><b>'+(i+1)+'. '+p.a+' — '+p.b+'.</b> '+p.q+'</p><div class="a12-pic"></div>'+
-          '<div class="a12-ctl"><label>Munosabat: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
-          '<label>'+p.a+' uchi: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
-          '<label>'+p.b+' uchi: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
+          '<div class="a12-ctl"><label>关系：<select class="a12-t">'+opts(TUR,'')+'</select></label>'+
+          '<label>'+p.a+' 端：<select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
+          '<label>'+p.b+' 端：<select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
         list.appendChild(d);
         ['t','ma','mb'].forEach(function(k){ d.querySelector('.a12-'+k).addEventListener('change',function(){ st[i][k]=this.value; d.className='a12-row'; d.querySelector('.a12-e').textContent=''; draw(i); }); });
         draw(i);
@@ -873,13 +873,13 @@ code{color:var(--accent)}
       var ok=0;
       P.forEach(function(p,i){
         var s=st[i], r=list.children[i], e=r.querySelector('.a12-e'), xs=[];
-        if(s.t!==p.t) xs.push(s.t?'不正确的关系类型':'munosabat tanlanmagan');
-        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' 上面的复数是不正确的');
-        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' 上面的复数是不正确的');
-        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: To‘g‘ri. '+p.e; }
+        if(s.t!==p.t) xs.push(s.t?'关系类型错误':'未选择关系');
+        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' 端的多重性错误');
+        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' 端的多重性错误');
+        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: 正确。 '+p.e; }
         else { r.className='a12-row bad'; e.innerHTML=':ik-xato: '+xs.join('; ')+'. <br>Izoh: '+p.e; }
       });
-      sc.textContent=ok+' / '+P.length+(ok===P.length?'  所有关系都是正确的！':'');
+      sc.textContent=ok+' / '+P.length+(ok===P.length?'  ——所有关系都正确！':'');
     };
     w.querySelector('.a12-rst').onclick=build;
     build();
@@ -888,10 +888,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="你能正确读图吗？"><script type="application/json">
-  [{"t":"一个类或一个属性？","task":"<p>诊所系统描述： <b>地址：</b> （地区，街道，房子） 保存.</p>","predict":{"q":"如何模拟一个位置？","o":["仅使用一行属性或单独的值类地址","一直是个单独的班级，与病人组合","地址 患者的家属类","Manzil — aktyor"],"a":0},"result":"这两种方法都是可能的 <b>使用情况</b> 现在，我们可以","why":"如果系统发布区分报告或使用定位传送， <code>Manzil</code> 是一个值类 （value object）. 只有存储为显示 <code>- manzil: String</code> 这就足够了.","more":"这个概念有自己的行为或规则吗？如果是，那么它就是类."},
-   {"t":"Romb qayerda?","task":"<p>在学生图中 <code>Talaba ◆—— Guruh</code> 他画了： 填充的罗姆图 <b>学生</b> 现在，我们可以</p>","predict":{"q":"这幅画是什么意思？","o":["群组是学生的一部分，如果一个学生离开了，那么这个小组也会离开","学生组的一部分","学生从集团中继承","没有 圆边不重要"],"a":0},"result":"时间： <b>整个人</b> 代表学生是这个群体的主人.","why":"这是一个逻辑错误： true <code>Guruh ◇—— Talaba</code> （空，在小组的侧面），因为学生也存在于没有小组的情况下.","more":"错误的是边，这是最常见的错误.检查句子是：[边]由[二等级]组成."},
-   {"t":"与Sequence图的矛盾","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"该怎么做？","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","添加到订单Service类中的 busyQil","什么都没有 图形独立","删除序列图"],"a":0},"result":"接收函数的类必须有操作.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"CASE 工具 （Visual Paradigm， Enterprise Architect） 建议在 Sequence 中编写消息时自动选择类操作这样可以保存序列."},
-   {"t":"Ko‘plikning oqibati","task":"<p>在诊所图中 <code>Qabul * —— 1 Shifokor</code> 取代了 <code>Qabul * —— 0..1 Shifokor</code> 现在，我已经完成了.</p>","predict":{"q":"它在这个系统中允许什么？","o":["没有指定医生的接待","每次接待两名医生","Shifokorsiz klinikaga","什么都不会改变"],"a":0},"result":"<code>0..1</code> 可以在没有医生的情况下接收.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"每个乘数的答案都来自一个问题： 这里可能没有任何对象吗？ 答案来自于客户，而不是程序员."}]
+  [{"t":"是类还是属性？","task":"<p>诊所系统描述中写道：“保存患者的<b>地址</b>（州、区、街道、门牌号）”。</p>","predict":{"q":"地址怎样建模更合适？","o":["单个字符串属性或单独的值类——取决于地址如何使用","总是单独建类，与 Bemor 组合","地址是 Bemor 的父类","地址——参与者"],"a":0},"result":"两种做法都可行——取决于<b>用途</b>。","why":"如果系统要按区域出报表，或用地址进行配送，<code>Manzil</code> 就应是值类（value object）。如果只是为了显示，<code>- manzil: String</code> 就够了。","more":"研究生层次的问题：“这个概念有自己的行为或规则吗？”有的话，它就是类。"},
+   {"t":"菱形在哪一端？","task":"<p>一名学生在图中画成 <code>Talaba ◆—— Guruh</code>：实心菱形在 <b>Talaba</b> 一端。</p>","predict":{"q":"这张图表示什么意思？","o":["Guruh 是 Talaba 的一部分，删除学生时班级也一并删除","Talaba 是 Guruh 的一部分","Talaba 继承自 Guruh","没有任何含义——菱形在哪端无关紧要"],"a":0},"result":"菱形位于<b>整体</b>一端——所以图的意思是“学生拥有班级”。","why":"这在逻辑上是错的：正确画法是 <code>Guruh ◇—— Talaba</code>（空心菱形在 Guruh 端），因为学生没有班级也能存在。","more":"搞错菱形的位置是最常见的错误。检验句式：“［菱形端的类］由若干［另一个类］组成”。"},
+   {"t":"与Sequence图的矛盾","task":"<p>实践课 a11 的顺序图中有消息 <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code>。而类图中 <code>Ombor</code> 类的操作是 <code>+ qoldiq(m): Integer</code>、<code>+ qabulQil(m, soni)</code>。</p>","predict":{"q":"该怎么做？","o":["在 Ombor 类中添加操作 + bandQil(m: Mahsulot, soni: Integer): Boolean","把 bandQil 添加到 BuyurtmaServis 类","什么都不用做——两张图相互独立","删除顺序图"],"a":0},"result":"消息必须是接收方类中的操作。","why":"顺序图中的消息 <code>A → B: f()</code> 表示在 <b>B</b> 对象上调用 <code>f()</code>。操作属于接收方。","more":"CASE 工具（Visual Paradigm、Enterprise Architect）在顺序图中输入消息时会提示自动选择类的操作——一致性就是这样保持的。"},
+   {"t":"多重性的后果","task":"<p>某诊所图中本应是 <code>Qabul * —— 1 Shifokor</code>，却写成了 <code>Qabul * —— 0..1 Shifokor</code>。</p>","predict":{"q":"这会让系统允许什么？","o":["没有指定医生的预约","一个预约有两位医生","没有医生的诊所","什么都不会改变"],"a":0},"result":"<code>0..1</code>——预约可以没有医生。","why":"在数据库中，这意味着 <code>shifokor_id</code> 列允许 <code>NULL</code>，代码中则要有 <code>if qabul.shifokor is None</code> 之类的判断。如果确有“先排队、医生以后分配”的业务规则，这样是对的，否则就是错误。","more":"每个多重性都回答一个问题：“这里可以没有对象吗？”答案来自客户，而不是程序员。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -913,39 +913,39 @@ code{color:var(--accent)}
   <p class="lead-p">10 道题由易到难。第 1–4 题是读图，第 5–9 题是把类图转成 Python 代码（配有自动测试，<code>input()</code> 不要带提示文字），第 10 题是项目成果。</p>
 
   <div class="w-match" data-title="1. 关系及其示例"><script type="application/json">
-  [["Kompozitsiya","订单和订单行"],
-   ["Agregatsiya","组与学生"],
-   ["Umumlashtirish","用户与教师"],
-   ["Assotsiatsiya","学生和评价"],
-   ["Bog‘liqlik","报告生成器和评估 （方法参数）"],
-   ["Realizatsiya","interface TolovShlyuz 和 PaymeAdapter 在线接口"]]
+  [["组合","Buyurtma 与 BuyurtmaQatori"],
+   ["聚合","Guruh 与 Talaba"],
+   ["泛化","Foydalanuvchi 与 Oqituvchi"],
+   ["关联","Talaba 与 Baho"],
+   ["依赖","HisobotGenerator 与 Baho（方法参数）"],
+   ["实现关系","«interface» TolovShlyuz 与 PaymeAdapter"]]
   </script></div>
 
   <div class="w-tf" data-title="2. 类符号写得正确吗？"><script type="application/json">
-  [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> 标志表示私有. 公开 <code>+</code>."},
-   {"s":"<code>Talabalar</code> 是一个很好的类名称选择.","a":false,"e":"类名称单位： <code>Talaba</code>. 总的复数 （<code>*</code>） 代表的是"},
-   {"s":"<code>- guruh: Guruh</code> 输入属性，再画一个学生组线重复.","a":true,"e":"引用另一个类一次，通常是通过关联线."},
-   {"s":"<code>- /yosh: Integer</code> 是一个微分属性.","a":true,"e":"<code>/</code> belgisi atribut boshqa ma’lumotdan (tug‘ilgan sanadan) hisoblanishini bildiradi."},
-   {"s":"抽象类的名称是用斜体写的，它不会直接创建对象.","a":true,"e":"例如， <i>用户名</i>： 只有学生或老师对象."},
-   {"s":"在类图中，你必须写出 getter 和 setter.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
+  [{"s":"<code>- ortachaBall(): Real</code> 是 public 操作。","a":false,"e":"<code>-</code> 符号表示 private，public 是 <code>+</code>。"},
+   {"s":"<code>Talabalar</code> 是一个很好的类名。","a":false,"e":"类名用单数：<code>Talaba</code>。集合用多重性（<code>*</code>）表示。"},
+   {"s":"既写属性 <code>- guruh: Guruh</code>，又画 Talaba—Guruh 连线，就是重复。","a":true,"e":"对另一个类的引用只表示一次——通常用关联线。"},
+   {"s":"<code>- /yosh: Integer</code> 是派生属性。","a":true,"e":"<code>/</code> 符号表示该属性由其他数据（出生日期）计算得出。"},
+   {"s":"抽象类的名称用斜体书写，不能直接用它创建对象。","a":true,"e":"例如 <i>Foydalanuvchi</i>：系统中只存在 Talaba 或 Oqituvchi 对象。"},
+   {"s":"类图中还必须写出 getter 和 setter。","a":false,"e":"它们会让图充满噪声；只写有业务含义的操作。"}]
   </script></div>
 
   <div class="w-quiz" data-title="3. 读出多重性"><script type="application/json">
-  [{"q":"<code>Reys 1 —— * Chipta</code>哪一个是正确的？","o":["一个航班可能有零或多张售票，每个机票只适用于一个航班.","每个航班至少有一张票","一张票可以分为多个航班","航班和机票数量相同"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
-   {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> 这意味着什么？","o":["学生可能没有合同 （补助金） 或有合同","学生至少有一份合同","合同可能没有权利要求","学生有任何合同"],"a":0,"e":"0..1 是随意的，最多只有一次."},
-   {"q":"如何写出\"公共汽车有20到50个座位的规则\"？","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"座位的数量：每辆公共汽车有多少个座位？"},
-   {"q":"在诊所里，一个病人会被多个医生安排，而医生有很多病患.","o":["中间表 （例如接收） 和两个外部键","在病例表中使用一个外部密钥","一个共用的表","Hech narsaga"],"a":0,"e":"在关系基础上进行多对多的关联，并使用间隔表  第15实践题."},
-   {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> 什么是指令角的复数？","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"在构成中，一个部分只能同时属于一个整体."}]
+  [{"q":"<code>Reys 1 —— * Chipta</code>。下列哪句话正确？","o":["一个班次可能售出零张或多张票，每张票属于一个班次","每个班次至少有一张票","一张票属于多个班次","班次数与车票数相等"],"a":0,"e":"<code>*</code> = 0..*；Reys 端的 1 表示每张票恰好属于一个班次。"},
+   {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> 表示什么？","o":["学生可能没有学费合同（公费），也可能有一份","学生至少有一份合同","合同可以没有学生","学生可以有任意多份合同"],"a":0,"e":"0..1——可选，最多一个。"},
+   {"q":"“一辆客车有 20 到 50 个座位”这条规则怎么写？","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"数字标在 Orindiq 一端：“一辆车有多少个座位？”"},
+   {"q":"在诊所里，患者会预约多位医生，医生也有很多患者。这种关系在数据库中变成什么？","o":["一张中间表（如就诊表）和两个外键","患者表中的一个外键","一个共用的表","不对应任何东西"],"a":0,"e":"在关系数据库中，多对多关联通过中间表实现——这是第15次实践课的主题。"},
+   {"q":"在组合关系 <code>Buyurtma ◆—— BuyurtmaQatori</code> 中，Buyurtma 端的多重性可以是什么？","o":["只能是 1（或 0..1）","*","1..*","2..*"],"a":0,"e":"在组合关系中，部分同一时间只属于一个整体。"}]
   </script></div>
 
   <div class="w-order" data-title="4. 绘制类图的步骤"><script type="application/json">
-  ["收集对象字段文本和用例描述",
-   "分离马匹并列出类别候选人",
-   "评分候选人：类，属性，演员或无需",
-   "写出每个类的属性 （类型）",
-   "选择关系的类型 （协会，聚合，组合，继承）",
-   "在商业规则的基础上设置乘数",
-   "从序列图中添加操作并检查一致性"]
+  ["收集问题域描述和用例描述",
+   "提取名词，列出候选类",
+   "筛选候选项：类、属性、执行者或无用项",
+   "为每个类写出属性（带类型）",
+   "选定类型并画出关系（关联、聚合、组合、继承）",
+   "按业务规则标注多重性",
+   "从顺序图中补充操作并检查一致性"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. 从类到代码：Talaba" data-desc="类图：Talaba { - fio: String; - guruh: String; + info(): String }。编写这个类：info() 返回字符串“fio (guruh)”。输入两行：fio 和 guruh。" data-stdin="Karimova Madina\nAT-21">
@@ -995,7 +995,7 @@ class Foydalanuvchi:
 login = input()
 tur = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"ota-klass ob’ekti"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"父类对象"}]</script>
   <script type="text/plain" class="yechim">
 class Foydalanuvchi:
     def __init__(self, login):
@@ -1082,7 +1082,7 @@ class Guruh:
 sigim = int(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"takroriy ism"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"to‘la guruhda takror"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"重复的名字"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"满员组中的重复"}]</script>
   <script type="text/plain" class="yechim">
 class Guruh:
     def __init__(self, sigim):
@@ -1120,7 +1120,7 @@ class Talaba:
 n = int(input())
 # maslahat: fan, ball = input().rsplit(maxsplit=1)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"fan nomida bo‘sh joy"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"chegara 55"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"课程名称中有空格"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"边界值 55"}]</script>
   <script type="text/plain" class="yechim">
 class Baho:
     def __init__(self, fan, ball):
@@ -1197,7 +1197,7 @@ class Reys:
 sigim = int(input())
 # buyruqlarni "tamom" gacha o‘qing
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0-joy (chegara)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"qaytarilgan joyni qayta sotish"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0 个座位（边界值）"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"重新出售已退的座位"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
     <script type="text/plain" class="yechim">
 class Chipta:
     def __init__(self, joy):
@@ -1241,11 +1241,11 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如果删除一个圆，那么它也会被删除.","o":["Kompozitsiya","Agregatsiya","Bog‘liqlik","Umumlashtirish"],"a":0,"e":"一个部分和一个整体一起消失了."},
-   {"q":"Sequence diagrammada <code>Kassir → ChiptaServis: sot(reys, joy)</code> xabari bor. <code>sot()</code> operatsiyasi qaysi klassda bo‘lishi kerak?","o":["ChiptaServis","Kassir","Reys","Chipta"],"a":0,"e":"操作是存在于接收者身上."},
-   {"q":"哪一对夫妇的遗产 （一般化） 是正确的？","o":["Shifokor — Xodim","Bemor — Qabul","Guruh — Talaba","Buyurtma — Mahsulot"],"a":0,"e":"医生这位员工是正确的.其他的都是has-a或简单的关联."},
-   {"q":"<code>Mahsulot * —— 1 Kategoriya</code> 在数据库中，它会变成什么？","o":["在输出表中 ， NOT NULL 类别_id 外键","在类别表中 ， product_id","oraliq jadval","hech narsaga"],"a":0,"e":"«Ko‘p» tomondagi jadval «bir» tomonga tashqi kalit saqlaydi; ko‘plik 1 bo‘lgani uchun NULL bo‘lmaydi."},
-   {"q":"在概念层面的班级图中，什么是不写出来的？","o":["编程语言特有的类型和技术方法","Klass nomlari","Assotsiatsiyalar","Ko‘pliklar"],"a":0,"e":"Kontseptual model predmet sohasi tushunchalari va ular orasidagi munosabatlarni ko‘rsatadi; realizatsiya tafsilotlari keyingi darajada qo‘shiladi."}]
+  [{"q":"“删除订单时，其订单行也一并删除”——这是什么关系？","o":["组合","聚合","依赖","泛化"],"a":0,"e":"部分随整体一起消亡——实心菱形。"},
+   {"q":"顺序图中有消息 <code>Kassir → ChiptaServis: sot(reys, joy)</code>。操作 <code>sot()</code> 应放在哪个类中？","o":["ChiptaServis","收银员","班次","车票"],"a":0,"e":"操作属于消息的接收方。"},
+   {"q":"哪一对适合使用继承（泛化）？","o":["医生——员工","患者——就诊","班级——学生","订单——商品"],"a":0,"e":"“Shifokor 是一种 Xodim”这句话成立（is-a）。其余是“has-a”或普通关联。"},
+   {"q":"<code>Mahsulot * —— 1 Kategoriya</code> 在数据库中变成什么？","o":["mahsulot 表中一个 NOT NULL 的外键 kategoriya_id","kategoriya 表中的 mahsulot_id","中间表","不转换为任何东西"],"a":0,"e":"“多”端的表保存指向“一”端的外键；由于多重性为 1，不能为 NULL。"},
+   {"q":"类图的概念层次上不写什么？","o":["特定编程语言的类型和技术性方法","类名","关联","多重性"],"a":0,"e":"概念模型展示问题域的概念及其关系；实现细节在下一层次添加。"}]
   </script></div>
 </section>
 
@@ -1267,18 +1267,18 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“学习 UML 图的主要类型并编写实践示例”</b>（10 学时）。本次实践课完成其中类图部分：为你所选变体中的系统编写问题域描述、候选表、<b>包含 7–10 个类的类图</b>（标注多重性并说明关系类型）、与 a11 实践课顺序图的一致性表，以及两个主要类的 Python 骨架代码。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["车站票系统：航班，通行，巴士，座位，门票，游客，卡西尔，托洛夫.",
-   "临床的队列系统：患者，医生，专业，工作表，接待，诊断和处方.",
-   "大学图书馆： 书，副本，作者，读者，租户，收费者，图书管理员.",
-   "市场的销售员： 卖家，产品，类别，仓库，剩余，订单，订单队.",
-   "食品配送：餐厅，菜单，食物，客户，订单，快递员和配送.",
-   "酒店预订系统：酒店，房间旅游，房间，客人",
-   "汽车学校：学员，教练，汽车，团队，实践训练，考试和结果.",
-   "健身俱乐部：客户，订阅，订阅旅游，教练，活动，参观，爱好.",
-   "学校的电子日记：学生，班级，科学，老师，课堂，高中，父母.",
-   "药房行业：药店，医生，派对，供应商，销售，支票和员工.",
-   "科沃金的分支系统：科沃金，大厅，工作场所，居民区，分支机构，收费站和公寓.",
-   "城市自行车租：站点， 自行车， 用户， 租， 描述， 评价， 不同."]
+  ["汽车站售票系统：Reys、Yonalish、Avtobus、Orindiq、Chipta、Yolovchi、Kassir、Tolov。",
+   "门诊排队系统：Bemor、Shifokor、Mutaxassislik、IshJadvali、Qabul、Tashxis、Retsept。",
+   "大学图书馆：Kitob、Nusxa、Muallif、Kitobxon、Ijara、Jarima、Kutubxonachi。",
+   "电商平台卖家中心：Sotuvchi、Mahsulot、Kategoriya、Ombor、Qoldiq、Buyurtma、BuyurtmaQatori。",
+   "外卖配送：Restoran、Menyu、Taom、Mijoz、Buyurtma、Kuryer、Yetkazish。",
+   "酒店预订系统：Mehmonxona、XonaTuri、Xona、Mehmon、Bron、Tolov、Xizmat。",
+   "驾校：Kursant、Instruktor、Avtomobil、Guruh、AmaliyMashgulot、Imtihon、Natija。",
+   "健身俱乐部：Mijoz、Abonement、AbonementTuri、Murabbiy、Mashgulot、Tashrif、Tolov。",
+   "中小学电子记事簿：Oquvchi、Sinf、Fan、Oqituvchi、Dars、Baho、OtaOna。",
+   "连锁药店：Dorixona、Dori、Partiya、Yetkazuvchi、Sotuv、Chek、Xodim。",
+   "联合办公预订系统：Kovorking、Zal、IshJoyi、Rezident、Bron、Tarif、Tolov。",
+   "城市自行车租赁：Stansiya、Velosiped、Foydalanuvchi、Ijara、Tarif、Tolov、Nosozlik。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1476,7 +1476,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1490,7 +1490,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1499,7 +1499,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1622,7 +1622,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

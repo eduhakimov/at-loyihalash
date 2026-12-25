@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Таблица (отношение, relation)","d":"Набор записей с одинаковой структурой: столбцы атрибуты, строки записи (кортежи)."},
-   {"t":"Домен (domain)","d":"Atribut qabul qilishi mumkin bo‘lgan qiymatlar to‘plami: ball — 0..100 butun sonlar, holat — {yangi, tasdiqlangan, bekor}."},
-   {"t":"Superkalit (superkey)","d":"Har bir satrni yagona aniqlaydigan ustunlar to‘plami; ortiqcha ustunlar ham bo‘lishi mumkin."},
-   {"t":"Кандидат на ключ (candidate key)","d":"Минимальный суперкалит: если убрать из него один столб, то нет единства."},
-   {"t":"Первичный ключ (primary key, PK)","d":"Выбранный из возможных ключей, первичный ключ для определения строк. Не может быть NULL и не повторяется."},
-   {"t":"Альтернативный ключ (alternate key)","d":"Birlamchi sifatida tanlanmagan kalit nomzodi; odatda UNIQUE cheklovi bilan himoyalanadi (pasport, email)."},
-   {"t":"Внешний ключ (foreign key, FK)","d":"Bir jadvaldagi ustun(lar) qiymati boshqa jadvalning kalitiga havola qiladi: chipta.reys_id → reys.id."},
-   {"t":"Замененный ключ (surrogate key)","d":"Ключ, генерируемый системой и не имеющий значения: id автоинкремента или UUID."},
-   {"t":"Referensial yaxlitlik","d":"Значение внешнего ключа будет либо ссылаться на существующую запись, либо NULL нет записей."},
-   {"t":"Таблица соединений","d":"M:N bog‘lanishni ikki 1:N bog‘lanishga aylantiruvchi jadval: reys_haydovchi(reys_id, haydovchi_id)."}
+   {"t":"Таблица (отношение, relation)","d":"Набор записей одинаковой структуры: столбцы — атрибуты, строки — записи (кортежи)."},
+   {"t":"Домен (domain)","d":"Множество значений, которые может принимать атрибут: балл — целые 0..100, статус — {новый, подтверждён, отменён}."},
+   {"t":"Суперключ (superkey)","d":"Набор столбцов, однозначно определяющий каждую строку; может содержать и лишние столбцы."},
+   {"t":"Потенциальный ключ (candidate key)","d":"Минимальный суперключ: уберите любой столбец — и уникальность пропадёт."},
+   {"t":"Первичный ключ (primary key, PK)","d":"Основной ключ, выбранный из потенциальных для идентификации строк. Не бывает NULL и не повторяется."},
+   {"t":"Альтернативный ключ (alternate key)","d":"Потенциальный ключ, не выбранный первичным; обычно защищается ограничением UNIQUE (паспорт, email)."},
+   {"t":"Внешний ключ (foreign key, FK)","d":"Значения столбца(ов) одной таблицы ссылаются на ключ другой: chipta.reys_id → reys.id."},
+   {"t":"Суррогатный ключ (surrogate key)","d":"Ключ без смысловой нагрузки, генерируемый системой: автоинкрементный id или UUID."},
+   {"t":"Ссылочная целостность","d":"Значение внешнего ключа либо ссылается на существующую запись, либо равно NULL — «осиротевших» записей нет."},
+   {"t":"Промежуточная таблица (junction table)","d":"Таблица, превращающая связь M:N в две связи 1:N: reys_haydovchi(reys_id, haydovchi_id)."}
   ]
   </script></div>
 </section>
@@ -724,9 +724,9 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
   </script></div>
 
   <div class="w-trials" data-title="Ограничения в деле: предскажите"><script type="application/json">
-  [{"t":"Bo‘sh F.I.Sh.","task":"<p>Yuqoridagi jadvalga quyidagini qo‘shamiz: <code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ошибка: предел NOT NULL нарушен","Добавить строку, оставив фиш пустым","fish автоматически","Выводится только предупреждение"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL значение обязательно. Даже если приложение забыло проверку, база данных не будет принимать ошибочную запись."},
-   {"t":"Одинаковый паспорт","task":"<p>В таблице <code>AB1234567</code> Есть пассажиры с паспортами. И снова вводится другое имя под тем же самым паспортом.</p>","predict":{"q":"Natija?","o":["Ошибка ограничения UNIQUE","Вторая запись заменит первую","Сохранить оба","Паспорт будет автоматически изменяться"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"Паспорт альтернативный (естественный) ключ. Один паспорт на UNIQUE hook полностью устраняет проблему двух студентов."},
-   {"t":"Telefon kiritilmadi","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Добавляется строка, телефон становится NULL","Ошибка: телефон обязателен","id также NULL","Ошибка: неправильный порядок"],"a":0},"result":"Satr qo‘shildi, <code>id</code> avtomatik berildi, <code>telefon</code> = NULL.","why":"телефонный столбец без NOT NULL необязательно. <code>INTEGER PRIMARY KEY</code> В SQLite он получает автоматическую оценку."}]
+  [{"t":"Пустое Ф.И.О.","task":"<p>Добавляем в таблицу выше следующее: <code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"Что произойдёт?","o":["Ошибка: нарушено ограничение NOT NULL","Строка добавится, fish останется пустым","fish автоматически станет ''","Выводится только предупреждение"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL — значение обязательно. Даже если приложение забудет проверить, база не примет неверную запись."},
+   {"t":"Одинаковый паспорт","task":"<p>В таблице уже есть пассажир с паспортом <code>AB1234567</code>. С этим же паспортом вводят другое имя.</p>","predict":{"q":"Результат?","o":["Ошибка ограничения UNIQUE","Вторая запись заменит первую","Сохранятся обе","Паспорт изменится автоматически"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"Паспорт — альтернативный (естественный) ключ. UNIQUE полностью устраняет проблему из начала урока «один паспорт — два студента»."},
+   {"t":"Телефон не введён","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"Что произойдёт?","o":["Строка добавится, telefon будет NULL","Ошибка: telefon обязателен","id тоже будет NULL","Ошибка: неверный порядок"],"a":0},"result":"Строка добавлена, <code>id</code> присвоен автоматически, <code>telefon</code> = NULL.","why":"В столбце telefon нет NOT NULL — он необязателен. А <code>INTEGER PRIMARY KEY</code> в SQLite получает значение автоматически."}]
   </script></div>
 </section>
 
@@ -796,14 +796,14 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
       t.innerHTML=h;
       if(!ix.length){ out.innerHTML='Выберите хотя бы один столбец.'; return; }
       var nm='{'+ix.map(function(i){return C[i];}).join(', ')+'}';
-      if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' — <b>не ключ</b>: в красных строках повторяются значения.'; return; }
+      if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' — <b>не ключ</b>: в красных строках значения повторяются.'; return; }
       var minimal=ix.every(function(j){ var r=ix.filter(function(x){return x!==j;}); return !r.length || Object.keys(uniq(r)).length>0; });
       var sem='';
-      if(ix.length===1&&ix[0]===0) sem=' Это хороший выбор для естественного первичного ключа: номер билета также уникален в предметной области.';
-      else if(ix.length===2&&sel[1]&&sel[2]) sem=' Bu predmet sohasi qoidasi: bitta reysda bitta o‘rindiq bir marta sotiladi. UNIQUE(reys_id, orindiq) cheklovi bilan himoyalang.';
-      else if(sel[3]&&sel[4]&&ix.length===2) sem=' Примечание: в данной информации нет дубликатов, но это случайность пассажир может купить билет на два рейса в день.';
-      else if(sel[3]&&sel[1]&&ix.length===2) sem=' Но может ли пассажир купить несколько билетов на один рейс для всей семьи?';
-      out.innerHTML=(minimal?':ik-ok: '+nm+' — <b>кандидат ключа</b> (минимальный суперкалит) по этим данным.':':ik-info: '+nm+' — <b>суперкалит</b>Но это не минимум, потому что если убрать один столбец, то сохранится целостность.')+sem;
+      if(ix.length===1&&ix[0]===0) sem=' Это хороший выбор естественного первичного ключа: номер билета уникален и в предметной области.';
+      else if(ix.length===2&&sel[1]&&sel[2]) sem=' Это правило предметной области: на один рейс место продаётся один раз. Защитите его ограничением UNIQUE(reys_id, orindiq).';
+      else if(sel[3]&&sel[4]&&ix.length===2) sem=' Внимание: в данных повторов нет, но это случайность — пассажир может купить в один день билеты на два рейса. Семантически это не ключ!';
+      else if(sel[3]&&sel[1]&&ix.length===2) sem=' По данным уникально. Но может ли пассажир взять несколько билетов на один рейс для семьи? Ответ зависит от бизнес-правила.';
+      out.innerHTML=(minimal?':ik-ok: '+nm+' — <b>потенциальный ключ</b> (минимальный суперключ) по этим данным.':':ik-info: '+nm+' — <b>суперключ</b>, но не минимальный: уникальность сохраняется, даже если убрать один столбец.')+sem;
     }
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',function(){ sel[i]=!sel[i]; b.classList.toggle('on',!!sel[i]); draw(); }); cols.appendChild(b); });
     draw();
@@ -856,10 +856,10 @@ CREATE TABLE chiptalar (
   </script></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 9.2"><script type="application/json">
-  [{"s":"Каждый кандидат в ключи считается суперключом.","a":true,"e":"Kalit nomzodi — minimal superkalit; demak u superkalitlar to‘plamiga kiradi."},
-   {"s":"Любой столбец является ключом, который не повторяется в текущих данных таблицы.","a":false,"e":"Kalit predmet sohasi qoidasidan kelib chiqadi; joriy ma’lumot uni faqat rad eta oladi."},
-   {"s":"В столбце первичного ключа может быть значение NULL.","a":false,"e":"PK должен быть уникальным и не NULL (entity integrity)."},
-   {"s":"Даже если используется суррогатный id, рекомендуется вставить UNIQUE на естественный ключ.","a":true,"e":"В противном случае один и тот же человек может быть введен дважды с двумя разными идентификаторами."}]
+  [{"s":"Каждый потенциальный ключ является суперключом.","a":true,"e":"Потенциальный ключ — минимальный суперключ, значит, он входит в множество суперключей."},
+   {"s":"Любой столбец без повторов в текущих данных таблицы является ключом.","a":false,"e":"Ключ вытекает из правила предметной области; текущие данные могут только опровергнуть его."},
+   {"s":"В столбце первичного ключа может быть NULL.","a":false,"e":"PK должен быть уникальным и не NULL (entity integrity)."},
+   {"s":"Даже при суррогатном id рекомендуется ставить UNIQUE на естественный ключ.","a":true,"e":"Иначе одного человека можно внести дважды с разными id."}]
   </script></div>
 </section>
 
@@ -948,23 +948,23 @@ CREATE TABLE chiptalar (
   <script>
   (function(){
     var w=document.getElementById('m09-fk'); if(!w) return;
-    var M=[['RESTRICT','Удаление родительской записи с детскими записями запрещено.'],['CASCADE','Вместе с отцом будут убиты и дети.'],['SET NULL','Остаются дети, ссылка будет NULL (колонка должна допускать NULL).']];
-    var P0=[[1,'Andijon–Toshkent','08:00'],[2,'Andijon–Farg‘ona','09:30'],[3,'Andijon–Namangan','11:00'],[4,'Andijon–Qo‘qon','14:00']];
+    var M=[['RESTRICT','Запрещено удалять родительскую запись, у которой есть дочерние.'],['CASCADE','Вместе с родителем удаляются и дочерние записи.'],['SET NULL','Дочерние записи остаются, ссылка становится NULL (столбец должен допускать NULL).']];
+    var P0=[[1,'Андижан–Ташкент','08:00'],[2,'Andijon–Farg‘ona','09:30'],[3,'Андижан–Наманган','11:00'],[4,'Andijon–Qo‘qon','14:00']];
     var C0=[[101,1,3],[102,1,4],[103,2,1],[104,2,7],[105,2,8],[106,3,2]];
     var mode=0, P, C, ctl=w.querySelector('.m09-ctl'), msg=w.querySelector('.m09-msg'), sq=w.querySelector('.m09-sql'), busy=false;
     function reset(){ P=P0.map(function(r){return r.slice();}); C=C0.map(function(r){return r.slice();}); msg.textContent=''; draw(); }
     function draw(hit,nul){
       ctl.querySelectorAll('button[data-m]').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-m')===mode); });
       sq.textContent='reys_id INTEGER '+(mode===2?'':'NOT NULL ')+'REFERENCES reyslar(id) ON DELETE '+M[mode][0];
-      w.querySelector('.m09-p').innerHTML='<tr><th>id - это</th><th>направление</th><th>время</th><th></th></tr>'+P.map(function(r){ return '<tr'+(hit==='p'+r[0]?' class="hit"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button type="button" data-d="'+r[0]+'">DELETE</button></td></tr>'; }).join('');
-      w.querySelector('.m09-c').innerHTML='<tr><th>id - это</th><th>reys_id</th><th>сиденье</th></tr>'+C.map(function(r){ var cl=(hit&&hit.c&&hit.c.indexOf(r[0])>=0)?' class="hit"':((nul&&nul.indexOf(r[0])>=0)?' class="nul"':''); return '<tr'+cl+'><td>'+r[0]+'</td><td>'+(r[1]===null?'<i>NULL</i>':r[1])+'</td><td>'+r[2]+'</td></tr>'; }).join('');
+      w.querySelector('.m09-p').innerHTML='<tr><th>id</th><th>yo‘nalish</th><th>vaqt</th><th></th></tr>'+P.map(function(r){ return '<tr'+(hit==='p'+r[0]?' class="hit"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button type="button" data-d="'+r[0]+'">DELETE</button></td></tr>'; }).join('');
+      w.querySelector('.m09-c').innerHTML='<tr><th>id</th><th>reys_id</th><th>o‘rindiq</th></tr>'+C.map(function(r){ var cl=(hit&&hit.c&&hit.c.indexOf(r[0])>=0)?' class="hit"':((nul&&nul.indexOf(r[0])>=0)?' class="nul"':''); return '<tr'+cl+'><td>'+r[0]+'</td><td>'+(r[1]===null?'<i>NULL</i>':r[1])+'</td><td>'+r[2]+'</td></tr>'; }).join('');
       w.querySelectorAll('button[data-d]').forEach(function(b){ b.addEventListener('click',function(){ del(+b.getAttribute('data-d')); }); });
     }
     function del(id){
       if(busy) return;
       var kids=C.filter(function(r){return r[1]===id;}).map(function(r){return r[0];});
       var s='DELETE FROM reyslar WHERE id = '+id+';\n';
-      if(mode===0&&kids.length){ sq.textContent=s+'-- Ошибка: FOREIGN KEY constraint failed'; msg.innerHTML=':ik-xato: <b>Rad etildi.</b> '+id+'-reysga '+kids.length+' Сначала нужно пройти процедуру возврата билетов RESTRICT именно это заставляет.'; draw('p'+id); return; }
+      if(mode===0&&kids.length){ sq.textContent=s+'-- Error: FOREIGN KEY constraint failed'; msg.innerHTML=':ik-xato: <b>Отклонено.</b> '+id+'-й рейс '+kids.length+' бил. связано. Сначала их нужно провести через возврат (refund) — именно к этому принуждает RESTRICT.'; draw('p'+id); return; }
       busy=true;
       draw({c:mode===1?kids:[]}, null); var tr=w.querySelectorAll('.m09-p tr'); P.forEach(function(r,i){ if(r[0]===id) tr[i+1].classList.add('hit'); });
       setTimeout(function(){
@@ -973,12 +973,12 @@ CREATE TABLE chiptalar (
         if(mode===1) C=C.filter(function(r){return r[1]!==id;});
         if(mode===2) C.forEach(function(r){ if(r[1]===id){ r[1]=null; nul.push(r[0]); } });
         draw(null,nul);
-        sq.textContent=s+(mode===1?'-- + '+kids.length+' автоматически удалено':mode===2?'-- '+kids.length+' ta chiptada reys_id = NULL':'-- OK');
-        msg.innerHTML=kids.length?(mode===1?':ik-ogoh: Reys va <b>'+kids.length+' по билету</b> КАСКАДЭ опасный выбор билетов!':':ik-info: Reys o‘chdi, <b>'+kids.length+' ta chipta</b> egasiz (reys_id = NULL) qoldi. Yozuv saqlandi, lekin «qaysi reys edi?» degan ma’lumot yo‘qoldi.'):':ik-ok: Bu reysga chipta sotilmagan edi, shuning uchun har qanday rejimda xavfsiz o‘chirildi.';
+        sq.textContent=s+(mode===1?'-- + '+kids.length+' бил. удалено автоматически':mode===2?'-- '+kids.length+' бил. с reys_id = NULL':'-- OK');
+        msg.innerHTML=kids.length?(mode===1?':ik-ogoh: Рейс и <b>'+kids.length+' бил.</b> удалены. Пропали и записи пассажиров, заплативших деньги — CASCADE для билетов опасный выбор!':':ik-info: Рейс удалён, <b>'+kids.length+' бил.</b> остались без рейса (reys_id = NULL). Записи сохранены, но сведения «какой это был рейс?» утеряны.'):':ik-ok: На этот рейс билеты не продавались, поэтому он безопасно удалён в любом режиме.';
         busy=false; },600);
     }
     M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-m',i); b.textContent='ON DELETE '+m[0]; b.title=m[1]; b.addEventListener('click',function(){ mode=i; reset(); }); ctl.appendChild(b); });
-    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Qayta'; r.addEventListener('click',reset); ctl.appendChild(r);
+    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Заново'; r.addEventListener('click',reset); ctl.appendChild(r);
     reset();
   })();
   </script>
@@ -1077,30 +1077,30 @@ ORDER BY r.yonalish;
     <div><span class="e">:ik-avtobus:</span><b>Автовокзал</b>UNIQUE(reys_id, orindiq) на уровне базы запрещает продать одно место дважды.</div>
   </div>
   <div class="w-match" data-title="Ситуация и правильное решение"><script type="application/json">
-  [["Удалить строку, если она удалена","Каскад с отключением"],["Не отменить рейс с проданным билетом","Ограничение на удаление"],["Если куратор уходит с работы, то группа должна остаться без куратора","ON DELETE SET NULL"],["Talaba va fanlar o‘rtasidagi M:N","Промежуточная таблица с ключом"],["Один платеж за один билет","FK + UNIQUE (1:1)"],["Предметом обучения является и наука","Ссылаясь на себя ФК"]]
+  [["При удалении заказа должны удаляться и его строки","ON DELETE CASCADE"],["Рейс с проданными билетами нельзя удалить","ON DELETE RESTRICT"],["Если куратор увольняется, группа остаётся без куратора","ON DELETE SET NULL"],["M:N между студентами и дисциплинами","Промежуточная таблица с составным ключом"],["Один платёж на один билет","FK + UNIQUE (1:1)"],["Пререквизит дисциплины — тоже дисциплина","FK, ссылающийся на свою же таблицу"]]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"В реляционной таблице порядок строк гарантирован, и первая добавленная строка всегда выходит первой.","a":false,"e":"Порядок гарантирован только ORDER BY."},
-   {"s":"Внешний ключ может принимать значение NULL (если не введен NOT NULL).","a":true,"e":"NULL — «bog‘lanish yo‘q» degani; bu ixtiyoriy bog‘lanishda normal holat."},
-   {"s":"В SQLite проверка внешних ключей отключена.","a":false,"e":"PRAGMA foreign_keys = ON bilan yoqish kerak."},
-   {"s":"M:N oraliq jadvalida qo‘shimcha atributlar (rol, sana) saqlanishi mumkin.","a":true,"e":"Например, роль водителя в рейсе является атрибутом самого соединения."},
-   {"s":"ON DELETE CASCADE - самый безопасный вариант для финансовых записей.","a":false,"e":"Aksincha: CASCADE tarixni yo‘q qiladi; RESTRICT yoki soft delete afzal."}]
+  [{"s":"В реляционной таблице порядок строк гарантирован, и первая добавленная строка всегда выводится первой.","a":false,"e":"Порядок гарантирует только ORDER BY."},
+   {"s":"Столбец внешнего ключа может принимать NULL (если не задан NOT NULL).","a":true,"e":"NULL означает «связи нет» — для необязательной связи это нормальное состояние."},
+   {"s":"В SQLite проверка внешних ключей включена по умолчанию.","a":false,"e":"Её нужно включать командой PRAGMA foreign_keys = ON."},
+   {"s":"В промежуточной таблице M:N можно хранить дополнительные атрибуты (роль, дату).","a":true,"e":"Например, роль водителя в рейсе — собственный атрибут связи."},
+   {"s":"Для финансовых записей ON DELETE CASCADE — самый безопасный выбор.","a":false,"e":"Наоборот: CASCADE уничтожает историю; предпочтительнее RESTRICT или soft delete."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
-  [{"q":"Что такое степень?","o":["Количество столбцов (атрибутов)","Satrlar soni","Kalitlar soni","Indekslar soni"],"a":0,"e":"Количество строк мощность (кардинальность)."},
-   {"q":"Какой ключ является ключевым кандидатом?","o":["Minimal superkalit","Набор любых столбцов","Только суррогатный ключ","Tashqi kalit"],"a":0,"e":"Если убрать из него один столп, то и одиночество исчезнет."},
-   {"q":"Как называется ключ-кандидат, не выбранный в качестве первичного ключа?","o":["Muqobil kalit","Tashqi kalit","Superkalit","Surrogat kalit"],"a":0,"e":"Обычно защищен UNIQUE."},
-   {"q":"Каковы основные преимущества суррогатного ключа?","o":["Стабильный и компактный, JOIN быстро","Имеет смысл в предметной области","Автоматически запрещает дубликаты","Shifrlangan bo‘ladi"],"a":0,"e":"Чтобы запретить дубликаты, естественному ключу все равно нужен UNIQUE."},
-   {"q":"Каким ограничением обеспечивается, чтобы одно место не продавалось дважды в одном рейсе?","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"Альтернативный ключ со структурой UNIQUE ."},
-   {"q":"1:N bog‘lanishda tashqi kalit qayerda bo‘ladi?","o":["В таблице с N (множественной) стороной","«1» tomondagi jadvalda","Oraliq jadvalda","Ikkala jadvalda"],"a":0,"e":"Каждый билет показывает свой рейс."},
-   {"q":"M:N bog‘lanish qanday amalga oshiriladi?","o":["С промежуточной таблицей с двумя внешними ключами","с налоговым списком в одной колонке","Jadvallarni birlashtirib","Только с VIEW"],"a":0,"e":"Oraliq jadval M:N ni ikki 1:N ga ajratadi."},
-   {"q":"Что делать, чтобы строки заказа тоже были удалены при удалении?","o":["Каскад с отключением","Ограничение на удаление","ON DELETE SET NULL","ОН UPDATE NO ACTION"],"a":0,"e":"Kompozitsiya — CASCADE."},
-   {"q":"Что требует эталонная целостность?","o":["Означает ли значение FK существующую родительскую запись или NULL","Иметь ли индекс в каждой таблице","Все столбцы должны быть NULL","Одинаковое количество таблиц"],"a":0,"e":"Не должно быть записей сирот."},
-   {"q":"Как включить проверку внешних ключей в SQLite?","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","Ничто всегда включено"],"a":0,"e":"Для каждого подключения предоставляется PRAGMA."}]
+  [{"q":"Что такое «степень» (degree) таблицы?","o":["Число столбцов (атрибутов)","Число строк","Количество ключей","Число индексов"],"a":0,"e":"Число строк — это мощность (cardinality)."},
+   {"q":"Какой ключ называется потенциальным?","o":["Минимальный суперключ","Любой набор столбцов","Только суррогатный ключ","Внешний ключ"],"a":0,"e":"Уберите из него один столбец — и уникальность пропадёт."},
+   {"q":"Как называется потенциальный ключ, не выбранный первичным?","o":["Альтернативный ключ","Внешний ключ","Суперключ","Суррогатный ключ"],"a":0,"e":"Обычно защищается ограничением UNIQUE."},
+   {"q":"В чём главное преимущество суррогатного ключа?","o":["Неизменен и компактен, JOIN быстрый","Имеет смысл в предметной области","Автоматически запрещает дубликаты","Он зашифрован"],"a":0,"e":"Чтобы запретить дубликаты, всё равно нужен UNIQUE на естественном ключе."},
+   {"q":"Каким ограничением обеспечивается, что одно место на одном рейсе не продадут дважды?","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"Составной UNIQUE — альтернативный ключ."},
+   {"q":"Где находится внешний ключ в связи 1:N?","o":["В таблице на стороне «N» (много)","В таблице на стороне «1»","В промежуточной таблице","В обеих таблицах"],"a":0,"e":"Каждый билет указывает на свой рейс."},
+   {"q":"Как реализуется связь M:N?","o":["Промежуточной таблицей с двумя внешними ключами","Списком через запятую в одном столбце","Объединив таблицы","Только с помощью VIEW"],"a":0,"e":"Промежуточная таблица разбивает M:N на две связи 1:N."},
+   {"q":"Какое действие нужно, чтобы при удалении заказа удалялись и его строки?","o":["ON DELETE CASCADE","ON DELETE RESTRICT","ON DELETE SET NULL","ON UPDATE NO ACTION"],"a":0,"e":"Композиция — CASCADE."},
+   {"q":"Чего требует ссылочная целостность?","o":["Значение FK ссылается на существующую родительскую запись или равно NULL","В каждой таблице есть индекс","Все столбцы NOT NULL","Число таблиц одинаково"],"a":0,"e":"Не должно быть «осиротевших» записей."},
+   {"q":"Что нужно сделать, чтобы включить проверку внешних ключей в SQLite?","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","Ничего — она всегда включена"],"a":0,"e":"PRAGMA задаётся для каждого соединения."}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ ORDER BY r.yonalish;
     <li>Напишите 2 запроса с JOIN, связывающих не менее 3 таблиц (один — с LEFT JOIN и GROUP BY).</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: предметная область для создания таблиц"><script type="application/json">
-  ["Университетская библиотека: книги, экземпляры, студенты, аренда, штрафы","Проживание студентов: здания, комнаты, помещения, студенты, плата","Поликлиника: врачи, пациенты, приемы, диагнозы, рецепты","Интернет-магазин: продукты, категории, продавцы, заказы, строки заказов","Автовокзал: маршруты, рейсы, автобусы, водители, билеты","Гостиница: номера, категории, гости, бронирование, услуги","Фитнес-клуб: абонементы, члены, тренеры, занятия, посещения","Автосервис: клиенты, автомобили, заказы, работы, запасные части","Кинотеатр: залы, сиденья, фильмы, сеансы, билеты","Школьный электронный дневник: учащиеся, классы, предметы, оценки","Аптечная отрасль: лекарства, филиалы, остатки, рецепты, продажи","Предметы университета: предметы, пререквизиты, преподаватели, группы, расписание занятий"]
+  ["Библиотека университета: книги, экземпляры, читатели, выдачи, штрафы","Студенческое общежитие: корпуса, комнаты, места, студенты, платежи","Поликлиника: врачи, пациенты, приёмы, диагнозы, рецепты","Интернет-магазин: товары, категории, продавцы, заказы, строки заказов","Автовокзал: направления, рейсы, автобусы, водители, билеты","Гостиница: номера, категории, гости, брони, услуги","Фитнес-клуб: абонементы, члены, тренеры, занятия, посещения","Автосервис: клиенты, автомобили, заказы, работы, запчасти","Кинотеатр: залы, места, фильмы, сеансы, билеты","Электронный дневник школы: ученики, классы, предметы, оценки, посещаемость","Сеть аптек: лекарства, филиалы, остатки, рецепты, продажи","Дисциплины университета: дисциплины, пререквизиты, преподаватели, группы, расписание занятий"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1352,7 +1352,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Exchange of data","d":"The process of transmitting and receiving information based on agreed formats and rules between system components or different systems."},
-   {"t":"Integratsiya (integration)","d":"Linking independent systems at the data and functional levels so that they work together as a single system."},
-   {"t":"API (Application Programming Interface) is used","d":"A set of reference points that a software system provides to other programs, described by specific rules."},
-   {"t":"REST","d":"A web-API architecture style that is based on resources (URLs), HTTP methods (GET, POST, PUT, PATCH, DELETE) and stateless requests (R. Fielding, 2000)."},
-   {"t":"JSON","d":"JavaScript Object Notation — kalit-qiymat juftliklari va massivlardan iborat yengil matnli ma’lumot formati; veb-API’larda eng keng tarqalgan."},
-   {"t":"Sinxron uzatish","d":"The sender sends a request and waits for the response (HTTP Request, RPC)."},
-   {"t":"Asinxron uzatish","d":"Jo‘natuvchi xabarni yuborib, javob kutmasdan ishini davom ettiradi; qabul qiluvchi xabarni keyinroq qayta ishlaydi (xabar navbati)."},
-   {"t":"Message queue is","d":"The intermediary software that stores messages and delivers them to the receiver: RabbitMQ, Apache Kafka, Amazon SQS."},
-   {"t":"Idempotentlik (idempotency)","d":"Repeatedly executing an operation will produce the same result as a single execution. e.g., PUT and DELETE are idempotent, simple POST is not."},
-   {"t":"ETL","d":"ExtractTransformLoad: The process of retrieving, modifying and uploading data from a source to the destination repository (e.g., report store)."}
+   {"t":"Data exchange","d":"The process of sending and receiving data between parts of a system or between systems according to an agreed format and rules."},
+   {"t":"Integration","d":"Linking independent systems at the data and function level so that they work together as one system."},
+   {"t":"API (Application Programming Interface) is used","d":"A set of access points, described by clear rules, that a software system offers to other programs."},
+   {"t":"REST","d":"A web API architecture style based on resources (URLs), HTTP methods (GET, POST, PUT, PATCH, DELETE) and stateless requests (R. Fielding, 2000)."},
+   {"t":"JSON","d":"JavaScript Object Notation: a lightweight text data format made of key–value pairs and arrays; the most common one in web APIs."},
+   {"t":"Synchronous transfer","d":"The sender sends a request and waits until the reply arrives (HTTP request, RPC)."},
+   {"t":"Asynchronous transfer","d":"The sender sends a message and carries on without waiting for a reply; the receiver processes it later (message queue)."},
+   {"t":"Message queue","d":"Intermediary software that stores messages temporarily and delivers them to the receiver: RabbitMQ, Apache Kafka, Amazon SQS."},
+   {"t":"Idempotency","d":"Performing an operation several times gives the same result as performing it once. For example, PUT and DELETE are idempotent, a plain POST is not."},
+   {"t":"ETL","d":"Extract–Transform–Load: the process of taking data from a source, transforming it and loading it into a target store (for example, a reporting warehouse)."}
   ]
   </script></div>
 </section>
@@ -832,28 +832,28 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     function isInt(x){ return typeof x==='number' && Math.floor(x)===x; }
     function tek(){
       var d, e=[], okl=[];
-      try{ d=JSON.parse(ta.value); }catch(err){ r.innerHTML='<p class="no">:ik-xato: JSON sintaksis xatosi: '+String(err.message).replace(/</g,'&lt;')+'. Qo‘shtirnoq, vergul va qavslarni tekshiring.</p>'; return; }
-      if(typeof d!=='object'||d===null||Array.isArray(d)){ r.innerHTML='<p class="no">:ik-xato: Xabar ob’ekt ({ … }) bo‘lishi kerak.</p>'; return; }
+      try{ d=JSON.parse(ta.value); }catch(err){ r.innerHTML='<p class="no">:ik-xato: JSON syntax error: '+String(err.message).replace(/</g,'&lt;')+'. Qo‘shtirnoq, vergul va qavslarni tekshiring.</p>'; return; }
+      if(typeof d!=='object'||d===null||Array.isArray(d)){ r.innerHTML='<p class="no">:ik-xato: The message must be an object ({ … }).</p>'; return; }
       function chk(c,ok,bad){ if(c) okl.push(ok); else e.push(bad); }
-      chk(isInt(d.buyurtma_id)&&d.buyurtma_id>0,'order_id is correct','order_id: must be a positive integer');
-      chk(isInt(d.mijoz_id)&&d.mijoz_id>0,'client_id is correct','client_id: must be a positive integer (without parentheses). Now: '+JSON.stringify(d.mijoz_id));
-      chk(d.valyuta==='UZS','valyuta to‘g‘ri','currency: must be "UZS"');
-      chk(typeof d.summa==='number'&&d.summa>=0,'type of sum is correct','sum: must be a number (not text). Now: '+JSON.stringify(d.summa));
+      chk(isInt(d.buyurtma_id)&&d.buyurtma_id>0,'buyurtma_id is correct','buyurtma_id: must be a positive integer');
+      chk(isInt(d.mijoz_id)&&d.mijoz_id>0,'mijoz_id is correct','mijoz_id: must be a positive integer (without quotes). Now: '+JSON.stringify(d.mijoz_id));
+      chk(d.valyuta==='UZS','valyuta is correct','valyuta: must be "UZS"');
+      chk(typeof d.summa==='number'&&d.summa>=0,'the type of summa is correct','summa: must be a number (not a string). Now: '+JSON.stringify(d.summa));
       var m=d.mahsulotlar, sum=0, mok=Array.isArray(m)&&m.length>0;
-      chk(mok,'there is a mass of products','products: must be a non-empty array');
+      chk(mok,'the mahsulotlar array is present','mahsulotlar: must be a non-empty array');
       if(mok) m.forEach(function(p,i){
         var t='mahsulotlar['+i+']';
-        if(typeof p!=='object'||p===null){ e.push(t+': ob’ekt bo‘lishi kerak'); return; }
+        if(typeof p!=='object'||p===null){ e.push(t+': must be an object'); return; }
         if(typeof p.sku!=='string'||!p.sku.trim()) e.push(t+'.sku: bo‘sh bo‘lmagan matn kerak');
         if(!isInt(p.soni)||p.soni<1) e.push(t+'.soni: kamida 1 bo‘lgan butun son kerak. Hozir: '+JSON.stringify(p.soni));
         if(typeof p.narx!=='number'||p.narx<=0) e.push(t+'.narx: musbat son kerak');
         if(isInt(p.soni)&&typeof p.narx==='number') sum+=p.soni*p.narx;
       });
-      if(mok&&typeof d.summa==='number') chk(Math.abs(sum-d.summa)<0.005,'summa = Σ(soni × narx) = '+sum,'summa mos emas: Σ(soni × narx) = '+sum+', xabarda '+d.summa);
-      chk(typeof d.vaqt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(d.vaqt),'time in the ISO 8601 format','time: mandatory, must be in the ISO 8601 format (with a time zone)');
+      if(mok&&typeof d.summa==='number') chk(Math.abs(sum-d.summa)<0.005,'summa = Σ(soni × narx) = '+sum,'summa does not match: Σ(soni × narx) = '+sum+', in the message '+d.summa);
+      chk(typeof d.vaqt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(d.vaqt),'vaqt is in ISO 8601 format','vaqt: required, must be in ISO 8601 format (with time zone)');
       var h='<ul class="clean">'+okl.map(function(x){return '<li class="ok">:ik-ok: '+x+'</li>';}).join('')+e.map(function(x){return '<li class="no">:ik-xato: '+x+'</li>';}).join('')+'</ul>';
-      h+= e.length? '<p><b>'+e.length+' breach of contract.</b> The receiver rejects such a message (HTTP sends 400 or monthly mail queues to the DLQ).</p>'
-                  : '<p class="ok"><b>:ik-kubok: Xabar kontraktga to‘liq mos!</b> E’tibor bering: <code>yetkazish</code> maydoni sxemada yo‘q, lekin rad etilmadi — bu «noma’lum maydonlarga bardoshlilik» (tolerant reader) tamoyili kontraktni versiyalashni osonlashtiradi.</p>';
+      h+= e.length? '<p><b>'+e.length+' contract violation(s).</b> The receiver rejects such a message (HTTP 400, or sends it to a “dead letter queue”, DLQ).</p>'
+                  : '<p class="ok"><b>:ik-kubok: The message fully matches the contract!</b> Note: the <code>yetkazish</code> field is not in the schema but was not rejected: this “tolerance to unknown fields” (tolerant reader) principle makes contract versioning easier.</p>';
       r.innerHTML=h;
     }
     w.querySelector('.m12-chk').addEventListener('click',tek);
@@ -863,10 +863,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </script>
 
   <div class="w-tf" data-title="Quick check: Topic 12.1"><script type="application/json">
-  [{"s":"If two systems use the same format (JSON), they're bound to understand each other correctly.","a":false,"e":"Format syntax. Meaning (status codes, units of measurement, date range) is agreed separately in the contract semantic compatibility."},
-   {"s":"Protobuf is a human-readable text format.","a":false,"e":"Protobuf ikkilik (binary) format; uni faqat .proto sxemasi bilan talqin qilish mumkin."},
-   {"s":"XML is still widely used in banking and government systems due to its XSD and digital signature capabilities.","a":true,"e":"Many enterprise integrations based on SOAP and XML still work today."},
-   {"s":"The contract doesn't have to specify a date format or time zone.","a":false,"e":"A 5-hour difference between Tashkent (UTC+5) and UTC can delay the order date to another day."}]
+  [{"s":"If two systems use the same format (JSON), they are sure to understand each other correctly.","a":false,"e":"Format is syntax. Meaning (status codes, units, date time zone) is agreed separately in the contract: semantic compatibility."},
+   {"s":"Protobuf is a human-readable text format.","a":false,"e":"Protobuf is a binary format; it can be interpreted only with a .proto schema."},
+   {"s":"Thanks to its strict schema (XSD) and digital signature support, XML is still widely used in banking and government systems.","a":true,"e":"Many corporate integrations based on SOAP and XML still work today."},
+   {"s":"The date format and time zone need not be specified in the contract.","a":false,"e":"The 5-hour difference between Tashkent (UTC+5) and UTC can move an order date to another day."}]
   </script></div>
 </section>
 
@@ -930,16 +930,16 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
     var w=document.getElementById('m12-rest'); if(!w) return;
     var M=['GET','POST','PUT','PATCH','DELETE'], K=['200','201','204','400','401','403','404','409','503'];
     var S=[
-      ['Get a list of all students: <code>/students</code>','GET','200','Reading GET, the result in body 200.'],
-      ['Add a new student to the list: <code>/students</code>','POST','201','New resource POST and 201 Created (with Location header).'],
-      ['Replacing the full student information of 105: <code>/students/105</code>','PUT','200','To‘liq almashtirish — PUT (idempotent). 200 yoki 204 ham qo‘llaniladi; bu yerda yangilangan ob’ekt qaytariladi.'],
-      ['Change only the phone number of student 105: <code>/students/105</code>','PATCH','200','Partial changes PATCH.'],
-      ['Delete the request 105: <code>/students/105</code>','DELETE','204','Deletion was successful, no response body 204.'],
-      ['Requesting the 999th request that is not available: <code>/students/999</code>','GET','404','The resource is missing 404 Not Found.'],
-      ['Ask for prices without tokens: <code>/students/105/grades</code>','GET','401','Foydalanuvchi aniqlanmagan — 401.'],
-      ['Attempt to change the value of another student with a student role: <code>/grades/77</code>','PATCH','403','Known but not authorized user 403.'],
-      ['There\'s already a student with the same GPA, try adding again: <code>/students</code>','POST','409','Conflict of state (repeated unique value) 409 Conflict.'],
-      ['New student inquiry <code>"kurs": "ikkinchi"</code> (number instead of text): <code>/students</code>','POST','400','The contract was terminated 400 Bad Request.']
+      ['Get the list of all students: <code>/students</code>','GET','200','Reading is GET, the result is in the body: 200.'],
+      ['Register a new student: <code>/students</code>','POST','201','A new resource: POST and 201 Created (with a Location header).'],
+      ['Fully replace the data of student 105: <code>/students/105</code>','PUT','200','Full replacement is PUT (idempotent). 200 or 204 are both used; here the updated object is returned.'],
+      ['Change only the telephone number of student 105: <code>/students/105</code>','PATCH','200','A partial change is PATCH.'],
+      ['Delete student 105: <code>/students/105</code>','DELETE','204','Deletion succeeded and there is no response body: 204.'],
+      ['Request the non-existent student 999: <code>/students/999</code>','GET','404','No such resource: 404 Not Found.'],
+      ['Request grades without a token: <code>/students/105/grades</code>','GET','401','User not identified — 401.'],
+      ['Try to change another student\'s grade with the student role: <code>/grades/77</code>','PATCH','403','The user is known but has no permission: 403.'],
+      ['A student with this personal ID number (JSHSHIR) already exists, and there is an attempt to add them again: <code>/students</code>','POST','409','A state conflict (a unique value repeated): 409 Conflict.'],
+      ['A new student request with <code>"kurs": "ikkinchi"</code> (text instead of a number): <code>/students</code>','POST','400','The contract is broken: 400 Bad Request.']
     ];
     var list=w.querySelector('.m12-list');
     function opt(a){ return '<option value="">—</option>'+a.map(function(x){return '<option>'+x+'</option>';}).join(''); }
@@ -953,10 +953,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       S.forEach(function(s,i){ var d=rows[i], m=d.querySelector('.m').value, k=d.querySelector('.k').value; if(!m||!k) return; n++;
         var g=(m===s[1]&&k===s[2]); if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
         var sm=d.querySelector('small'); if(sm) sm.remove(); var e=document.createElement('small');
-        e.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+s[1]+' / '+s[2]+'. ')+s[3]; d.appendChild(e); });
+        e.innerHTML=(g?':ik-ok: ':':ik-xato: Correct answer: '+s[1]+' / '+s[2]+'. ')+s[3]; d.appendChild(e); });
       var r=w.querySelector('.m12-res');
-      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' the row is not completely selected.'; return; }
-      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'Great! Your API will be predictable to mobile developers.':(ok>=6?'The biggest confusion is between 401 and 403: 401 I don\'t know who you are, 403 I do, but no permission.':'Review the tables and try again.'));
+      if(n<S.length){ r.innerHTML='Not yet '+(S.length-n)+' row(s) not fully selected.'; return; }
+      r.innerHTML='Result: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'Excellent! Your API will be predictable for mobile developers.':(ok>=6?'Good. Most confusion is between 401 and 403: 401 is “I don\'t know who you are”, 403 is “I know, but you have no permission”.':'Review the tables again and try.'));
     });
     w.querySelector('.m12-rrs').addEventListener('click',build);
     build();
@@ -1038,7 +1038,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   (function(){
     var w=document.getElementById('m12-zanjir'); if(!w) return;
     // [nom, kechikish ms, mavjudlik %, majburiy sinxron?, izoh]
-    var X=[['API shlyuzi',15,99.99,1],['Order service',40,99.95,1],['Storage: freeing the remainder',60,99.9,0],['Payment provider (external)',450,99.5,0],['SMS-shlyuz (tashqi)',300,99.0,0],['E-pochta xizmati',200,99.0,0],['Analitika',80,99.5,0],['Courier service (outside)',350,99.0,0]];
+    var X=[['API shlyuzi',15,99.99,1],['Order service',40,99.95,1],['Warehouse: reserving stock',60,99.9,0],['Payment provider (external)',450,99.5,0],['SMS gateway (external)',300,99.0,0],['E-mail service',200,99.0,0],['Analitika',80,99.5,0],['Courier service (external)',350,99.0,0]];
     var sy=X.map(function(){return true;}), box=w.querySelector('.m12-sv');
     function fmt(x){ return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
     X.forEach(function(x,i){ var d=document.createElement('div'); d.className='m12-s';
@@ -1056,10 +1056,10 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
       w.querySelector('.m12-d').textContent=fmt(dm);
       w.querySelector('.m12-q').textContent=q;
       var o;
-      if(q===0) o='All calls are synchronous: the user expects all services, a failure of one disrupts the entire order. It makes no sense that because an SMS or email is open, the customer can\'t place an order.';
-      else if(!sy[3]&&!sy[2]) o='To‘lov va Ombor ham asinxron. Javob juda tez, lekin mijoz «buyurtma qabul qilindi, tasdiq kutilmoqda» holatini ko‘radi; qoldiq yetmasa yoki to‘lov rad etilsa, keyinroq bekor qilish (kompensatsiya, saga andozasi) loyihalanishi kerak.';
-      else if(sy[4]||sy[5]||sy[6]||sy[7]) o='Still, services that are not required by the user (notification, analytics, courier) are synchronized.';
-      else o='<b>Balanced design:</b> the client expects only what is necessary (booking and payment of the balance), receiving the rest in turn through an event BuyCreated. Response time and stops are significantly reduced. Cost: broker infrastructure and eventual consistency.';
+      if(q===0) o='All calls are synchronous: the user waits for every service, and a failure in one breaks the whole order. It makes no sense that a customer cannot place an order because SMS or e-mail is down.';
+      else if(!sy[3]&&!sy[2]) o='Payment and Warehouse are asynchronous too. The response is very fast, but the customer sees “order accepted, awaiting confirmation”; if stock runs short or payment is declined, a later cancellation (compensation, the saga pattern) must be designed.';
+      else if(sy[4]||sy[5]||sy[6]||sy[7]) o='Services the user does not need (notification, analytics, courier) are still synchronous. The customer does not wait for their result: make them asynchronous through an event.';
+      else o='<b>A balanced design:</b> the customer waits only for what is essential (reserving stock and payment), the rest receive the “BuyurtmaYaratildi” (order created) event from the queue. Response time and downtime drop noticeably. The price: broker infrastructure and eventual consistency.';
       w.querySelector('.m12-o').innerHTML=o;
     }
     draw();
@@ -1078,7 +1078,7 @@ Qo‘shimcha noma’lum maydonlarga ruxsat beriladi.</pre></div>
   </tbody></table></div>
 
   <div class="w-match" data-title="Match each situation with a transfer method"><script type="application/json">
-  [["Click should immediately report the payment to marketplays","Webhook (HTTP POST to our URL)"],["The mobile app opens the list of student grades","Synchronous REST: GET /students/105/grades is also supported"],["Storage, SMS and Analytics should receive the event CreatedSignup","Publisher (topic)"],["Sending a register of 20,000 contract payments to the bank at night","File exchange (CSV, SFTP)"],["The queue number is updated in real time on the clinic table","WebSocket / SSE"],["1000 PDFs to be distributed among 4 workers","Queue (point-to-point)"]]
+  [["Click must tell the marketplace immediately that a payment went through","Webhook (HTTP POST to our URL)"],["The mobile app is opening a student's list of grades","Synchronous REST: GET /students/105/grades"],["Warehouse, SMS and Analytics must receive the “BuyurtmaYaratildi” event","Publish–subscribe (topic)"],["Sending a register of 20,000 tuition payments to the bank at night","File exchange (CSV, SFTP)"],["The queue number on a clinic display updates in real time","WebSocket / SSE"],["Distributing 1,000 PDF certificates among 4 workers","Queue (point-to-point)"]]
   </script></div>
 </section>
 
@@ -1201,10 +1201,10 @@ paths:
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Quick check: topic 12.3"><script type="application/json">
-  [{"q":"What standard is needed so that the customer does not receive money twice when resending a request for redemption?","o":["Idempotentlik kaliti","Polling","CSV file exchange","Umumiy MB"],"a":0,"e":"The server recognizes the key duplicate and returns the previous result."},
-   {"q":"The transaction data is written to MB, but the event cannot be sent to the broker.","o":["Outbox","Circuit breaker","API shlyuzi","GraphQL"],"a":0,"e":"The event data is written to the outbox table in a single transaction and then securely sent."},
-   {"q":"What is the process of moving data from transactional MB to report storage every night?","o":["ETL","Webhook","RPC","Circuit breaker"],"a":0,"e":"ExtractTransformLoad"},
-   {"q":"What is the change when you delete a field from an answer?","o":["Breaking needs a new basic version","Backward compatible You don ' t have to do anything","Only change the document","Only client code needs to be changed"],"a":0,"e":"Customers relying on this space will fail."}]
+  [{"q":"Which pattern is needed so that money is not debited twice when a customer resends a payment request?","o":["Idempotency key","Polling","CSV file exchange","Shared database"],"a":0,"e":"The server recognises a repeat by the key and returns the previous result."},
+   {"q":"Business data was written to the database but the event was not sent to the broker. Which pattern solves this problem?","o":["Outbox","Circuit breaker","API gateway","GraphQL"],"a":0,"e":"The event is written to an outbox table in the same transaction as the data and then sent reliably."},
+   {"q":"What is the process of moving data every night from a transactional database to a reporting warehouse called?","o":["ETL","Webhook","RPC","Circuit breaker"],"a":0,"e":"Extract–Transform–Load."},
+   {"q":"What kind of change is removing a field from a response?","o":["A breaking change: a new major version is needed","Backward compatible: nothing needs to be done","Changing only the documentation is enough","Only the client code needs changing"],"a":0,"e":"Clients that relied on this field will stop working."}]
   </script></div>
 </section>
 
@@ -1235,27 +1235,27 @@ paths:
     <div><span class="e">:ik-talaba:</span><b>University</b>Grades go to the analytical warehouse every night via ETL, and contract (tuition) payments arrive from the bank as a file register or via API.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The POST method is idempotent, so it can be safely forwarded.","a":false,"e":"A simple POST is not idempotent Each submission can create a new resource."},
-   {"s":"The availability of two synchronous service chains, each 99% available, is approximately 98%.","a":true,"e":"0,99 × 0,99 = 0,9801."},
-   {"s":"In the publisher/subscriber model, the sender must know all subscribers.","a":false,"e":"The sender only knows the topic the relationship is minimal."},
-   {"s":"At least once the receiver should be prepared for repeated messages.","a":true,"e":"So the consumer is designed to be idempotent."},
-   {"s":"The 401 and 403 status codes have the same meaning.","a":false,"e":"401 — autentifikatsiya yo‘q/yaroqsiz; 403 — foydalanuvchi aniqlangan, lekin ruxsat yo‘q."}]
+  [{"s":"The POST method is idempotent, so it is safe to resend.","a":false,"e":"A plain POST is not idempotent: each send may create a new resource. An idempotency key is needed."},
+   {"s":"A chain of two synchronous services, each 99% available, is about 98% available.","a":true,"e":"0,99 × 0,99 = 0,9801."},
+   {"s":"In the publish–subscribe model the sender must know all the subscribers.","a":false,"e":"The sender knows only the topic: coupling is at its lowest."},
+   {"s":"With “at least once” delivery the receiver must be ready for duplicate messages.","a":true,"e":"That is why the consumer is designed to be idempotent."},
+   {"s":"Status codes 401 and 403 mean the same thing.","a":false,"e":"401: authentication is missing or invalid; 403: the user is identified but has no permission."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
-  [{"q":"What does the contract specify in a data exchange?","o":["The message fields, types, compulsory and version","Only the server IP address","Programming language only","Network speed only"],"a":0,"e":"A contract is an agreement between a sender and a receiver for the construction of data."},
-   {"q":"Which format is binary and basic in gRPC?","o":["Protobuf","JSON","CSV","YAML"],"a":0,"e":"Protocol Buffers is a compact binary format."},
-   {"q":"Each of the three services is 99.9% available in a synchronous chain.","o":["99,7%","99,9%","99,97%","97%"],"a":0,"e":"0,999³ ≈ 0,997."},
-   {"q":"What code does the REST API typically return when a new resource is successfully created?","o":["201 Created","200 OK","204 No Content","302 Found"],"a":0,"e":"201 new resource created"},
-   {"q":"The user is logged in, but does not have permission for the dean's function.","o":["403 Forbidden","401 Unauthorized","404 Not Found","409 Conflict"],"a":0,"e":"The user is identified, but has insufficient rights."},
-   {"q":"Multiple services need to receive the event CreatedBuilder.","o":["Publish/subscribe","Point-to-point navbat","Polling","Umumiy MB"],"a":0,"e":"Each subscriber receives a copy of the event."},
-   {"q":"What is used to make an external payment system report the result of a payment instantly to our system?","o":["Webhook","ETL","CSV eksport","Circuit breaker"],"a":0,"e":"The external system sends an HTTP POST to our URL."},
-   {"q":"What is the default that pauses requests for a service that isn't working and returns to the backup?","o":["Circuit breaker","Outbox","Idempotentlik kaliti","ETL"],"a":0,"e":"Automatic shut-off Does not overload faulty service and prevents cascade failure."},
-   {"q":"Which of the four ways of integrating that Hohpe and Woolf distinguished does not apply?","o":["Manually insert via GUI","Fayl almashinuvi","Shared database","Xabarlar almashinuvi"],"a":0,"e":"There are four modes: file, shared MB, long-distance calling, messages."},
-   {"q":"You need to remove the field from your API response. What is the correct way?","o":["Release a new major version (v2) and save the old one with an expiration date","Jimgina o‘chirish","Only write to the log","Always null the value of a field"],"a":0,"e":"This disruptive change gives customers a transition period."}]
+  [{"q":"What does a “contract” define in data exchange?","o":["The message fields, their types, whether they are required, and the version","Only the server's IP address","Only the programming language","Only the network speed"],"a":0,"e":"A contract is an agreement between sender and receiver on the structure of the data."},
+   {"q":"Which format is binary and is the primary one in gRPC?","o":["Protobuf","JSON","CSV","YAML"],"a":0,"e":"Protocol Buffers is a compact binary format."},
+   {"q":"3 services, each 99.9% available, form a synchronous chain. Roughly what is the overall availability?","o":["99,7%","99,9%","99,97%","97%"],"a":0,"e":"0,999³ ≈ 0,997."},
+   {"q":"Which code does a REST API usually return when a new resource is created successfully?","o":["201 Created","200 OK","204 No Content","302 Found"],"a":0,"e":"201: a new resource has been created."},
+   {"q":"The user is logged in but has no permission for a dean's office function. Which code?","o":["403 Forbidden","401 Unauthorized","404 Not Found","409 Conflict"],"a":0,"e":"The user is identified but does not have sufficient rights."},
+   {"q":"The “BuyurtmaYaratildi” event must be received by several services. Which model fits?","o":["Publish/subscribe","Point-to-point queue","Polling","Shared database"],"a":0,"e":"Each subscriber receives its own copy of the event."},
+   {"q":"What is used so that an external payment system can report the payment result to our system immediately?","o":["Webhook","ETL","CSV export","Circuit breaker"],"a":0,"e":"The external system sends an HTTP POST to our URL."},
+   {"q":"Which pattern temporarily stops requests to a failing service and returns a fallback response?","o":["Circuit breaker","Outbox","Idempotency key","ETL"],"a":0,"e":"The “circuit breaker” does not overload the faulty service and prevents cascading failure."},
+   {"q":"Which one is not among the four integration styles identified by Hohpe and Woolf?","o":["Manual entry through a graphical interface","File exchange","Shared database","Messaging"],"a":0,"e":"The four styles: file, shared database, remote invocation, messaging."},
+   {"q":"A field must be removed from an API response. What is the right way?","o":["Release a new major version (v2) and keep the old one for a set period","Remove it silently","Only note it in the changelog","Always set the field value to null"],"a":0,"e":"This is a breaking change: clients are given time to migrate."}]
   </script></div>
 </section>
 
@@ -1286,7 +1286,7 @@ paths:
     <li>Show where you would apply at least 3 reliability patterns (timeout, idempotency, outbox, DLQ, etc.).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a data exchange design for a system"><script type="application/json">
-  ["Electronic book delivery system of the University library (integrated with HEMIS)","System of student accommodation (with payment and access control)","Fitness club system (with online payment and mobile application)","Residual system of pharmacy network (with suppliers)","City taxi service (with map, payment and driver's license)","Hotel booking system (with bronze aggregators)","School electronic diary (with Telegram-bot for parents)","Cinema ticketing system (with payment and QR-entry)","Construction materials store (with warehouse and accounting)","System of communal payments (with banks and counters)","Recruitment portal (with e-mail and notifications)","Autoservice system (with suppliers of spare parts)"]
+  ["University library e-book lending system (integration with HEMIS)","Student dormitory system (with payment and access control)","Fitness club system (with online payment and a mobile app)","Pharmacy chain stock system (with suppliers)","City taxi service (with map, payment and driver app)","Hotel booking system (with booking aggregators)","School electronic diary (with a Telegram bot for parents)","Cinema ticket system (with payment and QR entry)","Building materials store (with warehouse and accounting)","Utility payments system (with banks and meters)","Job portal (with e-mail and notifications)","Car service system (with spare parts suppliers)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1508,7 +1508,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1631,7 +1631,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

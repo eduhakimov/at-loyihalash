@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">The 8 terms used in this practical class. Before clicking a card, try to say the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Klass (class)","d":"A description of a set of objects with the same attributes, operations and relationships. In UML, a rectangle has three sections: name, attributes, operations."},
-   {"t":"Atribut (attribute)","d":"Properties of the class object: <code>- fio: String</code>. A lookup character consists of a name, type, and an optional initial value."},
-   {"t":"Operatsiya (operation)","d":"Klass bajaradigan xizmat: <code>+ ortachaBall(): Real</code>. Sequence diagrammadagi har bir xabar qabul qiluvchi klassda operatsiya bo‘lishi kerak."},
-   {"t":"Ko‘rinish (visibility)","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. Inkapsulyatsiya qoidasi: atributlar odatda <code>-</code>, operatsiyalar <code>+</code>."},
-   {"t":"Ko‘plik (multiplicity)","d":"How many objects are matched to one object on the end of a relationship: <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
-   {"t":"Agregatsiya (aggregation)","d":"It's a relationship between the whole and the part, where the part can exist without the whole. <b>empty rhombus</b>For example, Group Student."},
-   {"t":"Kompozitsiya (composition)","d":"Strong whole part: the part only belongs to one whole and disappears with it. <b>filled rhombus</b>. Order The order line."},
-   {"t":"Umumlashtirish (generalization)","d":"is-a relationship inheritance. From the private class to the parent class <b>hollow triangle</b> line: Student → user"}
+   {"t":"Class","d":"A description of a set of objects with the same attributes, operations and relationships. In UML it is a rectangle with three compartments: name, attributes, operations."},
+   {"t":"Attribute","d":"A property of a class object: <code>- fio: String</code>. It consists of a visibility sign, a name, a type and an optional initial value."},
+   {"t":"Operation","d":"A service the class performs: <code>+ ortachaBall(): Real</code>. Every message in a sequence diagram must be an operation of the receiving class."},
+   {"t":"Visibility","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. The encapsulation rule: attributes are usually <code>-</code>, operations <code>+</code>."},
+   {"t":"Multiplicity","d":"How many objects at one end of a relationship correspond to one object: <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
+   {"t":"Aggregation","d":"A “whole — part” relationship where the part can live without the whole. A <b>hollow diamond</b> at the whole end. For example, Guruh — Talaba."},
+   {"t":"Composition","d":"A strong “whole — part”: the part belongs to only one whole and disappears with it. A <b>filled diamond</b> at the whole end. Buyurtma — BuyurtmaQatori."},
+   {"t":"Generalization","d":"An “is-a” relationship — inheritance. A line with a <b>hollow triangle</b> from the specific class to the parent class: Talaba → Foydalanuvchi."}
   ]
   </script></div>
 </section>
@@ -750,10 +750,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A class diagram shows the behavior of a system over time.","a":false,"e":"No, it is <b>statically</b> Time and sequence are the function of Sequence and Activity diagrams."},
-   {"s":"In composition, a part can only belong to one whole at a time.","a":true,"e":"So the whole-sided product is always <code>1</code> (or <code>0..1</code>)."},
-   {"s":"<code>*</code> ko‘pligi «kamida bitta» degani.","a":false,"e":"<code>*</code> — bu <code>0..*</code>, ya’ni nol yoki undan ko‘p. «Kamida bitta» — <code>1..*</code>."},
-   {"s":"In generalization, the triangle is drawn on the parent side.","a":true,"e":"The arrow looks from the property to the general: Student ▷ User."}]
+  [{"s":"A class diagram shows the behaviour of the system over time.","a":false,"e":"No, it shows the <b>static</b> structure. Time and order are the job of sequence and activity diagrams."},
+   {"s":"In composition a part belongs to only one whole at a time.","a":true,"e":"That is why the multiplicity at the whole end is always <code>1</code> (or <code>0..1</code>)."},
+   {"s":"The multiplicity <code>*</code> means “at least one”.","a":false,"e":"<code>*</code> is <code>0..*</code>, that is, zero or more. “At least one” is <code>1..*</code>."},
+   {"s":"In generalisation the triangle is drawn at the parent class end.","a":true,"e":"The arrow points from the specific to the general: Talaba —▷ Foydalanuvchi."}]
   </script></div>
 </section>
 <section class="sec" data-toc="Class diagram" data-sub="Practical 12">
@@ -828,15 +828,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rel'); if(!w) return;
-    var TUR=[['','— tanlang —'],['assoc','Assotsiatsiya'],['agg','Aggregation (empty rhombus)'],['comp','Composition (full rhombus)'],['gen','Umumlashtirish (meros)'],['dep','Bog‘liqlik (use)']];
+    var TUR=[['','— choose —'],['assoc','Assotsiatsiya'],['agg','Aggregation (hollow diamond)'],['comp','Composition (filled diamond)'],['gen','Generalisation (inheritance)'],['dep','Dependency (use)']];
     var KOP=['—','1','0..1','*','1..*'];
     var P=[
-      {a:'User',b:'Talaba',q:'A private type of user who logs in as a student.',t:'gen',ma:['—'],mb:['—'],e:'«Talaba — bu Foydalanuvchi» (is-a). Uchburchak ota-klass tomonida, ko‘plik yozilmaydi. Kodda: class Talaba(Foydalanuvchi).'},
-      {a:'Guruh',b:'Talaba',q:'Guruhda bir necha talaba bor; talaba bitta guruhda o‘qiydi, akademik ta’tilda guruhsiz ham qoladi.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'Whole part, but the part (the student) can live without a whole: empty rhombus on the group side. 1 at the end of the group (0..1 if we count holidays), 1..* or *.'},
-      {a:'Buyurtma',b:'BuyurtmaQatori',q:'Qator faqat bitta buyurtmaga tegishli, buyurtma o‘chirilsa qatorlari ham o‘chadi; bo‘sh buyurtma rasmiylashtirilmaydi.',t:'comp',ma:['1'],mb:['1..*'],e:'Strong possession: filled rhombus on the Order side, always 1 at the end of the row as there are no empty orders. * Occasionally: ON DELETE CASCADE'},
-      {a:'Talaba',b:'Baho',q:'Talabaning semestr davomida ko‘p bahosi bo‘ladi (yangi talabada hali yo‘q); har bir baho aniq bir talabaniki.',t:'assoc',ma:['1'],mb:['*'],e:'The simple association: the grade is not a part of the student, it\'s the fact that connects the student to the subject and the teacher.'},
-      {a:'Fan',b:'Oqituvchi',q:'A subject is taught by at least one teacher, a teacher may teach multiple subjects or may not be teaching this semester.',t:'assoc',ma:['*'],mb:['1..*'],e:'Multiply by the teacher\'s side 1..* (there will be no science teacher), Science end * (the teacher may not teach this semester). Sometimes there is an interval table (a13a15).'},
-      {a:'Baho',b:'HisobotGenerator',q:'The report generator receives and does not store the list of ratings as a method parameter.',t:'dep',ma:['—'],mb:['—'],e:'Temporary use dependency: dashed line, open arrow pointing towards Baho (supplier). Since it is not stored in the attribute, multiples are omitted rather than associations.'}
+      {a:'User',b:'Talaba',q:'A student is a specific kind of user who signs in to the system with a login.',t:'gen',ma:['—'],mb:['—'],e:'“A Talaba is a Foydalanuvchi” (is-a). The triangle is at the parent end, no multiplicity is written. In code: class Talaba(Foydalanuvchi).'},
+      {a:'Guruh',b:'Talaba',q:'A group has several students; a student studies in one group, and on academic leave has no group at all.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'Whole — part, but the part (the student) can live without the whole: hollow diamond at the Guruh end. 1 at the Guruh end (0..1 counting academic leave), 1..* or * at the Talaba end.'},
+      {a:'Buyurtma',b:'BuyurtmaQatori',q:'A line belongs to only one order; if the order is deleted, its lines are deleted too; an empty order is not placed.',t:'comp',ma:['1'],mb:['1..*'],e:'Strong ownership: a filled diamond at the Buyurtma end, the whole end is always 1. Since there are no empty orders, the line end is 1..*. In the database: ON DELETE CASCADE.'},
+      {a:'Talaba',b:'Grade',q:'A student has many grades during a semester (a new student has none yet); each grade belongs to exactly one student.',t:'assoc',ma:['1'],mb:['*'],e:'A simple association: a grade is not a “part” of a student, it is a fact linking a student, a subject and a teacher. 1 at the Talaba end, * (0..*) at the Baho end, since a new student has no grades.'},
+      {a:'Fan',b:'Oqituvchi',q:'A subject is taught by at least one teacher; one teacher may teach several subjects or none this semester.',t:'assoc',ma:['*'],mb:['1..*'],e:'A many-to-many association. 1..* at the Oqituvchi end (a subject cannot lack a teacher), * at the Fan end (a teacher may not teach this semester). In the database there will be a junction table (a13–a15).'},
+      {a:'Baho',b:'HisobotGenerator',q:'The report generator receives the list of grades as a method parameter and does not keep it.',t:'dep',ma:['—'],mb:['—'],e:'Temporary use is a dependency: a dashed line with an open arrow pointing to Baho (the supplier). It is not stored in an attribute, so it is not an association, and no multiplicity is written.'}
     ];
     var list=w.querySelector('.a12-list'), sc=w.querySelector('.a12-sc'), st=[];
     function opts(arr,val){ return arr.map(function(o){ var v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return '<option value="'+v+'"'+(v===val?' selected':'')+'>'+l+'</option>'; }).join(''); }
@@ -861,9 +861,9 @@ code{color:var(--accent)}
       P.forEach(function(p,i){
         var d=document.createElement('div'); d.className='a12-row';
         d.innerHTML='<p class="a12-q"><b>'+(i+1)+'. '+p.a+' — '+p.b+'.</b> '+p.q+'</p><div class="a12-pic"></div>'+
-          '<div class="a12-ctl"><label>Munosabat: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
-          '<label>'+p.a+' uchi: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
-          '<label>'+p.b+' uchi: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
+          '<div class="a12-ctl"><label>Relation: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
+          '<label>'+p.a+' end: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
+          '<label>'+p.b+' end: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
         list.appendChild(d);
         ['t','ma','mb'].forEach(function(k){ d.querySelector('.a12-'+k).addEventListener('change',function(){ st[i][k]=this.value; d.className='a12-row'; d.querySelector('.a12-e').textContent=''; draw(i); }); });
         draw(i);
@@ -873,13 +873,13 @@ code{color:var(--accent)}
       var ok=0;
       P.forEach(function(p,i){
         var s=st[i], r=list.children[i], e=r.querySelector('.a12-e'), xs=[];
-        if(s.t!==p.t) xs.push(s.t?'incorrect relationship type':'munosabat tanlanmagan');
-        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' the plural is incorrect');
-        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' the plural is incorrect');
-        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: To‘g‘ri. '+p.e; }
+        if(s.t!==p.t) xs.push(s.t?'wrong relationship type':'no relationship selected');
+        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' end multiplicity is wrong');
+        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' end multiplicity is wrong');
+        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: Correct. '+p.e; }
         else { r.className='a12-row bad'; e.innerHTML=':ik-xato: '+xs.join('; ')+'. <br>Izoh: '+p.e; }
       });
-      sc.textContent=ok+' / '+P.length+(ok===P.length?'  All relationships are correct!':'');
+      sc.textContent=ok+' / '+P.length+(ok===P.length?'  — all relationships are correct!':'');
     };
     w.querySelector('.a12-rst').onclick=build;
     build();
@@ -888,10 +888,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Do you read the diagram correctly?"><script type="application/json">
-  [{"t":"A class or an attribute?","task":"<p>The clinic system is described as follows: Patient <b>Address</b> (province, district, street, house) will be saved.</p>","predict":{"q":"What is the best way to model location?","o":["Only one row attribute or a separate value-class depending on how the address is used","Always separate class, composition with patient","Address Parent class of patient","Manzil — aktyor"],"a":0},"result":"Both approaches are possible <b>use of</b> And that's what it does.","why":"If the system produces reporting by districts, or if it uses address delivery, <code>Manzil</code> becomes a value object. <code>- manzil: String</code> That's enough.","more":"The question at the master's level is, \"Does this concept have a behavior or rule?\""},
-   {"t":"Romb qayerda?","task":"<p>Student in the diagram <code>Talaba ◆—— Guruh</code> filled rhombus <b>The student</b> It's on my side.</p>","predict":{"q":"What does this picture mean?","o":["Group Part of a student and if the student exits, so does the group","Part of the Student Group","Student inherits from Group","Nothing The rhombus side is not important"],"a":0},"result":"The Romb <b>the whole</b> So, the diagram says that this student is the owner of the group.","why":"This is logically incorrect: true <code>Guruh ◇—— Talaba</code> (Empty rhombus, on the group side) because it exists without a student group.","more":"Confusing the rhombus side with is the most common error."},
-   {"t":"Conflict with the Sequence diagram","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"What should be done?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Add a class to the OrderService","None independent of diagrams","Delete the sequence diagram"],"a":0},"result":"The class that receives the message must have an operation.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"CASE tools (Visual Paradigm, Enterprise Architect) suggest automatically selecting the class operation when writing a message in Sequence so that consistency is maintained."},
-   {"t":"Ko‘plikning oqibati","task":"<p>In the clinic diagram <code>Qabul * —— 1 Shifokor</code> instead of <code>Qabul * —— 0..1 Shifokor</code> It's written.</p>","predict":{"q":"What does this system allow?","o":["To an appointment without a doctor","Two doctors for one appointment","Shifokorsiz klinikaga","Nothing changes"],"a":0},"result":"<code>0..1</code> Admission can be without a doctor.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"Each polynomial is the answer to a single question: Is it possible that there are no objects here? The answer comes from the client, not the programmer."}]
+  [{"t":"Class or attribute?","task":"<p>From a clinic system description: “The patient’s <b>address</b> (region, district, street, house) is stored”.</p>","predict":{"q":"How is it better to model the address?","o":["A single string attribute or a separate value class — depending on how the address is used","Always a separate class, in composition with Bemor","The address is the parent class of Bemor","Address — actor"],"a":0},"result":"Both approaches are possible — the <b>use</b> decides.","why":"If the system builds reports by district or uses the address for delivery, <code>Manzil</code> becomes a value class (value object). If it is stored only for display, <code>- manzil: String</code> is enough.","more":"A master’s level question: “Does this concept have behaviour or rules of its own?” If so, it is a class."},
+   {"t":"Where is the diamond?","task":"<p>A student drew <code>Talaba ◆—— Guruh</code> in the diagram: the filled diamond is at the <b>Talaba</b> end.</p>","predict":{"q":"What does this drawing mean?","o":["Guruh is part of Talaba, and if the student is deleted, the group is deleted too","Talaba is part of Guruh","Talaba inherits from Guruh","Nothing — the side of the diamond does not matter"],"a":0},"result":"The diamond stands at the <b>whole</b> end — so the drawing says “the student owns the group”.","why":"This is logically wrong: the correct one is <code>Guruh ◇—— Talaba</code> (hollow diamond at the Guruh end), because a student exists without a group too.","more":"Mixing up the diamond end is the most common mistake. The check sentence: “[diamond-end class] consists of [other class] objects”."},
+   {"t":"Conflict with the Sequence diagram","task":"<p>The sequence diagram of Practical class a11 has the message <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code>. But in the class diagram the operations of the <code>Ombor</code> class are <code>+ qoldiq(m): Integer</code> and <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"What should be done?","o":["Add the operation + bandQil(m: Mahsulot, soni: Integer): Boolean to the Ombor class","Add bandQil to the BuyurtmaServis class","Nothing — the diagrams are independent","Delete the sequence diagram"],"a":0},"result":"A message must be an operation in the receiving class.","why":"The message <code>A → B: f()</code> in a sequence diagram means <code>f()</code> is called on object <b>B</b>. The operation lives in the receiver.","more":"CASE tools (Visual Paradigm, Enterprise Architect) offer to pick a class operation automatically when you write a message in a sequence diagram — that is how consistency is kept."},
+   {"t":"What the multiplicity leads to","task":"<p>In a clinic diagram <code>Qabul * —— 0..1 Shifokor</code> was written instead of <code>Qabul * —— 1 Shifokor</code>.</p>","predict":{"q":"What does this allow in the system?","o":["An appointment with no doctor assigned","Two doctors for one appointment","A clinic with no doctors","Nothing changes"],"a":0},"result":"<code>0..1</code> — an appointment may be without a doctor.","why":"In the database this means the <code>shifokor_id</code> column accepts <code>NULL</code>, and in code — <code>if qabul.shifokor is None</code> checks. If there is a business rule “put in the queue, a doctor is assigned later”, it is right; if not, it is an error.","more":"Every multiplicity answers one question: “Can there be no object here?” The answer comes from the customer, not the programmer."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -913,39 +913,39 @@ code{color:var(--accent)}
   <p class="lead-p">10 tasks ordered from easy to hard. 1–4 are reading a diagram, 5–9 turn a class diagram into Python code (with automatic tests; write <code>input()</code> without a prompt text), 10 is the project artifact.</p>
 
   <div class="w-match" data-title="1. A relationship and its example"><script type="application/json">
-  [["Kompozitsiya","Order and OrderRow"],
-   ["Agregatsiya","Group and Student"],
-   ["Umumlashtirish","User and Teacher"],
-   ["Assotsiatsiya","Student and Price"],
-   ["Bog‘liqlik","ReportGenerator and Rate (method parameter)"],
-   ["Realizatsiya","interface TolovShlyuz and PaymeAdapter"]]
+  [["Composition","Buyurtma and BuyurtmaQatori"],
+   ["Aggregation","Guruh and Talaba"],
+   ["Generalization","Foydalanuvchi and Oqituvchi"],
+   ["Association","Talaba and Baho"],
+   ["Dependency","HisobotGenerator and Baho (method parameter)"],
+   ["Realization","«interface» TolovShlyuz and PaymeAdapter"]]
   </script></div>
 
   <div class="w-tf" data-title="2. Is the class notation written correctly?"><script type="application/json">
-  [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> The public sign means private <code>+</code>."},
-   {"s":"<code>Talabalar</code> is a good choice for the class name.","a":false,"e":"Class name in units: <code>Talaba</code>. The set is a multiple (<code>*</code>) is expressed as:"},
-   {"s":"<code>- guruh: Guruh</code> Write the attribute Student and draw a group line repeat.","a":true,"e":"Indicate the link to another class once usually with an association line."},
-   {"s":"<code>- /yosh: Integer</code> is a derivative attribute.","a":true,"e":"<code>/</code> belgisi atribut boshqa ma’lumotdan (tug‘ilgan sanadan) hisoblanishini bildiradi."},
-   {"s":"The abstract class name is written in italics and does not create an object directly from it.","a":true,"e":"For example, <i>Name of user</i>: the system has only Student or Teacher objects."},
-   {"s":"It's also important to write getters and setters in the class diagram.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
+  [{"s":"<code>- ortachaBall(): Real</code> is a public operation.","a":false,"e":"The <code>-</code> sign means private. Public is <code>+</code>."},
+   {"s":"<code>Talabalar</code> is a good choice for a class name.","a":false,"e":"A class name is singular: <code>Talaba</code>. A collection is expressed by multiplicity (<code>*</code>)."},
+   {"s":"Writing the attribute <code>- guruh: Guruh</code> and also drawing a Talaba—Guruh line is duplication.","a":true,"e":"Show a reference to another class once — usually with an association line."},
+   {"s":"<code>- /yosh: Integer</code> is a derived attribute.","a":true,"e":"The <code>/</code> sign means the attribute is calculated from other data (the date of birth)."},
+   {"s":"An abstract class name is written in italics and no objects are created from it directly.","a":true,"e":"For example, <i>Foydalanuvchi</i>: the system contains only Talaba or Oqituvchi objects."},
+   {"s":"Getters and setters must also be written in a class diagram.","a":false,"e":"They fill the diagram with noise; only operations with business meaning are written."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Read the multiplicity"><script type="application/json">
-  [{"q":"<code>Reys 1 —— * Chipta</code>Which is true?","o":["A single flight may have zero or multiple tickets sold, each ticket corresponding to a single flight","There is at least one ticket on each flight","One ticket for several flights","Same number of flights and tickets"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
-   {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> What does it mean?","o":["The student may not have a payment-contract agreement (grant) or there is one","The student has at least one contract","The contract may be unclaimed","The student has any number of contracts"],"a":0,"e":"0..1 is optional, at most one."},
-   {"q":"How do you write the rule that there are 20 to 50 seats on a bus?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Number Stands at the end of a seat: How many seats per bus?"},
-   {"q":"In the clinic, a patient is assigned to multiple doctors and a doctor has many patients.","o":["Intermediate table (e.g., receiver) and two external keys","One external key on a patient table","One shared table","Hech narsaga"],"a":0,"e":"The many-to-many association is done with an intermediate table in the relational database Action Topic 15."},
-   {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> What would be the product of a comma and an integer in composition?","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"In a composition, the part only belongs to one whole at a time."}]
+  [{"q":"<code>Reys 1 —— * Chipta</code>. Which statement is correct?","o":["A trip may have zero or many tickets sold, each ticket belongs to one trip","Every trip has at least one ticket","One ticket belongs to several trips","The number of trips and tickets is equal"],"a":0,"e":"<code>*</code> = 0..*; the 1 at the Reys end means each ticket belongs to exactly one trip."},
+   {"q":"What does <code>Talaba 1 —— 0..1 Shartnoma</code> mean?","o":["A student may have no tuition contract (grant) or one","A student has at least one contract","A contract may exist without a student","A student has any number of contracts"],"a":0,"e":"0..1 — optional, at most one."},
+   {"q":"How is the rule “a bus has from 20 to 50 seats” written?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"The number stands at the Orindiq end: “how many seats per bus?”"},
+   {"q":"In a clinic a patient books several doctors and a doctor has many patients. What does this relationship become in the database?","o":["A junction table (e.g. appointment) and two foreign keys","One foreign key in the patient table","One shared table","To nothing"],"a":0,"e":"In a relational database a many-to-many association is implemented with a junction table — the topic of Practical class 15."},
+   {"q":"In the composition <code>Buyurtma ◆—— BuyurtmaQatori</code>, what can the multiplicity at the Buyurtma end be?","o":["Only 1 (or 0..1)","*","1..*","2..*"],"a":0,"e":"In composition a part belongs to only one whole at a time."}]
   </script></div>
 
   <div class="w-order" data-title="4. The order of building a class diagram"><script type="application/json">
-  ["Gather object field text and Use Case descriptions",
-   "Separate the horses and make a list of class candidates",
-   "Sorting of candidates: class, attribute, actor or unwanted",
-   "Write attributes (with type) to each class",
-   "Selecting the type of relationship (association, aggregation, composition, inheritance)",
-   "Putting multiples on the basis of business rules",
-   "Add operations from sequence diagrams and check consistency"]
+  ["Collect the domain description and use case descriptions",
+   "Pick out the nouns and make a list of candidate classes",
+   "Sort the candidates: class, attribute, actor or unnecessary",
+   "Write the attributes (with types) for each class",
+   "Choose the types and draw the relationships (association, aggregation, composition, inheritance)",
+   "Set the multiplicities from the business rules",
+   "Add operations from the sequence diagrams and check consistency"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. From class to code: Talaba" data-desc="Diagram: Talaba { - fio: String; - guruh: String; + info(): String }. Write the class: info() must return the string “fio (guruh)”. Two lines are entered: fio and guruh." data-stdin="Karimova Madina\nAT-21">
@@ -995,7 +995,7 @@ class Foydalanuvchi:
 login = input()
 tur = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"ota-klass ob’ekti"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"parent class object"}]</script>
   <script type="text/plain" class="yechim">
 class Foydalanuvchi:
     def __init__(self, login):
@@ -1082,7 +1082,7 @@ class Guruh:
 sigim = int(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"takroriy ism"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"to‘la guruhda takror"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"duplicate name"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"duplicate in a full group"}]</script>
   <script type="text/plain" class="yechim">
 class Guruh:
     def __init__(self, sigim):
@@ -1120,7 +1120,7 @@ class Talaba:
 n = int(input())
 # maslahat: fan, ball = input().rsplit(maxsplit=1)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"fan nomida bo‘sh joy"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"chegara 55"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"space in the subject name"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"threshold 55"}]</script>
   <script type="text/plain" class="yechim">
 class Baho:
     def __init__(self, fan, ball):
@@ -1197,7 +1197,7 @@ class Reys:
 sigim = int(input())
 # buyruqlarni "tamom" gacha o‘qing
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0-joy (chegara)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"qaytarilgan joyni qayta sotish"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0 seats (boundary)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"reselling a returned seat"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
     <script type="text/plain" class="yechim">
 class Chipta:
     def __init__(self, joy):
@@ -1241,11 +1241,11 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"If you delete a circle, its rows will also be deleted. What is this relationship?","o":["Kompozitsiya","Agregatsiya","Bog‘liqlik","Umumlashtirish"],"a":0,"e":"The fraction disappears with the whole filled rhombus."},
-   {"q":"Sequence diagrammada <code>Kassir → ChiptaServis: sot(reys, joy)</code> xabari bor. <code>sot()</code> operatsiyasi qaysi klassda bo‘lishi kerak?","o":["ChiptaServis","Kassir","Reys","Chipta"],"a":0,"e":"The operation lives in the receiver of the message."},
-   {"q":"Which couple is the right one to inherit (generalize)?","o":["Shifokor — Xodim","Bemor — Qabul","Guruh — Talaba","Buyurtma — Mahsulot"],"a":0,"e":"Doctor is the employee. The rest are has-a or simple associations."},
-   {"q":"<code>Mahsulot * —— 1 Kategoriya</code> So what happens in the database?","o":["NOT NULL category_id external key in the output table","product_id in the category table","oraliq jadval","hech narsaga"],"a":0,"e":"«Ko‘p» tomondagi jadval «bir» tomonga tashqi kalit saqlaydi; ko‘plik 1 bo‘lgani uchun NULL bo‘lmaydi."},
-   {"q":"What can't be written at the conceptual level of a class diagram?","o":["Types and techniques specific to a programming language","Klass nomlari","Assotsiatsiyalar","Ko‘pliklar"],"a":0,"e":"Kontseptual model predmet sohasi tushunchalari va ular orasidagi munosabatlarni ko‘rsatadi; realizatsiya tafsilotlari keyingi darajada qo‘shiladi."}]
+  [{"q":"“If an order is deleted, its lines are deleted too” — which relationship is this?","o":["Composition","Aggregation","Dependency","Generalization"],"a":0,"e":"The part disappears together with the whole — a filled diamond."},
+   {"q":"The sequence diagram has the message <code>Kassir → ChiptaServis: sot(reys, joy)</code>. In which class should the <code>sot()</code> operation be?","o":["ChiptaServis","Cashier","Trip","Ticket"],"a":0,"e":"An operation lives in the receiver of the message."},
+   {"q":"For which pair is inheritance (generalisation) correct?","o":["Doctor — Employee","Patient — Appointment","Group — Student","Order — Product"],"a":0,"e":"The sentence “A Shifokor is a Xodim” is true (is-a). The others are “has-a” or a simple association."},
+   {"q":"What does <code>Mahsulot * —— 1 Kategoriya</code> become in the database?","o":["A NOT NULL kategoriya_id foreign key in the mahsulot table","A mahsulot_id in the kategoriya table","junction table","into nothing"],"a":0,"e":"The table on the “many” side stores a foreign key to the “one” side; as the multiplicity is 1, it cannot be NULL."},
+   {"q":"What is not written at the conceptual level of a class diagram?","o":["Language-specific types and technical methods","Class names","Associations","Multiplicities"],"a":0,"e":"A conceptual model shows domain concepts and the relationships between them; implementation details are added at the next level."}]
   </script></div>
 </section>
 
@@ -1267,18 +1267,18 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete the class diagram part: for the system in your variant, a description of the problem domain, a table of candidates, a <b>class diagram with 7–10 classes</b> (with multiplicities and notes on relationship types), a consistency table with the Sequence diagram from practical class a11 and Python skeleton code for two main classes.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The ticketing system of the bus station: Rys, Yonalish, Bus, Seat, Ticket, Yolovchi, Kassir, Tolov.",
-   "The queue system of the polyclinic is as follows: Patient, Doctor, Specialty, Schedule, Reception, Diagnosis, Prescription.",
-   "University library: Book, copy, author, book reader, lease, fine and librarian are the most common.",
-   "The Marketplace sales cabinet is where you can find the Seller, Product, Category, Warehouse, Remainder, Order, Order Row.",
-   "Food delivery: Restaurant, Menu, Dish, Customer, Order, Courier, Delivery is the name of a food delivery service.",
-   "The booking system of the hotel is: Hotel, RoomTour, Room, Guest, Bron, Tolov and Service.",
-   "Auto-school: Course, Instructor, Car, Group, Practical Training, Exam and the result.",
-   "Fitness clubs: Customer, Subscription, Subscription Tour, Coach, Training, Visiting and Loving are the most popular.",
-   "The school's electronic diary: Student, Classroom, Science, Teacher, Class, Baho, Father and Mother.",
-   "The pharmacy branch: Pharmacy, Drug, Party, Delivery, Sales, Check and Staff.",
-   "The Coworking Bridge system: the Coworking, the Hall, the Workplace, the Resident, the Bridge, the Tariff, the Tolov.",
-   "City bicycle rental: Station, Bicycle, User, Rental, Description, Tolov, Nosozlik. This is a list of cities in the Czech Republic by number of registered cyclists."]
+  ["Bus station ticket system: Reys, Yonalish, Avtobus, Orindiq, Chipta, Yolovchi, Kassir, Tolov.",
+   "Polyclinic queue system: Bemor, Shifokor, Mutaxassislik, IshJadvali, Qabul, Tashxis, Retsept.",
+   "University library: Kitob, Nusxa, Muallif, Kitobxon, Ijara, Jarima, Kutubxonachi.",
+   "Marketplace seller account: Sotuvchi, Mahsulot, Kategoriya, Ombor, Qoldiq, Buyurtma, BuyurtmaQatori.",
+   "Food delivery: Restoran, Menyu, Taom, Mijoz, Buyurtma, Kuryer, Yetkazish.",
+   "Hotel booking system: Mehmonxona, XonaTuri, Xona, Mehmon, Bron, Tolov, Xizmat.",
+   "Driving school: Kursant, Instruktor, Avtomobil, Guruh, AmaliyMashgulot, Imtihon, Natija.",
+   "Fitness club: Mijoz, Abonement, AbonementTuri, Murabbiy, Mashgulot, Tashrif, Tolov.",
+   "School electronic gradebook: Oquvchi, Sinf, Fan, Oqituvchi, Dars, Baho, OtaOna.",
+   "Pharmacy chain: Dorixona, Dori, Partiya, Yetkazuvchi, Sotuv, Chek, Xodim.",
+   "Coworking booking system: Kovorking, Zal, IshJoyi, Rezident, Bron, Tarif, Tolov.",
+   "City bicycle rental: Stansiya, Velosiped, Foydalanuvchi, Ijara, Tarif, Tolov, Nosozlik."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1499,7 +1499,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1622,7 +1622,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

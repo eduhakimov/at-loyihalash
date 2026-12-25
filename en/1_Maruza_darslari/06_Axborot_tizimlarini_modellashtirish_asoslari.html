@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of each term yourself, then click the card to check. These terms also come up constantly in the UML, database and architecture classes.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Model","d":"A simplified representation of a real or projected system for a specific purpose. The model is used instead of the original to answer questions."},
-   {"t":"Modellashtirish (modeling)","d":"The process of constructing, analyzing and modifying a model of a system for the purpose of study or design."},
-   {"t":"Abstraksiya (abstraction)","d":"It's the deliberate exclusion of details that are not relevant to a particular purpose, while isolating important features."},
-   {"t":"Notatsiya (notation)","d":"The characters that represent the elements of a model and their association rules: UML, IDEF0, BPMN, Crow's foot, etc."},
-   {"t":"View","d":"A set of models that represent the system from a single perspective: logical, process, deployment views."},
-   {"t":"Funksional model","d":"The system displays what the functions and data flows between them are doing: IDEF0, DFD, Use Case."},
-   {"t":"Axborot modeli","d":"It shows what data the system stores and the relationships between them: an ER diagram, a Class diagram."},
-   {"t":"Behavioural model","d":"It shows you WHERE the system is performing over time: state, event, sequence."},
-   {"t":"AS-IS / TO-BE","d":"AS-IS — jarayonning hozirgi holati modeli; TO-BE — tizim joriy etilgandan keyingi kelajakdagi holat modeli."},
-   {"t":"Dekompozitsiya (decomposition)","d":"Sequentially dividing a complex function or process into smaller, separately understandable parts (A0 → A1, A2, A3)."}
+   {"t":"Model","d":"A simplified representation of a real or designed system for a particular purpose. A model is used instead of the original to answer questions."},
+   {"t":"Modelling","d":"The process of building, analysing and changing a model of a system in order to study or design it."},
+   {"t":"Abstraction","d":"Singling out the important properties and deliberately leaving out details that do not matter for the purpose at hand."},
+   {"t":"Notation","d":"The symbols that represent model elements and the rules for combining them: UML, IDEF0, BPMN, Crow’s foot and so on."},
+   {"t":"View","d":"A set of models showing the system from one point of view: logical, process, deployment views."},
+   {"t":"Functional model","d":"Shows WHAT the system does: functions and the data flows between them: IDEF0, DFD, Use Case."},
+   {"t":"Information model","d":"Shows what data the system stores and how it is related: ER diagram, Class diagram."},
+   {"t":"Behavioural model","d":"Shows HOW the system works over time: states, events, sequence. State, Activity, Sequence, BPMN."},
+   {"t":"AS-IS / TO-BE","d":"AS-IS is a model of the current state of a process; TO-BE is a model of the future state after the system is deployed."},
+   {"t":"Decomposition","d":"Successively dividing a complex function or process into smaller parts that can be understood separately (A0 → A1, A2, A3)."}
   ]
   </script></div>
 </section>
@@ -716,7 +716,7 @@ code{color:var(--accent)}
         <rect x="460" y="30" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
         <text x="570" y="55" fill="#7DD3FC" text-anchor="middle" font-weight="600">DEVELOPMENT</text>
         <text x="570" y="76" fill="#EAF4FF" text-anchor="middle">Component, Package</text>
-        <text x="570" y="96" fill="#AFC6E2" text-anchor="middle" font-size="11">dasturchilar</text>
+        <text x="570" y="96" fill="#AFC6E2" text-anchor="middle" font-size="11">developers</text>
         <rect x="40" y="190" width="220" height="80" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
         <text x="150" y="215" fill="#7DD3FC" text-anchor="middle" font-weight="600">PROCESS</text>
         <text x="150" y="236" fill="#EAF4FF" text-anchor="middle">Activity, Sequence</text>
@@ -762,31 +762,31 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m06-filtr'); if(!w) return;
     var P=[
-      ['er','The information model (ER)','For the DBA, what data does the clinic store and how are they linked?'],
-      ['jr','The activity model','For registration, what is the order in which a patient is enrolled?'],
-      ['dp','Deployment model','For Administrator: What devices and servers will the system run on?']
+      ['er','Information model (ER)','For the DBA: what data does the clinic store and how is it related?'],
+      ['jr','Process model (Activity)','For the reception: in what order is a patient booked for an appointment?'],
+      ['dp','Deployment model (Deployment)','For the administrator: on which devices and servers does the system run?']
     ];
     var F=[
-      ['Bemor: F.I.Sh., tug‘ilgan sana, telefon raqami',['er'],'Stored data entities and attributes.'],
-      ['Specialty of the physician (therapist, LOR, cardiologist)',['er'],'Attribute of a physician or separate table Specialties.'],
-      ['One patient may have multiple admissions',['er'],'Bu bog‘lanish kardinalligi — 1:N.'],
-      ['Registrar checks free time first, then gives a ticket',['jr'],'A sequence of actions a process model.'],
-      ['If there is no free time, the patient will be offered another day',['jr'],'Networking (required) Decision button in the Activity diagram.'],
-      ['The Registrar clicks the Print Call button',['jr'],'Button design is a step in the process, and button design refers to an interface model.'],
-      ['Status of receipt: new, approved, canceled, completed',['er','jr'],'The state field is stored in the data model, and changes to states affect the process.'],
-      ['Application server and PostgreSQL run on separate servers',['dp'],'Fizik joylashtirish.'],
-      ['Connect to an SMS provider via HTTPS',['dp'],'Localization view of the communication channel between tubes.'],
-      ['The mobile app works on Android and iOS devices',['dp'],'Execution environment'],
-      ['Registry walls painted blue',[],'An abstraction that is irrelevant to any model will be discarded.'],
-      ['Favorite football team of the chief doctor',[],'No connection to the system.'],
-      ['Duration of reception 20 minutes',['er','jr'],'It is stored as data (slot length) and used to calculate the idle time in a process.']
+      ['Patient: full name, date of birth, telephone number',['er'],'Stored data: an entity and its attributes.'],
+      ['The doctor\'s speciality (physician, ENT, cardiologist)',['er'],'An attribute of the doctor or a separate “Speciality” table.'],
+      ['One patient can have many appointments',['er'],'This is relationship cardinality: 1:N.'],
+      ['The registrar first checks for free time, then issues the slip',['jr'],'A sequence of actions is a process model.'],
+      ['If there is no free time, the patient is offered another day',['jr'],'Branching (a condition) is a decision node in an Activity diagram.'],
+      ['The registrar presses the “Print slip” button',['jr'],'A step in the process. The button\'s design belongs to the interface model.'],
+      ['Appointment status: new, confirmed, cancelled, completed',['er','jr'],'The status field is stored in the data model, while status changes affect the process.'],
+      ['The application server and PostgreSQL run on separate servers',['dp'],'Physical deployment.'],
+      ['The SMS provider is connected to over HTTPS',['dp'],'A communication channel between nodes belongs to the deployment view.'],
+      ['The mobile app runs on Android and iOS devices',['dp'],'The execution environment.'],
+      ['The reception walls are painted blue',[],'It matters for no model: abstraction discards it.'],
+      ['The chief physician\'s favourite football team',[],'It has nothing to do with the system.'],
+      ['An appointment lasts 20 minutes',['er','jr'],'It is stored as data (slot length) and used in the process when calculating free time.']
     ];
     var cur=0, sel={er:{},jr:{},dp:{}}, tabs=w.querySelector('.m06-tabs'), list=w.querySelector('.m06-list'), res=w.querySelector('.m06-res'), done={};
     P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.innerHTML=p[1]+'<span class="s"></span>'; b.addEventListener('click',function(){cur=i; draw();}); tabs.appendChild(b); });
     function draw(){
       var k=P[cur][0];
       tabs.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===cur); b.querySelector('.s').textContent=done[P[i][0]]!==undefined?done[P[i][0]]+'/13':''; });
-      w.querySelector('.m06-goal').innerHTML='<b>Maqsad:</b> '+P[cur][2];
+      w.querySelector('.m06-goal').innerHTML='<b>Goal:</b> '+P[cur][2];
       list.innerHTML=''; res.textContent='';
       F.forEach(function(f,i){
         var d=document.createElement('label'); d.className='m06-f';
@@ -802,11 +802,11 @@ code{color:var(--accent)}
         if(g) ok++; else if(need) miss++; else extra++;
         d.classList.toggle('ok',g); d.classList.toggle('no',!g);
         var s=d.querySelector('small'); if(s) s.remove();
-        if(!g || need){ var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':(need?':ik-xato: Kerak edi. ':':ik-xato: Ortiqcha. '))+f[2]; d.querySelector('span').appendChild(m); }
+        if(!g || need){ var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':(need?':ik-xato: This one was needed. ':':ik-xato: Extra. '))+f[2]; d.querySelector('span').appendChild(m); }
       });
       done[k]=ok;
       tabs.querySelectorAll('button')[cur].querySelector('.s').textContent=ok+'/13';
-      res.innerHTML='Natija: <b>'+ok+' / 13</b>. Tushib qolgan: '+miss+', ortiqcha: '+extra+'. '+(ok===13?'Great! You\'re doing the right abstraction. Try this other goal.':'Note: A fact can fit into multiple models, and some may not fit into any.');
+      res.innerHTML='Result: <b>'+ok+' / 13</b>. Missed: '+miss+', extra: '+extra+'. '+(ok===13?'Great! You applied abstraction correctly. Try another purpose too.':'Note: one fact can belong to several models, while some belong to none.');
     });
     w.querySelector('.m06-rs').addEventListener('click',function(){ sel[P[cur][0]]={}; draw(); });
     draw();
@@ -814,10 +814,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="Quick check: Topic 6.1"><script type="application/json">
-  [{"s":"A good model should reflect all the features of the original as accurately as possible.","a":false,"e":"On the contrary, it's the power of simplification that makes a model as complex as the original."},
-   {"s":"A single model element (e.g., the Bemor class) may appear on multiple diagrams.","a":true,"e":"Diagramma — modelga ochilgan oyna; element modelda bitta, ko‘rinishlari esa ko‘p."},
-   {"s":"+1 in Kruchten's model of 4+1 are the usage scenarios.","a":true,"e":"Use Cases combine and test the other four scenarios."},
-   {"s":"The model is only created for documentation after the system has been built.","a":false,"e":"The core value is understanding, agreeing and checking options cheaply BEFORE building."}]
+  [{"s":"A good model should reflect all the properties of the original as fully as possible.","a":false,"e":"On the contrary: a model's strength is in simplification. A model that reflects everything stays as complex as the original."},
+   {"s":"One model element (for example, the “Patient” class) can appear in several diagrams.","a":true,"e":"A diagram is a window into the model: the element is one in the model but has many views."},
+   {"s":"The “+1” in Kruchten's “4+1” model is the use scenarios.","a":true,"e":"Scenarios (Use Case) tie together and validate the other four views."},
+   {"s":"A model is created only to document the system after it has been built.","a":false,"e":"Its main value is to understand, agree and check options cheaply BEFORE building."}]
   </script></div>
 </section>
 
@@ -863,7 +863,7 @@ code{color:var(--accent)}
     <tr><td><b>Input</b> (Input)</td><td>from the left</td><td>What the function <b>transforms</b> or consumes</td><td>Does the function process it and turn it into something else?</td></tr>
     <tr><td><b>Control</b> (Control)</td><td>from the top</td><td>A rule, regulation, plan or standard that <b>governs</b> the function; it does not change itself</td><td>Does it determine “how this should be done”?</td></tr>
     <tr><td><b>Output</b> (Output)</td><td>to the right</td><td>The <b>result</b> of the function: a product, document, data</td><td>Did it appear because the function was performed?</td></tr>
-    <tr><td><b>Mechanism</b> (Mechanism)</td><td>pastdan</td><td>The resource that <b>performs</b> the function: a person, program, equipment</td><td>Who or what does this work?</td></tr>
+    <tr><td><b>Mechanism</b> (Mechanism)</td><td>from below</td><td>The resource that <b>performs</b> the function: a person, program, equipment</td><td>Who or what does this work?</td></tr>
   </tbody></table></div>
   <div class="callout note"><span class="ct">IDEF0 rules</span><p>A function name is a <b>verb phrase</b> (“Book a patient in”, “Give a grade”), an arrow name is a <b>noun</b> (“Appointment request”). Each function must have at least one control and one output. A decomposition diagram usually has <b>3–6</b> functions: with fewer, the decomposition is pointless; with more, it cannot be read. The top diagram is called <b>A-0</b> (context), its decomposition <b>A0</b>, and the following ones A1, A2, A21 and so on.</p></div>
 
@@ -892,20 +892,20 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m06-idef'); if(!w) return;
     var S=[
-      ['Request for receipt (complaint, any day)','I','The function converts that exact query into an approved acceptance.'],
-      ['Personal data of the patient','I','The function takes them and enters them in the receiving record reversible input.'],
-      ['Schedule of work of doctors','C','The table determines when you can write, but the function doesn\'t change it.'],
-      ['Admission rules and prices of the clinic','C','Regulation the classic control axis.'],
-      ['Law on Personal Data','C','External normative requirement restricts the function.'],
-      ['Certified admission ticket','O','The main result of the function.'],
-      ['Bemorga SMS-eslatma','O','The result of the function being executed.'],
-      ['Cancel reply (no free time)','O','A negative result is also an output.'],
-      ['Registrator','M','The human resource that does the work.'],
-      ['Necessary information system','M','The software that does the work.'],
-      ['Computer and printer','M','Texnik resurs.'],
-      ['Reception report (monthly)','O','The data collected as a result of the function\'s activity is output.']
+      ['Appointment request (complaint, preferred day)','I','The function processes exactly this request and turns it into a confirmed appointment.'],
+      ['The patient\'s personal data','I','The function takes them and puts them into the appointment record: an input that gets transformed.'],
+      ['Doctors\' work schedule','C','The schedule determines when booking is possible, but the function does not change it.'],
+      ['The clinic\'s admission rules and prices','C','Regulations are a classic control arrow.'],
+      ['The law on personal data','C','An external regulatory requirement constrains the function.'],
+      ['Confirmed appointment slip','O','The main result of the function.'],
+      ['SMS reminder to the patient','O','A result that appears because the function has been performed.'],
+      ['Refusal (no free time)','O','A negative result is also an output.'],
+      ['Registrator','M','The human resource doing the work.'],
+      ['Queue information system','M','The software tool doing the work.'],
+      ['Computer and printer','M','Technical resource.'],
+      ['Appointment report (monthly)','O','Data accumulated as a result of the function\'s work is an output.']
     ];
-    var NM={I:'Kirish',C:'Boshqaruv',O:'Chiqish',M:'Mexanizm'}, ch={}, checked=false;
+    var NM={I:'Introduction',C:'Control',O:'Output',M:'Mexanizm'}, ch={}, checked=false;
     var box=w.querySelector('.m06-items'), svg=w.querySelector('.m06-svg'), res=w.querySelector('.m06-res');
     function col(i){ if(!checked) return '#FDE68A'; return ch[i]===S[i][1]?'#4ADE80':'#F87171'; }
     function draw(){
@@ -914,7 +914,7 @@ code{color:var(--accent)}
       var h='<defs><pattern id="m06-g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs>';
       h+='<rect width="640" height="300" fill="#0B1B33"/><rect width="640" height="300" fill="url(#m06-g2)"/>';
       h+='<rect x="230" y="105" width="180" height="90" fill="#0B1B33" stroke="#7DD3FC" stroke-width="2"/>';
-      h+='<text x="320" y="143" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Admission of the patient</text><text x="320" y="161" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">write</text><text x="400" y="188" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="end">A0</text>';
+      h+='<text x="320" y="143" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Book a patient</text><text x="320" y="161" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">for a visit</text><text x="400" y="188" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="end">A0</text>';
       function badge(x,y,i){ return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+col(i)+'"/><text x="'+x+'" y="'+(y+4)+'" fill="#0B1B33" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">'+(i+1)+'</text>'; }
       function arr(x1,y1,x2,y2,c){ var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L, px=-uy, py=ux;
         return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="2"/><path d="M'+x2+' '+y2+'L'+(x2-9*ux+5*px)+' '+(y2-9*uy+5*py)+'L'+(x2-9*ux-5*px)+' '+(y2-9*uy-5*py)+'z" fill="'+c+'"/>'; }
@@ -922,7 +922,7 @@ code{color:var(--accent)}
       g.O.forEach(function(i,k){ var y=118+k*(64/Math.max(1,g.O.length-1||1)); if(g.O.length===1) y=150; h+=arr(410,y,600,y,col(i))+badge(570,y,i); });
       g.C.forEach(function(i,k){ var x=250+k*(140/Math.max(1,g.C.length-1||1)); if(g.C.length===1) x=320; h+=arr(x,20,x,105,col(i))+badge(x,42,i); });
       g.M.forEach(function(i,k){ var x=250+k*(140/Math.max(1,g.M.length-1||1)); if(g.M.length===1) x=320; h+=arr(x,280,x,195,col(i))+badge(x,258,i); });
-      h+='<g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2"><text x="40" y="100">KIRISH</text><text x="600" y="100" text-anchor="end">CHIQISH</text><text x="430" y="30">BOSHQARUV</text><text x="430" y="285">MEXANIZM</text></g>';
+      h+='<g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2"><text x="40" y="100">INPUT</text><text x="600" y="100" text-anchor="end">OUTPUT</text><text x="430" y="30">CONTROL</text><text x="430" y="285">MECHANISM</text></g>';
       svg.innerHTML=h;
     }
     function build(){
@@ -938,12 +938,12 @@ code{color:var(--accent)}
       draw();
     }
     w.querySelector('.m06-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<S.length){ res.innerHTML='Hali '+(S.length-n)+' no elements are placed.'; return; }
+      var n=Object.keys(ch).length; if(n<S.length){ res.innerHTML='Not yet '+(S.length-n)+' element(s) not placed.'; return; }
       checked=true; var ok=0, rows=box.querySelectorAll('.m06-it'), hasC=false, hasO=false;
       S.forEach(function(s,i){ var g=ch[i]===s[1]; if(g) ok++; if(ch[i]==='C') hasC=true; if(ch[i]==='O') hasO=true; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g);
-        var sm=rows[i].querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+NM[s[1]]+'. ')+s[2]; rows[i].querySelector('.tx').appendChild(m); });
+        var sm=rows[i].querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: Correct answer: '+NM[s[1]]+'. ')+s[2]; rows[i].querySelector('.tx').appendChild(m); });
       draw();
-      res.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok===S.length?'Great! This A-0 diagram can now be decomposed into functions of the form A1A4.':'Most common confusion Access and control: allowing function access <b>changes it</b>, and management shall be exercised only <b>accounting</b>.')+(!hasC||!hasO?' Note: The IDEF0 rule states that there must be at least one control and one output.':'');
+      res.innerHTML='Result: <b>'+ok+' / '+S.length+'</b>. '+(ok===S.length?'Great! This A-0 diagram can now be decomposed into functions A1–A4.':'The most common confusion is between input and control: a function <b>changes</b> the input while it only <b>takes into account</b> the control.')+(!hasC||!hasO?' Note: by the IDEF0 rule there must be at least one control and one output.':'');
     });
     w.querySelector('.m06-rs').addEventListener('click',build);
     build();
@@ -1016,10 +1016,10 @@ else:
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Quick check: topic 6.2"><script type="application/json">
-  [{"q":"In IDEF0, what is the arrow for Fan application function Dars spreadsheet?","o":["Boshqaruv","Kirish","Chiqish","Mexanizm"],"a":0,"e":"The science program determines how the table should be constructed, but once the table is constructed it doesn't change control."},
-   {"q":"What stream is blocked in DFD?","o":["External object → data store","External object → process","Process → data store","The data store → the process"],"a":0,"e":"The data is written to the repository only by a process."},
-   {"q":"Which model answers the question, \"What are the states that a cell goes through?\"","o":["State model","ER-model","Deployment modeli","Component modeli"],"a":0,"e":"Conditions and transitions dynamic behavior patterns."},
-   {"q":"In MDA, which model do the Django models and PostgreSQL tables belong to?","o":["PSM","CIM","PIM","Hech qaysiga"],"a":0,"e":"Specific details of the platform Platform-specific model (PSM)."}]
+  [{"q":"In IDEF0, which arrow is the “Course syllabus” for the function “Draw up a class timetable”?","o":["Control","Introduction","Output","Mechanism"],"a":0,"e":"The syllabus determines what timetable must be drawn up, but it does not change when the timetable is made: a control."},
+   {"q":"Which flow is forbidden in a DFD?","o":["External entity → data store","External entity → process","Process → data store","Data store → process"],"a":0,"e":"Data is written to a store only through a process."},
+   {"q":"Which model answers the question “What states does an order go through?”","o":["State model","ER model","Deployment model","Component model"],"a":0,"e":"States and transitions form a dynamic behavioural model."},
+   {"q":"In MDA, to which model do Django models and PostgreSQL tables belong?","o":["PSM","CIM","PIM","None of them"],"a":0,"e":"Specific platform details mean a platform-specific model (PSM)."}]
   </script></div>
 </section>
 
@@ -1076,19 +1076,19 @@ else:
     <tr><td>4.0 Prepare reports</td><td>—</td><td>daily report (to the bus station management)</td><td>D2, D3 (reads)</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Check the balance: make a prediction"><script type="application/json">
-  [{"t":"A new stream has appeared","task":"<p>Yuqoridagi 6.6-jadvalda 4.0 jarayon «kunlik hisobot»ni <b>Vokzal rahbariyati</b>ga yuboradi. Lekin 6.2-rasmdagi kontekst diagrammada bunday tashqi ob’ekt ham, oqim ham yo‘q.</p>","predict":{"q":"What about this situation?","o":["Imbalance is off: management and daily report flow should be added to the context diagram","All in place: the lower level always has more flow","4.0 jarayonni o‘chirish kerak","The report needs to be converted into a data store"],"a":0},"result":"Muvozanat buzilgan.","why":"Pastki darajada <b>ichki</b> oqimlar (2.0 → 3.0) ko‘payishi normal, lekin <b>tashqi</b> oqimlar ikki darajada bir xil bo‘lishi shart. Dekompozitsiya paytida unutilgan talab topildi — modellashtirishning asosiy foydasi aynan shu."},
-   {"t":"Ichki oqim","task":"<p>2.0 «Chipta sotish» jarayoni 3.0 «To‘lovni qabul qilish» ga «to‘lov topshirig‘i» oqimini yuboradi. Bu oqim kontekst diagrammada yo‘q.</p>","predict":{"q":"Muvozanat buzilganmi?","o":["No, it's an internal flow that shouldn't be seen in context.","Yes, you need to add context","Yes, you should delete it","Breaks only in the GaneSarson notation"],"a":0},"result":"Buzilmagan.","why":"In the context diagram, the entire system is a \"black box\", and the flows between processes within it are only visible in decomposition."},
-   {"t":"Omborsiz yozish","task":"<p>In the student's diagram, an arrow is drawn from the rectangle Passenger directly to the store of D2 Tickets.</p>","predict":{"q":"Qanday xato?","o":["The external object cannot write to the store without a process","Xato yo‘q","The direction of the arrow should be reverse","Storage name without number"],"a":0},"result":"A DFD rule is broken.","why":"Ma’lumotni omborga faqat jarayon yozadi. To‘g‘risi: Yo‘lovchi → 2.0 Chipta sotish → D2 Chiptalar."}]
+  [{"t":"A new flow has appeared","task":"<p>In Table 6.6 above, process 4.0 sends the “daily report” to <b>Station management</b>. But the context diagram in Figure 6.2 has neither such an external entity nor such a flow.</p>","predict":{"q":"What can be said about this situation?","o":["Balance is broken: add Management and the “daily report” flow to the context diagram","All is well: a lower level always has more flows","Process 4.0 should be deleted","The report should be turned into a data store"],"a":0},"result":"Balance is broken.","why":"It is normal for <b>internal</b> flows (2.0 → 3.0) to multiply at a lower level, but <b>external</b> flows must be the same on both levels. A forgotten requirement has been found during decomposition: this is the main benefit of modelling."},
+   {"t":"Internal flow","task":"<p>Process 2.0 “Sell a ticket” sends the “payment order” flow to 3.0 “Accept payment”. This flow is not in the context diagram.</p>","predict":{"q":"Is the balance broken?","o":["No, it is an internal flow and should not be visible in the context diagram","Yes, it should be added to the context diagram","Yes, it should be deleted","It breaks the rule only in Gane–Sarson notation"],"a":0},"result":"Buzilmagan.","why":"In a context diagram the whole system is a single “black box”. Flows between its internal processes are visible only in the decomposition."},
+   {"t":"Writing without a store","task":"<p>In a student's diagram an arrow runs straight from the “Passenger” rectangle to the “D2 Tickets” store.</p>","predict":{"q":"What is the error?","o":["An external entity cannot write to a store without a process","There is no error","The arrow should point the other way","The store name has no number"],"a":0},"result":"A DFD rule is broken.","why":"Only a process writes data to a store. Correct: Passenger → 2.0 Sell a ticket → D2 Tickets."}]
   </script></div>
 
   <h3>Validation: the CRUD matrix</h3>
   <p>The functional and information models must agree with each other. A simple but powerful way to check this is a <b>CRUD matrix</b>: processes in the rows, data objects in the columns, and in the cells C (Create), R (Read), U (Update), D (Delete).</p>
   <div class="table-wrap"><div class="cap">Table 6.7. CRUD matrix for AvtoBilet</div>
   <table><thead><tr><th>Process \ Object</th><th>Trip</th><th>Seat</th><th>Ticket</th><th>Payment</th><th>Passenger</th></tr></thead><tbody>
-    <tr><td>1.0 Manage trips</td><td>C R U D</td><td>C from</td><td>R is</td><td>—</td><td>—</td></tr>
-    <tr><td>2.0 Ticket sales</td><td>R is</td><td>R and U</td><td>C from</td><td>—</td><td>C and R</td></tr>
-    <tr><td>3.0 Accept payment</td><td>—</td><td>—</td><td>It is</td><td>C U</td><td>—</td></tr>
-    <tr><td>4.0 Prepare reports</td><td>R is</td><td>R is</td><td>R is</td><td>R is</td><td>—</td></tr>
+    <tr><td>1.0 Manage trips</td><td>C R U D</td><td>C</td><td>R</td><td>—</td><td>—</td></tr>
+    <tr><td>2.0 Ticket sales</td><td>R</td><td>R U</td><td>C</td><td>—</td><td>C R</td></tr>
+    <tr><td>3.0 Accept payment</td><td>—</td><td>—</td><td>U</td><td>C U</td><td>—</td></tr>
+    <tr><td>4.0 Prepare reports</td><td>R</td><td>R</td><td>R</td><td>R</td><td>—</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">What does the matrix show?</span><p>Every object must be <b>created</b> (C) by at least one process, otherwise it is unknown where it comes from. An object that nobody reads (no R) may be unnecessary. The table makes it clear that there is no <b>ticket refund</b> process: a ticket is never cancelled, and that is a new requirement. The “Passenger” object is used only by sales; there are no processes to update (U) or delete (D) it, which also raises a question from the point of view of personal data requirements.</p></div>
 
@@ -1102,7 +1102,7 @@ else:
   </tbody></table></div>
 
   <div class="w-order" data-title="Put the stages of building a model in order" data-desc="Arrange the stages in the correct sequence (drag them or press the ↑ ↓ buttons)."><script type="application/json">
-  ["Determine the purpose of the model and the question to be answered","Draw a system boundary and context diagram","Choose the viewpoint and notation","Identify elements and create a glossary of terms","Draw connections and streams by name","Check for decomposition and balance","Validation with stakeholders (walkthrough, CRUD)","Switching to TO-BE and versioning"]
+  ["Define the purpose of the model and the question it answers","Draw the system boundary and the context diagram","Choose the viewpoint and notation","Identify the elements and compile a glossary of terms","Draw and name the relationships and flows","Decompose and check the balance","Validate with stakeholders (walkthrough, CRUD)","Move to the TO-BE model and apply versioning"]
   </script></div>
 
   <h3>Model quality checklist</h3>
@@ -1149,30 +1149,30 @@ else:
     <div><span class="e">:ik-avtobus:</span><b>Bus station</b>A CRUD matrix shows, before any code is written, that the ticket refund process has been forgotten.</div>
   </div>
   <div class="w-match" data-title="Question and model type"><script type="application/json">
-  [["What is the order in which a patient is enrolled?","Activity or BPMN"],["What data does the clinic keep?","ER-diagramma (axborot)"],["Which rules control the function and who performs it?","IDEF0 (funksional)"],["Where is the information stored and where can it be read?","DFD (funksional)"],["What are the circumstances under which an order will go through?","State chart (dynamic)"],["How many people do you need in the registry?","Mathematical queueing model"]]
+  [["In what order is a patient booked for an appointment?","Activity / BPMN (behaviour)"],["What data does the clinic store?","ER diagram (information)"],["Which rules control the function and who performs it?","IDEF0 (functional)"],["To which store is data written and from where is it read?","DFD (functional)"],["What states does an order go through?","State diagram (dynamic)"],["How many staff are needed at the reception?","Mathematical queueing model"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Each function in the IDEF0 diagram must have at least one control and one output.","a":true,"e":"That's what IDEF0 says: a function without control is not controlled, and a function without output is useless."},
-   {"s":"In DFD, two external objects can directly communicate with each other.","a":false,"e":"External connections are not shown in the DFD: flow always passes through a process."},
-   {"s":"The PIM model represents the exact programming language and DBMS.","a":false,"e":"PIM platformadan mustaqil; aniq texnologiya PSM’da."},
-   {"s":"In a queue with an occupancy of 0.95, the waiting time is many times longer than in a queue with an occupation of 0.5.","a":true,"e":"In the M/M/1 model, the wait time is proportional to ρ/(1−ρ): 0.5 in 1, 0.95 in 19 nonlinear growth."},
-   {"s":"If the CRUD matrix has an object that doesn't generate any processes, it means there is a gap in the model.","a":true,"e":"It's unknown where the object comes from either the process is down, or the object is redundant."}]
+  [{"s":"Every function in an IDEF0 diagram must have at least one control and one output.","a":true,"e":"This is a requirement of the IDEF0 standard: a function without control is uncontrolled, a function without output is useless."},
+   {"s":"In a DFD two external entities can pass data to each other directly.","a":false,"e":"Exchanges outside the system are not shown in a DFD: a flow always passes through a process."},
+   {"s":"A PIM specifies a particular programming language and DBMS.","a":false,"e":"A PIM is platform-independent; specific technology is in the PSM."},
+   {"s":"In a queue with a utilisation of 0.95 the waiting time is many times longer than with a utilisation of 0.5.","a":true,"e":"In the M/M/1 model the waiting time is proportional to ρ/(1−ρ): 1 at 0.5 and 19 at 0.95, a non-linear growth."},
+   {"s":"An entity that no process creates in a CRUD matrix signals a gap in the model.","a":true,"e":"It is unclear where the object comes from: either a process is missing or the object is redundant."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
-  [{"q":"What is the simplification property of a model?","o":["The model takes only the purpose-critical properties of the original","The model is drawn smaller than the original","The model is text-only","A model is always a mathematical formula"],"a":0,"e":"Simplification is the deliberate omission of unimportant details."},
-   {"q":"What is the correct relationship between a model and a diagram?","o":["Diagram view of part of the model open","Model one diagram","Diagram larger than model","Ular sinonim"],"a":0,"e":"The model is a repository of elements, and the diagram represents part of it."},
-   {"q":"Which of the following is a dynamic model?","o":["Holatlar diagrammasi","ER-diagramma","Class diagramma","Component diagramma"],"a":0,"e":"States and transitions represent change over time."},
-   {"q":"Which arrow shows Registrar in IDEF0?","o":["Mexanizm (pastdan)","Kirish (chapdan)","Boshqaruv (yuqoridan)","Chiqish (o‘ngga)"],"a":0,"e":"The resource that performs the function is a mechanism."},
-   {"q":"What is the number of recommended functions in an IDEF0 decomposition diagram?","o":["3–6","1–2","10–15","Cheklanmagan"],"a":0,"e":"Less is meaningless, more is illegible."},
-   {"q":"Which element is missing in DFD?","o":["Boshqaruv o‘qi","Tashqi ob’ekt","Ma’lumotlar ombori","Process"],"a":0,"e":"Boshqaruv — IDEF0 tushunchasi; DFD faqat ma’lumot oqimlarini ko‘rsatadi."},
-   {"q":"What does the equilibrium between levels of DFD require?","o":["High-level external flows are the same as low-level","Equal number of processes at each level","Storages to be context-only","No flow at the lowest level"],"a":0,"e":"Tashqi kirish va chiqishlar saqlanadi; ichki oqimlar qo‘shilishi mumkin."},
-   {"q":"What does the CIM model in MDA represent?","o":["Business environment and requirements that are not dependent on computers","Dastur kodini","Server konfiguratsiyasini","Indicates the database"],"a":0,"e":"The Computation Independent Model is independent of computation."},
-   {"q":"M/M/1 modelida λ = 10, μ = 12 (soatiga). Bandlik qancha?","o":["≈ 0,83","1,2","0,12","2"],"a":0,"e":"ρ = λ/μ = 10/12 ≈ 0,83."},
-   {"q":"What is the CRUD matrix used to test?","o":["Compatibility of functional and information models","Interfeys ranglarini","Server yuklamasini","Style the program code"],"a":0,"e":"The Processes × Objects table shows the spaces and redundancies."}]
+  [{"q":"What does the “reduction” property of a model mean?","o":["A model takes only the properties of the original that matter for its purpose","A model is drawn smaller than the original","A model exists only as text","A model is always a mathematical formula"],"a":0,"e":"Simplification means deliberately discarding unimportant details."},
+   {"q":"What is the correct relationship between a model and a diagram?","o":["A diagram is a view onto part of the model","A model is a single diagram","A diagram is bigger than the model","They are synonyms"],"a":0,"e":"A model is a repository of elements, and a diagram shows part of it."},
+   {"q":"Which of the following is a dynamic (behavioural) model?","o":["State diagram","ER diagram","Class diagram","Component diagram"],"a":0,"e":"States and transitions describe change over time."},
+   {"q":"Which arrow shows the “Registrar” in IDEF0?","o":["Mechanism (from the bottom)","Input (from the left)","Control (from the top)","Output (to the right)"],"a":0,"e":"A resource that performs the function is a mechanism."},
+   {"q":"What number of functions is recommended in an IDEF0 decomposition diagram?","o":["3–6","1–2","10–15","Unlimited"],"a":0,"e":"Too few is pointless, too many is unreadable."},
+   {"q":"Which element does a DFD not have?","o":["Control arrow","External entity","Data store","Process"],"a":0,"e":"Control is an IDEF0 concept; a DFD shows only data flows."},
+   {"q":"What does the balancing rule between DFD levels require?","o":["External flows of the upper level appear unchanged at the lower level","Every level has the same number of processes","Stores exist only in the context diagram","The lower level has no flows"],"a":0,"e":"External inputs and outputs are preserved; internal flows may be added."},
+   {"q":"What does the CIM model in MDA describe?","o":["The business environment and requirements, independent of computers","Program code","Server configuration","Database indexes"],"a":0,"e":"Computation Independent Model: independent of computation."},
+   {"q":"In the M/M/1 model λ = 10 and μ = 12 (per hour). What is the utilisation?","o":["≈ 0,83","1,2","0,12","2"],"a":0,"e":"ρ = λ/μ = 10/12 ≈ 0,83."},
+   {"q":"What is a CRUD matrix used to check?","o":["The consistency of the functional and information models","Interface colours","Server load","The style of program code"],"a":0,"e":"A table of processes × entities reveals gaps and redundancies."}]
   </script></div>
 </section>
 
@@ -1202,7 +1202,7 @@ else:
     <li>Make an AS-IS and TO-BE table for the main process (like Table 6.8) and formulate 3 requirements from the differences.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the system to be modelled"><script type="application/json">
-  ["The system of giving and returning books in the university library","System of accommodation for students","System of laboratory tests in the city polyclinic","Online food delivery service","Ticket sales and refund system at the bus station","Booking system in the hotel","System of admission commission for graduate studies at the University","System of repair orders in the car service","Prescription system in the pharmacy industry","Subscription and training system in fitness club","Ticket sales system in the cinema","System of reception of appeals for communal services"]
+  ["University library book lending and return system","Student dormitory placement system","Laboratory test system at a city polyclinic","Online food delivery service","Bus station ticket sales and return system","Hotel room booking system","University master's admissions committee system","Car service repair order system","Prescription dispensing system in a pharmacy chain","Fitness club membership and class system","Cinema ticket sales system","System for receiving utility service requests"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1424,7 +1424,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1547,7 +1547,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

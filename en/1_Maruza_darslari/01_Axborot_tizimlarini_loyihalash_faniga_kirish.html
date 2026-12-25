@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of each term yourself, then click the card to check. These terms are used throughout the whole course.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Information system (information system) is","d":"Serving the purposes of an organization by collecting, storing, processing and disseminating information <b>people, processes, data and technologies</b> The whole thing."},
-   {"t":"Loyihalash (design)","d":"The process of determining the structure of a system that satisfies requirements in terms of architecture, data, interfaces, components and their interaction models and documents."},
-   {"t":"System analysis is performed by","d":"By studying the subject area, a system <b>what</b> Identify what you need to do: problems, processes, data and requirements."},
-   {"t":"Interested party (stakeholder)","d":"Any individual or group that benefits from, or is affected by, the system: a student, a teacher, a dean, an IT department, a ministry."},
-   {"t":"Talab (requirement)","d":"A function that the system is supposed to perform or a feature it's supposed to have (e.g., open values in 2 seconds)."},
-   {"t":"Model","d":"A simplified representation of a real system for a specific purpose: a diagram, schematic, formula; the model deliberately omits any unnecessary details."},
-   {"t":"Arxitektura (architecture)","d":"It's the basic parts of a system, the connections between them and all the important decisions that shape its structure."},
-   {"t":"Project artifact (artifact)","d":"Any output that is created during the design process: requirements specification, UML diagram, ER-model, API description, test plan."},
-   {"t":"CASE vositasi","d":"Computer-Aided Software Engineering — tizimni modellashtirish va loyihalashni avtomatlashtiruvchi dastur: Visual Paradigm, Enterprise Architect, StarUML, draw.io."},
-   {"t":"Life cycle (SDLC)","d":"It's all the steps of a system from idea to deployment: analysis, design, development, implementation, monitoring."}
+   {"t":"Information system","d":"A set of <b>people, processes, data and technology</b> that serves an organisation's goals by collecting, storing, processing and distributing data."},
+   {"t":"Design","d":"The process of defining a system structure that satisfies the requirements (architecture, data, interface, components and their interaction) in the form of models and documents."},
+   {"t":"System analysis","d":"Studying the problem domain to determine <b>what</b> the system must do: problems, processes, data and requirements."},
+   {"t":"Stakeholder","d":"Any person or group that gains or loses from the system or influences it: students, teachers, the dean's office, the IT department, the ministry."},
+   {"t":"Requirement","d":"A function the system must perform or a property it must have (for example, “grades must open within 2 seconds”)."},
+   {"t":"Model","d":"A simplified representation of a real system for a particular purpose: a diagram, scheme or formula. A model deliberately leaves out unnecessary detail."},
+   {"t":"Architecture","d":"The main parts of a system, the relationships between them and the important decisions that shape this structure."},
+   {"t":"Design artefact","d":"Any result created during design: a requirements specification, a UML diagram, an ER model, an API description, a test plan."},
+   {"t":"CASE tool","d":"Computer-Aided Software Engineering: software that automates system modelling and design, such as Visual Paradigm, Enterprise Architect, StarUML or draw.io."},
+   {"t":"Life cycle (SDLC)","d":"All the stages of a system from the birth of the idea to its retirement: analysis, design, development, deployment, monitoring."}
   ]
   </script></div>
 </section>
@@ -723,23 +723,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m01-nq'); if(!w) return;
     var S=[
-      ['Determine how many patients to receive per day of registration and the busiest hours','T','This is the case study load information that becomes a requirement later.'],
-      ['For queues <code>appointments</code> specify table and index (doctor_id, date)','L','Table and index The physical structure of the solution.'],
-      ['Agree with the head of the clinic on the rules for when a patient can cancel an appointment','T','It\'s a business rule: the system should do WHAT.'],
-      ['Select a REST API and JSON format between the mobile app and server','L','Communication protocol The answer to the question WHERE.'],
-      ['Knowing what information doctors want to see on the screen through interviews','T','This is the classic need analysis.'],
-      ['Deciding to build a system with three layers (presentation, business logic, data)','L','Arxitektura qarori.'],
-      ['Finding the best places to work with a current paper journal (AS-IS)','T','Analysis of the current process.'],
-      ['Separation of the integration module with an external provider for SMS messaging','L','A component and integration project.'],
-      ['Determine whether the system should serve 300 users at a time','T','This nonfunctional requirement is the result of analysis, and how to meet it is a matter of design.'],
-      ['Decide whether to block user passwords with bcrypt','L','Selection of a security mechanism Project decision.']
+      ['Find out how many patients the reception takes per day and which hours are busiest','T','This is a study of the current situation: the load data later turns into a requirement.'],
+      ['Define the <code>appointments</code> table for bookings and the (doctor_id, sana) index','L','A table and an index are the physical structure of the solution.'],
+      ['Agree with the clinic head on the rule for how late a patient may cancel an appointment','T','This is a business rule: WHAT the system must do.'],
+      ['Choose a REST API and the JSON format between the mobile app and the server','L','A communication protocol answers the question HOW.'],
+      ['Learn through interviews what data doctors want to see on the screen','T','Eliciting needs is a classic analysis method.'],
+      ['Decide to build the system in three tiers (presentation, business logic, data)','L','Architecture decision.'],
+      ['Find the bottlenecks in today\'s work with a paper log book (AS-IS)','T','Analysis of the existing process.'],
+      ['Separate an integration module with an external provider for SMS reminders','L','Component and integration design.'],
+      ['Determine that the system must serve 300 users at the same time','T','This is a non-functional requirement, a result of analysis. HOW to meet it is the design task.'],
+      ['Decide to store user passwords hashed with bcrypt','L','Choosing a security mechanism is a design decision.']
     ];
     var list=w.querySelector('.m01-list'), ch={};
     function build(){
       list.innerHTML=''; ch={}; w.querySelector('.m01-res').textContent='';
       S.forEach(function(s,i){
         var d=document.createElement('div'); d.className='m01-row';
-        d.innerHTML='<div class="tx">'+(i+1)+'. '+s[0]+'</div><div class="m01-bt"><button type="button" data-v="T">Tahlil</button><button type="button" data-v="L" class="lb">Loyihalash</button></div>';
+        d.innerHTML='<div class="tx">'+(i+1)+'. '+s[0]+'</div><div class="m01-bt"><button type="button" data-v="T">Analysis</button><button type="button" data-v="L" class="lb">Design</button></div>';
         d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
           d.querySelectorAll('button').forEach(function(x){x.classList.remove('on','l');});
           b.classList.add('on'); if(b.getAttribute('data-v')==='L') b.classList.add('l');
@@ -750,10 +750,10 @@ code{color:var(--accent)}
     w.querySelector('.m01-chk').addEventListener('click',function(){
       var ok=0, rows=list.querySelectorAll('.m01-row'), n=0;
       S.forEach(function(s,i){ var d=rows[i]; if(!ch[i]) return; n++; var g=ch[i]===s[1]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g);
-        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: To‘g‘risi: '+(s[1]==='T'?'Tahlil':'Loyihalash')+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
+        var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: Correct answer: '+(s[1]==='T'?'Tahlil':'Loyihalash')+'. ')+s[2]; d.querySelector('.tx').appendChild(m); });
       var r=w.querySelector('.m01-res');
-      if(n<S.length){ r.innerHTML='Hali '+(S.length-n)+' no item is specified.'; return; }
-      r.innerHTML='Natija: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'Great! You\'re making a very clear distinction between "why" and "how".':(ok>=6?'Good. Read the footnotes in the marked-out paragraphs: the difference is often between rule/requirement and mechanism.':'Remember the rule: analysis is a problem and need, design is an engineering solution.'));
+      if(n<S.length){ r.innerHTML='Not yet '+(S.length-n)+' item(s) not marked.'; return; }
+      r.innerHTML='Result: <b>'+ok+' / '+S.length+'</b>. '+(ok>=9?'Great! You clearly tell “what” from “how”.':(ok>=6?'Good. Read the comments on the items marked wrong: the difference is usually between a “rule or need” and a “mechanism”.':'Remember the rule: analysis is the problem and the need, design is the technical solution.'));
     });
     w.querySelector('.m01-rs').addEventListener('click',build);
     build();
@@ -771,7 +771,7 @@ code{color:var(--accent)}
       <rect x="0" y="0" width="720" height="300" fill="#0B1B33"/><rect x="0" y="0" width="720" height="300" fill="url(#m01-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="13">
         <rect x="20" y="20" width="210" height="260" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.5"/>
-        <text x="125" y="44" fill="#7DD3FC" text-anchor="middle" font-weight="600">KONSEPTUAL</text>
+        <text x="125" y="44" fill="#7DD3FC" text-anchor="middle" font-weight="600">CONCEPTUAL</text>
         <text x="125" y="64" fill="#AFC6E2" text-anchor="middle" font-size="11">in business language: what is there?</text>
         <rect x="45" y="90" width="70" height="34" fill="none" stroke="#EAF4FF"/><text x="80" y="112" fill="#EAF4FF" text-anchor="middle">Student</text>
         <rect x="140" y="90" width="70" height="34" fill="none" stroke="#EAF4FF"/><text x="175" y="112" fill="#EAF4FF" text-anchor="middle">Course</text>
@@ -823,10 +823,10 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.1"><script type="application/json">
-  [{"s":"An information system is just software and a server.","a":false,"e":"IT includes people, processes (regulations), and data."},
-   {"s":"Analysis determines WHAT the system does, and design determines HOW it does it.","a":true,"e":"Analysis is the problem domain, design is the solution domain."},
-   {"s":"The conceptual model is dependent on the specific DBMS (e.g., PostgreSQL).","a":false,"e":"The conceptual model is independent of the technology."},
-   {"s":"Good design makes it possible to make changes cheaply.","a":true,"e":"AI is constantly changing, so modifiability is a key quality."}]
+  [{"s":"An information system is just software and a server.","a":false,"e":"An IS also includes people, processes (regulations) and data. The program by itself is not the system."},
+   {"s":"Analysis determines WHAT the system will do, while design determines HOW to implement it.","a":true,"e":"Analysis is the problem space, design is the solution space."},
+   {"s":"A conceptual model depends on a specific DBMS (for example, PostgreSQL).","a":false,"e":"A conceptual model is independent of technology. A specific DBMS is chosen only at the physical level."},
+   {"s":"A good design makes changes cheap to introduce.","a":true,"e":"An IS changes all the time, so modifiability is considered a key quality."}]
   </script></div>
 </section>
 
@@ -874,22 +874,22 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m01-yol'); if(!w) return;
     var B=[
-      ['Asoslar','M1–M3 · A1–A4','Lectures 13: access to science, types of IT, stages of creation and lifecycle models.','Practice 14: Planning examples, types, components and stages of creating an AI.','The project passport: the domain, purpose, boundaries, stakeholders, life cycle model.'],
-      ['Requirements and analysis','M4–M6 · A5–A8','4×6 lectures: identification of requirements, analytical methods (DFD, IDEF0), the foundations of modeling.','Practice 58: aggregate requirements, functional and non-functional requirements, simple model.','The requirements specification (SRS) and the AS-IS / TO-BE models.'],
-      ['UML modellar','M7 · A9–A12','Lecture 7: UML language, types of diagrams, and describing a system with UML.','Exercise 912: Use Case, Activity, Sequence and Class diagrams are provided.','A set of four types of UML diagrams (intercompatible).'],
-      ['Data and interface','M8–M10 · A13–A16','Lectures 810: database design, tables and links, user interface.','1316-practice: the structure of MB, tables, connections (SQL), and interface layout.','The ER model, the SQL DDL script, and a mockup of the main screens.'],
-      ['Architecture and integration','M11–M12 · A17–A18','Lectures 11 and 12: software architecture, data exchange.','Practice 1718: software architecture, organizing the exchange of information.','The architecture document (components, deployment) and the API specification.'],
-      ['Quality and exploitation','M13–M15 · A19–A21','Lectures 1315: safety, testing and evaluation, implementation and improvement.','Practice 1921: organization of security, testing and submission of a small IT project.','Security model, test plan and final design protection.']
+      ['Asoslar','M1–M3 · A1–A4','Lectures 1–3: introduction to the course, types of IS, development stages and life cycle models.','Practicals 1–4: IS examples, types, components and a plan of development stages.','Project passport: domain, goal, scope, stakeholders, life cycle model.'],
+      ['Requirements and analysis','M4–M6 · A5–A8','Lectures 4–6: requirements elicitation, analysis methods (DFD, IDEF0), modelling basics.','Practicals 5–8: gathering requirements, functional and non-functional requirements, a simple model.','Software requirements specification (SRS) and AS-IS / TO-BE models.'],
+      ['UML modellar','M7 · A9–A12','Lecture 7: the UML language, diagram types, describing a system with UML.','Practicals 9–12: Use Case, Activity, Sequence and Class diagrams.','A set of four types of UML diagrams (consistent with each other).'],
+      ['Data and interface','M8–M10 · A13–A16','Lectures 8–10: database design, tables and relationships, user interface.','Practicals 13–16: database structure, tables, relationships (SQL), interface mock-up.','ER model, SQL DDL script, mock-ups of the main screens.'],
+      ['Architecture and integration','M11–M12 · A17–A18','Lectures 11–12: software structure, data exchange.','Practicals 17–18: software structure, organising data exchange.','Architecture document (components, deployment) and API specification.'],
+      ['Quality and operation','M13–M15 · A19–A21','Lectures 13–15: security, testing and evaluation, deployment and improvement.','Practicals 19–21: organising security, testing, presenting a small IS project.','Security model, test plan and final project defence.']
     ];
     var pipe=w.querySelector('.m01-pipe'), det=w.querySelector('.m01-det'), seen={};
     B.forEach(function(b,i){
       var e=document.createElement('button'); e.type='button'; e.className='m01-st';
-      e.innerHTML='<span class="nr">'+(i+1)+'-bosqich</span><br>'+b[0]+'<small>'+b[1]+'</small>';
+      e.innerHTML='<span class="nr">'+(i+1)+'(stage)</span><br>'+b[0]+'<small>'+b[1]+'</small>';
       e.addEventListener('click',function(){
         pipe.querySelectorAll('.m01-st').forEach(function(x){x.classList.remove('on');}); e.classList.add('on'); seen[i]=1;
-        det.innerHTML='<h5>'+(i+1)+'. '+b[0]+'</h5><p><b>Ma’ruzalar:</b> '+b[2]+'</p><p><b>Amaliyot:</b> '+b[3]+'</p><p><b>:ik-hujjat: Natija (artefakt):</b> '+b[4]+'</p>';
+        det.innerHTML='<h5>'+(i+1)+'. '+b[0]+'</h5><p><b>Lectures:</b> '+b[2]+'</p><p><b>Practice:</b> '+b[3]+'</p><p><b>:ik-hujjat: Result (artifact):</b> '+b[4]+'</p>';
         var n=Object.keys(seen).length; w.querySelector('.m01-prog div').style.width=(n*100/B.length)+'%';
-        if(n===B.length) det.innerHTML+='<p style="color:var(--ok)">:ik-ok: Barcha bosqichlarni ko‘rdingiz. Har bir bosqich natijasi keyingisining kirishi bo‘ladi — shuning uchun hech bir bosqichni «keyinga» qoldirmang.</p>';
+        if(n===B.length) det.innerHTML+='<p style="color:var(--ok)">:ik-ok: You have seen all the stages. The result of each stage is the input of the next, so do not leave any stage “for later”.</p>';
       });
       pipe.appendChild(e);
     });
@@ -919,7 +919,7 @@ code{color:var(--accent)}
     <tr><td>Project manager (PM)</td><td>Are the schedule, budget and risks under control?</td><td>Plan (Gantt), risk register, reports</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Match each role with its deliverable"><script type="application/json">
-  [["Biznes-tahlilchi","BPMN process model"],["Software architect","Component and placement diagram"],["UX dizayner","Interfeys prototipi"],["QA engineer","Set of test states"],["DBA","Indexes and backup plan"],["Loyiha menejeri","Register of risks and Gantt chart"]]
+  [["Business analyst","BPMN process model"],["Software architect","Component and deployment diagram"],["UX designer","Interface prototype"],["QA engineer","Set of test cases"],["DBA","Indexes and backup plan"],["Project manager","Risk register and Gantt chart"]]
   </script></div>
 </section>
 
@@ -963,10 +963,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m01-narx'); if(!w) return;
-    var P=[['Talablar',1,'Correction of the sentence in the document and reconciliation with the client.'],['Loyihalash',5,'Redrawing diagrams, ER models and interface layouts.'],['Kodlash',10,'Rewrite written modules, modify associated code.'],['Testlash',25,'The code + tests + document changes, and the regression tests are retested.'],['Ekspluatatsiya',100,'Data migration, crashes, user retraining, and loss of reputation are just a few examples.']];
+    var P=[['Requirements',1,'Correct a sentence in a document and renegotiate with the customer.'],['Loyihalash',5,'Redraw diagrams, the ER model and interface mock-ups.'],['Coding',10,'Rewrite finished modules and change the related code.'],['Testlash',25,'Code, tests and documents change, and regression tests are run again.'],['Ekspluatatsiya',100,'Data migration, emergency situations, retraining of users, loss of reputation.']];
     var cur=3, ph=w.querySelector('.m01-ph'), bars=w.querySelector('.m01-bars');
     function fmt(x){ return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
-    P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.textContent='Topildi: '+p[0]; b.addEventListener('click',function(){cur=i; draw();}); ph.appendChild(b); });
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.textContent='Found: '+p[0]; b.addEventListener('click',function(){cur=i; draw();}); ph.appendChild(b); });
     function draw(){
       var n=+w.querySelector('.m01-n').value, h=+w.querySelector('.m01-h').value, r=+w.querySelector('.m01-r').value;
       w.querySelector('.m01-nv').textContent=n; w.querySelector('.m01-hv').textContent=h; w.querySelector('.m01-rv').textContent=fmt(r);
@@ -976,7 +976,7 @@ code{color:var(--accent)}
         d.innerHTML='<span class="nm">'+p[0]+' ×'+p[1]+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.max(0.6,s*100/max)+'%"></span></span><span class="sm">'+(Math.round(s/1e5)/10).toFixed(1)+' mln</span>';
         bars.appendChild(d); });
       var hrs=n*h*P[cur][1], sum=hrs*r, base=n*h*r;
-      w.querySelector('.m01-out').innerHTML='<b>'+P[cur][0]+'</b> bosqichida topilsa: '+fmt(hrs)+' soat mehnat ≈ <b>'+fmt(sum)+' so‘m</b>. '+P[cur][2]+(cur>0?'<br>If these errors are caught in the demand phase, '+fmt(sum-base)+' The total cost of labor would be about '+fmt(hrs/160)+' per month (with 160 hours a month).':'<br>The cheapest option: the problem is still on paper.');
+      w.querySelector('.m01-out').innerHTML='<b>'+P[cur][0]+'If found at the </b> stage: '+fmt(hrs)+' hours of work ≈ <b>'+fmt(sum)+' soum</b>. '+P[cur][2]+(cur>0?'<br>If these errors had been caught at the requirements stage, you would have saved '+fmt(sum-base)+' soum. Total effort: about '+fmt(hrs/160)+' person-months (at 160 hours per month).':'<br>The cheapest case: the problem is still only on paper.');
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',draw); });
     draw();
@@ -1041,9 +1041,9 @@ Oqituvchi --> (Baho qo‘yish)
   </div>
 
   <div class="w-quiz" data-title="Quick check: Topic 1.3"><script type="application/json">
-  [{"q":"At what stage is it typically cheapest to correct a detected requirement error?","o":["At the stage of determining requirements","Kodlash bosqichida","Testlash bosqichida","Ekspluatatsiya bosqichida"],"a":0,"e":"At this stage, the bug is only in the document code, data and users not yet affected."},
-   {"q":"HealthCare.gov (2013) muammosining asosiy saboqlaridan biri qaysi?","o":["Non-functional requirements such as loading and integration should be taken into account in the project","Design color is incorrectly selected","Lack of developers","This site is mobile only"],"a":0,"e":"When the portal was launched, there were problems with loading and system integration."},
-   {"q":"What is the current international standard for requirements engineering?","o":["This is the ISO/IEC/IEEE 29148","ISO 9001","IEEE 754","ISO/IEC 27001"],"a":0,"e":"29148 replaced the previous IEEE 830. ISO 27001 Security management, and IEEE 754 floating point numbers."}]
+  [{"q":"At which stage is a requirements error usually cheapest to fix?","o":["At the requirements elicitation stage","At the coding stage","In the testing phase","In the operation phase"],"a":0,"e":"At this stage the error exists only in a document: it has not yet affected code, data or users."},
+   {"q":"Which is one of the main lessons of the HealthCare.gov (2013) failure?","o":["Non-functional requirements such as load and integration must be considered in the design","The wrong design colour was chosen","There were too few programmers","The site was written only for mobile devices"],"a":0,"e":"When the portal launched, problems with load and system integration surfaced."},
+   {"q":"Which is the current international standard for requirements engineering?","o":["ISO/IEC/IEEE 29148","ISO 9001","IEEE 754","ISO/IEC 27001"],"a":0,"e":"29148 replaced the earlier IEEE 830. ISO 27001 is about security management, IEEE 754 about floating-point numbers."}]
   </script></div>
 </section>
 
@@ -1075,27 +1075,27 @@ Oqituvchi --> (Baho qo‘yish)
     <div><span class="e">:ik-avtobus:</span><b>Ticketing system</b>Not selling one seat to two people is a design decision at the database level.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Physically specific DBMS, server and indexes are selected.","a":true,"e":"Physical model the degree of realization."},
-   {"s":"Agile design doesn't exist at all.","a":false,"e":"It's also designed in Agile, but iterative at the right level with each iteration."},
-   {"s":"The architect makes decisions about the major components of a system and the relationships between them.","a":true,"e":"Architecture is a set of decisions that are important and expensive to change."},
-   {"s":"With PlantUML, you can write a diagram as text and save it to Git.","a":true,"e":"The \"diagram as code\" approach is common in modern societies."},
-   {"s":"The architecture is not affected by the legal requirements for the storage of personal data.","a":false,"e":"It affects: the choice of hosting, backup and cloud services is dependent on this requirement."}]
+  [{"s":"At the physical level the specific DBMS, server and indexes are chosen.","a":true,"e":"The physical model is the implementation level."},
+   {"s":"In the Agile methodology there is no design at all.","a":false,"e":"Agile also involves design, but iteratively: as much as each iteration needs."},
+   {"s":"An architect makes decisions about the main parts of a system and the relationships between them.","a":true,"e":"Architecture is the set of important decisions that are expensive to change."},
+   {"s":"With PlantUML you can write a diagram as text and store it in Git.","a":true,"e":"The “diagram as code” approach is widely used by modern teams."},
+   {"s":"Legal requirements on where personal data is stored do not affect the architecture.","a":false,"e":"They do: the choice of hosting, backups and cloud services depends on this requirement."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"What is an information system?","o":["People, processes, data, software and tools","Software only","Server and network only","Database only"],"a":0,"e":"IT is a socio-technical system: in addition to technology, people and processes are also part of it."},
-   {"q":"Which activity answers the question \"What should a service do?\"","o":["Tahlil","Loyihalash","Kodlash","Joylashtirish"],"a":0,"e":"Analysis is a problem area, it's a question of why."},
-   {"q":"What is the main feature of a conceptual model?","o":["Technology-independent, in the language of business","Contains explicit SQL commands","Displays the server configuration","Programmers only"],"a":0,"e":"The conceptual model is abstract enough that the client can understand it."},
-   {"q":"To what extent are indexes, partitions and the specific DBMS version selected?","o":["Fizik","Konseptual","Mantiqiy","Biznes"],"a":0,"e":"These are the details of implementation physical level."},
-   {"q":"What is architecture?","o":["The main components of a system, the relationships between them and the set of important decisions","Interfeys ranglari","Programming language syntax","Number of records in the database"],"a":0,"e":"Architecture Structural decisions that are the most expensive to change."},
-   {"q":"Depending on the stage at which a fault is found, what's the right idea about the cost of fixing it?","o":["The later you find it, the more expensive","Not Stage Dependent","Cheapest in operation","Expensive only in testing"],"a":0,"e":"A delayed error requires changes to code, data, tests and documentation."},
-   {"q":"The interface prototype is the main result of what role?","o":["UX/UI designer","DBA","DevOps engineer","Loyiha menejeri"],"a":0,"e":"Prototypes and mockups UX designer work."},
-   {"q":"GOST 34.602 hujjati nimaga bag‘ishlangan?","o":["To the technical assignment to create an automated system","Ma’lumotlarni shifrlashga","Syntax of the programming language","Tarmoq kabellariga"],"a":0,"e":"GOST 34.602 — texnik topshiriq (TT) tarkibi va mazmuni."},
-   {"q":"Which tool allows you to write a diagram as text (code)?","o":["PlantUML","Figma","Microsoft Paint","Excel"],"a":0,"e":"PlantUML and Mermaid diagram as code."},
-   {"q":"What's one of the key lessons from NHS NPfIT?","o":["Not involving users in the design makes a system unacceptable","Server is down","The project was too small","Only one developer worked"],"a":0,"e":"A system that was over-designed, which didn't take into account the needs of the user, failed."}]
+  [{"q":"What does an information system consist of?","o":["People, processes, data, software and hardware","Only software","Only the server and network","Only the database"],"a":0,"e":"An IS is a socio-technical system: besides technology, people and processes are also part of it."},
+   {"q":"Which activity answers the question “WHAT must the system do?”","o":["Analytics","Design","Coding","Placing"],"a":0,"e":"Analysis is the problem space, the question “what?”."},
+   {"q":"What is the main feature of a conceptual model?","o":["Independent of technology, in business language","It consists of specific SQL statements","It shows the server configuration","Only programmers can understand it"],"a":0,"e":"A conceptual model is abstract enough for the customer to understand it too."},
+   {"q":"At which level are indexes, partitioning and the exact DBMS version chosen?","o":["Physical","Conceptual","Logical","Business"],"a":0,"e":"These are implementation details: the physical level."},
+   {"q":"What is meant by architecture?","o":["The main parts of a system, their relationships and the important decisions","Interface colours","The syntax of a programming language","The number of records in a database"],"a":0,"e":"Architecture is the structural decisions that are the most expensive to change."},
+   {"q":"Which statement about the cost of fixing an error, depending on the stage where it is found, is correct?","o":["The later it is found, the more it costs","It does not depend on the stage","It is cheapest during operation","It is expensive only during testing"],"a":0,"e":"An error found late requires changes to code, data, tests and documents."},
+   {"q":"Which role's main deliverable is the interface prototype?","o":["UX/UI designer","DBA","DevOps engineer","Project manager"],"a":0,"e":"Prototypes and mock-ups are the UX designer's work."},
+   {"q":"What is the GOST 34.602 document about?","o":["The terms of reference for creating an automated system","Data encryption","The syntax of a programming language","On network cables"],"a":0,"e":"GOST 34.602 covers the structure and content of the terms of reference."},
+   {"q":"Which tool lets you write a diagram as text (code)?","o":["PlantUML","Figma","Microsoft Paint","Excel"],"a":0,"e":"PlantUML and Mermaid are “diagram as code” tools."},
+   {"q":"Which is one of the main lessons of the NHS NPfIT project?","o":["Not involving users in the design makes the system unacceptable to them","There were too few servers","The project was very small","Only one programmer worked on it"],"a":0,"e":"A system designed from the top down, ignoring users' needs, failed."}]
   </script></div>
 </section>
 
@@ -1124,7 +1124,7 @@ Oqituvchi --> (Baho qo‘yish)
     <li>In draw.io or PlantUML, draw a conceptual-level sketch of the system (main objects and relationships).</li>
   </ol>
   <div class="w-variant" data-title="Individual task: the domain for the project charter"><script type="application/json">
-  ["Electronic book delivery system of the University library","Student accommodation and payment system","Fitness club subscriptions and schedule system","System of drug residue monitoring in the pharmacy chain","Order and dispatch system of the city taxi service","Reservation system for hotel rooms","Electronic school diary and communication system with parents","Online system for the sale of cinema tickets","Warehouse and trading system of construction materials store","System for acceptance of utility charges and metering indicators","The system of recruitment portal (vacation and resume)","Auto service repair orders and spare parts system"]
+  ["University library e-book lending system","Student dormitory accommodation and payment system","Fitness club membership and class schedule system","Medicine stock tracking system for a pharmacy chain","City taxi service ordering and dispatch system","Hotel room booking system","School electronic diary and parent communication system","Online cinema ticket sales system","Building materials store warehouse and sales system","System for utility payments and meter reading submission","Job portal system (vacancies and CVs)","Car service repair order and spare parts system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1346,7 +1346,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1469,7 +1469,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

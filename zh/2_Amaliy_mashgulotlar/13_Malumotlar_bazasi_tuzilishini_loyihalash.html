@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/13_Malumotlar_bazasi_tuzilishini_loyihalash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "数据库结构设计", "lead": "今天我们绘制诊所排队系统的<b>数据库蓝图</b>：从需求中提取实体，确定属性和键，明确联系的基数，并按 1NF → 2NF → 3NF 的步骤把“一张庞大的 Excel 表”改造成清晰的结构。成果是你项目的 ER 图和表清单，下一次实践课它们将变成 CREATE TABLE 语句。", "duration": "2 个学时（80 分钟）", "goals": ["从应用领域描述中提取实体（entity）、属性和联系", "为每个实体选择主键并布置外键", "论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N", "找出函数依赖，并将表规范化到1NF、2NF和3NF", "用SQL查询演示插入异常、更新异常和删除异常", "为自己的项目制作ER图和数据字典工件"], "plan": ["数据库结构设计"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "atl", "title": "数据库结构设计", "lead": "今天我们绘制诊所排队系统的<b>数据库蓝图</b>：从需求中提取实体，确定属性和键，明确联系的基数，并按 1NF → 2NF → 3NF 的步骤把“一张庞大的 Excel 表”改造成清晰的结构。成果是你项目的 ER 图和表清单，下一次实践课它们将变成 CREATE TABLE 语句。", "duration": "2课时（80分钟）", "goals": ["从应用领域描述中提取实体（entity）、属性和联系", "为每个实体选择主键并布置外键", "论证联系的基数（1:1、1:N、M:N），并用中间实体分解 M:N", "找出函数依赖，并将表规范化到1NF、2NF和3NF", "用SQL查询演示插入异常、更新异常和删除异常", "为自己的项目制作ER图和数据字典工件"], "plan": ["数据库结构设计"], "file": "13_Malumotlar_bazasi_tuzilishini_loyihalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">本次实践课所依托的 8 个术语。先自己给每个术语下定义，再翻开卡片。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"实体 （entity，essence） 是指一个事物.","d":"系统需要存储数据的可分离对象类别： <b>一个病人</b>, <b>医生 的</b>, <b>接收</b>. 转换为一个表."},
-   {"t":"Atribut (attribute)","d":"Mohiyatning xossasi: bemorning F.I.Sh., telefoni, tug‘ilgan sanasi. Jadvalda ustunga aylanadi."},
-   {"t":"主键 （PK）","d":"Har bir yozuvni yagona aniqlaydigan atribut(lar): <code>bemor_id</code>. Takrorlanmaydi va bo‘sh bo‘lmaydi."},
-   {"t":"外部密钥 （FK）","d":"Boshqa jadvalning PK siga havola qiluvchi ustun: <code>qabul.bemor_id → bemor.bemor_id</code>. Bog‘lanishni amalga oshiradi."},
-   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir tomondagi bitta yozuvga ikkinchi tomondan nechta yozuv mos kelishi: 1:1, 1:N, M:N."},
-   {"t":"函数关系 （FD）","d":"<code>A → B</code>： A 的值是 B 唯一的定义. <code>bemor_id → telefon</code>，但没有 <code>telefon ↛ tashxis</code>."},
-   {"t":"Normalizatsiya (normalization)","d":"为了消除重复和异常 ，根据FD来分割表： 1NF → 2NF → 3NF （→ BCNF）."},
-   {"t":"Anomaliya (anomaly)","d":"由于错误的结构导致的问题：添加 （新医生不能在没有接诊的情况下被录取），更新 （电话会在某个地方发生变化），删除 （最后一次接诊时 ，医生也消失了）."}
+   {"t":"实体（entity）","d":"系统需要保存数据的、可相互区分的一类对象：<b>Bemor</b>、<b>Shifokor</b>、<b>Qabul</b>。它变成表。"},
+   {"t":"属性（attribute）","d":"实体的特性：患者的姓名、电话、出生日期。在表中变成列。"},
+   {"t":"主键（primary key，PK）","d":"唯一标识每条记录的属性（组）：<code>bemor_id</code>。不重复且不为空。"},
+   {"t":"外键（foreign key，FK）","d":"引用另一张表 PK 的列：<code>qabul.bemor_id → bemor.bemor_id</code>。它实现了联系。"},
+   {"t":"基数（cardinality）","d":"联系中一方的一条记录对应另一方多少条记录：1:1、1:N、M:N。"},
+   {"t":"函数依赖（FD）","d":"<code>A → B</code>：A 的值唯一决定 B。<code>bemor_id → telefon</code>，但 <code>telefon ↛ tashxis</code>。"},
+   {"t":"规范化（normalization）","d":"依据函数依赖拆分表、消除冗余和异常的过程：1NF → 2NF → 3NF（→ BCNF）。"},
+   {"t":"异常（anomaly）","d":"结构不当引起的问题：插入异常（没有就诊记录就无法录入新医生）、更新异常（电话只在一处被修改）、删除异常（删掉最后一条就诊记录，医生也随之消失）。"}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a13-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
+        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">概念</text>
         <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER 模型</text>
         <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
         <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">“存什么？”</text>
@@ -711,10 +711,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在绘制 ER 模型时，首先需要确定使用哪个 MBBT （PostgreSQL 或 MySQL）.","a":false,"e":"模拟模型 <b>概念性的</b> 层是技术独立的，在物理设计中选择了MBBT."},
-   {"s":"Bemorning F.I.Sh. birlamchi kalit uchun yaxshi tanlov.","a":false,"e":"名称可能会重复，也可能会改变.<code>bemor_id</code>） 或稳定的自然密钥 （JShShIR）."},
-   {"s":"M:N bog‘lanish relyatsion modelda oraliq (bog‘lovchi) jadval orqali amalga oshiriladi.","a":true,"e":"Masalan, Bemor M:N Shifokor bog‘lanishi <b>Qabul</b> jadvali orqali: unda ikkala FK bor."},
-   {"s":"一个归纳为3NF的基础总是最快.","a":false,"e":"3NF yaxlitlik va to‘g‘rilikni ta’minlaydi; ba’zan hisobotlar uchun ongli ravishda denormalizatsiya qilinadi. Lekin bu — asoslangan qaror bo‘lishi kerak."}]
+  [{"s":"绘制 ER 模型前必须先确定使用哪种 DBMS（PostgreSQL 还是 MySQL）。","a":false,"e":"ER 模型是<b>概念</b>层，与技术无关。DBMS 在物理设计阶段选择。"},
+   {"s":"患者姓名是主键的好选择。","a":false,"e":"姓名会重复，也可能改变。应选代理键（<code>bemor_id</code>）或稳定的自然键（个人身份号码 JShShIR）。"},
+   {"s":"M:N 联系在关系模型中通过中间（连接）表实现。","a":true,"e":"例如，Bemor M:N Shifokor 联系通过 <b>Qabul</b> 表实现：其中包含两个 FK。"},
+   {"s":"规范到 3NF 的数据库总是运行最快。","a":false,"e":"3NF 保证完整性和正确性；有时为了报表会有意反规范化。但这必须是有依据的决定。"}]
   </script></div>
 </section>
 
@@ -819,14 +819,14 @@ code{color:var(--accent)}
     var w=document.getElementById('a13-kard'); if(!w) return;
     var OPT=['1:1','1:N','M:N'];
     var D=[
-      ['Mutaxassislik — Shifokor','Har bir shifokorning bitta asosiy mutaxassisligi bor; bir mutaxassislikda ko‘p shifokor.',1,'在医生表中，FK （mutax_id） 位于多的边.'],
-      ['Bemor — Qabul','Bemor ko‘p marta yoziladi; har bir qabul bitta bemorniki.',1,'在FK （bemor_id） 接收表中'],
-      ['Bemor — Shifokor','病人看不同医生，医生看不同患者.',2,'M:N — to‘g‘ridan-to‘g‘ri amalga oshirilmaydi, Qabul oraliq jadvali orqali yechiladi.'],
-      ['Xona — Qabul','Bir xonada kun bo‘yi ko‘p qabul o‘tadi; qabul bitta xonada.',1,'在FK （房间_号） 招生表上.'],
-      ['医生用户帐户 （登录）','每个医生只能使用一个账户登录，而这个帐户只有一位医生.',0,'1:1 — FK istalgan tomonda UNIQUE cheklov bilan; jadvallarni birlashtirish ham mumkin, lekin xavfsizlik uchun ko‘pincha ajratiladi.'],
-      ['收到支付票','每次接待，我们都会发出一张支票.',0,'1:1 — chek jadvalida qabul_id UNIQUE FK.'],
-      ['接收  药物 （食谱）','Bir qabulda bir nechta dori yoziladi; bir dori ko‘p qabullarda yoziladi.',2,'M:N — oraliq «retsept» jadvali (qabul_id, dori_id, doza).'],
-      ['医生工作时间表 （班次）','Shifokorning haftalik ko‘p smenasi bor; smena bitta shifokorga tegishli.',1,'在FK （doctor_id） 工作表中.']
+      ['Mutaxassislik — Shifokor','每位医生有一个主专业；一个专业有多位医生。',1,'FK（mutax_id）放在 Shifokor 表——“多”端。'],
+      ['患者——就诊','患者多次预约；每次就诊属于一名患者。',1,'FK（bemor_id）放在 Qabul 表。'],
+      ['患者——医生','患者看不同的医生，医生接诊不同的患者。',2,'M:N 不能直接实现，需通过中间表 Qabul 解决。'],
+      ['诊室——就诊','一个诊室一天内进行多次就诊；一次就诊在一个诊室。',1,'FK（xona_raqami）放在 Qabul 表。'],
+      ['Shifokor — Foydalanuvchi 账户（登录名）','每位医生有一个登录系统的账户，账户只属于一位医生。',0,'1:1——FK 放在任一方并加 UNIQUE 约束；也可以合并两张表，但出于安全考虑通常分开。'],
+      ['Qabul — 缴费小票','每次就诊开一张小票，小票属于一次就诊。',0,'1:1——chek 表中的 qabul_id 是 UNIQUE FK。'],
+      ['Qabul — Dori（处方）','一次就诊可开多种药；一种药会在多次就诊中开出。',2,'M:N——中间表“retsept”（qabul_id, dori_id, doza）。'],
+      ['Shifokor — 排班表（班次）','医生每周有多个班次；一个班次属于一位医生。',1,'FK（shifokor_id）放在 Smena 表。']
     ];
     var ans={}, list=w.querySelector('.a13-list'), sc=w.querySelector('.a13-sc');
     function render(){
@@ -843,10 +843,10 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').onclick=function(){
       var ok=0;
       list.querySelectorAll('.a13-row').forEach(function(r){ var i=+r.dataset.i, d=D[i], e=r.querySelector('.a13-ex');
-        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='Javob tanlanmagan.'; return; }
-        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ To‘g‘ri. '+d[3]; }
-        else { r.className='a13-row bad'; e.textContent='✗ Bu yerda '+OPT[d[2]]+'. '+d[3]; } });
-      sc.textContent=ok+' / '+D.length+(ok===D.length?' 所有链接都是正确的':'');
+        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='未选择答案。'; return; }
+        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ 正确。 '+d[3]; }
+        else { r.className='a13-row bad'; e.textContent='✗ 这里 '+OPT[d[2]]+'. '+d[3]; } });
+      sc.textContent=ok+' / '+D.length+(ok===D.length?' ——所有联系都正确':'');
     };
     w.querySelector('.a13-rst').onclick=function(){ ans={}; sc.textContent=''; render(); };
     render();
@@ -922,20 +922,20 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <script>
   (function(){
     var w=document.getElementById('a13-norm'); if(!w) return;
-    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Qabul'];
+    var T=['Bemor','Shifokor','Mutaxassislik','Xona','验收'];
     var K=[['bemor_id',0,1],['shifokor_id',1,1],['mutax_id',1,0],['mutax_id',2,1],['xona_raqami',3,1],['qabul_id',4,1],['bemor_id',4,0],['shifokor_id',4,0],['xona_raqami',4,0]];
     var A=[
-      ['bemor_fio',0,'患者_id → 患者_fio. 如果是接收： 接收_id → 病人_id → 患者 _fio 变态'],
-      ['bemor_tel',0,'电话是病人打的，而不是医生接收的：否则每次诊断都会重复.'],
-      ['tugilgan_sana',0,'仅依赖于病人的id'],
-      ['shifokor_fio',1,'医生_id → 医生_fio.'],
-      ['mutax_nomi',2,'医生_id → 专家_id → 专业_name：是过渡性的，因此是一个单独的表格.'],
-      ['narx',2,'根据业务规则，价格取决于专业.如果保持在接收更新异常 （150 000 / 180 000）.'],
-      ['qavat',3,'room_number → floor. 如果是接待，每次都会重复一次.'],
-      ['sana',4,'接收的属性：接收_id → 日期'],
-      ['vaqt',4,'接收本身的特性.'],
-      ['holat',4,'每个接收的状态是不同的：到达/未到达.'],
-      ['tashxis',4,'诊断是在特定的接受，而不是病人的常态属性.']
+      ['bemor_fio',0,'bemor_id → bemor_fio。如果放在 Qabul 中：qabul_id → bemor_id → bemor_fio——传递依赖。'],
+      ['bemor_tel',0,'电话属于患者而不属于就诊：否则每次就诊都会重复记录电话。'],
+      ['tugilgan_sana',0,'只依赖于 bemor_id。'],
+      ['shifokor_fio',1,'shifokor_id → shifokor_fio。'],
+      ['mutax_nomi',2,'shifokor_id → mutax_id → mutax_nomi：传递依赖，因此单独建表。'],
+      ['narx',2,'按业务规则，价格取决于专业。若存放在就诊记录中——会产生更新异常（150 000 / 180 000）。'],
+      ['qavat',3,'xona_raqami → qavat。如果放在 Qabul 中，每次就诊都会重复。'],
+      ['sana',4,'就诊本身的特性：qabul_id → sana。'],
+      ['vaqt',4,'就诊本身的特性。'],
+      ['holat',4,'每次就诊状态各自独立：到诊 / 未到诊。'],
+      ['tashxis',4,'诊断是在某次具体就诊中作出的，并非患者的“固定”属性。']
     ];
     var place={}, pk={}, sel=null;
     var pool=w.querySelector('.a13-pool'), bins=w.querySelector('.a13-bins'), fb=w.querySelector('.a13-fb'), sc=w.querySelector('.a13-sc2');
@@ -943,24 +943,24 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
     function render(){
       pool.innerHTML=''; var left=0;
       A.forEach(function(a,i){ if(place[i]==null){ left++; var b=btn(a[0],sel===i?'sel':''); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b);} });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">所有属性都已安装. 查看您是否已经选择了PK，然后点击"检查".</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">所有属性已放置完毕。请确认已标记各 PK，然后点击“检查”。</span>';
       bins.innerHTML='';
       T.forEach(function(t,ti){
         var d=document.createElement('div'); d.className='a13-bin'; d.innerHTML='<h5>'+t+'</h5>';
         K.forEach(function(k,ki){ if(k[1]!==ti) return; var b=btn((pk[ki]?'PK ':'FK? ')+k[0],'a13-k'+(pk[ki]?' pk':'')); b.dataset.k=ki;
           b.onclick=function(e){ e.stopPropagation(); pk[ki]=!pk[ki]; render(); }; d.appendChild(b); });
         A.forEach(function(a,i){ if(place[i]===ti){ var b=btn(a[0]); b.dataset.a=i; b.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(b);} });
-        d.onclick=function(){ if(sel==null){ fb.textContent='首先选择上方的属性卡 （按键将取代 PK）.'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='请先在上方选择一张属性卡片（点击键列则是切换 PK 标记）。'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
         bins.appendChild(d);
       });
     }
     w.querySelector('.a13-chk2').onclick=function(){
       var ok=0, tot=A.length+K.length, msg=[];
       A.forEach(function(a,i){ if(place[i]===a[1]) ok++; else msg.push('✗ '+a[0]+' → '+T[a[1]]+' jadvali: '+a[2]); });
-      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'这是一个表的PK （它唯一确定每条记录）.':'这里是FK：链接到另一个表，它可以在这里重复.')); });
+      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'是该表的 PK（唯一标识每条记录）。':'是 FK：指向另一张表的引用，在这里可以重复。')); });
       bins.querySelectorAll('.a13-c').forEach(function(c){ if(c.dataset.a!=null){ var i=+c.dataset.a; c.classList.add(place[i]===A[i][1]?'ok':'bad'); } else if(c.dataset.k!=null){ var ki=+c.dataset.k; c.classList.add(!!pk[ki]===!!K[ki][2]?'ok':'bad'); } });
       sc.textContent=ok+' / '+tot;
-      if(ok===tot) fb.innerHTML=':ik-kubok: Sxema 3NF da! Har bir kalit bo‘lmagan atribut «kalitga, butun kalitga va faqat kalitga» bog‘liq. Qabul jadvalida faqat o‘z xossalari va 3 ta FK qoldi.';
+      if(ok===tot) fb.innerHTML=':ik-kubok: 模式已达到 3NF！每个非键属性都依赖于“键、整个键、且只依赖于键”。Qabul 表中只剩它自身的特性和 3 个 FK。';
       else fb.innerHTML=msg.join('<br>');
     };
     w.querySelector('.a13-rst2').onclick=function(){ place={}; pk={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
@@ -972,10 +972,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="设计者的决策"><script type="application/json">
-  [{"t":"Yoshni saqlash","task":"<p>在病例表中 <code>tugilgan_sana</code> 在同一个 <code>yosh</code> 现在，我想要添加一个列：\"在报告中方便\".</p>","predict":{"q":"作为一个设计师，你怎么看呢？","o":["不必：年龄从出生日起计算 ，一年后过时","这两种想法都很好","只是保持年轻，不需要日期","应该将年龄单独列在表中"],"a":0},"result":"<b>导数属性</b> 没有存储.","why":"<code>tugilgan_sana → yosh</code> 随着时间的推移，函数式关系会变化.如果它被保存下来，那么明天就错了.","more":"年龄在查询或视图 （VIEW） 中计算. 异常：如果计算非常昂贵，则使用智能变态和更新机制."},
-   {"t":"Narx qayerda?","task":"<p>诊所每年都会提高价格. 会计部门要求：去年的招生必须以去年的价格报表</p>","predict":{"q":"如何保持价格？","o":["专业的当前价格 + 收费_金额 （当时的价值）","Faqat Mutaxassislikda","只有在招生处，而不是专业","完全不保存价格"],"a":0},"result":"但两者都是 <b>不同的事实</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"这就是\"快照\"的原理，即支票和订单行上的价格总是这样保存."},
-   {"t":"Ikki telefon","task":"<p>有的患者给出了两个电话号码. <code>telefon1</code>, <code>telefon2</code> 现在已经添加了两列.</p>","predict":{"q":"这违反了什么正常形式？","o":["1NF （重复组）","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
-   {"t":"Konsilium","task":"<p>诊所开设了一项新服务：在复杂的病例中，每次接待有两到三名医生.</p>","predict":{"q":"在ER模型中，什么会发生变化？","o":["Qabul — Shifokor bog‘lanishi M:N bo‘ladi va oraliq jadval kerak","什么都不会改变","将医生_id2 ，医生_id3 添加到接收","删除医生日期"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"商业规则改变了枢机变化. physician_id2/3 的列违反了1NF","more":"因此 ，红衣主教与 <b>通过句子</b> 每次诊所只有一位医生？"}]
+  [{"t":"存储年龄","task":"<p>程序员想在 Bemor 表中除 <code>tugilgan_sana</code> 外再加一个 <code>yosh</code> 列：“出报表方便”。</p>","predict":{"q":"作为设计者，你怎么看？","o":["不需要：年龄由出生日期算出，一年后就过时","好主意，两个都要","只保留年龄，不需要日期","应把年龄放到单独的表中"],"a":0},"result":"<b>派生属性</b>不存储。","why":"这是函数依赖 <code>tugilgan_sana → yosh</code>，而且它还随时间变化。一旦存储，明天就会出错。","more":"年龄在查询或视图（VIEW）中计算。例外：如果计算代价很高，可有意反规范化并配套更新机制。"},
+   {"t":"价格在哪里？","task":"<p>诊所每年涨价。财务部门要求：“去年的就诊在报表中必须按去年的价格显示”。</p>","predict":{"q":"价格应如何存储才正确？","o":["Mutaxassislik 中存现价 + Qabul 中存“tolangan_summa”（当时的金额）","只存在 Mutaxassislik 中","只存在 Qabul 中，Mutaxassislik 中不存","完全不存价格"],"a":0},"result":"两者都要——但它们是<b>不同的事实</b>。","why":"Mutaxassislik.narx 是“现行收费标准”。Qabul.tolangan_summa 是“本次就诊实收金额”，以后不再改变。这不是冗余：它们是两个不同的函数依赖。","more":"这就是保存历史值（snapshot）的原则。小票和订单行中的价格总是这样保存。"},
+   {"t":"两个电话号码","task":"<p>部分患者提供两个电话号码。表中增加了 <code>telefon1</code>、<code>telefon2</code> 两列。</p>","predict":{"q":"这违反了哪个范式？","o":["1NF（重复组）","2NF","3NF","都不是"],"a":0},"result":"违反了 <b>1NF</b>。","why":"telefon1、telefon2 是含义相同的重复组。出现第三个号码就得改模式；查询也要查两列。","more":"解决办法：建 <code>bemor_telefon(bemor_id, telefon, turi)</code> 表，1:N 联系。"},
+   {"t":"Konsilium","task":"<p>诊所推出新服务：疑难病例中一次就诊有 2–3 位医生参与。</p>","predict":{"q":"ER 模型要做什么改变？","o":["Qabul — Shifokor 联系变为 M:N，需要中间表","什么都不会改变","给 Qabul 增加 shifokor_id2、shifokor_id3","删除 Shifokor 表"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"业务规则变了——基数也就变了。shifokor_id2/3 列会违反 1NF。","more":"因此要用<b>完整的句子</b>与客户确认基数：“一次就诊总是只有一位医生吗？”"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -997,40 +997,40 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <p class="lead-p">9 道题由易到难。第 1–8 题自动批改，第 9 题是你项目的“数据模型”成果。</p>
 
   <div class="w-match" data-title="1. 情形与被违反的范式"><script type="application/json">
-  [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF： 非原子值"],
-   ["学生表中的科目1_ball，科目2_ball，科目3_ball列","1NF： 一个重复组"],
-   ["关键 （student_id， fan_id），属性是学生_fio","2NF： 关键的部分依赖性"],
-   ["关键 （订单_id ，产品_id），属性产品_名称","2NF： 产品_名称仅与产品_ id相关"],
-   ["医生表中的专业_id和专业_name","3NF： 过渡关系"],
-   ["在航班表中显示巴士号和巴士号码","3NF：容量取决于公共汽车，而不是线路"],
-   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","没有错误： 3NF"]]
+  [["患者单元格中为“90 111 22 33, 93 444 55 66”","1NF：非原子值"],
+   ["Talaba 表中有 fan1_ball、fan2_ball、fan3_ball 列","1NF：重复组"],
+   ["键（talaba_id, fan_id），属性 talaba_fio","2NF：依赖于复合键的一部分"],
+   ["键（buyurtma_id, mahsulot_id），属性 mahsulot_nomi","2NF：mahsulot_nomi 只依赖于 mahsulot_id"],
+   ["Shifokor 表中有 mutax_id 和 mutax_nomi","3NF：传递依赖"],
+   ["Reys 表中有 avtobus_raqami 和 avtobus_sigimi","3NF：容量取决于客车而非班次"],
+   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","无违反：3NF"]]
   </script></div>
 
   <div class="w-tf" data-title="2. 键与联系"><script type="application/json">
-  [{"s":"主键可以接受NULL值，如果记录还不完整.","a":false,"e":"PK 总是明确的和唯一的：如果 NULL，则记录无法被检测 （实体完整性）."},
-   {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
-   {"s":"学生的个人识别号 （PIN） 可以成为自然密钥候选.","a":true,"e":"它是单一的，稳定的.但是个性通常被用来作为一个假钥匙PK，而 JSHIR则是一个唯一的替代密码."},
-   {"s":"电话号码是患者的第一钥匙.","a":false,"e":"没有数字共享，每个家庭都使用同一个号码."},
-   {"s":"间隔表的 PK 是一个包含两个 FK 的关键.","a":true,"e":"Masalan, retsept(qabul_id, dori_id). Yoki sun’iy id + (qabul_id, dori_id) UNIQUE."},
-   {"s":"如果一个PK表只有一个列，并且它在1NF中，那么它也会在2NF中.","a":true,"e":"部分关联只能存在于内容密钥中."}]
+  [{"s":"如果记录尚未填写完整，主键可以取 NULL 值。","a":false,"e":"PK 总是确定且唯一的：若为 NULL 就无法标识记录（实体完整性）。"},
+   {"s":"在 1:N 联系中，外键放在“多”端的表中。","a":true,"e":"Qabul.bemor_id 每次就诊只有一个值。在患者记录中写就诊列表会违反 1NF。"},
+   {"s":"学生的个人身份号码（JShShIR）可以作为自然键候选。","a":true,"e":"它唯一且稳定。但属于个人信息——通常用代理键做 PK，而 JShShIR 作为 UNIQUE 备用键。"},
+   {"s":"电话号码是患者的理想主键。","a":false,"e":"号码会更换，家庭成员还会共用一个号码——既不唯一也不稳定。"},
+   {"s":"中间表的 PK 通常是由两个 FK 组成的复合键。","a":true,"e":"例如 retsept(qabul_id, dori_id)。或代理 id + (qabul_id, dori_id) UNIQUE。"},
+   {"s":"如果表的 PK 是单列且处于 1NF，那么它也处于 2NF。","a":true,"e":"部分依赖只可能出现在复合键中。"}]
   </script></div>
 
   <div class="w-quiz" data-title="3. 基数与键"><script type="application/json">
-  [{"q":"哈米斯：一个学生学习多个学科，一组学生学习多种学科，每对都有自己的分数.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","学生表中的科目列表列","在科目表中的student_id列","一个共用的表"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
-   {"q":"葡萄：每个订单都来自一个客户，那个客户有很多订单.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
-   {"q":"公共汽车站：一班乘客可以购买多张机票，而这是一张通往同一条航线的机票. 一个乘客可以获得多张机票. 那么乘客和列车之间有什么联系呢？","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
-   {"q":"什么属性 <b>分数式</b> 而通常不会被保存下来？","o":["订单总额 （从行数计算）","Mahsulot narxi","患者的出生日期","航班起飞时间"],"a":0,"e":"Jami = SUM(soni × narx). Faqat hisobot tezligi kerak bo‘lsa, ongli ravishda saqlanadi."},
-   {"q":"哪一个 <b>人造的</b> 替代密钥是什么？","o":["自动加载接收_ id","护照序列和编号","汽车国家号码","ISBN"],"a":0,"e":"假钥匙没有商业意义，只是一个数字来识别用户."}]
+  [{"q":"HEMIS：学生修多门课程，课程有很多学生修读，每一对都有一个成绩。应采用什么结构？","o":["Talaba、Fan 和中间表 Baho(talaba_id, fan_id, ball)","Talaba 表中设课程列表列","Fan 表中设 talaba_id 列","一个共用的表"],"a":0,"e":"M:N + 联系属性（分数）→ 中间表。"},
+   {"q":"Uzum：每个订单属于一位买家，买家有很多订单。FK 放在哪里？","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","在两个表中","在单独的表中"],"a":0,"e":"1:N——FK 在“多”端，即订单中。"},
+   {"q":"汽车站：一个班次有多张票，一张票对应一个班次。一名乘客会买多张票。Yo‘lovchi 与 Reys 之间是什么联系？","o":["M:N，通过“机票”","1:1","1:N，外键在“航班”一方","没有联系"],"a":0,"e":"Chipta 是解决 Yo‘lovchi 与 Reys 之间 M:N 联系的实体（带座位、价格等属性）。"},
+   {"q":"哪个属性是<b>派生</b>属性、通常不存储？","o":["订单总金额（由订单行计算）","商品价格","患者出生日期","班次发车时间"],"a":0,"e":"总额 = SUM(数量 × 价格)。只有当报表速度需要时才有意存储。"},
+   {"q":"下列哪个是<b>代理</b>（surrogate）键？","o":["自增的 qabul_id","护照系列和号码","汽车车牌号","ISBN"],"a":0,"e":"代理键是没有业务含义、仅为标识而生成的编号。"}]
   </script></div>
 
   <div class="w-order" data-title="4. 数据库结构设计的步骤"><script type="application/json">
-  ["主题领域的描述和要求",
-   "分离特征 （种）",
-   "确定每个实体的属性和初级密钥",
-   "查找连接和它们的枢纽关系",
-   "M:N bog‘lanishlarni oraliq mohiyatlar bilan yechish, FK larni joylash",
-   "将函数式关系写成3NF",
-   "创建数据字典并与客户批准模型"]
+  ["收集问题域描述和需求",
+   "提取实体（名词）",
+   "确定每个实体的属性和主键",
+   "确定联系及其基数",
+   "用中间实体解决 M:N 联系并放置 FK",
+   "写出函数依赖，把表规范到 3NF",
+   "编制数据字典并与客户确认模型"]
   </script></div>
 
   <div class="w-sql" data-title="5. 提取患者名单" data-rows="5" data-desc="从旧登记簿中查出不重复的患者名单：bemor_id、bemor_fio（暂时不需要电话——它互相矛盾）。按 bemor_id 排序。">
@@ -1142,7 +1142,7 @@ ORDER BY q.qabul_id;
   <h2>Boss level</h2>
   <div class="boss">
     <h3>终极关卡：规范化汽车站售票登记簿</h3>
-    <p>汽车站多年来用一张 <code>chipta_jurnal</code> 表记录售票：<code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>。FD 如下：<code>chipta_id → hamma narsa</code>、<code>reys_kodi → yonalish, jonash</code>、<code>pasport → yolovchi_fio</code>。用 <code>CREATE TABLE … AS SELECT DISTINCT …</code> 创建 3NF 的三张表：<b>reys(reys_kodi, yonalish, jonash)</b>、<b>yolovchi(pasport, fio)</b>、<b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b>——列名必须与此完全一致。<span class="xp">+50 XP</span></p>
+    <p>汽车站多年来用一张 <code>chipta_jurnal</code> 表记录售票：<code>chipta_id, reys_kodi, yonalish, jonash, pasport, yolovchi_fio, orindiq, narx</code>。FD 如下：<code>chipta_id → 所有属性</code>、<code>reys_kodi → yonalish, jonash</code>、<code>pasport → yolovchi_fio</code>。用 <code>CREATE TABLE … AS SELECT DISTINCT …</code> 创建 3NF 的三张表：<b>reys(reys_kodi, yonalish, jonash)</b>、<b>yolovchi(pasport, fio)</b>、<b>chipta(chipta_id, reys_kodi, pasport, orindiq, narx)</b>——列名必须与此完全一致。<span class="xp">+50 XP</span></p>
     <p><b>提示：</b><code>yolovchi_fio AS fio</code> 可给列起新名字。系统会检查各表的行数、列名，以及三张表 JOIN 后能否还原全部车票。</p>
     <div class="w-sql" data-title="售票登记簿规范化到 3NF" data-rows="10" data-tekshir="SELECT (SELECT count(*) FROM reys) AS r, (SELECT count(*) FROM yolovchi) AS y, (SELECT count(*) FROM chipta) AS c, (SELECT group_concat(name, ',') FROM pragma_table_info('yolovchi')) AS yu, (SELECT group_concat(name, ',') FROM pragma_table_info('chipta')) AS cu, (SELECT count(*) FROM chipta c JOIN reys r ON r.reys_kodi = c.reys_kodi JOIN yolovchi y ON y.pasport = c.pasport) AS j">
     <script type="text/plain" class="baza">
@@ -1172,11 +1172,11 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪个层面的ER模型是独立于UNWTO和与客户讨论的？","o":["Konseptual","Fizik","Indekslar darajasi","Tranzaksiyalar darajasi"],"a":0,"e":"概念模型是没有技术的答案，它不包括\"为什么要保存？\""},
-   {"q":"如果表是3NF，它缺少哪个条件：在2NF，但 <code>shifokor_id → mutax_id → mutax_nomi</code> 你有没有？","o":["丢失过渡关系","Atomar qiymatlar","添加一个 PK","Indeks qo‘shish"],"a":0,"e":"通过 mutax_id 将 mutax_name 与关键相关的  排在一个单独的表中."},
-   {"q":"Bemor M:N Shifokor bog‘lanishi qanday amalga oshiriladi?","o":["接待间隔表 （包括病人的ID，医生的ID）","病例表中的医生列","医生表中的 patient_id","整合两个表格"],"a":0,"e":"M:N ikki 1:N ga ajraladi."},
-   {"q":"在旧的杂志上，当小儿医生唯一收件人被删除时，小儿医生的费用也消失了.","o":["O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Yangilash anomaliyasi","Normal holat"],"a":0,"e":"删除一个事实也会删除另一个 （与此无关的） 事实."},
-   {"q":"在开始正常化之前，我们必须写出什么？","o":["函数关系列表","SQL indekslari","Foydalanuvchi interfeysi","Server konfiguratsiyasi"],"a":0,"e":"正常形式是根据 FD 确定的，那么您的 FD 就会成为规范化的推测."}]
+  [{"q":"ER 模型的哪一层独立于 DBMS，并与客户讨论？","o":["概念层","物理","索引层","事务层"],"a":0,"e":"概念模型在不涉及技术的情况下回答“存什么？”。"},
+   {"q":"表要达到 3NF 还缺什么条件：它已是 2NF，但存在 <code>shifokor_id → mutax_id → mutax_nomi</code>？","o":["消除传递依赖","原子值","添加 PK","添加索引"],"a":0,"e":"mutax_nomi 通过 mutax_id 依赖于键——应拆到单独的表中。"},
+   {"q":"Bemor M:N Shifokor 联系如何实现？","o":["中间表 Qabul（含 bemor_id、shifokor_id 两个 FK）","Bemor 表中设医生列","Shifokor 表中设 bemor_id","合并两张表"],"a":0,"e":"M:N 分解为两个 1:N。"},
+   {"q":"在旧登记簿中，删除儿科唯一的一条就诊记录时，儿科的价格也丢失了。这是……","o":["删除异常","插入异常","更新异常","正常情况"],"a":0,"e":"删除一个事实时，另一个（无关的）事实也丢失了。"},
+   {"q":"开始规范化之前必须先写出什么？","o":["函数依赖清单","SQL 索引","用户界面","服务器配置"],"a":0,"e":"范式依据函数依赖来判定——没有函数依赖，规范化就成了猜测。"}]
   </script></div>
 </section>
 
@@ -1198,18 +1198,18 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“数据库设计：创建表及表间联系”</b>（10 学时）。本次实践课完成它的第一部分：为你所选变体中的系统编制 <b>ER 图</b>（至少 5–6 个实体）、<b>数据字典</b>、<b>FD 清单</b>以及 3NF 的依据。下一次实践课你将依据该模型编写 CREATE TABLE 脚本。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["区域车站：航班，公共汽车，司机，乘客，门票，返程.",
-   "家庭诊所：患者，医生，专业，接待，诊断和处方.",
-   "Universitet axborot-resurs markazi: kitoblar, mualliflar (M:N), nusxalar, o‘quvchilar, berish va qaytarish.",
-   "商场的销售员：卖家，产品，类别，订单和订单列.",
-   "每个模块：学生，小组，科目，教师，课程和评分.",
-   "健身俱乐部：会员，订阅类型，教练，训练时间表，参观.",
-   "酒店：房间，类型，客人，预订，费用，附加服务.",
-   "餐饮配送：餐厅，菜单，客户，快递员，订单和包装.",
-   "汽车学校：学生，团队，教练，汽车，实践驾驶课程，考试.",
-   "药房行业：分店，药品，生产商，批发 （有效期），销售.",
-   "城市交通卡：卡片，所有者，补充，验证器，路线和交易.",
-   "信息技术课程中心：课程，模块，教师，听众，小组，费用，证书."]
+  ["州汽车站：班次、客车、司机、乘客、车票、退票。",
+   "家庭门诊部：患者、医生、专业、就诊、诊断、处方。",
+   "大学信息资源中心：图书、作者（M:N）、副本、读者、借出与归还。",
+   "电商平台卖家中心：卖家、商品、类别、订单、订单行。",
+   "HEMIS 模块：学生、班级、课程、教师、教学计划、成绩。",
+   "健身俱乐部：会员、会员卡类型、教练、课程表、到访记录。",
+   "酒店：客房、房型、客人、预订、付款、附加服务。",
+   "外卖配送：餐厅、菜单、顾客、骑手、订单、订单明细。",
+   "驾校：学员、班组、教练、车辆、实车课、考试。",
+   "连锁药店：门店、药品、生产厂家、批次（有效期）、销售。",
+   "城市交通卡：卡片、持卡人、充值、验票机、线路、交易。",
+   "IT 培训中心：课程、模块、教师、学员、班级、缴费、证书。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1406,7 +1406,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1420,7 +1420,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1429,7 +1429,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1552,7 +1552,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

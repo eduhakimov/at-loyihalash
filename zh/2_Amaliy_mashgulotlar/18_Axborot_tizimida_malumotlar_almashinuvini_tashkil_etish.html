@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。", "duration": "2 个学时（80 分钟）", "goals": ["根据具体情况有依据地选择集成方式（文件、共享数据库、API、消息队列）", "设计面向资源的REST API，包括方法、URL和状态码", "依据契约（模式）校验传入的JSON消息", "编写将一个系统的格式转换为另一个系统格式的映射（mapping）", "比较同步通信与异步通信对用户等待时间和可靠性的影响", "实现重试退避（backoff）、幂等性和webhook签名验证"], "plan": ["组织信息系统中的数据交换"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。", "duration": "2课时（80分钟）", "goals": ["根据具体情况有依据地选择集成方式（文件、共享数据库、API、消息队列）", "设计面向资源的REST API，包括方法、URL和状态码", "依据契约（模式）校验传入的JSON消息", "编写将一个系统的格式转换为另一个系统格式的映射（mapping）", "比较同步通信与异步通信对用户等待时间和可靠性的影响", "实现重试退避（backoff）、幂等性和webhook签名验证"], "plan": ["组织信息系统中的数据交换"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">设计数据交换时需要的 8 个术语。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"API (Application Programming Interface)","d":"系统向其他程序提供的正式入口：操作，数据格式和规则集."},
-   {"t":"REST","d":"在 HTTP 上的架构风格： <b>资源 的</b> (<code>/qabullar/15</code>） 和标准 <b>方法：</b> （GET，POST，PUT，PATCH，DELETE），没有状态的查询，标准状态码."},
-   {"t":"JSON","d":"Ma’lumot almashishning matnli formati: <code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>. Inson o‘qiy oladi, deyarli barcha tillarda qo‘llab-quvvatlanadi."},
-   {"t":"协议 （API合同， OpenAPI）","d":"终点，问答图和错误代码都在官方文件中. 这两个团队可以同时依赖它."},
-   {"t":"同步和异步连接","d":"Sinxron — chaqiruvchi javobni kutib turadi (HTTP so‘rov). Asinxron — xabar navbatga qo‘yiladi, qabul qiluvchi uni keyinroq o‘zi oladi; chaqiruvchi kutmaydi."},
-   {"t":"消息队列 / 经纪","d":"Xabarlarni vaqtincha saqlab, qabul qiluvchiga yetkazuvchi oraliq tizim (RabbitMQ, Kafka va h.k.). Ishlab chiqaruvchi va iste’molchini vaqt bo‘yicha ajratadi."},
-   {"t":"Idempotentlik (idempotency)","d":"发送相同的请求多次不会改变结果. <b>密钥的使用</b> 这样一来，我们就能避免两次流失."},
-   {"t":"Webhook","d":"当外部系统发生事件时，它会自动向您的URL发送一个HTTP请求： 101订单已付款. 通常使用签名验证 （HMAC） 来验证."}
+   {"t":"应用程序编程接口（API，Application Programming Interface）","d":"系统向其他程序提供的正式入口：一组操作、数据格式和规则。"},
+   {"t":"REST","d":"基于 HTTP 的架构风格：<b>资源</b>（<code>/qabullar/15</code>）和标准<b>方法</b>（GET、POST、PUT、PATCH、DELETE），无状态请求，标准状态码。"},
+   {"t":"JSON","d":"用于数据交换的文本格式：<code>{\"buyurtma_id\": 101, \"summa\": 185000}</code>。人可阅读，几乎所有语言都支持。"},
+   {"t":"契约（API contract，OpenAPI）","d":"写明端点、请求与响应结构、错误码的正式文档。两个团队依据它并行开发。"},
+   {"t":"同步与异步通信","d":"同步——调用方等待响应（HTTP 请求）。异步——消息放入队列，接收方稍后自行取走；调用方不等待。"},
+   {"t":"消息队列（message queue / broker）","d":"临时存放消息并投递给接收方的中间系统（RabbitMQ、Kafka 等）。它在时间上将生产者与消费者解耦。"},
+   {"t":"幂等性（idempotency）","d":"同一请求发送多次，结果应与发送一次相同。支付中的<b>幂等键</b>可防止重复扣款。"},
+   {"t":"Webhook","d":"事件发生时，外部系统主动向你的 URL 发送 HTTP 请求：“101 号订单已支付”。通常用签名（HMAC）校验真伪。"}
   ]
   </script></div>
 </section>
@@ -675,27 +675,27 @@ code{color:var(--accent)}
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a18-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
         <text x="90" y="26" fill="#FDE68A" font-weight="600">1. 文件交换</text>
-        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">一个</text>
-        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B 时间</text>
+        <rect x="20" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="45" y="61" fill="#EAF4FF">A</text>
+        <rect x="110" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="135" y="61" fill="#EAF4FF">B</text>
         <path d="M72 57H107" stroke="#FDE68A" marker-end="url(#a18-ar)"/><text x="90" y="96" fill="#AFC6E2" font-size="10">夜间 CSV</text>
         <text x="90" y="116" fill="#AFC6E2" font-size="10">简单，但有延迟</text>
 
         <text x="270" y="26" fill="#FDE68A" font-weight="600">2. 共享数据库</text>
-        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">一个</text>
-        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B 时间</text>
+        <rect x="200" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="225" y="61" fill="#EAF4FF">A</text>
+        <rect x="290" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="315" y="61" fill="#EAF4FF">B</text>
         <path d="M245 90h50v28h-50z" fill="none" stroke="#FB7185"/><text x="270" y="108" fill="#FB7185">DB</text>
         <path d="M225 76L255 88M315 76L285 88" stroke="#FB7185"/><text x="270" y="134" fill="#AFC6E2" font-size="10">快，但耦合紧</text>
 
         <text x="450" y="26" fill="#FDE68A" font-weight="600">3. API（RPC/REST）</text>
-        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">一个</text>
-        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B 时间</text>
+        <rect x="380" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="405" y="61" fill="#EAF4FF">A</text>
+        <rect x="470" y="40" width="50" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="495" y="61" fill="#EAF4FF">B</text>
         <path d="M432 52H467" stroke="#FDE68A" marker-end="url(#a18-ar)"/><path d="M467 64H435" stroke="#34D399" marker-end="url(#a18-ar)"/>
         <text x="450" y="96" fill="#AFC6E2" font-size="10">请求 → 响应</text><text x="450" y="116" fill="#AFC6E2" font-size="10">清晰，但 B 必须在运行</text>
 
         <text x="630" y="26" fill="#FDE68A" font-weight="600">4. 消息队列</text>
-        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">一个</text>
+        <rect x="560" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="580" y="61" fill="#EAF4FF">A</text>
         <rect x="610" y="44" width="40" height="26" rx="4" fill="none" stroke="#34D399"/><path d="M618 50v14M626 50v14M634 50v14" stroke="#34D399"/>
-        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B 时间</text>
+        <rect x="660" y="40" width="40" height="34" rx="4" fill="none" stroke="#7DD3FC"/><text x="680" y="61" fill="#EAF4FF">B</text>
         <path d="M600 57h8M650 57h8" stroke="#FDE68A"/>
         <text x="630" y="96" fill="#AFC6E2" font-size="10">A 不用等，B 稍后取走</text><text x="630" y="116" fill="#AFC6E2" font-size="10">健壮，但复杂</text>
 
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   <p>错误码：<b>400</b>——请求错误（校验失败），<b>401</b>——未认证，<b>403</b>——无权限，<b>404</b>——资源不存在，<b>409</b>——冲突（时段已被占用），<b>429</b>——请求过多，<b>5xx</b>——服务器端错误（可以重试）。</p>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"将两个系统连接到一个共同的数据库是最简单，因此也是最好的整合方式.","a":false,"e":"Sodda, lekin bir tizim jadvalni o‘zgartirsa ikkinchisi sinadi; xavfsizlik va mas’uliyat chegarasi yo‘qoladi. Ko‘pincha bu oxirgi variant."},
-   {"s":"GET 请求不能改变资源的状态.","a":true,"e":"GET 安全方法：可以被浏览器，缓存或搜索引擎模拟."},
-   {"s":"最适合成功创建新接收的回复代码是  201 Created.","a":true,"e":"201 和一个新的资源位置或它的图像."},
-   {"s":"在异步通信中，消息队列保证不会丢失信息，因此接收者不需要重复检查.","a":false,"e":"多个队列至少传递一次消息，但接收者必须是idempotent."}]
+  [{"s":"让两个系统连同一个共享数据库是最简单、因而最好的集成方式。","a":false,"e":"虽然简单，但一方改表另一方就会出故障；安全与责任边界也随之丧失。这通常是最后的选择。"},
+   {"s":"GET 请求不应改变资源状态。","a":true,"e":"GET 是安全方法：浏览器、缓存或搜索爬虫可以任意次重复它。"},
+   {"s":"成功创建新预约时，最合适的响应码是 201 Created。","a":true,"e":"返回 201，并附新资源地址（Location）或其表示。"},
+   {"s":"异步通信中消息队列保证消息不丢失，因此接收方不必检查重复。","a":false,"e":"很多队列是“至少一次”（at-least-once）投递——消息可能到达两次。接收方必须幂等。"}]
   </script></div>
 </section>
 
@@ -776,29 +776,29 @@ code{color:var(--accent)}
     function run(){
       var asin=w.querySelector('input[name=a18-m]:checked').value==='a', smsOff=w.querySelector('.a18-sms').checked, logSlow=w.querySelector('.a18-log').checked;
       var TIMEOUT=5000;
-      var S=[['Buyurtma yaratish',120,1],['To‘lov (provayder)',450,1],['存储： 剩余',100,1],['SMS yuborish',smsOff?TIMEOUT:200,0,smsOff],['Logistikaga topshirish',logSlow?3000:300,0,false]];
+      var S=[['创建订单',120,1],['支付（服务商）',450,1],['仓库：锁定库存',100,1],['发送短信',smsOff?TIMEOUT:200,0,smsOff],['移交物流',logSlow?3000:300,0,false]];
       var t=0, bars=[], userWait=0, ok=true, note=[];
       if(!asin){
-        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('SMS-shlyuz '+TIMEOUT/1000+' 整个请求以500个错误结束. 已付款，不清楚订单状态：需要补偿.'); break; } }
+        for(var i=0;i<S.length;i++){ var s=S[i]; bars.push([s[0],t,s[1],s[3]?'#FB7185':'#7DD3FC']); t+=s[1]; if(s[3]){ ok=false; note.push('短信网关 '+TIMEOUT/1000+' 秒超时出错——整个请求以 500 错误结束。钱已扣、订单状态不明：需要补偿。'); break; } }
         userWait=t;
-        if(ok&&logSlow) note.push('后勤延迟直接加在用户的等待时间上.');
+        if(ok&&logSlow) note.push('物流系统的缓慢直接加到了用户的等待时间上。');
       } else {
         for(var j=0;j<3;j++){ var c=S[j]; bars.push([c[0],t,c[1],'#7DD3FC']); t+=c[1]; }
-        userWait=t+30; bars.push(['将事件置于队列中',t,30,'#FDE68A']); var q=t+30;
-        if(smsOff){ bars.push(['短信： 1 次启动 （错误）',q,TIMEOUT,'#FB7185']); bars.push(['短信：排队，再试一次',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('短信的密钥失效了，但这条消息被存储在队列中并用备份重新发送.客户没有意识到这一点.'); }
-        else bars.push(['SMS yuborish',q,200,'#34D399']);
-        bars.push(['Logistikaga topshirish',q,logSlow?3000:300,'#34D399']);
-        if(logSlow) note.push('后勤工作很慢，但这是一个背景过程 - - 用户不会等待.');
+        userWait=t+30; bars.push(['事件放入队列',t,30,'#FDE68A']); var q=t+30;
+        if(smsOff){ bars.push(['短信：第 1 次尝试（失败）',q,TIMEOUT,'#FB7185']); bars.push(['短信：在队列中，重试',q+TIMEOUT,2000,'#FDE68A']); bars.push(['SMS yuborildi',q+TIMEOUT+2000,200,'#34D399']); note.push('短信网关故障，但消息保留在队列中，并按退避策略（backoff）重新发送。买家毫无察觉。'); }
+        else bars.push(['发送短信',q,200,'#34D399']);
+        bars.push(['移交物流',q,logSlow?3000:300,'#34D399']);
+        if(logSlow) note.push('物流很慢，但这是后台流程——用户无需等待。');
       }
       var maxT=Math.max.apply(null,bars.map(function(b){return b[1]+b[2];}))||1, sc=520/maxT;
       var h='<rect width="720" height="230" fill="#0B1B33"/>';
       for(var g=0;g<=5;g++){ var x=180+g*104; h+='<path d="M'+x+' 10V200" stroke="#7DD3FC" stroke-opacity=".12"/><text x="'+x+'" y="218" fill="#AFC6E2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">'+Math.round(maxT*g/5)+' ms</text>'; }
       var rh=Math.min(24,180/bars.length);
       bars.forEach(function(b,k){ var y=12+k*(rh+4); h+='<text x="174" y="'+(y+rh*0.7)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">'+b[0]+'</text><rect x="180" y="'+y+'" width="0" height="'+rh+'" rx="3" fill="'+b[3]+'" fill-opacity=".8"><animate attributeName="x" from="180" to="'+(180+b[1]*sc)+'" dur=".6s" fill="freeze"/><animate attributeName="width" from="0" to="'+Math.max(2,b[2]*sc)+'" dur=".6s" fill="freeze"/></rect>'; });
-      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">foydalanuvchi javob oldi</text>';
+      var ux=180+userWait*sc; h+='<path d="M'+ux+' 8V202" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+Math.min(ux+4,640)+'" y="20" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10">用户收到响应</text>';
       svg.innerHTML=h;
-      res.innerHTML='<div class="a18-k">Foydalanuvchi kutdi<b>'+userWait+' ms 在线</b></div><div class="a18-k">订单结果<b>'+(ok?'qabul qilindi':'xato (500)')+'</b></div><div class="a18-k">所有工作都完成了<b>'+maxT+' ms</b></div>';
-      msg.innerHTML=(asin?'<b>Asinxron:</b> ':'<b>Sinxron:</b> ')+(note.length?note.join(' '):'没有任何问题，只有等待时间有所不同.');
+      res.innerHTML='<div class="a18-k">用户等待了<b>'+userWait+' 毫秒</b></div><div class="a18-k">订单结果<b>'+(ok?'已接受':'错误（500）')+'</b></div><div class="a18-k">所有工作已完成<b>'+maxT+' ms</b></div>';
+      msg.innerHTML=(asin?'<b>异步：</b> ':'<b>同步：</b> ')+(note.length?note.join(' '):'没有故障——区别只在等待时间。现在试试“关掉”短信网关。');
     }
     w.querySelector('.a18-go').onclick=run;
     run();
@@ -842,13 +842,13 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
     var U=['—','/qabullar','/qabullar/{id}','/shifokorlar/{id}/bosh-vaqtlar','/bemorlar/{id}/qabullar','/getQabullar','/qabullar/yaratish','/qabullar/{id}/ochirish'];
     var C=['—','200','201','204','400','404','409','500'];
     var T=[
-      ['医生3月14日的空时间','GET','/shifokorlar/{id}/bosh-vaqtlar','200','O‘qish — GET, ichki resurs shifokor ostida; ?sana=… so‘rov parametri.'],
-      ['创建一个新接收','POST','/qabullar','201','创建收藏 POST，回复 201 Created.'],
-      ['仅更改接收时间','PATCH','/qabullar/{id}','200','部分更改： PATCH （PUT 将整体资源进行更换）.'],
-      ['取消接收','DELETE','/qabullar/{id}','204','DELETE + 204 No Content. Bazada bu «yumshoq o‘chirish» (holat = bekor) bo‘lishi mumkin — API buni yashiradi.'],
-      ['患者的所有接待列表','GET','/bemorlar/{id}/qabullar','200','患者所拥有的收藏品是饮料资源.'],
-      ['试图在另一个病人最近的时间上注册','POST','/qabullar','409','资源状态冲突： 409 Conflict （不是400： 是正确的查询格式）.'],
-      ['Mavjud bo‘lmagan qabulni (id = 999999) o‘qish','GET','/qabullar/{id}','404','Resurs topilmadi — 404.']
+      ['获取某医生 3 月 14 日的空闲时间','GET','/shifokorlar/{id}/bosh-vaqtlar','200','读取用 GET，为医生下的嵌套资源；?sana=… 是查询参数。'],
+      ['创建新预约','POST','/qabullar','201','创建即向集合发 POST，响应为 201 Created。'],
+      ['仅修改预约时间','PATCH','/qabullar/{id}','200','部分修改用 PATCH（PUT 会替换整个资源）。'],
+      ['取消预约','DELETE','/qabullar/{id}','204','DELETE + 204 No Content。数据库中可能是“软删除”（状态 = 已取消）——API 对此不暴露。'],
+      ['某患者的全部预约列表','GET','/bemorlar/{id}/qabullar','200','属于患者的集合——嵌套资源。'],
+      ['尝试预约另一位患者刚刚占用的时间','POST','/qabullar','409','与资源状态冲突——409 Conflict（不是 400：请求格式正确）。'],
+      ['读取不存在的预约（id = 999999）','GET','/qabullar/{id}','404','资源未找到——404。']
     ];
     var ans=[], rows=w.querySelector('.a18-rows');
     function mk(list,k,f){ var s=document.createElement('select'); list.forEach(function(x){ var o=document.createElement('option'); o.textContent=x; s.appendChild(o); }); s.onchange=function(){ ans[k]=ans[k]||{}; ans[k][f]=s.value; }; return s; }
@@ -857,7 +857,7 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
       var ok=0, m=[], rs=rows.querySelectorAll('.a18-r');
       T.forEach(function(t,k){ var a=ans[k]||{}; var g=a.m===t[1]&&a.u===t[2]&&a.c===t[3]; rs[k].classList.remove('ok','bad'); rs[k].classList.add(g?'ok':'bad'); if(g) ok++; else m.push('✗ '+(k+1)+': '+t[1]+' '+t[2]+' → '+t[3]+'. '+t[4]); });
       w.querySelector('.a18-sc').textContent=ok+' / '+T.length;
-      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: Shartnoma toza! Endi uni OpenAPI faylga aylantirish mumkin.' : m.join('<br>');
+      w.querySelector('.a18-fb').innerHTML= ok===T.length ? ':ik-kubok: 契约很干净！现在可以把它转成 OpenAPI 文件了。' : m.join('<br>');
     };
   })();
   </script>
@@ -872,10 +872,10 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="网络不可靠——会发生什么？"><script type="application/json">
-  [{"t":"Javob yo‘qoldi","task":"<p>移动应用 <code>POST /tolovlar</code> 服务器完成了付款，但是没有回复. 10秒后应用程序再次发送相同的请求，但没有密钥.</p>","predict":{"q":"Natija?","o":["双重支付","Bitta to‘lov","两个请求都被拒绝","服务器返回错误"],"a":0},"result":"<b>这是一次双重付款.</b>","why":"服务器认为第二个请求是新的操作，而不是 POST idempotent.","more":"解决方案： <code>Idempotency-Key</code> 标题和服务器上的密钥表 （今天的第6任务）."},
-   {"t":"所有重启同时","task":"<p>后勤API在一分钟内失效，每次有2万个客户重试，时间恰好是1秒.</p>","predict":{"q":"当API重新启动时会发生什么？","o":["接下来又一次失败.","负载均分配","Hech narsa","查询会自动取消"],"a":0},"result":"（雷声） 服务再次停止.","why":"如果重复尝试，同样的时间间隔会被同时使用.","more":"指数反转 + 随机动 + 尝试次数的限制."},
-   {"t":"Format o‘zgardi","task":"<p>在HEMIS出口 <code>fio</code> 面积为 <code>familiya</code> 和第 <code>ism</code> 银行系统使用的是旧格式的映射，而不是验证.</p>","predict":{"q":"最糟糕的可能是？","o":["Stipendiya ro‘yxatiga bo‘sh F.I.Sh. bilan yozuvlar ketadi va xato kech aniqlanadi","银行系统会立即给出明确的错误","Hech narsa","只有减速"],"a":0},"result":"错误的数据会传递到下一个系统.","why":"没有验证的受理者不会注意到合同有所改变.","more":"在登录时，对模式进行验证 （第3任务） + API版本：破坏性更改 新版本."},
-   {"t":"Soxta webhook","task":"<p>Kimdir sizning <code>/webhook/tolov</code> manzilingizni bilib qoldi va <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code> yubordi. Imzo tekshirilmaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["订单未付款，但已被\"支付\"，产品将被发送","没有  URL 私密","您的服务提供者会阻止它","服务器自动拒绝"],"a":0},"result":"骗局：商品是免费的.","why":"密码化URL不是安全性. 只有HMAC或其他加密机制才能验证消息的来源.","more":"这就是你写的Boss级别. 在第19个实践中，我们将继续讨论安全问题."}]
+  [{"t":"响应丢失了","task":"<p>移动应用发送了 <code>POST /tolovlar</code>。服务器完成了支付，但响应在途中丢失（地铁里信号中断）。10 秒后应用又发了完全相同的请求，没有幂等键。</p>","predict":{"q":"结果是什么？","o":["支付两次","只支付一次","两个请求都被拒绝","服务器报错"],"a":0},"result":"<b>支付两次。</b>","why":"服务器把第二个请求当作新操作——POST 不是幂等的。","more":"解决办法：<code>Idempotency-Key</code> 请求头加服务器端的键表（今天的第 6 题）。"},
+   {"t":"所有人同时重试","task":"<p>物流 API 宕机了 1 分钟。20 000 个客户端都在恰好 1 秒后重试。</p>","predict":{"q":"API 恢复后会发生什么？","o":["瞬间涌来 20 000 个请求，它又垮掉","负载均匀分散","什么都没有","请求自动取消"],"a":0},"result":"“惊群效应”（thundering herd）——服务再次停摆。","why":"间隔相同的重试会变得步调一致。","more":"指数退避（backoff）+ 随机抖动（jitter）+ 限制重试次数。"},
+   {"t":"格式变了","task":"<p>HEMIS 导出中 <code>fio</code> 字段被拆成 <code>familiya</code> 和 <code>ism</code>。银行系统仍按旧格式做映射（mapping），且不做校验。</p>","predict":{"q":"最危险的后果是什么？","o":["姓名为空的记录进入助学金名单，且很晚才发现错误","银行系统立即报出明确错误","什么都没有","只是速度变慢"],"a":0},"result":"静默损坏：错误数据流入下一个系统。","why":"不做校验的接收方察觉不到契约已经改变。","more":"在入口处按模式校验（第 3 题）+ API 版本化：破坏性变更就发新版本。"},
+   {"t":"伪造的 webhook","task":"<p>有人知道了你的 <code>/webhook/tolov</code> 地址，发来 <code>{\"buyurtma\":101,\"holat\":\"tolandi\"}</code>。系统不校验签名。</p>","predict":{"q":"会发生什么？","o":["未付款的订单变成“已支付”，商品被发出","没事——URL 是保密的","服务商会拦截","服务器自动拒绝"],"a":0},"result":"欺诈：没收到钱就发了货。","why":"URL 保密并不等于安全。只有签名（HMAC）或其他密码学机制才能确认消息来源。","more":"Boss level 要写的正是这项防护。第19次实践课我们继续讲安全。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -897,20 +897,20 @@ GET  /api/v1/shifokorlar/7/bosh-vaqtlar?sana=2026-03-14
   <p class="lead-p">8 道任务，由易到难。第 3–6 题是集成代码中最常见的“砖块”：校验、映射、backoff 和幂等性。</p>
 
   <div class="w-match" data-title="1. 情境与集成方式"><script type="application/json">
-  [["客户应该立即看到付款结果","同步的 API 调用 （有时间终止）"],
-   ["订单短信可以延迟，但不能丢失","不同步通过消息队列"],
-   ["每日销售报告","文件共享 （CSV，晚上）"],
-   ["支付提供商通知您的支付状态发生了变化","Webhook (imzoli)"],
-   ["两个旧的内部系统读取相同的表格 （暂时解决方案）","共享数据库"],
-   ["一个事件 （创建订单） 需要多个接收者：短信，物流，分析","发布/订阅"]]
+  [["买家必须立刻看到支付结果","同步 API 调用（带超时）"],
+   ["订单短信——可以延迟，但不能丢","通过消息队列异步处理"],
+   ["给卖家的每日销售报表","文件交换（CSV，夜间）"],
+   ["支付服务商通知支付状态发生变化","Webhook（带签名）"],
+   ["两个老的内部系统读同一张表（临时方案）","共享数据库"],
+   ["一个事件（订单已创建）多个接收方需要：短信、物流、分析","发布/订阅（publish/subscribe）"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. HTTP 状态码"><script type="application/json">
-  [{"q":"请求中的电话号码格式不正确. 哪个代码？","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"客户端提交的数据未经验证."},
-   {"q":"没有代币或已过期","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401 — kimligingiz aniqlanmadi; 403 — aniqlandi, lekin huquq yo‘q."},
-   {"q":"学生询问其他学生的评分 （代币是正确的）.","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"虽然我们知道这个人，但他没有权限访问这些资源.有时还会返回404页面以掩盖他的存在."},
-   {"q":"客户在一分钟内发送了1000个请求，最高限度是100个.","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"Tezlik chegarasi (rate limit); javobda Retry-After berilishi mumkin."},
-   {"q":"在哪些情况下，自动重试通常是明智的？","o":["503 和 时机停止","400 (noto‘g‘ri so‘rov)","401 (token yo‘q)","404 (resurs yo‘q)"],"a":0,"e":"4xx 客户端错误：重发不会改变结果."}]
+  [{"q":"请求中电话号码格式错误。应返回哪个状态码？","o":["400 Bad Request","500 Internal Server Error","201 Created","404 Not Found"],"a":0,"e":"客户端发来的数据未通过校验。"},
+   {"q":"没有令牌或令牌已过期。","o":["401 Unauthorized","403 Forbidden","409 Conflict","200 OK"],"a":0,"e":"401——身份未确认；403——身份已确认但无权限。"},
+   {"q":"某学生请求查看另一名学生的成绩（令牌有效）。","o":["403 Forbidden","401 Unauthorized","404 Not Found","400 Bad Request"],"a":0,"e":"身份已知，但无权访问该资源。有时为隐藏资源是否存在而返回 404。"},
+   {"q":"客户端一分钟发了 1000 个请求，上限为 100。","o":["429 Too Many Requests","500","400","204"],"a":0,"e":"限流（rate limit）；响应中可给出 Retry-After。"},
+   {"q":"哪类错误通常适合自动重试？","o":["503 和超时（临时故障）","400（请求错误）","401（无令牌）","404（资源不存在）"],"a":0,"e":"4xx 是客户端错误：重发不会改变结果。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 校验传入的 JSON" data-desc="一行给出订单的 JSON。规则（按此顺序检查）：buyurtma_id 是正整数；mijoz_tel 是以 «998» 开头的 12 位数字字符串；summa 是正整数；qatorlar 是非空列表。每处违规单独输出一行（文字与示例一致），全部正确则输出 «OK»。如果 JSON 无法解析，输出 «XATO: JSON buzilgan»。注意：在 Python 中 True 也算 int——要单独拒绝 bool。" data-stdin="{&quot;buyurtma_id&quot;: 101, &quot;mijoz_tel&quot;: &quot;998901234567&quot;, &quot;summa&quot;: 185000, &quot;qatorlar&quot;: [{&quot;mahsulot&quot;: 1, &quot;soni&quot;: 1}]}">
@@ -923,11 +923,11 @@ matn = input()
 # XATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak
   </script>
   <script type="application/json" class="testlar">[
-   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"to‘g‘ri xabar"},
-   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"satr id, + belgisi, bo‘sh qatorlar"},
-   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"maydonlar yo‘q"},
+   {"in":"{\"buyurtma_id\": 101, \"mijoz_tel\": \"998901234567\", \"summa\": 185000, \"qatorlar\": [{\"mahsulot\": 1, \"soni\": 1}]}","out":"OK","nom":"正确的消息"},
+   {"in":"{\"buyurtma_id\": \"101\", \"mijoz_tel\": \"+998901234567\", \"summa\": 185000, \"qatorlar\": []}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak\nXATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"字符串 id、+ 号、空行"},
+   {"in":"{\"buyurtma_id\": 5, \"summa\": -10}","out":"XATO: mijoz_tel 998XXXXXXXXX formatida bo‘lishi kerak\nXATO: summa musbat butun son bo‘lishi kerak\nXATO: qatorlar bo‘sh bo‘lmagan ro‘yxat bo‘lishi kerak","nom":"缺少字段"},
    {"in":"{\"buyurtma_id\": 5, \"summa\": 10","out":"XATO: JSON buzilgan"},
-   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true — son emas"}
+   {"in":"{\"buyurtma_id\": true, \"mijoz_tel\": \"998911112233\", \"summa\": 1, \"qatorlar\": [1]}","out":"XATO: buyurtma_id musbat butun son bo‘lishi kerak","nom":"true 不是数字"}
   ]</script>
   <script type="text/plain" class="yechim">
 import json
@@ -964,9 +964,9 @@ talabalar = json.loads(input())
 print("JSHSHIR;F.I.SH.;SUMMA")
   </script>
   <script type="application/json" class="testlar">[
-   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"aralash ro‘yxat"},
-   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"bo‘sh ro‘yxat"},
-   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"chegara 4.5"}
+   {"in":"[{\"fio\": \"Karimova Madina\", \"jshshir\": \"41203990010022\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.8}, {\"fio\": \"Aliyev Sardor\", \"jshshir\": \"31505990020011\", \"guruh\": \"AT-21\", \"stipendiya\": true, \"gpa\": 4.1}, {\"fio\": \"Tursunov Jasur\", \"jshshir\": \"30107990030033\", \"guruh\": \"KI-22\", \"stipendiya\": false, \"gpa\": 3.2}]","out":"JSHSHIR;F.I.SH.;SUMMA\n31505990020011;ALIYEV SARDOR;900000\n41203990010022;KARIMOVA MADINA;1200000","nom":"混合列表"},
+   {"in":"[]","out":"JSHSHIR;F.I.SH.;SUMMA","nom":"空列表"},
+   {"in":"[{\"fio\": \"Ergasheva Dilnoza\", \"jshshir\": \"42010990040044\", \"guruh\": \"KI-22\", \"stipendiya\": true, \"gpa\": 4.5}]","out":"JSHSHIR;F.I.SH.;SUMMA\n42010990040044;ERGASHEVA DILNOZA;1200000","nom":"边界值 4.5"}
   ]</script>
   <script type="text/plain" class="yechim">
 import json
@@ -985,7 +985,7 @@ asos = int(input())
 n = int(input())
 chek = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"chegaraga yetadi"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"chegarada to‘xtaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"500\n5\n5000","out":"1-urinish: 500 ms\n2-urinish: 1000 ms\n3-urinish: 2000 ms\n4-urinish: 4000 ms\n5-urinish: 5000 ms\nJami kutish: 12500 ms","nom":"达到阈值"},{"in":"200\n3\n10000","out":"1-urinish: 200 ms\n2-urinish: 400 ms\n3-urinish: 800 ms\nJami kutish: 1400 ms"},{"in":"1000\n6\n4000","out":"1-urinish: 1000 ms\n2-urinish: 2000 ms\n3-urinish: 4000 ms\n4-urinish: 4000 ms\n5-urinish: 4000 ms\n6-urinish: 4000 ms\nJami kutish: 19000 ms","nom":"在阈值处停止"}]</script>
   <script type="text/plain" class="yechim">
 asos = int(input())
 n = int(input())
@@ -1002,7 +1002,7 @@ print(f"Jami kutish: {jami} ms")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"uch marta qayta urinish"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 50000\nk2 30000\nk1 50000\nk3 20000","out":"Qabul qilindi: 3, takror: 1, balans: 100000"},{"in":"3\nx 100\nx 100\nx 100","out":"Qabul qilindi: 1, takror: 2, balans: 100","nom":"重试三次"},{"in":"2\na 5\nb 7","out":"Qabul qilindi: 2, takror: 0, balans: 12"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -1067,7 +1067,7 @@ while urinish <= n:
         break
 print(f"Natija: {natija}, urinishlar: {urinish}")
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400 — qayta urinilmaydi"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"chegara n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"javoblar tugadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n503 timeout 200","out":"Natija: 200, urinishlar: 3"},{"in":"5\n400 200","out":"Natija: 400, urinishlar: 1","nom":"400——不重试"},{"in":"3\n503 503 503 503 200","out":"Natija: 503, urinishlar: 3","nom":"边界值 n"},{"in":"4\n200","out":"Natija: 200, urinishlar: 1"},{"in":"3\ntimeout timeout","out":"Natija: timeout, urinishlar: 2","nom":"响应已用完"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 javoblar = input().split()
@@ -1105,9 +1105,9 @@ for _ in range(n):
     # 1) imzo  2) takror  3) holat o‘tishi  4) qabul
     </script>
     <script type="application/json" class="testlar">[
-     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"aralash oqim"},
-     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"yangi id, lekin takroriy holat"},
-     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"noto‘g‘ri kalit"}
+     {"in":"maxfiy123\n6\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770\n{\"id\":\"e3\",\"buyurtma\":102,\"holat\":\"yetkazildi\"}|5fa1b45889c54169\n{\"id\":\"e4\",\"buyurtma\":102,\"holat\":\"bekor\"}|5993080ae4da385a\n{\"id\":\"e5\",\"buyurtma\":101,\"holat\":\"bekor\"}|deadbeefdeadbeef","out":"QABUL\nQABUL\nTAKROR\nRAD: holat\nQABUL\nRAD: imzo\nYakuniy: 101=yuborildi, 102=bekor","nom":"混合消息流"},
+     {"in":"kalit\n4\n{\"id\":\"a\",\"buyurtma\":7,\"holat\":\"tolandi\"}|ca8e8be910afd0c2\n{\"id\":\"b\",\"buyurtma\":7,\"holat\":\"tolandi\"}|2afee86e6dea3bbf\n{\"id\":\"c\",\"buyurtma\":7,\"holat\":\"yuborildi\"}|792ba395dec4ca91\n{\"id\":\"d\",\"buyurtma\":7,\"holat\":\"yetkazildi\"}|efd570decd4fcd82","out":"QABUL\nRAD: holat\nQABUL\nQABUL\nYakuniy: 7=yetkazildi","nom":"新的 id，但状态重复"},
+     {"in":"boshqa\n2\n{\"id\":\"e1\",\"buyurtma\":101,\"holat\":\"tolandi\"}|08ed41fde08295b4\n{\"id\":\"e2\",\"buyurtma\":101,\"holat\":\"yuborildi\"}|210acfbe0efc2770","out":"RAD: imzo\nRAD: imzo\nYakuniy: yo‘q","nom":"错误的键"}
     ]</script>
     <script type="text/plain" class="yechim">
 import json, hmac, hashlib
@@ -1144,11 +1144,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何在Marketplace上发送短信通知？","o":["不同步的，并列事件","在命令请求中同步，无时限","通过共享数据库","每天的CSV文件"],"a":0,"e":"第二级，可能会迟到，但绝对不会消失."},
-   {"q":"哪个是适合REST的URL？","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /接收/15/打开","收到/输出/15"],"a":0,"e":"资源是URL，动作是方法."},
-   {"q":"什么是权之钥的作用？","o":["确保重新发送的请求不会执行第二次操作","So‘rovni shifrlash","用户身份验证","Javobni tezlashtirish"],"a":0,"e":"服务器会记住密钥并重复返回原来的结果."},
-   {"q":"在指数式回落中，等待3位之前 （基本上是400 ms，没有限制）？","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
-   {"q":"如何验证 Webhook 的消息是真实的？","o":["用密钥计算的签名 （HMAC） 的兼容性","URL’ning maxfiyligi","JSON 格式的正确性","收到消息的时间"],"a":0,"e":"如果没有密钥，你就无法签名."}]
+  [{"q":"电商平台应如何发送短信通知？","o":["把事件放入队列，异步发送","在下单请求内同步发送，不设超时","通过共享数据库","用每日 CSV 文件"],"a":0,"e":"属于次要功能，可以延迟但不能丢——用队列。"},
+   {"q":"哪个 URL 符合 REST 风格？","o":["DELETE /qabullar/15","GET /deleteQabul?id=15","POST /qabullar/15/ochirish","GET /qabullar/ochir/15"],"a":0,"e":"资源用 URL 表示，动作用方法表示。"},
+   {"q":"幂等键的作用是什么？","o":["确保重发的请求不会把操作执行第二次","给请求加密","对用户做身份认证","加快响应"],"a":0,"e":"服务器记住该键，重复时返回先前的结果。"},
+   {"q":"指数退避中第 3 次尝试前等待多久（基数 400 ms，无上限）？","o":["1600 ms","1200 ms","800 ms","400 ms"],"a":0,"e":"400 · 2^(3−1) = 1600."},
+   {"q":"什么能证明 webhook 消息的真实性？","o":["用密钥计算的签名（HMAC）一致","URL 保密","JSON 格式正确","消息到达时间"],"a":0,"e":"不知道密钥的人无法生成正确的签名。"}]
   </script></div>
 </section>
 
@@ -1170,18 +1170,18 @@ else:
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“学习信息系统的软件结构与数据交换的组织”</b>（12 学时）。本次实践课完成第二部分——<b>数据交换</b>（第一部分在实践课 17）。针对您的题目，准备：集成地图、REST 契约（至少 5 个端点）、主要流程的顺序图（含同步与异步部分）、格式映射表和可靠性策略。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["公交车站：在线票据付款提供商，财政支票，短信，驾驶员平板电脑上的乘客名单.",
-   "诊所：队列SMS提醒，国家医疗登记册 （有条件），实验室结果.",
-   "市场：订单付款网络连接器，物流，销售员柜台，每日报告文件.",
-   "这是一个类似于HEMIS的系统：银行奖学金名单，图书馆系统，Telegram机器人通知.",
-   "图书馆：电子目录，与大学学生数据库同步，提醒邮件.",
-   "酒店：预订聚合器，付费服务，客户登记 （有条件）.",
-   "提供餐饮服务：餐厅展示板，快递应用程序，支付系统和地图服务.",
-   "汽车学校：考试成绩，学费，短信和教练表.",
-   "药房网络：供应商价格文件，库存剩余同步，电子处方 （有条件）.",
-   "健身俱乐部：轮入场活动，支付费用，移动应用程序，教练表.",
-   "运输卡：验证事件 （带离线缓冲），补充，收费服务器.",
-   "会议：注册，付款，生成证书，发送电子邮件."]
+  ["汽车站：在线车票——支付服务商、税控小票、短信、发到司机平板的乘客名单。",
+   "门诊部：排队——短信提醒、国家卫生登记库（假设）、化验结果。",
+   "电商平台：订单——支付 webhook、物流、卖家中心、每日报表文件。",
+   "类似 HEMIS 的系统：向银行发送助学金名单、图书馆系统、Telegram 机器人通知。",
+   "图书馆：电子目录、与大学学生库同步、提醒消息。",
+   "酒店：预订聚合平台、支付、住客登记服务（假设）。",
+   "外卖配送：餐厅后台、骑手应用、支付、地图服务。",
+   "驾校：考试成绩、缴费、短信、教练排班。",
+   "连锁药店：供应商价格文件、库存同步、电子处方（假设）。",
+   "健身俱乐部：闸机入场事件、支付、手机应用、教练排班。",
+   "交通卡：验票机事件（带离线缓冲）、充值、计费服务器。",
+   "会议：注册、支付、生成证书、邮件发送。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1378,7 +1378,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1392,7 +1392,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1401,7 +1401,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1524,7 +1524,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

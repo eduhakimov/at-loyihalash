@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, используемых на этом практическом занятии. Прежде чем нажать на карточку, попробуйте сами сформулировать определение.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Диаграмма последовательности","d":"Диаграмма взаимодействия UML: сообщения между участниками <b>сверху вниз по времени</b> В этом случае, вы получите:"},
-   {"t":"Линия жизни (lifeline)","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
-   {"t":"Блок действия (activation, execution specification)","d":"Тонкий прямоугольник на жизненной линии: объект в это время выполняет задачу или ожидает ответа вызванного метода."},
-   {"t":"Синхронное сообщение (synchronous)","d":"To‘ldirilgan uchli uzluksiz strelka. Yuboruvchi javob kelguncha <b>kutadi</b>: <code>tolovSorash(summa)</code>."},
-   {"t":"Асинхронное сообщение","d":"Ochiq uchli uzluksiz strelka. Yuboruvchi kutmaydi, ishini davom ettiradi: <code>smsYubor(tel)</code> navbatga tashlanadi."},
-   {"t":"Javob xabari (return / reply)","d":"Открытая стрелка с продольной линией: возвращает результат синхронного вызова. <code>tasdiq_id</code>."},
-   {"t":"Объединенный фрагмент (combined fragment)","d":"Ограждение группы сообщений: <b>ниже</b> (если ), <b>выбирать</b> (только if), <b>loop (переключение)</b> (повторение), <b>равный</b> (параллельно). Условие в квадратных скобках: <code>[to‘lov ok]</code>."},
-   {"t":"Стандарт BCE (BoundaryControlEntity)","d":"Разделение объектов на три роли: <b>Граница</b> интерфейс или граница внешней системы, <b>Контроль</b> логика, управляющая сценарием <b>Состав</b> объект данных, который хранится."}
+   {"t":"Диаграмма последовательности (Sequence)","d":"Диаграмма взаимодействия UML: показывает сообщения между участниками, упорядоченные <b>по времени сверху вниз</b>."},
+   {"t":"Линия жизни (lifeline)","d":"Участник (актёр или объект) и идущая от него вниз пунктирная линия. Имя: <code>:BuyurtmaController</code> или <code>b1:Buyurtma</code>."},
+   {"t":"Блок активности (activation, execution specification)","d":"Тонкий прямоугольник на линии жизни: в этот промежуток объект выполняет работу или ждёт ответа вызванного метода."},
+   {"t":"Синхронное сообщение (synchronous)","d":"Сплошная стрелка с закрашенным наконечником. Отправитель <b>ждёт</b> ответа: <code>tolovSorash(summa)</code>."},
+   {"t":"Асинхронное сообщение (asynchronous)","d":"Сплошная стрелка с открытым наконечником. Отправитель не ждёт и продолжает работу: <code>smsYubor(tel)</code> ставится в очередь."},
+   {"t":"Ответное сообщение (return / reply)","d":"Пунктирная открытая стрелка: возвращается результат синхронного вызова. Часто пишут только значение: <code>tasdiq_id</code>."},
+   {"t":"Комбинированный фрагмент (combined fragment)","d":"Рамка вокруг группы сообщений: <b>alt</b> (if–else), <b>opt</b> (только if), <b>loop</b> (повтор), <b>par</b> (параллельно). Условие — в квадратных скобках: <code>[оплата ok]</code>."},
+   {"t":"Шаблон BCE (Boundary–Control–Entity)","d":"Разделение объектов на три роли: <b>Boundary</b> — интерфейс или граница внешней системы, <b>Control</b> — логика, управляющая сценарием, <b>Entity</b> — объект хранимых данных."}
   ]
   </script></div>
 </section>
@@ -716,7 +716,7 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Таблица 11.1. Обозначения диаграммы Sequence</div>
   <table><thead><tr><th>Элемент</th><th>Признак</th><th>Когда используется</th></tr></thead><tbody>
-    <tr><td><b>Линия жизни</b></td><td>прямоугольник (или фигурка актёра) + пунктирная линия вниз</td><td>по одной на каждого участника; имя — <code>имя:Класс</code> или <code>:Klass</code></td></tr>
+    <tr><td><b>Линия жизни</b></td><td>прямоугольник (или фигурка актёра) + пунктирная линия вниз</td><td>по одной на каждого участника; имя — <code>имя:Класс</code> или <code>:Класс</code></td></tr>
     <tr><td><b>Блок активации</b></td><td>тонкий прямоугольник на линии</td><td>промежуток, пока объект выполняет метод или ждёт ответа</td></tr>
     <tr><td><b>Синхронное сообщение</b></td><td>сплошная линия с <b>закрашенным</b> наконечником</td><td>результат нужен и его ждут: <code>zaxiralash()</code>, <code>tolovSorash()</code></td></tr>
     <tr><td><b>Асинхронное сообщение</b></td><td>сплошная линия с <b>открытым</b> наконечником</td><td>«отправил и забыл»: SMS, push, событие (event) в очередь</td></tr>
@@ -729,10 +729,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Шаблон BCE</span><p>Самый простой способ держать диаграмму Sequence в порядке — располагать участников слева направо по трём ролям: актёр → <b>Boundary</b> (экран, API, адаптер внешнего шлюза) → <b>Control</b> (контроллер или сервис, управляющий сценарием) → <b>Entity</b> (объекты данных вроде Заказа, Приёма, Оценки или их репозиторий). Правило: <b>актёр разговаривает только с boundary</b>, boundary не обращается к entity напрямую — всё идёт через control. Позже это напрямую превратится в слоистую архитектуру из 11-й лекции.</p></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"На диаграмме последовательности время идет слева направо.","a":false,"e":"Время <b>сверху вниз</b> В горизонтальной стрелке - участники."},
-   {"s":"Сообщение в службу отправки SMS обычно рисуется асинхронно (с открытой треугольной стрелкой).","a":true,"e":"Заказ не будет ждать прибытия SMS сообщение будет выставлено в очередь и процесс продолжится."},
-   {"s":"Одна диаграмма последовательности должна охватывать все альтернативные сценарии одного случая использования.","a":false,"e":"Odatda bitta diagramma — asosiy ssenariy; muhim muqobillar <code>alt</code>/<code>opt</code> bilan yoki alohida diagrammada beriladi."},
-   {"s":"Имя синхронного сообщения затем становится методом принимающего класса.","a":true,"e":"<code>:OmborServis</code> ga kelgan <code>zaxiralash(tovarlar)</code> — class diagrammasida <code>OmborServis.zaxiralash()</code> metodi."}]
+  [{"s":"На диаграмме последовательности время течёт слева направо.","a":false,"e":"Время течёт <b>сверху вниз</b>. По горизонтальной оси располагаются участники."},
+   {"s":"Сообщение сервису отправки SMS обычно рисуют асинхронным (открытый наконечник).","a":true,"e":"Заказ не ждёт доставки SMS — сообщение ставится в очередь, и процесс продолжается."},
+   {"s":"Одна диаграмма последовательности обязана охватывать все альтернативные сценарии одного use case.","a":false,"e":"Обычно одна диаграмма — основной сценарий; важные альтернативы показывают через <code>alt</code>/<code>opt</code> или на отдельной диаграмме."},
+   {"s":"Имя синхронного сообщения впоследствии становится методом класса-получателя.","a":true,"e":"<code>zaxiralash(tovarlar)</code>, пришедшее в <code>:OmborServis</code>, — это метод <code>OmborServis.zaxiralash()</code> на диаграмме классов."}]
   </script></div>
 </section>
 
@@ -757,7 +757,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Первое сообщение — от актёра</div><p><code>1: rasmiylashtirish()</code> — Покупатель → SavatchaUI. Сообщение актёра всегда приходит в интерфейс; покупатель «не может вызвать» сервис склада.</p></li>
     <li><div class="st-title">Контроллер управляет сценарием</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller. Затем контроллер по очереди: <code>3: zaxiralash(tovarlar)</code> → Склад, ответ <code>zaxira_ok</code>; <code>4: tolovSorash(summa)</code> → Шлюз, ответ <code>tasdiq_id</code>. Оба вызова синхронные: без результата нельзя перейти к следующему шагу.</p></li>
     <li><div class="st-title">Работу, которую не ждут, делайте асинхронной</div><p><code>5: smsYubor(buyurtma)</code> → BildirishnomaServis — стрелка с открытым наконечником. Даже если SMS задержится на несколько секунд, покупатель должен увидеть номер сразу. Для асинхронного сообщения стрелку ответа не рисуют.</p></li>
-    <li><div class="st-title">Фрагмент alt: результат оплаты</div><p>Часть после 4-го сообщения возьмите в рамку <code>alt</code>: <code>[tasdiqlandi]</code> — SMS и номер; <code>[rad etildi]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → Склад и «Оплата не прошла» в UI. Забытый второй раздел — причина ошибки «зависший резерв» в реальных проектах.</p></li>
+    <li><div class="st-title">Фрагмент alt: результат оплаты</div><p>Часть после 4-го сообщения возьмите в рамку <code>alt</code>: <code>[подтверждено]</code> — SMS и номер; <code>[отклонено]</code> — <code>zaxiraniBekorQil(tovarlar)</code> → Склад и «Оплата не прошла» в UI. Забытый второй раздел — причина ошибки «зависший резерв» в реальных проектах.</p></li>
     <li><div class="st-title">Возвращайте ответы по цепочке</div><p><code>buyurtma_raqami</code> Controller → UI, затем UI показывает покупателю «Заказ №… принят». Каждый блок активации закрывается своим ответом.</p></li>
   </ol>
 
@@ -789,7 +789,7 @@ UI --&gt; Xaridor : natija ekrani
   <p><b>Условие:</b> преподаватель открывает ведомость, вводит балл каждому студенту группы и нажимает «Сохранить». Система проверяет, что каждый балл лежит в диапазоне 0–100, и сохраняет его; если балл ниже 55, в деканат отправляется асинхронное сообщение.</p>
   <ol class="steps">
     <li><div class="st-title">Участники</div><p><b>Преподаватель</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code> (хранилище entity) и <code>:DekanatXabar</code>.</p></li>
-    <li><div class="st-title">фрагмент loop</div><p>Внутри <code>loop [har bir talaba uchun]</code>: <code>bahoSaqla(talaba_id, ball)</code> UI → Controller, <code>tekshir(ball)</code> — <b>сообщение контроллера самому себе</b> (self-message: стрелка возвращается на собственную линию жизни), <code>saqla(baho)</code> → Repo и ответ.</p></li>
+    <li><div class="st-title">фрагмент loop</div><p>Внутри <code>loop [для каждого студента]</code>: <code>bahoSaqla(talaba_id, ball)</code> UI → Controller, <code>tekshir(ball)</code> — <b>сообщение контроллера самому себе</b> (self-message: стрелка возвращается на собственную линию жизни), <code>saqla(baho)</code> → Repo и ответ.</p></li>
     <li><div class="st-title">фрагмент opt внутри loop</div><p><code>opt [ball &lt; 55]</code>: <code>qarzdorXabari(talaba_id)</code> → DekanatXabar, асинхронно. <code>opt</code> — это <code>alt</code> без раздела else; если условие не выполнено, ничего не происходит.</p></li>
     <li><div class="st-title">Подумайте об оптимизации</div><p>30 студентов — это 30 вызовов <code>saqla()</code> внутри loop. Здесь проектировщик задаётся вопросом: нельзя ли отправить всё одним вызовом <code>saqlaRoyxat(baholar)</code>? Диаграмма sequence показывает проблему производительности ещё до написания кода.</p></li>
   </ol>
@@ -824,37 +824,37 @@ UI --&gt; Xaridor : natija ekrani
   (function(){
     var w=document.getElementById('a11-seq'); if(!w) return;
     var SETS=[
-      {nom:'Виноград: заказ',
-       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Bildirishnoma'],
-       E:[[0,1,'s','rasmiylashtirish()','Актер говорит только с boundary (UI) сценарий начинается здесь.'],
-          [1,2,'s','buyurtmaYarat(savat)','ИИ не выполняет логику, он передаёт её контроллеру.'],
-          [2,3,'s','zaxiralash(tovarlar)','Сначала нужно занять товар, иначе могут закончиться деньги и товар.'],
-          [3,2,'r','zaxira_ok','Ответ на синхронный вызов: резерв успешен.'],
-          [2,4,'s','tolovSorash(summa)','To‘lov zaxiradan keyin; natija kutiladi — sinxron.'],
-          [4,2,'r','tasdiq_id','Блок возвращает идентификатор транзакции.'],
-          [2,5,'a','smsYubor(buyurtma)','Не нужно ждать сообщения асинхронно, без ответа.'],
-          [2,1,'r','buyurtma_raqami','Контроллер отвечает на второй вызов UI.'],
-          [1,0,'r','Заказ принят','Пользовательский интерфейс показывает результат покупателю первый звонок закрыт.']],
-       D:[[0,3,'s','zaxiralash()','Скачок слоя: актёр не может вызвать складский сервис напрямую (разрушается BCE).'],
-          [1,4,'s','tolovSorash(summa)','UI не попадает в платежный шлюз напрямую логика оплаты находится у контроллера.'],
-          [5,2,'r','yuborildi','Стрелка ответа на асинхронное сообщение не может быть нарисована: контроллер его не ожидает.'],
-          [4,0,'r','chek','Shlyuz aktyor bilan diagrammada bevosita gaplashmaydi; natija kontroller orqali qaytadi.']]},
-      {nom:'Клиника: запись на прием',
+      {nom:'Uzum: оформление заказа',
+       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Уведомление'],
+       E:[[0,1,'s','rasmiylashtirish()','Актёр общается только с boundary (UI) — сценарий начинается отсюда.'],
+          [1,2,'s','buyurtmaYarat(savat)','UI не выполняет логику, а передаёт работу контроллеру.'],
+          [2,3,'s','zaxiralash(tovarlar)','Сначала бронируется товар, иначе деньги могут списаться, а товар закончиться.'],
+          [3,2,'r','zaxira_ok','Ответ на синхронный вызов: резерв выполнен успешно.'],
+          [2,4,'s','tolovSorash(summa)','Оплата после резерва; результат ожидается — синхронно.'],
+          [4,2,'r','tasdiq_id','Шлюз возвращает идентификатор транзакции.'],
+          [2,5,'a','smsYubor(buyurtma)','Ждать SMS не нужно — асинхронно, без ответа.'],
+          [2,1,'r','buyurtma_raqami','Контроллер отвечает на 2-й вызов UI.'],
+          [1,0,'r','«Заказ принят»','UI показывает результат покупателю — первый вызов закрыт.']],
+       D:[[0,3,'s','zaxiralash()','Перескок слоя: актёр не может напрямую вызывать сервис склада (нарушается BCE).'],
+          [1,4,'s','tolovSorash(summa)','UI не обращается к платёжному шлюзу напрямую — логика оплаты в контроллере.'],
+          [5,2,'r','yuborildi','Для асинхронного сообщения стрелку ответа не рисуют: контроллер его не ждёт.'],
+          [4,0,'r','chek','На диаграмме шлюз не общается с актёром напрямую; результат возвращается через контроллер.']]},
+      {nom:'Клиника: запись на приём',
        L:['Bemor',':YozilishUI',':NavbatCtrl',':JadvalRepo',':SMSShlyuz'],
-       E:[[0,1,'s','shifokorTanla(id, sana)','Актер начинает с интерфейса.'],
-          [1,2,'s','boshVaqtlar(id, sana)','UI запрашивает у контроллера свободное время.'],
-          [2,3,'s','topBoshSlot(id, sana)','Контроллер получает данные из хранилища (entity).'],
-          [3,2,'r','slotlar[]','Возвращает список свободных слотов.'],
-          [2,1,'r','slotlar[]','Контроллер отвечает пользовательскому интерфейсу, а UI отображает его.'],
-          [0,1,'s','slotTanla(10:30)','Пациент выбирает время второе взаимодействие.'],
-          [1,2,'s','bandQil(slot)','Логика занятости в контроллере (два пациента не должны записываться одновременно).'],
-          [2,3,'s','saqla(qabul)','Запись приема будет сохранена.'],
-          [3,2,'r','qabul_id','Создан идентификатор приема .'],
-          [2,4,'a','sms(tel, matn)','Примечание SMS асинхронный.'],
-          [2,1,'r','tasdiq','Вернуть подтверждение UI.']],
-       D:[[1,3,'s','saqla(qabul)','UI не пишет в хранилище entities напрямую проверки на контроллере.'],
-          [4,2,'r','ok','Асинхронное сообщение в шлюз SMS Ответ не ожидается.'],
-          [0,2,'s','bandQil(slot)','Актер не вызывает контроллер напрямую.']]}
+       E:[[0,1,'s','shifokorTanla(id, sana)','Актёр начинает с интерфейса.'],
+          [1,2,'s','boshVaqtlar(id, sana)','UI запрашивает свободное время у контроллера.'],
+          [2,3,'s','topBoshSlot(id, sana)','Контроллер берёт данные из хранилища (entity).'],
+          [3,2,'r','slotlar[]','Возвращается список свободных слотов.'],
+          [2,1,'r','slotlar[]','Контроллер отвечает UI, а UI их показывает.'],
+          [0,1,'s','slotTanla(10:30)','Пациент выбирает время — второе взаимодействие.'],
+          [1,2,'s','bandQil(slot)','Логика бронирования — в контроллере (два пациента не должны записаться на одно время).'],
+          [2,3,'s','saqla(qabul)','Запись о приёме сохраняется.'],
+          [3,2,'r','qabul_id','Идентификатор созданной записи.'],
+          [2,4,'a','sms(tel, matn)','SMS-напоминание — асинхронно.'],
+          [2,1,'r','tasdiq','В UI возвращается подтверждение.']],
+       D:[[1,3,'s','saqla(qabul)','UI не пишет в хранилище entity напрямую — проверки находятся в контроллере.'],
+          [4,2,'r','ok','SMS-шлюзу отправлено асинхронное сообщение — ответ не ожидается.'],
+          [0,2,'s','bandQil(slot)','Актёр не вызывает контроллер напрямую.']]}
     ];
     var cur=0, placed=[], timer=null, checked=null;
     var tabs=w.querySelector('.a11-tabs'), box=w.querySelector('.a11-svg'), pool=w.querySelector('.a11-pool'), fb=w.querySelector('.a11-fb'), sc=w.querySelector('.a11-sc');
@@ -878,7 +878,7 @@ UI --&gt; Xaridor : natija ekrani
         var cls='a11-m'+(checked&&checked[k]===false?' bad':'');
         s+='<g class="'+cls+'" data-k="'+k+'"><line x1="'+a+'" y1="'+y+'" x2="'+(b+d*2)+'" y2="'+y+'" stroke-width="1.6" '+st+'/>';
         s+='<text x="'+((a+b)/2)+'" y="'+(y-6)+'" fill="'+(c[2]==='r'?'#AFC6E2':'#EAF4FF')+'" text-anchor="middle">'+(k+1)+': '+esc(c[3])+'</text></g>'; });
-      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Pastdagi kartochkalarni vaqt tartibida bosing</text>';
+      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Нажимайте карточки внизу по порядку времени</text>';
       box.innerHTML=s+'</svg>';
     }
     function render(){
@@ -887,25 +887,25 @@ UI --&gt; Xaridor : natija ekrani
       order().forEach(function(id){ if(placed.indexOf(id)>=0) return; left++; var c=card(id), b=document.createElement('button'); b.type='button'; b.className='a11-c';
         b.innerHTML=esc(S.L[c[0]])+' → '+esc(S.L[c[1]])+' : <b>'+esc(c[3])+'</b> <i>('+TUR[c[2]]+')</i>';
         b.onclick=function(){ stop(); placed.push(id); checked=null; render(); }; pool.appendChild(b); });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">У вас закончились карточки. Нажмите Проверка</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Карточки закончились. Нажмите «Проверить».</span>';
       draw();
     }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
     w.querySelector('.a11-chk').onclick=function(){
       stop(); var S=SETS[cur], ok=0, msg=[], nE=S.E.length, usedD=0; checked=[];
       placed.forEach(function(id,k){ var c=card(id);
-        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'» — chalg‘ituvchi: '+c[4]); return; }
+        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'-я стрелка «'+c[3]+'» — отвлекающий вариант: '+c[4]); return; }
         var j=+id.slice(1);
         var good=(k<nE && S.E[k][0]===c[0] && S.E[k][1]===c[1] && S.E[k][3]===c[3]);
         checked.push(good);
-        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'Правильное сообщение, но неправильное местоположение: u '+(j+1)+'-bo‘lishi kerak. '+c[4]); } });
+        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'-я стрелка «'+c[3]+'» — верное сообщение, но не на своём месте: его шаг — '+(j+1)+'. '+c[4]); } });
       var miss=nE-placed.filter(function(id){ return id.charAt(0)==='e'; }).length;
       sc.textContent=ok+' / '+nE; draw();
-      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Ajoyib! Ssenariy to‘liq va izchil: har bir sinxron chaqiruv javob bilan yopilgan, qatlam sakrashlari yo‘q. Endi «Ijro»ni bosib, faollik qanday zanjir bo‘lib o‘tishini kuzating.'; }
-      else { fb.innerHTML=(miss?'Недостающие корректные сообщения: '+miss+' ta.<br>':'')+msg.join('<br>'); }
+      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Отлично! Сценарий полный и последовательный: каждый синхронный вызов закрыт ответом, перескоков слоёв нет. Теперь нажмите «Выполнить» и проследите, как активность проходит по цепочке.'; }
+      else { fb.innerHTML=(miss?'Не хватает верных сообщений: '+miss+' ta.<br>':'')+msg.join('<br>'); }
     };
     w.querySelector('.a11-play').onclick=function(){
-      stop(); if(!placed.length){ fb.textContent='Сначала добавьте сообщения в диаграмму.'; return; }
+      stop(); if(!placed.length){ fb.textContent='Сначала добавьте сообщения на диаграмму.'; return; }
       var k=0, S=SETS[cur];
       function step(){ var gs=box.querySelectorAll('g.a11-m');
         gs.forEach(function(g,i){ g.classList.remove('on','dim'); if(i>k) g.classList.add('dim'); if(i===k) g.classList.add('on'); });
@@ -921,10 +921,10 @@ UI --&gt; Xaridor : natija ekrani
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Проверьте логику сообщений"><script type="application/json">
-  [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"Как это повлияет на клиента?","o":["После нажатия кнопки Отправить сообщение экран будет закрываться до 10 секунд","Ничего В фоновом режиме SMS","Заявка создается дважды","СМС не будет отправлен"],"a":0},"result":"Экран <b>ожидается</b>: контроллер не будет возвращать номер пользовательскому интерфейсу, пока не получит ответ от SMS.","why":"Синхронное сообщение блокирует активность отправителя до тех пор, пока не будет получен ответ. Внешняя медленная служба останавливает всю цепочку.","more":"Решение асинхронное сообщение (очередь, событие)."},
-   {"t":"забытый раздел alt","task":"<p>В диаграмме <code>alt [to‘lov ok]</code> есть, но <code>[else]</code> Разработчик написал код по схеме.</p>","predict":{"q":"Что происходит с запасом в хранилище, когда выкуп отвергнут?","o":["Остается занятым товар исчезнет из продажи","Отменить автоматически","Xaridorga yetkaziladi","Очистка хранилища"],"a":0},"result":"Резервные копии <b>будет висеть</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"Эта ошибка может быть обнаружена в тестах на \"негативный сценарий\" (Лекция 14), но её можно будет найти и на диаграмме, что намного дешевле."},
-   {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"В чем проблема?","o":["Бизнес-правила (лимит, скидка, проверка) распространяются на UI","Диаграмма не будет выглядеть красиво","Сервис хранилища не работает","Стрелка будет длинной"],"a":0},"result":"Логика <b>рассеивается</b> мобильное приложение, веб-сайт и касса повторяют его по отдельности.","why":"Правило BCE: boundary разговаривает только с контролем. Контролер единственное место правил сценария.","more":"Так на диаграмме выглядит принцип «низкая связанность, высокая связность» из лекции 11."},
-   {"t":"Вызывание в цикле","task":"<p>HEMIS diagrammasida <code>loop [har bir talaba]</code> ichida <code>saqla(baho)</code> — ma’lumotlar bazasiga alohida so‘rov. Guruhda 30 talaba, fakultetda bir vaqtda 200 o‘qituvchi.</p>","predict":{"q":"Что дизайнер делает из этой диаграммы?","o":["Иногда требуется сохранение множества пакетов запросов (один вызов)","Нет проблем, петля красивая","Необходимо сократить количество студентов","Заменить петлю на alt"],"a":0},"result":"30 × 200 = <b>6000</b> ta so‘rov bir vaqtda — paketli <code>saqlaRoyxat(baholar)</code> yaxshiroq.","why":"Sequence diagramma xabarlar sonini ko‘rinadigan qiladi; loop ichidagi tashqi chaqiruv — unumdorlik xavfining belgisi.","more":"Это связано с нефункциональными требованиями (практика No 7): Сохранить запись в конце сессии за 2 секунды."}]
+  [{"t":"Синхронное SMS","task":"<p>Проектировщик нарисовал сообщение <code>smsYubor()</code> синхронным. SMS-провайдер иногда не отвечает 8–10 секунд.</p>","predict":{"q":"Что почувствует покупатель?","o":["После кнопки «Оформить заказ» экран «замирает» до 10 секунд","Ничего — SMS уходит в фоновом режиме","Заказ создаётся дважды","SMS вообще не отправляется"],"a":0},"result":"Экран <b>ждёт</b>: контроллер не вернёт номер в UI, пока не получит ответ по SMS.","why":"Синхронное сообщение — блок активности отправителя длится до прихода ответа. Медленный внешний сервис останавливает всю цепочку.","more":"Решение — асинхронное сообщение (очередь, событие). В этом практический смысл способов обмена данными из 12-й лекции."},
+   {"t":"Забытый раздел alt","task":"<p>На диаграмме есть <code>alt [оплата ok]</code>, но раздел <code>[else]</code> не нарисован. Программист написал код по диаграмме.</p>","predict":{"q":"Что будет с резервом на складе, если платёж отклонён?","o":["Остаётся в брони — товар «пропадает» из продажи","Отменяется автоматически","Доставляется покупателю","Склад сам его очистит"],"a":0},"result":"Резерв <b>зависает</b>.","why":"Поток, не показанный на диаграмме, не появится и в коде. <code>zaxiraniBekorQil()</code> должен был появиться именно в разделе else.","more":"Такую ошибку на этапе тестирования (14-я лекция) ловят тесты «негативных сценариев» — но поймать её на диаграмме намного дешевле."},
+   {"t":"Перескок через слой","task":"<p><code>:SavatchaUI</code> напрямую вызывает <code>:OmborServis.zaxiralash()</code>, минуя контроллер.</p>","predict":{"q":"В чём самая большая проблема?","o":["Бизнес-правила (лимиты, скидки, проверки) расползаются по UI","Диаграмма получится некрасивой","Сервис склада не будет работать","Стрелка получится слишком длинной"],"a":0},"result":"Логика <b>расползается</b> — мобильное приложение, веб и касса повторяют её по отдельности.","why":"Правило BCE: boundary общается только с control. Контроллер — единственное место для правил сценария.","more":"Так выглядит на диаграмме принцип «слабая связанность, высокая связность» из 11-й лекции."},
+   {"t":"Вызов внутри loop","task":"<p>На диаграмме HEMIS внутри <code>loop [для каждого студента]</code> стоит <code>saqla(baho)</code> — отдельный запрос к базе данных. В группе 30 студентов, на факультете одновременно работают 200 преподавателей.</p>","predict":{"q":"Какой вывод проектировщик делает из диаграммы?","o":["Запросов к базе слишком много — нужно пакетное сохранение (один вызов)","Проблемы нет, loop выглядит красиво","Нужно уменьшить число студентов","Нужно заменить loop на alt"],"a":0},"result":"30 × 200 = <b>6000</b> запросов одновременно — лучше пакетный <code>saqlaRoyxat(baholar)</code>.","why":"Диаграмма последовательности делает число сообщений видимым; внешний вызов внутри loop — признак риска для производительности.","more":"Это связано с нефункциональными требованиями (практика 7): «ведомость по итогам сессии сохраняется за 2 секунды»."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -946,42 +946,42 @@ UI --&gt; Xaridor : natija ekrani
   <p class="lead-p">Семь заданий от простых к сложным. Задания 1–6 проверяются автоматически, а 7-е — модель взаимодействия вашего проекта.</p>
 
   <div class="w-match" data-title="1. Обозначение и его смысл"><script type="application/json">
-  [["Продолжительная линия, заполненные три","синхронное сообщение: отправитель ожидает ответ"],
-   ["Продолжительная линия, открытая треугольница","асинхронное сообщение: отправитель не ожидает"],
-   ["Длинная линия, открытая треугольница","javob (return) xabari"],
-   ["Тонкий прямоугольник на линии жизни","блок активности объект работает"],
-   ["X в конце жизненной линии","уничтожение объекта"],
-   ["Стрелка , возвращающаяся на линию своей жизни","self-message: внутренний метод"],
-   ["Ramka «ref»","ссылка на другую диаграмму последовательности"],
-   ["Ramka «par»","группы сообщений , выполняемых одновременно"]]
+  [["Сплошная линия, закрашенный наконечник","синхронное сообщение: отправитель ждёт ответа"],
+   ["Сплошная линия, открытый наконечник","асинхронное сообщение: отправитель не ждёт"],
+   ["Пунктирная линия, открытый наконечник","ответное (return) сообщение"],
+   ["Тонкий прямоугольник на линии жизни","блок активности — объект выполняет работу"],
+   ["X в конце линии жизни","уничтожение объекта"],
+   ["Стрелка, возвращающаяся на свою линию жизни","сообщение самому себе (self-message): внутренний метод"],
+   ["Рамка «ref»","ссылка на другую диаграмму последовательности"],
+   ["Рамка «par»","группы сообщений, выполняемых одновременно"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Какой фрагмент нужен?"><script type="application/json">
-  [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"Повторяется для каждого элемента loop."},
-   {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"Только одно условное подразделение, нет else opt."},
-   {"q":"В клинике: когда результаты анализов готовы, пациенту и врачу одновременно отправляется SMS и push-уведомление.","o":["par","loop","opt","alt"],"a":0,"e":"Два независимых потока параллельны пар."},
-   {"q":"HEMIS: если балл ≥ 55, то прошел статус, в противном случае добавляется к списку должников.","o":["alt","opt","par","loop"],"a":0,"e":"Два альтернативных пути alt (ifelse)."},
-   {"q":"Процесс \"платежей\" детально описан на другой диаграмме, здесь нужно только указать на него.","o":["ref","alt","par","opt"],"a":0,"e":"ref interaction use: использование другой диаграммы."},
-   {"q":"Курьерское приложение запрашивает статус заказа у сервера каждые 30 секунд, пока он не будет доставлен.","o":["loop","par","alt","opt"],"a":0,"e":"Повторять loop до тех пор, пока условие не будет выполнено."}]
+  [{"q":"Автовокзал: для каждого выбранного пассажиром места проверяется <code>bandmi(orin)</code>.","o":["loop","alt","opt","par"],"a":0,"e":"Повторяется для каждого элемента — loop."},
+   {"q":"Uzum: если введён промокод, вызывается <code>chegirmaHisobla(kod)</code>; если нет — ничего не происходит.","o":["opt","alt","loop","ref"],"a":0,"e":"Только один условный раздел, без else — opt."},
+   {"q":"Клиника: когда результат анализа готов, одновременно отправляются SMS пациенту и push-уведомление врачу.","o":["par","loop","opt","alt"],"a":0,"e":"Два независимых потока параллельно — par."},
+   {"q":"HEMIS: если балл ≥ 55 — статус «сдал», иначе студент добавляется в список должников.","o":["alt","opt","par","loop"],"a":0,"e":"Два альтернативных пути — alt (if–else)."},
+   {"q":"Процесс «Выполнить оплату» подробно нарисован на другой диаграмме, здесь нужно лишь сослаться на него.","o":["ref","alt","par","opt"],"a":0,"e":"ref — interaction use: повторное использование другой диаграммы."},
+   {"q":"Приложение курьера запрашивает у сервера статус заказа каждые 30 секунд, пока заказ не доставлен.","o":["loop","par","alt","opt"],"a":0,"e":"Повтор до выполнения условия — loop [статус ≠ доставлен]."}]
   </script></div>
 
   <div class="w-order" data-title="3. От use case к sequence: порядок шагов"><script type="application/json">
-  ["Выбор случая использования и одного из сценариев",
-   "Выделить участников из сценария и расположить их по BCE слева направо",
-   "Первое сообщение актера в boundary",
-   "Добавить шаги сценария как сообщения в хронологическом порядке",
-   "Выберите синхронный или асинхронный тип сообщения и вставьте ответы",
-   "Опаковка решений и повторений фрагментами alt, opt, loop",
-   "Проверка последовательности, сравнивая сообщения с методами в классной диаграмме"]
+  ["Выбрать use case и один его сценарий",
+   "Выделить участников из сценария и разместить слева направо по BCE",
+   "Нарисовать первое сообщение актёра к boundary",
+   "Добавить шаги сценария сообщениями в порядке времени",
+   "Выбрать для каждого сообщения синхронный или асинхронный тип и поставить ответы",
+   "Обернуть решения и повторы во фрагменты alt, opt, loop",
+   "Проверить согласованность, сравнив сообщения с методами диаграммы классов"]
   </script></div>
 
   <div class="w-tf" data-title="4. Есть ли ошибка в этой диаграмме?"><script type="application/json">
-  [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
-   {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
-   {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
-   {"s":"Bitta xabar nomi diagrammada <code>tolovSorash()</code>, class diagrammasida esa <code>payRequest()</code> — muammo emas.","a":false,"e":"Модели должны быть последовательными: один метод одно название. В противном случае прослеживаемость утрачивается."},
-   {"s":"Диаграмма последовательности показывает сообщения между компонентами системы, а не то, какую кнопку нажимал актер.","a":true,"e":"Diagramma — ob’ektlar suhbati; tugma va ekran dizayni — 16-amaliydagi interfeys mavzusi."},
-   {"s":"Если объект создан в процессе сценария, его жизненная линия начинается не с вершины диаграммы, а там, где появилось сообщение \"создать\".","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
+  [{"s":"Актёр «Кассир» напрямую вызывает <code>:ChiptaRepo.saqla()</code> — это нормально.","a":false,"e":"Актёр общается только с boundary (экраном кассы); к репозиторию обращаются через контроллер."},
+   {"s":"После асинхронного сообщения <code>pushYubor()</code> обязательно рисуют стрелку ответа.","a":false,"e":"Асинхронное сообщение идёт без ответа; если нужен результат, он приходит отдельным асинхронным сообщением (callback)."},
+   {"s":"<code>tekshir(ball)</code> можно нарисовать как сообщение контроллера самому себе.","a":true,"e":"Self-message — внутренний метод объекта; его блок активности накладывается поверх основного."},
+   {"s":"Одно сообщение на диаграмме называется <code>tolovSorash()</code>, а на диаграмме классов — <code>payRequest()</code> — это не проблема.","a":false,"e":"Модели должны быть согласованы: один метод — одно имя. Иначе теряется прослеживаемость (traceability)."},
+   {"s":"Диаграмма последовательности показывает не то, какую кнопку нажал актёр, а сообщения между частями системы.","a":true,"e":"Диаграмма — это разговор объектов; дизайн кнопок и экранов — тема интерфейса из 16-й практики."},
+   {"s":"Если объект создаётся в ходе сценария, его линия жизни начинается не сверху диаграммы, а там, где приходит сообщение «create».","a":true,"e":"Например, прямоугольник <code>b1:Buyurtma</code> рисуют на высоте стрелки <code>buyurtmaYarat()</code>."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Статистика сообщений" data-desc="В первой строке — число сообщений n, в следующих n строках — сообщения: «kimdan;kimga;tur;nom» (tur: sync, async или return). Выведите три строки: «sync: X», «async: Y», «return: Z»." data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
@@ -991,7 +991,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # turlarni sanang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"faqat asinxron"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"только асинхронные"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {"sync": 0, "async": 0, "return": 0}
@@ -1009,7 +1009,7 @@ stek = []
 for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"birinchi chaqiruv yopilmagan"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"tartib buzilgan"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async e’tiborsiz"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"asinxronga javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"первый вызов не закрыт"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"порядок нарушен"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async не учитывается"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"ответ на асинхронный вызов"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 stek = []
@@ -1075,7 +1075,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # sync va async xabarlarni kimga.lstrip(":") klassiga qo‘shing
     </script>
-    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return metod emas"}]</script>
+    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return не метод"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 metodlar = {}
@@ -1095,11 +1095,11 @@ for klass in sorted(metodlar):
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Что означает вертикальная ось диаграммы последовательности?","o":["Время сверху вниз","Ishtirokchilar ro‘yxatini","Ma’lumotlar hajmini","Qatlamlar ierarxiyasini"],"a":0,"e":"Горизонтально - кто, вертикально - когда."},
-   {"q":"Как изобразить сообщение Отправка и ожидание?","o":["Продолжительная линия, открытая треугольница","Продолжительная линия, заполненные три","Длинная линия, открытая треугольница","Двусторонняя стрелка"],"a":0,"e":"Asinxron xabar — ochiq uch; to‘ldirilgan uch — sinxron, uzuq chiziq — javob."},
-   {"q":"Какое сообщение по стандарту BCE <b>правильный</b>?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Yo‘lovchi → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary faqat control bilan gaplashadi; aktyor faqat boundary bilan."},
-   {"q":"Какой фрагмент показывает два потока сообщений для успешного и отвергнутого выкупа?","o":["alt","opt","loop","par"],"a":0,"e":"Два исключающих друг друга раздела alt."},
-   {"q":"<code>:OmborServis</code> hayot chizig‘iga <code>zaxiralash(tovarlar)</code> sinxron xabari keladi. Class diagrammasida bu nima bo‘ladi?","o":["OmborServis klassining <code>zaxiralash()</code> metodi","Атрибут класса CommandController","Атрибут класса OmborService","Класс \" Отдельное резервирование \""],"a":0,"e":"Сообщение превращается в операцию получателя последовательность диаграмм sequence и class."}]
+  [{"q":"Что означает вертикальная ось диаграммы последовательности?","o":["Время — сверху вниз","Список участников","Объём данных","Иерархию слоёв"],"a":0,"e":"Горизонталь — кто, вертикаль — когда."},
+   {"q":"Как рисуется сообщение «отправь и не жди»?","o":["Сплошная линия, открытый наконечник","Сплошная линия, закрашенный наконечник","Пунктирная линия, открытый наконечник","Двусторонней стрелкой"],"a":0,"e":"Асинхронное сообщение — открытый наконечник; закрашенный — синхронное, пунктир — ответ."},
+   {"q":"Какое сообщение <b>правильно</b> по шаблону BCE?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Пассажир → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary общается только с control; актёр — только с boundary."},
+   {"q":"Какой фрагмент показывает два разных потока сообщений — для успешного и отклонённого платежа?","o":["alt","opt","loop","par"],"a":0,"e":"Два взаимоисключающих раздела — alt."},
+   {"q":"На линию жизни <code>:OmborServis</code> приходит синхронное сообщение <code>zaxiralash(tovarlar)</code>. Чем оно станет на диаграмме классов?","o":["Методом <code>zaxiralash()</code> класса OmborServis","Атрибутом класса BuyurtmaController","Атрибутом класса OmborServis","Отдельным классом «zaxiralash»"],"a":0,"e":"Сообщение становится операцией получателя — согласованность диаграмм последовательности и классов."}]
   </script></div>
 </section>
 
@@ -1121,18 +1121,18 @@ for klass in sorted(metodlar):
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Изучение основных видов диаграмм UML и подготовка практических примеров»</b> (10 часов). На этом занятии вы выполняете часть о диаграммах взаимодействия: для use case вашего варианта <b>диаграмму sequence основного сценария</b> (не менее 8 сообщений, один <code>alt</code>, один <code>opt</code> или <code>loop</code>), вторую диаграмму или раздел <code>alt</code> для альтернативного сценария и таблицу «Класс → методы», выведенную из сообщений.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Автовокзал: Покупка билетов онлайн выбор рейса, бронирование места, оплата (с выдачей), отправка QR-билета.",
-   "Клиника: Отмена приема Пациент отменяет прием, освобождается слот и отправляется SMS пациенту в очереди.",
-   "ПЕРВЫЙ: Заявление на повторную сдачу студент подает заявление, утверждается деканатом, создается квитанция о оплате.",
-   "Виноград: Возвращение товара Покупатель отправляет запрос, продавец подтверждает, деньги возвращаются (Payment/Click), остаток на складе восстанавливается.",
-   "Банковское приложение: Карточный перевод проверка получателя, SMS-код (loop: 3 попытки), перевод и уведомление.",
-   "Библиотека: Бронирование книги Поиск в каталоге, проверка экземпляра (внизу), бронирование и записка.",
-   "Доставка еды: Предоставление заказов подтверждение ресторана, назначение курьера (для пар сообщения в ресторан и курьеру), мониторинг состояния.",
-   "Гостиница: Бронирование номера Свободный номер по датам, предоплата, политика отмены (opt).",
-   "Портал государственных услуг: Получение справок Вход через OneID, запрос в реестр, создание и отправка PDF.",
-   "Автошкола: Запись на практическое вождение Инструкторский график, занятость машины, предложение другого времени при столкновении (ниже).",
-   "Аптечная сеть: Продажа по рецепту Проверка рецепта, остаток (несколько филиалов, петли), чек и информация о налогах.",
-   "Карта общественного транспорта: Заполнение карты онлайн Проверка номера карты, оплата, обновление баланса, синхронизация с валидаторами (асинхронно)."]
+  ["Автовокзал: «Покупка билета онлайн» — выбор рейса, бронь места, оплата (с отклонением), отправка QR-билета.",
+   "Клиника: «Отмена приёма» — пациент отменяет приём, слот освобождается, следующему в очереди пациенту уходит SMS.",
+   "HEMIS: «Заявление на пересдачу» — студент подаёт заявление, деканат одобряет, создаётся квитанция об оплате.",
+   "Uzum: «Возврат товара» — покупатель отправляет запрос, продавец подтверждает, деньги возвращаются (Payme/Click), остаток на складе восстанавливается.",
+   "Банковское приложение: «Перевод по карте» — проверка получателя, SMS-код (loop: 3 попытки), перевод и уведомление.",
+   "Библиотека: «Бронирование книги» — поиск в каталоге, проверка занятости экземпляра (alt), бронь и напоминание.",
+   "Доставка еды: «Оформление заказа» — подтверждение ресторана, назначение курьера (par: сообщения ресторану и курьеру), отслеживание статуса.",
+   "Гостиница: «Бронирование номера» — свободный номер на даты, предоплата, условия отмены (opt).",
+   "Портал госуслуг: «Получение справки» — вход через OneID, запрос в реестр, формирование и отправка PDF.",
+   "Автошкола: «Запись на практическое вождение» — расписание инструктора, занятость машины, при конфликте предложить другое время (alt).",
+   "Сеть аптек: «Продажа по рецепту» — проверка рецепта, остаток (несколько филиалов, loop), чек и данные в налоговую.",
+   "Транспортная карта: «Пополнение карты онлайн» — проверка номера карты, оплата, обновление баланса, синхронизация с валидаторами (асинхронно)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1352,7 +1352,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/07_Nofunksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/07_Nofunksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/07_Nofunksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/07_Nofunksional_talablarni_shakllantirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/07_Nofunksional_talablarni_shakllantirish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "atl", "title": "制定非功能性需求", "lead": "功能需求回答的是“系统做什么？”。但如果系统在公布成绩那天卡死，再正确的功能也毫无用处。今天你将基于 ISO/IEC 25010 模型确定<b>非功能需求</b>——性能、可靠性、安全性、易用性等，并把它们写成<b>可度量</b>的形式：把可用性百分比换算成分钟，计算 p95 响应时间而非平均值，并规划高峰日所需的服务器数量。", "duration": "2 个学时（80 分钟）", "goals": ["列举ISO/IEC 25010质量模型的各项特性，并为每项举一个信息系统中的例子", "将模糊的质量期望转化为Planguage格式（Scale、Meter、Must、Plan）的可度量需求", "将可用性百分比换算为允许停机时间，并计算串联和并联组件的可用性", "用百分位数（p95）而非平均值评价响应时间", "计算峰值负载所需的RPS和含冗余的服务器数量", "为自己的项目编写非功能需求部分"], "plan": ["制定非功能性需求"], "file": "07_Nofunksional_talablarni_shakllantirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "atl", "title": "制定非功能性需求", "lead": "功能需求回答的是“系统做什么？”。但如果系统在公布成绩那天卡死，再正确的功能也毫无用处。今天你将基于 ISO/IEC 25010 模型确定<b>非功能需求</b>——性能、可靠性、安全性、易用性等，并把它们写成<b>可度量</b>的形式：把可用性百分比换算成分钟，计算 p95 响应时间而非平均值，并规划高峰日所需的服务器数量。", "duration": "2课时（80分钟）", "goals": ["列举ISO/IEC 25010质量模型的各项特性，并为每项举一个信息系统中的例子", "将模糊的质量期望转化为Planguage格式（Scale、Meter、Must、Plan）的可度量需求", "将可用性百分比换算为允许停机时间，并计算串联和并联组件的可用性", "用百分位数（p95）而非平均值评价响应时间", "计算峰值负载所需的RPS和含冗余的服务器数量", "为自己的项目编写非功能需求部分"], "plan": ["制定非功能性需求"], "file": "07_Nofunksional_talablarni_shakllantirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"非功能需求 （NFR）","d":"系统功能 <b>这真是太好了</b> 速度，可靠性，安全性，方便性和扩展性."},
-   {"t":"ISO/IEC 25010","d":"Dasturiy mahsulot sifati modeli. 2011-yilgi tahririda 8 ta xarakteristika; 2023-yilgi tahririda 9 ta (xavfsizlik-safety qo‘shilgan, ba’zi nomlar yangilangan)."},
-   {"t":"Mavjudlik (availability)","d":"系统准备在需要的时间： 99.9% 允许停机约43分钟/月"},
-   {"t":"Persentil (p95)","d":"95%的查询都比这个速度快. 这是一个缓慢的度，而不是平均值."},
-   {"t":"O‘tkazuvchanlik (throughput)","d":"处理的请求数量，通常是每秒请求 （RPS）."},
-   {"t":"SLA / SLO / SLI 没有","d":"SLI 可衡量的指标 （p95），SLO 内部目标 （p95 ≤ 2s），SLA 与客户的合同义务和违反后果."},
-   {"t":"RTO 和 RPO","d":"RTO — avariyadan keyin tiklanishgacha ruxsat etilgan vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotlarning maksimal «yoshi» (masalan, 15 daqiqa)."},
-   {"t":"Masshtablanuvchanlik (scalability)","d":"能够在负载增加时添加资源 （水平的服务器，垂直的更强大的服务器） 以保持所需的质量."},
-   {"t":"Planguage","d":"吉尔布提出的质量要求写法：Scale （单位），Meter （测量方法），Must （最低限度），Plan （目标）."},
-   {"t":"FURPS+","d":"需求分类模式：功能性，可用性，可靠性，性能，支持性和+限制 （设计，实现，接口，物理）."}
+   {"t":"非功能需求（NFR）","d":"规定系统应把功能执行得<b>多好</b>的需求：速度、可靠性、安全性、易用性、可扩展性。"},
+   {"t":"ISO/IEC 25010","d":"软件产品质量模型。2011 版有 8 个特性；2023 版有 9 个（新增 safety，部分名称更新）。"},
+   {"t":"可用性（availability）","d":"系统在要求时间内可运行的比例：99.9% 意味着每月允许停机约 43 分钟。"},
+   {"t":"百分位数（p95）","d":"95% 的请求快于该值。与平均值不同，它能反映缓慢的“长尾”。"},
+   {"t":"吞吐量（throughput）","d":"单位时间内处理的请求数，常用 RPS（requests per second）。"},
+   {"t":"SLA / SLO / SLI","d":"SLI 是可度量指标（p95），SLO 是内部目标（p95 ≤ 2 秒），SLA 是对客户的合同义务及违约后果。"},
+   {"t":"RTO 和 RPO","d":"RTO 是灾难后允许的恢复时间；RPO 是可能丢失数据的最大“时长”（例如 15 分钟）。"},
+   {"t":"可扩展性（scalability）","d":"负载增加时通过追加资源（横向——加服务器，纵向——换更强的服务器）保持所需质量的能力。"},
+   {"t":"Planguage","d":"T. Gilb 提出的质量需求编写方法：Scale（度量单位）、Meter（测量方式）、Must（最低门槛）、Plan（目标）。"},
+   {"t":"FURPS+","d":"需求分类模型：Functionality、Usability、Reliability、Performance、Supportability，外加“+”——约束（设计、实现、接口、物理）。"}
   ]
   </script></div>
 </section>
@@ -668,7 +668,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表7.1 ISO/IEC 25010 质量特性与可度量 NFR 示例</div>
   <table><thead><tr><th>特性</th><th>含义</th><th>可度量示例</th></tr></thead><tbody>
     <tr><td>功能适合性</td><td>功能完整、正确且适当</td><td>GPA 计算与规定公式 100% 一致（500 个测试用例）</td></tr>
-    <tr><td>Unumdorlik samaradorligi</td><td>时间、资源、容量</td><td>8,000 名并发用户下成绩页面 p95 ≤ 2 秒</td></tr>
+    <tr><td>性能效率</td><td>时间、资源、容量</td><td>8,000 名并发用户下成绩页面 p95 ≤ 2 秒</td></tr>
     <tr><td>兼容性（compatibility）</td><td>与其他系统协同工作、相互交换数据</td><td>与支付网关按规定的 API 格式交换数据，错误率低于 0.1%</td></tr>
     <tr><td>易用性（2023 版：交互能力）</td><td>易学、易操作、防错、舒适</td><td>新挂号员培训 30 分钟后能在 1 分钟内为患者挂号</td></tr>
     <tr><td>可靠性</td><td>成熟性、可用性、容错性、易恢复性</td><td>月可用性 ≥ 99.5%；RTO ≤ 1 小时；RPO ≤ 15 分钟</td></tr>
@@ -687,10 +687,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"系统必须安全 可测量的非功能性需求.","a":false,"e":"需要一个明确的机制或标准."},
-   {"s":"99.9%的可用性允许每月停机约43分钟.","a":true,"e":"0,001 × 30 × 24 × 60 = 43,2 daqiqa."},
-   {"s":"如果平均响应时间好，几乎所有用户都满意.","a":false,"e":"O‘rtacha sekin «dum»ni yashiradi; p95/p99 ni o‘lchang."},
-   {"s":"非功能性需求对建筑的选择有很大的影响.","a":true,"e":"Masalan, yuqori mavjudlik — bir nechta server va failover; ma’lumot lokalizatsiyasi — xosting joyi."}]
+  [{"s":"“系统必须安全”是一条可度量的非功能需求。","a":false,"e":"防什么、防谁、怎么检查？需要具体的机制或度量。"},
+   {"s":"99.9% 的可用性允许每月停机约 43 分钟。","a":true,"e":"0.001 × 30 × 24 × 60 = 43.2 分钟。"},
+   {"s":"只要平均响应时间好，几乎所有用户都满意。","a":false,"e":"平均值掩盖缓慢的“长尾”；应测量 p95/p99。"},
+   {"s":"非功能需求对架构选择影响很大。","a":true,"e":"例如高可用性——多台服务器和故障切换（failover）；数据本地化——托管地点。"}]
   </script></div>
 </section>
 
@@ -725,11 +725,11 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">:ik-server: SLA 与架构</h4>
     <div class="a07-r"><span>可用性：</span><select class="a07-a"><option>99</option><option>99.5</option><option selected>99.9</option><option>99.95</option><option>99.99</option><option>99.999</option></select><span class="a07-big"></span></div>
     <div class="a07-chain">
-      <div class="a07-n"><b>负载均衡器</b><label>a， % 的<input type="number" step="0.01" class="a07-x" data-i="0" value="99.99"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="0" value="1"></label></div>
+      <div class="a07-n"><b>负载均衡器</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="0" value="99.99"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="0" value="1"></label></div>
       <div class="a07-ar">→</div>
-      <div class="a07-n"><b>应用服务器</b><label>a， % 的<input type="number" step="0.01" class="a07-x" data-i="1" value="99.5"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="1" value="1"></label></div>
+      <div class="a07-n"><b>应用服务器</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="1" value="99.5"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="1" value="1"></label></div>
       <div class="a07-ar">→</div>
-      <div class="a07-n"><b>数据库</b><label>a， % 的<input type="number" step="0.01" class="a07-x" data-i="2" value="99.9"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="2" value="1"></label></div>
+      <div class="a07-n"><b>数据库</b><label>a, %<input type="number" step="0.01" class="a07-x" data-i="2" value="99.9"></label><label>副本<input type="number" min="1" max="4" class="a07-k" data-i="2" value="1"></label></div>
     </div>
     <div class="a07-r"><span>目标（SLO）：</span><input type="number" step="0.01" class="a07-slo" value="99.9" style="width:90px"><span>%</span></div>
     <div class="a07-res" style="margin-top:10px"></div>
@@ -737,12 +737,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a07-sla'); if(!w) return;
-    function fmt(min){ if(min>=1440) return (min/1440).toFixed(2)+' kun'; if(min>=60) return (min/60).toFixed(1)+' soat'; if(min>=1) return min.toFixed(1)+' daqiqa'; return (min*60).toFixed(0)+' soniya'; }
-    function top(){ var a=parseFloat(w.querySelector('.a07-a').value), q=(100-a)/100; w.querySelector('.a07-big').textContent='oyiga ≤ '+fmt(q*43200)+' · yiliga ≤ '+fmt(q*525600); }
+    function fmt(min){ if(min>=1440) return (min/1440).toFixed(2)+' kun'; if(min>=60) return (min/60).toFixed(1)+' 小时'; if(min>=1) return min.toFixed(1)+' 分钟'; return (min*60).toFixed(0)+' 秒'; }
+    function top(){ var a=parseFloat(w.querySelector('.a07-a').value), q=(100-a)/100; w.querySelector('.a07-big').textContent='每月 ≤ '+fmt(q*43200)+' · 每年 ≤ '+fmt(q*525600); }
     function calc(){ var u=1, parts=[];
       for(var i=0;i<3;i++){ var a=parseFloat(w.querySelector('.a07-x[data-i="'+i+'"]').value)/100, k=parseInt(w.querySelector('.a07-k[data-i="'+i+'"]').value,10)||1; if(!(a>0&&a<=1)) a=0.99; k=Math.max(1,Math.min(4,k)); var e=1-Math.pow(1-a,k); u*=e; parts.push((e*100).toFixed(4)+'%'); }
       var slo=parseFloat(w.querySelector('.a07-slo').value), ok=u*100>=slo, down=(1-u)*43200;
-      w.querySelector('.a07-res').innerHTML='Bo‘g‘inlar: '+parts.join(' × ')+'<br>Umumiy mavjudlik: <span class="'+(ok?'a07-ok':'a07-no')+'">'+(u*100).toFixed(3)+'%</span> · oyiga to‘xtash ≈ '+fmt(down)+'<br>'+(ok?'现在考虑成本：每个副本额外的服务器和服务.':'无法执行SLO.找到最弱的节点并对其进行平行复制.');
+      w.querySelector('.a07-res').innerHTML='环节： '+parts.join(' × ')+'<br>总可用性：<span class="'+(ok?'a07-ok':'a07-no')+'">'+(u*100).toFixed(3)+'%</span> · 每月停机 ≈ '+fmt(down)+'<br>'+(ok?'SLO 达标。现在还要考虑成本：每个副本都意味着额外的服务器和运维。':'SLO 未达标。请找出最薄弱的环节，为它增加并行副本。');
     }
     w.addEventListener('input',function(){ top(); calc(); }); w.addEventListener('change',function(){ top(); calc(); });
     top(); calc();
@@ -778,7 +778,7 @@ code{color:var(--accent)}
       var s=v.slice().sort(function(a,b){return a-b;});
       function p(q){ return s[Math.ceil(q*s.length)-1]; }
       var avg=v.reduce(function(a,b){return a+b;},0)/v.length, p50=p(.5), p95=p(.95), p99=p(.99);
-      w.querySelector('.a07-u').textContent=lam+' ('+Math.round(rho*100)+'% band)';
+      w.querySelector('.a07-u').textContent=lam+' ('+Math.round(rho*100)+'% 占用）';
       var B=20, mx=6000, cnt=[]; for(var b=0;b<B;b++) cnt.push(0);
       v.forEach(function(x){ var b=Math.min(B-1,Math.floor(x/mx*B)); cnt[b]++; });
       var cm=Math.max.apply(null,cnt), W=700, H=200, bw=(W-40)/B;
@@ -786,13 +786,13 @@ code{color:var(--accent)}
       cnt.forEach(function(c,i){ var bh=c/cm*(H-20); h+='<rect x="'+(20+i*bw+1)+'" y="'+(H-bh)+'" width="'+(bw-2)+'" height="'+bh+'" fill="rgba(125,211,252,.55)"/>'; });
       function line(val,col,lab,dy){ var x=20+Math.min(val,mx)/mx*(W-40); h+='<line x1="'+x+'" y1="10" x2="'+x+'" y2="'+H+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(x+4)+'" y="'+(16+dy)+'" fill="'+col+'">'+lab+'</text>'; }
       var x2=20+2000/mx*(W-40); h+='<rect x="'+x2+'" y="10" width="'+(W-20-x2)+'" height="'+(H-10)+'" fill="rgba(251,113,133,.07)"/><text x="'+(x2+4)+'" y="'+(H-6)+'" fill="#FB7185">SLO chegarasi: 2000 ms</text>';
-      line(avg,'#34D399','o‘rtacha',0); line(p95,'#FDE68A','p95',14); line(p99,'#FB7185','p99',28);
+      line(avg,'#34D399','中等',0); line(p95,'#FDE68A','p95',14); line(p99,'#FB7185','p99',28);
       for(var t=0;t<=6;t++){ h+='<text x="'+(20+t/6*(W-40))+'" y="'+(H+18)+'" fill="#7690B2" text-anchor="middle">'+(t*1000)+'</text>'; }
       h+='</svg>'; w.querySelector('.a07-svg').innerHTML=h;
-      w.querySelector('.a07-st').innerHTML='<div>o‘rtacha<b>'+Math.round(avg)+' ms</b></div><div>p50<b>'+Math.round(p50)+' ms</b></div><div>p95<b>'+Math.round(p95)+' ms</b></div><div>p99<b>'+Math.round(p99)+' ms</b></div>';
+      w.querySelector('.a07-st').innerHTML='<div>均值<b>'+Math.round(avg)+' ms</b></div><div>p50<b>'+Math.round(p50)+' ms</b></div><div>p95<b>'+Math.round(p95)+' ms</b></div><div>p99<b>'+Math.round(p99)+' ms</b></div>';
       var ok=p95<=2000, vv=w.querySelector('.a07-v');
       vv.style.background=ok?'rgba(52,211,153,.10)':'rgba(251,113,133,.12)';
-      vv.innerHTML=(ok?'<b>NFR bajarilmoqda:</b> p95 = '+Math.round(p95)+' ms ≤ 2000 ms.':'<b>NFR buzildi:</b> p95 = '+Math.round(p95)+' ms &gt; 2000 ms')+(avg<1000&&!ok?' 注意：平均时间还不到1秒 - 只有观察中位数的团队不会遇到问题！':'')+(rho>=0.8?' 服务器运行超过了80%：延迟急剧增加，这是一个横向扩展的信号.':'');
+      vv.innerHTML=(ok?'<b>NFR 正在达标：</b>p95 = '+Math.round(p95)+' ms ≤ 2000 ms.':'<b>NFR buzildi:</b> p95 = '+Math.round(p95)+' ms &gt; 2000 ms')+(avg<1000&&!ok?' 注意：平均值仍不到 1 秒——只看平均值的团队发现不了问题！':'')+(rho>=0.8?' 服务器占用率超过 80%：延迟急剧上升——这是需要横向扩展的信号。':'');
     }
     sl.addEventListener('input',calc); calc();
   })();
@@ -812,10 +812,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="感受一下质量数字"><script type="application/json">
-  [{"t":"Ketma-ket zanjir","task":"<p>应用程序服务器为99.99%，MB为99.9% - 一个接一个的.</p>","predict":{"q":"这个系统的总存量大约是多少？","o":["≈ 99,39%","≈ 99,99%","≈ 99,5%","≈ 99,9%"],"a":0},"result":"≈ <b>99,39%</b> （每月约4.4个小时的停车时间）.","why":"连续的关节被乘以：0.9999 × 0.995 × 0.999 ≈ 0.9939. 这个链条比最弱的关节还要低.","more":"Ilova serverini 2 ta qilsangiz: 1 − 0,005² = 0,999975 va umumiy ≈ 99,89% bo‘ladi."},
-   {"t":"O‘rtacha aldaydi","task":"<p>10个查询，其中9个是0.3秒，1个是8秒.</p>","predict":{"q":"平均响应时间？","o":["1,07 s","0,3 s","8 s","4,15 s"],"a":0},"result":"<b>1，07 秒</b> 但每10个用户都等了8秒.","why":"(9 × 0,3 + 8) / 10 = 1,07. O‘rtacha na tipik tajribani (0,3 s), na eng yomonini (8 s) ko‘rsatadi.","more":"因此，SLO是以百分比表示的：p50， p95， p99."},
-   {"t":"Must 和 Plan","task":"<p>NFR: «Must: p95 ≤ 3 s; Plan: p95 ≤ 2 s». Yuklama testi p95 = 2,6 s ko‘rsatdi.</p>","predict":{"q":"系统是否可以接受？","o":["是的，我们已经达到了最低限度，但还没有达到目标.","没有，因为计划未执行","这个需求不可测量","仅解决p99"],"a":0},"result":"<b>可以接受</b>让他们更好地生活.","why":"Must — qabul chegarasi; Plan — jamoaning maqsadi. Ikki daraja muzokara uchun aniq asos beradi.","more":"Planguage 的其他字段是： Past （当前状态）， Wish （愿望）， Fail （失败边缘）."},
-   {"t":"NFR → arxitektura","task":"<p>客户：请设置99.99%的容量，但只有一台服务器和一个管理员.</p>","predict":{"q":"设计师的正确答案是什么？","o":["提供价格/收益选择，说明需求和限制的矛盾","Rozi bo‘lish","将需求调整为99%","忽略问题"],"a":0},"result":"<b>公开显示冲突</b> 没有选择.","why":"99.99%的服务器每月停机45分钟， 仅仅一次服务器更新需要更长时间.","more":"Variantlar: (a) 99,5% bitta server bilan; (b) 99,9% — ikkita server va replika; (c) 99,99% — ko‘p zonali arxitektura va navbatchilik. Har biriga narx."}]
+  [{"t":"顺序链","task":"<p>负载均衡器 99.99%、应用服务器 99.5%、数据库 99.9%——各一台，串联。</p>","predict":{"q":"系统的总可用性大约是多少？","o":["≈ 99,39%","≈ 99,99%","≈ 99,5%","≈ 99,9%"],"a":0},"result":"≈ <b>99.39%</b>（每月停机约 4.4 小时）。","why":"串联环节要相乘：0.9999 × 0.995 × 0.999 ≈ 0.9939。整条链比最薄弱的环节还低。","more":"如果应用服务器增加到 2 台：1 − 0.005² = 0.999975，总可用性约为 99.89%。"},
+   {"t":"平均值会骗人","task":"<p>10 个请求：九个用时 0.3 秒，一个用时 8 秒。</p>","predict":{"q":"平均响应时间是多少？","o":["1,07 s","0,3 s","8 s","4,15 s"],"a":0},"result":"<b>1.07 秒</b>——但每十个用户就有一个等了 8 秒。","why":"(9 × 0.3 + 8) / 10 = 1.07。平均值既反映不了典型体验（0.3 秒），也反映不了最差体验（8 秒）。","more":"因此 SLO 用百分位数来写：p50、p95、p99。"},
+   {"t":"Must 和 Plan","task":"<p>NFR：“Must：p95 ≤ 3 秒；Plan：p95 ≤ 2 秒”。负载测试结果为 p95 = 2.6 秒。</p>","predict":{"q":"系统能通过验收吗？","o":["能，达到了最低门槛，但未达到目标","不能，因为未达到 Plan","该需求无法度量","只看 p99"],"a":0},"result":"<b>通过验收</b>，但附带改进任务。","why":"Must 是验收门槛；Plan 是团队目标。两个层级为协商提供了清晰依据。","more":"Planguage 的附加字段：Past（现状）、Wish（理想）、Fail（失败界限）。"},
+   {"t":"NFR → 架构","task":"<p>客户：“可用性要 99.99%，但只用一台服务器和一名管理员”。</p>","predict":{"q":"设计者应如何正确回应？","o":["指出需求与约束的冲突，并给出成本／收益方案","答应下来","悄悄把需求改成 99%","对问题置之不理"],"a":0},"result":"<b>公开指出冲突</b>并给出方案。","why":"99.99% 意味着每月停机 4–5 分钟——单台服务器光是一次更新就不止这么久。","more":"方案：(a) 单台服务器，99.5%；(b) 99.9%——两台服务器加副本；(c) 99.99%——多可用区架构加值班制度。每个方案都标明价格。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -836,32 +836,32 @@ code{color:var(--accent)}
   <p class="lead-p">8 项任务：分类、可度量性、三个计算程序、SLA 查询和项目成果。</p>
 
   <div class="w-match" data-title="1. 质量特性与需求"><script type="application/json">
-  [["功能适合性","根据该条例中的公式 ，奖学金额是100%正确的"],
-   ["Unumdorlik samaradorligi","搜索结果：p95 ≤ 1s 在 1000 次查询/秒"],
-   ["兼容性（compatibility）","系统通过指定API与国家注册表交换信息"],
-   ["易用性","新用户在不需要任何帮助的情况下只需 3 分钟即可完成订单"],
-   ["可靠性","月度可用性 ≥ 99.9% ， RTO ≤ 30 分钟"],
-   ["安全","错误的密码5次后 ，帐户将被禁用15分钟"],
-   ["可维护性","添加一个修改后的新支付方式"],
-   ["Ko‘chiriluvchanlik","系统将在2小时内安装到任何Linux服务器"]]
+  [["功能适合性","奖学金金额按规定公式 100% 正确计算"],
+   ["性能效率","搜索结果：1 000 请求/秒时 p95 ≤ 1 秒"],
+   ["兼容性（compatibility）","系统通过规定的 API 与国家登记系统交换数据"],
+   ["易用性","新用户无需求助即可在 3 分钟内完成下单"],
+   ["可靠性","月可用性 ≥ 99.9%，RTO ≤ 30 分钟"],
+   ["安全","密码输错 5 次后账户锁定 15 分钟"],
+   ["可维护性","新增支付方式只需改动一个模块"],
+   ["可移植性","系统以容器方式在任意 Linux 服务器上 2 小时内装好"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 能度量吗？"><script type="application/json">
-  [{"q":"什么是NFR测量？","o":["支付页面 500 同时用户p95 ≤ 1.5 s","系统运行非常快","页面加载速度快","系统可承受多重负载"],"a":0,"e":"操作，条件，指标和边界是非常明确的."},
-   {"q":"哪个要求更好，而不是\"让服务安全\"？","o":["Barcha parollar tuzli kriptografik xesh bilan saqlanadi; ochiq matnda saqlash taqiqlanadi","保护系统免受黑客攻击","设置更高的安全性","Antivirus o‘rnatilsin"],"a":0,"e":"清晰的机制，可以检查 （代码和MB视图）."},
-   {"q":"RPO = 15 daqiqa nimani anglatadi?","o":["在事故中 ，数据不会丢失超过过去15分钟","系统恢复时间为15分钟","服务器每 15 分钟重启一次","响应时间： 15 分钟"],"a":0,"e":"RPO — ma’lumot yo‘qotish chegarasi; tiklanish vaqti — RTO."},
-   {"q":"两个组成部分的共同性，分别是99%和99%，连接在一起？","o":["98,01%","99%","99,99%","198%"],"a":0,"e":"0,99 × 0,99 = 0,9801."},
-   {"q":"有两个并行服务器 （只要有一个运行） 具有相同的99%？","o":["99,99%","98,01%","99%","100%"],"a":0,"e":"1 − 0,01² = 0,9999."},
-   {"q":"数据存储在乌兹别克斯坦的服务器上.","o":["限制性 （法律），安全相关的NFR","Funksional talab","Unumdorlik talabi","使用方便性要求"],"a":0,"e":"限制解决方案选择的强制性要求."}]
+  [{"q":"哪条 NFR 可度量？","o":["500 个并发用户时支付页面 p95 ≤ 1.5 秒","系统运行非常快","页面加载很快","系统抗压能力强"],"a":0,"e":"操作、条件、指标和阈值都很明确。"},
+   {"q":"比起“系统要安全”，哪条需求更好？","o":["所有密码以加盐密码学哈希保存；禁止明文存储","系统要能防黑客","安全性要高","要装杀毒软件"],"a":0,"e":"机制具体，可以检查（代码和数据库评审）。"},
+   {"q":"RPO = 15 分钟是什么意思？","o":["发生灾难时，丢失的数据不得超过最近 15 分钟","系统在 15 分钟内恢复","服务器每 15 分钟重启一次","响应时间为 15 分钟"],"a":0,"e":"RPO 是数据丢失界限；恢复时间是 RTO。"},
+   {"q":"两个可用性均为 99% 的组件串联，总可用性是多少？","o":["98,01%","99%","99,99%","198%"],"a":0,"e":"0,99 × 0,99 = 0,9801."},
+   {"q":"两台同为 99% 的并行服务器（一台可用即可），可用性是多少？","o":["99,99%","98,01%","99%","100%"],"a":0,"e":"1 − 0,01² = 0,9999."},
+   {"q":"“数据存放在乌兹别克斯坦境内的服务器上”属于……","o":["约束（来自法律），与安全相关的 NFR","功能性需求","性能需求","易用性需求"],"a":0,"e":"限制方案选择的强制性需求。"}]
   </script></div>
 
   <div class="w-tf" data-title="3. 关于 NFR 的 6 个说法"><script type="application/json">
-  [{"s":"而NFR总是指整个系统，而不是单独的功能.","a":false,"e":"它们通常与特定的操作相关：付款页面，搜索."},
-   {"s":"p99总是大于或等于p95.","a":true,"e":"在百分位数顺序."},
-   {"s":"违反SLA可能会导致合同规定的后果 （例如，赔偿）.","a":true,"e":"SLA — mijoz bilan shartnoma; SLO — ichki maqsad."},
-   {"s":"增加可用性的唯一方法是购买更强大的服务器.","a":false,"e":"主要路径是余 （并行副本），监控和快速恢复."},
-   {"s":"它还衡量了易用性：完成任务的时间，错误率和成功率.","a":true,"e":"用户测试可以收集这些指标."},
-   {"s":"在测试阶段，在项目结束时写下NFR.","a":false,"e":"NFR 定义了架构，它们必须在架构之前被写出来."}]
+  [{"s":"NFR 总是针对整个系统，不与单个功能挂钩。","a":false,"e":"常常与具体操作挂钩：“支付页面”、“搜索”。"},
+   {"s":"p99 总是大于或等于 p95。","a":true,"e":"由百分位数的次序决定。"},
+   {"s":"违反 SLA 时可能有合同规定的后果（例如赔偿）。","a":true,"e":"SLA 是与客户的合同；SLO 是内部目标。"},
+   {"s":"提高可用性的唯一办法是购买性能更强的服务器。","a":false,"e":"主要途径是冗余（并行副本）、监控和快速恢复。"},
+   {"s":"易用性同样可以度量：完成任务的时间、出错次数、成功率。","a":true,"e":"这些指标在用户测试中采集。"},
+   {"s":"NFR 可以在项目末尾、测试阶段再写。","a":false,"e":"NFR 决定架构——必须在架构设计之前写出。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="4. 把“几个 9”换算成分钟" data-desc="输入可用性百分比（例如 99.9）。分别按 30 天的月和 365 天的年，以分钟为单位、保留 1 位小数输出允许停机时间：«Oyiga: X daqiqa»、«Yiliga: Y daqiqa»。" data-stdin="99.9">
@@ -883,7 +883,7 @@ v = sorted(map(int, input().split()))
 n = len(v)
 # k = ceil(95 * n / 100) — butun sonlarda: -(-95 * n // 100)
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000\n300 450 500 520 610 700 800 900 1200 2500","out":"p95: 2500 ms\nO‘rtacha: 848.0 ms\nSLO buzildi","nom":"o‘rtacha yaxshi, dum yomon"},{"in":"1000\n100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000","out":"p95: 1900 ms\nO‘rtacha: 1050.0 ms\nSLO buzildi","nom":"20 ta qiymat"},{"in":"800\n780 120 560 340","out":"p95: 780 ms\nO‘rtacha: 450.0 ms\nSLO bajarildi","nom":"saralanmagan kiritish"},{"in":"1500\n900","out":"p95: 900 ms\nO‘rtacha: 900.0 ms\nSLO bajarildi","nom":"bitta qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000\n300 450 500 520 610 700 800 900 1200 2500","out":"p95: 2500 ms\nO‘rtacha: 848.0 ms\nSLO buzildi","nom":"平均值好，长尾差"},{"in":"1000\n100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000","out":"p95: 1900 ms\nO‘rtacha: 1050.0 ms\nSLO buzildi","nom":"20 个值"},{"in":"800\n780 120 560 340","out":"p95: 780 ms\nO‘rtacha: 450.0 ms\nSLO bajarildi","nom":"未排序的输入"},{"in":"1500\n900","out":"p95: 900 ms\nO‘rtacha: 900.0 ms\nSLO bajarildi","nom":"单个值"}]</script>
   <script type="text/plain" class="yechim">
 chegara = int(input())
 v = sorted(map(int, input().split()))
@@ -900,7 +900,7 @@ print("SLO bajarildi" if p95 <= chegara else "SLO buzildi")
 n = int(input())
 umumiy = 1.0
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1","out":"Umumiy: 99.888%\nOyiga to‘xtash: 48.6 daqiqa"},{"in":"2\nilova 99.5 1\nbaza 99.9 1","out":"Umumiy: 99.401%\nOyiga to‘xtash: 259.0 daqiqa","nom":"zaxirasiz"},{"in":"3\nbalanser 99.99 2\nilova 99 2\nbaza 99.9 1","out":"Umumiy: 99.890%\nOyiga to‘xtash: 47.5 daqiqa","nom":"MB — eng zaif bo‘g‘in"},{"in":"1\nserver 98 1","out":"Umumiy: 98.000%\nOyiga to‘xtash: 864.0 daqiqa","nom":"bitta server"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nbalanser 99.99 1\nilova 99.5 2\nbaza 99.9 1","out":"Umumiy: 99.888%\nOyiga to‘xtash: 48.6 daqiqa"},{"in":"2\nilova 99.5 1\nbaza 99.9 1","out":"Umumiy: 99.401%\nOyiga to‘xtash: 259.0 daqiqa","nom":"没有冗余"},{"in":"3\nbalanser 99.99 2\nilova 99 2\nbaza 99.9 1","out":"Umumiy: 99.890%\nOyiga to‘xtash: 47.5 daqiqa","nom":"MB 是最薄弱环节"},{"in":"1\nserver 98 1","out":"Umumiy: 98.000%\nOyiga to‘xtash: 864.0 daqiqa","nom":"单台服务器"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 umumiy = 1.0
@@ -969,7 +969,7 @@ r = int(input())
 c = int(input())
 h = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"8000\n6\n150\n30","out":"RPS: 800.0\nServerlar: 9","nom":"universitet natijalar kuni"},{"in":"300\n10\n50\n20","out":"RPS: 50.0\nServerlar: 3","nom":"klinika ertalabki cho‘qqi"},{"in":"20000\n3\n200\n25","out":"RPS: 1000.0\nServerlar: 8","nom":"marketpleys chegirmalar kuni"},{"in":"60\n1\n10\n0","out":"RPS: 1.0\nServerlar: 2","nom":"kichik tizim: baribir N+1"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8000\n6\n150\n30","out":"RPS: 800.0\nServerlar: 9","nom":"大学成绩公布日"},{"in":"300\n10\n50\n20","out":"RPS: 50.0\nServerlar: 3","nom":"诊所早高峰"},{"in":"20000\n3\n200\n25","out":"RPS: 1000.0\nServerlar: 8","nom":"电商平台大促日"},{"in":"60\n1\n10\n0","out":"RPS: 1.0\nServerlar: 2","nom":"小型系统：仍需 N+1"}]</script>
     <script type="text/plain" class="yechim">
 u = int(input())
 r = int(input())
@@ -989,11 +989,11 @@ print("Serverlar:", serverlar)
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"功能需求与非功能需求的区别？","o":["FR — tizim nima qiladi; NFR — buni qanchalik yaxshi (tez, ishonchli, xavfsiz) qiladi","FR 重要，NFR 可选","用户的FR，仅程序员的NFR","Farqi yo‘q"],"a":0,"e":"NFR 定义了质量特征和限制."},
-   {"q":"在99.9%的可用性下，每月有30天的停机时间？","o":["≈ 43 分钟","≈ 4 daqiqa","≈ 7 soat","≈ 1 kun"],"a":0,"e":"0,001 × 43 200 daqiqa = 43,2 daqiqa."},
-   {"q":"在Planguage中，什么是\"Meter\"？","o":["如何衡量价值 （测试，监控）","O‘lchov birligi","Minimal chegara","Maqsad qiymat"],"a":0,"e":"尺度是如何衡量的，米则是如何测量的."},
-   {"q":"为什么响应时间要求是百分比？","o":["平均缓慢的查询隐藏了默","百分比计算更容易","标准要求","不能测量平均值"],"a":0,"e":"p95/p99表示最糟糕的用户."},
-   {"q":"两个并行应用程序服务器 （每一个为99.5%） 在链上提供了什么可用性？","o":["99,9975%","99,5%","99%","100%"],"a":0,"e":"1 − 0,005² = 0,999975."}]
+  [{"q":"功能需求和非功能需求有什么区别？","o":["FR——系统做什么；NFR——做得多好（快、可靠、安全）","FR 重要，NFR 可有可无","FR 给用户看，NFR 只给开发人员看","没有区别"],"a":0,"e":"NFR 规定质量属性和约束。"},
+   {"q":"可用性为 99.9% 时，30 天的月份内允许停机多久？","o":["≈ 43 分钟","≈ 4 分钟","≈ 7 小时","≈ 1 天"],"a":0,"e":"0.001 × 43200 分钟 = 43.2 分钟。"},
+   {"q":"Planguage 中的“Meter”是什么？","o":["测量数值的方式（测试、监控）","计量单位","最低阈值","目标值"],"a":0,"e":"Scale 是测什么，Meter 是怎么测。"},
+   {"q":"为什么响应时间需求用百分位数来写？","o":["平均值掩盖了慢请求的“长尾”","百分位数更容易计算","标准要求如此","平均值无法测量"],"a":0,"e":"p95/p99 反映体验最差的那部分用户。"},
+   {"q":"两台并行应用服务器（各 99.5%）在链路中的可用性是多少？","o":["99,9975%","99,5%","99%","100%"],"a":0,"e":"1 − 0,005² = 0,999975."}]
   </script></div>
 </section>
 
@@ -1015,18 +1015,18 @@ print("Serverlar:", serverlar)
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“制定信息系统的功能需求和非功能需求”</b>（10 学时）。本次实践课完成其中的非功能部分：按你的变体编写至少 10 条 Planguage 形式的 NFR、可用性和容量计算、约束清单；然后与第 6 次实践课的 FR 合并，提交完整的 SRS 草案。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["大学的AT：会话结果日 （共8000个同时使用者）.",
-   "市场：折扣日，付款和目录页面.",
-   "车站票系统：节日前夕的销售峰值.",
-   "诊所的排队制度：早上注册高峰期，医疗信息保密.",
-   "银行移动应用程序：交易，24/7可用性和防欺诈保护.",
-   "国家服务门户网站：申请截止日期.",
-   "城市交通卡：验证器离线模式和同步交易.",
-   "提供餐点：更新午餐时间的高峰和快递位置.",
-   "电子学校日记：季度结论和家长的通知.",
-   "在线考试平台：有2000名学生可以同时参加.",
-   "酒店预订系统：季节开始和国际付款.",
-   "公用事业支付系统：月初的高峰和计算精确性."]
+  ["大学信息系统：期末成绩公布日（8 000 个并发用户）。",
+   "电商平台：大促日，支付页面和商品目录页面。",
+   "汽车站票务系统：节日前夕的售票高峰。",
+   "诊所排队系统：早间挂号高峰与医疗数据保密。",
+   "银行手机应用：转账、7×24 可用和防欺诈。",
+   "政务服务门户：申请截止的最后一天。",
+   "城市交通卡：验票机离线模式与交易同步。",
+   "外卖配送：午餐高峰与骑手位置更新。",
+   "学校电子记分册：学期段结束与家长通知。",
+   "在线考试平台：2 000 名学生同时答题。",
+   "酒店预订系统：旺季开始与国际支付。",
+   "公用事业缴费系统：月初缴费高峰与计费准确性。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1223,7 +1223,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1237,7 +1237,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1246,7 +1246,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1369,7 +1369,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

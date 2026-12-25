@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/19_Axborot_tizimi_xavfsizligini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "信息系统安全的组织实施", "lead": "诊所系统中的诊断、HEMIS中的成绩、电商平台上的银行卡支付——这些是对攻击者最有价值的数据。今天你将在设计阶段就落实安全：用STRIDE进行威胁建模、基于角色的访问控制（RBAC）矩阵、正确存储密码、防范SQL注入、锁定策略以及不可篡改的审计日志。", "duration": "2 个学时（80 分钟）", "goals": ["沿系统数据流构建STRIDE威胁模型", "为每个威胁选择合适的防护措施并评估风险", "基于最小权限原则设计RBAC矩阵", "实现密码策略，并以加盐慢哈希方式（PBKDF2）存储密码", "用参数化查询消除SQL注入", "设计登录锁定机制和审计日志（使用触发器）"], "plan": ["信息系统安全的组织实施"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "atl", "title": "信息系统安全的组织实施", "lead": "诊所系统中的诊断、HEMIS中的成绩、电商平台上的银行卡支付——这些是对攻击者最有价值的数据。今天你将在设计阶段就落实安全：用STRIDE进行威胁建模、基于角色的访问控制（RBAC）矩阵、正确存储密码、防范SQL注入、锁定策略以及不可篡改的审计日志。", "duration": "2课时（80分钟）", "goals": ["沿系统数据流构建STRIDE威胁模型", "为每个威胁选择合适的防护措施并评估风险", "基于最小权限原则设计RBAC矩阵", "实现密码策略，并以加盐慢哈希方式（PBKDF2）存储密码", "用参数化查询消除SQL注入", "设计登录锁定机制和审计日志（使用触发器）"], "plan": ["信息系统安全的组织实施"], "file": "19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">组织信息系统安全时使用的 8 个术语。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"美国中央情报局的三位一体 （机密性，诚信和可用性）","d":"安全的三个目标是： <b>隐私权</b> （不让外人看到诊断）， <b>整体性</b> （未经许可不得改变价格）， <b>使用情况</b> （在考试日工作）."},
-   {"t":"身份认证与授权","d":"身份验证：您是谁？ （密码，短信代码，ERI）.授权：您可以做些什么？ （角色和规则）.错误在于没有授权."},
-   {"t":"STRIDE","d":"威胁分类模式：欺骗 （Spoofing），改 （Tampering），否认 （Repudiation），披露信息 （Information disclosure），拒绝服务 （Denial of service） 和提升特权 （Elevation of privilege）."},
-   {"t":"基于角色的访问控制","d":"Huquqlar foydalanuvchiga emas, <b>rol</b>ga beriladi (bemor, shifokor, registrator); foydalanuvchi rolga biriktiriladi. Qo‘shimcha shartlar (faqat o‘z kartasi) — atributga asoslangan qoidalar (ABAC)."},
-   {"t":"最小权限（least privilege）","d":"每个用户和程序块只能获得其任务所需的最小权限. 注册员不会读取诊断."},
-   {"t":"和盐 （ + 盐）","d":"Parol saqlanmaydi — undan bir tomonlama xesh saqlanadi. Tuz — har bir foydalanuvchi uchun tasodifiy qo‘shimcha; bir xil parollar har xil xeshga aylanadi. Sekin funksiyalar: PBKDF2, bcrypt, Argon2."},
-   {"t":"SQL 注入 （SQL injection）","d":"用户输入的文本是否会成为 SQL 查询的一部分： <code>sardor' --</code> 禁用密码检查. 保护已设置的请求"},
-   {"t":"审计日志（audit log）","d":"谁，何时，什么以及从哪个值转换到哪个值的不变记录. 这是对抗拒威胁的主要策略."}
+   {"t":"CIA 三要素（Confidentiality、Integrity、Availability）","d":"安全的三个目标：<b>机密性</b>（诊断不被外人看到）、<b>完整性</b>（成绩不能未经授权修改）、<b>可用性</b>（考试当天系统能用）。"},
+   {"t":"身份认证与授权","d":"认证——“你是谁？”（密码、短信验证码、数字签名）。授权——“你能做什么？”（角色和规则）。引入案例中的错误就是缺少授权。"},
+   {"t":"STRIDE","d":"威胁分类模型：Spoofing（冒充他人）、Tampering（篡改）、Repudiation（抵赖）、Information disclosure（信息泄露）、Denial of service（拒绝服务）、Elevation of privilege（权限提升）。"},
+   {"t":"RBAC（Role-Based Access Control，基于角色的访问控制）","d":"权限授予<b>角色</b>（患者、医生、挂号员）而不是用户；用户再归属到角色。附加条件（只限本人病历）属于基于属性的规则（ABAC）。"},
+   {"t":"最小权限（least privilege）","d":"每个用户和程序部分只拥有完成自身任务所需的最小权限。挂号员不能看诊断。"},
+   {"t":"哈希与盐（hash + salt）","d":"不保存密码——只保存其单向哈希。盐是给每个用户加的随机值；相同的密码会得到不同的哈希。慢速函数：PBKDF2、bcrypt、Argon2。"},
+   {"t":"SQL 注入（SQL injection）","d":"用户输入的文本成了 SQL 语句的一部分：<code>sardor' --</code> 会“关掉”密码校验。防御办法是参数化查询。"},
+   {"t":"审计日志（audit log）","d":"关于谁、何时、把什么从哪个值改为哪个值的不可篡改记录。这是应对抵赖（repudiation）威胁的主要措施。"}
   ]
   </script></div>
 </section>
@@ -696,19 +696,19 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表 19.1 STRIDE：威胁、被破坏的属性与常用对策</div>
   <table><thead><tr><th>威胁</th><th>破坏的属性</th><th>诊所示例</th><th>常用对策</th></tr></thead><tbody>
-    <tr><td><b>S</b>poofing</td><td>autentifikatsiya</td><td>用盗来的密码冒充医生登录</td><td>强密码、2FA、锁定</td></tr>
-    <tr><td><b>T</b>ampering</td><td>yaxlitlik</td><td>篡改诊断或成绩记录</td><td>授权、参数化 SQL、签名、审计</td></tr>
-    <tr><td><b>R</b>epudiation</td><td>javobgarlik</td><td>“这张处方不是我开的”</td><td>不可篡改的审计日志、时间戳</td></tr>
+    <tr><td><b>S</b>poofing</td><td>身份认证</td><td>用盗来的密码冒充医生登录</td><td>强密码、2FA、锁定</td></tr>
+    <tr><td><b>T</b>ampering</td><td>完整性</td><td>篡改诊断或成绩记录</td><td>授权、参数化 SQL、签名、审计</td></tr>
+    <tr><td><b>R</b>epudiation</td><td>可追责性</td><td>“这张处方不是我开的”</td><td>不可篡改的审计日志、时间戳</td></tr>
     <tr><td><b>I</b>nformation disclosure</td><td>机密性</td><td>患者名单通过公开 API 泄露</td><td>RBAC、加密（TLS、数据库内）、最小化响应</td></tr>
     <tr><td><b>D</b>enial of service</td><td>可用性</td><td>向预约页面发送海量请求</td><td>rate limit、缓存、扩容</td></tr>
-    <tr><td><b>E</b>levation of privilege</td><td>avtorizatsiya</td><td>患者修改地址中的 id，打开别人的病历卡</td><td>每个请求都在服务器端检查权限 + 归属</td></tr>
+    <tr><td><b>E</b>levation of privilege</td><td>授权</td><td>患者修改地址中的 id，打开别人的病历卡</td><td>每个请求都在服务器端检查权限 + 归属</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"不需要验证用户登录权限，只需进行身份验证.","a":false,"e":"这一子的错误在于，认证是为了确定\"谁\"，而不是\"什么\"."},
-   {"s":"将密码加密 （以可返回的方式） 是最好的方式.","a":false,"e":"如果密码被盗，所有密码都会被打开. 密码用盐慢慢地被单向加密了."},
-   {"s":"隐藏一个按在前端是不够的访问控制方法.","a":true,"e":"攻击者直接向API发送请求. 在服务器上始终检查权限."},
-   {"s":"在审计杂志STRIDE上，反击\"拒绝\"的威胁.","a":true,"e":"如果记录在不变的时间和地点， 那么很难否认行为."}]
+  [{"s":"已登录的用户无需再检查权限——认证就够了。","a":false,"e":"引入案例的错误正在于此：认证确定“是谁”，而非“能做什么”。"},
+   {"s":"把密码加密（可逆方式）存储是最正确的做法。","a":false,"e":"加密密钥一旦被盗，所有密码都会暴露。密码应加盐并用慢速单向哈希处理。"},
+   {"s":"在前端隐藏按钮并不是充分的访问控制手段。","a":true,"e":"攻击者会直接向 API 发请求。权限必须始终在服务器端检查。"},
+   {"s":"审计日志是应对 STRIDE 中“Repudiation”威胁的措施。","a":true,"e":"如果把谁在何时做了什么不可篡改地记录下来，就很难抵赖。"}]
   </script></div>
 </section>
 
@@ -724,11 +724,11 @@ code{color:var(--accent)}
     <li><div class="st-title">评估风险</div><p>简化量表：<b>风险 = 可能性（1–5）× 影响（1–5）</b>。高于 15 的优先处理。为每个威胁写明对策和责任人。</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">表 19.2 威胁登记表（节选）</div>
-  <table><thead><tr><th>№</th><th>威胁</th><th>STRIDE</th><th>在线服务</th><th>措施</th></tr></thead><tbody>
-    <tr><td>T1</td><td>患者修改 URL 中的病历卡 id，打开其他患者的病历</td><td>没有.</td><td>4×5 = 20</td><td>服务器端检查归属；id 不可猜测（UUID）</td></tr>
-    <tr><td>T2</td><td>通过钓鱼窃取挂号员密码</td><td>时间：</td><td>3×4 = 12</td><td>2FA、员工培训、异常登录告警</td></tr>
+  <table><thead><tr><th>№</th><th>威胁</th><th>STRIDE</th><th>E×T</th><th>措施</th></tr></thead><tbody>
+    <tr><td>T1</td><td>患者修改 URL 中的病历卡 id，打开其他患者的病历</td><td>E, I</td><td>4×5 = 20</td><td>服务器端检查归属；id 不可猜测（UUID）</td></tr>
+    <tr><td>T2</td><td>通过钓鱼窃取挂号员密码</td><td>S</td><td>3×4 = 12</td><td>2FA、员工培训、异常登录告警</td></tr>
     <tr><td>T3</td><td>医生修改诊断后又否认</td><td>T, R</td><td>2×4 = 8</td><td>审计日志（旧值/新值、操作人、时间）</td></tr>
-    <tr><td>T4</td><td>机器人攻击预约表单——占满所有时段</td><td>没有</td><td>3×3 = 9</td><td>rate limit、CAPTCHA、每个电话号码限约</td></tr>
+    <tr><td>T4</td><td>机器人攻击预约表单——占满所有时段</td><td>D</td><td>3×3 = 9</td><td>rate limit、CAPTCHA、每个电话号码限约</td></tr>
   </tbody></table></div>
 
   <h3>实验室：STRIDE 分类器</h3>
@@ -759,22 +759,22 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a19-str'); if(!w) return;
-    var B=[['S','Spoofing'],['T','Tampering'],['R','Repudiation'],['I','Information disclosure'],['D','拒绝服务（Denial of service）'],['E','权限提升']];
+    var B=[['S','Spoofing'],['T','Tampering'],['R','Repudiation'],['I','Information disclosure'],['D','Denial of service'],['E','权限提升']];
     var SETS=[
       {nom:'Klinika',it:[
-        ['有人用医生窃取的密码登录',0,'2FA，检测异常访问，阻止.'],
-        ['直接在数据库中更改诊断记录',1,'有时会有权限的访问，审计触发器，整合性控制.'],
-        ['医生说："这不是我写的，没有杂志.',2,'一个不变的审计日志：谁，什么时候，什么.'],
-        ['在 API 响应中返回完整的病历 ，而不必',3,'最小的响应 （只需要字段），RBAC.'],
-        ['机器人将所有空时间都用在假病人的名下',4,'关键字限制，CAPTCHA，一个数字的限制.'],
-        ['Bemor so‘rovdagi rol=shifokor parametrini o‘zgartirib tashxis yozadi',5,'只有服务器的会话才能获得角色，而不是客户端.']]},
+        ['有人用盗取的医生密码登录系统',0,'2FA、异常登录检测、封锁。'],
+        ['有人直接在数据库中改诊断记录',1,'数据库最小权限访问、审计触发器、完整性校验。'],
+        ['医生说“这张处方不是我开的”，但没有日志',2,'不可篡改的审计日志：谁、何时、做了什么。'],
+        ['API 响应中多余地返回了患者完整病史',3,'最小化响应（只返回必要字段）、RBAC。'],
+        ['机器人用假患者名义占满所有空闲时段',4,'限流、CAPTCHA、单号码限额。'],
+        ['患者把请求参数改成 rol=shifokor 后写入诊断',5,'角色只从服务器会话中取得，不信任客户端。']]},
       {nom:'HEMIS',it:[
-        ['学生创建一个假网站 ，模仿老师的登录页面',0,'鱼防范培训，2FA，官方域名'],
-        ['在请求参数中修改并发送到服务器',1,'服务器端的权限和值检查.'],
-        ['教师拒绝改变评分',2,'审计期刊的旧和新价值.'],
-        ['所有学生的电话号码都在一个开放的导出文件中',3,'角色限制在出口上，掩盖个人信息.'],
-        ['考试结果公布之日 ，网站将会失效',4,'缓存，排序和排队.'],
-        ['学生修改了网址的id ，从而打开了一个老师编辑页面',5,'在每次查询中都进行角色和所有权检查.']]}
+        ['学生仿造教师登录页做了一个假网站',0,'防钓鱼培训、2FA、官方域名。'],
+        ['有人篡改请求参数中的成绩后发给服务器',1,'在服务器端校验权限和取值。'],
+        ['教师否认改过成绩',2,'记录新旧值的审计日志。'],
+        ['所有学生的电话号码出现在未加保护的导出文件中',3,'按角色限制导出、对个人信息做脱敏。'],
+        ['成绩公布当天网站因负载过高而崩溃',4,'缓存、扩容、队列。'],
+        ['学生改了 URL 中的 id，打开了教师的编辑页面',5,'每个请求都检查角色和归属。']]}
     ];
     var cur=0, place={}, sel=null;
     var tabs=w.querySelector('.a19-tabs'), pool=w.querySelector('.a19-pool'), bins=w.querySelector('.a19-bins'), fb=w.querySelector('.a19-fb'), sc=w.querySelector('.a19-sc');
@@ -783,18 +783,18 @@ code{color:var(--accent)}
       tabs.innerHTML=''; SETS.forEach(function(s,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=s.nom; b.onclick=function(){ cur=k; place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
       pool.innerHTML=''; var left=0;
       SETS[cur].it.forEach(function(x,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">点击"查看".</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">全部放置完毕——请点击“检查”。</span>';
       bins.innerHTML='';
       B.forEach(function(b,bi){ var d=document.createElement('div'); d.className='a19-bin'; d.innerHTML='<h5><b>'+b[0]+'</b> '+b[1]+'</h5>';
         SETS[cur].it.forEach(function(x,i){ if(place[i]===bi){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='首先选择一个威胁卡.'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='请先选择一张威胁卡片。'; return; } place[sel]=bi; sel=null; fb.textContent=''; render(); };
         bins.appendChild(d); });
     }
     w.querySelector('.a19-chk').onclick=function(){
       var it=SETS[cur].it, ok=0, m=[];
-      it.forEach(function(x,i){ var g=place[i]===x[1]; if(g) ok++; m.push((g?'✓ ':'✗ ')+B[x[1]][0]+' — «'+x[0]+'». Chora: '+x[2]); });
+      it.forEach(function(x,i){ var g=place[i]===x[1]; if(g) ok++; m.push((g?'✓ ':'✗ ')+B[x[1]][0]+' — «'+x[0]+'”。措施： '+x[2]); });
       bins.querySelectorAll('.a19-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===it[i][1]?'ok':'bad'); });
-      sc.textContent=ok+' / '+it.length; fb.innerHTML=(ok===it.length?':ik-kubok: Barchasi to‘g‘ri! Choralarni tahdidlar reyestriga ko‘chiring.<br>':'')+m.join('<br>');
+      sc.textContent=ok+' / '+it.length; fb.innerHTML=(ok===it.length?':ik-kubok: 全部正确！请把这些措施抄入威胁登记表。<br>':'')+m.join('<br>');
     };
     w.querySelector('.a19-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -826,17 +826,17 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a19-rbac'); if(!w) return;
-    var R=['Bemor','Registrator','Shifokor','Bosh shifokor','Administrator'];
-    var A=['Qabulga yozilish','查看接收表','读取医疗卡','Tashxis yozish','Statistik hisobot','Rollarni berish'];
-    var V=['—','HA','O‘ZI'];
+    var R=['Bemor','Registrator','Shifokor','院长','管理员'];
+    var A=['预约就诊','查看预约表','读取病历','填写诊断','统计报告','分配角色'];
+    var V=['—','HA','自身'];
     // to‘g‘ri siyosat [rol][amal]
     var P=[[2,2,2,0,0,0],[1,1,0,0,0,0],[0,2,2,2,0,0],[0,1,1,0,1,0],[0,0,0,0,0,1]];
     var WHY={
-      '0,0':'患者只能为自己 （或家庭成员） 注册.','0,1':'病人只能看到自己的接收.','0,2':'只有自己的卡片.',
-      '1,0':'医生可以随时记录病人的情况.','1,1':'记录器可以控制整个表格.','1,2':'没有诊断需要注册，这是最低的特权.',
-      '2,1':'医生只能看自己的诊断.','2,2':'除了自己的病人 （有治愈的关系）.','2,3':'只有自己的病人.',
-      '3,1':'总医生会控制整个时间表.','3,2':'用于临床监测 （在每个阅读审计）.','3,3':'主治医生通常不会诊断病情， 角色被分配.','3,4':'Boshqaruv hisobotlari.',
-      '4,2':'管理员技术人员：不会查看医疗数据.','4,5':'只有管理员才能赋予角色 （在审计中也是如此）.','4,3':'管理员不会给出诊断.'};
+      '0,0':'患者只能为本人（或家人）预约。','0,1':'患者只能看自己的预约。','0,2':'只限本人病历。',
+      '1,0':'挂号员可为任何患者预约。','1,1':'挂号员管理整张预约表。','1,2':'挂号员不需要看诊断——最小权限。',
+      '2,1':'医生只能看自己的预约。','2,2':'只限自己的患者（存在诊疗关系）。','2,3':'只能为自己的患者填写。',
+      '3,1':'主任医师监管整张预约表。','3,2':'用于临床质控（每次读取都记入审计）。','3,3':'主任医师通常不写诊断——角色分离。','3,4':'管理报表。',
+      '4,2':'管理员是技术人员：看不到医疗数据。','4,5':'只有管理员能分配角色（该操作同样记入审计）。','4,3':'管理员不写诊断。'};
     var S=R.map(function(){ return A.map(function(){ return 0; }); });
     var t=w.querySelector('.a19-t');
     function draw(){
@@ -847,10 +847,10 @@ code{color:var(--accent)}
     }
     w.querySelector('.a19-chk2').onclick=function(){
       var ok=0, n=0, m=[];
-      R.forEach(function(r,i){ A.forEach(function(a,j){ n++; var g=S[i][j]===P[i][j]; if(g) ok++; else { var kind=S[i][j]>P[i][j]||(P[i][j]===2&&S[i][j]===1)?'ortiqcha huquq':'yetishmayotgan huquq'; if(P[i][j]===1&&S[i][j]===2) kind='ortiqcha cheklov'; m.push('✗ '+r+' / '+a+': '+kind+' (kerak: '+V[P[i][j]]+'). '+(WHY[i+','+j]||'')); } }); });
+      R.forEach(function(r,i){ A.forEach(function(a,j){ n++; var g=S[i][j]===P[i][j]; if(g) ok++; else { var kind=S[i][j]>P[i][j]||(P[i][j]===2&&S[i][j]===1)?'多余的权限':'缺少的权限'; if(P[i][j]===1&&S[i][j]===2) kind='多余的限制'; m.push('✗ '+r+' / '+a+': '+kind+' （应为： '+V[P[i][j]]+'). '+(WHY[i+','+j]||'')); } }); });
       t.querySelectorAll('td[data-i]').forEach(function(td){ var i=+td.dataset.i, j=+td.dataset.j; td.classList.remove('ok','bad'); td.classList.add(S[i][j]===P[i][j]?'ok':'bad'); });
       w.querySelector('.a19-sc2').textContent=ok+' / '+n;
-      w.querySelector('.a19-fb').innerHTML= ok===n ? ':ik-kubok: Matritsa siyosatga to‘liq mos! Endi har bir «O‘ZI» katagi uchun test yozing (bemor A bemor B kartasini ocholmasligi kerak).' : m.join('<br>');
+      w.querySelector('.a19-fb').innerHTML= ok===n ? ':ik-kubok: 矩阵完全符合策略！现在为每个“本人”单元格编写测试（患者 A 不能打开患者 B 的病历）。' : m.join('<br>');
     };
     draw();
   })();
@@ -860,8 +860,8 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 19.3 密码存储方式</div>
   <table><thead><tr><th>方法</th><th>数据库中存的是什么</th><th>数据库被盗时</th></tr></thead><tbody>
     <tr><td>明文</td><td><code>Bahor2026!</code></td><td>所有密码立刻暴露</td></tr>
-    <tr><td>加密存储</td><td>shifrmatn</td><td>若密钥一并被盗，则全部解开</td></tr>
-    <tr><td>快速哈希（MD5、SHA-256），不加盐</td><td>xesh</td><td>用现成的表和 GPU 很快就能查出；相同密码得到相同哈希</td></tr>
+    <tr><td>加密存储</td><td>密文</td><td>若密钥一并被盗，则全部解开</td></tr>
+    <tr><td>快速哈希（MD5、SHA-256），不加盐</td><td>哈希值</td><td>用现成的表和 GPU 很快就能查出；相同密码得到相同哈希</td></tr>
     <tr><td><b>慢哈希 + 盐</b>（PBKDF2、bcrypt、Argon2）</td><td>算法、迭代次数、盐、哈希值</td><td>每个密码都得单独猜测，而且非常慢</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-1" data-title="盐与迭代次数的影响" data-desc="运行一下：同一密码配两个不同的盐会得到完全不同的哈希。增加迭代次数，观察耗时如何变化。">
@@ -882,10 +882,10 @@ for n in (1_000, 20_000, 100_000):
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="攻击者会做什么？"><script type="application/json">
-  [{"t":"评论入口","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"Nima bo‘ladi?","o":["登录作为一个无密码的管理员","Sintaksis xatosi","访问被拒绝","删除所有用户"],"a":0},"result":"验证密码将变成注释 <b>没有密码的登录</b>.","why":"So‘rov <code>WHERE login = 'sardor' --' AND …</code> bo‘ladi; <code>--</code> dan keyingi hamma narsa izoh.","more":"Himoya: <code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code> — kiritilgan matn hech qachon SQL kod bo‘lmaydi."},
-   {"t":"同样的哈希","task":"<p>你的数据库被泄露了. <code>parol_xesh</code> 没有盐的 SHA-256</p>","predict":{"q":"攻击者将如何利用这些信息？","o":["Bitta parolni topsa — 40 ta hisob ochiladi; ehtimol bu juda oddiy parol","无法执行任何操作","仅打开一个帐户","无法重建哈希"],"a":0},"result":"一次性估计是40个账户.","why":"无盐缓冲中，相同的密码会产生相同的缓冲，并且有常见密码的预制缓冲表.","more":"给每个用户一个随机的盐+缓慢函数."},
-   {"t":"隐藏的前景按","task":"<p>隐藏在病例页面上的\"注册诊断\"按. API <code>POST /tashxislar</code> 只有检查代币.</p>","predict":{"q":"患者是否可以写出诊断？","o":["是 直接发送请求","没有按","仅限管理员授权","您的浏览器不支持"],"a":0},"result":"<b>是的</b>权益的提升 （Elevation of privilege）.","why":"接口不是安全边界. 在每个API请求中，服务器必须验证角色和所有权.","more":"在RBAC矩阵中的每个单元都是服务器端的测试键."},
-   {"t":"Cheksiz urinish","task":"<p>登录表格的尝试次数是无限的，错误答案会立即返回.</p>","predict":{"q":"最大的危险？","o":["自动选择一个密码 （brute force）","没有任何风险","只有服务器会变慢","忘记用户密码"],"a":0},"result":"语言攻击和暴力攻击.","why":"Bot soniyasiga minglab parolni sinab ko‘radi; ko‘p foydalanuvchilarning paroli mashhur ro‘yxatlarda bor.","more":"连续错误后暂时阻止，延迟，2FA （今天的任务6）."}]
+  [{"t":"用注释符登录","task":"<pre class=\"code\">sql = f\"SELECT fio FROM foydalanuvchi\n  WHERE login = '{login}' AND parol_xesh = '{xesh}'\"\n# login sifatida kiritildi: sardor' --</pre>","predict":{"q":"会发生什么？","o":["不用密码就以 sardor 身份登录","语法错误","登录被拒绝","所有用户被删除"],"a":0},"result":"密码校验变成了注释——<b>免密码登录</b>。","why":"查询语句变成 <code>WHERE login = 'sardor' --' AND …</code>；<code>--</code> 之后的内容都是注释。","more":"防御：<code>con.execute(\"… WHERE login = ? AND parol_xesh = ?\", (login, xesh))</code>——输入的文本永远不会变成 SQL 代码。"},
+   {"t":"相同的哈希值","task":"<p>数据库泄露了。40 个用户的 <code>parol_xesh</code> 值相同——不加盐的 SHA-256。</p>","predict":{"q":"攻击者会如何利用这一点？","o":["破解一个密码就能打开 40 个账户；这很可能是个极简单的密码","什么也做不了","只能打开一个账户","无法还原哈希"],"a":0},"result":"猜中一次——40 个账户。","why":"不加盐时相同密码得到相同哈希，而且常见密码早有现成的哈希表。","more":"每个用户随机加盐 + 慢速函数。"},
+   {"t":"前端的隐藏按钮","task":"<p>患者页面上的“填写诊断”按钮用 CSS 隐藏了。API <code>POST /tashxislar</code> 只校验令牌。</p>","predict":{"q":"患者能写入诊断吗？","o":["能——直接发送请求即可","不能——按钮看不见","仅限管理员授权","浏览器不允许"],"a":0},"result":"<b>能</b>，这是权限提升（Elevation of privilege）。","why":"界面不是安全边界。每个 API 请求服务器都必须检查角色和归属。","more":"RBAC 矩阵的每个单元格都是一个服务器端测试用例。"},
+   {"t":"无限次尝试","task":"<p>登录表单不限制尝试次数，错误响应立即返回。</p>","predict":{"q":"最大的风险是什么？","o":["自动猜解密码（暴力破解）","没有任何风险","只是服务器变慢","用户忘记密码"],"a":0},"result":"字典攻击和暴力破解。","why":"机器人每秒可尝试数千个密码；很多用户的密码就在常见密码表里。","more":"连续失败后临时封锁、增加延迟、2FA（今天的第 6 题）。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -907,21 +907,21 @@ for n in (1_000, 20_000, 100_000):
   <p class="lead-p">8 道任务，由易到难。第 3–7 题是小型但真正可运行的安全机制模型。</p>
 
   <div class="w-match" data-title="1. 威胁与对策"><script type="application/json">
-  [["自动选择登录表格的密码","连续错误后的封锁， 2FA"],
-   ["在登录字段中输入\"_ \"","配置的 SQL 查询"],
-   ["患者可以更改URL中的id并打开新的卡","在服务器上检查所有权"],
-   ["在Wi-Fi网络上监听流量","TLS (HTTPS)"],
-   ["员工说我没有改变这个价格","不可篡改的审计日志"],
-   ["数据库被盗，密码破解","盐 + 缓慢的哈希 （PBKDF2，bcrypt，Argon2）"],
-   ["离职员工的账户仍处于活动状态","及时删除帐户，定期审核角色"]]
+  [["在登录表单上自动猜解密码","连续失败后封锁、2FA"],
+   ["在登录名字段输入 sardor' --","参数化 SQL 查询"],
+   ["患者修改 URL 中的 id 打开他人病历","服务器端归属校验"],
+   ["在 Wi-Fi 网络中窃听流量","TLS（HTTPS）"],
+   ["员工说“这个成绩不是我改的”","不可篡改的审计日志"],
+   ["数据库副本被盗，密码暴露","盐 + 慢速哈希（PBKDF2、bcrypt、Argon2）"],
+   ["离职员工的账户仍处于活动状态","及时注销账户的制度、定期复核角色"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 安全决策"><script type="application/json">
-  [{"q":"考试结束后，老师只能在3天内改变他们的评分.","o":["有条件的 （基于属性和时间） 授权","Autentifikatsiya","Shifrlash","Zaxira nusxa"],"a":0,"e":"角色+条件 （时间，科目）  RBAC对 ABAC 的规则."},
-   {"q":"应用程序应该通过哪个用户连接到数据库？","o":["只有对必要的表格有必要操作权限的单独用户","基础超级用户 （root）","每个用户的个人数据库帐户","Parolsiz foydalanuvchi"],"a":0,"e":"最低的特权是，即使注射也能减少伤害."},
-   {"q":"哪个错误信息更安全？","o":["不正确的登录或密码","没有这样的登录","密码错误，登录方式正确","SQL错误： near Brien"],"a":0,"e":"Qaysi biri xatoligini aytmaslik — loginlarni terib chiqishni qiyinlashtiradi; texnik tafsilot oshkor qilinmaydi."},
-   {"q":"医疗卡的阅读是否应该被审计？","o":["是  也可以监控访问隐私信息","没有 只记录更改","仅供管理员使用","Faqat tunda"],"a":0,"e":"在敏感数据中\"，谁看了\"和\"谁修改了\"同样重要."},
-   {"q":"Xavf = Ehtimollik × Ta’sir. E = 2, T = 5 va E = 4, T = 3 tahdidlardan qaysi biri birinchi navbatda?","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","Ikkalasi teng","Hech qaysi"],"a":0,"e":"12 > 10. Lekin ta’siri halokatli (5) tahdidlar alohida ko‘rib chiqiladi — shkala qaror uchun yordamchi."}]
+  [{"q":"HEMIS：教师只能在考试后 3 天内修改成绩。这是哪种控制？","o":["有条件（基于属性和时间）的授权","身份认证","加密","备份"],"a":0,"e":"角色 + 条件（时间、课程归属）——在 RBAC 之上叠加 ABAC 规则。"},
+   {"q":"应用应以哪个用户连接数据库？","o":["只对所需表拥有所需操作权限的专用用户","数据库超级用户（root）","每个用户的个人数据库账户","无密码用户"],"a":0,"e":"最小权限：即使发生注入，损失也有限。"},
+   {"q":"哪条错误提示更安全？","o":["“用户名或密码错误”","“该用户名不存在”","“密码错误，用户名正确”","“SQL 错误：near Brien”"],"a":0,"e":"不指明哪一项错误，会增加枚举用户名的难度；技术细节也不应暴露。"},
+   {"q":"读取病历也要记入审计吗？","o":["要——访问机密数据同样受监督","不要——只记录修改","只针对管理员","只有夜里能"],"a":0,"e":"对敏感数据而言，“谁看过”与“谁改过”同样重要。"},
+   {"q":"风险 = 可能性 × 影响。可能性 = 2、影响 = 5 与可能性 = 4、影响 = 3 两个威胁，哪个优先？","o":["E = 4, T = 3 (xavf 12)","E = 2, T = 5 (xavf 10)","两者相等","都不是"],"a":0,"e":"12 > 10。但影响为灾难级（5）的威胁要单独考虑——评分只是决策辅助。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. 密码策略检查器" data-desc="输入登录名和密码。按以下顺序检查：至少 12 个字符；至少一个数字；至少一个大写字母；至少一个小写字母；密码中不得包含登录名（不区分大小写）；密码（转为小写）不在已泄露列表中：12345678、qwerty123、password、parol123、1234567890。有违规时输出 «ZAIF: …»（用 «; » 连接），否则输出 «QABUL»。" data-stdin="sardor\nqwerty123">
@@ -931,7 +931,7 @@ parol = input()
 SIZIB_CHIQQAN = {"12345678", "qwerty123", "password", "parol123", "1234567890"}
 xato = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\nToshkent2026bahor","out":"QABUL"},{"in":"sardor\nqwerty123","out":"ZAIF: kamida 12 belgi; kamida bitta katta harf; sizib chiqqan parollar ro‘yxatida"},{"in":"madina\nMadina2026Andijon","out":"ZAIF: login parol ichida bo‘lmasin","nom":"login parolda"},{"in":"aziz\nkuchliparol","out":"ZAIF: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf"},{"in":"bek\nUzumMarket!2026","out":"QABUL"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nToshkent2026bahor","out":"QABUL"},{"in":"sardor\nqwerty123","out":"ZAIF: kamida 12 belgi; kamida bitta katta harf; sizib chiqqan parollar ro‘yxatida"},{"in":"madina\nMadina2026Andijon","out":"ZAIF: login parol ichida bo‘lmasin","nom":"密码中包含登录名"},{"in":"aziz\nkuchliparol","out":"ZAIF: kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf"},{"in":"bek\nUzumMarket!2026","out":"QABUL"}]</script>
   <script type="text/plain" class="yechim">
 login = input().strip()
 parol = input()
@@ -962,7 +962,7 @@ parol = input()
 tuz = input().strip()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"Parol2026!\na1b2c3d4e5f60718\n1000","out":"121a7bf0a9867f8c25a171a0b88ec17d"},{"in":"Parol2026!\n00112233445566778899aabbccddeeff\n1000","out":"54554c43e6825ab00e3b365a6a0686d8","nom":"boshqa tuz — boshqa xesh"},{"in":"parol2026!\na1b2c3d4e5f60718\n1000","out":"33aecf633d7f009552b8c9f3c33cc679","nom":"bitta harf farqi"},{"in":"Toshkent2026bahor\nffeeddccbbaa9988\n5000","out":"4d4b4aa674b260b11939a0d9c447c31a"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Parol2026!\na1b2c3d4e5f60718\n1000","out":"121a7bf0a9867f8c25a171a0b88ec17d"},{"in":"Parol2026!\n00112233445566778899aabbccddeeff\n1000","out":"54554c43e6825ab00e3b365a6a0686d8","nom":"盐不同——哈希不同"},{"in":"parol2026!\na1b2c3d4e5f60718\n1000","out":"33aecf633d7f009552b8c9f3c33cc679","nom":"相差一个字母"},{"in":"Toshkent2026bahor\nffeeddccbbaa9988\n5000","out":"4d4b4aa674b260b11939a0d9c447c31a"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 parol = input()
@@ -991,7 +991,7 @@ if qator:
 else:
     print("Login yoki parol noto‘g‘ri")
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\nBahor2026!","out":"Xush kelibsiz, Aliyev Sardor","nom":"to‘g‘ri kirish"},{"in":"sardor' --\nnimadir","out":"Login yoki parol noto‘g‘ri","nom":"izoh bilan in’eksiya"},{"in":"' OR '1'='1' --\nx","out":"Login yoki parol noto‘g‘ri","nom":"OR 1=1 in’eksiya"},{"in":"madina\nKuz2026","out":"Login yoki parol noto‘g‘ri","nom":"noto‘g‘ri parol"},{"in":"O'Brien\nx","out":"Login yoki parol noto‘g‘ri","nom":"apostrofli login xato bermasin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\nBahor2026!","out":"Xush kelibsiz, Aliyev Sardor","nom":"正常登录"},{"in":"sardor' --\nnimadir","out":"Login yoki parol noto‘g‘ri","nom":"带注释的注入"},{"in":"' OR '1'='1' --\nx","out":"Login yoki parol noto‘g‘ri","nom":"OR 1=1 注入"},{"in":"madina\nKuz2026","out":"Login yoki parol noto‘g‘ri","nom":"密码错误"},{"in":"O'Brien\nx","out":"Login yoki parol noto‘g‘ri","nom":"含撇号的登录名不应报错"}]</script>
   <script type="text/plain" class="yechim">
 import sqlite3, hashlib
 def xesh(p):
@@ -1020,7 +1020,7 @@ for _ in range(n):
     vaqt, natija = input().split()
     vaqt = int(vaqt)
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nBLOK\nKIRDI\nXATO"},{"in":"4\n0 xato\n1 ok\n2 xato\n3 xato","out":"XATO\nKIRDI\nXATO\nXATO","nom":"muvaffaqiyat nollaydi"},{"in":"5\n10 xato\n10 xato\n11 xato\n25 ok\n26 ok","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nKIRDI","nom":"blok chegarasi 26"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n0 xato\n1 xato\n2 xato\n5 ok\n16 xato\n17 ok\n18 xato","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nBLOK\nKIRDI\nXATO"},{"in":"4\n0 xato\n1 ok\n2 xato\n3 xato","out":"XATO\nKIRDI\nXATO\nXATO","nom":"成功后计数清零"},{"in":"5\n10 xato\n10 xato\n11 xato\n25 ok\n26 ok","out":"XATO\nXATO\nBLOKLANDI\nBLOK\nKIRDI","nom":"锁定边界值 26"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ketma = 0
@@ -1110,7 +1110,7 @@ for _ in range(m):
     else:
         print("RAD")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish","out":"RAD\nRUXSAT\nRUXSAT\nRAD"},{"in":"1\nbemor karta_oqish\n2\nbemor karta\nbemor oqish","out":"RAD\nRAD","nom":"qism-satr ruxsat emas!"},{"in":"2\nregistrator qabul_yaratish\nadmin *\n2\nregistrator qabul_yaratish\nadmin tashxis_yozish","out":"RUXSAT\nRUXSAT"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nbemor qabul_yaratish,karta_oqish\nshifokor karta_oqish,tashxis_yozish\nadmin *\n4\nbemor tashxis_yozish\nshifokor tashxis_yozish\nadmin rol_berish\nmehmon karta_oqish","out":"RAD\nRUXSAT\nRUXSAT\nRAD"},{"in":"1\nbemor karta_oqish\n2\nbemor karta\nbemor oqish","out":"RAD\nRAD","nom":"子串不代表有权限！"},{"in":"2\nregistrator qabul_yaratish\nadmin *\n2\nregistrator qabul_yaratish\nadmin tashxis_yozish","out":"RUXSAT\nRUXSAT"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 rollar = {}
@@ -1156,9 +1156,9 @@ m = int(input())
 # so‘rovlarni qayta ishlang
     </script>
     <script type="application/json" class="testlar">[
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor","out":"RUXSAT\nRAD: huquq\nRUXSAT\nRAD: huquq\nRUXSAT\nRAD: foydalanuvchi yo‘q\nAudit: 3 ruxsat, 3 rad","nom":"rollar va egalik"},
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor parol1 karta_oqish sardor\nsardor parol2 karta_oqish sardor\nsardor Bahor2026!x karta_oqish sardor\nsardor a karta_oqish sardor\nsardor b karta_oqish sardor\nsardor c karta_oqish sardor","out":"RAD: parol\nRAD: parol\nRUXSAT\nRAD: parol\nRAD: parol\nRAD: parol\nAudit: 1 ruxsat, 5 rad","nom":"to‘g‘ri parol hisoblagichni nollaydi"},
-     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n5\ndr_karimova x tashxis_yozish sardor\ndr_karimova y tashxis_yozish sardor\ndr_karimova z tashxis_yozish sardor\ndr_karimova Shifo2026!z tashxis_yozish sardor\nreg_ali Navbat2026!q qabul_yaratish sardor","out":"RAD: parol\nRAD: parol\nRAD: parol\nRAD: bloklangan\nRUXSAT\nAudit: 1 ruxsat, 4 rad","nom":"bloklangan — to‘g‘ri parol ham yordam bermaydi"}
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor Bahor2026!x karta_oqish sardor\nsardor Bahor2026!x karta_oqish madina\ndr_karimova Shifo2026!z karta_oqish madina\nreg_ali Navbat2026!q tashxis_yozish madina\nadmin Admin2026!root rol_berish -\nhacker 123 karta_oqish sardor","out":"RUXSAT\nRAD: huquq\nRUXSAT\nRAD: huquq\nRUXSAT\nRAD: foydalanuvchi yo‘q\nAudit: 3 ruxsat, 3 rad","nom":"角色与归属"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n6\nsardor parol1 karta_oqish sardor\nsardor parol2 karta_oqish sardor\nsardor Bahor2026!x karta_oqish sardor\nsardor a karta_oqish sardor\nsardor b karta_oqish sardor\nsardor c karta_oqish sardor","out":"RAD: parol\nRAD: parol\nRUXSAT\nRAD: parol\nRAD: parol\nRAD: parol\nAudit: 1 ruxsat, 5 rad","nom":"密码正确时计数清零"},
+     {"in":"a1b2c3d4e5f60718 1000\n4\nsardor bemor d65e8e059b2f7054e805294d483c4dbc\ndr_karimova shifokor 7f7b9a6cbc4f0409042f6c44e5840eea\nreg_ali registrator eddf008964376d1c2c8bb3745572d239\nadmin admin 0ab1f7d5f328ac05e94ae5a75b011f56\n5\ndr_karimova x tashxis_yozish sardor\ndr_karimova y tashxis_yozish sardor\ndr_karimova z tashxis_yozish sardor\ndr_karimova Shifo2026!z tashxis_yozish sardor\nreg_ali Navbat2026!q qabul_yaratish sardor","out":"RAD: parol\nRAD: parol\nRAD: parol\nRAD: bloklangan\nRUXSAT\nAudit: 1 ruxsat, 4 rad","nom":"已锁定——密码正确也无济于事"}
     ]</script>
     <script type="text/plain" class="yechim">
 import hashlib
@@ -1205,11 +1205,11 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"病人更改了URL中的ID，并打开了一个新的病名卡.根据STRIDE的说法，这基本上是...","o":["权限提升和信息披露","拒绝服务（Denial of service）","Repudiation","Tampering"],"a":0,"e":"不经授权的访问和泄露机密信息."},
-   {"q":"存储密码的正确方式？","o":["盐+缓慢的哈希函数 （PBKDF2，bcrypt，Argon2）","使用AES加密","MD5","Base64"],"a":0,"e":"一方面，每个用户分别盐，慢."},
-   {"q":"针对 SQL 注入的基本防护？","o":["Parametrlangan so‘rovlar","从输入中删除语句","Faqat HTTPS","Uzun parollar"],"a":0,"e":"Ma’lumot va kod alohida uzatiladi; filtrlash — qo‘shimcha, lekin ishonchsiz chora."},
-   {"q":"最少偏好原则的决定？","o":["注册器无法查看诊断","所有员工管理员","病人看其他患者","连接应用程序作为root"],"a":0,"e":"任务不会被赋予多余的权限."},
-   {"q":"如何应对弃的威胁？","o":["不可篡改的审计日志","Rate limit","Kesh","Kontrastli dizayn"],"a":0,"e":"让他们有机会证明自己是谁，什么时候，做了什么."}]
+  [{"q":"患者修改 URL 中的 id 打开了另一患者的病历。按 STRIDE，这主要属于……","o":["Elevation of privilege 和 Information disclosure","Denial of service","Repudiation","Tampering"],"a":0,"e":"无权访问资源并泄露机密信息。"},
+   {"q":"存储密码的正确方法是？","o":["盐 + 慢速哈希函数（PBKDF2、bcrypt、Argon2）","用 AES 加密","MD5","Base64"],"a":0,"e":"单向、每个用户单独加盐、慢速。"},
+   {"q":"防范 SQL 注入的主要手段？","o":["参数化查询","删掉输入中的撇号","只使用 HTTPS","长密码"],"a":0,"e":"数据与代码分开传递；过滤只是辅助且不可靠的手段。"},
+   {"q":"哪项决定符合最小权限原则？","o":["挂号员看不到诊断","全体员工都是管理员","患者能看到其他患者","应用以 root 身份连接数据库"],"a":0,"e":"任务不需要的权限不授予。"},
+   {"q":"应对“Repudiation”威胁的主要措施？","o":["不可篡改的审计日志","Rate limit","缓存","高对比度设计"],"a":0,"e":"它使人能够证明谁在何时做了什么。"}]
   </script></div>
 </section>
 
@@ -1231,18 +1231,18 @@ print(f"Audit: {ruxsat} ruxsat, {rad} rad")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“分析信息系统中的安全、测试与系统质量评估方法”</b>（12 学时）。本次实践课完成第一部分——<b>安全</b>（测试与质量在实践课 20）。针对您的题目，准备：资产及 CIA 评级、带信任边界的 DFD、STRIDE 威胁登记表（至少 8 个威胁，含可能性×影响和对策）、RBAC 矩阵、认证与审计策略。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Avtovokzal: kassir, dispetcher, yo‘lovchi, haydovchi; to‘lov va chipta qaytarish.",
-   "Poliklinika: bemor, registrator, shifokor, laborant, bosh shifokor; tibbiy karta.",
-   "市场：买家，卖家，主持人，快递员，支持人员.",
-   "这是一个类似于HEMIS的系统：学生，老师，院长，会计，管理员.",
-   "Kutubxona: o‘quvchi, kutubxonachi, mudir; jarima va shaxsiy ma’lumotlar.",
-   "Mehmonxona: mehmon, administrator, tozalovchi, buxgalter; pasport ma’lumotlari.",
-   "Ovqat yetkazish: mijoz, restoran, kuryer, operator; manzillar va to‘lovlar.",
-   "汽车学校：学生，教练，考试委员会，收银员.",
-   "Dorixonalar tarmog‘i: farmatsevt, omborchi, menejer; retseptli dorilar nazorati.",
-   "Fitnes-klub: a’zo, murabbiy, administrator; turniket va biometrik ma’lumot (shartli).",
-   "Transport kartasi: yo‘lovchi, kassir, nazoratchi, tahlilchi; safarlar tarixi maxfiyligi.",
-   "Konferensiya: ishtirokchi, ma’ruzachi, taqrizchi, tashkilotchi; anonim taqriz."]
+  ["汽车站：售票员、调度员、乘客、司机；支付与退票。",
+   "综合门诊部：患者、挂号员、医生、化验员、主任医师；病历。",
+   "电商平台：买家、卖家、审核员、快递员、客服人员。",
+   "类似 HEMIS 的系统：学生、教师、院系办公室、财务、管理员。",
+   "图书馆：读者、图书管理员、馆长；罚款与个人信息。",
+   "酒店：住客、管理员、保洁员、会计；护照信息。",
+   "外卖配送：顾客、餐厅、骑手、接线员；地址与支付。",
+   "驾校：学员、教练、考试委员会、收银员。",
+   "连锁药店：药剂师、仓管员、经理；处方药管控。",
+   "健身俱乐部：会员、教练、管理员；闸机与生物识别数据（假设）。",
+   "交通卡：乘客、收银员、检票员、分析员；乘车记录的隐私。",
+   "会议：参会者、报告人、审稿人、组织者；匿名评审。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1439,7 +1439,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1453,7 +1453,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1462,7 +1462,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1585,7 +1585,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

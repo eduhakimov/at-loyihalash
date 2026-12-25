@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 terms you need when completing and presenting a project.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"MVP (Minimum Viable Product)","d":"The smallest working version that gives the baseline value, which can be tested on a user. for clinic: prescription + doctor's chart + memo."},
-   {"t":"WBS (Work Breakdown Structure) is the","d":"Hierarchical division of project work: project → phases → work packages."},
-   {"t":"Critical path","d":"Bog‘liq ishlar zanjirlaridan eng uzuni. Undagi har bir kechikish butun loyihani kechiktiradi; boshqa ishlarda zaxira (slack) bor."},
-   {"t":"The Gantt chart","d":"A graph showing things in a linear fashion over time, with correlations and critical paths."},
-   {"t":"Funksional nuqtalar (function points)","d":"Measurement of system size in terms of user-perceived functions: inputs, outputs, queries, internal and external files."},
-   {"t":"COCOMO","d":"The Boehm model of estimating the amount of labor, time and team by empirical formulas from code volume (KLOC), with project type coefficients in the basic version."},
-   {"t":"The traceability matrix","d":"A table that links each requirement to the project elements (use case, table, screen) implementing it and testing it."},
-   {"t":"Project defense","d":"The project is briefly presented in the order of problem, solution, reasoned decisions, proof (demo, test results), and constraints, followed by questions."}
+   {"t":"MVP (Minimum Viable Product)","d":"The smallest working version that delivers the core value and can be tried on users. For a clinic: booking + doctor schedule + reminder."},
+   {"t":"WBS (Work Breakdown Structure)","d":"A hierarchical breakdown of project work: project → phases → work packages. The basis for planning and estimating."},
+   {"t":"Critical path","d":"The longest of the chains of dependent tasks. Any delay on it delays the whole project; other tasks have slack."},
+   {"t":"Gantt chart","d":"A plan showing tasks as bars on a time axis. Dependencies and the critical path are drawn over it."},
+   {"t":"Function points","d":"Measuring system size by the functions a user sees: inputs, outputs, queries, internal and external files. Independent of the programming language."},
+   {"t":"COCOMO","d":"A model for estimating effort, duration and team size from code size (KLOC) with empirical formulas (B. Boehm). The basic version uses project type coefficients."},
+   {"t":"Traceability matrix","d":"A table linking each requirement to the design elements that implement it (use case, table, screen) and the tests that check it."},
+   {"t":"Project defence","d":"The project is presented briefly in the order problem, solution, justified decisions, evidence (demo, test results) and limitations, then questions are answered."}
   ]
   </script></div>
 </section>
@@ -692,10 +692,10 @@ code{color:var(--accent)}
   </figure>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Delays in critical path work delay the entire project.","a":true,"e":"Slack on the critical path is zero."},
-   {"s":"The number of function points varies depending on the programming language you choose.","a":false,"e":"PHP measures functionality from the user's perspective language-independent."},
-   {"s":"The COCOMO result is delivered to the customer as a specific time commitment.","a":false,"e":"Bu taxminiy model; natija oraliq va farazlar bilan, boshqa usullar (ekspert baho, analogiya) bilan solishtirib beriladi."},
-   {"s":"MVP is a low-quality, home version.","a":false,"e":"MVP is a low-function, but high-quality version that works to test the value hypothesis."}]
+  [{"s":"A delay of a task on the critical path delays the whole project.","a":true,"e":"On the critical path the slack is zero."},
+   {"s":"The number of function points changes with the chosen programming language.","a":false,"e":"FP measure functions from the user’s point of view — independently of language. The language matters only when converting FP into code size."},
+   {"s":"The COCOMO result is given to the client as a promise of an exact deadline.","a":false,"e":"It is an approximate model; the result is given as a range with assumptions and compared with other methods (expert judgement, analogy)."},
+   {"s":"An MVP means a low-quality, “raw” version.","a":false,"e":"An MVP is a version with few features but working and of good quality. It is for testing the value hypothesis."}]
   </script></div>
 </section>
 
@@ -731,12 +731,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a21-cpm'); if(!w) return;
-    var T0=[['T1','Talablar (SRS)',5,[]],['T2','Use case, activity',3,['T1']],['T3','Class, Sequence',4,['T2']],['T4','Baza sxemasi',3,['T3']],['T5','UI wireframe',4,['T2']],['T6','Arxitektura, API',2,['T3']],['T7','Backend',8,['T4','T6']],['T8','Frontend',6,['T5','T6']],['T9','Test',4,['T7','T8']],['T10','Taqdimot',2,['T9']]];
+    var T0=[['T1','Requirements (SRS)',5,[]],['T2','Use Case, Activity',3,['T1']],['T3','Class, Sequence',4,['T2']],['T4','Database schema',3,['T3']],['T5','UI wireframe',4,['T2']],['T6','Architecture, API',2,['T3']],['T7','Backend',8,['T4','T6']],['T8','Frontend',6,['T5','T6']],['T9','Test',4,['T7','T8']],['T10','Taqdimot',2,['T9']]];
     var T, g=w.querySelector('.a21-g'), svg=w.querySelector('.a21-svg'), res=w.querySelector('.a21-res');
     function init(){ T=T0.map(function(t){ return [t[0],t[1],t[2],t[3].slice()]; }); build(); calc(); }
     function build(){
       g.innerHTML='';
-      T.forEach(function(t,i){ var l=document.createElement('label'); l.innerHTML='<span><b>'+t[0]+'</b> '+t[1]+'</span>'; var inp=document.createElement('input'); inp.type='number'; inp.min=1; inp.max=30; inp.value=t[2]; inp.setAttribute('aria-label',t[1]+' davomiyligi'); inp.oninput=function(){ var v=parseInt(inp.value,10); if(v>=1&&v<=30){ T[i][2]=v; calc(); } }; l.appendChild(inp); g.appendChild(l); });
+      T.forEach(function(t,i){ var l=document.createElement('label'); l.innerHTML='<span><b>'+t[0]+'</b> '+t[1]+'</span>'; var inp=document.createElement('input'); inp.type='number'; inp.min=1; inp.max=30; inp.value=t[2]; inp.setAttribute('aria-label',t[1]+' duration'); inp.oninput=function(){ var v=parseInt(inp.value,10); if(v>=1&&v<=30){ T[i][2]=v; calc(); } }; l.appendChild(inp); g.appendChild(l); });
     }
     function calc(){
       var idx={}; T.forEach(function(t,i){ idx[t[0]]=i; });
@@ -756,7 +756,7 @@ code{color:var(--accent)}
       svg.innerHTML=h;
       var path=T.filter(function(t,i){ return kr[i]; }).map(function(t){ return t[0]; });
       var sl=T.map(function(t,i){ return LS[i]>ES[i]?t[0]+': '+(LS[i]-ES[i])+' kun':null; }).filter(Boolean);
-      res.innerHTML='<b>Loyiha muddati: '+D+' the day.</b> Critical path: '+path.join(' → ')+'.<br>Zaxirali ishlar: '+(sl.length?sl.join(', '):'yo‘q')+'.<br><small>Tajriba: Frontend’ni 6 dan 3 kunga qisqartiring — muddat o‘zgaradimi? Backend’ni-chi?</small>';
+      res.innerHTML='<b>Project duration: '+D+' day(s).</b> Critical path: '+path.join(' → ')+'.<br>Tasks with slack: '+(sl.length?sl.join(', '):'no')+'.<br><small>Experiment: cut Frontend from 6 to 3 days — does the duration change? And Backend?</small>';
     }
     w.querySelector('.a21-rst').onclick=init;
     init();
@@ -807,23 +807,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a21-him'); if(!w) return;
     var Q=[
-      ['Why did you choose this particular architectural style?','Rely on the ADR: context (team, deadline, load) → 2 alternatives seen → reason for choice → negative consequence and how you minimize it.'],
-      ['What is your most important requirement, and how will it be tested?','Required ID si → Use Case → table/screen → test-keys ID si (from the observation matrix) The result is pass or fail.'],
-      ['What\'s the biggest security threat in your system?','The highest E×T threat in the STRIDE registry → measure (e.g., server ownership check) → test that checks it.'],
-      ['What ON DELETE policies do you have in your base schema, and why?','Bog‘lanishlar matritsasidan 2 misol: kompozitsiya → CASCADE, pul/tarix → RESTRICT; biznes-qoidaga havola.'],
-      ['How do you estimate the project time frame?','Kritik yo‘l (Gant) + FP yoki COCOMO bilan mehnat; ikki usul natijasini solishtirish; farazlar va xavf zaxirasi.'],
-      ['What didn\'t make the MVP, and why?','MoSCoW: The list of wins, the cost/value ratio, and the next version plan.'],
-      ['What happens if the external system (SMS, payment) fails?','Integratsiya xaritasi: asinxron navbat, timeout, backoff, idempotentlik; foydalanuvchi nimani ko‘radi.'],
-      ['How do you prove that your UI is user-friendly?','User flow steps (as-is → to-be), the results of a heuristic audit, usability test (5 users, task completion and time).'],
-      ['How would you measure the success of a project?','Goal metrics (e.g., share of online subscriptions, decrease in absentees), measurement method and duration.'],
-      ['Who\'s going to implement it and how?','The implementation plan: pilot (single unit), training, data transfer, parallel work and support.']
+      ['Why did you choose this particular architectural style?','Rely on the ADR: context (team, deadline, load) → 2 alternatives considered → reason for the choice → its downside and how you reduce it.'],
+      ['What is your most important requirement and how is it verified?','Must requirement ID → use case → table/screen → test case ID (from the traceability matrix). Result: the test passed/failed.'],
+      ['What is the biggest security threat to your system?','The highest L×I threat in the STRIDE register → the measure (for example, an ownership check on the server) → the test that verifies it.'],
+      ['Which ON DELETE policies are in your database schema, and why?','2 examples from the relationship matrix: composition → CASCADE, money/history → RESTRICT; with a reference to the business rule.'],
+      ['How did you estimate the project duration?','Critical path (Gantt) + effort by FP or COCOMO; comparing the results of the two methods; assumptions and a risk reserve.'],
+      ['What did not get into the MVP, and why?','MoSCoW: the Won’t list, the value/cost basis, the plan for the next version.'],
+      ['What happens if an external system (SMS, payment) stops working?','The integration map: an asynchronous queue, timeout, backoff, idempotency; what the user sees.'],
+      ['How do you prove that your user interface is easy to use?','User flow steps (as-is → to-be), heuristic audit results, a usability test (5 users, task completion and time).'],
+      ['How will you measure the success of the project?','Goal metrics (for example, the share of online bookings, fewer no-shows), how they are measured and by when.'],
+      ['Who will roll out the system, and how?','A rollout plan: pilot (one department), training, data migration, parallel running, support.']
     ];
     var order=[], k=-1, timer=null, left=60, score=0, done=0;
     var qEl=w.querySelector('.a21-q'), tEl=w.querySelector('.a21-t'), pl=w.querySelector('.a21-plan'), sb=w.querySelector('.a21-sb'), out=w.querySelector('.a21-out');
     function shuffle(){ order=Q.map(function(_,i){ return i; }); for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=order[i]; order[i]=order[j]; order[j]=x; } }
     function tick(){ left--; tEl.textContent=left; if(left<=0){ clearInterval(timer); timer=null; tEl.textContent='0'; show(); } }
-    function show(){ if(k<0) return; pl.innerHTML='<b>Javob rejasi:</b> '+Q[order[k]][1]; pl.classList.add('on'); if(timer){ clearInterval(timer); timer=null; }
-      sb.innerHTML=''; [['I have given a complete answer',2],['Qisman',1],['I couldn \' t reply',0]].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=o[0]; b.onclick=function(){ score+=o[1]; done++; sb.innerHTML=''; out.textContent='Ball: '+score+' / '+(done*2)+' ('+done+' / 5 savol)'; if(done>=5){ out.textContent+=score>=8?' — himoyaga tayyorsiz!':score>=5?' Well, practice some of the questions.':' Review the observational matrix and ADR.'; done=0; score=0; } }; sb.appendChild(b); }); }
+    function show(){ if(k<0) return; pl.innerHTML='<b>Response plan:</b> '+Q[order[k]][1]; pl.classList.add('on'); if(timer){ clearInterval(timer); timer=null; }
+      sb.innerHTML=''; [['I answered fully',2],['Partly',1],['I could not answer',0]].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=o[0]; b.onclick=function(){ score+=o[1]; done++; sb.innerHTML=''; out.textContent='Score: '+score+' / '+(done*2)+' ('+done+' / 5 questions)'; if(done>=5){ out.textContent+=score>=8?' — you are ready for the defence!':score>=5?' — good, practise the “partly” questions.':' — review the traceability matrix and the ADR again.'; done=0; score=0; } }; sb.appendChild(b); }); }
     w.querySelector('.a21-next').onclick=function(){ if(!order.length||k>=order.length-1){ shuffle(); k=-1; } k++; qEl.textContent=(k+1)+'. '+Q[order[k]][0]; pl.classList.remove('on'); sb.innerHTML=''; left=60; tEl.textContent=left; if(timer) clearInterval(timer); timer=setInterval(tick,1000); };
     w.querySelector('.a21-show').onclick=show;
   })();
@@ -843,10 +843,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Project management decisions"><script type="application/json">
-  [{"t":"Accelerate backup work","task":"<p>In the clinic's MVP plan, the UI wireframe work was backed up for 3 days.</p>","predict":{"q":"How will the project timeline change?","o":["Unchanged task not on critical path","2 kunga qisqaradi","3 kunga qisqaradi","Uzayadi"],"a":0},"result":"<b>O‘zgarmaydi.</b>","why":"Zaxirali ishni qisqartirish faqat zaxirani oshiradi; muddatni kritik yo‘l belgilaydi.","more":"Direct the resource to tasks on a critical path (try Backend in the lab)."},
-   {"t":"Add a member to the delayed team","task":"<p>The project is lagging behind, and we've added four new developers to the team in the last month.</p>","predict":{"q":"What usually happens?","o":["In the short term , work slows down: training and communication costs increase","The period is reduced by 2 times","Nothing changes","Quality increases automatically"],"a":0},"result":"Often , it will be even later (Brooks law).","why":"Yangi odamlarni o‘rgatish va muloqot kanallari soni n(n−1)/2 ga o‘sishi mavjud jamoani sekinlashtiradi.","more":"Alternatives: narrowing the MVP (Could release requirements), re-planning the critical path."},
-   {"t":"Two values were different","task":"<p>The FP was 1600 man-hours, and the COCOMO was ≈27 man-months (≈4300 hours).</p>","predict":{"q":"What's the right thing to do?","o":["Analysis of the reason for the difference: estimate KLOC, coefficients, excluded work","Select a smaller one and tell the customer","Average and stop","Discard both"],"a":0},"result":"Difference is a signal to revisit the hypothesis.","why":"Ikki usul turli narsani o‘lchaydi; katta farq odatda noto‘g‘ri KLOC taxmini yoki baholanmagan ishlar (test, hujjat, joriy etish) borligini ko‘rsatadi.","more":"Indicate an interval in the defense (e.g., 16002400 hours) and with assumptions."},
-   {"t":"Wi-Fi disconnected during demo","task":"<p>A live demo started in the lobby, but the Internet went down in the audience.</p>","predict":{"q":"What preparation can save a situation?","o":["Pre-recorded demo video and a local version","Ask the Commission to Wait","Skip the demo","Searching the Internet by Phone"],"a":0},"result":"Zaxira reja.","why":"The rule in the integration lesson applies to the presentation as well: the network is unreliable.","more":"Write a step-by-step demo and rehearse it twice."}]
+  [{"t":"Speeding up a task that has slack","task":"<p>In the clinic MVP plan the UI wireframe task has 3 days of slack. The manager paid the designer extra and shortened it by 2 days.</p>","predict":{"q":"How does the project duration change?","o":["No change — the task is not on the critical path","It gets 2 days shorter","It gets 3 days shorter","It gets longer"],"a":0},"result":"<b>No change.</b>","why":"Shortening a task with slack only adds slack; the duration is set by the critical path.","more":"Put resources on critical path tasks (try it with Backend in the lab)."},
+   {"t":"Adding people to a late team","task":"<p>The project is running late. In the last month 4 new developers were added to the team.</p>","predict":{"q":"What usually happens?","o":["In the short term work slows down: training and communication costs grow","The duration halves","Nothing changes","Quality improves automatically"],"a":0},"result":"It often gets even later (Brooks’s law).","why":"Training newcomers and the growth of communication channels to n(n−1)/2 slow down the existing team.","more":"Alternatives: narrow the MVP scope (drop the Could requirements), replan the critical path."},
+   {"t":"The two estimates differ","task":"<p>By FP the effort came out at 1600 hours, by COCOMO at ≈ 27 person-months (≈ 4300 hours).</p>","predict":{"q":"What is the right course of action?","o":["Analyse the cause of the gap: the KLOC guess, coefficients, work left out","Pick the smaller one and tell the client","Take the average and stop there","Throw both of them away"],"a":0},"result":"The gap is a signal to revisit the assumptions.","why":"The two methods measure different things; a big gap usually points to a wrong KLOC guess or unestimated work (testing, documentation, rollout).","more":"At the defence show a range (for example, 1600–2400 hours) with the assumptions."},
+   {"t":"The Wi-Fi dropped during the demo","task":"<p>At the defence the live demo began, but the internet in the room stopped working.</p>","predict":{"q":"Which preparation saves the situation?","o":["A demo video recorded in advance and a version that runs locally","Asking the committee to wait","Skipping the demo","Looking for mobile internet"],"a":0},"result":"Backup plan.","why":"The rule from the integration lesson applies to presentations too: the network is unreliable.","more":"Write the demo script step by step and rehearse it 2 times."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -868,24 +868,24 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks ordered from easy to hard. Tasks 3–6 automate the “Plan and estimate” and “Consistency” parts of your project document.</p>
 
   <div class="w-order" data-title="1. Order of the sections in a project document"><script type="application/json">
-  ["Introduction: the problem, the goal, the success metric and the system boundary",
+  ["Introduction: problem, goal, success measure and system boundary",
    "Requirements: functional and non-functional, MoSCoW priority",
-   "Models: Use Case, Activity, Sequence and Class diagrams are used",
-   "Data model: ER-diagram and SQL Schema",
-   "User interface: flow, wireframe and specification",
-   "Software architecture and integration: C4, components, API, ADR",
+   "Models: use case, activity, sequence and class diagrams",
+   "Data model: ER diagram and SQL schema",
+   "User interface: flow, wireframe, specification",
+   "Software structure and integration: C4, components, API, ADR",
    "Security and testing: threats, RBAC, test strategy",
-   "Plan and evaluation: Gantt, critical path, labour, risks, implementation of the plan"]
+   "Plan and estimate: Gantt, critical path, effort, risks, rollout"]
   </script></div>
 
   <div class="w-match" data-title="2. The artifact and the practical class where it was produced"><script type="application/json">
-  [["IT passport and IPO scheme","1–3-amaliyotlar"],
-   ["Functional and non-functional requirements (SRS)","5–7-amaliyotlar"],
-   ["Use case, activity, sequence and class diagrams","9–12-amaliyotlar"],
-   ["ER-diagram, CREATE TABLE and links","13–15-amaliyotlar"],
-   ["Wireframe and HTML prototype","16-amaliyot"],
-   ["C4, components, ADR, and REST agreement","17–18-amaliyotlar"],
-   ["STRIDE register, RBAC, and test keys","19–20-amaliyotlar"]]
+  [["IT passport and IPO diagram","Practical classes 1–3"],
+   ["Functional and non-functional requirements (SRS)","Practical classes 5–7"],
+   ["Use case, activity, sequence and class diagrams","Practical classes 9–12"],
+   ["ER diagram, CREATE TABLE and relationships","Practical classes 13–15"],
+   ["Wireframe and HTML prototype","Practical class 16"],
+   ["C4, components, ADR, REST contract","Practical classes 17–18"],
+   ["STRIDE register, RBAC, test cases","Practical classes 19–20"]]
   </script></div>
 
   <div class="w-sql" data-title="3. Traceability: requirements without tests" data-rows="7" data-desc="Find the requirements that have no test: the code and priority columns, sorted by requirement code. (Hint: LEFT JOIN … WHERE … IS NULL.)">
@@ -912,7 +912,7 @@ ei, eo, eq, ilf, eif = map(int, input().split())
 gsc = sum(map(int, input().split()))
 soat = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12 8 6 7 2\n3 2 4 3 3 2 4 3 2 1 3 2 3 4\n8","out":"UFP: 196\nVAF: 1.04\nFP: 203.8\nMehnat: 1631 soat","nom":"klinika MVP"},{"in":"5 3 4 3 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0\n10","out":"UFP: 88\nVAF: 0.65\nFP: 57.2\nMehnat: 572 soat","nom":"minimal VAF"},{"in":"20 15 10 12 4\n5 5 5 5 5 5 5 5 5 5 5 5 5 5\n6.5","out":"UFP: 343\nVAF: 1.35\nFP: 463.1\nMehnat: 3010 soat","nom":"maksimal VAF"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12 8 6 7 2\n3 2 4 3 3 2 4 3 2 1 3 2 3 4\n8","out":"UFP: 196\nVAF: 1.04\nFP: 203.8\nMehnat: 1631 soat","nom":"clinic MVP"},{"in":"5 3 4 3 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0\n10","out":"UFP: 88\nVAF: 0.65\nFP: 57.2\nMehnat: 572 soat","nom":"minimal VAF"},{"in":"20 15 10 12 4\n5 5 5 5 5 5 5 5 5 5 5 5 5 5\n6.5","out":"UFP: 343\nVAF: 1.35\nFP: 463.1\nMehnat: 3010 soat","nom":"maximum VAF"}]</script>
   <script type="text/plain" class="yechim">
 ei, eo, eq, ilf, eif = map(int, input().split())
 gsc = sum(map(int, input().split()))
@@ -930,7 +930,7 @@ print(f"Mehnat: {fp * soat:.0f} soat")
   <script type="text/plain" class="kod">
 kloc = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10","out":"Mehnat: 26.9 kishi-oy\nMuddat: 8.7 oy\nJamoa: 3.1 kishi"},{"in":"32","out":"Mehnat: 91.3 kishi-oy\nMuddat: 13.9 oy\nJamoa: 6.6 kishi"},{"in":"2.5","out":"Mehnat: 6.3 kishi-oy\nMuddat: 5.0 oy\nJamoa: 1.2 kishi","nom":"kichik loyiha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"Mehnat: 26.9 kishi-oy\nMuddat: 8.7 oy\nJamoa: 3.1 kishi"},{"in":"32","out":"Mehnat: 91.3 kishi-oy\nMuddat: 13.9 oy\nJamoa: 6.6 kishi"},{"in":"2.5","out":"Mehnat: 6.3 kishi-oy\nMuddat: 5.0 oy\nJamoa: 1.2 kishi","nom":"small project"}]</script>
   <script type="text/plain" class="yechim">
 kloc = float(input())
 e = 2.4 * kloc ** 1.05
@@ -954,7 +954,7 @@ for _ in range(n):
     tartib.append(nom)
 # 1) erta boshlanish/tugash (oldinga)  2) kech boshlanish/tugash (orqaga)
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nTalablar 5\nUML 4 Talablar\nBaza 3 UML\nUI 4 UML\nKod 8 Baza,UI\nTest 3 Kod","out":"Loyiha muddati: 24 kun\nKritik yo‘l: Talablar -> UML -> UI -> Kod -> Test\nBaza: zaxira 1 kun"},{"in":"4\nA 2\nB 3\nC 4 A,B\nD 1 A","out":"Loyiha muddati: 7 kun\nKritik yo‘l: B -> C\nA: zaxira 1 kun\nD: zaxira 4 kun","nom":"ikki boshlang‘ich ish"},{"in":"3\nX 2\nY 2 X\nZ 2 Y","out":"Loyiha muddati: 6 kun\nKritik yo‘l: X -> Y -> Z","nom":"zanjir"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nTalablar 5\nUML 4 Talablar\nBaza 3 UML\nUI 4 UML\nKod 8 Baza,UI\nTest 3 Kod","out":"Loyiha muddati: 24 kun\nKritik yo‘l: Talablar -> UML -> UI -> Kod -> Test\nBaza: zaxira 1 kun"},{"in":"4\nA 2\nB 3\nC 4 A,B\nD 1 A","out":"Loyiha muddati: 7 kun\nKritik yo‘l: B -> C\nA: zaxira 1 kun\nD: zaxira 4 kun","nom":"two starting activities"},{"in":"3\nX 2\nY 2 X\nZ 2 Y","out":"Loyiha muddati: 6 kun\nKritik yo‘l: X -> Y -> Z","nom":"chain"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ish = {}
@@ -985,11 +985,11 @@ for t in tartib:
   </script></div>
 
   <div class="w-quiz" data-title="7. Presentation and defense"><script type="application/json">
-  [{"q":"What is the most effective way to start a presentation?","o":["From the real problem and its size","Texnologiyalar ro‘yxatidan","Biographies of the members","ER-diagrammadan"],"a":0,"e":"The Commission needs to understand why this is necessary in the first place."},
-   {"q":"The commission asked a question that you didn't know, right?","o":["Be honest and explain how you found it or what hypothesis you were working on.","Respond With Confidence","Ignore the question","Mavzuni o‘zgartirish"],"a":0,"e":"I don't know, but this is how I would test it at the master's level."},
-   {"q":"How many diagrams is it acceptable to show in 10 minutes of protection?","o":["35 basic, the rest in annex","Hammasi (15+)","None of them","Screenshots of code only"],"a":0,"e":"Har bir slayd bitta fikrni isbotlasin; tafsilotlar — hujjatda."},
-   {"q":"What's the best preparation for a demo?","o":["Written script, test data and backup video","Improvizatsiya","Only live over the Internet","Demosiz"],"a":0,"e":"The demo is the proof, and its failure will shade the entire presentation."},
-   {"q":"What is the basis for concluding that the project was successful?","o":["Predetermined measurements and plan to achieve or reach them","Multi-page document","Chiroyli dizayn","Ko‘p texnologiya"],"a":0,"e":"Goal measurement is set at the beginning of a project and checked at the end."}]
+  [{"q":"What is the most effective way to open a presentation?","o":["With a real problem and its measurement","With a list of technologies","With the biographies of the team members","From the ER diagram"],"a":0,"e":"The committee must first understand “why is this needed?”"},
+   {"q":"The committee asked something you do not know. The right way?","o":["Say so honestly and explain how you would find out or which assumption you worked with","Make up an answer with confidence","Ignore the question","Change the subject"],"a":0,"e":"At Master’s level, “I don’t know, but this is how I would check it” is a strong answer."},
+   {"q":"How many diagrams is it reasonable to show in a 10-minute defence?","o":["3–5 main ones, the rest in an appendix","All (15+)","There are none at all","Only code screenshots"],"a":0,"e":"Let every slide prove one idea; the details belong in the document."},
+   {"q":"The best preparation for a demo?","o":["A written script, test data, a backup video","Improvizatsiya","Only through a live internet connection","Demosiz"],"a":0,"e":"The demo is the proof; if it fails, it casts a shadow over the whole presentation."},
+   {"q":"What justifies the conclusion “the project was successful”?","o":["Measures set in advance and reaching them, or a plan to reach them","A document of many pages","Beautiful design","Many technologies"],"a":0,"e":"The goal measure is set at the start of the project and checked at the end."}]
   </script></div>
 
   <h3>8. Final artifact: project document and presentation</h3>
@@ -1109,11 +1109,11 @@ INSERT INTO qabul (shifokor_id, bemor_id, vaqt, holat) VALUES
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What does the observational matrix show?","o":["Which elements of the project each requirement was implemented in and which tests were used to verify","Working hours of members of the team","Server yuklamasini","Only the list of diagrams"],"a":0,"e":"Talab → loyiha → test zanjiri; bo‘shliqlarni ochadi."},
-   {"q":"Ishlar: A(3), B(5, A dan keyin), C(2, A dan keyin), D(1, B va C dan keyin). Loyiha muddati?","o":["9 kun","11 kun","6 kun","8 kun"],"a":0,"e":"A → B → D = 3 + 5 + 1 = 9; C ning zaxirasi 3 kun."},
-   {"q":"UFP = 100, umumiy xarakteristikalar yig‘indisi 35. FP = ?","o":["100","135","65","35"],"a":0,"e":"VAF = 0,65 + 0,35 = 1,00 → FP = 100."},
-   {"q":"What is the best way to determine an MVP?","o":["MoSCoW ustuvorligi","Gantt chart only","Normalizatsiya","STRIDE"],"a":0,"e":"Must is the core of MVP, while Won't has been deliberately omitted."},
-   {"q":"The best answer to the question, \"What are the limitations of your project?\" is in defense.","o":["Specific limitations, their causes and next-stage solution plan","«Cheklov yo‘q»","Move the question to a different topic","Technology restrictions only"],"a":0,"e":"Knowing the constraints is a sign of understanding the project."}]
+  [{"q":"What does a traceability matrix show?","o":["Which design elements implement each requirement and which tests verify it","The working time of team members","Server load","Only a list of diagrams"],"a":0,"e":"The chain requirement → design → test; it exposes gaps."},
+   {"q":"Tasks: A(3), B(5, after A), C(2, after A), D(1, after B and C). Project duration?","o":["9 days","11 days","6 days","8 days"],"a":0,"e":"A → B → D = 3 + 5 + 1 = 9; C has 3 days of slack."},
+   {"q":"UFP = 100, the sum of the general characteristics is 35. FP = ?","o":["100","135","65","35"],"a":0,"e":"VAF = 0,65 + 0,35 = 1,00 → FP = 100."},
+   {"q":"Which method helps in defining the MVP?","o":["MoSCoW prioritisation","Only a Gantt chart","Normalization","STRIDE"],"a":0,"e":"Must is the MVP core; Won’t is deliberately left out."},
+   {"q":"The best answer to “What are your project’s limitations?” at the defence?","o":["Specific limitations, their causes and a plan to solve them in the next stage","“There are no limitations”","Steering the question to another topic","Only technology limitations"],"a":0,"e":"Knowing the limitations is a sign of understanding the project."}]
   </script></div>
 </section>
 
@@ -1135,18 +1135,18 @@ INSERT INTO qabul (shifokor_id, bemor_id, vaqt, holat) VALUES
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Preparing a project on developing, deploying and improving a small information system”</b> (14 hours). For the system in your variant, prepare and defend: the complete project document (the 10 sections of Figure 21.1), a traceability matrix, a Gantt chart and effort estimate, a deployment and improvement plan, and a presentation of 10–12 slides.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The bus station has an online ticket system (MVP: search, seat selection, payment, QR-ticket).",
-   "The family polyclinic has an online queue system (MVP: sign up, schedule, SMS reminder, cancellation).",
-   "A small marketplaces sales cabinet (MVP: product, balance, orders, reporting) is used.",
-   "The HEMIS-like module for the department (MVP: groups, subjects, grades, debtor reports).",
-   "The system of the university library (MVP: catalog, booking, giving/returning, note).",
-   "A small hotel booking system (MVP: rooms, dates, bookings, and payment status)",
-   "The ordering and delivery system for the kitchen/cafe (MVP: menu, basket, courier, state).",
-   "The system of the school's learning process (MVP: groups, schedule of practical lessons, exam results).",
-   "Pharmacy warehouse and sales system (MVP: residual, batches, sale, expired ones).",
-   "Fitness club membership system (MVP: subscriptions, training schedule, access control).",
-   "The city transport card accounting system (MVP: card, filling in, trips, fare).",
-   "The system of scientific conferences (MVP: registration, submission of articles, review and the program)."]
+  ["Online ticket system for a bus station (MVP: search, seat selection, payment, QR ticket).",
+   "Online queue system for a family polyclinic (MVP: booking, schedule, SMS reminder, cancellation).",
+   "Seller account for a small marketplace (MVP: product, stock, orders, report).",
+   "A HEMIS-like module for a department (MVP: groups, subjects, grades, report on students with academic debts).",
+   "University library system (MVP: catalogue, reservation, lending/return, reminders).",
+   "Booking system for a small hotel (MVP: rooms, dates, booking, payment status).",
+   "Ordering and delivery system for a kitchen/café (MVP: menu, cart, courier, status).",
+   "Driving school study process system (MVP: groups, practical lesson schedule, exam results).",
+   "Pharmacy stock and sales system (MVP: stock, batches, sales, items nearing expiry).",
+   "Fitness club membership system (MVP: memberships, class schedule, access control).",
+   "City transport card accounting system (MVP: card, top-up, rides, fare).",
+   "Scientific conference system (MVP: registration, paper submission, peer review, programme)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria (final project)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1366,7 +1366,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1378,7 +1378,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1489,7 +1489,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

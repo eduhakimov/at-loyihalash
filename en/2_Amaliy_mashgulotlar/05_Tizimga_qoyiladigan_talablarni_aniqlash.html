@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Talab (requirement)","d":"A good requirement is a capability that the system needs to perform, or a condition that it needs to satisfy."},
-   {"t":"Interested party (stakeholder)","d":"A person, group or organization that influences a system or is affected by it: customer, user, controller, service provider."},
-   {"t":"Identifying the requirements (elicitation)","d":"The process of collecting requests from stakeholders and documents: interviews, follow-up, questionnaires, seminars, prototypes."},
-   {"t":"Biznes talab","d":"The organization-level goal: Reduce the proportion of patients who don't show up from 25% to 10%."},
-   {"t":"Foydalanuvchi talabi","d":"What the user needs to do with the system: The patient can be registered from home."},
-   {"t":"Cheklov (constraint)","d":"The constraints that limit the choice of solution: legal requirement, budget, available server, deadline, forced integration."},
-   {"t":"Open / closed query","d":"Open: How does this work now? It tells a story. Closed: Do you want to text? Just yes/no."},
-   {"t":"Power–interest matrix","d":"Divide stakeholders into four groups based on influence and interest: close management, gratification, notification, observation."},
-   {"t":"MoSCoW","d":"Prioritize: Must , Should , Could , Won ' t ."},
-   {"t":"Kuzatuvchanlik (traceability)","d":"Linking each claim to the source (who said it) and subsequent artifacts (design, test)."}
+   {"t":"Requirement","d":"A capability the system must provide or a condition it must satisfy. A good requirement is testable."},
+   {"t":"Stakeholder","d":"A person, group or organisation that affects the system or is affected by it: customer, user, supervisory body, service staff."},
+   {"t":"Requirements elicitation","d":"The process of gathering requirements from stakeholders and documents: interviews, observation, questionnaires, workshops, prototypes."},
+   {"t":"Business requirement","d":"An organisation-level goal: “reduce the share of patient no-shows from 25% to 10%”."},
+   {"t":"User requirement","d":"A task the user must be able to do with the system: “a patient can book an appointment from home”."},
+   {"t":"Constraint","d":"A condition limiting the choice of solution: legal requirement, budget, existing server, deadline, mandatory integration."},
+   {"t":"Open / closed question","d":"Open: “How is this work done now?” — yields a story. Closed: “Do you need SMS?” — only yes/no."},
+   {"t":"Power–interest matrix","d":"Dividing stakeholders into four groups by power and interest: manage closely, keep satisfied, keep informed, monitor."},
+   {"t":"MoSCoW","d":"A prioritisation method: Must, Should, Could (nice to have), Won’t (not this time)."},
+   {"t":"Traceability","d":"The link of each requirement with its source (who said it) and the later artefacts (design, test)."}
   ]
   </script></div>
 </section>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Reducing missed appointments by 10% Functional requirement.","a":false,"e":"This is <b>business need</b> And from that comes functional requirements (SMS reminder, undo button)."},
-   {"s":"A survey is the most powerful way to find new, unexpected demands.","a":false,"e":"The questionnaire asks pre-thought questions, and unexpected demands often arise during follow-up and open interviews."},
-   {"s":"A regulatory body can be an interested party even if it doesn't use the system.","a":true,"e":"It has a strong influence on the system through rules."},
-   {"s":"It's unnecessarily bureaucratic to keep track of who said what for each request.","a":false,"e":"If the source is unknown, you don't know who to go with when demand changes -- that's the beginning of surveillance."}]
+  [{"s":"“Reduce patient no-shows to 10%” is a functional requirement.","a":false,"e":"It is a <b>business requirement</b> (a goal). Functional requirements follow from it (SMS reminder, cancel button)."},
+   {"s":"A questionnaire is the most powerful method for finding new, unexpected requirements.","a":false,"e":"A questionnaire gets answers to questions thought up in advance. Unexpected requirements usually surface in observation and open interviews."},
+   {"s":"A supervisory body can be a stakeholder even if it does not use the system.","a":true,"e":"It strongly influences the system through rules."},
+   {"s":"Keeping “who said it” information for every requirement is needless bureaucracy.","a":false,"e":"If the source is unknown, you will not know whom to agree with when the requirement changes — this is where traceability begins."}]
   </script></div>
 </section>
 
@@ -744,14 +744,14 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-grid'); if(!w) return;
     var Q=['Manage closely','Keep satisfied','Keep informed','Kuzatish'];
     var IT=[
-      ['Chief physician (customer, owner of the budget)',0,'They can stop the project and are most interested in the outcome.'],
-      ['Head of IT department (receives, provides services)',0,'Texnik qabul uning imzosiga bog‘liq; tizim bilan har kuni ishlaydi.'],
-      ['Regional health department',1,'The report sets the form and rules, but is not interested in the details of the project.'],
-      ['The supervisory body for personal data',1,'Requirements are mandatory (expected), but do not interfere with the day-to-day running of the project.'],
-      ['Bemorlar',2,'They\'re very interested in the outcome, but they don\'t have a direct say in project decisions.'],
-      ['Registratorlar',2,'Har kuni ishlatadi, tizim ularning ishini o‘zgartiradi; qaror qabul qilmaydi.'],
-      ['SMS-provayder',3,'It\'s a service, it has little impact on the outcome of the project or the decision.'],
-      ['Pharmacy next to the clinic',3,'Indirectly affected (patient flow), low interest and power.']
+      ['Chief physician (customer, budget owner)',0,'Can stop the project and is the most interested in the result.'],
+      ['Head of the IT department (accepts and maintains)',0,'Technical acceptance depends on their signature; they work with the system every day.'],
+      ['Regional health department',1,'Sets report forms and rules but is not interested in project details.'],
+      ['Personal data supervisory authority',1,'Its requirements are mandatory (a constraint), but it does not interfere in the project\'s daily work.'],
+      ['Bemorlar',2,'Very interested in the result but cannot directly influence project decisions.'],
+      ['Registratorlar',2,'Uses it daily and the system changes their work; does not make decisions.'],
+      ['SMS provider',3,'Provides maintenance; little influence on the result or decisions.'],
+      ['The pharmacy next to the clinic',3,'Affected indirectly (patient flow); interest and power are low.']
     ];
     var place={}, sel=null;
     var pool=w.querySelector('.a05-pool'), fb=w.querySelector('.a05-fb'), sc=w.querySelector('.a05-sc'), qs=w.querySelectorAll('.a05-q');
@@ -759,16 +759,16 @@ code{color:var(--accent)}
     function render(){
       pool.innerHTML=''; var left=0;
       IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All cards are placed Click Check</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All cards are placed — press “Check”.</span>';
       qs.forEach(function(q){ var k=+q.dataset.q; q.querySelectorAll('.a05-c').forEach(function(x){x.remove();});
         IT.forEach(function(it,i){ if(place[i]===k){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; q.appendChild(c); } }); });
     }
-    qs.forEach(function(q){ q.onclick=function(){ if(sel==null){ fb.textContent='First, select a card.'; return; } place[sel]=+q.dataset.q; sel=null; fb.textContent=''; render(); }; });
+    qs.forEach(function(q){ q.onclick=function(){ if(sel==null){ fb.textContent='First select a card.'; return; } place[sel]=+q.dataset.q; sel=null; fb.textContent=''; render(); }; });
     w.querySelector('.a05-chk').onclick=function(){ var ok=0,n=0,msg=[];
       IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+Q[it[1]]+': '+it[2]); });
       w.querySelectorAll('.a05-q .a05-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
       sc.textContent=ok+' / '+IT.length;
-      fb.innerHTML= ok===IT.length ? 'Now, write a communication strategy for each group: who do you meet with weekly, and who do you meet only at critical junctures?' : (n<IT.length?'Joylanmagan: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+      fb.innerHTML= ok===IT.length ? 'Correct! Now write a communication strategy for each group: whom do you meet weekly and whom only at key milestones?' : (n<IT.length?'Not placed: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
     };
     w.querySelector('.a05-rst').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -803,33 +803,33 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a05-iv'); if(!w) return;
-    var R=['Patient can be enrolled via the Internet (website or bot)','An SMS reminder will be sent to the patient before admission','One doctor, one patient at a time, with a 15-minute slot.','The registrar can change the doctor \' s schedule and move records','Report of monthly admissions to the regional administration','The patient\'s personal information is protected, access roles','Registry will continue to work even if the Internet is down','The registrar can quickly record the caller (patient)'];
+    var R=['A patient can book an appointment online (website or bot)','An SMS reminder is sent to the patient before the appointment','One patient per doctor at a time; appointments are 15-minute slots','The registrar can change a doctor\'s schedule and move booked patients','Monthly appointment report to the regional department','Patients\' personal data is protected, access is role-based','The reception keeps working even if the internet goes down','The registrar can quickly book an (elderly) patient who phones'];
     var Q=[
-      ['How do you enroll patients now? Tell me about your day.','ochiq','The elderly mostly call the registry, and the young people ask "Can we sign up online?"',[0,7,2]],
-      ['You have to sign up online, right?','yo‘naltiruvchi','Yes, you do.',[0]],
-      ['What\'s your biggest worry at work right now?','ochiq','One in four of the people who are enrolled don\'t show up The doctor sits idle.',[1,2]],
-      ['What color should the system interface be?','keraksiz','I don\'t know -- it must be blue.',[]],
-      ['Who requests a report on receipts, and in what format?','ochiq','The regional office asks each month for the number of appointments and absentees, has its own form.',[4]],
-      ['What do you do now if the Internet or electricity goes out?','istisno holat','Last winter, we had no Internet for two days, so the registry wrote it down on paper and then we put everything back in.',[6]],
-      ['What kind of patient information do you collect, and who can see it?','ochiq','The passport, the phone number, the diagnosis -- that\'s for a doctor to see, not an office clerk.',[5]],
-      ['What if the doctor is sick or on vacation, what happens to the patients listed?','istisno holat','The registrar calls everyone up, moves them to another day or a different doctor, changes the schedule.',[3]],
-      ['Do you want the system to be written in React or Angular?','keraksiz','I\'m a doctor, and this is the first time I\'ve heard that.',[]],
-      ['We need a fast system, right?','yo‘naltiruvchi','That\'s right, hurry up.',[]]
+      ['How do patients book appointments now? Tell me how your day goes.','ochiq','There is a queue from 7 in the morning. The elderly mostly phone the reception, while young people ask, “Can\'t we book online?” We allow 15 minutes per appointment.',[0,7,2]],
+      ['You need online booking, don\'t you?','leading','Yes, of course we do.',[0]],
+      ['What bothers you most in the current work?','ochiq','Every fourth booked patient does not turn up, so the doctor sits idle. And sometimes two people get booked for the same time, and a quarrel breaks out.',[1,2]],
+      ['What colour should the system interface be?','keraksiz','I don\'t know… blue, I suppose. That is your job, after all.',[]],
+      ['Who asks for reports on appointments, and in what form?','ochiq','Every month the regional department asks for the number of appointments per doctor and the no-shows; it has its own form.',[4]],
+      ['What do you do now if the internet or electricity goes down?','exceptional case','Last winter there was no internet for two days. The reception wrote on paper and then we re-entered everything. The system must work in that case too.',[6]],
+      ['What information do you collect about patients, and who can see it?','ochiq','Passport, phone, diagnosis. Only the doctor should see the diagnosis, not the registrar. If data leaks, we are liable.',[5]],
+      ['What happens to booked patients if a doctor falls ill or goes on leave?','exceptional case','The registrar phones everyone and moves them to another day or another doctor. They change the schedule.',[3]],
+      ['Should the system be written in React or Angular?','keraksiz','I\'m a doctor; this is the first time I\'ve heard these words.',[]],
+      ['You need a fast system, right?','leading','Right, make it fast.',[]]
     ];
     var LIM=6, asked=[], found={};
     var ql=w.querySelector('.a05-ql'), chat=w.querySelector('.a05-chat'), top=w.querySelector('.a05-top'), res=w.querySelector('.a05-res');
-    function head(){ var n=Object.keys(found).length; top.textContent='Savollar: '+asked.length+' / '+LIM+' · Topilgan talablar: '+n+' / '+R.length; }
-    function build(){ asked=[]; found={}; res.textContent=''; chat.innerHTML='<p style="color:var(--muted)">Savol tanlang…</p>'; ql.innerHTML='';
+    function head(){ var n=Object.keys(found).length; top.textContent='Questions: '+asked.length+' / '+LIM+' · Requirements found: '+n+' / '+R.length; }
+    function build(){ asked=[]; found={}; res.textContent=''; chat.innerHTML='<p style="color:var(--muted)">Choose a question…</p>'; ql.innerHTML='';
       Q.forEach(function(q,i){ var b=document.createElement('button'); b.type='button'; b.textContent=q[0]; b.onclick=function(){ ask(i,b); }; ql.appendChild(b); }); head(); }
     function ask(i,b){ if(asked.length>=LIM){ return; } if(!asked.length) chat.innerHTML=''; asked.push(i); b.disabled=true; var q=Q[i];
-      var h='<p class="s"><b>Siz:</b> '+q[0]+'</p><p class="j"><b>Bosh shifokor:</b> '+q[2]+'</p>', nw=[];
+      var h='<p class="s"><b>Siz:</b> '+q[0]+'</p><p class="j"><b>Chief physician:</b> '+q[2]+'</p>', nw=[];
       q[3].forEach(function(r){ if(!found[r]){ found[r]=1; nw.push(R[r]); } });
-      h+= nw.length ? '<p class="t">+ yangi talab: '+nw.join('; ')+'</p>' : '<p class="x">No new request was found ('+q[1]+' savol)</p>';
+      h+= nw.length ? '<p class="t">+ new requirement: '+nw.join('; ')+'</p>' : '<p class="x">No new requirement found ('+q[1]+' questions)</p>';
       chat.insertAdjacentHTML('beforeend',h); chat.scrollTop=chat.scrollHeight; head();
       if(asked.length>=LIM){ ql.querySelectorAll('button').forEach(function(x){x.disabled=true;}); fin(); } }
     function fin(){ var n=Object.keys(found).length, miss=R.filter(function(r,i){return !found[i];});
-      var bad=asked.filter(function(i){return Q[i][1]==='yo‘naltiruvchi'||Q[i][1]==='keraksiz';}).length;
-      res.innerHTML='<b>Natija: '+n+' / '+R.length+' talab.</b> '+(n===R.length?'Well, you\'ve used open-ended and exceptional questions well.':'')+(bad?'<br>Samarasiz savollar: '+bad+' A guiding question anticipates the answer, while an unnecessary one eats up the interviewer\'s time.':'')+(miss.length?'<br><b>Topilmagan talablar:</b><br>• '+miss.join('<br>• ')+'<br>These could be found in conversations with other stakeholders (the registrar, the department) or through observation.':''); }
+      var bad=asked.filter(function(i){return Q[i][1]==='leading'||Q[i][1]==='keraksiz';}).length;
+      res.innerHTML='<b>Result: '+n+' / '+R.length+' requirements.</b> '+(n===R.length?'Excellent — you made good use of open questions and questions about exceptional cases.':'')+(bad?'<br>Unproductive questions: '+bad+' . A leading question “pushes” the answer in advance, and an unnecessary one eats up the interviewee\'s time.':'')+(miss.length?'<br><b>Requirements not found:</b><br>• '+miss.join('<br>• ')+'<br>These could have been found by talking to other stakeholders (registrar, health department) or through observation.':''); }
     w.querySelector('.a05-end').onclick=function(){ ql.querySelectorAll('button').forEach(function(x){x.disabled=true;}); fin(); };
     w.querySelector('.a05-again').onclick=build;
     build();
@@ -840,7 +840,7 @@ code{color:var(--accent)}
   <p>After the interview you have notes like this: <i>“Lots of no-shows, around 25%, must get it down to at least 10% within half a year. Reminder by SMS. The registrar mustn’t see the diagnosis. Load doubles around holidays. Monthly report to the region.”</i></p>
   <div class="table-wrap"><div class="cap">Table 5.3. Requirements extracted from the notes</div>
   <table><thead><tr><th>ID</th><th>Requirement</th><th>Degree</th><th>Source</th></tr></thead><tbody>
-    <tr><td>BT-01</td><td>Reduce the share of no-show patients from 25% to 10% within 6 months</td><td>biznes</td><td>chief physician</td></tr>
+    <tr><td>BT-01</td><td>Reduce the share of no-show patients from 25% to 10% within 6 months</td><td>business</td><td>chief physician</td></tr>
     <tr><td>FT-01</td><td>The system shall send the patient an SMS reminder 24 hours before the appointment</td><td>functional</td><td>chief physician</td></tr>
     <tr><td>FT-02</td><td>The patient must be able to cancel the appointment via a link in the SMS</td><td>functional</td><td>derived from BT-01</td></tr>
     <tr><td>NT-01</td><td>The diagnosis field is visible only to the “doctor” role</td><td>non-functional (security)</td><td>chief physician</td></tr>
@@ -851,10 +851,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Requirements elicitation practice"><script type="application/json">
-  [{"t":"Yo‘naltiruvchi savol","task":"<p>The analyst said, \"You need a mobile app, right?\"</p>","predict":{"q":"How reliable is this claim?","o":["Uncertainty: the question gave the answer itself","To‘liq ishonchli","This is a business requirement .","Bu cheklov"],"a":0},"result":"<b>Ishonchsiz.</b>","why":"Most people would say \"yes\" to the question, but the real need (perhaps texting over the phone is enough) remains unknown.","more":"Better: How do patients connect with you now?"},
-   {"t":"Kuzatish kuchi","task":"<p>The registrar said in an interview that it took him a minute to write the notebook, and on observation he spent four minutes checking three different notebooks for each entry.</p>","predict":{"q":"What information should we rely on?","o":["The result of observation the actual process","Interview He knows his job well","O‘rtachasiga — 2,5 daqiqa","Hech qaysisiga"],"a":0},"result":"<b>Kuzatish</b>.","why":"Odamlar odatiy ishni soddalashtirib aytadi; yashirin qadamlar (3 ta daftar) faqat kuzatishda ko‘rinadi.","more":"These are the hidden steps New requirements: The system should show patient history on a single screen."},
-   {"t":"Unutilgan tomon","task":"<p>The project team talked to the chief medical officer, doctors and IT department. The system was up and running, and a month later the administration didn't accept the report form.</p>","predict":{"q":"What went wrong?","o":["Interested party (administration) not identified, document not analyzed","Dastur sekin","Server kuchsiz","Bemorlar norozi"],"a":0},"result":"<b>It's a self-interested thing.</b>","why":"The management doesn't use the system, but its rules are a mandatory holding group.","more":"Check the registry in five directions (receives, uses, serves, controls, is affected)."},
-   {"t":"MoSCoW","task":"<p>The first release had a capacity of 20 units.</p>","predict":{"q":"What's the right thing to do?","o":["Reviewing the list of requirements with the customer or increasing capacity","Silently drop some Musts","Remove Shoulds and defer Musts","Doing nothing"],"a":0},"result":"<b>Qayta kelishish.</b>","why":"If they don't fit, then either the Must isn't there or the plan is unrealistic.","more":"In practice, it is recommended that the Must share should not exceed approximately 60% of the total volume, otherwise there will be no reserve for risk."}]
+  [{"t":"Leading question","task":"<p>The analyst asked: “You need a mobile app, don't you?” The chief physician: “Yes”.</p>","predict":{"q":"How reliable a requirement is this answer?","o":["Unreliable: the question itself suggested the answer","Completely reliable","It is a business requirement","This is a constraint"],"a":0},"result":"<b>Unreliable.</b>","why":"Most people say “yes” to a leading question. The real need (perhaps booking by phone is enough) remained unknown.","more":"Better: “How do patients contact you now? Which way is convenient for them?”"},
+   {"t":"The power of observation","task":"<p>In the interview the registrar said, “booking a patient takes 1 minute”. Observation showed that for each booking she checked 3 different notebooks and spent 4 minutes.</p>","predict":{"q":"Which information should you rely on?","o":["On the observation — that is the real process","On the interview — she knows her job well","On the average — 2.5 minutes","None of them"],"a":0},"result":"<b>Observation</b>.","why":"People describe routine work in a simplified way; hidden steps (3 notebooks) show up only in observation.","more":"These hidden steps are new requirements: “the system should show the patient's history on one screen”."},
+   {"t":"The forgotten party","task":"<p>The project team talked to the chief physician, the doctors and the IT department. The system went live, and a month later the health department rejected the report form.</p>","predict":{"q":"What mistake was made?","o":["A stakeholder (the department) was not identified and documents were not analysed","The program is slow","The server is weak","The patients are unhappy"],"a":0},"result":"<b>A stakeholder was left out.</b>","why":"The department does not use the system, but its rules are mandatory — the “keep satisfied” group.","more":"Check the register along five directions (who pays, uses, maintains, supervises, is affected)."},
+   {"t":"MoSCoW","task":"<p>The capacity of the first release is 20 units. The Must requirements add up to 24 units.</p>","predict":{"q":"What is the right course of action?","o":["Review the Must list with the customer again or increase capacity","Quietly drop some of the Musts","Take the Shoulds and postpone the Musts","Doing nothing"],"a":0},"result":"<b>Renegotiate.</b>","why":"Must means “without it the release is pointless”. If they do not fit the capacity, either they are not Musts or the plan is unrealistic.","more":"In practice it is recommended that Musts do not exceed about 60% of the total, otherwise no reserve remains for risk."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -876,41 +876,41 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks: choosing a method, identifying the level, the elicitation process, a vagueness detector, a traceability query and an artefact.</p>
 
   <div class="w-match" data-title="1. Situation and elicitation method"><script type="application/json">
-  [["500 patients ' opinion on the convenient time of admission","Questionnaire (survey)"],
-   ["Find hidden steps in the registry operation","Observation (shadowing)"],
-   ["Determination of the monthly reporting form","Document analysis"],
-   ["A deeper understanding of the goals and challenges faced by the chief medical officer","Intervyu"],
-   ["Coordination of conflicting requirements of doctors and registrars","Seminar (workshop)"],
-   ["Verify screens to a customer who says , I know if I can see them","Prototiplash"],
-   ["Studying how online queue services of other clinics work","Competitor benchmarking"],
-   ["Freely discuss with the team to quickly gather new ideas","Brainstorming is a mental attack"]]
+  [["Finding out what 500 patients think about convenient appointment times","Questionnaire (survey)"],
+   ["Finding the hidden steps in the registrar's work","Observation (shadowing)"],
+   ["Determining the department's monthly report form","Document analysis"],
+   ["Understanding the chief physician's goals and problems in depth","Interview"],
+   ["Reconciling the conflicting requirements of doctors and registrars","Seminar (workshop)"],
+   ["Getting screens approved by a customer who says “I'll know it when I see it”","Prototyping"],
+   ["Studying how other clinics' online queue services work","Competitor analysis (benchmarking)"],
+   ["Free discussion with the team to collect new ideas quickly","Brainstorming"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Identify the level of the requirement"><script type="application/json">
-  [{"q":"Reducing the queue at the clinic registry from 30 minutes to 10 minutes","o":["Biznes talab","Funksional talab","Cheklov","Nofunksional talab"],"a":0,"e":"The purpose of the organization business demand."},
-   {"q":"The doctor can see his or her appointment schedule for the next day","o":["Foydalanuvchi talabi","Biznes talab","Cheklov","Nofunksional talab"],"a":0,"e":"User-performed work."},
-   {"q":"The system occupies an empty slot when a patient is enrolled and does not show it to others","o":["Funksional talab","Biznes talab","Cheklov","Foydalanuvchi talabi"],"a":0,"e":"System behavior is a functional requirement."},
-   {"q":"The service must run on the existing Windows Server of the clinic","o":["Cheklov","Funksional talab","Biznes talab","Foydalanuvchi talabi"],"a":0,"e":"A condition that restricts the choice of a solution."},
-   {"q":"Opening the receiving table for 200 concurrent users in 2 seconds","o":["Nofunksional talab","Funksional talab","Biznes talab","Cheklov"],"a":0,"e":"The qualitative property (humidity)."},
-   {"q":"Patient data is stored on servers in Uzbekistan","o":["Restriction (required by law)","Funksional talab","Foydalanuvchi talabi","Biznes talab"],"a":0,"e":"A mandatory restriction arising from the legislation."}]
+  [{"q":"“Cut the queue at the clinic reception from 30 minutes to 10 minutes”","o":["Business requirement","Functional requirement","Limitation","Non-functional requirement"],"a":0,"e":"An organisational goal — a business requirement."},
+   {"q":"“The doctor can see the list of their appointments for tomorrow”","o":["User requirement","Business requirement","Limitation","Non-functional requirement"],"a":0,"e":"A task the user performs."},
+   {"q":"“When a patient books, the system reserves the free slot and does not show it to others”","o":["Functional requirement","Business requirement","Limitation","User requirement"],"a":0,"e":"System behaviour — a functional requirement."},
+   {"q":"“The system must run on the clinic's existing Windows Server”","o":["Limitation","Functional requirement","Business requirement","User requirement"],"a":0,"e":"A condition limiting the choice of solution."},
+   {"q":"“The appointment schedule opens within 2 seconds with 200 concurrent users”","o":["Non-functional requirement","Functional requirement","Business requirement","Limitation"],"a":0,"e":"A quality attribute (performance)."},
+   {"q":"“Patient data is stored on servers located in Uzbekistan”","o":["Constraint (legal requirement)","Functional requirement","User requirement","Business requirement"],"a":0,"e":"A mandatory constraint arising from legislation."}]
   </script></div>
 
   <div class="w-tf" data-title="3. Interview questions"><script type="application/json">
-  [{"s":"Can you show me how to do this now? Good open-ended question.","a":true,"e":"It tells a story and demonstrates the process."},
-   {"s":"The system needs to be fast, right? A good way of identifying non-functional demand.","a":false,"e":"It's instructive and ambiguous. Better: \"How long will the patient wait, complain? When is the busiest hour?\""},
-   {"s":"Questions about the exceptions (what if... what if?) reveal hidden requirements.","a":true,"e":"Internet outages, a doctor's leave and so on."},
-   {"s":"In an interview, you have to ask the client about their choice of technology.","a":false,"e":"Buyurtmachi muammo va maqsadni biladi; texnologiya — loyihachi qarori (agar cheklov bo‘lmasa)."},
-   {"s":"After the interview, it's helpful to send a summary of your findings to the interviewer for confirmation.","a":true,"e":"Misunderstandings are identified early on."},
-   {"s":"All it takes is an interview with one key stakeholder.","a":false,"e":"Turli rollar turli talablar beradi; foydalanuvchilar ham, nazoratchilar ham kerak."}]
+  [{"s":"“How do you do this work now, could you show me?” is a good open question.","a":true,"e":"It yields a story and a demonstration of the process."},
+   {"s":"“The system should be fast, right?” is a good way to elicit a non-functional requirement.","a":false,"e":"It is leading and vague. Better: “How long a wait makes a patient unhappy? When is the busiest hour?”"},
+   {"s":"Questions about exceptional cases (“what if … not?”) uncover hidden requirements.","a":true,"e":"Cases such as an internet outage or a doctor's leave."},
+   {"s":"In an interview the customer should be asked to choose the technology.","a":false,"e":"The customer knows the problem and the goal; technology is the designer's decision (unless there is a constraint)."},
+   {"s":"It is useful to send the interviewee a short summary after the interview for confirmation.","a":true,"e":"Misunderstandings are detected early."},
+   {"s":"An interview with one main stakeholder is enough.","a":false,"e":"Different roles give different requirements; both users and supervisors are needed."}]
   </script></div>
 
   <div class="w-order" data-title="4. The requirements engineering process"><script type="application/json">
-  ["Identification of interested parties and creation of a register",
-   "Determining the requirements (interview, follow-up, documentation)",
-   "Analysis: finding the contradictions, dividing them into levels and prioritizing",
-   "Specification: documentation of the requirements",
-   "Validation: verification and approval with stakeholders",
-   "Management: monitoring and tracking changes"]
+  ["Identifying stakeholders and compiling a register",
+   "Eliciting requirements (interviews, observation, documents)",
+   "Analysis: finding conflicts, classifying by level, prioritising",
+   "Specification: formalising requirements in a document",
+   "Validation: checking and approval with stakeholders",
+   "Management: change control and traceability"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Vague word detector" data-desc="The text of one requirement is entered. Find which of the following vague words occur in it as separate words (case does not matter): tez, qulay, oson, yaxshi, ko‘p, zamonaviy, chiroyli, optimal, tushunarli, moslashuvchan. Print those found, in the order of this list, as «Noaniq so‘zlar: a, b»; if there are none, print «Noaniq so‘z yo‘q». Words such as «tezlik» or «ko‘proq» do not count." data-stdin="Tizim tez va qulay ishlashi kerak.">
@@ -920,7 +920,7 @@ NOANIQ = ["tez", "qulay", "oson", "yaxshi", "ko‘p", "zamonaviy", "chiroyli", "
 matn = input().lower()
 sozlar = re.findall(r"[a-z‘’]+", matn)   # matnni so‘zlarga ajratadi
   </script>
-  <script type="application/json" class="testlar">[{"in":"Tizim tez va qulay ishlashi kerak.","out":"Noaniq so‘zlar: tez, qulay"},{"in":"Tizim bemorga qabul vaqtini SMS orqali 24 soat oldin yuborishi shart.","out":"Noaniq so‘z yo‘q","nom":"yaxshi talab"},{"in":"Interfeys zamonaviy, chiroyli va tushunarli bo‘lsin, ko‘p foydalanuvchiga xizmat qilsin.","out":"Noaniq so‘zlar: ko‘p, zamonaviy, chiroyli, tushunarli","nom":"ro‘yxat tartibi"},{"in":"Hisobot tezlik bilan emas, OPTIMAL tarzda tuzilsin.","out":"Noaniq so‘zlar: optimal","nom":"tezlik hisoblanmaydi, katta harf"},{"in":"Ko‘proq ma’lumot ko‘rsatilsin.","out":"Noaniq so‘z yo‘q","nom":"ko‘proq ≠ ko‘p"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Tizim tez va qulay ishlashi kerak.","out":"Noaniq so‘zlar: tez, qulay"},{"in":"Tizim bemorga qabul vaqtini SMS orqali 24 soat oldin yuborishi shart.","out":"Noaniq so‘z yo‘q","nom":"good requirement"},{"in":"Interfeys zamonaviy, chiroyli va tushunarli bo‘lsin, ko‘p foydalanuvchiga xizmat qilsin.","out":"Noaniq so‘zlar: ko‘p, zamonaviy, chiroyli, tushunarli","nom":"list order"},{"in":"Hisobot tezlik bilan emas, OPTIMAL tarzda tuzilsin.","out":"Noaniq so‘zlar: optimal","nom":"speed is not counted, capital letter"},{"in":"Ko‘proq ma’lumot ko‘rsatilsin.","out":"Noaniq so‘z yo‘q","nom":"“more” is not “many”"}]</script>
   <script type="text/plain" class="yechim">
 import re
 NOANIQ = ["tez", "qulay", "oson", "yaxshi", "ko‘p", "zamonaviy", "chiroyli", "optimal", "tushunarli", "moslashuvchan"]
@@ -990,7 +990,7 @@ for _ in range(n):
     t.append((i, p, int(e)))
 # M larni tekshiring, keyin S va C larni qo‘shing
     </script>
-    <script type="application/json" class="testlar">[{"in":"20\n6\nT1 M 5\nT2 S 6\nT3 M 4\nT4 C 3\nT5 W 2\nT6 S 8","out":"Reliz: T1 T3 T2 T4\nBand: 18 / 20"},{"in":"10\n3\nA M 6\nB M 5\nC S 1","out":"Xato: Must talablar sig‘imdan oshdi","nom":"Must sig‘maydi"},{"in":"15\n5\nR1 C 2\nR2 M 7\nR3 S 5\nR4 S 4\nR5 C 1","out":"Reliz: R2 R3 R1 R5\nBand: 15 / 15","nom":"S sig‘madi, C sig‘di"},{"in":"8\n2\nX W 1\nY M 8","out":"Reliz: Y\nBand: 8 / 8","nom":"W kirmaydi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"20\n6\nT1 M 5\nT2 S 6\nT3 M 4\nT4 C 3\nT5 W 2\nT6 S 8","out":"Reliz: T1 T3 T2 T4\nBand: 18 / 20"},{"in":"10\n3\nA M 6\nB M 5\nC S 1","out":"Xato: Must talablar sig‘imdan oshdi","nom":"Must does not fit"},{"in":"15\n5\nR1 C 2\nR2 M 7\nR3 S 5\nR4 S 4\nR5 C 1","out":"Reliz: R2 R3 R1 R5\nBand: 15 / 15","nom":"S did not fit, C did"},{"in":"8\n2\nX W 1\nY M 8","out":"Reliz: Y\nBand: 8 / 8","nom":"W is not included"}]</script>
     <script type="text/plain" class="yechim">
 sigim = int(input())
 n = int(input())
@@ -1018,11 +1018,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In a power matrix, what strategy do you use for the \"high-power, low-interest\" group?","o":["Keep satisfied","Manage closely","Keep informed","E’tiborsiz qoldirish"],"a":0,"e":"They can stop the project, but they're not interested in details Inform them of important decisions."},
-   {"q":"What is the most frequently asked question?","o":["What happens to the prescriptions if the doctor goes on vacation?","Do you want a text?","Should I have blue skin?","Let it work fast, right?"],"a":0,"e":"It's an open-ended question about exceptions."},
-   {"q":"How do you rewrite the phrase \"be a mobile app\"?","o":["Patient can register for admission from home","React Native app","Make it a beautiful app","No need to change"],"a":0,"e":"It's a need, not a solution."},
-   {"q":"Why write the source of a request?","o":["To know who to work with for change and conflict, to be observant","To make the document longer","For audit only","Kerak emas"],"a":0,"e":"The first pillar of observation."},
-   {"q":"What does W mean in MoSCoW?","o":["Wonʼt not in this release (but might be later)","Want — xohish","Wait — kutish","Weak — zaif"],"a":0,"e":"Won't have (this time) A deliberately omitted requirement."}]
+  [{"q":"What strategy applies to the “high power, low interest” group in the power–interest matrix?","o":["Keep satisfied","Manage closely","Keep informed","Ignoring"],"a":0,"e":"They can stop the project but are not interested in details — inform them on important decisions."},
+   {"q":"Which question yields the most new requirements?","o":["“What happens to booked patients if a doctor goes on leave?”","“Do you need SMS?”","“Should the system be blue?”","“It should be fast, right?”"],"a":0,"e":"An open question about an exceptional case."},
+   {"q":"How should the phrase “there should be a mobile app” be rewritten?","o":["“A patient can book an appointment from home”","“A React Native app”","“The app should look nice”","No change is needed"],"a":0,"e":"The need is written down, not the solution."},
+   {"q":"Why record the source of a requirement?","o":["To know with whom to resolve changes and conflicts, for traceability","To make the document longer","Only for audits","Is not needed"],"a":0,"e":"The first link of traceability."},
+   {"q":"What does “W” mean in MoSCoW?","o":["Won’t — not in this release (but possibly later)","Want — a wish","Wait — waiting","Weak — inadequate"],"a":0,"e":"Won’t have (this time) — a requirement deliberately left out."}]
   </script></div>
 </section>
 
@@ -1044,18 +1044,18 @@ else:
   <h2>Independent work</h2>
   <p>The independent study topic in the course syllabus: <b>“Formulating functional and non-functional requirements for information systems”</b> (10 hours). This practical class covers its first part, <b>requirements elicitation</b>: for your variant, a stakeholder register and matrix, an interview plan, the minutes of at least one real (or role-played) interview and at least 15 requirements extracted from it (with level and source), plus MoSCoW priorities.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The clinic has an online queue system (chief physician, registrar, patient, department).",
-   "The ticket system of the bus station (cashier, passenger, driver, head of the enterprise).",
-   "The allocation of places in the university dormitory (student, dormitory head, dean's office, accounting).",
-   "Marketplays vendor cabinet (vendor, moderator, warehouse, finance department) is located in the building.",
-   "School electronic diary (teacher, parents, student, director, district department).",
-   "Reservation and delivery of a restaurant table (client, waiter, cook, courier).",
-   "Electronic catalog of the library (librarian, librarian, faculty member, maintainer)",
-   "A fitness club membership system (client, coach, administrator, owner).",
-   "Payments to the housing cooperative (population, chairman, accountant, utilities).",
-   "The learning process of an automated school (student, instructor, director, examination center).",
-   "The pharmacy network is an order and reservation system (buyer, pharmacist, warehouse, supplier).",
-   "City bicycle rental service (user, technician, operator, the government)."]
+  ["Online queue system of a clinic (chief physician, registrar, patient, health department).",
+   "Bus station ticket system (cashier, passenger, driver, company manager).",
+   "Allocating university dormitory places (student, dormitory manager, dean's office, accounting).",
+   "Marketplace seller account (seller, moderator, warehouse, finance department).",
+   "School electronic gradebook (teacher, parent, pupil, principal, district department).",
+   "Restaurant table booking and delivery (customer, waiter, cook, courier).",
+   "Library electronic catalogue (reader, librarian, faculty, supplier).",
+   "Fitness club membership system (client, trainer, administrator, owner).",
+   "Payments of a homeowners' association (residents, chairperson, accountant, utility services).",
+   "Driving school study process (learner, instructor, director, examination centre).",
+   "Pharmacy chain ordering and reservation system (buyer, pharmacist, warehouse, supplier).",
+   "City bike rental service (user, technician, operator, city administration)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1275,7 +1275,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1398,7 +1398,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

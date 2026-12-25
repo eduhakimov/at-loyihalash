@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/10_Activity_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "atl", "title": "创建活动图（Activity）", "lead": "用例图回答了“做什么？”，现在轮到<b>“怎么做？”</b>。今天你将把诊所网上预约和 Uzum 订单配送流程转化为<b>活动图</b>：条件与守卫、并行分支（fork/join）、职责泳道（swimlane）。在令牌模拟器中，你将亲眼看到你的图能否“跑通”，还是卡在<b>死锁</b>里。", "duration": "2 个学时（80 分钟）", "goals": ["正确标注Activity图的所有主要元素（起始、终止、动作、判断、合并、fork/join、对象节点、信号）", "根据用例场景的基本流和备选流导出Activity图", "在判断节点上编写互斥且完备的守卫条件（guard）", "基于令牌语义解释fork/join与merge的区别，并找出死锁（deadlock）错误", "按泳道（swimlane）将流程分配给各参与者", "计算含并行分支流程的持续时间，并确定关键分支", "为自己的项目制作完整的Activity图工件"], "plan": ["创建活动图（Activity）"], "file": "10_Activity_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "atl", "title": "创建活动图（Activity）", "lead": "用例图回答了“做什么？”，现在轮到<b>“怎么做？”</b>。今天你将把诊所网上预约和 Uzum 订单配送流程转化为<b>活动图</b>：条件与守卫、并行分支（fork/join）、职责泳道（swimlane）。在令牌模拟器中，你将亲眼看到你的图能否“跑通”，还是卡在<b>死锁</b>里。", "duration": "2课时（80分钟）", "goals": ["正确标注Activity图的所有主要元素（起始、终止、动作、判断、合并、fork/join、对象节点、信号）", "根据用例场景的基本流和备选流导出Activity图", "在判断节点上编写互斥且完备的守卫条件（guard）", "基于令牌语义解释fork/join与merge的区别，并找出死锁（deadlock）错误", "按泳道（swimlane）将流程分配给各参与者", "计算含并行分支流程的持续时间，并确定关键分支", "为自己的项目制作完整的Activity图工件"], "plan": ["创建活动图（Activity）"], "file": "10_Activity_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">本次实践课的 8 个关键术语。翻开卡片之前，先试着自己说出定义。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"活动图 （activity diagram）","d":"UML 行为图：说明一个进程或算法 <b>动作序列</b>它是区块链的\"大哥哥\"."},
-   {"t":"Harakat (action)","d":"这是一个不可分割的过程，一个带有角的矩形，这个名字用作动词： 忙时间， 发短信."},
-   {"t":"Token","d":"虚拟的fishka在图表上行走.UML语义：当一个入门代币到达时，它会执行该动作，然后将其传递给下一个键."},
-   {"t":"决策和守卫","d":"：一个输入，多个输出. 每个输出都带有平方括号的条件： <code>[bo‘sh vaqt bor]</code>, <code>[aks holda]</code>. 只有在 <b>一个</b> 没有人会让他们走开."},
-   {"t":"Birlashtirish (merge)","d":"多个输入，一个输出.它可以重新组合替代路径， <b>不会等待</b> 是第一个出现的代币."},
-   {"t":"叉和连接","d":"Qalin chiziq (bar). Fork bitta tokendan bir nechta parallel token yasaydi; join esa <b>barcha</b> kiruvchi tokenlar kelguncha kutadi va bittasini chiqaradi."},
-   {"t":"游泳板 （责任区，分区）","d":"将图表分为列或，每个行是参与者 （角色，部门，系统），指明谁将执行哪个动作."},
-   {"t":"已关闭","d":"Token(lar) hech qachon kelmaydigan hodisani kutib qotib qolishi. Activity diagrammada eng ko‘p sabab — qaror tarmoqlarini join bilan yopish."}
+   {"t":"Activity图（活动图）","d":"UML 的行为图：通过<b>动作序列</b>、条件和并行分支来描述流程或算法。可以说是流程图的“老大哥”。"},
+   {"t":"动作（action）","d":"流程中不可再分的步骤。圆角矩形，名称带动词：“锁定时间”、“发送短信”。"},
+   {"t":"记号（Token）","d":"在图中移动的假想“棋子”。UML 语义：动作在输入令牌到达时执行，完成后把令牌传给下一个节点。"},
+   {"t":"判断（decision）与守卫条件（guard）","d":"菱形：一个输入、多个输出。每个输出带方括号条件：<code>[有空闲时间]</code>、<code>[否则]</code>。令牌只走<b>一条</b>路径。"},
+   {"t":"归并（merge）","d":"菱形：多个输入、一个输出。它把备选路径重新汇合，并且<b>不等待</b>——先到的令牌直接通过。"},
+   {"t":"Fork 和 join","d":"粗线（bar）。Fork 把一个令牌变成多个并行令牌；join 要等<b>所有</b>输入令牌到齐后才发出一个。"},
+   {"t":"泳道（swimlane、partition）","d":"把图按列或行划分：每条泳道代表一个参与方（角色、部门、系统），表明哪个动作由谁执行。"},
+   {"t":"死锁（deadlock）","d":"令牌一直等待永远不会发生的事件而卡住。在 Activity 图中最常见的原因是用 join 来合并判断分支。"}
   ]
   </script></div>
 </section>
@@ -675,9 +675,9 @@ code{color:var(--accent)}
       <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a10-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2" text-anchor="middle">
         <circle cx="60" cy="50" r="10" fill="#FDE68A"/>
-        <text x="60" y="85">起始</text><text x="60" y="99">tugun</text>
+        <text x="60" y="85">起始</text><text x="60" y="99">节点</text>
         <circle cx="160" cy="50" r="12" fill="none" stroke="#FDE68A" stroke-width="1.8"/><circle cx="160" cy="50" r="7" fill="#FDE68A"/>
-        <text x="160" y="85">faoliyat</text><text x="160" y="99">结束</text>
+        <text x="160" y="85">活动</text><text x="160" y="99">结束</text>
         <circle cx="260" cy="50" r="11" fill="none" stroke="#FDE68A" stroke-width="1.8"/><path d="M252 42l16 16M268 42l-16 16" stroke="#FDE68A" stroke-width="1.8"/>
         <text x="260" y="85">流终止</text><text x="260" y="99">（flow final）</text>
         <rect x="320" y="32" width="120" height="36" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
@@ -726,10 +726,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">与程序流程图的区别</span><p>程序流程图（GOST 19.701 / ISO 5807）默认只有一个执行者，难以表示并行。活动图则能自然地用<b>分叉/汇合</b>表示并行工作，用<b>泳道</b>表示参与方，用<b>对象节点</b>表示单据和数据的流动。因此它既用于业务流程（BPMN 的轻量替代方案），也用于程序算法。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"连接两个出于决策的线索，使用一个 join.","a":false,"e":"决策网络 <b>进行合并</b> 加入将等待来自所有网络的代币，而从该决定者那里的代币只能进入其中一个，从而导致死锁."},
-   {"s":"两次分叉后的动作并不一定是同时进行的，更重要的是，它们并没有被指定顺序.","a":true,"e":"叉意味着这些操作是不相关的，可以任意顺序或并行执行."},
-   {"s":"当活动结束时，其他并行网络的代币也会停止.","a":true,"e":"Activity final 关闭了整个活动. 如果只需要关闭一个网络，那么 flow final （X 在圆内）."},
-   {"s":"活动名称必须用字母拼写： 注册过程.","a":false,"e":"行动是工作的名称. <b>动词 + 对象</b>： 注册船只， 支付确认."}]
+  [{"s":"从判断菱形分出的两条分支要用 join（粗线）重新汇合。","a":false,"e":"判断分支应使用<b>merge</b>（菱形）汇合。Join 要等所有分支的令牌，而判断只把令牌发往其中一条，结果就是死锁。"},
+   {"s":"fork 之后的两个动作不一定真的同时执行——关键是它们的先后顺序没有规定。","a":true,"e":"Fork 的意思是“这些工作互不依赖，可以按任意顺序或并行执行”。"},
+   {"s":"当令牌到达活动终点（activity final）节点时，其他并行分支上的令牌也随之停止。","a":true,"e":"Activity final 结束整个活动。如果只想结束某一条分支，应使用 flow final（圆圈内打 X）。"},
+   {"s":"动作名称应使用名词：“注册流程”。","a":false,"e":"动作是一项工作，命名为<b>动词＋宾语</b>：“登记患者”、“确认付款”。"}]
   </script></div>
 </section>
 
@@ -752,7 +752,7 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">确定边界</div><p>初始节点是用例的触发事件（“患者想要预约”）。终止节点表示目标已达成或已放弃的状态。终止节点可以有多个，这很正常。</p></li>
     <li><div class="st-title">把基本流程转换为动作</div><p>每个步骤对应一个动作，用动词命名：“选择科别”“显示医生”“锁定时段”。暂时不加条件和分支——只画“顺利路径”（happy path），自上而下。</p></li>
-    <li><div class="st-title">把备选流程转换为判断节点</div><p>“1a、4a、5a”各对应一个判断菱形。4a：<code>[bo‘sh vaqt bor]</code> → 继续；<code>[aks holda]</code> → “加入候补名单”。5a：<code>[band qilindi]</code> / <code>[ulgurmay qoldi]</code> → 返回到第 4 步之前的合并节点（循环）。</p></li>
+    <li><div class="st-title">把备选流程转换为判断节点</div><p>“1a、4a、5a”各对应一个判断菱形。4a：<code>[有空闲时段]</code> → 继续；<code>[否则]</code> → “加入候补名单”。5a：<code>[锁定成功]</code> / <code>[被人抢先]</code> → 返回到第 4 步之前的合并节点（循环）。</p></li>
     <li><div class="st-title">寻找“并”字</div><p>第 6 步“发送短信<b>并</b>更新排班”是两件互不依赖的工作。这里要用<b>分叉</b>，两者都完成后再用<b>汇合</b>。如果一项工作要用到另一项的结果，它们就应当顺序执行，而不能分叉。</p></li>
     <li><div class="st-title">正确地收拢分支</div><p>判断分支用<b>合并</b>收拢，分叉分支用<b>汇合</b>收拢。违反这条规则是代价最高的错误：在下面的模拟器里，你会亲手把它“弄坏”看看。</p></li>
     <li><div class="st-title">用令牌走一遍进行检查</div><p>让令牌走遍每个判断的每个分支。每条路径都必须到达终止节点，任何汇合节点都不能成为“孤儿”。</p></li>
@@ -797,14 +797,14 @@ code{color:var(--accent)}
       A2:{t:'act',x:210,y:185,l:'锁定时段'},
       F:{t:'fork',x:210,y:235},
       A4:{t:'act',x:120,y:285,l:'发送短信'},
-      A5:{t:'act',x:300,y:285,l:'Jadvalni yangilash'},
+      A5:{t:'act',x:300,y:285,l:'更新数据表'},
       J1:{t:'join',x:210,y:335},
-      A3:{t:'act',x:520,y:235,l:'添加到等待列表'},
+      A3:{t:'act',x:520,y:235,l:'加入等候名单'},
       X:{t:'merge',x:360,y:385},
-      A6:{t:'act',x:360,y:435,l:'Natijani ko‘rsatish'},
+      A6:{t:'act',x:360,y:435,l:'显示结果'},
       E:{t:'final',x:360,y:490}
     };
-    var ED=[['S','A1'],['A1','D1'],['D1','A2','bor'],['D1','A3','yo‘q'],['A2','F'],['F','A4'],['F','A5'],['A4','J1'],['A5','J1'],['J1','X'],['A3','X'],['X','A6'],['A6','E']];
+    var ED=[['S','A1'],['A1','D1'],['D1','A2','bor'],['D1','A3','否'],['A2','F'],['F','A4'],['F','A5'],['A4','J1'],['A5','J1'],['J1','X'],['A3','X'],['X','A6'],['A6','E']];
     var tokens, ended, dead, hot, nstep, timer=null;
     var box=w.querySelector('.a10-svg'), log=w.querySelector('.a10-log'), st=w.querySelector('.a10-st');
     function guard(){ return w.querySelector('input[name="a10-g"]:checked').value; }
@@ -812,7 +812,7 @@ code{color:var(--accent)}
     function typ(id){ return (id==='X'&&bug())?'join':N[id].t; }
     function outs(id){ return ED.filter(function(e){return e[0]===id;}); }
     function ins(id){ return ED.filter(function(e){return e[1]===id;}).map(function(e){return e[0];}); }
-    function name(id){ var n=N[id]; if(n.l) return '«'+n.l+'»'; return {start:'boshlang‘ich tugun',dec:'qaror',fork:'fork',join:'join',merge:'merge',final:'yakuniy tugun'}[typ(id)]+' '+id; }
+    function name(id){ var n=N[id]; if(n.l) return '«'+n.l+'»'; return {start:'初始节点',dec:'qaror',fork:'fork',join:'join',merge:'merge',final:'终止节点'}[typ(id)]+' '+id; }
     function path(e){
       var a=e[0], b=e[1], ey=380;
       var P={'S>A1':'M360 33V57','A1>D1':'M360 87V112','D1>A2':'M338 130H210V170','D1>A3':'M382 130H520V220','A2>F':'M210 200V231',
@@ -824,7 +824,7 @@ code{color:var(--accent)}
       var s='<svg viewBox="0 0 720 515" role="img" aria-label="Qabulga yozilish activity diagrammasi"><defs><marker id="a10-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker><marker id="a10-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker></defs>'+
         '<rect width="720" height="515" fill="#0B1B33"/><g font-family="IBM Plex Mono, monospace" font-size="12">';
       ED.forEach(function(e){ var h=hot[e[0]+'>'+e[1]]; s+='<path d="'+path(e)+'" fill="none" stroke="'+(h?'#34D399':'#FDE68A')+'" stroke-width="'+(h?3:1.6)+'" marker-end="url(#'+(h?'a10-ar3':'a10-ar2')+')"/>'; });
-      s+='<text x="250" y="124" fill="#FDE68A">[bo‘sh vaqt bor]</text><text x="400" y="124" fill="#FDE68A">[aks holda]</text>';
+      s+='<text x="250" y="124" fill="#FDE68A">[有空闲时间]</text><text x="400" y="124" fill="#FDE68A">[否则]</text>';
       Object.keys(N).forEach(function(id){
         var n=N[id], t=typ(id), wt=dead&&t==='join'&&tokens.some(function(k){return k.at===id;});
         var col=wt?'#FB7185':'#7DD3FC';
@@ -844,7 +844,7 @@ code{color:var(--accent)}
       box.innerHTML=s;
     }
     function say(m){ log.textContent+=m+'\n'; log.scrollTop=log.scrollHeight; }
-    function reset(){ if(timer){clearInterval(timer);timer=null;} tokens=[{at:'S'}]; ended=false; dead=false; hot={}; nstep=0; log.textContent=''; st.className='a10-st'; st.textContent='标记在起始节点上. 点击"步骤".'; draw(); }
+    function reset(){ if(timer){clearInterval(timer);timer=null;} tokens=[{at:'S'}]; ended=false; dead=false; hot={}; nstep=0; log.textContent=''; st.className='a10-st'; st.textContent='令牌位于初始节点。请点击“单步”。'; draw(); }
     function step(){
       if(ended||dead) return false;
       nstep++; hot={}; var nt=[], moved=false, msg=[];
@@ -856,7 +856,7 @@ code{color:var(--accent)}
         if(here.length && got.length===need.length){
           tokens=tokens.filter(function(k){return k.at!==j;});
           var o=outs(j)[0]; nt.push({at:o[1],from:j}); hot[j+'>'+o[1]]=1; moved=true;
-          msg.push('join '+j+': barcha '+need.length+' 每个令牌到达 → 一个令牌 '+name(o[1])+' ga o‘tdi');
+          msg.push('join '+j+'：所有 '+need.length+' 个令牌到达 → 一个令牌 '+name(o[1])+' 处继续');
         }
       });
       // 2) qolgan tokenlar
@@ -864,22 +864,22 @@ code{color:var(--accent)}
         var t=typ(k.at);
         if(t==='join'){ nt.push(k); return; }
         var os=outs(k.at);
-        if(t==='dec'){ var g=guard(); var o=os.filter(function(e){return e[2]===g;})[0]; nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; moved=true; msg.push('qaror: qo‘riqchi ['+(g==='bor'?'有空时间':'aks holda')+'] → '+name(o[1])); return; }
-        if(t==='fork'){ os.forEach(function(o){ nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; }); moved=true; msg.push('fork: token '+os.length+' （平行网络） 复制到'); return; }
+        if(t==='dec'){ var g=guard(); var o=os.filter(function(e){return e[2]===g;})[0]; nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; moved=true; msg.push('判断：守卫条件 ['+(g==='bor'?'有空闲时间':'否则')+'] → '+name(o[1])); return; }
+        if(t==='fork'){ os.forEach(function(o){ nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; }); moved=true; msg.push('fork: token '+os.length+' ——已复制到该处（并行分支）'); return; }
         var o2=os[0]; nt.push({at:o2[1],from:k.at}); hot[k.at+'>'+o2[1]]=1; moved=true; msg.push(name(k.at)+' → '+name(o2[1]));
       });
       tokens=nt;
       if(tokens.some(function(k){return N[k.at].t==='final';})){
         ended=true; tokens=[];
-        msg.push('代币已经达到了终点已关闭.');
-        st.className='a10-st ok'; st.innerHTML=':ik-ok: Faoliyat '+nstep+' 已经成功完成了.';
+        msg.push('令牌到达终点节点——活动结束。');
+        st.className='a10-st ok'; st.innerHTML=':ik-ok: 活动 '+nstep+' 步后成功完成。';
       }
-      tokens.forEach(function(k){ if(typ(k.at)==='join' && k.from){ var c=tokens.filter(function(z){return z.at===k.at;}).length; if(c<ins(k.at).length) msg.push('join '+k.at+': token kutmoqda ('+c+'/'+ins(k.at).length+')'); } });
+      tokens.forEach(function(k){ if(typ(k.at)==='join' && k.from){ var c=tokens.filter(function(z){return z.at===k.at;}).length; if(c<ins(k.at).length) msg.push('join '+k.at+'：正在等待令牌（'+c+'/'+ins(k.at).length+')'); } });
       if(!moved && !ended){
         dead=true;
-        st.className='a10-st bad'; st.innerHTML=':ik-xato: DEADLOCK! Join X ikkinchi kirishdan token kutmoqda, lekin qaror tokenni faqat bitta tarmoqqa yuborgan. Bu token hech qachon kelmaydi.';
-        msg.push('没有代币可以移动死锁.');
-      } else if(!ended){ st.className='a10-st'; st.textContent='步骤 '+nstep+'. Faol tokenlar: '+tokens.length; }
+        st.className='a10-st bad'; st.innerHTML=':ik-xato: DEADLOCK！Join X 正在第二个输入上等待令牌，但判断只把令牌发往了一条分支。这个令牌永远不会到来。';
+        msg.push('任何令牌都无法移动——死锁。');
+      } else if(!ended){ st.className='a10-st'; st.textContent='步骤 '+nstep+'。活动令牌： '+tokens.length; }
       say(nstep+') '+msg.filter(function(m,i,a){return a.indexOf(m)===i;}).join('; '));
       draw();
       return !(ended||dead);
@@ -898,9 +898,9 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">划分泳道</div><p>每个参与方占一列。人的角色（买家、快递员）和外部系统（支付系统）都可以作为泳道。用例图中的参与者清单是很好的起点。</p></li>
     <li><div class="st-title">把每个动作放进其负责人的泳道</div><p>“冻结金额”属于支付系统，“从货架拣货”属于仓库。如果一个动作由两个参与方共同完成，就要拆成两个动作（例如快递员“扫描二维码”，买家“出示取货码”）。</p></li>
-    <li><div class="st-title">添加对象节点</div><p>泳道之间传递的是什么？<code>Buyurtma [to‘langan]</code>、<code>拣货单</code>、<code>Posilka [qadoqlangan]</code>。方括号中的词是对象的状态。这些状态以后会演变成状态图。</p></li>
+    <li><div class="st-title">添加对象节点</div><p>泳道之间传递的是什么？<code>订单 [已支付]</code>、<code>拣货单</code>、<code>包裹 [已打包]</code>。方括号中的词是对象的状态。这些状态以后会演变成状态图。</p></li>
     <li><div class="st-title">找出并行部分</div><p>支付确认后，仓库开始拣货<b>并且</b>平台指派快递员——这是分叉。要“把包裹交给快递员”，两项都必须就绪——这是汇合。</p></li>
-    <li><div class="st-title">异常与信号</div><p>“支付被拒”是一个判断；“买家不在家”是快递员泳道中的判断，<code>[aks holda]</code>分支为“寄存到自提点”。“短信：订单配送中”用发送信号符号表示。</p></li>
+    <li><div class="st-title">异常与信号</div><p>“支付被拒”是一个判断；“买家不在家”是快递员泳道中的判断，<code>[否则]</code>分支为“寄存到自提点”。“短信：订单配送中”用发送信号符号表示。</p></li>
   </ol>
 
   <figure class="fig">
@@ -912,7 +912,7 @@ code{color:var(--accent)}
       <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a10-grid2)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
         <g stroke="#AFC6E2" stroke-dasharray="4 3" fill="none"><rect x="5" y="5" width="710" height="320"/><path d="M147 5V325M289 5V325M431 5V325M573 5V325M5 28H715"/></g>
-        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">买家</text><text x="218" y="21">支付系统</text><text x="360" y="21">Uzum platformasi</text><text x="502" y="21">仓库</text><text x="644" y="21">快递员</text></g>
+        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">买家</text><text x="218" y="21">支付系统</text><text x="360" y="21">Uzum 平台</text><text x="502" y="21">仓库</text><text x="644" y="21">快递员</text></g>
         <circle cx="76" cy="46" r="7" fill="#FDE68A"/>
         <g fill="#0F2747" stroke="#7DD3FC" stroke-width="1.3">
           <rect x="16" y="62" width="120" height="26" rx="9"/><rect x="158" y="62" width="120" height="26" rx="9"/>
@@ -920,7 +920,7 @@ code{color:var(--accent)}
           <rect x="584" y="190" width="120" height="26" rx="9"/><rect x="584" y="250" width="120" height="26" rx="9"/>
           <rect x="16" y="250" width="120" height="26" rx="9"/>
         </g>
-        <g fill="#EAF4FF"><text x="76" y="79">确认订单</text><text x="218" y="79">冻结金额</text><text x="360" y="145">Kuryer tayinlash</text><text x="502" y="207">拣货打包</text><text x="644" y="207">取走包裹</text><text x="644" y="267">送到收货地址</text><text x="76" y="267">扫码签收</text></g>
+        <g fill="#EAF4FF"><text x="76" y="79">确认订单</text><text x="218" y="79">冻结金额</text><text x="360" y="145">分配快递员</text><text x="502" y="207">拣货打包</text><text x="644" y="207">取走包裹</text><text x="644" y="267">送到收货地址</text><text x="76" y="267">扫码签收</text></g>
         <path d="M218 106l14 10-14 10-14-10z" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
         <text x="258" y="121" fill="#FDE68A">[rad]→</text>
         <rect x="300" y="166" width="262" height="5" fill="#EAF4FF"/><text x="360" y="186" fill="#AFC6E2">fork</text>
@@ -966,20 +966,20 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-sw'); if(!w) return;
-    var L=['Xaridor','支付系统','Uzum platformasi','Ombor','Kuryer'];
+    var L=['Xaridor','支付系统','Uzum 平台','Ombor','Kuryer'];
     var IT=[
-      ['将产品添加到购物篮',0,'这就是消费者的行为.'],
-      ['确认订单',0,'顾客点击了"交订单"按.'],
-      ['通过SMS码验证卡持有人',1,'Kodni bank / to‘lov tizimi tekshiradi; xaridor faqat kodni kiritadi.'],
-      ['动用 （授权）',1,'通过支付系统，平台只能获得结果.'],
-      ['创建订单号码',2,'该平台将注册订单.'],
-      ['Qoldiqni kamaytirish',2,'在平台上，目录和剩余数据库.'],
-      ['Kuryer tayinlash',2,'后勤模块是平台的一部分.'],
-      ['从货架上收集产品',3,'一个仓储员.'],
-      ['包装和贴标签',3,'Ombor jarayoni.'],
-      ['送达邮件的地址',4,'Kuryer harakati.'],
-      ['通过 QR 注册交付',4,'Kuryer ilovasi skanerlaydi; xaridor faqat kodni ko‘rsatadi.'],
-      ['扣除已结的金额',1,'在交付后，支付系统将最终捕获金额.']
+      ['把商品加入购物车',0,'这是买家自己的动作。'],
+      ['确认订单',0,'买家点击“下单”按钮。'],
+      ['用短信验证码验证持卡人身份',1,'验证码由银行／支付系统校验；买家只负责输入。'],
+      ['冻结金额（授权）',1,'资金通过支付系统冻结，平台只接收结果。'],
+      ['生成订单号',2,'订单由平台登记。'],
+      ['扣减库存',2,'商品目录和库存保存在平台数据库中。'],
+      ['分配快递员',2,'物流模块是平台的一部分。'],
+      ['从货架上拣货',3,'体力工作——由仓库员工完成。'],
+      ['打包包裹并贴标签',3,'仓库流程。'],
+      ['把包裹送到收货地址',4,'快递员的动作。'],
+      ['扫二维码登记签收',4,'由骑手应用扫码；买家只出示二维码。'],
+      ['扣划冻结金额',1,'送达后，支付系统最终扣款（capture）。']
     ];
     var place={}, sel=null;
     var pool=w.querySelector('.a10-pool'), lanes=w.querySelector('.a10-lanes'), fb=w.querySelector('.a10-fb'), sc=w.querySelector('.a10-sc');
@@ -987,11 +987,11 @@ code{color:var(--accent)}
     function render(){
       pool.innerHTML=''; var left=0;
       IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">已完成所有操作，请点击查看.</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">所有动作都已放置——请点击“检查”。</span>';
       lanes.innerHTML='';
       L.forEach(function(nm,li){ var d=document.createElement('div'); d.className='a10-lane'; d.innerHTML='<h5>'+nm+'</h5>';
         IT.forEach(function(it,i){ if(place[i]===li){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='首先，选择一个动作.'; return; } place[sel]=li; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='请先从上面的动作中选择一个。'; return; } place[sel]=li; sel=null; fb.textContent=''; render(); };
         lanes.appendChild(d); });
     }
     w.querySelector('.a10-chk').onclick=function(){
@@ -999,8 +999,8 @@ code{color:var(--accent)}
       IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+L[it[1]]+': '+it[2]); });
       lanes.querySelectorAll('.a10-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
       sc.textContent=ok+' / '+IT.length;
-      if(ok===IT.length) fb.innerHTML=':ik-kubok: A’lo! Har bir harakat o‘z egasida. Endi bu taqsimotni draw.io’da swimlane diagrammaga aylantiring.';
-      else fb.innerHTML=(n<IT.length?'Joylanmagan harakatlar: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+      if(ok===IT.length) fb.innerHTML=':ik-kubok: 很好！每个动作都归到了正确的执行者。现在请在 draw.io 中把这一分配画成泳道图。';
+      else fb.innerHTML=(n<IT.length?'尚未放置的动作： '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
     };
     w.querySelector('.a10-r2').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -1032,16 +1032,16 @@ for nom, t in tarmoqlar.items():
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="这张图是如何运作的？"><script type="application/json">
-  [{"t":"关闭了加入的决策","task":"<p>学生：支付成功了吗？ <code>[ha]</code> 发送支票 和 <code>[yo‘q]</code> 显示错误信息  一个 <b>加入</b> 然后是关闭页面.</p>","predict":{"q":"什么是代币？","o":["永久停留在连接中 （deadlock）","足以关闭页面","显示两个代码","Diagramma xatosiz"],"a":0},"result":"<b>已关闭</b>： join 预期来自第二个网络的代币，但该决定只发送了代币到一个路径.","why":"决策不是复制葡萄，而是引导. 而则等待所有入口. 这两者是不合适的对象.","more":"修复： 不是加入 <b>进行合并</b> 模拟器中的错误： join模式正是这种情况."},
-   {"t":"活动终端和并行网络","task":"<p>Fork’dan keyin ikki tarmoq: (1) «Chipta PDF’ini ko‘rsatish» → <b>faoliyat yakuni</b>; (2) «Buxgalteriyaga yozuv yuborish» (sekinroq).</p>","predict":{"q":"问：会计记录是如何完成的？","o":["没有 第一个网络终止了活动，并销毁了第二个代币","是，始终如此","只有当它是join","这两项都需要顺序执行"],"a":0},"result":"第二个链 <b>可能会断开</b>.","why":"活动终结会停止所有活动，包括其他代币.","more":"解决方案： 将第一个网 <b>最后的流程</b> 用一个圆 （X） 结合，或者用一个连接把两根线连接起来，然后做最后的结."},
-   {"t":"Kesishuvchi qo‘riqchilar","task":"<p>扣除决定： <code>[summa &gt; 100000]</code> → 10%的折扣， <code>[summa &gt; 50000]</code> → 5%的折扣， <code>[summa &lt; 50000]</code> → 没有折扣.</p>","predict":{"q":"这些守卫有多少错误？","o":["两种情况：在 120，000 人中，有两个是正确的，在 50，000 人中没有一个.","没有","只有一个：错误的顺序","Uchta"],"a":0},"result":"守护者 <b>没有排斥性</b> 和第 <b>不完全</b>.","why":"在 120，000 位，前两个条件都是真实的. 是哪个方法？ UML 不能解决这个问题. 在 50，000 位，没有一个条件是真实的.","more":"To‘g‘risi: <code>[summa &gt; 100000]</code>, <code>[50000 &lt;= summa &lt;= 100000]</code>, <code>[aks holda]</code>. «aks holda» (else) har doim to‘liqlikni kafolatlaydi."},
-   {"t":"Yo‘qolgan «va»","task":"<p>临床场景：服务耗费时间， <b>然后</b> 学生将它画成两个平行网，用分叉来表示： 忙时间 发送短信.</p>","predict":{"q":"Bu to‘g‘rimi?","o":["没有  短信取决于订阅结果，它们必须是连续的","是的，分叉总是更快.","是的，因为这两种系统都是动作.","只有在加入swimlane时"],"a":0},"result":"<b>不正确的</b>这就是信息依赖.","why":"叉只适用于独立工作.短信显示时间，这意味着它是在订阅结束后的.","more":"测试问题：B的动作是否使用A的结果？ 如果是，则为序列. 这也可以用对象流来表示： <code>Qabul [band]</code> → 短信"}]
+  [{"t":"用 join 合并了判断分支","task":"<p>某学生把判断“支付成功？”的两条分支——<code>[是]</code>“发送小票”和<code>[否]</code>“显示错误提示”——用一个 <b>join</b> 合并，之后是“关闭页面”。</p>","predict":{"q":"令牌会怎样？","o":["在 join 处永远等待（死锁）","到达“关闭页面”","出现两个令牌","图中没有错误"],"a":0},"result":"<b>死锁</b>：join 在等待第二条分支的令牌，而判断节点只把令牌送到了一条路径上。","why":"判断节点不复制令牌，只决定它的去向。join 则要等待所有输入。两者是“不匹配的一对”。","more":"修正：用 <b>merge</b>（菱形）代替 join。模拟器里的“错误：join”模式正是这种情况。"},
+   {"t":"活动终点与并行分支","task":"<p>fork 之后有两条分支：(1)“显示车票 PDF”→ <b>活动终点</b>；(2)“向财务部门发送记账信息”（较慢）。</p>","predict":{"q":"记账操作会执行吗？","o":["不会——第一条分支结束整个活动，销毁第二个令牌","是，始终如此","只有存在 join 时才会","两者依次执行"],"a":0},"result":"第二条分支<b>可能被中断</b>。","why":"活动终点会停止整个活动，包括其他令牌。","more":"解决办法：用 <b>flow final</b>（带 X 的圆圈）结束第一条分支，或者先用 join 汇合两条分支，再放终点节点。"},
+   {"t":"重叠的守卫条件","task":"<p>折扣判断：<code>[金额 &gt; 100000]</code> →“九折优惠”，<code>[金额 &gt; 50000]</code> →“九五折优惠”，<code>[金额 &lt; 50000]</code> →“无折扣”。</p>","predict":{"q":"这些守卫条件有几处错误？","o":["两处：120 000 时两个条件为真，50 000 时没有条件为真","一处错误也没有","只有一处：顺序错了","三个"],"a":0},"result":"这些守卫条件<b>并不互斥</b>，而且<b>不完备</b>。","why":"120 000 时前两个条件都为真——走哪条路？UML 没有规定。50 000 时没有任何条件为真——令牌卡住。","more":"正确写法：<code>[金额 &gt; 100000]</code>、<code>[50000 &lt;= 金额 &lt;= 100000]</code>、<code>[否则]</code>。“否则”（else）总能保证完备性。"},
+   {"t":"漏掉的“和”","task":"<p>诊所场景：“系统预留时间段，<b>然后</b>用这个已预留的时间编写短信并发送”。一名学生用 fork 把它画成两条并行分支：“预留时间”‖“发送短信”。</p>","predict":{"q":"这样对吗？","o":["不对——短信依赖预留结果，两者必须顺序执行","对，fork 总是更快","对，因为两者都是系统动作","只有加上泳道才对"],"a":0},"result":"<b>错误</b>：存在数据依赖。","why":"fork 只用于相互独立的工作。短信里要写明时间——所以必须在预留完成之后。","more":"检验问题：“动作 B 是否使用 A 的结果？”如果是——顺序执行。对象流也能表达这一点：<code>预约 [已预留]</code> → SMS。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
     <li>用例场景 → 活动图：步骤 = 动作，备选流程 = 判断，“并且” = 可能需要分叉。</li>
     <li>判断分支用<b>合并</b>收拢，分叉分支用<b>汇合</b>收拢——一旦混用就会死锁。</li>
-    <li>守卫条件要彼此互斥且覆盖完整：最后一个是<code>[aks holda]</code>。</li>
+    <li>守卫条件要彼此互斥且覆盖完整：最后一个是<code>[否则]</code>。</li>
     <li>活动终止节点会销毁所有令牌；只结束一个分支时用流终止。</li>
     <li>泳道回答“谁来做？”，对象节点回答“传递什么？”，动作回答“做什么？”。</li>
   </ol></div>
@@ -1057,65 +1057,65 @@ for nom, t in tarmoqlar.items():
   <p class="lead-p">8 道题由易到难。第 1–7 题自动批改，第 8 题是你项目的活动图成果。</p>
 
   <div class="w-match" data-title="1. 符号及其含义"><script type="application/json">
-  [["填写的黑圆","起点节点：活动从这里开始"],
-   ["在圆圈内完成循环","活动结束： 所有代币终止"],
-   ["带有 X 的圆圈","流程结束：仅此网络终止"],
-   ["一个输入，多个输出的","解决方案： 代币在守护者上使用单一路径"],
-   ["多输入，一个输出","合并： 不等待其他路径"],
-   ["一个入口，多出口的粗线","fork： 开始并行网络"],
-   ["多输入，单输出的粗线","加入： 等待所有网络结束"],
-   ["直角形 圆形 [折叠]","对象按： 状态信息"]]
+  [["实心黑圆","起始节点：活动从这里开始"],
+   ["圆环内的实心圆","活动终点：所有令牌停止"],
+   ["内部带 X 的圆圈","流终点：仅结束这一分支"],
+   ["单入多出的菱形","判断：令牌按守卫条件走一条路径"],
+   ["多入单出的菱形","merge：备选路径汇合，无需等待"],
+   ["单入多出的粗线","fork：并行分支开始"],
+   ["多入单出的粗线","join：等待所有分支结束"],
+   ["矩形“订单 [已支付]”","对象节点：标明状态的数据"]]
   </script></div>
 
   <div class="w-tf" data-title="2. 检查规则"><script type="application/json">
-  [{"s":"一个活动图中可以有多个活动的结尾.","a":true,"e":"例如，如果成功注册和病患退出两种结局. 首先到达的代币将终止活动."},
-   {"s":"建议在决策结点的每一条线上设置一个保护条件.","a":true,"e":"否则，我们不知道什么时候会选择哪条路. <code>[aks holda]</code>."},
-   {"s":"即使令牌从未到达该结合的输入，它仍然会与其他的令牌一起启动.","a":false,"e":"加入 <b>所有的</b> join 在每个入口都会等待代币. 如果一个入口没有代码，那么它就会被锁定. 因此，只连接那些必须要有代码的网络 （通常是分叉网络） 到join."},
-   {"s":"Swimlane faqat odam rollari uchun; tashqi tizimlar (to‘lov shlyuzi) yo‘lak bo‘la olmaydi.","a":false,"e":"路径是指任何参与者：角色，部门或系统."},
-   {"s":"活动图不仅用于描述业务流程，也不能用来描述应用程序的算法.","a":false,"e":"它既可以作为一个商业流程，也可以作为一种算法."},
-   {"s":"合并按会等待所有入场的代币，然后释放一个.","a":false,"e":"这就是联的行为. 合并没有等待：每一个到来的代币都会立即通过."}]
+  [{"s":"一张活动图中可以有多个活动终点节点。","a":true,"e":"例如，“预约成功”和“患者放弃”是两种不同的结局。最先到达的令牌结束活动。"},
+   {"s":"建议从判断节点引出的每条线都带守卫条件。","a":true,"e":"否则无法知道何时走哪条路径。最后一条通常是 <code>[否则]</code>。"},
+   {"s":"即使 join 的某个输入永远收不到令牌，join 也仍会凭其余令牌触发。","a":false,"e":"join 要等待<b>所有</b>输入的令牌。只要有一个输入收不到令牌，join 就会永远等待（死锁）。因此只把一定会送来令牌的分支（通常是 fork 的分支）接到 join 上。"},
+   {"s":"泳道只用于人的角色；外部系统（支付网关）不能作为泳道。","a":false,"e":"泳道可以是任何参与者：角色、部门或系统。支付系统就是典型的泳道。"},
+   {"s":"活动图只适用于业务流程，不能用来描述程序算法。","a":false,"e":"它在两个层面都可使用：业务流程和单个方法的算法。"},
+   {"s":"merge 节点等待所有进入的令牌，然后输出一个令牌。","a":false,"e":"这是 join 的行为。merge 不等待：每个到达的令牌立即通过。"}]
   </script></div>
 
   <div class="w-quiz" data-title="3. 选择正确的元素"><script type="application/json">
-  [{"q":"场景：如果患者在15分钟内未确认，预约时间将被取消.","o":["接收时间事件 （沙时标志）","Fork","Ob’ekt tuguni","Swimlane"],"a":0,"e":"时间过去了是事件.在UML中，它以沙钟的符号表示15分钟过去了."},
-   {"q":"系统同时发出支票并通知仓库 哪一对？","o":["叉和连接","解析和合并","两个终结节点","信号与对象"],"a":0,"e":"Mustaqil, bir vaqtda bajarilishi mumkin bo‘lgan ishlar — fork; ikkalasi tugashi kerak bo‘lsa — join."},
-   {"q":"公共汽车站：如果选择了座位，则转到付款页面;否则，您将留在选址页面上.","o":["决策： [已选择的位置] / [否则]","Fork","Join","Flow final"],"a":0,"e":"两个替代路径之一是决策按与守护者."},
-   {"q":"在图中，支付系统是\"投资\"，用户是\"创建账户\". 这显示了什么？","o":["负责每项行动的参与者","Harakatlarning davomiyligini","数据库表","Klasslar merosini"],"a":0,"e":"顺风的责任分配."},
-   {"q":"图表中的一个链接将会停止发送广告信息，而其他链接则应该继续.","o":["最后的流 （X 圆）","Activity final","Join","Merge"],"a":0,"e":"只要消灭一个代币，就会是流 final."},
-   {"q":"申请[正在审核中] 是哪个元素？","o":["显示状态的对象按","Harakat","Qo‘riqchi","Swimlane nomi"],"a":0,"e":"在矩形，方框中对象的位置."}]
+  [{"q":"场景：“如果患者 15 分钟内未确认，则取消已预留的时间”。用哪个元素表示？","o":["接收时间事件（沙漏符号）","Fork","对象节点","Swimlane"],"a":0,"e":"时间流逝是一种事件。在 UML 中用沙漏符号表示，并写上“已过 15 分钟”。"},
+   {"q":"“系统打印小票，同时通知仓库”——应选哪一对？","o":["Fork 和 join","判断与 merge","两个终点节点","信号与对象"],"a":0,"e":"可同时进行的独立工作用 fork；如果两者都必须完成，再用 join。"},
+   {"q":"汽车站：“如果已选座位则进入支付，否则停留在选座页面”。用哪个元素？","o":["判断：[已选座位] / [否则]","Fork","Join","Flow final"],"a":0,"e":"两条备选路径选其一——带守卫条件的判断节点。"},
+   {"q":"图中“冻结金额”位于“支付系统”泳道，“创建订单”位于“Uzum”泳道。这表示什么？","o":["每个动作的责任参与者","各动作的持续时间","数据库表","类的继承"],"a":0,"e":"泳道表示职责划分。"},
+   {"q":"图中某一分支以“发送广告消息”结束，其他分支需继续执行。末尾应放什么？","o":["Flow final（带 X 的圆圈）","Activity final","Join","Merge"],"a":0,"e":"只销毁一个令牌用 flow final。"},
+   {"q":"“申请 [审核中]”这一标注是什么元素？","o":["标明状态的对象节点","动作","守卫条件","泳道名称"],"a":0,"e":"矩形，方括号内写对象状态。"}]
   </script></div>
 
   <div class="w-order" data-title="4. 诊所：“预约就诊”的动作顺序"><script type="application/json">
-  ["Mutaxassislikni tanlash",
+  ["选择专科",
    "显示医生列表",
    "选择医生和日期",
-   "计算空时间",
-   "解决方案： [空时间] → 选择时间",
+   "计算并显示空闲时间",
+   "判断：[有空闲时间] → 选择时间",
    "锁定时段",
-   "叉：发送短信 ‖更新医生日程",
-   "加入： 在完成两项工作后显示确认页"]
+   "Fork：发送短信 ‖ 更新医生排班",
+   "Join：两项工作都完成后显示确认页面"]
   </script></div>
 
   <div class="w-order" data-title="5. 汽车站：“购票”（选自第 9 次实践课）"><script type="application/json">
-  ["输入方向和日期",
-   "显示相应的航班",
-   "选择航班和座位",
-   "暂时保留座位10分钟",
-   "输入旅客护照数据",
-   "在付款系统中支付",
-   "决策： [支付已确认] → 办理门票",
-   "发送带QR码的电子票"]
+  ["输入线路和日期",
+   "显示匹配的班次",
+   "选择班次和座位",
+   "临时锁定座位 10 分钟",
+   "输入乘客护照信息",
+   "在支付系统中付款",
+   "判断：[支付已确认] → 出票",
+   "发送带二维码的电子车票"]
   </script></div>
 
   <div class="w-match" data-title="6. 场景语句 → 图中元素"><script type="application/json">
-  [["如果...如果， ...否则","决策按和守卫"],
-   ["...同时也可以说是...","fork"],
-   ["...当他们都准备好了......","join"],
-   ["«… 3-qadamga qaytadi»","循环通过合并 （外流）"],
-   ["...如果未在10分钟内付款 ...","时间事件"],
-   ["银行 ... ，系统 ... ，银行 ...","泳道"],
-   ["...已付款的订单将被发送到仓库","状态对象底部"],
-   ["如果用户取消，进程将停止","faoliyat yakuni"]]
+  [["“如果……，则……，否则……”","判断节点和守卫条件"],
+   ["“……同时……”","fork"],
+   ["“……两者都就绪后……”","join"],
+   ["“……返回第 3 步”","经由 merge 的循环（回流）"],
+   ["“……若 10 分钟内未支付……”","时间事件"],
+   ["“收银员……，系统……，银行……”","泳道"],
+   ["“……已支付订单移交仓库”","带状态的对象节点"],
+   ["“如果用户取消，流程结束”","活动结束"]]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="7. 分叉/汇合的时长" data-desc="输入两行：第 1 个并行分支各动作的时长和第 2 个并行分支各动作的时长（单位为分钟，用空格分隔）。输出三行：“Ketma-ket: S”“Parallel: P”“Tejaldi: T”，其中 S 是所有动作时长之和，P 是两个分支时长之和中较大者，T = S − P。" data-stdin="10 20 5\n15 15">
@@ -1123,7 +1123,7 @@ for nom, t in tarmoqlar.items():
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10 20 5\n15 15","out":"Ketma-ket: 65\nParallel: 35\nTejaldi: 30"},{"in":"40\n5 5 5","out":"Ketma-ket: 55\nParallel: 40\nTejaldi: 15"},{"in":"3 3\n6","out":"Ketma-ket: 12\nParallel: 6\nTejaldi: 6","nom":"teng tarmoqlar"},{"in":"1 2 3 4\n100","out":"Ketma-ket: 110\nParallel: 100\nTejaldi: 10"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10 20 5\n15 15","out":"Ketma-ket: 65\nParallel: 35\nTejaldi: 30"},{"in":"40\n5 5 5","out":"Ketma-ket: 55\nParallel: 40\nTejaldi: 15"},{"in":"3 3\n6","out":"Ketma-ket: 12\nParallel: 6\nTejaldi: 6","nom":"相等的分支"},{"in":"1 2 3 4\n100","out":"Ketma-ket: 110\nParallel: 100\nTejaldi: 10"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
@@ -1139,7 +1139,7 @@ print("Tejaldi:", s - p)
   <ul class="checklist">
     <li data-pts="1">一个初始节点、至少一个终止节点；动作名称采用“动词 + 对象”形式</li>
     <li data-pts="2">用例的基本流程完整，每个备选流程都用判断节点表示</li>
-    <li data-pts="1">所有守卫条件彼此互斥且覆盖完整（含<code>[aks holda]</code>）</li>
+    <li data-pts="1">所有守卫条件彼此互斥且覆盖完整（含<code>[否则]</code>）</li>
     <li data-pts="2">至少一对分叉/汇合节点，且分开的确实是相互独立的工作</li>
     <li data-pts="1">至少 3 条泳道（其中包含一个外部系统）</li>
     <li data-pts="1">至少一个带状态的对象节点，或一个信号/时间事件</li>
@@ -1151,7 +1151,7 @@ print("Tejaldi:", s - p)
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td>用汇合节点收拢判断分支</td><td>死锁：汇合节点在等一个永远不会到达的令牌</td><td>判断 → 合并，分叉 → 汇合</td></tr>
-    <tr><td>守卫条件重叠或不完整</td><td>路径不明确，或令牌被卡住</td><td>把界限写清楚，最后加上<code>[aks holda]</code></td></tr>
+    <tr><td>守卫条件重叠或不完整</td><td>路径不明确，或令牌被卡住</td><td>把界限写清楚，最后加上<code>[否则]</code></td></tr>
     <tr><td>用名词给动作命名（“付款”“报表”）</td><td>看不出要做什么：是收款还是退款？</td><td>动词 + 对象：“收取款项”</td></tr>
     <tr><td>用分叉让相互依赖的工作并行</td><td>代码中出现竞态条件（race condition）：短信带着尚未锁定的时间发了出去</td><td>要用到结果的动作应顺序执行</td></tr>
     <tr><td>用活动终止节点结束单个分支</td><td>其他并行分支被突然中断</td><td>用流终止节点，或汇合节点 + 终止节点</td></tr>
@@ -1174,7 +1174,7 @@ oldin = int(input())
 k = int(input())
 # tarmoqlarni o‘qing, hisoblang va chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n3\nombor 25 15\nkuryer 10\nchek 2\n90","out":"Jami: 135\nKritik: ombor\nombor kutadi: 0\nkuryer kutadi: 30\nchek kutadi: 38"},{"in":"0\n2\nsms 1\njadval 3\n2","out":"Jami: 5\nKritik: jadval\nsms kutadi: 2\njadval kutadi: 0"},{"in":"10\n2\na 5 5\nb 10\n0","out":"Jami: 20\nKritik: a\na kutadi: 0\nb kutadi: 0","nom":"teng tarmoqlar"},{"in":"3\n1\nyagona 4 4 4\n7","out":"Jami: 22\nKritik: yagona\nyagona kutadi: 0","nom":"bitta tarmoq"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n3\nombor 25 15\nkuryer 10\nchek 2\n90","out":"Jami: 135\nKritik: ombor\nombor kutadi: 0\nkuryer kutadi: 30\nchek kutadi: 38"},{"in":"0\n2\nsms 1\njadval 3\n2","out":"Jami: 5\nKritik: jadval\nsms kutadi: 2\njadval kutadi: 0"},{"in":"10\n2\na 5 5\nb 10\n0","out":"Jami: 20\nKritik: a\na kutadi: 0\nb kutadi: 0","nom":"相等的分支"},{"in":"3\n1\nyagona 4 4 4\n7","out":"Jami: 22\nKritik: yagona\nyagona kutadi: 0","nom":"单个分支"}]</script>
     <script type="text/plain" class="yechim">
 oldin = int(input())
 k = int(input())
@@ -1197,11 +1197,11 @@ for n, t in tarmoqlar:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"合并和加入之间的主要区别是什么？","o":["合并不会等待， join 会等待所有访问令牌","融合圆形，加入圈","只有在决策之后使用join","没有区别，只是看起来不同"],"a":0,"e":"代币语义：合并将每一个代码传输，加入将同步."},
-   {"q":"在 Use Case 场景中，4a.没有空将在 Activity 图表中的反流变成什么？","o":["\" 卫报 \" 的决定","Fork’ga","Swimlane’ga","Yangi diagrammaga"],"a":0,"e":"反流，也就是决定：[有空时间] / [否则]."},
-   {"q":"哪一个守卫队是正确的？","o":["[ball >= 55], [aks holda]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"它们是完全排斥的.第二种55不落在任何地方，第三种切断."},
-   {"q":"叉子后的两条线路：30分钟和50分钟. 在叉子前10分钟，在子之后20分钟. 这个过程需要多长时间？","o":["80","110","60","100"],"a":0,"e":"10 + max(30, 50) + 20 = 80. Ketma-ket bo‘lganda 110 bo‘lardi."},
-   {"q":"什么问题是Swimlane的答案？","o":["谁来做这个动作呢？","这会持续多久？","动作在哪个级别？","数据存储在哪个表格？"],"a":0,"e":"路径是负责参与者 （角色，部门或系统）."}]
+  [{"q":"merge 和 join 的主要区别是什么？","o":["merge 不等待，join 等待所有输入令牌","merge 是菱形，join 是圆形","join 只能用在判断节点之后","没有区别，只是外观不同"],"a":0,"e":"令牌语义：merge 放行每个令牌，join 进行同步。"},
+   {"q":"用例场景中的备选流“4a. 没有空闲时间”在活动图中变成什么？","o":["带守卫条件的判断节点","一个 fork","一条泳道","一张新图"],"a":0,"e":"备选流就是分支，即判断：[有空闲时间] / [否则]。"},
+   {"q":"哪组守卫条件是正确的？","o":["[ball >= 55]，[否则]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"互斥且完备。第二个选项中 55 无处可归，第三个选项中条件重叠。"},
+   {"q":"fork 后两条分支分别为 30 和 50 分钟。fork 之前 10 分钟，join 之后 20 分钟。整个流程需要多少分钟？","o":["80","110","60","100"],"a":0,"e":"10 + max(30, 50) + 20 = 80。若顺序执行则为 110。"},
+   {"q":"泳道回答什么问题？","o":["谁执行这个动作？","动作持续多长时间？","动作写在哪个类中？","数据存放在哪张表中？"],"a":0,"e":"泳道即负责的参与者（角色、部门或系统）。"}]
   </script></div>
 </section>
 
@@ -1211,10 +1211,10 @@ for n, t in tarmoqlar:
     <details class="qa"><summary>活动图用于哪些目的？</summary><p>用于描述业务流程（谁按什么顺序做什么）、一个用例内部的系统行为以及复杂算法。它能表示控制流、对象流和并行。</p></details>
     <details class="qa"><summary>什么是令牌语义？为什么需要它？</summary><p>通过在图上移动的假想令牌来定义各元素的含义：令牌到达时动作执行，分叉复制令牌，汇合等待全部令牌。这样就能把图“跑一遍”，找出错误（死锁、孤儿分支）。</p></details>
     <details class="qa"><summary>说明判断节点与分叉节点的区别。</summary><p>判断节点根据守卫条件把令牌送往<b>一条</b>路径（非此即彼）。分叉节点把令牌复制到<b>所有</b>出口（同时进行）。</p></details>
-    <details class="qa"><summary>守卫条件要满足什么要求？</summary><p>必须互斥（不能有两个同时为真），并且完整（任何情况下总有一个为真）。为保证完整性使用<code>[aks holda]</code>。</p></details>
+    <details class="qa"><summary>守卫条件要满足什么要求？</summary><p>必须互斥（不能有两个同时为真），并且完整（任何情况下总有一个为真）。为保证完整性使用<code>[否则]</code>。</p></details>
     <details class="qa"><summary>活动终止与流终止有什么区别？</summary><p>活动终止会停止整个活动和所有令牌。流终止只销毁到达它的那个令牌，其他分支继续执行。</p></details>
     <details class="qa"><summary>如何从用例场景推导出活动图？</summary><p>触发事件对应初始节点；基本流程的步骤对应动作；备选和异常流程对应判断节点；“同时”对应分叉/汇合；“返回第 N 步”对应经合并节点形成的循环；达成目标或放弃对应终止节点；参与者对应泳道。</p></details>
-    <details class="qa"><summary>泳道和对象节点为图增添了什么？</summary><p>泳道表示职责（由谁执行），对象节点表示参与方之间传递的数据及其状态（<code>Buyurtma [to‘langan]</code>）。这些状态以后会成为状态图的基础。</p></details>
+    <details class="qa"><summary>泳道和对象节点为图增添了什么？</summary><p>泳道表示职责（由谁执行），对象节点表示参与方之间传递的数据及其状态（<code>订单 [已支付]</code>）。这些状态以后会成为状态图的基础。</p></details>
     <details class="qa"><summary>含并行分支的流程时长如何计算？什么是关键分支？</summary><p>时长 = 分叉前的时间 + 最长分支 + 汇合后的时间。最长的分支就是关键分支；只有缩短它才能加快流程，其他分支则在汇合节点等待。</p></details>
   </div>
 </section>
@@ -1223,18 +1223,18 @@ for n, t in tarmoqlar:
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“学习 UML 图的主要类型并编写实践示例”</b>（10 学时）。本次实践课完成其中与活动图有关的部分：针对你所选变体中的流程，(1) 文字场景（基本流程 + 至少 2 个备选流程），(2) 带泳道的活动图（draw.io 或 Visual Paradigm），(3) 令牌检查表——每种守卫条件组合下令牌到达哪个终止节点。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["公交车站：在线购买票 （临时保留座位，10分钟的付款期限，拒绝支付）.",
-   "诊所：取消医生接待并将其转换为其他时间 （在不到24小时的情况下 ，处罚规则）.",
-   "葡萄：产品退货 （申请，快递运送，质量检查，退款或拒绝）.",
-   "结论：学生申请重新入学 （支付费用，校长证书，并列表）.",
-   "银行应用程序：卡对卡转账 （限额检查，短信代码，欺诈嫌疑）.",
-   "图书馆：预订和赠送书籍 （用书，排队，过期罚款）.",
-   "食物的送达：订单 （餐厅确认，准备‖寻找快递员，交付）.",
-   "酒店：在线预订和入住 （提前支付，护照核查，房间准备）.",
-   "公共服务门户网站：获取资料 （识别，部门间查询，拒绝原因）.",
-   "汽车学校：注册实践驾驶课程 （同时检查导师和汽车的就业情况）.",
-   "药房行业：根据处方出售药物 （检查处方，剩余，从其他分支机构订购）.",
-   "大学宿舍：提供空间 （申请，优惠审查，委员会决定，合同）."]
+  ["汽车站：在线购票（临时锁座、10 分钟支付时限、支付被拒）。",
+   "诊所：取消就诊预约并改期（距就诊不足 24 小时的罚款规则）。",
+   "Uzum：商品退货（申请、快递取件、质量检验、退款或拒绝）。",
+   "HEMIS：学生申请补考（缴费、院系办公室批准、列入课表）。",
+   "银行应用：卡对卡转账（限额检查、短信验证码、欺诈嫌疑）。",
+   "图书馆：图书预约与借出（图书占用、排队、逾期罚款）。",
+   "外卖配送：订单（餐厅确认、备餐 ‖ 寻找骑手、配送）。",
+   "酒店：在线预订与入住（预付款、护照核验、客房就绪）。",
+   "政务服务门户：办理证明（身份认证、部门间查询、拒绝原因）。",
+   "驾校：预约实车练习课（并行检查教练和车辆是否空闲）。",
+   "连锁药店：凭处方售药（核验处方、库存、从其他门店调货）。",
+   "大学宿舍：床位分配（申请、优待资格审核、委员会决定、合同）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1431,7 +1431,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1445,7 +1445,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1454,7 +1454,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1466,7 +1466,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1577,7 +1577,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

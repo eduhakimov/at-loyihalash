@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/11_Sequence_diagrammasini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "创建时序图（Sequence）", "lead": "用例图（实践课 9）展示了“谁做什么”，活动图（实践课 10）展示了“按什么顺序”。今天回答最细致的问题：<b>哪个对象在何时向谁发送什么消息？</b> 你将用时序图画出在 Uzum Market 点击“下单”按钮时系统内部发生的对话——购物车、控制器、仓库、Payme/Click 网关和通知服务之间的消息——检查它，并从中提取未来各个类的方法。", "duration": "2 个学时（80 分钟）", "goals": ["从用例场景和activity图中提取序列图的参与者（生命线）和消息", "用正确的符号绘制同步、异步、返回（return）和创建（create）消息", "区分alt、opt、loop和par组合片段的适用场合，并正确书写守卫条件（guard）", "按边界–控制–实体（BCE）模式将消息流分配到各层", "检查图的一致性（每个同步调用都有返回，没有跨层跳跃）", "根据序列图中的消息生成类图的方法列表"], "plan": ["创建时序图（Sequence）"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "atl", "title": "创建时序图（Sequence）", "lead": "用例图（实践课 9）展示了“谁做什么”，活动图（实践课 10）展示了“按什么顺序”。今天回答最细致的问题：<b>哪个对象在何时向谁发送什么消息？</b> 你将用时序图画出在 Uzum Market 点击“下单”按钮时系统内部发生的对话——购物车、控制器、仓库、Payme/Click 网关和通知服务之间的消息——检查它，并从中提取未来各个类的方法。", "duration": "2课时（80分钟）", "goals": ["从用例场景和activity图中提取序列图的参与者（生命线）和消息", "用正确的符号绘制同步、异步、返回（return）和创建（create）消息", "区分alt、opt、loop和par组合片段的适用场合，并正确书写守卫条件（guard）", "按边界–控制–实体（BCE）模式将消息流分配到各层", "检查图的一致性（每个同步调用都有返回，没有跨层跳跃）", "根据序列图中的消息生成类图的方法列表"], "plan": ["创建时序图（Sequence）"], "file": "11_Sequence_diagrammasini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">本次实践课用到的 8 个术语。点击卡片之前，先试着自己说出定义。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"序列图 （顺序图）","d":"UML 的交互图： 参与者之间的信息 <b>从上到下</b> tartiblab ko‘rsatadi."},
-   {"t":"生命线（lifeline）","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
-   {"t":"活动块 （activation， execution specification）","d":"生命线上的微小方形：该对象正在执行任务或等待其调用方法的回复."},
-   {"t":"同步消息 （同步）","d":"To‘ldirilgan uchli uzluksiz strelka. Yuboruvchi javob kelguncha <b>kutadi</b>: <code>tolovSorash(summa)</code>."},
-   {"t":"异步消息 （非同步）","d":"Ochiq uchli uzluksiz strelka. Yuboruvchi kutmaydi, ishini davom ettiradi: <code>smsYubor(tel)</code> navbatga tashlanadi."},
-   {"t":"Javob xabari (return / reply)","d":"带直线的开放箭头：返回同步调用结果. 通常只输入值： <code>tasdiq_id</code>."},
-   {"t":"组合的片段 （combined fragment）","d":"包裹邮件组的框： <b>下一个</b> （如果是） <b>没有选择</b> （只有if） <b>没有 loop</b> （重复） <b>一等数</b> （平行） 条件是平方括号： <code>[to‘lov ok]</code>."},
-   {"t":"BCE 标准 （BoundaryControlEntity）","d":"将对象分为三个角色： <b>边界</b> 接口或外部系统边界， <b>在Controle</b> 是一个情景的逻辑. <b>在实体中</b> 是一个存储的数据对象."}
+   {"t":"顺序图（Sequence）","d":"UML 的交互图：按<b>时间自上而下</b>的顺序展示参与者之间的消息。"},
+   {"t":"生命线（lifeline）","d":"参与者（执行者或对象）及其向下延伸的虚线。名称如：<code>:BuyurtmaController</code> 或 <code>b1:Buyurtma</code>。"},
+   {"t":"激活条（activation，execution specification）","d":"生命线上的细长矩形：在这段时间内对象正在工作，或在等待它所调用方法的返回。"},
+   {"t":"同步消息（synchronous）","d":"实心箭头的实线。发送方<b>一直等待</b>到收到返回：<code>tolovSorash(summa)</code>。"},
+   {"t":"异步消息（asynchronous）","d":"开放箭头的实线。发送方不等待，继续执行：<code>smsYubor(tel)</code> 被放入队列。"},
+   {"t":"返回消息（return / reply）","d":"带开放箭头的虚线：返回同步调用的结果。通常只写返回值：<code>tasdiq_id</code>。"},
+   {"t":"组合片段（combined fragment）","d":"框住一组消息的边框：<b>alt</b>（if–else）、<b>opt</b>（仅 if）、<b>loop</b>（循环）、<b>par</b>（并行）。条件写在方括号内：<code>[支付成功]</code>。"},
+   {"t":"BCE 模式（Boundary–Control–Entity）","d":"把对象分为三种角色：<b>Boundary</b>——界面或外部系统的边界；<b>Control</b>——控制场景的逻辑；<b>Entity</b>——持久化的数据对象。"}
   ]
   </script></div>
 </section>
@@ -716,7 +716,7 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表 11.1 顺序图符号</div>
   <table><thead><tr><th>元素</th><th>标志</th><th>何时使用</th></tr></thead><tbody>
-    <tr><td><b>生命线</b></td><td>矩形（或参与者小人）+ 向下的虚线</td><td>每个参与者一条；名称写作<code>名称:类</code>或<code>:Klass</code></td></tr>
+    <tr><td><b>生命线</b></td><td>矩形（或参与者小人）+ 向下的虚线</td><td>每个参与者一条；名称写作<code>名称:类</code>或<code>:类</code></td></tr>
     <tr><td><b>激活条</b></td><td>生命线上的细长矩形</td><td>对象执行方法或等待回应的时间段</td></tr>
     <tr><td><b>同步消息</b></td><td>实线加<b>实心</b>箭头</td><td>需要结果并等待结果：<code>zaxiralash()</code>、<code>tolovSorash()</code></td></tr>
     <tr><td><b>异步消息</b></td><td>实线加<b>开放式</b>箭头</td><td>“发后即忘”：短信、推送、投入队列的事件（event）</td></tr>
@@ -729,10 +729,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">BCE 模式</span><p>让顺序图保持整洁的最简单办法，是按三种角色从左到右排列参与者：参与者（actor）→ <b>Boundary</b>（界面、API、外部网关适配器）→ <b>Control</b>（驱动场景的控制器或服务）→ <b>Entity</b>（订单、预约、成绩等数据对象或其仓储）。规则是：<b>参与者只与 boundary 对话</b>，boundary 不直接访问 entity——一切都经由 control。这以后会直接演变为第11讲中的分层架构。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在序列图中，时间从左向右流动.","a":false,"e":"时间 <b>从上到下</b> 横向的箭头上的人站着."},
-   {"s":"给短信服务的消息通常是异步 （开放三角箭头）.","a":true,"e":"订单不再等待短信到达，而将消息放入队列中并继续进行."},
-   {"s":"一个序列图必须包含一个用例的所有可能的场景.","a":false,"e":"Odatda bitta diagramma — asosiy ssenariy; muhim muqobillar <code>alt</code>/<code>opt</code> bilan yoki alohida diagrammada beriladi."},
-   {"s":"同步消息的名称将成为接收类的方法.","a":true,"e":"<code>:OmborServis</code> ga kelgan <code>zaxiralash(tovarlar)</code> — class diagrammasida <code>OmborServis.zaxiralash()</code> metodi."}]
+  [{"s":"在顺序图中，时间从左向右流动。","a":false,"e":"时间<b>自上而下</b>流动。横轴上排列的是参与者。"},
+   {"s":"发给短信发送服务的消息通常画成异步消息（开放箭头）。","a":true,"e":"订单不会等待短信送达——消息进入队列，流程继续进行。"},
+   {"s":"一张顺序图必须涵盖一个用例的全部备选场景。","a":false,"e":"通常一张图表示主场景；重要的备选情况用 <code>alt</code>/<code>opt</code> 表示，或另画一张图。"},
+   {"s":"同步消息的名称以后会成为接收方类的方法。","a":true,"e":"发给 <code>:OmborServis</code> 的 <code>zaxiralash(tovarlar)</code>，在类图中就是 <code>OmborServis.zaxiralash()</code> 方法。"}]
   </script></div>
 </section>
 
@@ -757,7 +757,7 @@ code{color:var(--accent)}
     <li><div class="st-title">第一条消息来自参与者</div><p><code>1: rasmiylashtirish()</code>——买家 → SavatchaUI。参与者的消息总是发给界面；买家“无法调用”仓库服务。</p></li>
     <li><div class="st-title">控制器驱动场景</div><p><code>2: buyurtmaYarat(savat)</code> UI → Controller。然后控制器依次发送：<code>3: zaxiralash(tovarlar)</code> → 仓库，返回 <code>zaxira_ok</code>；<code>4: tolovSorash(summa)</code> → 网关，返回 <code>tasdiq_id</code>。两者都是同步的：没有结果就无法进入下一步。</p></li>
     <li><div class="st-title">无需等待的工作设为异步</div><p><code>5: smsYubor(buyurtma)</code> → BildirishnomaServis——开放式箭头。即使短信晚几秒到达，买家也应当立刻看到订单号。异步消息不画返回箭头。</p></li>
-    <li><div class="st-title">alt 片段：支付结果</div><p>把第 4 条消息之后的部分放进 <code>alt</code> 框：<code>[tasdiqlandi]</code>——发短信并返回订单号；<code>[rad etildi]</code>——向仓库发送 <code>zaxiraniBekorQil(tovarlar)</code>，并向 UI 返回“支付失败”。忘记第二个分区，正是真实项目中“预留挂起”错误的根源。</p></li>
+    <li><div class="st-title">alt 片段：支付结果</div><p>把第 4 条消息之后的部分放进 <code>alt</code> 框：<code>[支付成功]</code>——发短信并返回订单号；<code>[支付被拒]</code>——向仓库发送 <code>zaxiraniBekorQil(tovarlar)</code>，并向 UI 返回“支付失败”。忘记第二个分区，正是真实项目中“预留挂起”错误的根源。</p></li>
     <li><div class="st-title">沿调用链返回结果</div><p><code>buyurtma_raqami</code> Controller → UI，随后 UI 向买家显示“订单 №… 已受理”。每个激活条都以自己的返回消息结束。</p></li>
   </ol>
 
@@ -789,7 +789,7 @@ UI --&gt; Xaridor : natija ekrani
   <p><b>题目：</b>教师打开成绩单，为组内每位学生录入分数，然后点击“保存”。系统检查每个分数是否在 0–100 范围内并保存；如果分数低于 55，就向院系办公室发送一条异步消息。</p>
   <ol class="steps">
     <li><div class="st-title">参与方</div><p><b>教师</b> → <code>:QaydnomaUI</code> → <code>:BahoController</code> → <code>:BahoRepo</code>（entity 仓储）以及 <code>:DekanatXabar</code>。</p></li>
-    <li><div class="st-title">loop 片段</div><p>在 <code>loop [har bir talaba uchun]</code> 内部：<code>bahoSaqla(talaba_id, ball)</code> 由 UI 发给 Controller，<code>tekshir(ball)</code> 是控制器<b>发给自身的消息</b>（自消息：箭头回到自己的生命线），<code>saqla(baho)</code> 发给 Repo 并返回结果。</p></li>
+    <li><div class="st-title">loop 片段</div><p>在 <code>loop [针对每位学生]</code> 内部：<code>bahoSaqla(talaba_id, ball)</code> 由 UI 发给 Controller，<code>tekshir(ball)</code> 是控制器<b>发给自身的消息</b>（自消息：箭头回到自己的生命线），<code>saqla(baho)</code> 发给 Repo 并返回结果。</p></li>
     <li><div class="st-title">loop 内的 opt 片段</div><p><code>opt [ball &lt; 55]</code>：<code>qarzdorXabari(talaba_id)</code> → DekanatXabar，异步。<code>opt</code> 就是没有 else 分区的 <code>alt</code>；条件不满足时什么也不发生。</p></li>
     <li><div class="st-title">考虑一下优化</div><p>30 名学生意味着循环内要调用 30 次 <code>saqla()</code>。设计者在这里要问：能否用一次 <code>saqlaRoyxat(baholar)</code> 调用把它们全部发送出去？顺序图在代码写出之前就能暴露性能问题。</p></li>
   </ol>
@@ -824,37 +824,37 @@ UI --&gt; Xaridor : natija ekrani
   (function(){
     var w=document.getElementById('a11-seq'); if(!w) return;
     var SETS=[
-      {nom:'葡萄：订购',
-       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Bildirishnoma'],
-       E:[[0,1,'s','rasmiylashtirish()','演员只能与边界 （UI） 交谈，这就是剧本的起点.'],
-          [1,2,'s','buyurtmaYarat(savat)','它不执行逻辑，而是让控制器来操作.'],
-          [2,3,'s','zaxiralash(tovarlar)','商品必须先被消耗，否则资金就会流失，而产品也可能用完.'],
-          [3,2,'r','zaxira_ok','响应同步调用：备份成功.'],
-          [2,4,'s','tolovSorash(summa)','To‘lov zaxiradan keyin; natija kutiladi — sinxron.'],
-          [4,2,'r','tasdiq_id','锁返回的是交易的ID.'],
-          [2,5,'a','smsYubor(buyurtma)','不需要等待短信， 异步，没有回复.'],
-          [2,1,'r','buyurtma_raqami','控制器会响应 UI 的第二个调用.'],
-          [1,0,'r','已收到订单','用户界面向客户显示结果 第一个呼叫已关闭.']],
-       D:[[0,3,'s','zaxiralash()','层跳转：演员无法直接调用仓库服务 （BCE会被破坏）.'],
-          [1,4,'s','tolovSorash(summa)','用户界面不会直接进入支付口，而是在控制器上的支付逻辑.'],
-          [5,2,'r','yuborildi','无法为异步消息绘制回复箭头：控制器不会等待它.'],
-          [4,0,'r','chek','Shlyuz aktyor bilan diagrammada bevosita gaplashmaydi; natija kontroller orqali qaytadi.']]},
-      {nom:'诊所：预约时间',
+      {nom:'Uzum：下单',
+       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':通知'],
+       E:[[0,1,'s','rasmiylashtirish()','执行者只与 boundary（UI）交互——场景从这里开始。'],
+          [1,2,'s','buyurtmaYarat(savat)','UI 不处理业务逻辑，而是把工作交给控制器。'],
+          [2,3,'s','zaxiralash(tovarlar)','先预留商品，否则可能钱已扣而商品却卖完了。'],
+          [3,2,'r','zaxira_ok','同步调用的返回：库存预留成功。'],
+          [2,4,'s','tolovSorash(summa)','预留之后再支付；需要等待结果——同步。'],
+          [4,2,'r','tasdiq_id','网关返回交易标识符。'],
+          [2,5,'a','smsYubor(buyurtma)','无需等待短信——异步，无返回。'],
+          [2,1,'r','buyurtma_raqami','控制器返回对 UI 第 2 个调用的应答。'],
+          [1,0,'r','“订单已受理”','UI 向买家显示结果——第一个调用结束。']],
+       D:[[0,3,'s','zaxiralash()','越层：执行者不能直接调用仓库服务（违反 BCE）。'],
+          [1,4,'s','tolovSorash(summa)','UI 不直接访问支付网关——支付逻辑在控制器中。'],
+          [5,2,'r','yuborildi','异步消息不画返回箭头：控制器并不等待它。'],
+          [4,0,'r','chek','图中网关不直接与执行者交互；结果经控制器返回。']]},
+      {nom:'诊所：预约就诊',
        L:['Bemor',':YozilishUI',':NavbatCtrl',':JadvalRepo',':SMSShlyuz'],
-       E:[[0,1,'s','shifokorTanla(id, sana)','演员从界面开始.'],
-          [1,2,'s','boshVaqtlar(id, sana)','人工智能向控制器询问时间.'],
-          [2,3,'s','topBoshSlot(id, sana)','控制器从存储器 （实体） 中获取数据.'],
-          [3,2,'r','slotlar[]','返回一个空位列表.'],
-          [2,1,'r','slotlar[]','控制器会响应用户界面，而用户界面则会显示它们.'],
-          [0,1,'s','slotTanla(10:30)','患者选择时间第二次交互.'],
-          [1,2,'s','bandQil(slot)','在控制器上设置了占用逻辑 （不应同时注册两个患者）.'],
-          [2,3,'s','saqla(qabul)','接收记录将被保存.'],
-          [3,2,'r','qabul_id','创建了一个接收 ID.'],
-          [2,4,'a','sms(tel, matn)','提示：SMS 异步.'],
-          [2,1,'r','tasdiq','返回对 UI 的验证.']],
-       D:[[1,3,'s','saqla(qabul)','用户界面不能直接写入实体存储器.'],
-          [4,2,'r','ok','在SMS шлюз中发送异步消息  不预期回复.'],
-          [0,2,'s','bandQil(slot)','演员不会直接调用控制器.']]}
+       E:[[0,1,'s','shifokorTanla(id, sana)','执行者从界面开始操作。'],
+          [1,2,'s','boshVaqtlar(id, sana)','UI 向控制器请求空闲时间。'],
+          [2,3,'s','topBoshSlot(id, sana)','控制器从数据存储（entity）读取数据。'],
+          [3,2,'r','slotlar[]','返回空闲时段列表。'],
+          [2,1,'r','slotlar[]','控制器应答 UI，UI 将其显示出来。'],
+          [0,1,'s','slotTanla(10:30)','患者选择时间——第二次交互。'],
+          [1,2,'s','bandQil(slot)','预约逻辑在控制器中（两名患者不能约到同一时间）。'],
+          [2,3,'s','saqla(qabul)','保存预约记录。'],
+          [3,2,'r','qabul_id','新建预约的标识符。'],
+          [2,4,'a','sms(tel, matn)','提醒短信——异步。'],
+          [2,1,'r','tasdiq','向 UI 返回确认信息。']],
+       D:[[1,3,'s','saqla(qabul)','UI 不直接写入 entity 存储——校验在控制器中。'],
+          [4,2,'r','ok','发给短信网关的是异步消息——不等待返回。'],
+          [0,2,'s','bandQil(slot)','执行者不直接调用控制器。']]}
     ];
     var cur=0, placed=[], timer=null, checked=null;
     var tabs=w.querySelector('.a11-tabs'), box=w.querySelector('.a11-svg'), pool=w.querySelector('.a11-pool'), fb=w.querySelector('.a11-fb'), sc=w.querySelector('.a11-sc');
@@ -878,7 +878,7 @@ UI --&gt; Xaridor : natija ekrani
         var cls='a11-m'+(checked&&checked[k]===false?' bad':'');
         s+='<g class="'+cls+'" data-k="'+k+'"><line x1="'+a+'" y1="'+y+'" x2="'+(b+d*2)+'" y2="'+y+'" stroke-width="1.6" '+st+'/>';
         s+='<text x="'+((a+b)/2)+'" y="'+(y-6)+'" fill="'+(c[2]==='r'?'#AFC6E2':'#EAF4FF')+'" text-anchor="middle">'+(k+1)+': '+esc(c[3])+'</text></g>'; });
-      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Pastdagi kartochkalarni vaqt tartibida bosing</text>';
+      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">按时间顺序点击下方卡片</text>';
       box.innerHTML=s+'</svg>';
     }
     function render(){
@@ -887,25 +887,25 @@ UI --&gt; Xaridor : natija ekrani
       order().forEach(function(id){ if(placed.indexOf(id)>=0) return; left++; var c=card(id), b=document.createElement('button'); b.type='button'; b.className='a11-c';
         b.innerHTML=esc(S.L[c[0]])+' → '+esc(S.L[c[1]])+' : <b>'+esc(c[3])+'</b> <i>('+TUR[c[2]]+')</i>';
         b.onclick=function(){ stop(); placed.push(id); checked=null; render(); }; pool.appendChild(b); });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">没有卡片了. 点击"查看".</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">卡片已用完。请点击“检查”。</span>';
       draw();
     }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
     w.querySelector('.a11-chk').onclick=function(){
       stop(); var S=SETS[cur], ok=0, msg=[], nE=S.E.length, usedD=0; checked=[];
       placed.forEach(function(id,k){ var c=card(id);
-        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'» — chalg‘ituvchi: '+c[4]); return; }
+        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'号箭头 «'+c[3]+'» ——干扰项： '+c[4]); return; }
         var j=+id.slice(1);
         var good=(k<nE && S.E[k][0]===c[0] && S.E[k][1]===c[1] && S.E[k][3]===c[3]);
         checked.push(good);
-        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'正确的消息，但位置错误：u '+(j+1)+'-bo‘lishi kerak. '+c[4]); } });
+        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'号箭头 «'+c[3]+'» 是正确的消息，但位置不对：它应排在第 '+(j+1)+'位。 '+c[4]); } });
       var miss=nE-placed.filter(function(id){ return id.charAt(0)==='e'; }).length;
       sc.textContent=ok+' / '+nE; draw();
-      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Ajoyib! Ssenariy to‘liq va izchil: har bir sinxron chaqiruv javob bilan yopilgan, qatlam sakrashlari yo‘q. Endi «Ijro»ni bosib, faollik qanday zanjir bo‘lib o‘tishini kuzating.'; }
-      else { fb.innerHTML=(miss?'缺少正确的消息： '+miss+' ta.<br>':'')+msg.join('<br>'); }
+      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: 太棒了！场景完整且连贯：每个同步调用都有返回闭合，没有越层调用。现在点击“执行”，观察激活如何沿链条传递。'; }
+      else { fb.innerHTML=(miss?'缺少的正确消息数： '+miss+' ta.<br>':'')+msg.join('<br>'); }
     };
     w.querySelector('.a11-play').onclick=function(){
-      stop(); if(!placed.length){ fb.textContent='首先在图表中添加消息.'; return; }
+      stop(); if(!placed.length){ fb.textContent='请先向图中添加消息。'; return; }
       var k=0, S=SETS[cur];
       function step(){ var gs=box.querySelectorAll('g.a11-m');
         gs.forEach(function(g,i){ g.classList.remove('on','dim'); if(i>k) g.classList.add('dim'); if(i===k) g.classList.add('on'); });
@@ -921,10 +921,10 @@ UI --&gt; Xaridor : natija ekrani
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="检验消息的逻辑"><script type="application/json">
-  [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"顾客会有什么感受？","o":["按下\"发送\"，屏幕将会被关闭10秒","没有任何内容的背景模式","创建订单两次","无法发送任何短信"],"a":0},"result":"显示屏 <b>在等待</b>： 在控制器等待短信回复之前，它不会将数字返回UI.","why":"同步消息  在发送方的活动被封锁后继续进行，直到收到回复. 外部缓慢服务会停止整个链条.","more":"解决方案是异步消息，这是第12讲中数据交换方法的实用原因."},
-   {"t":"被遗忘的 alt 部分","task":"<p>在图表中 <code>alt [to‘lov ok]</code> 是的，但是 <code>[else]</code> 没有划线的部分.程序员根据图表编写了代码.</p>","predict":{"q":"如果赎金被拒绝，存储库中的钱会怎么样？","o":["商品将被关闭或删除","自动取消","Xaridorga yetkaziladi","存储器自动清理"],"a":0},"result":"备份时间 <b>挂在上面</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"这种错误在测试阶段 （第14讲） 能够被检测到，但在图表上更便宜."},
-   {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"最大的问题是什么？","o":["业务规则 （限制，折扣，检查） 将扩散到 UI","图表不会很漂亮","存储服务无法工作","矢印保持长"],"a":0},"result":"逻辑表示 <b>它们会散落</b> 手机应用程序，网站和收银台每一个都会单独复制它.","why":"根据BCE规则，边界只与控制器交谈. 控制器是场景规则的唯一位置.","more":"这就是第11讲的\"低依赖，高内部统一\"原理."},
-   {"t":"在循环中调用","task":"<p>HEMIS diagrammasida <code>loop [har bir talaba]</code> ichida <code>saqla(baho)</code> — ma’lumotlar bazasiga alohida so‘rov. Guruhda 30 talaba, fakultetda bir vaqtda 200 o‘qituvchi.</p>","predict":{"q":"设计师从图表中得到的结论是什么？","o":["有时需要存储 （单次调用） 太多的数据包","没有问题，循环很漂亮","需要减少学生数量","需要用 alt 替换循环"],"a":0},"result":"30 × 200 = <b>6000</b> ta so‘rov bir vaqtda — paketli <code>saqlaRoyxat(baholar)</code> yaxshiroq.","why":"Sequence diagramma xabarlar sonini ko‘rinadigan qiladi; loop ichidagi tashqi chaqiruv — unumdorlik xavfining belgisi.","more":"这与非功能性要求 （实践7） 相联系： 在会议结束时，保持记录2秒."}]
+  [{"t":"同步短信","task":"<p>设计者把 <code>smsYubor()</code> 消息画成了同步消息。短信服务商有时 8–10 秒没有响应。</p>","predict":{"q":"买家会有什么感受？","o":["点击“下单”后屏幕“卡住”长达 10 秒","毫无感觉——短信在后台发送","订单被创建两次","短信根本发不出去"],"a":0},"result":"屏幕<b>一直等待</b>：控制器在收到短信响应之前不会把订单号返回给 UI。","why":"同步消息意味着发送方的激活条会持续到返回为止。缓慢的外部服务会拖住整个链条。","more":"解决办法是异步消息（队列、事件）。这正是第12讲中各种数据交换方式的实际意义。"},
+   {"t":"被遗忘的 alt 分支","task":"<p>图中有 <code>alt [支付成功]</code>，但没有画出 <code>[else]</code> 部分。程序员照着图写了代码。</p>","predict":{"q":"支付被拒后，仓库中的预留库存会怎样？","o":["一直处于预留状态——商品从销售中“消失”","自动取消","送到买家手中","仓库会自行清理"],"a":0},"result":"预留库存<b>被悬挂</b>。","why":"图中没有画出的流程，代码里也不会有。<code>zaxiraniBekorQil()</code> 本应出现在 else 部分。","more":"这类错误在测试阶段（第14讲）可由“异常场景”测试发现——但在图上发现要便宜得多。"},
+   {"t":"跨层调用","task":"<p><code>:SavatchaUI</code> 直接调用 <code>:OmborServis.zaxiralash()</code>，绕过了控制器。</p>","predict":{"q":"最大的问题是什么？","o":["业务规则（限额、折扣、校验）散落到 UI 中","图画出来不美观","仓库服务会无法运行","箭头会变得很长"],"a":0},"result":"逻辑<b>四处分散</b>——移动应用、网页和收银台各自重复实现一遍。","why":"BCE 规则：boundary 只与 control 交互。控制器是场景规则的唯一归属地。","more":"这就是第11讲“低耦合、高内聚”原则在图中的体现。"},
+   {"t":"loop 中的调用","task":"<p>在某 HEMIS 图中，<code>loop [对每个学生]</code> 内有 <code>saqla(baho)</code>——每次单独查询一次数据库。班级有 30 名学生，全系同时有 200 位教师在操作。</p>","predict":{"q":"设计者应从图中得出什么结论？","o":["数据库查询次数过多——需要批量保存（一次调用）","没有问题，loop 画得很漂亮","需要减少学生人数","需要把 loop 换成 alt"],"a":0},"result":"30 × 200 = 同时 <b>6000</b> 次查询——批量的 <code>saqlaRoyxat(baholar)</code> 更好。","why":"顺序图让消息数量一目了然；loop 中的外部调用是性能风险的信号。","more":"这与非功能需求（第7次实践课）相关联：“期末成绩单应在 2 秒内保存”。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -946,42 +946,42 @@ UI --&gt; Xaridor : natija ekrani
   <p class="lead-p">7 道题由易到难。第 1–6 题自动批改，第 7 题是你项目的交互模型。</p>
 
   <div class="w-match" data-title="1. 符号及其含义"><script type="application/json">
-  [["一条连续的直线，三个","同步消息： 发送者正在等待回复"],
-   ["连续线，一个开放的三角形","异步消息： 发送者不会等待"],
-   ["一条直线，一个开放的三角形","javob (return) xabari"],
-   ["生命线上的薄长方形","活动区块  对象正在运行"],
-   ["生命线末尾的X","对象的销毁"],
-   ["一只小子回到了生命线","自发消息： 内部方法"],
-   ["Ramka «ref»","链接到其他序列图"],
-   ["Ramka «par»","同时执行的消息组"]]
+  [["实线，实心箭头","同步消息：发送方等待返回"],
+   ["实线，开放箭头","异步消息：发送方不等待"],
+   ["虚线，开放箭头","返回（return）消息"],
+   ["生命线上的细长矩形","激活条——对象正在工作"],
+   ["生命线末端的 X","对象被销毁"],
+   ["返回自身生命线的箭头","自调用消息（self-message）：内部方法"],
+   ["“ref”框","对另一张顺序图的引用"],
+   ["“par”框","同时执行的消息组"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 需要哪种片段？"><script type="application/json">
-  [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"每个元素的重复是循环."},
-   {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"只有一个条件分数，没有else."},
-   {"q":"诊所：一旦检测结果准备好，患者会同时收到短信和医生的推送通知.","o":["par","loop","opt","alt"],"a":0,"e":"两个独立的流是平行对."},
-   {"q":"总结：如果分数≥55，则已过状态，否则将被添加到欠款名单中.","o":["alt","opt","par","loop"],"a":0,"e":"两个替代路径是 alt （ifelse）."},
-   {"q":"支付的过程在另一个图中详细描述，只需要点击它.","o":["ref","alt","par","opt"],"a":0,"e":"ref 互动使用：重用其他图表."},
-   {"q":"快递应用程序每30秒向服务器查询订单的状态，直到订单到达.","o":["loop","par","alt","opt"],"a":0,"e":"重复 循环 [状态≠实现] 直到条件满足."}]
+  [{"q":"汽车站：对乘客所选的每个座位都检查 <code>bandmi(orin)</code>。","o":["loop","alt","opt","par"],"a":0,"e":"对每个元素重复执行——loop。"},
+   {"q":"Uzum：如果输入了优惠码，就调用 <code>chegirmaHisobla(kod)</code>；否则什么也不发生。","o":["opt","alt","loop","ref"],"a":0,"e":"只有一个条件分区，没有 else——opt。"},
+   {"q":"诊所：化验结果出来后，同时给患者发短信、给医生发推送通知。","o":["par","loop","opt","alt"],"a":0,"e":"两个独立的流程并行——par。"},
+   {"q":"HEMIS：分数 ≥ 55 则状态为“通过”，否则加入欠考名单。","o":["alt","opt","par","loop"],"a":0,"e":"两条备选路径——alt（if–else）。"},
+   {"q":"“执行支付”流程已在另一张图中详细画出，这里只需引用它。","o":["ref","alt","par","opt"],"a":0,"e":"ref——interaction use：复用另一张图。"},
+   {"q":"快递员应用每 30 秒向服务器查询一次订单状态，直到订单送达。","o":["loop","par","alt","opt"],"a":0,"e":"重复直到条件满足——loop [状态 ≠ 已送达]。"}]
   </script></div>
 
   <div class="w-order" data-title="3. 从用例到顺序图：步骤顺序"><script type="application/json">
-  ["选择一个用例和其中的一个情景",
-   "从左到右排序 BCE，从场景中分离参与者",
-   "将演员的第一个消息绘制为边界",
-   "按时间顺序添加脚本步骤作为消息",
-   "选择每个邮件的同步或异步类型并插入回复",
-   "用 alt， opt 和 loop 片段包裹决策和重复",
-   "检查连续性，将消息与类图中的方法进行比较"]
+  ["选定一个用例及其一个场景",
+   "从场景中找出参与者，并按 BCE 从左到右排列",
+   "画出执行者发给 boundary 的第一条消息",
+   "按时间顺序把场景步骤添加为消息",
+   "为每条消息选择同步或异步类型，并补上返回",
+   "用 alt、opt、loop 片段包住判断和循环",
+   "将消息与类图中的方法对照，检查一致性"]
   </script></div>
 
   <div class="w-tf" data-title="4. 这张图有错误吗？"><script type="application/json">
-  [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
-   {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
-   {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
-   {"s":"Bitta xabar nomi diagrammada <code>tolovSorash()</code>, class diagrammasida esa <code>payRequest()</code> — muammo emas.","a":false,"e":"模型必须是连续的：一个方法一个名称.否则，可追溯性会丧失."},
-   {"s":"序列图显示了系统组件之间的信息，而不是演员按下哪个键.","a":true,"e":"Diagramma — ob’ektlar suhbati; tugma va ekran dizayni — 16-amaliydagi interfeys mavzusi."},
-   {"s":"如果一个对象是在写作过程中被创建的，那么它的生命线是从\"创建\"消息开始的地方，而不是在图表上方.","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
+  [{"s":"执行者“收银员”直接调用 <code>:ChiptaRepo.saqla()</code>——这很正常。","a":false,"e":"执行者只与 boundary（收银界面）交互；访问仓储要经过控制器。"},
+   {"s":"异步消息 <code>pushYubor()</code> 之后必须画返回箭头。","a":false,"e":"异步消息没有返回；如果需要结果，结果会以另一条异步消息（callback）的形式到达。"},
+   {"s":"<code>tekshir(ball)</code> 可以画成控制器发给自己的消息。","a":true,"e":"self-message 是对象的内部方法；它的激活条叠放在主激活条之上。"},
+   {"s":"同一条消息在顺序图中叫 <code>tolovSorash()</code>，在类图中叫 <code>payRequest()</code>——这不成问题。","a":false,"e":"模型必须一致：一个方法，一个名称。否则可追溯性（traceability）就会丧失。"},
+   {"s":"顺序图展示的不是执行者按了哪个按钮，而是系统各部分之间的消息。","a":true,"e":"图描述的是对象之间的对话；按钮和界面设计是第16次实践课的界面主题。"},
+   {"s":"如果对象是在场景进行中创建的，它的生命线不是从图的顶端开始，而是从“create”消息到达处开始。","a":true,"e":"例如，<code>b1:Buyurtma</code> 矩形画在 <code>buyurtmaYarat()</code> 箭头所在的高度。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. 消息统计" data-desc="第一行是消息数 n，接下来 n 行是消息：«kimdan;kimga;tur;nom»（tur 为 sync、async 或 return）。输出三行：«sync: X»、«async: Y»、«return: Z»。" data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
@@ -991,7 +991,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # turlarni sanang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"faqat asinxron"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"仅异步"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {"sync": 0, "async": 0, "return": 0}
@@ -1009,7 +1009,7 @@ stek = []
 for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"birinchi chaqiruv yopilmagan"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"tartib buzilgan"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async e’tiborsiz"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"asinxronga javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"第一个调用未结束"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"顺序错乱"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"忽略 async"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"对异步调用的回复"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 stek = []
@@ -1075,7 +1075,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # sync va async xabarlarni kimga.lstrip(":") klassiga qo‘shing
     </script>
-    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return metod emas"}]</script>
+    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return 不是方法"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 metodlar = {}
@@ -1095,11 +1095,11 @@ for klass in sorted(metodlar):
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"序列图的垂直轴表示什么？","o":["时间： 上向下","Ishtirokchilar ro‘yxatini","Ma’lumotlar hajmini","Qatlamlar ierarxiyasini"],"a":0,"e":"纵向的是谁，垂直的是什么时候."},
-   {"q":"如何绘制\"发送和等待\"信息？","o":["连续线，一个开放的三角形","一条连续的直线，三个","一条直线，一个开放的三角形","双向箭头"],"a":0,"e":"Asinxron xabar — ochiq uch; to‘ldirilgan uch — sinxron, uzuq chiziq — javob."},
-   {"q":"什么是ECB的默认消息 <b>是的</b>?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Yo‘lovchi → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary faqat control bilan gaplashadi; aktyor faqat boundary bilan."},
-   {"q":"哪个片段显示了成功和被拒绝的赎金两种信息流？","o":["alt","opt","loop","par"],"a":0,"e":"两个相互排斥的部分 alt."},
-   {"q":"<code>:OmborServis</code> hayot chizig‘iga <code>zaxiralash(tovarlar)</code> sinxron xabari keladi. Class diagrammasida bu nima bo‘ladi?","o":["OmborServis klassining <code>zaxiralash()</code> metodi","命令Controller类的属性","这是一个 OmborService 类的属性","单独的存储类"],"a":0,"e":"消息变成了接收者的操作. 序列和类图的连续性."}]
+  [{"q":"顺序图的纵轴表示什么？","o":["时间——自上而下","参与者列表","数据量","分层结构"],"a":0,"e":"横向表示“谁”，纵向表示“何时”。"},
+   {"q":"“发出后不等待”的消息怎么画？","o":["实线，开放箭头","实线，实心箭头","虚线，开放箭头","双向箭头"],"a":0,"e":"异步消息用开放箭头；实心箭头表示同步，虚线表示返回。"},
+   {"q":"按 BCE 模式，哪条消息是<b>正确的</b>？","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>乘客 → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"boundary 只与 control 交互；执行者只与 boundary 交互。"},
+   {"q":"支付成功和支付被拒两种不同的消息流用哪种片段表示？","o":["alt","opt","loop","par"],"a":0,"e":"两个互斥的分区——alt。"},
+   {"q":"同步消息 <code>zaxiralash(tovarlar)</code> 到达 <code>:OmborServis</code> 的生命线。它在类图中是什么？","o":["OmborServis 类的 <code>zaxiralash()</code> 方法","BuyurtmaController 类的属性","OmborServis 类的属性","一个单独的“zaxiralash”类"],"a":0,"e":"消息成为接收方的操作——这就是顺序图与类图的一致性。"}]
   </script></div>
 </section>
 
@@ -1121,18 +1121,18 @@ for klass in sorted(metodlar):
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“学习 UML 图的主要类型并编写实践示例”</b>（10 学时）。本次实践课完成其中交互图部分：为你所选变体中的一个用例绘制<b>基本场景的顺序图</b>（至少 8 条消息、一个 <code>alt</code>、一个 <code>opt</code> 或 <code>loop</code>），为备选场景画第二张图或一个 <code>alt</code> 分区，并根据消息编制“类 → 方法”表。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["公交车站： 网上购票 选择航班，预订座位，付款 （通过验证），发送QR-ticket.",
-   "诊所：取消接待患者取消了接待，空缺时间，发短信给排队的病人.",
-   "学生提交申请，由院长批准，并创建付款票.",
-   "葡萄： 返货 买方发送请求，卖方确认，退款 （支付/点击），库存余额恢复.",
-   "银行应用程序：卡支付 收件人的验证，SMS码 （循环：3次尝试），转账和通知.",
-   "图书馆： 预订书籍 查索目录，检查副本 （下方），预订和提醒.",
-   "送餐：提供菜，餐厅的确认，派出快递员 （两者为餐馆和快递员），情况监测.",
-   "酒店： 房间预订 日期空房，提前付款，取消政策 （opt）.",
-   "公共服务门户：获取资料通过OneID登录，查询注册表，创建和发送PDF.",
-   "汽车课程：实践驾驶报名 教练表，机动车的繁忙情况，碰撞时提供其他时间 （下）.",
-   "药房网络：处方销售 处方检查，余额 （多个分支机构，循环），支票和税务信息.",
-   "公共交通卡：在线填写卡 查看卡号，支付，更新余额，与验证器同步 （非同步）."]
+  ["汽车站：“在线购票”——选班次、锁座、支付（含被拒情况）、发送二维码车票。",
+   "诊所：“取消预约”——患者取消预约，时段释放，给下一位候补患者发短信。",
+   "HEMIS：“补考申请”——学生提交申请，院系办公室批准，生成缴费单。",
+   "Uzum：“商品退货”——买家提交请求，卖家确认，退款（Payme/Click），恢复库存。",
+   "银行应用：“银行卡转账”——核验收款人、短信验证码（loop：3 次尝试）、转账和通知。",
+   "图书馆：“预约图书”——目录检索、检查副本是否被占用（alt）、预约和提醒。",
+   "外卖配送：“下单”——餐厅确认、指派骑手（par：同时通知餐厅和骑手）、状态跟踪。",
+   "酒店：“预订客房”——按日期查空房、预付款、取消政策（opt）。",
+   "政务服务门户：“办理证明”——通过 OneID 登录、查询登记库、生成并发送 PDF。",
+   "驾校：“预约实车练习”——教练排班、车辆占用情况，冲突时推荐其他时间（alt）。",
+   "连锁药店：“处方药销售”——核验处方、库存（多家门店，loop）、小票及报税数据。",
+   "公交卡：“在线充值”——校验卡号、支付、更新余额、同步到验票机（异步）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1329,7 +1329,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1343,7 +1343,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1352,7 +1352,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

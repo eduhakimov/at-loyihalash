@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"The functional requirement (FR)","d":"The system responds to a specific input or event <b>what to do</b> A statement that identifies the need for: Service ... condition."},
-   {"t":"EARS","d":"Easy Approach to Requirements Syntax A way of writing requirements with five simple syntactic templates (A. Mavin et al., 2009)."},
-   {"t":"User story","d":"Agile style requirement: I &lt;role&gt; as: &lt;purpose&gt;I want to be able &lt;profit&gt;»."},
-   {"t":"The acceptance criteria","d":"Conditions that verify a story's completion, often in the form Given When Then."},
-   {"t":"Use case specification","d":"The text of the interaction between an actor and a system to achieve a goal: precondition, mainstream, alternative streams, next condition."},
-   {"t":"INVEST","d":"The criteria for a good story are Independent , Negotiable , Valuable , Estimable , Small , Testable ."},
-   {"t":"Tekshiriladiganlik (verifiability)","d":"The ability to determine whether a requirement has been met by an objective test, observation or measurement."},
-   {"t":"Atomarlik","d":"One requirement one action. Two functions associated with and are separated into two requirements."},
-   {"t":"CRUD matritsasi","d":"This is a table of objects × actions (Create, Read, Update, Delete). Blank cells show the functions that were omitted."},
-   {"t":"The Observability Matrix (OMM)","d":"A table linking requirements to source, design elements and test cases."}
+   {"t":"Functional requirement (FR)","d":"A statement defining <b>what</b> the system must do in response to a particular input or event: “The system shall …”."},
+   {"t":"EARS","d":"Easy Approach to Requirements Syntax — a method of writing requirements with five simple syntax templates (A. Mavin et al., 2009)."},
+   {"t":"User story","d":"An Agile-style requirement: “As a &lt;role&gt;, I want &lt;a goal&gt; so that &lt;benefit&gt;”."},
+   {"t":"Acceptance criteria","d":"Conditions that check whether the story is done. Often written as Given – When – Then."},
+   {"t":"Use case specification","d":"A text of the interactions between actor and system to reach a goal: precondition, main flow, alternative flows, postcondition."},
+   {"t":"INVEST","d":"Criteria of a good story: Independent, Negotiable, Valuable, Estimable, Small, Testable."},
+   {"t":"Verifiability","d":"The possibility of establishing by an objective test, review or measurement that a requirement is met."},
+   {"t":"Atomicity","d":"One requirement — one behaviour. Two functions joined by “and” are split into two requirements."},
+   {"t":"CRUD matrix","d":"A table of objects × operations (Create, Read, Update, Delete). Empty cells reveal forgotten functions."},
+   {"t":"Requirements traceability matrix (RTM)","d":"A table linking requirements to their sources, design elements and test cases."}
   ]
   </script></div>
 </section>
@@ -666,7 +666,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 6.1. EARS templates (adapted)</div>
-  <table><thead><tr><th>Template</th><th>Composition of</th><th>Example (university IS)</th></tr></thead><tbody>
+  <table><thead><tr><th>Template</th><th>Structure</th><th>Example (university IS)</th></tr></thead><tbody>
     <tr><td><b>Ubiquitous</b></td><td>The system shall &lt;response&gt;.</td><td>The system shall record the teacher who entered each grade and the time of entry.</td></tr>
     <tr><td><b>Event-driven</b></td><td>When &lt;event&gt;, the system shall &lt;response&gt;.</td><td>When a teacher closes a grade sheet, the system shall block editing of its grades.</td></tr>
     <tr><td><b>State-driven</b></td><td>While &lt;state&gt;, the system shall &lt;response&gt;.</td><td>While the exam session is in progress, the system shall show a student with academic debts the button for applying to retake.</td></tr>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"The system should show the student its ratings Fully ready functional demand.","a":false,"e":"What are the estimates, what period, in what order, what is the estimate for re-submission?"},
-   {"s":"If ... then the ... template is used to record undesirable situations.","a":true,"e":"The unwanted behavior template from EARS."},
-   {"s":"Writing three functions with and in a single request shortens the document, and is good practice.","a":false,"e":"The atomicity is broken: if one function is done and the other isn't, is the requirement fulfilled? unclear."},
-   {"s":"A user story is incomplete without acceptance criteria.","a":true,"e":"Criteria are what make a story testable."}]
+  [{"s":"“The system must show students their grades” is a fully finished functional requirement.","a":false,"e":"Which grades, which period, in what order, which grade after a retake? It cannot be tested."},
+   {"s":"The “If … then …” template is used to write unwanted cases.","a":true,"e":"The “unwanted behaviour” template of EARS."},
+   {"s":"Writing three functions with “and” in one requirement shortens the document and is good practice.","a":false,"e":"Atomicity is broken: if one function works and another does not, whether the requirement is “met” is unclear."},
+   {"s":"A user story is incomplete without acceptance criteria.","a":true,"e":"The criteria make the story testable."}]
   </script></div>
 </section>
 
@@ -745,28 +745,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a06-ears'); if(!w) return;
     var p=w.querySelector('.a06-p'), c=w.querySelector('.a06-c'), r=w.querySelector('.a06-r'), out=w.querySelector('.a06-out'), cl=w.querySelector('.a06-cl'), t=w.querySelector('.a06-t'), lint=w.querySelector('.a06-lint'), sc=w.querySelector('.a06-sc');
-    var LBL=['(bu shablonda shart yo‘q)','Qachon … (hodisa)','… davomida (holat)','If ... (undesirable condition)','... if it exists (properties)'];
+    var LBL=['(this template has no condition)','When … (event)','While … (state)','If … (unwanted case)','Where … is present (feature)'];
     function gen(){ var k=+p.value, cv=c.value.trim(), rv=r.value.trim(); cl.textContent=LBL[k]; c.disabled=(k===0);
-      var s= k===0 ? 'Tizim '+rv+' shart.' : k===1 ? 'Qachon '+cv+', tizim '+rv+' shart.' : k===2 ? cv+' davomida tizim '+rv+' shart.' : k===3 ? 'Agar '+cv+', unda tizim '+rv+' shart.' : cv+' if available, the system '+rv+' shart.';
+      var s= k===0 ? 'The system '+rv+' must.' : k===1 ? 'When '+cv+', the system '+rv+' must.' : k===2 ? cv+' , the system '+rv+' must.' : k===3 ? 'Agar '+cv+', then the system '+rv+' must.' : cv+' is present, the system '+rv+' must.';
       s=s.charAt(0).toUpperCase()+s.slice(1); out.textContent=s; return s; }
     [p,c,r].forEach(function(x){ x.addEventListener('input',gen); x.addEventListener('change',gen); });
     w.querySelector('.a06-copy').onclick=function(){ t.value=gen(); run(); };
-    var NOANIQ=['tez','qulay','oson','yaxshi','ko‘p','kam','zamonaviy','chiroyli','optimal','tushunarli','moslashuvchan','samarali','foydalanuvchiga do‘stona','imkon qadar','zarur bo‘lsa','odatda'];
+    var NOANIQ=['tez','qulay','oson','yaxshi','many','kam','zamonaviy','chiroyli','optimal','tushunarli','moslashuvchan','samarali','user-friendly','imkon qadar','if needed','odatda'];
     function run(){ var s=t.value.trim(), lo=s.toLowerCase(), rs=[], ball=100;
       function add(ok,txt,j){ rs.push('<div>'+(ok?'✓ ':'✗ ')+txt+'</div>'); if(!ok) ball-=j; }
       var found=NOANIQ.filter(function(x){ return new RegExp('(^|[^a-z‘’])'+x.replace(/ /g,'\\s+')+'($|[^a-z‘’])').test(lo); });
-      add(!found.length, found.length?'Noaniq so‘zlar: «'+found.join('», «')+'Replace them with a measurable value.':'There are no definite words.',15*Math.min(found.length,3));
+      add(!found.length, found.length?'Vague words: “'+found.join('», «')+'” — replace them with a measurable value.':'There are no vague words.',15*Math.min(found.length,3));
       var vaCount=(lo.match(/(^|\s)va(\s|$)/g)||[]).length;
-      add(vaCount<2, vaCount>=2?'«va» '+vaCount+' So, if you want to be atomic, then the demand is not atomic.':'Atomicity: and not much.',15);
-      add(/(shart|kerak|majbur)/.test(lo),'Majburiylik so‘zi ('+(/(shart|kerak|majbur)/.test(lo)?'bor':'no Add a requirement or a need')+').',10);
-      add(/(^|\s)tizim/.test(lo),'Subyekt «tizim» '+(/(^|\s)tizim/.test(lo)?'ko‘rsatilgan.':'who does it?'),10);
-      add(!/(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo), /(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo)?'Open list ( and so on, kabi, ...) complete the list.':'There is no open list.',15);
+      add(vaCount<2, vaCount>=2?'“and” '+vaCount+' times — the requirement is not atomic, split it.':'Atomicity: not too many “and”s.',15);
+      add(/(shart|kerak|majbur)/.test(lo),'Obligation word ('+(/(shart|kerak|majbur)/.test(lo)?'bor':'none — add “shall” or “must”')+').',10);
+      add(/(^|\s)tizim/.test(lo),'The subject “the system” '+(/(^|\s)tizim/.test(lo)?'specified.':'not specified — who performs it?'),10);
+      add(!/(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo), /(va hokazo|va h\.k|kabi|\.\.\.|…)/.test(lo)?'An open list (“and so on”, “such as”, “…”) — list everything in full.':'There is no open list.',15);
       var vaqtSoz=/(darhol|tezda|vaqtida|kechikmasdan|tez)/.test(lo), raqam=/\d/.test(lo);
-      add(!(vaqtSoz&&!raqam), (vaqtSoz&&!raqam)?'It has a time word but no number, so put the measurement in 5 seconds, like this.':'Time expressions are either dimensional or nondimensional.',10);
+      add(!(vaqtSoz&&!raqam), (vaqtSoz&&!raqam)?'There is a time word but no number — add a measure such as “within 5 seconds”.':'Time expressions are measurable or absent.',10);
       var soz=s.split(/\s+/).filter(Boolean).length;
-      add(soz>=6&&soz<=40, soz<6?'Juda qisqa ('+soz+' The word) is missing context.':soz>40?'Juda uzun ('+soz+' is the number of words in a word.':'Uzunlik me’yorda ('+soz+' so‘z).',10);
-      add(!/(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo), /(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo)?'Convert the wish form (to be) system ... to the condition form.':'No request form is used.',5);
-      ball=Math.max(0,ball); sc.textContent=ball+' / 100'; lint.innerHTML=rs.join('')+(ball>=85?'<div style="color:var(--ok);margin-top:6px"><b>Demand is quality.</b> Now write a test script for it.</div>':'');
+      add(soz>=6&&soz<=40, soz<6?'Too short ('+soz+' word(s)) — context is missing.':soz>40?'Too long ('+soz+' word(s)) — split it up.':'Length is within the norm ('+soz+' words).',10);
+      add(!/(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo), /(bo‘lsin|qilinsin|ko‘rsatilsin)/.test(lo)?'Wish form (“let it be”) — change it to the “the system shall …” form.':'No wish form is used.',5);
+      ball=Math.max(0,ball); sc.textContent=ball+' / 100'; lint.innerHTML=rs.join('')+(ball>=85?'<div style="color:var(--ok);margin-top:6px"><b>The requirement is of good quality.</b> Now write a test scenario for it.</div>':'');
     }
     w.querySelector('.a06-run').onclick=run;
     gen(); run();
@@ -829,16 +829,16 @@ code{color:var(--accent)}
     var w=document.getElementById('a06-crud'); if(!w) return;
     var O=['Talaba','Fan','Baho','Qaydnoma'], A=['C','R','U','D'];
     var KEY={'Talaba':'CR','Fan':'C','Baho':'CRU','Qaydnoma':'RU'};
-    var GAP={'Talaba-U':'What if the student\'s last name or group changes?','Talaba-D':'If a student is excluded, it may be necessary to scale the state (U) rather than delete.','Fan-R':'No one can see the list of subjects How does a teacher find their subject?','Fan-U':'If the title or credit of a science is wrong, it can\'t be corrected.','Qaydnoma-C':'Who creates the notebook, and when?','Baho-D':'There is no rule to delete or undo an incorrect value.'};
+    var GAP={'Talaba-U':'What if a student\'s surname or group changes? (There is no U)','Talaba-D':'If a student is expelled, you may need not deletion but changing the status to “expelled” (U).','Fan-R':'Nobody can view the list of courses — how does a teacher find their own course?','Fan-U':'If there is an error in a course name or credits, it cannot be corrected.','Qaydnoma-C':'Who creates the grade sheet and when? Is it automatic?','Baho-D':'There is no rule for deleting or cancelling a wrongly entered grade.'};
     var st={}, tb=w.querySelector('.a06-tb'), fb=w.querySelector('.a06-cfb');
-    function build(){ var h='<table><thead><tr><th>Obyekt</th>'+A.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr></thead><tbody>';
+    function build(){ var h='<table><thead><tr><th>Object</th>'+A.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr></thead><tbody>';
       O.forEach(function(o){ h+='<tr><th>'+o+'</th>'+A.map(function(a){ return '<td><button type="button" data-k="'+o+'-'+a+'" class="'+(st[o+'-'+a]?'on':'')+'">'+(st[o+'-'+a]?a:'·')+'</button></td>'; }).join('')+'</tr>'; });
       tb.innerHTML=h+'</tbody></table>';
       tb.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var k=b.dataset.k; st[k]=!st[k]; fb.textContent=''; build(); }; }); }
     w.querySelector('.a06-cchk').onclick=function(){ var ok=0, tot=0, gaps=[];
       tb.querySelectorAll('button').forEach(function(b){ var k=b.dataset.k.split('-'), need=KEY[k[0]].indexOf(k[1])>=0; tot++; var good=(!!st[b.dataset.k])===need; if(good) ok++; b.classList.add(good?'ok':'bad'); });
       Object.keys(GAP).forEach(function(k){ gaps.push('• <b>'+k+'</b>: '+GAP[k]); });
-      fb.innerHTML='<b>'+ok+' / '+tot+'</b> katak to‘g‘ri. '+(ok===tot?'The matrix is filled correctly.':'Compare the red cells with the FR list again.')+'<br><br><b>Vacancies for the designer (candidate of new requirements):</b><br>'+gaps.join('<br>'); };
+      fb.innerHTML='<b>'+ok+' / '+tot+'</b> cells are correct. '+(ok===tot?'The matrix is filled in correctly.':'Compare the red cells with the FR list again.')+'<br><br><b>Gaps for the designer (candidate new requirements):</b><br>'+gaps.join('<br>'); };
     w.querySelector('.a06-crst').onclick=function(){ st={}; fb.textContent=''; build(); };
     build();
   })();
@@ -846,10 +846,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="“Test” the requirement text"><script type="application/json">
-  [{"t":"Noaniq vaqt","task":"<p>FR: The service must send the customer a check immediately after payment is confirmed.</p>","predict":{"q":"Can the tester verify this claim?","o":["No Not measurable","Ha, bemalol","Faqat qo‘lda","Load test only"],"a":0},"result":"<b>Yo‘q.</b>","why":"Both 1 second and 1 minute can be considered darhol.","more":"Fact: ... has to send an electronic check via SMS and app within 30 seconds of being approved."},
-   {"t":"Three functions in a row","task":"<p>FR-12: The system receives the order and sends it to a warehouse and assigns a courier.</p>","predict":{"q":"Sent to the warehouse, no courier assigned.","o":["Uncertain the demand is not atomic","Bajarildi","Not done, but 2/3 points","This is a non-functional requirement"],"a":0},"result":"<b>Aniqlab bo‘lmaydi.</b>","why":"Three behaviors under one ID is a partial result.","more":"FR-12, FR-13, FR-14 ga ajrating; ular o‘rtasidagi bog‘liqlikni alohida yozing."},
-   {"t":"The missing part of the story","task":"<p>I want to see my grades as a student.</p>","predict":{"q":"What part of the story is missing?","o":["Benefits (or ...) why it is needed","Rol","Maqsad","Hech narsa"],"a":0},"result":"<b>Benefits</b> is missing.","why":"So ... part determines the priority and choice of solution: If I know my debt in time, a reminder function may be needed.","more":"A story that is useless often becomes a solution and violates the Valuable (INVEST) criteria."},
-   {"t":"CRUD bo‘shlig‘i","task":"<p>FRs for the Accepted object in the Clinic system: create, view, move (time change).</p>","predict":{"q":"Bu xatomi?","o":["Possible: You should ask the interested party for a cancellation policy","Obvious error D is always required","Not an error, never deleted","This is a non-functional issue"],"a":0},"result":"<b>The Question</b> is not an automatic error.","why":"In medicine, the entry is usually not deleted, but instead becomes repealed (U).","more":"The CRUD matrix is not the answer, <b>the question generator</b>."}]
+  [{"t":"Vague time","task":"<p>FR: “The system must send the buyer a receipt immediately after the payment is confirmed”.</p>","predict":{"q":"Can a tester check this requirement?","o":["No — “immediately” cannot be measured","Yes, easily","Only manually","Only in load testing"],"a":0},"result":"<b>No.</b>","why":"Both 1 second and 1 minute can count as “immediately”.","more":"Correct: “… shall send the electronic receipt by SMS and in the app within 30 seconds of confirmation”."},
+   {"t":"Three functions in one line","task":"<p>FR-12: “The system accepts the order and sends it to the warehouse and assigns a courier”.</p>","predict":{"q":"It was sent to the warehouse but no courier was assigned. Is FR-12 met?","o":["It cannot be determined — the requirement is not atomic","Done","Not met, but 2/3 of the points","It is a non-functional requirement"],"a":0},"result":"<b>It cannot be determined.</b>","why":"Three behaviours under one ID — the result is partial. Traceability breaks too.","more":"Split it into FR-12, FR-13, FR-14 and write the dependencies between them separately."},
+   {"t":"The missing part of the story","task":"<p>“As a student, I want to see my grades.”</p>","predict":{"q":"Which part of the story is missing?","o":["The benefit (so that …) — why it is needed","Role","Goal","Nothing"],"a":0},"result":"The <b>benefit</b> part is missing.","why":"The “so that …” part determines priority and solution choice: if it is “so that I learn of my debts in time”, a reminder function may be needed.","more":"A story without a benefit often turns into a “solution” and breaks the Valuable criterion of INVEST."},
+   {"t":"A CRUD gap","task":"<p>FRs for the “Appointment” object in a clinic system: create, view, move (change the time). There is no delete.</p>","predict":{"q":"Is this an error?","o":["Possibly: you need to ask the stakeholder about the cancellation rule","Definitely an error — D is always needed","Not an error, it is never deleted","This is a non-functional matter"],"a":0},"result":"It is a <b>question</b>, not automatically an error.","why":"In medicine a record is usually not deleted; it moves to “cancelled” status (U). An empty cell is a place to question the author of the requirement.","more":"A CRUD matrix is not an answer but a <b>question generator</b>."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -871,40 +871,40 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks: templates, quality, use case flow, a story analyser, a traceability query and an artefact.</p>
 
   <div class="w-match" data-title="1. Template and example"><script type="application/json">
-  [["Ubiquitous","The system is required to record each ticket sale with a cashier ID."],
-   ["Hodisaga","When the passenger confirms payment, the system must send a QR-card within 30 seconds."],
-   ["Holatga","When a flight is \"going\", the system must block it from being sold."],
-   ["Istalmagan holat","If the payment system doesn't respond within 60 seconds, then it has to cancel your seat reservation."],
-   ["Ixtiyoriy","If the passenger has a preferential card, the system must calculate the discounted price."],
-   ["Foydalanuvchi hikoyasi","As a cashier, I want to search for the ticket number so that I can process the return quickly."]]
+  [["Ubiquitous","The system shall record every ticket sale with the cashier's ID."],
+   ["To an event","When the passenger confirms payment, the system shall send the QR ticket within 30 seconds."],
+   ["To the state","While a trip is in “departed” status, the system shall block ticket sales for it."],
+   ["Unwanted condition","If the payment system does not respond within 60 seconds, then the system shall cancel the seat reservation."],
+   ["Optional","Where the passenger has a concession card, the system shall calculate the discounted price."],
+   ["User story","As a cashier, I want to search by ticket number so that I can process a refund quickly."]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Which requirement is well written?"><script type="application/json">
-  [{"q":"Which FR is the best quality?","o":["When a student submits an application for re-enrollment, the system is obliged to put him in the dean's queue within 1 business day.","Let the system process applications quickly.","Applications should be easy to work with.","The system receives, reviews and responds to the applications etc."],"a":0,"e":"The event, the response, the deadline and the obligation are clear."},
-   {"q":"The system should be user-friendly What is the main disadvantage?","o":["Cannot check (not the same meaning)","Juda uzun","ID yo‘q","Atomar emas"],"a":0,"e":"You can't measure Friendship."},
-   {"q":"The FR-04 does not change the price, but it can change the price just like the FR-09 .","o":["Izchillik","Atomarlik","Zarurlik","Amalga oshiriladiganlik"],"a":0,"e":"Ikki talab bir-biriga zid; to‘g‘risi — FR-04 ga «qaydnoma yopilgandan keyin, dekan ruxsatisiz» shartini qo‘shish."},
-   {"q":"The system must never fail. What feature is broken?","o":["Amalga oshiriladiganlik","Kuzatiladiganlik","Atomarlik","Zarurlik"],"a":0,"e":"100% uzluksizlik amalda erishib bo‘lmaydi; bu nofunksional talab ham (7-amaliyot)."},
-   {"q":"What's the correct structure of an acceptance criterion?","o":["Berilgan: buyurtma 11 kun oldin yetkazilgan; Qachon: xaridor buyurtmani ochsa; Unda: «Qaytarish» tugmasi ko‘rinmaydi","Make the back button look good","Customer must be satisfied","System supports return"],"a":0,"e":"The context, the action, and the intended outcome are clear."},
-   {"q":"What is the \"alternative flow\" of a use case?","o":["Deviation from the mainstream: error, exception or other path and next steps","Use case i of other actor","Internal algorithm of the system","Ekran dizayni"],"a":0,"e":"For example, the \"payment system did not respond\" situation."}]
+  [{"q":"Which FR is of the highest quality?","o":["When a student submits a retake application, the system shall place it in the dean's office queue within 1 working day.","The system should process applications quickly.","Working with applications should be convenient.","The system accepts applications, checks them and replies and so on."],"a":0,"e":"The event, response, deadline and obligation are clear."},
+   {"q":"“The system must be user-friendly” — what is its main flaw?","o":["It cannot be tested (not unambiguous)","Too long","No ID","Not atomic"],"a":0,"e":"“Friendly” cannot be measured."},
+   {"q":"FR-04 says “grades are not changed”, FR-09 says “the dean can change a grade”. Which property is violated?","o":["Consistency","Atomicity","Zarurlik","Feasibility"],"a":0,"e":"The two requirements contradict each other; the fix is to add to FR-04 “after the grade sheet is closed, without the dean's permission”."},
+   {"q":"“The system must never fail” — which property is violated?","o":["Feasibility","Kuzatiladiganlik","Atomicity","Zarurlik"],"a":0,"e":"100% uptime is unattainable in practice; this is also a non-functional requirement (Practical class 7)."},
+   {"q":"Which is a correctly structured acceptance criterion?","o":["Given: the order was delivered 11 days ago; When: the buyer opens the order; Then: the “Return” button is not shown","The return button should look nice","The buyer should be satisfied","The system supports returns"],"a":0,"e":"The context, action and expected result are clear."},
+   {"q":"What is the “alternative flow” of a use case?","o":["A departure from the main flow: an error, exception or another path, and the steps that follow","Another actor's use case","The system's internal algorithm","Screen design"],"a":0,"e":"For example, the case “the payment system did not respond”."}]
   </script></div>
 
   <div class="w-tf" data-title="3. Story and criteria"><script type="application/json">
-  [{"s":"The Small story in INVEST means that it should only hold one sprint.","a":true,"e":"An epic story breaks down into smaller stories."},
-   {"s":"The user story should include technical details (table names, APIs).","a":false,"e":"Hikoya foydalanuvchi tilida yoziladi; texnik tafsilotlar — dizayn hujjatida."},
-   {"s":"Each admission criterion can be turned into an automated test.","a":true,"e":"GivenWhenThe then form is the basis for BDD tests."},
-   {"s":"There's only one criterion for each story.","a":false,"e":"Usually, there are several criteria for the main case plus marginal and exceptional cases."},
-   {"s":"In a functional requirement, the word condition denotes compulsion and option denotes voluntariness.","a":true,"e":"Agree on the terms at the beginning of your document."},
-   {"s":"In a CRUD matrix, an empty cell is always false.","a":false,"e":"This question: some objects are not purposely deleted (e.g., medical records)."}]
+  [{"s":"“Small” in INVEST means a story should fit into one sprint.","a":true,"e":"A large story (epic) is split into smaller ones."},
+   {"s":"A user story should include technical details (table names, API).","a":false,"e":"A story is written in the user's language; technical details go into the design document."},
+   {"s":"Every acceptance criterion can be turned into an automated test.","a":true,"e":"The Given–When–Then form is the basis for BDD tests."},
+   {"s":"Only one acceptance criterion is written per story.","a":false,"e":"Usually several criteria: the main case plus boundary and exceptional cases."},
+   {"s":"In a functional requirement the word “shall” means obligation and “may” means optionality.","a":true,"e":"Agree on obligation words at the beginning of the document."},
+   {"s":"An empty cell in a CRUD matrix is always an error.","a":false,"e":"It is a question: some objects are deliberately never deleted (for example, medical records)."}]
   </script></div>
 
   <div class="w-order" data-title="4. Main flow of the UC “Return a ticket”"><script type="application/json">
   ["The passenger opens the ticket",
-   "The passenger selects Return",
-   "The system displays the amount to be withheld and returned",
-   "The passenger confirms the return",
-   "The system will release the seat",
+   "The passenger selects “Refund”",
+   "The system shows the amount withheld and the amount refunded",
+   "The passenger confirms the refund",
+   "The system frees the seat",
    "The system sends a refund request to the payment system",
-   "The system makes the ticket status returned and sends an SMS"]
+   "The system sets the ticket status to “refunded” and sends an SMS"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. User story analyser" data-desc="One story is entered. If it has exactly the form «Men &lt;rol&gt; sifatida &lt;maqsad&gt; istayman, toki &lt;foyda&gt;» (the final full stop is optional), print «Rol: …», «Maqsad: …», «Foyda: …» on three lines. Otherwise print «Format xato»." data-stdin="Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.">
@@ -913,7 +913,7 @@ import re
 s = input().strip()
 # re.match(r"^Men (.+?) sifatida (.+?) istayman, toki (.+?)\.?$", s)
   </script>
-  <script type="application/json" class="testlar">[{"in":"Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.","out":"Rol: talaba\nMaqsad: baholarimni ko‘rishni\nFoyda: qarzdorligimni o‘z vaqtida bilay"},{"in":"Men xaridor sifatida tovarni qaytarishni istayman","out":"Format xato","nom":"foyda qismi yo‘q"},{"in":"Men sotuvchi sifatida qaytarish sababini ko‘rishni istayman, toki mahsulot tavsifini tuzatay","out":"Rol: sotuvchi\nMaqsad: qaytarish sababini ko‘rishni\nFoyda: mahsulot tavsifini tuzatay","nom":"nuqtasiz"},{"in":"men o‘qituvchi sifatida baho qo‘yishni istayman, toki vaqt tejay.","out":"Format xato","nom":"kichik harf bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Men talaba sifatida baholarimni ko‘rishni istayman, toki qarzdorligimni o‘z vaqtida bilay.","out":"Rol: talaba\nMaqsad: baholarimni ko‘rishni\nFoyda: qarzdorligimni o‘z vaqtida bilay"},{"in":"Men xaridor sifatida tovarni qaytarishni istayman","out":"Format xato","nom":"the benefit part is missing"},{"in":"Men sotuvchi sifatida qaytarish sababini ko‘rishni istayman, toki mahsulot tavsifini tuzatay","out":"Rol: sotuvchi\nMaqsad: qaytarish sababini ko‘rishni\nFoyda: mahsulot tavsifini tuzatay","nom":"no period"},{"in":"men o‘qituvchi sifatida baho qo‘yishni istayman, toki vaqt tejay.","out":"Format xato","nom":"starts with a lowercase letter"}]</script>
   <script type="text/plain" class="yechim">
 import re
 s = input().strip()
@@ -979,7 +979,7 @@ n = int(input())
 bor = {o: set() for o in obyektlar}
 # FR larni o‘qing va matritsani chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho","out":"Talaba: CR--\nFan: ----\nBaho: CRU-\nBo‘shliqlar: Talaba-U, Talaba-D, Fan-C, Fan-R, Fan-U, Fan-D, Baho-D"},{"in":"Buyurtma\n4\nF1 C Buyurtma\nF2 R Buyurtma\nF3 U Buyurtma\nF4 D Buyurtma","out":"Buyurtma: CRUD\nBo‘shliqlar: yo‘q","nom":"to‘liq qamrov"},{"in":"Reys Chipta\n5\nA C Chipta\nB R Reys\nC R Chipta\nD D Chipta\nE U Avtobus","out":"Reys: -R--\nChipta: CR-D\nBo‘shliqlar: Reys-C, Reys-U, Reys-D, Chipta-U","nom":"ro‘yxatda yo‘q obyekt"}]</script>
+    <script type="application/json" class="testlar">[{"in":"Talaba Fan Baho\n5\nFR-01 C Talaba\nFR-02 R Talaba\nFR-03 C Baho\nFR-04 R Baho\nFR-05 U Baho","out":"Talaba: CR--\nFan: ----\nBaho: CRU-\nBo‘shliqlar: Talaba-U, Talaba-D, Fan-C, Fan-R, Fan-U, Fan-D, Baho-D"},{"in":"Buyurtma\n4\nF1 C Buyurtma\nF2 R Buyurtma\nF3 U Buyurtma\nF4 D Buyurtma","out":"Buyurtma: CRUD\nBo‘shliqlar: yo‘q","nom":"full coverage"},{"in":"Reys Chipta\n5\nA C Chipta\nB R Reys\nC R Chipta\nD D Chipta\nE U Avtobus","out":"Reys: -R--\nChipta: CR-D\nBo‘shliqlar: Reys-C, Reys-U, Reys-D, Chipta-U","nom":"object not in the list"}]</script>
     <script type="text/plain" class="yechim">
 obyektlar = input().split()
 n = int(input())
@@ -1001,11 +1001,11 @@ print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the EARS event-oriented template?","o":["When &lt;event&gt;, the system shall &lt;response&gt;.","If the &lt;wrong number&gt;where the system &lt;reply&gt; condition.","The system shall &lt;response&gt;.","While &lt;state&gt;, the system shall &lt;response&gt;."],"a":0,"e":"When is the trigger event."},
-   {"q":"What's the simplest way to test whether a claim is testable?","o":["Download a test script to it","Make it longer","Ask the customer if they like it","Dasturchiga ko‘rsatish"],"a":0,"e":"If you can't write a test, the requirement is unclear."},
-   {"q":"The three parts of a user story?","o":["Role, purpose and benefits","Actor, screen and button","Input, process and output","ID, date and author"],"a":0,"e":"I &lt;role&gt; as: &lt;purpose&gt; I want you to &lt;profit&gt;»."},
-   {"q":"What does the Observability Matrix (OMM) show?","o":["Linking requirements to source, design and testing","Only the list of screens","Only lists of employees","Server konfiguratsiyasini"],"a":0,"e":"Untested or unsourced requests are immediately visible in the RTM."},
-   {"q":"The correct relationship to the empty cell in a CRUD matrix?","o":["Asking a clarifying question to the interested party","Add a new FR now","E’tiborsiz qoldirish","Obyektni o‘chirish"],"a":0,"e":"The empty cell is a potentially forgotten function or an intentional constraint."}]
+  [{"q":"Which is the event-driven template of EARS?","o":["When &lt;event&gt;, the system shall &lt;response&gt;.","If &lt;error&gt;, then the system shall &lt;response&gt;.","The system shall &lt;response&gt;.","While &lt;state&gt;, the system shall &lt;response&gt;."],"a":0,"e":"“When” is the trigger event."},
+   {"q":"What is the simplest way to check whether a requirement is testable?","o":["Try writing a test scenario for it","Make it longer","Ask the customer whether they like it","Show it to the developer"],"a":0,"e":"If a test cannot be written, the requirement is vague."},
+   {"q":"What are the three parts of a user story?","o":["Role, goal, benefit","Actor, screen, button","Input, process, output","ID, date, author"],"a":0,"e":"“As a &lt;role&gt;, I want &lt;a goal&gt; so that &lt;benefit&gt;”."},
+   {"q":"What does a requirements traceability matrix (RTM) show?","o":["How requirements are linked to sources, design and tests","Only a list of screens","Only a list of employees","Server configuration"],"a":0,"e":"Requirements without tests or without a source show up immediately in an RTM."},
+   {"q":"What is the right response to an empty cell in a CRUD matrix?","o":["Ask the stakeholder a clarifying question","Immediately add a new FR","Ignoring","Delete the object"],"a":0,"e":"An empty cell is a possibly forgotten function or a deliberate constraint."}]
   </script></div>
 </section>
 
@@ -1027,18 +1027,18 @@ print("Bo‘shliqlar:", ", ".join(yoq) if yoq else "yo‘q")
   <h2>Independent work</h2>
   <p>The independent study topic in the course syllabus: <b>“Formulating functional and non-functional requirements for information systems”</b> (10 hours). In this practical class you cover its functional part: based on the requirements gathered in Practical class 5, you prepare for your variant the “Functional requirements” section of the SRS (at least 15 EARS FRs), 3 user stories with acceptance criteria, 1 use case specification, and CRUD and traceability matrices.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["University IT: the module for grades and notes.",
-   "Marketplays: return the order and receive a refund.",
-   "The bus station: ticket sales, booking and refunds.",
-   "The clinic: admission, transfer and cancellation.",
-   "The library: book donation, extension of time and fine.",
-   "Dormitory: application for a place, allocation and payment.",
-   "The school's electronic diary: homework assignment and review.",
-   "Banking app: card to card transfers and limits.",
-   "Food delivery: order status and courier assignment.",
-   "Hotel: booking, check-in and check-out.",
-   "Fitness club: sales of subscriptions, freezing and accounting visits.",
-   "Auto school: practical driving lesson registration and instructor schedule."]
+  ["University information system: grades and grade sheets module.",
+   "Marketplace: order returns and refunds.",
+   "Bus station: ticket sales, booking and refunds.",
+   "Clinic: booking, rescheduling and cancelling appointments.",
+   "Library: lending books, renewals and fines.",
+   "Dormitory: applications for a place, allocation and payment.",
+   "School electronic gradebook: setting and checking homework.",
+   "Banking app: card-to-card transfers and limits.",
+   "Food delivery: order statuses and courier assignment.",
+   "Hotel: room booking, check-in and check-out.",
+   "Fitness club: membership sales, freezing and visit tracking.",
+   "Driving school: signing up for driving lessons and the instructor's schedule."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1258,7 +1258,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1270,7 +1270,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1381,7 +1381,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

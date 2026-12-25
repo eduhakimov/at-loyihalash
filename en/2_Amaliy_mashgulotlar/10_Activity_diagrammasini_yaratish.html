@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">The 8 key terms of today's practical class. Before you flip a card, try to give the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Activity chart (s)","d":"A UML behavior diagram shows a process or algorithm <b>sequence of actions</b>It's the big brother of block schemes."},
-   {"t":"Harakat (action)","d":"It's an indivisible step in the process, a rectangle with flat edges, named after the verb: engaging time, Sending SMS."},
-   {"t":"Token","d":"An imaginary fishka that walks across the diagram. UML semantics: The move is done when an incoming token arrives, and it passes the token to the next button when it's finished."},
-   {"t":"Decision and guard","d":"Romb: one input, multiple outputs, each output with the condition in square brackets <code>[bo‘sh vaqt bor]</code>, <code>[aks holda]</code>. Token is only <b>one</b> It's going to get out of hand."},
-   {"t":"Birlashtirish (merge)","d":"Rhombus: multiple inputs, one output. It resets the alternate paths and <b>does not wait</b> passes the first token that comes in."},
-   {"t":"Fork and join","d":"Qalin chiziq (bar). Fork bitta tokendan bir nechta parallel token yasaydi; join esa <b>barcha</b> kiruvchi tokenlar kelguncha kutadi va bittasini chiqaradi."},
-   {"t":"Swimlane (responsibility lane, partition)","d":"Divide the graph into columns or rows: each row represents a participant (role, department, system) and indicates which action is performed by whom."},
-   {"t":"Deadlocked","d":"Token(lar) hech qachon kelmaydigan hodisani kutib qotib qolishi. Activity diagrammada eng ko‘p sabab — qaror tarmoqlarini join bilan yopish."}
+   {"t":"Activity diagram","d":"A UML behaviour diagram: it depicts a process or algorithm through a <b>sequence of actions</b>, conditions and parallel branches. The “big brother” of the flowchart."},
+   {"t":"Action","d":"An indivisible step of a process. A rectangle with rounded corners, named with a verb: “Reserve the time”, “Send SMS”."},
+   {"t":"Token","d":"An imaginary “chip” travelling through the diagram. UML semantics: an action runs when an incoming token arrives and, on finishing, passes the token to the next node."},
+   {"t":"Decision and guard","d":"A diamond: one input, several outputs. Each output has a condition in square brackets: <code>[free time available]</code>, <code>[otherwise]</code>. The token takes only <b>one</b> path."},
+   {"t":"Merging (merge)","d":"A diamond: several inputs, one output. It rejoins alternative paths and <b>does not wait</b> — the first token to arrive passes through."},
+   {"t":"Fork and join","d":"A thick line (bar). A fork turns one token into several parallel ones; a join waits until <b>all</b> incoming tokens arrive and emits one."},
+   {"t":"Swimlane (responsibility lane, partition)","d":"Dividing the diagram into columns or rows: each lane is a participant (role, department, system). It shows who performs which action."},
+   {"t":"Deadlock","d":"Token(s) stuck waiting for an event that will never happen. In an Activity diagram the most common cause is closing decision branches with a join."}
   ]
   </script></div>
 </section>
@@ -675,9 +675,9 @@ code{color:var(--accent)}
       <rect width="720" height="300" fill="#0B1B33"/><rect width="720" height="300" fill="url(#a10-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#AFC6E2" text-anchor="middle">
         <circle cx="60" cy="50" r="10" fill="#FDE68A"/>
-        <text x="60" y="85">initial</text><text x="60" y="99">tugun</text>
+        <text x="60" y="85">initial</text><text x="60" y="99">node</text>
         <circle cx="160" cy="50" r="12" fill="none" stroke="#FDE68A" stroke-width="1.8"/><circle cx="160" cy="50" r="7" fill="#FDE68A"/>
-        <text x="160" y="85">faoliyat</text><text x="160" y="99">final</text>
+        <text x="160" y="85">activity</text><text x="160" y="99">final</text>
         <circle cx="260" cy="50" r="11" fill="none" stroke="#FDE68A" stroke-width="1.8"/><path d="M252 42l16 16M268 42l-16 16" stroke="#FDE68A" stroke-width="1.8"/>
         <text x="260" y="85">flow end</text><text x="260" y="99">(flow final)</text>
         <rect x="320" y="32" width="120" height="36" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
@@ -726,10 +726,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">How it differs from a flowchart</span><p>A flowchart (GOST 19.701 / ISO 5807) assumes a single performer and has difficulty showing parallelism. An Activity diagram naturally shows parallel work with <b>fork/join</b>, participants with <b>swimlanes</b> and the flow of documents and data with <b>object nodes</b>. That is why it is used both for business processes (a lightweight alternative to BPMN) and for program algorithms.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A join is used to reconnect two strands that have left the decision rhombus.","a":false,"e":"Decision networks <b>merge</b> The join is waiting for a token from all the networks, and then it's going to one of them, resulting in a deadlock."},
-   {"s":"The two moves after the fork don't really have to be done at the same time importantly, there is no set order.","a":true,"e":"Fork means that these tasks are independent of each other and can be performed in any order or parallel."},
-   {"s":"When a token reaches the end of an activity final, other tokens in parallel networks stop as well.","a":true,"e":"Activity final terminates the entire activity. flow final (within a circle of X) if only one network needs to be closed ."},
-   {"s":"The name of the movement should be written with a horse: Registration process.","a":false,"e":"Movement is the name of a work <b>verb + object</b>: Registration of the ship, Confirmation of payment."}]
+  [{"s":"A join (thick line) is used to rejoin two branches coming out of a decision diamond.","a":false,"e":"Decision branches are joined with a <b>merge</b> (diamond). A join waits for a token from every branch, but a decision sends the token down only one, so there is a deadlock."},
+   {"s":"The two actions after a fork need not really be performed simultaneously — what matters is that their order is not fixed.","a":true,"e":"A fork means “these tasks do not depend on each other and may be done in any order or in parallel”."},
+   {"s":"When a token reaches an activity final node, tokens in the other parallel branches stop as well.","a":true,"e":"Activity final ends the whole activity. If only one branch needs to be closed, use flow final (an X in a circle)."},
+   {"s":"An action name should be written as a noun: “Registration process”.","a":false,"e":"An action is a piece of work, named <b>verb + object</b>: “Register a patient”, “Confirm payment”."}]
   </script></div>
 </section>
 
@@ -752,7 +752,7 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Mark the boundaries</div><p>The initial node is the trigger event of the use case (“the patient wants to book”). The final nodes are the states where the goal is reached or abandoned. There may be several final nodes, and that is normal.</p></li>
     <li><div class="st-title">Turn the main flow into actions</div><p>Each step is one action named with a verb: “Choose a specialty”, “Show doctors”, “Reserve a time”. No conditions or branches yet — only the happy path, from top to bottom.</p></li>
-    <li><div class="st-title">Turn the alternative flows into decision nodes</div><p>Each of “1a, 4a, 5a” is one decision diamond. 4a: <code>[bo‘sh vaqt bor]</code> → continue; <code>[aks holda]</code> → “Add to the waiting list”. 5a: <code>[reserved]</code> / <code>[too late]</code> → back to the merge node before step 4 (a loop).</p></li>
+    <li><div class="st-title">Turn the alternative flows into decision nodes</div><p>Each of “1a, 4a, 5a” is one decision diamond. 4a: <code>[there is free time]</code> → continue; <code>[else]</code> → “Add to the waiting list”. 5a: <code>[reserved]</code> / <code>[too late]</code> → back to the merge node before step 4 (a loop).</p></li>
     <li><div class="st-title">Look for the word “and”</div><p>Step 6, “sends an SMS <b>and</b> updates the schedule”, contains two independent jobs. This is a <b>fork</b>, followed by a <b>join</b> when both are done. If one job used the result of the other, they would have to run in sequence, not through a fork.</p></li>
     <li><div class="st-title">Close the branches correctly</div><p>Close decision branches with a <b>merge</b> and fork branches with a <b>join</b>. Breaking this rule is the most expensive mistake: in the simulator below you will “break” it yourself.</p></li>
     <li><div class="st-title">Check by playing it through with a token</div><p>Walk a token along every branch of every decision. Every path must reach a final node, and no join may be left “orphaned”.</p></li>
@@ -792,19 +792,19 @@ code{color:var(--accent)}
     var w=document.getElementById('a10-tok'); if(!w) return;
     var N={
       S:{t:'start',x:360,y:24},
-      A1:{t:'act',x:360,y:72,l:'Select a doctor and date'},
+      A1:{t:'act',x:360,y:72,l:'Choose doctor and date'},
       D1:{t:'dec',x:360,y:130},
       A2:{t:'act',x:210,y:185,l:'Reserve a time slot'},
       F:{t:'fork',x:210,y:235},
       A4:{t:'act',x:120,y:285,l:'Send SMS'},
-      A5:{t:'act',x:300,y:285,l:'Jadvalni yangilash'},
+      A5:{t:'act',x:300,y:285,l:'Updating the table'},
       J1:{t:'join',x:210,y:335},
-      A3:{t:'act',x:520,y:235,l:'Add to waiting list'},
+      A3:{t:'act',x:520,y:235,l:'Add to the waiting list'},
       X:{t:'merge',x:360,y:385},
-      A6:{t:'act',x:360,y:435,l:'Natijani ko‘rsatish'},
+      A6:{t:'act',x:360,y:435,l:'Show the result'},
       E:{t:'final',x:360,y:490}
     };
-    var ED=[['S','A1'],['A1','D1'],['D1','A2','bor'],['D1','A3','yo‘q'],['A2','F'],['F','A4'],['F','A5'],['A4','J1'],['A5','J1'],['J1','X'],['A3','X'],['X','A6'],['A6','E']];
+    var ED=[['S','A1'],['A1','D1'],['D1','A2','bor'],['D1','A3','no'],['A2','F'],['F','A4'],['F','A5'],['A4','J1'],['A5','J1'],['J1','X'],['A3','X'],['X','A6'],['A6','E']];
     var tokens, ended, dead, hot, nstep, timer=null;
     var box=w.querySelector('.a10-svg'), log=w.querySelector('.a10-log'), st=w.querySelector('.a10-st');
     function guard(){ return w.querySelector('input[name="a10-g"]:checked').value; }
@@ -812,7 +812,7 @@ code{color:var(--accent)}
     function typ(id){ return (id==='X'&&bug())?'join':N[id].t; }
     function outs(id){ return ED.filter(function(e){return e[0]===id;}); }
     function ins(id){ return ED.filter(function(e){return e[1]===id;}).map(function(e){return e[0];}); }
-    function name(id){ var n=N[id]; if(n.l) return '«'+n.l+'»'; return {start:'boshlang‘ich tugun',dec:'qaror',fork:'fork',join:'join',merge:'merge',final:'yakuniy tugun'}[typ(id)]+' '+id; }
+    function name(id){ var n=N[id]; if(n.l) return '«'+n.l+'»'; return {start:'initial node',dec:'qaror',fork:'fork',join:'join',merge:'merge',final:'final node'}[typ(id)]+' '+id; }
     function path(e){
       var a=e[0], b=e[1], ey=380;
       var P={'S>A1':'M360 33V57','A1>D1':'M360 87V112','D1>A2':'M338 130H210V170','D1>A3':'M382 130H520V220','A2>F':'M210 200V231',
@@ -824,7 +824,7 @@ code{color:var(--accent)}
       var s='<svg viewBox="0 0 720 515" role="img" aria-label="Qabulga yozilish activity diagrammasi"><defs><marker id="a10-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker><marker id="a10-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker></defs>'+
         '<rect width="720" height="515" fill="#0B1B33"/><g font-family="IBM Plex Mono, monospace" font-size="12">';
       ED.forEach(function(e){ var h=hot[e[0]+'>'+e[1]]; s+='<path d="'+path(e)+'" fill="none" stroke="'+(h?'#34D399':'#FDE68A')+'" stroke-width="'+(h?3:1.6)+'" marker-end="url(#'+(h?'a10-ar3':'a10-ar2')+')"/>'; });
-      s+='<text x="250" y="124" fill="#FDE68A">[bo‘sh vaqt bor]</text><text x="400" y="124" fill="#FDE68A">[aks holda]</text>';
+      s+='<text x="250" y="124" fill="#FDE68A">[free time available]</text><text x="400" y="124" fill="#FDE68A">[otherwise]</text>';
       Object.keys(N).forEach(function(id){
         var n=N[id], t=typ(id), wt=dead&&t==='join'&&tokens.some(function(k){return k.at===id;});
         var col=wt?'#FB7185':'#7DD3FC';
@@ -844,7 +844,7 @@ code{color:var(--accent)}
       box.innerHTML=s;
     }
     function say(m){ log.textContent+=m+'\n'; log.scrollTop=log.scrollHeight; }
-    function reset(){ if(timer){clearInterval(timer);timer=null;} tokens=[{at:'S'}]; ended=false; dead=false; hot={}; nstep=0; log.textContent=''; st.className='a10-st'; st.textContent='The token is in the start node. Click on Step'; draw(); }
+    function reset(){ if(timer){clearInterval(timer);timer=null;} tokens=[{at:'S'}]; ended=false; dead=false; hot={}; nstep=0; log.textContent=''; st.className='a10-st'; st.textContent='The token is at the initial node. Press “Step”.'; draw(); }
     function step(){
       if(ended||dead) return false;
       nstep++; hot={}; var nt=[], moved=false, msg=[];
@@ -856,7 +856,7 @@ code{color:var(--accent)}
         if(here.length && got.length===need.length){
           tokens=tokens.filter(function(k){return k.at!==j;});
           var o=outs(j)[0]; nt.push({at:o[1],from:j}); hot[j+'>'+o[1]]=1; moved=true;
-          msg.push('join '+j+': barcha '+need.length+' each token has arrived → one token '+name(o[1])+' ga o‘tdi');
+          msg.push('join '+j+': all '+need.length+' token(s) arrived → one token moved on to '+name(o[1])+' next');
         }
       });
       // 2) qolgan tokenlar
@@ -864,22 +864,22 @@ code{color:var(--accent)}
         var t=typ(k.at);
         if(t==='join'){ nt.push(k); return; }
         var os=outs(k.at);
-        if(t==='dec'){ var g=guard(); var o=os.filter(function(e){return e[2]===g;})[0]; nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; moved=true; msg.push('qaror: qo‘riqchi ['+(g==='bor'?'there is free time':'aks holda')+'] → '+name(o[1])); return; }
-        if(t==='fork'){ os.forEach(function(o){ nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; }); moved=true; msg.push('fork: token '+os.length+' (parallel networks)'); return; }
+        if(t==='dec'){ var g=guard(); var o=os.filter(function(e){return e[2]===g;})[0]; nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; moved=true; msg.push('decision: guard ['+(g==='bor'?'free time available':'otherwise')+'] → '+name(o[1])); return; }
+        if(t==='fork'){ os.forEach(function(o){ nt.push({at:o[1],from:k.at}); hot[k.at+'>'+o[1]]=1; }); moved=true; msg.push('fork: token '+os.length+' — copied there (parallel branches)'); return; }
         var o2=os[0]; nt.push({at:o2[1],from:k.at}); hot[k.at+'>'+o2[1]]=1; moved=true; msg.push(name(k.at)+' → '+name(o2[1]));
       });
       tokens=nt;
       if(tokens.some(function(k){return N[k.at].t==='final';})){
         ended=true; tokens=[];
-        msg.push('The token has reached the final node expired.');
-        st.className='a10-st ok'; st.innerHTML=':ik-ok: Faoliyat '+nstep+' I have successfully completed a step.';
+        msg.push('The token reached the final node — the activity is finished.');
+        st.className='a10-st ok'; st.innerHTML=':ik-ok: Activity '+nstep+' step(s) taken — completed successfully.';
       }
-      tokens.forEach(function(k){ if(typ(k.at)==='join' && k.from){ var c=tokens.filter(function(z){return z.at===k.at;}).length; if(c<ins(k.at).length) msg.push('join '+k.at+': token kutmoqda ('+c+'/'+ins(k.at).length+')'); } });
+      tokens.forEach(function(k){ if(typ(k.at)==='join' && k.from){ var c=tokens.filter(function(z){return z.at===k.at;}).length; if(c<ins(k.at).length) msg.push('join '+k.at+': waiting for a token ('+c+'/'+ins(k.at).length+')'); } });
       if(!moved && !ended){
         dead=true;
-        st.className='a10-st bad'; st.innerHTML=':ik-xato: DEADLOCK! Join X ikkinchi kirishdan token kutmoqda, lekin qaror tokenni faqat bitta tarmoqqa yuborgan. Bu token hech qachon kelmaydi.';
-        msg.push('No token can move deadlock.');
-      } else if(!ended){ st.className='a10-st'; st.textContent='Step '+nstep+'. Faol tokenlar: '+tokens.length; }
+        st.className='a10-st bad'; st.innerHTML=':ik-xato: DEADLOCK! Join X is waiting for a token on its second input, but the decision sent the token down only one branch. That token will never arrive.';
+        msg.push('No token can move — deadlock.');
+      } else if(!ended){ st.className='a10-st'; st.textContent='Step '+nstep+'. Active tokens: '+tokens.length; }
       say(nstep+') '+msg.filter(function(m,i,a){return a.indexOf(m)===i;}).join('; '));
       draw();
       return !(ended||dead);
@@ -898,9 +898,9 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Mark the lanes</div><p>Each participant is one column. Both human roles (buyer, courier) and external systems (payment system) can be lanes. The list of actors from the Use Case is a good starting point.</p></li>
     <li><div class="st-title">Put each action in the lane of its owner</div><p>“Reserve the amount” belongs to the payment system, “Pick the goods from the shelf” to the warehouse. If two participants perform an action together, split it into two actions (for example, the courier “scans the QR code” and the buyer “shows the code”).</p></li>
-    <li><div class="st-title">Add object nodes</div><p>What is passed between the lanes? <code>Buyurtma [to‘langan]</code>, <code>Picking list</code>, <code>Parcel [packed]</code>. The word in square brackets is the state of the object. These states later turn into a State diagram.</p></li>
+    <li><div class="st-title">Add object nodes</div><p>What is passed between the lanes? <code>Order [paid]</code>, <code>Picking list</code>, <code>Parcel [packed]</code>. The word in square brackets is the state of the object. These states later turn into a State diagram.</p></li>
     <li><div class="st-title">Find the parallelism</div><p>Once the payment is confirmed, the warehouse starts picking <b>and</b> the platform assigns a courier — this is a fork. For “Hand the parcel to the courier” both must be ready — a join.</p></li>
-    <li><div class="st-title">Exceptions and signals</div><p>“Payment declined” is a decision; “The buyer is not at home” is a decision in the courier's lane, with the <code>[aks holda]</code> branch leading to “Leave at a pickup point”. “SMS: your order is on the way” is the send-signal symbol.</p></li>
+    <li><div class="st-title">Exceptions and signals</div><p>“Payment declined” is a decision; “The buyer is not at home” is a decision in the courier's lane, with the <code>[else]</code> branch leading to “Leave at a pickup point”. “SMS: your order is on the way” is the send-signal symbol.</p></li>
   </ol>
 
   <figure class="fig">
@@ -912,7 +912,7 @@ code{color:var(--accent)}
       <rect width="720" height="330" fill="#0B1B33"/><rect width="720" height="330" fill="url(#a10-grid2)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
         <g stroke="#AFC6E2" stroke-dasharray="4 3" fill="none"><rect x="5" y="5" width="710" height="320"/><path d="M147 5V325M289 5V325M431 5V325M573 5V325M5 28H715"/></g>
-        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">Buyer</text><text x="218" y="21">Payment system</text><text x="360" y="21">Uzum platformasi</text><text x="502" y="21">Warehouse</text><text x="644" y="21">Courier</text></g>
+        <g fill="#7DD3FC" font-weight="600"><text x="76" y="21">Buyer</text><text x="218" y="21">Payment system</text><text x="360" y="21">Uzum platform</text><text x="502" y="21">Warehouse</text><text x="644" y="21">Courier</text></g>
         <circle cx="76" cy="46" r="7" fill="#FDE68A"/>
         <g fill="#0F2747" stroke="#7DD3FC" stroke-width="1.3">
           <rect x="16" y="62" width="120" height="26" rx="9"/><rect x="158" y="62" width="120" height="26" rx="9"/>
@@ -920,7 +920,7 @@ code{color:var(--accent)}
           <rect x="584" y="190" width="120" height="26" rx="9"/><rect x="584" y="250" width="120" height="26" rx="9"/>
           <rect x="16" y="250" width="120" height="26" rx="9"/>
         </g>
-        <g fill="#EAF4FF"><text x="76" y="79">Confirm the order</text><text x="218" y="79">Reserve the amount</text><text x="360" y="145">Kuryer tayinlash</text><text x="502" y="207">Pick and pack</text><text x="644" y="207">Collect the parcel</text><text x="644" y="267">Deliver to the address</text><text x="76" y="267">Receive with a QR code</text></g>
+        <g fill="#EAF4FF"><text x="76" y="79">Confirm the order</text><text x="218" y="79">Reserve the amount</text><text x="360" y="145">Courier assignment</text><text x="502" y="207">Pick and pack</text><text x="644" y="207">Collect the parcel</text><text x="644" y="267">Deliver to the address</text><text x="76" y="267">Receive with a QR code</text></g>
         <path d="M218 106l14 10-14 10-14-10z" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
         <text x="258" y="121" fill="#FDE68A">[rad]→</text>
         <rect x="300" y="166" width="262" height="5" fill="#EAF4FF"/><text x="360" y="186" fill="#AFC6E2">fork</text>
@@ -966,20 +966,20 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-sw'); if(!w) return;
-    var L=['Xaridor','Payment system','Uzum platformasi','Ombor','Kuryer'];
+    var L=['Xaridor','Payment system','Uzum platform','Ombor','Kuryer'];
     var IT=[
-      ['Add product to cart',0,'It\'s the behavior of the consumer.'],
-      ['Confirm the order',0,'The buyer clicks the Give Order button.'],
-      ['Verification of the cardholder by SMS-code',1,'Kodni bank / to‘lov tizimi tekshiradi; xaridor faqat kodni kiritadi.'],
-      ['Deposit of the amount (authorisation)',1,'The money is spent through the payment system, and the platform only receives the result.'],
-      ['Creating order number',2,'The platform registers the order.'],
-      ['Qoldiqni kamaytirish',2,'The catalog and the residuals are maintained on a platform database.'],
-      ['Kuryer tayinlash',2,'The logistics module is part of the platform.'],
-      ['Collection of products from the shelf',3,'The physical job is a warehouse worker.'],
-      ['Packaging and labeling of porcelain',3,'Ombor jarayoni.'],
-      ['Deliver the package to destination',4,'Kuryer harakati.'],
-      ['Registration of the handover via QR',4,'Kuryer ilovasi skanerlaydi; xaridor faqat kodni ko‘rsatadi.'],
-      ['Subtract the amount of the commitment',1,'After delivery, the payment system captures the final amount.']
+      ['Add an item to the cart',0,'This is the buyer\'s own action.'],
+      ['Confirm the order',0,'The buyer presses the “Place order” button.'],
+      ['Confirm the cardholder with an SMS code',1,'The bank / payment system checks the code; the buyer only enters it.'],
+      ['Hold the amount (authorisation)',1,'The money is held through the payment system; the platform only receives the result.'],
+      ['Create an order number',2,'The platform registers the order.'],
+      ['Reduce the stock',2,'The catalogue and stock are kept in the platform\'s database.'],
+      ['Courier assignment',2,'The logistics module is part of the platform.'],
+      ['Pick the item from the shelf',3,'Physical work — a warehouse worker.'],
+      ['Pack the parcel and attach a label',3,'Warehouse process.'],
+      ['Deliver the parcel to the address',4,'Courier’s action.'],
+      ['Record the handover by QR',4,'The courier\'s app scans; the buyer only shows the code.'],
+      ['Capture the held amount',1,'After delivery the payment system finally captures the amount.']
     ];
     var place={}, sel=null;
     var pool=w.querySelector('.a10-pool'), lanes=w.querySelector('.a10-lanes'), fb=w.querySelector('.a10-fb'), sc=w.querySelector('.a10-sc');
@@ -987,11 +987,11 @@ code{color:var(--accent)}
     function render(){
       pool.innerHTML=''; var left=0;
       IT.forEach(function(it,i){ if(place[i]==null){ left++; var c=chip(i); c.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(c); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">Check out all the action.</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All actions are placed — press “Check”.</span>';
       lanes.innerHTML='';
       L.forEach(function(nm,li){ var d=document.createElement('div'); d.className='a10-lane'; d.innerHTML='<h5>'+nm+'</h5>';
         IT.forEach(function(it,i){ if(place[i]===li){ var c=chip(i); c.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(c); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='First, choose one of the above actions.'; return; } place[sel]=li; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='First select one of the actions above.'; return; } place[sel]=li; sel=null; fb.textContent=''; render(); };
         lanes.appendChild(d); });
     }
     w.querySelector('.a10-chk').onclick=function(){
@@ -999,8 +999,8 @@ code{color:var(--accent)}
       IT.forEach(function(it,i){ if(place[i]==null) return; n++; if(place[i]===it[1]) ok++; else msg.push('✗ «'+it[0]+'» — '+L[it[1]]+': '+it[2]); });
       lanes.querySelectorAll('.a10-c').forEach(function(c){ var i=+c.dataset.i; c.classList.add(place[i]===IT[i][1]?'ok':'bad'); });
       sc.textContent=ok+' / '+IT.length;
-      if(ok===IT.length) fb.innerHTML=':ik-kubok: A’lo! Har bir harakat o‘z egasida. Endi bu taqsimotni draw.io’da swimlane diagrammaga aylantiring.';
-      else fb.innerHTML=(n<IT.length?'Joylanmagan harakatlar: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
+      if(ok===IT.length) fb.innerHTML=':ik-kubok: Excellent! Every action is with its owner. Now turn this distribution into a swimlane diagram in draw.io.';
+      else fb.innerHTML=(n<IT.length?'Unplaced actions: '+(IT.length-n)+' ta.<br>':'')+msg.join('<br>');
     };
     w.querySelector('.a10-r2').onclick=function(){ place={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -1032,16 +1032,16 @@ for nom, t in tarmoqlar.items():
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="How does the diagram work?"><script type="application/json">
-  [{"t":"Join closed decision","task":"<p>Student Payment successful? two branches of decision <code>[ha]</code> Send a check and <code>[yo‘q]</code> Displaying an error message One <b>to join</b> And then it says, \"Close the page\".</p>","predict":{"q":"What about the token?","o":["Waiting indefinitely on the join (deadlock)","Close the page","Two tokens will appear","Diagramma xatosiz"],"a":0},"result":"<b>Deadlocked</b>: join expects a token from the second network, but the decision sends the token to only one path.","why":"The decision doesn't copy the grape, it directs. And the vine waits for all entries. They are a pair that don't fit together.","more":"Fix: join instead <b>merge</b> (romb) Error in the simulator: join mode is exactly what it looks like."},
-   {"t":"Activity final and parallel network","task":"<p>Fork’dan keyin ikki tarmoq: (1) «Chipta PDF’ini ko‘rsatish» → <b>faoliyat yakuni</b>; (2) «Buxgalteriyaga yozuv yuborish» (sekinroq).</p>","predict":{"q":"Will the bookkeeping be done?","o":["No The first network terminates and destroys the second token","Yes, always","Only if it is a join","Both are done in sequence"],"a":0},"result":"Second branch <b>may break</b>.","why":"Activity final stops all activity, including other tokens.","more":"Solution: first branch <b>flow final</b> Close with an X, or join both threads by a join and then make the final knot."},
-   {"t":"Kesishuvchi qo‘riqchilar","task":"<p>Decision to deduct: <code>[summa &gt; 100000]</code> → 10% off, <code>[summa &gt; 50000]</code> → 5% off, <code>[summa &lt; 50000]</code> → Without a discount.</p>","predict":{"q":"How many mistakes do these guards have?","o":["Two: two of the 120,000 are true, none of the 50,000.","None of them","Only one: wrong order","Uchta"],"a":0},"result":"The Guards <b>are not mutually exclusive</b> and <b>incomplete</b>.","why":"For 120,000, the first two conditions are true Which way? UML doesn't recognize this. For 50,000, none of the conditions is true The token remains.","more":"To‘g‘risi: <code>[summa &gt; 100000]</code>, <code>[50000 &lt;= summa &lt;= 100000]</code>, <code>[aks holda]</code>. «aks holda» (else) har doim to‘liqlikni kafolatlaydi."},
-   {"t":"Yo‘qolgan «va»","task":"<p>The clinic scenario: The service is time-consuming, <b>then</b> And the student drew this with a fork into two parallel lines: Busy time ‖ Sending SMS.</p>","predict":{"q":"Bu to‘g‘rimi?","o":["No Depends on the result of SMS engagement, they should be consecutive","Yes, the fork is always faster.","Yes, because both are systems of motion.","Only when swimlane is added"],"a":0},"result":"<b>It is incorrect</b>There is an information dependence.","why":"Fork is for freelance work only. The text message shows the time , so it's after the engagement ends.","more":"Test question: Does the action B use the result of A? If yes, then sequentially. <code>Qabul [band]</code> → SMS."}]
+  [{"t":"A join closed the decision","task":"<p>A student joined the two branches of the “Payment successful?” decision — <code>[yes]</code> “Send receipt” and <code>[no]</code> “Show error message” — with one <b>join</b>, followed by “Close the page”.</p>","predict":{"q":"What happens to the token?","o":["It waits forever at the join (deadlock)","It reaches “Close the page”","Two tokens appear","The diagram has no errors"],"a":0},"result":"<b>Deadlock</b>: the join waits for a token from the second branch, but the decision has sent the token down only one path.","why":"A decision does not copy the token, it routes it. A join waits for all of its inputs. Together they are a “mismatched pair”.","more":"Fix: use a <b>merge</b> (diamond) instead of the join. The “error: join” mode in the simulator is exactly this case."},
+   {"t":"Activity final and a parallel branch","task":"<p>Two branches after a fork: (1) “Show the ticket PDF” → <b>activity final</b>; (2) “Send an entry to accounting” (slower).</p>","predict":{"q":"Will the accounting entry be made?","o":["No — the first branch ends the activity and destroys the second token","Yes, always","Only if there is a join","The two run one after the other"],"a":0},"result":"The second branch <b>may be cut off</b>.","why":"An activity final stops the whole activity, including all other tokens.","more":"Solution: close the first branch with a <b>flow final</b> (a circle with an X), or merge both branches with a join and only then place the final node."},
+   {"t":"Overlapping guards","task":"<p>Discount decision: <code>[amount &gt; 100000]</code> → “10% discount”, <code>[amount &gt; 50000]</code> → “5% discount”, <code>[amount &lt; 50000]</code> → “No discount”.</p>","predict":{"q":"How many errors do these guards have?","o":["Two: at 120,000 two conditions are true, at 50,000 none is","There are none at all","Only one: the order is wrong","Three"],"a":0},"result":"The guards are <b>not mutually exclusive</b> and <b>not complete</b>.","why":"For 120,000 the first two conditions are both true — which path? UML does not define it. For 50,000 no condition is true — the token gets stuck.","more":"The correct version: <code>[amount &gt; 100000]</code>, <code>[50000 &lt;= amount &lt;= 100000]</code>, <code>[else]</code>. “else” always guarantees completeness."},
+   {"t":"The missing “and”","task":"<p>Clinic scenario: “The system books the time slot, <b>then</b> composes an SMS with that booked time and sends it”. A student drew it with a fork as two parallel branches: “Book the slot” ‖ “Send the SMS”.</p>","predict":{"q":"Is this right?","o":["No — the SMS depends on the booking result, so they must be sequential","Yes, a fork is always faster","Yes, because both are system actions","Only if swimlanes are added"],"a":0},"result":"<b>Wrong</b>: there is a data dependency.","why":"A fork is only for independent work. The SMS shows the time — so it comes after the booking is finished.","more":"The test question: “Does action B use the result of A?” If yes — sequential. An object flow also shows this: <code>Appointment [booked]</code> → SMS."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
     <li>Use Case scenario → Activity: a step = an action, an alternative flow = a decision, “and” = a possible fork.</li>
     <li>Decision branches are closed with a <b>merge</b>, fork branches with a <b>join</b> — mix them up and you get a deadlock.</li>
-    <li>Guards must be mutually exclusive and complete: the last one is <code>[aks holda]</code>.</li>
+    <li>Guards must be mutually exclusive and complete: the last one is <code>[else]</code>.</li>
     <li>Activity final kills all tokens; to close a single branch use flow final.</li>
     <li>A swimlane answers “who?”, an object node “what is passed?”, an action “what is done?”.</li>
   </ol></div>
@@ -1057,65 +1057,65 @@ for nom, t in tarmoqlar.items():
   <p class="lead-p">Eight tasks ordered from easy to hard. Tasks 1–7 are checked automatically; task 8 is the Activity diagram artifact of your project.</p>
 
   <div class="w-match" data-title="1. Symbol and its meaning"><script type="application/json">
-  [["Filled black circle","initial node: this is where the activity begins"],
-   ["Full Inner Circle","end of activity: all tokens will stop"],
-   ["Circle with X inside","end of flow: only this network ends"],
-   ["Rhombus with one input, multiple outputs","decision: token goes to one path on guard"],
-   ["Rhombus with multiple inputs, one output","merge: alternative paths are added without waiting"],
-   ["Thick line with one input, multiple outputs","fork: start parallel networks"],
-   ["Thick line with multiple inputs, one output","join: wait for all networks to terminate"],
-   ["Rectangular Rounded [folded]","Object button: information about the status"]]
+  [["Filled black circle","initial node: the activity starts here"],
+   ["Solid circle inside a ring","activity final: all tokens stop"],
+   ["Circle with an X inside","flow final: only this branch ends"],
+   ["Diamond with one input and several outputs","decision: the token takes one path according to the guard"],
+   ["Diamond with several inputs and one output","merge: alternative paths join without waiting"],
+   ["Thick bar with one input and many outputs","fork: parallel branches begin"],
+   ["Thick bar with many inputs and one output","join: wait until all branches finish"],
+   ["Rectangle “Order [paid]”","object node: data with its state shown"]]
   </script></div>
 
   <div class="w-tf" data-title="2. Check the rules"><script type="application/json">
-  [{"s":"A single Activity diagram can have multiple activity endpoints.","a":true,"e":"For example, sign in successfully and don't sign out successfully are two different endings."},
-   {"s":"It is recommended that each line out of the decision knot have a guard condition.","a":true,"e":"Otherwise, we don't know which path will be chosen when. <code>[aks holda]</code>."},
-   {"s":"Even if a token never arrives at one of the entries in the join, it will still be triggered with the remaining tokens.","a":false,"e":"Joining <b>all of them</b> If a token doesn't arrive for one entry, the join is deadlocked forever. So only connect networks (usually fork networks) that are bound to receive tokens to the join."},
-   {"s":"Swimlane faqat odam rollari uchun; tashqi tizimlar (to‘lov shlyuzi) yo‘lak bo‘la olmaydi.","a":false,"e":"Path any participant: role, department or system."},
-   {"s":"An activity diagram isn't just for business processes, it's also a way of describing an algorithm in software.","a":false,"e":"It's used at both the business process and the algorithm of a single method."},
-   {"s":"The merge button waits for all incoming tokens and then releases one token.","a":false,"e":"This is the behavior of join. Merge doesn't wait: every token that comes in passes instantly."}]
+  [{"s":"One Activity diagram may have several activity final nodes.","a":true,"e":"For example, “booking successful” and “patient declined” are two different endings. The first token to arrive ends the activity."},
+   {"s":"Every line leaving a decision node should carry a guard condition.","a":true,"e":"Otherwise it is unclear which path is taken when. The last one is usually <code>[else]</code>."},
+   {"s":"Even if a token never arrives at one of a join’s inputs, the join still fires with the other tokens.","a":false,"e":"A join waits for tokens from <b>all</b> inputs. If one input gets no token, the join waits forever (deadlock). So connect to a join only branches that are sure to deliver a token (usually fork branches)."},
+   {"s":"Swimlanes are only for human roles; external systems (a payment gateway) cannot be a lane.","a":false,"e":"A lane is any participant: a role, a department or a system. A payment system is a typical lane."},
+   {"s":"An Activity diagram is only for business processes and is unfit for describing a program algorithm.","a":false,"e":"It is used at both levels: for a business process and for the algorithm of a single method."},
+   {"s":"A merge node waits for all incoming tokens and then emits one token.","a":false,"e":"That is the behaviour of a join. A merge does not wait: each arriving token passes at once."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Choose the right element"><script type="application/json">
-  [{"q":"Scenario: If the patient doesn't confirm within 15 minutes, the reserved time is canceled. Which element indicates this?","o":["Receiving a time event (hour sign)","Fork","Ob’ekt tuguni","Swimlane"],"a":0,"e":"The time elapsed is the event. In UML, it's written as 15 minutes have passed in hourglass notation."},
-   {"q":"The system will issue a check and simultaneously notify the warehouse. Which pair?","o":["Fork and join","Resolve and merge","Two end nodes","Signal and object"],"a":0,"e":"Mustaqil, bir vaqtda bajarilishi mumkin bo‘lgan ishlar — fork; ikkalasi tugashi kerak bo‘lsa — join."},
-   {"q":"Bus station: Go to the payment if a seat is selected, otherwise Stay on the seat selection page.","o":["Decision: [place selected] / [otherwise]","Fork","Join","Flow final"],"a":0,"e":"One of two alternatives Decision button with guards."},
-   {"q":"In the diagram, Payment system shows Binding of money, User shows Building a budget.","o":["Identify the participant responsible for each action","Harakatlarning davomiyligini","Changing the database tables","Klasslar merosini"],"a":0,"e":"Swimlane allocation of responsibilities."},
-   {"q":"One network in the graph ends up sending an advertising message, and the other networks should continue.","o":["Flow final (X circle)","Activity final","Join","Merge"],"a":0,"e":"Destroying just one token is flow final."},
-   {"q":"What element is the entry Arizona [in consideration]?","o":["Object button with status","Harakat","Qo‘riqchi","Swimlane nomi"],"a":0,"e":"The position of the object in a rectangle, square brackets."}]
+  [{"q":"Scenario: “If the patient does not confirm within 15 minutes, the booked slot is cancelled”. Which element shows this?","o":["Accept time event (hourglass symbol)","Fork","Object node","Swimlane"],"a":0,"e":"The passing of time is an event. In UML it is written with an hourglass symbol as “15 minutes passed”."},
+   {"q":"“The system prints a receipt and at the same time notifies the warehouse” — which pair?","o":["Fork and join","Decision and merge","Two final nodes","Signal and object"],"a":0,"e":"Independent work that can run at the same time — fork; if both must finish — join."},
+   {"q":"Bus station: “If a seat is selected, go to payment, otherwise stay on the seat selection page”. Which element?","o":["Decision: [seat selected] / [else]","Fork","Join","Flow final"],"a":0,"e":"One of two alternative paths — a decision node with guards."},
+   {"q":"In a diagram, “Reserve the amount” is in the “Payment system” lane and “Create the order” is in the “Uzum” lane. What does this show?","o":["The participant responsible for each action","The duration of the actions","Database tables","Class inheritance"],"a":0,"e":"A swimlane is a division of responsibility."},
+   {"q":"One branch of a diagram ends with “Send an advertising message”, while the other branches must continue. What goes at the end?","o":["Flow final (circle with an X)","Activity final","Join","Merge"],"a":0,"e":"Destroying just one token is a flow final."},
+   {"q":"Which element is the label “Application [under review]”?","o":["An object node with its state shown","Action","Guard","Swimlane name"],"a":0,"e":"A rectangle, with the object state in square brackets."}]
   </script></div>
 
   <div class="w-order" data-title="4. Clinic: the order of actions in “Book an appointment”"><script type="application/json">
-  ["Mutaxassislikni tanlash",
-   "Show list of doctors",
-   "Select a doctor and date",
-   "Calculate free time",
-   "Solution: [time available] → select time",
+  ["Choosing the specialty",
+   "Show the list of doctors",
+   "Choose doctor and date",
+   "Calculate and show the free slots",
+   "Decision: [free slot exists] → choose a time",
    "Reserve a time slot",
-   "Fork: Sending SMS ‖ Update the schedule of your doctor",
-   "Join: show confirmation page when both jobs are done"]
+   "Fork: send the SMS ‖ update the doctor’s schedule",
+   "Join: show the confirmation page once both tasks are done"]
   </script></div>
 
   <div class="w-order" data-title="5. Bus station: “Buy a ticket” (from practical class 9)"><script type="application/json">
-  ["Enter direction and date",
-   "Show matching flights",
-   "Select Flight and Seat",
-   "Reserve a seat for 10 minutes",
-   "Enter the details of a passenger ' s passport",
-   "Payment in the payment system",
-   "Decision: [payment approved] → ticketing",
-   "Sending an electronic ticket with QR code"]
+  ["Enter the route and date",
+   "Show matching trips",
+   "Choose a trip and a seat",
+   "Hold the seat temporarily for 10 minutes",
+   "Enter the passenger’s passport details",
+   "Pay in the payment system",
+   "Decision: [payment confirmed] → issue the ticket",
+   "Send the e-ticket with a QR code"]
   </script></div>
 
   <div class="w-match" data-title="6. Scenario phrase → diagram element"><script type="application/json">
-  [["If ... then, ... otherwise ...","decision button and guards"],
-   ["... and at the same time ...","fork"],
-   ["... when they're both ready ...","join"],
-   ["«… 3-qadamga qaytadi»","cycle (backflow) through merge"],
-   ["... if not paid within 10 minutes ...","time event"],
-   ["The cashier ... , the system ... , the bank ...","swimlanes"],
-   ["... paid order is sent to the warehouse","status object button"],
-   ["When the user cancels, the process ends","faoliyat yakuni"]]
+  [["“If …, then …, otherwise …”","decision node and guards"],
+   ["“… and at the same time …”","fork"],
+   ["“… once both are ready …”","join"],
+   ["“… returns to step 3”","a loop through a merge (backward flow)"],
+   ["“… if not paid within 10 minutes …”","time event"],
+   ["“The cashier …, the system …, the bank …”","swimlanes"],
+   ["“… the paid order is passed to the warehouse”","object node with a state"],
+   ["“If the user cancels, the process ends”","end of the activity"]]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="7. Fork/join duration" data-desc="Two lines are entered: the durations of the actions in parallel branch 1 and in parallel branch 2 (minutes, separated by spaces). Print three lines: “Ketma-ket: S”, “Parallel: P”, “Tejaldi: T”, where S is the sum of all actions, P is the larger of the branch totals, T = S − P." data-stdin="10 20 5\n15 15">
@@ -1123,7 +1123,7 @@ for nom, t in tarmoqlar.items():
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10 20 5\n15 15","out":"Ketma-ket: 65\nParallel: 35\nTejaldi: 30"},{"in":"40\n5 5 5","out":"Ketma-ket: 55\nParallel: 40\nTejaldi: 15"},{"in":"3 3\n6","out":"Ketma-ket: 12\nParallel: 6\nTejaldi: 6","nom":"teng tarmoqlar"},{"in":"1 2 3 4\n100","out":"Ketma-ket: 110\nParallel: 100\nTejaldi: 10"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10 20 5\n15 15","out":"Ketma-ket: 65\nParallel: 35\nTejaldi: 30"},{"in":"40\n5 5 5","out":"Ketma-ket: 55\nParallel: 40\nTejaldi: 15"},{"in":"3 3\n6","out":"Ketma-ket: 12\nParallel: 6\nTejaldi: 6","nom":"equal branches"},{"in":"1 2 3 4\n100","out":"Ketma-ket: 110\nParallel: 100\nTejaldi: 10"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
@@ -1139,7 +1139,7 @@ print("Tejaldi:", s - p)
   <ul class="checklist">
     <li data-pts="1">One initial node and at least one final node; action names in the “verb + object” form</li>
     <li data-pts="2">The main flow of the use case is complete, and every alternative flow is shown with a decision node</li>
-    <li data-pts="1">All guards are mutually exclusive and complete (there is an <code>[aks holda]</code>)</li>
+    <li data-pts="1">All guards are mutually exclusive and complete (there is an <code>[else]</code>)</li>
     <li data-pts="2">At least one fork/join pair that separates truly independent jobs</li>
     <li data-pts="1">At least 3 swimlanes (including one external system)</li>
     <li data-pts="1">At least one object node with a state, or a signal/time event</li>
@@ -1151,7 +1151,7 @@ print("Tejaldi:", s - p)
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
     <tr><td>Closing decision branches with a join</td><td>deadlock: the join waits for a token that never arrives</td><td>decision → merge, fork → join</td></tr>
-    <tr><td>Overlapping or incomplete guards</td><td>the path is ambiguous or the token gets stuck</td><td>write the boundaries precisely and end with <code>[aks holda]</code></td></tr>
+    <tr><td>Overlapping or incomplete guards</td><td>the path is ambiguous or the token gets stuck</td><td>write the boundaries precisely and end with <code>[else]</code></td></tr>
     <tr><td>An action named with a noun (“Payment”, “Report”)</td><td>it is unclear what is done: is the payment accepted or refunded?</td><td>verb + object: “Accept a payment”</td></tr>
     <tr><td>Running dependent jobs in parallel through a fork</td><td>a race condition in the code: the SMS goes out with a time that has not been reserved</td><td>an action that uses a result must run in sequence</td></tr>
     <tr><td>Closing a single branch with an activity final</td><td>the parallel branches are cut off suddenly</td><td>use a flow final, or a join followed by a final node</td></tr>
@@ -1174,7 +1174,7 @@ oldin = int(input())
 k = int(input())
 # tarmoqlarni o‘qing, hisoblang va chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n3\nombor 25 15\nkuryer 10\nchek 2\n90","out":"Jami: 135\nKritik: ombor\nombor kutadi: 0\nkuryer kutadi: 30\nchek kutadi: 38"},{"in":"0\n2\nsms 1\njadval 3\n2","out":"Jami: 5\nKritik: jadval\nsms kutadi: 2\njadval kutadi: 0"},{"in":"10\n2\na 5 5\nb 10\n0","out":"Jami: 20\nKritik: a\na kutadi: 0\nb kutadi: 0","nom":"teng tarmoqlar"},{"in":"3\n1\nyagona 4 4 4\n7","out":"Jami: 22\nKritik: yagona\nyagona kutadi: 0","nom":"bitta tarmoq"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n3\nombor 25 15\nkuryer 10\nchek 2\n90","out":"Jami: 135\nKritik: ombor\nombor kutadi: 0\nkuryer kutadi: 30\nchek kutadi: 38"},{"in":"0\n2\nsms 1\njadval 3\n2","out":"Jami: 5\nKritik: jadval\nsms kutadi: 2\njadval kutadi: 0"},{"in":"10\n2\na 5 5\nb 10\n0","out":"Jami: 20\nKritik: a\na kutadi: 0\nb kutadi: 0","nom":"equal branches"},{"in":"3\n1\nyagona 4 4 4\n7","out":"Jami: 22\nKritik: yagona\nyagona kutadi: 0","nom":"a single branch"}]</script>
     <script type="text/plain" class="yechim">
 oldin = int(input())
 k = int(input())
@@ -1197,11 +1197,11 @@ for n, t in tarmoqlar:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the main difference between merge and join?","o":["Merge doesn't wait, join waits for all entry tokens","Merge rhombus, join round","Join is used only after the decision","No difference, just looks different"],"a":0,"e":"Token semantics: merge passes each token, join is synchronized."},
-   {"q":"In a Use Case scenario, 4a. No free time What does the alternative flow become in an Activity diagram?","o":["To the end of the decision","Fork’ga","Swimlane’ga","Yangi diagrammaga"],"a":0,"e":"Alternating current networking, i.e., the decision: [there is free time] / [otherwise]."},
-   {"q":"Which set of sentinels is correct?","o":["[ball >= 55], [aks holda]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"In the second case, 55 doesn't go anywhere; in the third case, it cuts."},
-   {"q":"Two branches after the fork: 30 and 50 minutes. 10 to the fork, 20 minutes after the fork.","o":["80","110","60","100"],"a":0,"e":"10 + max(30, 50) + 20 = 80. Ketma-ket bo‘lganda 110 bo‘lardi."},
-   {"q":"Which question does Swimlane answer?","o":["Who's doing the movement?","How long does the movement take?","What class is the movement in?","Which table will the data be stored in?"],"a":0,"e":"Path responsible participant (role, department or system)."}]
+  [{"q":"What is the main difference between a merge and a join?","o":["A merge does not wait, a join waits for all input tokens","A merge is a diamond, a join is a circle","A join is used only after a decision","No difference, they just look different"],"a":0,"e":"Token semantics: a merge lets every token through, a join synchronises."},
+   {"q":"What does the alternative flow “4a. No free time” of a Use Case scenario become in an Activity diagram?","o":["A decision node with guards","A fork","A swimlane","A new diagram"],"a":0,"e":"An alternative flow is branching, that is, a decision: [free time exists] / [else]."},
+   {"q":"Which set of guards is correct?","o":["[ball >= 55], [otherwise]","[ball > 55], [ball < 55]","[ball >= 55], [ball >= 86]","[ball > 0]"],"a":0,"e":"It is mutually exclusive and complete. In the second option 55 falls nowhere, in the third the conditions overlap."},
+   {"q":"Two branches after a fork: 30 and 50 minutes. 10 minutes before the fork, 20 minutes after the join. How many minutes does the process take?","o":["80","110","60","100"],"a":0,"e":"10 + max(30, 50) + 20 = 80. Done sequentially it would be 110."},
+   {"q":"Which question does a swimlane answer?","o":["Who performs the action?","How long does the action last?","In which class is the action written?","In which table is the data stored?"],"a":0,"e":"A lane is the responsible participant (a role, a department or a system)."}]
   </script></div>
 </section>
 
@@ -1211,10 +1211,10 @@ for n, t in tarmoqlar:
     <details class="qa"><summary>What purposes are Activity diagrams used for?</summary><p>To describe business processes (who does what and in what order), system behaviour inside one use case, and complex algorithms. It shows the control flow, the object flow and parallelism.</p></details>
     <details class="qa"><summary>What is token semantics and why is it needed?</summary><p>Defining the meaning of elements through imaginary tokens that travel across the diagram: an action runs when a token arrives, a fork copies the token, a join waits for all of them. This lets you “play through” a diagram and find errors (deadlock, orphaned branch).</p></details>
     <details class="qa"><summary>Explain the difference between a decision node and a fork.</summary><p>A decision sends the token along <b>one</b> path according to the guard (either–or). A fork copies the token to <b>all</b> outputs (both–and).</p></details>
-    <details class="qa"><summary>What requirements must guard conditions meet?</summary><p>They must be mutually exclusive (no two true at once) and complete (one of them true in any situation). <code>[aks holda]</code> is used for completeness.</p></details>
+    <details class="qa"><summary>What requirements must guard conditions meet?</summary><p>They must be mutually exclusive (no two true at once) and complete (one of them true in any situation). <code>[else]</code> is used for completeness.</p></details>
     <details class="qa"><summary>What is the difference between activity final and flow final?</summary><p>Activity final stops the whole activity and all tokens. Flow final destroys only the token that reaches it, while the other branches continue.</p></details>
     <details class="qa"><summary>How do you derive an Activity diagram from a Use Case scenario?</summary><p>Trigger — initial node; main flow steps — actions; alternative and exception flows — decision nodes; “and at the same time” — fork/join; “return to step N” — a loop through a merge; goal or giving up — final nodes; actors — swimlanes.</p></details>
-    <details class="qa"><summary>What do swimlanes and object nodes add to a diagram?</summary><p>Swimlanes show responsibility (who does it), object nodes show the data passed between participants and its state (<code>Buyurtma [to‘langan]</code>). The states later become the basis for a State diagram.</p></details>
+    <details class="qa"><summary>What do swimlanes and object nodes add to a diagram?</summary><p>Swimlanes show responsibility (who does it), object nodes show the data passed between participants and its state (<code>Order [paid]</code>). The states later become the basis for a State diagram.</p></details>
     <details class="qa"><summary>How is the duration of a process with parallel branches calculated, and what is the critical branch?</summary><p>Duration = time before the fork + longest branch + time after the join. The longest branch is the critical one; only shortening it speeds up the process, the other branches wait at the join.</p></details>
   </div>
 </section>
@@ -1223,18 +1223,18 @@ for n, t in tarmoqlar:
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete the part on Activity diagrams: for the process in your variant, (1) a text scenario (main flow + at least 2 alternative flows), (2) an Activity diagram with swimlanes (draw.io or Visual Paradigm), (3) a token check table — which final node the token reaches for each combination of guards.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Bus station: online ticket purchase (seat reservation, 10-minute payment period, refusal to pay).",
-   "Clinic: cancellation and reschedule of a doctor ' s appointment (penalty rule for less than 24 hours).",
-   "Grape: return of the product (application, delivery by courier, quality control, refund or rejection).",
-   "HEMIS: the student's application for re-submission (payment, confirmation of deanery, adding to the table).",
-   "Bank application: transfer from card to card (limit check, SMS-code, suspected fraud)",
-   "Library: booking and giving of a book (book occupancy, queue, penalty for expiration).",
-   "Delivery of food: order (confirmation by the restaurant, preparation ‖ finding a courier, delivery).",
-   "Hotel: online booking and check-in (advance payment, passport verification, room availability)",
-   "Portal of state services: obtaining a reference (identification, interdepartmental request, reason for refusal).",
-   "Autoschool: enrollment in a practical driving lesson (the instructor and the car occupation are checked in parallel).",
-   "Pharmacy branch: selling drugs by prescription (check the prescription, order from another branch).",
-   "University dormitory: allocation of space (application, examination of benefits, decision of the commission, contract)."]
+  ["Bus station: buying a ticket online (temporary seat hold, 10-minute payment deadline, declined payment).",
+   "Clinic: cancelling a doctor’s appointment and moving it to another time (penalty rule when less than 24 hours remain).",
+   "Uzum: returning a product (request, courier pickup, quality check, refund or rejection).",
+   "HEMIS: a student applies for an exam retake (payment, dean’s office approval, adding to the schedule).",
+   "Banking app: card-to-card transfer (limit check, SMS code, suspected fraud).",
+   "Library: reserving and issuing a book (availability, queue, overdue fine).",
+   "Food delivery: an order (restaurant confirmation, cooking ‖ courier search, delivery).",
+   "Hotel: online booking and check-in (prepayment, passport check, room readiness).",
+   "Public services portal: getting a certificate (identification, inter-agency request, reason for refusal).",
+   "Driving school: booking a practical driving lesson (instructor and car availability checked in parallel).",
+   "Pharmacy chain: selling a prescription drug (prescription check, stock, ordering from another branch).",
+   "University dormitory: allocating a place (application, benefits check, commission decision, contract)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1454,7 +1454,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1466,7 +1466,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1577,7 +1577,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

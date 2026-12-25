@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, используемых на этом практическом занятии. Прежде чем нажать на карточку, попробуйте сами сформулировать определение.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Klass (class)","d":"Описание набора объектов с одинаковыми атрибутами, операциями и отношениями."},
-   {"t":"Atribut (attribute)","d":"Свойство объекта класса: <code>- fio: String</code>Знак вида состоит из названия, типа и произвольного исходного значения."},
-   {"t":"Operatsiya (operation)","d":"Klass bajaradigan xizmat: <code>+ ortachaBall(): Real</code>. Sequence diagrammadagi har bir xabar qabul qiluvchi klassda operatsiya bo‘lishi kerak."},
-   {"t":"Ko‘rinish (visibility)","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. Inkapsulyatsiya qoidasi: atributlar odatda <code>-</code>, operatsiyalar <code>+</code>."},
-   {"t":"Ko‘plik (multiplicity)","d":"Сколько объектов совпадает с одним объектом в конце отношения: <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
-   {"t":"Agregatsiya (aggregation)","d":"Это отношение части к целому, и часть может существовать без целого. <b>пустой ромб</b>Например, группа студент."},
-   {"t":"Kompozitsiya (composition)","d":"Сильный целостность часть: часть принадлежит только одному целому и исчезает вместе с ним. <b>наполненный ромб</b>. Заказ Очередь заказов"},
-   {"t":"Umumlashtirish (generalization)","d":"Отношения ис-а наследство. От частного класса к родительскому классу <b>пустой треугольник</b> строка: Ученик → Пользователь."}
+   {"t":"Класс (class)","d":"Описание множества объектов с одинаковыми атрибутами, операциями и отношениями. В UML — прямоугольник из трёх секций: имя, атрибуты, операции."},
+   {"t":"Атрибут (attribute)","d":"Свойство объекта класса: <code>- fio: String</code>. Состоит из знака видимости, имени, типа и необязательного начального значения."},
+   {"t":"Операция (operation)","d":"Услуга, которую выполняет класс: <code>+ ortachaBall(): Real</code>. Каждое сообщение диаграммы последовательности должно быть операцией класса-получателя."},
+   {"t":"Видимость (visibility)","d":"<code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. Правило инкапсуляции: атрибуты обычно <code>-</code>, операции <code>+</code>."},
+   {"t":"Кратность (multiplicity)","d":"Сколько объектов на конце отношения соответствует одному объекту: <code>1</code>, <code>0..1</code>, <code>*</code> (0..*), <code>1..*</code>, <code>2..5</code>."},
+   {"t":"Агрегация (aggregation)","d":"Отношение «целое — часть», где часть может существовать без целого. У целого — <b>пустой ромб</b>. Например, Guruh — Talaba."},
+   {"t":"Композиция (composition)","d":"Сильное отношение «целое — часть»: часть принадлежит только одному целому и исчезает вместе с ним. У целого — <b>закрашенный ромб</b>. Buyurtma — BuyurtmaQatori."},
+   {"t":"Обобщающая способность (generalization)","d":"Отношение «is-a» — наследование. От частного класса к родительскому — линия с <b>пустым треугольником</b>: Talaba → Foydalanuvchi."}
   ]
   </script></div>
 </section>
@@ -750,10 +750,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Диаграмма класса показывает поведение системы во времени.","a":false,"e":"Нет, это <b>статический</b> Время и последовательность функция диаграмм Sequence и Activity."},
-   {"s":"В композиции часть может принадлежать только одному целому в одно и то же время.","a":true,"e":"Поэтому целое множество всегда <code>1</code> (или <code>0..1</code>)."},
-   {"s":"<code>*</code> ko‘pligi «kamida bitta» degani.","a":false,"e":"<code>*</code> — bu <code>0..*</code>, ya’ni nol yoki undan ko‘p. «Kamida bitta» — <code>1..*</code>."},
-   {"s":"В обобщении треугольник будет на стороне родительского класса.","a":true,"e":"Стрелка обращается к общему из свойства: Студент ▷ Пользователь."}]
+  [{"s":"Диаграмма классов показывает поведение системы во времени.","a":false,"e":"Нет, она показывает <b>статическую</b> структуру. Время и порядок — задача диаграмм Sequence и Activity."},
+   {"s":"При композиции часть в каждый момент принадлежит только одному целому.","a":true,"e":"Поэтому кратность на стороне целого всегда <code>1</code> (или <code>0..1</code>)."},
+   {"s":"Кратность <code>*</code> означает «хотя бы один».","a":false,"e":"<code>*</code> — это <code>0..*</code>, то есть ноль или больше. «Хотя бы один» — <code>1..*</code>."},
+   {"s":"При обобщении треугольник рисуют на стороне родительского класса.","a":true,"e":"Стрелка направлена от частного к общему: Talaba —▷ Foydalanuvchi."}]
   </script></div>
 </section>
 <section class="sec" data-toc="Диаграмма классов (Class)" data-sub="Практическое занятие 12">
@@ -828,15 +828,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rel'); if(!w) return;
-    var TUR=[['','— tanlang —'],['assoc','Assotsiatsiya'],['agg','Агрегация (пустой ромб)'],['comp','Композиция (полный ромб)'],['gen','Umumlashtirish (meros)'],['dep','Bog‘liqlik (use)']];
+    var TUR=[['','— выберите —'],['assoc','Assotsiatsiya'],['agg','Агрегация (пустой ромб)'],['comp','Композиция (закрашенный ромб)'],['gen','Обобщение (наследование)'],['dep','Зависимость (use)']];
     var KOP=['—','1','0..1','*','1..*'];
     var P=[
-      {a:'Пользователь',b:'Talaba',q:'Частный тип пользователя, который входит в систему с помощью логина студента.',t:'gen',ma:['—'],mb:['—'],e:'«Talaba — bu Foydalanuvchi» (is-a). Uchburchak ota-klass tomonida, ko‘plik yozilmaydi. Kodda: class Talaba(Foydalanuvchi).'},
-      {a:'Guruh',b:'Talaba',q:'Guruhda bir necha talaba bor; talaba bitta guruhda o‘qiydi, akademik ta’tilda guruhsiz ham qoladi.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'Целое является частицей, но часть (ученик) может существовать без целого: пустой ромб на стороне группы. 1 в конце группы (0..1), 1..* или *.'},
-      {a:'Buyurtma',b:'BuyurtmaQatori',q:'Qator faqat bitta buyurtmaga tegishli, buyurtma o‘chirilsa qatorlari ham o‘chadi; bo‘sh buyurtma rasmiylashtirilmaydi.',t:'comp',ma:['1'],mb:['1..*'],e:'Сильное владение: заполненный ромб на стороне заказа, всегда в конце строки 1.* В конце строки 1..*, так как нет пустых заказов. Иногда: ON DELETE CASCADE'},
-      {a:'Talaba',b:'Baho',q:'Talabaning semestr davomida ko‘p bahosi bo‘ladi (yangi talabada hali yo‘q); har bir baho aniq bir talabaniki.',t:'assoc',ma:['1'],mb:['*'],e:'Простая ассоциация: оценка - это не часть студента, а связующее звено между учеником, предметом и преподавателем.'},
-      {a:'Fan',b:'Oqituvchi',q:'Один предмет может преподавать не менее одного учителя, один учитель может преподавать несколько предметов или вообще не преподавать в этом семестре.',t:'assoc',ma:['*'],mb:['1..*'],e:'Плюс-минус ассоциация. Учитель на конце 1..* (не будет учителя предмета), Учитель на конце * (учитель может не преподавать в этом семестре). Иногда есть промежуточная таблица (a13a15).'},
-      {a:'Baho',b:'HisobotGenerator',q:'Генератор отчетов получает и не хранит список оценок в качестве параметра метода.',t:'dep',ma:['—'],mb:['—'],e:'Временное использование зависимость: выпуклая линия, открытая стрелка направлена в сторону Baho (поставщик).'}
+      {a:'Пользователь',b:'Talaba',q:'Студент — частный вид пользователя, входящего в систему по логину.',t:'gen',ma:['—'],mb:['—'],e:'«Talaba — это Foydalanuvchi» (is-a). Треугольник у родительского класса, кратность не пишется. В коде: class Talaba(Foydalanuvchi).'},
+      {a:'Guruh',b:'Talaba',q:'В группе несколько студентов; студент учится в одной группе, а в академическом отпуске остаётся и без группы.',t:'agg',ma:['1','0..1'],mb:['1..*','*'],e:'Целое — часть, но часть (студент) может существовать без целого: пустой ромб на стороне Guruh. У Guruh — 1 (с учётом отпуска 0..1), у Talaba — 1..* или *.'},
+      {a:'Buyurtma',b:'BuyurtmaQatori',q:'Строка принадлежит только одному заказу; при удалении заказа удаляются и его строки; пустой заказ не оформляется.',t:'comp',ma:['1'],mb:['1..*'],e:'Сильное владение: закрашенный ромб на стороне Buyurtma, у целого всегда 1. Пустых заказов не бывает, поэтому у строк 1..*. В базе: ON DELETE CASCADE.'},
+      {a:'Talaba',b:'Оценка',q:'У студента за семестр много оценок (у нового пока нет); каждая оценка принадлежит ровно одному студенту.',t:'assoc',ma:['1'],mb:['*'],e:'Обычная ассоциация: оценка — не «часть» студента, а факт, связывающий студента, предмет и преподавателя. У Talaba — 1, у Baho — * (0..*), ведь у нового студента оценок нет.'},
+      {a:'Fan',b:'Oqituvchi',q:'Предмет ведёт хотя бы один преподаватель; преподаватель может вести несколько предметов или не преподавать в этом семестре.',t:'assoc',ma:['*'],mb:['1..*'],e:'Ассоциация «многие ко многим». У Oqituvchi — 1..* (предмет не бывает без преподавателя), у Fan — * (преподаватель может не вести занятия в этом семестре). В базе будет промежуточная таблица (a13–a15).'},
+      {a:'Baho',b:'HisobotGenerator',q:'Генератор отчётов получает список оценок как параметр метода и не сохраняет его.',t:'dep',ma:['—'],mb:['—'],e:'Временное использование — зависимость: пунктир с открытой стрелкой в сторону Baho (поставщика). В атрибуте не хранится, поэтому это не ассоциация, кратность не пишется.'}
     ];
     var list=w.querySelector('.a12-list'), sc=w.querySelector('.a12-sc'), st=[];
     function opts(arr,val){ return arr.map(function(o){ var v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return '<option value="'+v+'"'+(v===val?' selected':'')+'>'+l+'</option>'; }).join(''); }
@@ -861,9 +861,9 @@ code{color:var(--accent)}
       P.forEach(function(p,i){
         var d=document.createElement('div'); d.className='a12-row';
         d.innerHTML='<p class="a12-q"><b>'+(i+1)+'. '+p.a+' — '+p.b+'.</b> '+p.q+'</p><div class="a12-pic"></div>'+
-          '<div class="a12-ctl"><label>Munosabat: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
-          '<label>'+p.a+' uchi: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
-          '<label>'+p.b+' uchi: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
+          '<div class="a12-ctl"><label>Отношение: <select class="a12-t">'+opts(TUR,'')+'</select></label>'+
+          '<label>'+p.a+' — конец: <select class="a12-ma">'+opts(KOP,'—')+'</select></label>'+
+          '<label>'+p.b+' — конец: <select class="a12-mb">'+opts(KOP,'—')+'</select></label></div><div class="a12-e"></div>';
         list.appendChild(d);
         ['t','ma','mb'].forEach(function(k){ d.querySelector('.a12-'+k).addEventListener('change',function(){ st[i][k]=this.value; d.className='a12-row'; d.querySelector('.a12-e').textContent=''; draw(i); }); });
         draw(i);
@@ -873,13 +873,13 @@ code{color:var(--accent)}
       var ok=0;
       P.forEach(function(p,i){
         var s=st[i], r=list.children[i], e=r.querySelector('.a12-e'), xs=[];
-        if(s.t!==p.t) xs.push(s.t?'неправильный тип отношения':'munosabat tanlanmagan');
-        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' множественное число не верно');
-        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' множественное число не верно');
-        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: To‘g‘ri. '+p.e; }
+        if(s.t!==p.t) xs.push(s.t?'неверный тип отношения':'связь не выбрана');
+        if(p.ma.indexOf(s.ma)<0) xs.push(p.a+' — кратность на этом конце неверна');
+        if(p.mb.indexOf(s.mb)<0) xs.push(p.b+' — кратность на этом конце неверна');
+        if(!xs.length){ ok++; r.className='a12-row ok'; e.innerHTML=':ik-ok: Верно. '+p.e; }
         else { r.className='a12-row bad'; e.innerHTML=':ik-xato: '+xs.join('; ')+'. <br>Izoh: '+p.e; }
       });
-      sc.textContent=ok+' / '+P.length+(ok===P.length?'  все отношения верны!':'');
+      sc.textContent=ok+' / '+P.length+(ok===P.length?'  — все отношения верны!':'');
     };
     w.querySelector('.a12-rst').onclick=build;
     build();
@@ -888,10 +888,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Правильно ли вы читаете диаграмму?"><script type="application/json">
-  [{"t":"Класс или атрибут?","task":"<p>В описании системы клиники: Больной <b>адрес</b> (область, район, улица, дом) сохраняется.</p>","predict":{"q":"Как правильно моделировать адрес?","o":["Только один строчный атрибут или отдельный класс значения , в зависимости от того , как используется адрес","Всегда отдельный класс, композиция с больным","Адрес Родитель-класс пациента","Manzil — aktyor"],"a":0},"result":"Оба подхода возможны <b>использование</b> hal qiladi.","why":"Если система выпускает отчетность по районам или использует адресную доставку, <code>Manzil</code> будет классом-значением (value object). Если сохранено только для отображения <code>- manzil: String</code> Достаточно.","more":"Вопрос на уровне магистра: Есть ли у этого понятия собственное поведение или правило? Если да, то это класс."},
-   {"t":"Romb qayerda?","task":"<p>На студенческой диаграмме <code>Talaba ◆—— Guruh</code> нарисовал: наполненный ромб <b>Учащийся</b> В конце концов.</p>","predict":{"q":"Что означает этот рисунок?","o":["Группа Часть студента, и если студент отключается, то группа тоже отключается","Часть студенческой группы","Студент получает наследство от Группы","Ничего ромбовая сторона не важна"],"a":0},"result":"Ромб <b>в целом</b> Это говорит о том, что ученик является хозяином группы.","why":"Логически неверно: верно <code>Guruh ◇—— Talaba</code> (Пустой ромб, на стороне группы), потому что студент существует и без группы.","more":"Спутание стороны ромба является наиболее распространенной ошибкой."},
-   {"t":"Противоречие с диаграммой Sequence","task":"<p>a11-amaliyotdagi Sequence diagrammada <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code> xabari bor. Klass diagrammasida esa <code>Ombor</code> klassining operatsiyalari: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"Что нужно делать?","o":["Ombor klassiga + bandQil(m: Mahsulot, soni: Integer): Boolean operatsiyasini qo‘shish","Добавить занятость в класс OrderService","Ничего диаграммы независимые","Удалить диаграмму последовательности"],"a":0},"result":"Класс, принимающий сообщение, должен иметь операцию.","why":"Sequence’dagi <code>A → B: f()</code> xabari — <b>B</b> ob’ektida <code>f()</code> chaqirilishi. Operatsiya qabul qiluvchida yashaydi.","more":"Инструменты CASE (Visual Paradigm, Enterprise Architect) предлагают автоматически выбирать операцию класса при написании сообщения в Sequence таким образом сохраняется последовательность."},
-   {"t":"Ko‘plikning oqibati","task":"<p>На диаграмме клиники <code>Qabul * —— 1 Shifokor</code> замены <code>Qabul * —— 0..1 Shifokor</code> yozildi.</p>","predict":{"q":"Что это позволяет в системе?","o":["На прием без назначения врача","На один прием - двум врачам","Shifokorsiz klinikaga","Ничего не изменится"],"a":0},"result":"<code>0..1</code> прием может быть без врача.","why":"Bazada bu <code>shifokor_id</code> ustunining <code>NULL</code> qabul qilishini, kodda esa <code>if qabul.shifokor is None</code> tekshiruvlarini anglatadi. Bu «navbatga yozildi, shifokor keyin biriktiriladi» degan biznes-qoida bo‘lsa — to‘g‘ri, bo‘lmasa — xato.","more":"Каждый множественный отвечает на один вопрос: \"Может ли здесь не быть объекта?\" Ответ - от заказчика, а не от программиста."}]
+  [{"t":"Класс или атрибут?","task":"<p>Из описания системы клиники: «Хранится <b>адрес</b> пациента (область, район, улица, дом)».</p>","predict":{"q":"Как правильнее смоделировать адрес?","o":["Один строковый атрибут или отдельный класс-значение — смотря как используется адрес","Всегда отдельный класс в композиции с Bemor","Адрес — родительский класс для Bemor","Адрес — актёр"],"a":0},"result":"Возможны оба подхода — решает <b>использование</b>.","why":"Если система строит отчёты по районам или использует адрес для доставки, <code>Manzil</code> становится классом-значением (value object). Если хранится только для показа, достаточно <code>- manzil: String</code>.","more":"Вопрос магистерского уровня: «Есть ли у этого понятия собственное поведение или правило?» Если да — это класс."},
+   {"t":"Где ромб?","task":"<p>Студент нарисовал на диаграмме <code>Talaba ◆—— Guruh</code>: закрашенный ромб на стороне <b>Talaba</b>.</p>","predict":{"q":"Что означает эта схема?","o":["Guruh — часть Talaba, и при удалении студента удаляется и группа","Talaba — часть Guruh","Talaba наследуется от Guruh","Ничего — сторона ромба не важна"],"a":0},"result":"Ромб стоит на стороне <b>целого</b> — значит, чертёж говорит «студент владеет группой».","why":"Это логически неверно: правильно <code>Guruh ◇—— Talaba</code> (пустой ромб на стороне Guruh), ведь студент существует и без группы.","more":"Перепутать сторону ромба — самая частая ошибка. Проверочная фраза: «[класс у ромба] состоит из объектов [второго класса]»."},
+   {"t":"Противоречие с диаграммой Sequence","task":"<p>В диаграмме последовательности из практики a11 есть сообщение <code>BuyurtmaServis → Ombor: bandQil(m, soni)</code>. А на диаграмме классов операции класса <code>Ombor</code> такие: <code>+ qoldiq(m): Integer</code>, <code>+ qabulQil(m, soni)</code>.</p>","predict":{"q":"Что нужно делать?","o":["Добавить в класс Ombor операцию + bandQil(m: Mahsulot, soni: Integer): Boolean","Добавить bandQil в класс BuyurtmaServis","Ничего — диаграммы независимы","Удалить диаграмму последовательности"],"a":0},"result":"Сообщение обязано быть операцией класса-получателя.","why":"Сообщение <code>A → B: f()</code> на диаграмме последовательности — это вызов <code>f()</code> у объекта <b>B</b>. Операция живёт у получателя.","more":"CASE-средства (Visual Paradigm, Enterprise Architect) при написании сообщения на Sequence предлагают автоматически выбрать операцию класса — так сохраняется согласованность."},
+   {"t":"Последствия кратности","task":"<p>На диаграмме клиники вместо <code>Qabul * —— 1 Shifokor</code> написали <code>Qabul * —— 0..1 Shifokor</code>.</p>","predict":{"q":"Что это разрешает в системе?","o":["Приём без назначенного врача","Двух врачей на один приём","Клинику без врачей","Ничего не изменится"],"a":0},"result":"<code>0..1</code> — приём может быть без врача.","why":"В базе это значит, что столбец <code>shifokor_id</code> принимает <code>NULL</code>, а в коде — проверки <code>if qabul.shifokor is None</code>. Если есть бизнес-правило «записали в очередь, врача назначат позже», это верно, иначе — ошибка.","more":"Каждая кратность отвечает на один вопрос: «Может ли здесь не быть объекта?» Ответ даёт заказчик, а не программист."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -913,39 +913,39 @@ code{color:var(--accent)}
   <p class="lead-p">10 заданий от простых к сложным. 1–4 — чтение диаграммы, 5–9 — превращение диаграммы классов в код на Python (с автотестами; пишите <code>input()</code> без текста приглашения), 10 — артефакт проекта.</p>
 
   <div class="w-match" data-title="1. Отношение и его пример"><script type="application/json">
-  [["Kompozitsiya","Заказ и очередь заказов"],
-   ["Agregatsiya","Группа и ученик"],
-   ["Umumlashtirish","Пользователь и преподаватель"],
-   ["Assotsiatsiya","Студент и оценка"],
-   ["Bog‘liqlik","ОтчетГенератор и Оценка (параметр метода)"],
-   ["Realizatsiya","interface TolovShlyuz и PaymeAdapter"]]
+  [["Композиция","Buyurtma и BuyurtmaQatori"],
+   ["Агрегация","Guruh и Talaba"],
+   ["Обобщение","Foydalanuvchi и Oqituvchi"],
+   ["Ассоциация","Talaba и Baho"],
+   ["Зависимость","HisobotGenerator и Baho (параметр метода)"],
+   ["Реализация","«interface» TolovShlyuz и PaymeAdapter"]]
   </script></div>
 
   <div class="w-tf" data-title="2. Правильно ли записано обозначение класса?"><script type="application/json">
-  [{"s":"<code>- ortachaBall(): Real</code> — public operatsiya.","a":false,"e":"<code>-</code> Public означает частный <code>+</code>."},
-   {"s":"<code>Talabalar</code> хороший выбор для названия класса.","a":false,"e":"Наименование класса в единицах: <code>Talaba</code>. Совокупное множество (<code>*</code>), в том числе:"},
-   {"s":"<code>- guruh: Guruh</code> Напишите атрибут и снова нарисуйте StudentGroups повторять.","a":true,"e":"Укажите ссылку на другой класс один раз , обычно по линии ассоциации."},
-   {"s":"<code>- /yosh: Integer</code> Атрибут производной .","a":true,"e":"<code>/</code> belgisi atribut boshqa ma’lumotdan (tug‘ilgan sanadan) hisoblanishini bildiradi."},
-   {"s":"Название абстрактного класса пишется курсивом и не создается непосредственно из него объект.","a":true,"e":"Например, <i>Пользователь</i>: в системе есть только объекты Студент или Учитель."},
-   {"s":"Вы также должны записать геттеры и сеттеры на диаграмме класса.","a":false,"e":"Ular diagrammani shovqinga to‘ldiradi; faqat biznes-ma’noli operatsiyalar yoziladi."}]
+  [{"s":"<code>- ortachaBall(): Real</code> — public-операция.","a":false,"e":"Знак <code>-</code> означает private. Public — <code>+</code>."},
+   {"s":"<code>Talabalar</code> — удачное имя для класса.","a":false,"e":"Имя класса — в единственном числе: <code>Talaba</code>. Множество выражается кратностью (<code>*</code>)."},
+   {"s":"Записать атрибут <code>- guruh: Guruh</code> и ещё провести линию Talaba—Guruh — это дублирование.","a":true,"e":"Ссылку на другой класс показывайте один раз — обычно линией ассоциации."},
+   {"s":"<code>- /yosh: Integer</code> — производный атрибут.","a":true,"e":"Знак <code>/</code> показывает, что атрибут вычисляется из других данных (из даты рождения)."},
+   {"s":"Имя абстрактного класса пишется курсивом, и объекты от него напрямую не создаются.","a":true,"e":"Например, <i>Foydalanuvchi</i>: в системе есть только объекты Talaba или Oqituvchi."},
+   {"s":"На диаграмме классов обязательно нужно писать и getter-ы и setter-ы.","a":false,"e":"Они забивают диаграмму шумом; пишут только операции с бизнес-смыслом."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Прочитайте кратность"><script type="application/json">
-  [{"q":"<code>Reys 1 —— * Chipta</code>Какие из этих утверждений верны?","o":["На одном рейсе может быть продано ноль или много билетов, каждый билет относится к одному рейсу","На каждом рейсе имеется не менее одного билета","Один билет на несколько рейсов","Одинаковое количество рейсов и билетов"],"a":0,"e":"<code>*</code> = 0..*; Reys uchidagi 1 — har bir chipta aynan bitta reysniki."},
-   {"q":"<code>Talaba 1 —— 0..1 Shartnoma</code> что это значит?","o":["Студент может не иметь платно-контрактного договора (гранта) или иметь один","У студента имеется не менее одного договора","Договор может быть невостребованным","У студента есть сколько угодно договоров"],"a":0,"e":"0..1 произвольный, максимум один."},
-   {"q":"Как пишется правило \"в автобусе от 20 до 50 мест\"?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Количество Сидячих мест: Сколько сидений в одном автобусе?"},
-   {"q":"В клинике, где пациент назначается к нескольким врачам, а у врача много пациентов - что это за взаимоотношения в основном?","o":["Промежуточная таблица (например , прием) и два внешних ключа","Один внешний ключ в пассивной таблице","Одна общая таблица","Hech narsaga"],"a":0,"e":"Ассоциация множества к множеству проводится с промежуточной таблицей в реляционной базе Тема занятия 15."},
-   {"q":"<code>Buyurtma ◆—— BuyurtmaQatori</code> Каким может быть множественное число на конечном значении в композиции?","o":["Faqat 1 (yoki 0..1)","*","1..*","2..*"],"a":0,"e":"В композиции часть относится только к одному целому в одно время."}]
+  [{"q":"<code>Reys 1 —— * Chipta</code>. Какое утверждение верно?","o":["На рейс может быть продано ноль или много билетов, каждый билет относится к одному рейсу","На каждом рейсе есть хотя бы один билет","Один билет относится к нескольким рейсам","Число рейсов и билетов одинаково"],"a":0,"e":"<code>*</code> = 0..*; 1 на стороне Reys — каждый билет относится ровно к одному рейсу."},
+   {"q":"Что означает <code>Talaba 1 —— 0..1 Shartnoma</code>?","o":["У студента может не быть договора на оплату обучения (грант) или быть один","У студента есть хотя бы один договор","Договор может быть без студента","У студента сколько угодно договоров"],"a":0,"e":"0..1 — необязательно, не более одного."},
+   {"q":"Как записать правило «в автобусе от 20 до 50 мест»?","o":["<code>Avtobus 1 —— 20..50 Orindiq</code>","<code>Avtobus 20..50 —— 1 Orindiq</code>","<code>Avtobus * —— * Orindiq</code>","<code>Avtobus 1 —— 1 Orindiq</code>"],"a":0,"e":"Число ставится на стороне Orindiq: «сколько мест в одном автобусе?»"},
+   {"q":"В клинике пациент записывается к нескольким врачам, а у врача много пациентов. Чем это отношение станет в базе данных?","o":["Промежуточной таблицей (например, приём) и двумя внешними ключами","Одним внешним ключом в таблице пациентов","Одна общая таблица","Ни к чему"],"a":0,"e":"Ассоциация «многие ко многим» в реляционной базе реализуется промежуточной таблицей — тема практики 15."},
+   {"q":"В композиции <code>Buyurtma ◆—— BuyurtmaQatori</code> какой может быть кратность на стороне Buyurtma?","o":["Только 1 (или 0..1)","*","1..*","2..*"],"a":0,"e":"При композиции часть одновременно принадлежит только одному целому."}]
   </script></div>
 
   <div class="w-order" data-title="4. Порядок построения диаграммы классов"><script type="application/json">
-  ["Сбор текста поля предмета и описаний Use Case",
-   "Выделение лошадей и составление списка кандидатов в классы",
-   "Отбор кандидатов: класс, атрибут, актер или ненужное",
-   "Написать атрибуты для каждого класса (с типом)",
-   "Выборочно выделять типы отношений (ассоциация, агрегация, композиция, наследование)",
-   "Постановка множеств на основе бизнес-правил",
-   "Добавление операций из диаграмм последовательности и проверка последовательности"]
+  ["Собрать описание предметной области и описания use case",
+   "Выделить существительные и составить список кандидатов в классы",
+   "Отсортировать кандидатов: класс, атрибут, актёр или лишнее",
+   "Записать для каждого класса атрибуты (с типами)",
+   "Выбрать типы и нарисовать отношения (ассоциация, агрегация, композиция, наследование)",
+   "Расставить кратности по бизнес-правилам",
+   "Добавить операции из диаграмм последовательности и проверить согласованность"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. От класса к коду: Talaba" data-desc="Диаграмма: Talaba { - fio: String; - guruh: String; + info(): String }. Напишите класс: info() должен возвращать строку «fio (guruh)». Вводятся две строки: fio и guruh." data-stdin="Karimova Madina\nAT-21">
@@ -995,7 +995,7 @@ class Foydalanuvchi:
 login = input()
 tur = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"ota-klass ob’ekti"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sardor\ntalaba","out":"sardor: talaba\nTrue"},{"in":"karimov\noqituvchi","out":"karimov: o‘qituvchi\nTrue"},{"in":"admin\nboshqa","out":"admin: foydalanuvchi\nTrue","nom":"объект родительского класса"}]</script>
   <script type="text/plain" class="yechim">
 class Foydalanuvchi:
     def __init__(self, login):
@@ -1082,7 +1082,7 @@ class Guruh:
 sigim = int(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"takroriy ism"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"to‘la guruhda takror"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nAli\nVali\nSoli","out":"Ali: qo‘shildi\nVali: qo‘shildi\nSoli: joy yo‘q\nGuruhda: 2"},{"in":"3\n3\nAli\nAli\nVali","out":"Ali: qo‘shildi\nAli: allaqachon bor\nVali: qo‘shildi\nGuruhda: 2","nom":"повторяющееся имя"},{"in":"1\n2\nMadina\nMadina","out":"Madina: qo‘shildi\nMadina: allaqachon bor\nGuruhda: 1","nom":"повтор в заполненной группе"}]</script>
   <script type="text/plain" class="yechim">
 class Guruh:
     def __init__(self, sigim):
@@ -1120,7 +1120,7 @@ class Talaba:
 n = int(input())
 # maslahat: fan, ball = input().rsplit(maxsplit=1)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"fan nomida bo‘sh joy"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"chegara 55"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nMatematika 87\nFizika 48\nTarix 61","out":"O‘rtacha: 65.3\nQarzlar: Fizika"},{"in":"2\nIngliz tili 90\nDasturlash 80","out":"O‘rtacha: 85.0\nQarzlar: yo‘q","nom":"пробел в названии предмета"},{"in":"3\nAlgebra 50\nGeometriya 54\nInformatika 100","out":"O‘rtacha: 68.0\nQarzlar: Algebra, Geometriya"},{"in":"1\nTizim tahlili 55","out":"O‘rtacha: 55.0\nQarzlar: yo‘q","nom":"граница 55"}]</script>
   <script type="text/plain" class="yechim">
 class Baho:
     def __init__(self, fan, ball):
@@ -1197,7 +1197,7 @@ class Reys:
 sigim = int(input())
 # buyruqlarni "tamom" gacha o‘qing
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0-joy (chegara)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"qaytarilgan joyni qayta sotish"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nsot 1\nsot 1\nsot 5\nqayt 2\nqayt 1\nsot 3\ntamom","out":"1-joy sotildi\n1-joy band\n5-joy mavjud emas\n2-joy sotilmagan\n1-joy qaytarildi\n3-joy sotildi\nBand: 1/4"},{"in":"2\nsot 1\nsot 2\nsot 0\ntamom","out":"1-joy sotildi\n2-joy sotildi\n0-joy mavjud emas\nBand: 2/2","nom":"0 мест (граница)"},{"in":"3\nqayt 3\nsot 3\nqayt 3\nsot 3\nsot 4\ntamom","out":"3-joy sotilmagan\n3-joy sotildi\n3-joy qaytarildi\n3-joy sotildi\n4-joy mavjud emas\nBand: 1/3","nom":"повторная продажа возвращённого места"},{"in":"5\ntamom","out":"Band: 0/5","nom":"buyruqsiz"}]</script>
     <script type="text/plain" class="yechim">
 class Chipta:
     def __init__(self, joy):
@@ -1241,11 +1241,11 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Удаляя цикл, удаляется и его строка Какова эта зависимость?","o":["Kompozitsiya","Agregatsiya","Bog‘liqlik","Umumlashtirish"],"a":0,"e":"Часть исчезает вместе с целым наполненным ромбом."},
-   {"q":"Sequence diagrammada <code>Kassir → ChiptaServis: sot(reys, joy)</code> xabari bor. <code>sot()</code> operatsiyasi qaysi klassda bo‘lishi kerak?","o":["ChiptaServis","Kassir","Reys","Chipta"],"a":0,"e":"Операция живет в получателе сообщения."},
-   {"q":"Для какой пары наследие (общность) является правильным?","o":["Shifokor — Xodim","Bemor — Qabul","Guruh — Talaba","Buyurtma — Mahsulot"],"a":0,"e":"Врач это Работник верно. Остальное хас-а или простая ассоциация."},
-   {"q":"<code>Mahsulot * —— 1 Kategoriya</code> Что происходит в базе данных?","o":["Внешний ключ NOT NULL category_id в таблице вывода","id_ продукта в таблице категорий","oraliq jadval","hech narsaga"],"a":0,"e":"«Ko‘p» tomondagi jadval «bir» tomonga tashqi kalit saqlaydi; ko‘plik 1 bo‘lgani uchun NULL bo‘lmaydi."},
-   {"q":"Что не может быть написано на концептуальном уровне диаграммы класса?","o":["Типы и технические методы , характерные для языка программирования","Klass nomlari","Assotsiatsiyalar","Ko‘pliklar"],"a":0,"e":"Kontseptual model predmet sohasi tushunchalari va ular orasidagi munosabatlarni ko‘rsatadi; realizatsiya tafsilotlari keyingi darajada qo‘shiladi."}]
+  [{"q":"«При удалении заказа удаляются и его строки» — какое это отношение?","o":["Композиция","Агрегация","Зависимость","Обобщение"],"a":0,"e":"Часть исчезает вместе с целым — закрашенный ромб."},
+   {"q":"На диаграмме последовательности есть сообщение <code>Kassir → ChiptaServis: sot(reys, joy)</code>. В каком классе должна быть операция <code>sot()</code>?","o":["ChiptaServis","Кассир","Рейс","Билет"],"a":0,"e":"Операция живёт у получателя сообщения."},
+   {"q":"Для какой пары уместно наследование (обобщение)?","o":["Врач — Сотрудник","Пациент — Приём","Группа — Студент","Заказ — Товар"],"a":0,"e":"Фраза «Shifokor — это Xodim» верна (is-a). Остальные — «has-a» или обычная ассоциация."},
+   {"q":"Чем станет в базе <code>Mahsulot * —— 1 Kategoriya</code>?","o":["Внешним ключом NOT NULL kategoriya_id в таблице mahsulot","Полем mahsulot_id в таблице kategoriya","промежуточная таблица","ни во что"],"a":0,"e":"Таблица на стороне «много» хранит внешний ключ на сторону «один»; так как кратность 1, NULL не допускается."},
+   {"q":"Что не пишут на концептуальном уровне диаграммы классов?","o":["Типы языка программирования и технические методы","Имена классов","Ассоциации","Кратности"],"a":0,"e":"Концептуальная модель показывает понятия предметной области и связи между ними; детали реализации добавляются на следующем уровне."}]
   </script></div>
 </section>
 
@@ -1267,18 +1267,18 @@ print(f"Band: {len(r.chiptalar)}/{r.sigim}")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Изучение основных видов диаграмм UML и подготовка практических примеров»</b> (10 часов). На этом занятии вы выполняете часть о диаграмме классов: для системы вашего варианта описание предметной области, таблицу кандидатов, <b>диаграмму классов из 7–10 классов</b> (с кратностями и пояснениями типов отношений), таблицу согласованности с диаграммой Sequence из занятия a11 и скелетный код двух основных классов на Python.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Автовокзальная билетная система: Рейс, Йоналиш, Автобус, Орындык, Типта, Яловчи, Кассир, Толов.",
-   "Система очередности поликлиники: Пациент, Врач, Специальность, График работы, Прием, Диагноз, Рецепт.",
-   "Университетская библиотека: Книга, Копия, Автор, Библиотекарь, Аренда, Оплата, Библиотекарь.",
-   "Кабинет продавца Marketplace: Продавец, Продукт, Категория, Склад, Остаток, Заказ, Очередь заказов.",
-   "Доставка еды: ресторан, меню, блюдо, клиент, заказ, курьер, доставка.",
-   "Система бронирования гостиницы: Гостиница, КомнатаПутешествие, Квартира, Гость, Брон, Отношение, Служба.",
-   "Автошкола: Курсант, Инструктор, Автомобиль, Группа, ПрактикаОбучение, Экзамен, Результат.",
-   "Фитнес-клуб: Клиент, Абонемент, АбонементТури, Тренер, Машулот, Ташриф, Толов.",
-   "Электронный школьный дневник: Ученик, Класс, Наука, Учитель, Урок, Бахао, Отец-Мать.",
-   "Сеть аптек: Аптека, Лекарство, Партия, Поставщик, Продажи, Чек, Работник.",
-   "Коворкинг: коворкинг, зал, рабочее место, резидент, брон, тариф, толов.",
-   "Прокат городских велосипедов: Станция, Велосипед, Пользователь, Аренда, Описание, Обзор, Разновидность."]
+  ["Билетная система автовокзала: Reys, Yonalish, Avtobus, Orindiq, Chipta, Yolovchi, Kassir, Tolov.",
+   "Система очереди поликлиники: Bemor, Shifokor, Mutaxassislik, IshJadvali, Qabul, Tashxis, Retsept.",
+   "Университетская библиотека: Kitob, Nusxa, Muallif, Kitobxon, Ijara, Jarima, Kutubxonachi.",
+   "Кабинет продавца маркетплейса: Sotuvchi, Mahsulot, Kategoriya, Ombor, Qoldiq, Buyurtma, BuyurtmaQatori.",
+   "Доставка еды: Restoran, Menyu, Taom, Mijoz, Buyurtma, Kuryer, Yetkazish.",
+   "Система бронирования гостиницы: Mehmonxona, XonaTuri, Xona, Mehmon, Bron, Tolov, Xizmat.",
+   "Автошкола: Kursant, Instruktor, Avtomobil, Guruh, AmaliyMashgulot, Imtihon, Natija.",
+   "Фитнес-клуб: Mijoz, Abonement, AbonementTuri, Murabbiy, Mashgulot, Tashrif, Tolov.",
+   "Школьный электронный дневник: Oquvchi, Sinf, Fan, Oqituvchi, Dars, Baho, OtaOna.",
+   "Сеть аптек: Dorixona, Dori, Partiya, Yetkazuvchi, Sotuv, Chek, Xodim.",
+   "Система бронирования коворкинга: Kovorking, Zal, IshJoyi, Rezident, Bron, Tarif, Tolov.",
+   "Городской велопрокат: Stansiya, Velosiped, Foydalanuvchi, Ijara, Tarif, Tolov, Nosozlik."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1499,7 +1499,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1622,7 +1622,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

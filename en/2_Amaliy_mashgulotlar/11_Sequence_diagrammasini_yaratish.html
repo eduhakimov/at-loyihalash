@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">The 8 terms used in this practical class. Before clicking a card, try to say the definition yourself.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Sequence diagram","d":"UML interaction diagram: shows the messages between participants <b>from top to bottom in time</b> as saying, \"I don't know\"."},
-   {"t":"Lifeline","d":"Ishtirokchi (aktyor yoki ob’ekt) va undan pastga tushuvchi uzuq chiziq. Nomi: <code>:BuyurtmaController</code> yoki <code>b1:Buyurtma</code>."},
-   {"t":"Block of activity (activation, execution specification)","d":"A thin rectangle on the lifeline indicates that an object is either doing something or waiting for a response from its calling method."},
-   {"t":"Synchronous message is sent","d":"To‘ldirilgan uchli uzluksiz strelka. Yuboruvchi javob kelguncha <b>kutadi</b>: <code>tolovSorash(summa)</code>."},
-   {"t":"The message is asynchronous","d":"Ochiq uchli uzluksiz strelka. Yuboruvchi kutmaydi, ishini davom ettiradi: <code>smsYubor(tel)</code> navbatga tashlanadi."},
-   {"t":"Javob xabari (return / reply)","d":"Open arrow with a straight line: returns the result of a synchronous call. <code>tasdiq_id</code>."},
-   {"t":"Combined fragment","d":"The box surrounding the message group: <b>lower</b> (if is true), <b>opt is</b> (if only), <b>looped</b> (repeat) <b>equal to</b> (parallel) Condition squared in parentheses: <code>[to‘lov ok]</code>."},
-   {"t":"The BCE standard is called BoundaryControlEntity","d":"Split objects into three roles: <b>Boundary</b> interface or external system boundary, <b>The Control</b> the logic that controls the scenario, <b>The Entity</b> The data object that is stored."}
+   {"t":"Sequence diagram","d":"A UML interaction diagram: it shows the messages between participants ordered <b>by time from top to bottom</b>."},
+   {"t":"Lifeline","d":"A participant (actor or object) with a dashed line going down from it. Its name: <code>:BuyurtmaController</code> or <code>b1:Buyurtma</code>."},
+   {"t":"Activation bar (activation, execution specification)","d":"A thin rectangle on a lifeline: during this interval the object is working or waiting for the reply of a method it called."},
+   {"t":"Synchronous message","d":"A solid arrow with a filled head. The sender <b>waits</b> until the reply arrives: <code>tolovSorash(summa)</code>."},
+   {"t":"Asynchronous message","d":"A solid arrow with an open head. The sender does not wait and carries on: <code>smsYubor(tel)</code> is put into a queue."},
+   {"t":"Reply message (return / reply)","d":"A dashed line with an open arrow: the result of a synchronous call comes back. Often only the value is written: <code>tasdiq_id</code>."},
+   {"t":"Combined fragment","d":"A frame around a group of messages: <b>alt</b> (if–else), <b>opt</b> (if only), <b>loop</b> (repetition), <b>par</b> (parallel). The condition goes in square brackets: <code>[payment ok]</code>."},
+   {"t":"BCE pattern (Boundary–Control–Entity)","d":"Splitting objects into three roles: <b>Boundary</b> — the interface or the edge of an external system, <b>Control</b> — the logic that drives the scenario, <b>Entity</b> — a stored data object."}
   ]
   </script></div>
 </section>
@@ -729,10 +729,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">The BCE pattern</span><p>The easiest way to keep a Sequence diagram tidy is to arrange participants from left to right by three roles: actor → <b>Boundary</b> (screen, API, adapter of an external gateway) → <b>Control</b> (the controller or service that drives the scenario) → <b>Entity</b> (data objects such as Order, Appointment, Grade, or their repository). The rule: <b>the actor talks only to the boundary</b>, the boundary does not go to an entity directly — everything goes through control. Later this turns directly into the layered architecture of Lecture 11.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In a sequence diagram, time flows from left to right.","a":false,"e":"The time <b>from top to bottom</b> And in the horizontal axis, you have participants."},
-   {"s":"A message to an SMS service is typically drawn asynchronously (open-ended arrow).","a":true,"e":"The order doesn't wait for the SMS to arrive the message is placed in a queue and the process continues."},
-   {"s":"A single sequence diagram should cover all of the alternative scenarios for a single use case.","a":false,"e":"Odatda bitta diagramma — asosiy ssenariy; muhim muqobillar <code>alt</code>/<code>opt</code> bilan yoki alohida diagrammada beriladi."},
-   {"s":"The synchronous message name then becomes the method of the receiving class.","a":true,"e":"<code>:OmborServis</code> ga kelgan <code>zaxiralash(tovarlar)</code> — class diagrammasida <code>OmborServis.zaxiralash()</code> metodi."}]
+  [{"s":"In a sequence diagram time flows from left to right.","a":false,"e":"Time flows <b>from top to bottom</b>. The participants are placed along the horizontal axis."},
+   {"s":"A message to an SMS sending service is usually drawn as asynchronous (open arrowhead).","a":true,"e":"The order does not wait for the SMS to be delivered — the message goes into a queue and the process continues."},
+   {"s":"One sequence diagram must cover all the alternative scenarios of one use case.","a":false,"e":"Usually one diagram is the main scenario; important alternatives are shown with <code>alt</code>/<code>opt</code> or in a separate diagram."},
+   {"s":"The name of a synchronous message later becomes a method of the receiving class.","a":true,"e":"<code>zaxiralash(tovarlar)</code> sent to <code>:OmborServis</code> is the method <code>OmborServis.zaxiralash()</code> in the class diagram."}]
   </script></div>
 </section>
 
@@ -824,37 +824,37 @@ UI --&gt; Xaridor : natija ekrani
   (function(){
     var w=document.getElementById('a11-seq'); if(!w) return;
     var SETS=[
-      {nom:'Grapes: placing an order',
-       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Bildirishnoma'],
-       E:[[0,1,'s','rasmiylashtirish()','The actor only talks to the boundary (UI) that\'s where the script starts.'],
-          [1,2,'s','buyurtmaYarat(savat)','The AI doesn\'t do the logic, it does the controller.'],
-          [2,3,'s','zaxiralash(tovarlar)','First, the goods are occupied; otherwise, money is wasted and the goods run out.'],
-          [3,2,'r','zaxira_ok','Response to synchronous call: backup was successful.'],
-          [2,4,'s','tolovSorash(summa)','To‘lov zaxiradan keyin; natija kutiladi — sinxron.'],
-          [4,2,'r','tasdiq_id','The lock returns the transaction ID.'],
-          [2,5,'a','smsYubor(buyurtma)','You don\'t have to wait for a text message Asynchronous, no response.'],
-          [2,1,'r','buyurtma_raqami','The controller responds to the 2nd call of the UI.'],
-          [1,0,'r','Order received','The UI shows the result to the customer First call closed.']],
-       D:[[0,3,'s','zaxiralash()','Layer jump: the actor cannot directly call a warehouse server (BCE is broken).'],
-          [1,4,'s','tolovSorash(summa)','The UI does not go directly to the payment gateway Payment logic is in the controller.'],
-          [5,2,'r','yuborildi','An asynchronous message cannot have a reply arrow: the controller does not expect it.'],
-          [4,0,'r','chek','Shlyuz aktyor bilan diagrammada bevosita gaplashmaydi; natija kontroller orqali qaytadi.']]},
-      {nom:'The clinic: appointment',
+      {nom:'Uzum: placing an order',
+       L:['Xaridor',':SavatchaUI',':BuyurtmaCtrl',':OmborServis',':ToluvShlyuzi',':Notification'],
+       E:[[0,1,'s','rasmiylashtirish()','The actor talks only to the boundary (UI) — the scenario starts here.'],
+          [1,2,'s','buyurtmaYarat(savat)','The UI runs no logic, it hands the work to the controller.'],
+          [2,3,'s','zaxiralash(tovarlar)','The item is reserved first, otherwise money could be charged and the item run out.'],
+          [3,2,'r','zaxira_ok','The reply to the synchronous call: stock reserved successfully.'],
+          [2,4,'s','tolovSorash(summa)','Payment comes after the reservation; the result is awaited — synchronous.'],
+          [4,2,'r','tasdiq_id','The gateway returns a transaction identifier.'],
+          [2,5,'a','smsYubor(buyurtma)','There is no need to wait for the SMS — asynchronous, no reply.'],
+          [2,1,'r','buyurtma_raqami','The controller replies to the UI’s call number 2.'],
+          [1,0,'r','“Order accepted”','The UI shows the result to the customer — the first call is closed.']],
+       D:[[0,3,'s','zaxiralash()','Layer skipping: the actor cannot call the warehouse service directly (this breaks BCE).'],
+          [1,4,'s','tolovSorash(summa)','The UI does not go to the payment gateway directly — the payment logic is in the controller.'],
+          [5,2,'r','yuborildi','No reply arrow is drawn for an asynchronous message: the controller does not wait for it.'],
+          [4,0,'r','chek','The gateway does not talk to the actor directly in the diagram; the result returns through the controller.']]},
+      {nom:'Clinic: booking an appointment',
        L:['Bemor',':YozilishUI',':NavbatCtrl',':JadvalRepo',':SMSShlyuz'],
        E:[[0,1,'s','shifokorTanla(id, sana)','The actor starts with the interface.'],
-          [1,2,'s','boshVaqtlar(id, sana)','The UI asks the controller for free time.'],
-          [2,3,'s','topBoshSlot(id, sana)','The controller gets data from the entity.'],
-          [3,2,'r','slotlar[]','Returns a list of empty slots.'],
-          [2,1,'r','slotlar[]','The controller responds to the UI, and the UI displays them.'],
-          [0,1,'s','slotTanla(10:30)','The patient chooses the time second interaction.'],
-          [1,2,'s','bandQil(slot)','The logic of the busy is in the controller (no two patients should be enrolled at the same time).'],
-          [2,3,'s','saqla(qabul)','The receipt record will be saved.'],
-          [3,2,'r','qabul_id','Receiving ID created.'],
-          [2,4,'a','sms(tel, matn)','Note that SMS is asynchronous.'],
-          [2,1,'r','tasdiq','Returns the authentication to UI.']],
-       D:[[1,3,'s','saqla(qabul)','The UI does not write directly to the entity store checks are on the controller.'],
-          [4,2,'r','ok','An asynchronous message has been sent to the SMS gateway no response is expected.'],
-          [0,2,'s','bandQil(slot)','The actor doesn\'t call the controller directly.']]}
+          [1,2,'s','boshVaqtlar(id, sana)','The UI asks the controller for the free slots.'],
+          [2,3,'s','topBoshSlot(id, sana)','The controller gets the data from the storage (entity).'],
+          [3,2,'r','slotlar[]','The list of free slots is returned.'],
+          [2,1,'r','slotlar[]','The controller replies to the UI, and the UI shows them.'],
+          [0,1,'s','slotTanla(10:30)','The patient chooses a time — the second interaction.'],
+          [1,2,'s','bandQil(slot)','The booking logic is in the controller (two patients must not get the same slot).'],
+          [2,3,'s','saqla(qabul)','The appointment record is saved.'],
+          [3,2,'r','qabul_id','The identifier of the created appointment.'],
+          [2,4,'a','sms(tel, matn)','The reminder SMS is asynchronous.'],
+          [2,1,'r','tasdiq','A confirmation returns to the UI.']],
+       D:[[1,3,'s','saqla(qabul)','The UI does not write to the entity storage directly — the checks are in the controller.'],
+          [4,2,'r','ok','An asynchronous message was sent to the SMS gateway — no reply is expected.'],
+          [0,2,'s','bandQil(slot)','The actor does not call the controller directly.']]}
     ];
     var cur=0, placed=[], timer=null, checked=null;
     var tabs=w.querySelector('.a11-tabs'), box=w.querySelector('.a11-svg'), pool=w.querySelector('.a11-pool'), fb=w.querySelector('.a11-fb'), sc=w.querySelector('.a11-sc');
@@ -878,7 +878,7 @@ UI --&gt; Xaridor : natija ekrani
         var cls='a11-m'+(checked&&checked[k]===false?' bad':'');
         s+='<g class="'+cls+'" data-k="'+k+'"><line x1="'+a+'" y1="'+y+'" x2="'+(b+d*2)+'" y2="'+y+'" stroke-width="1.6" '+st+'/>';
         s+='<text x="'+((a+b)/2)+'" y="'+(y-6)+'" fill="'+(c[2]==='r'?'#AFC6E2':'#EAF4FF')+'" text-anchor="middle">'+(k+1)+': '+esc(c[3])+'</text></g>'; });
-      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Pastdagi kartochkalarni vaqt tartibida bosing</text>';
+      if(!placed.length) s+='<text x="'+(W/2)+'" y="100" fill="#AFC6E2" text-anchor="middle" font-size="12">Click the cards below in time order</text>';
       box.innerHTML=s+'</svg>';
     }
     function render(){
@@ -887,22 +887,22 @@ UI --&gt; Xaridor : natija ekrani
       order().forEach(function(id){ if(placed.indexOf(id)>=0) return; left++; var c=card(id), b=document.createElement('button'); b.type='button'; b.className='a11-c';
         b.innerHTML=esc(S.L[c[0]])+' → '+esc(S.L[c[1]])+' : <b>'+esc(c[3])+'</b> <i>('+TUR[c[2]]+')</i>';
         b.onclick=function(){ stop(); placed.push(id); checked=null; render(); }; pool.appendChild(b); });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">You\'re out of cards. Check</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">No cards left. Press “Check”.</span>';
       draw();
     }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
     w.querySelector('.a11-chk').onclick=function(){
       stop(); var S=SETS[cur], ok=0, msg=[], nE=S.E.length, usedD=0; checked=[];
       placed.forEach(function(id,k){ var c=card(id);
-        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'» — chalg‘ituvchi: '+c[4]); return; }
+        if(id.charAt(0)==='d'){ usedD++; checked.push(false); msg.push('✗ '+(k+1)+'(arrow) «'+c[3]+'» — a distractor: '+c[4]); return; }
         var j=+id.slice(1);
         var good=(k<nE && S.E[k][0]===c[0] && S.E[k][1]===c[1] && S.E[k][3]===c[3]);
         checked.push(good);
-        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'-strelka «'+c[3]+'True message, but incorrect location: u '+(j+1)+'-bo‘lishi kerak. '+c[4]); } });
+        if(good){ ok++; } else { msg.push('✗ '+(k+1)+'(arrow) «'+c[3]+'» is a correct message, but in the wrong place: it belongs at step '+(j+1)+'. '+c[4]); } });
       var miss=nE-placed.filter(function(id){ return id.charAt(0)==='e'; }).length;
       sc.textContent=ok+' / '+nE; draw();
-      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Ajoyib! Ssenariy to‘liq va izchil: har bir sinxron chaqiruv javob bilan yopilgan, qatlam sakrashlari yo‘q. Endi «Ijro»ni bosib, faollik qanday zanjir bo‘lib o‘tishini kuzating.'; }
-      else { fb.innerHTML=(miss?'Missing valid messages: '+miss+' ta.<br>':'')+msg.join('<br>'); }
+      if(ok===nE && !usedD && placed.length===nE){ fb.innerHTML=':ik-kubok: Great! The scenario is complete and consistent: every synchronous call is closed with a reply, and there is no layer skipping. Now press “Execute” and watch how activity passes along the chain.'; }
+      else { fb.innerHTML=(miss?'Correct messages still missing: '+miss+' ta.<br>':'')+msg.join('<br>'); }
     };
     w.querySelector('.a11-play').onclick=function(){
       stop(); if(!placed.length){ fb.textContent='Add messages to the diagram first.'; return; }
@@ -921,10 +921,10 @@ UI --&gt; Xaridor : natija ekrani
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Test the logic of the messages"><script type="application/json">
-  [{"t":"Sinxron SMS","task":"<p>Loyihachi <code>smsYubor()</code> xabarini sinxron qilib chizdi. SMS provayderi ba’zan 8–10 soniya javob bermaydi.</p>","predict":{"q":"How does the customer feel?","o":["The screen will remain closed for up to 10 seconds after you press Send button","Nothing Goes to the SMS background mode","The order will be created twice","SMS will not be sent at all"],"a":0},"result":"The screen <b>waiting</b>: the controller does not return a number to the UI until it waits for an SMS response.","why":"Synchronous message The sender's block of activity continues until a response is received.","more":"The solution is asynchronous message (event), which is the practical reason for the data exchange methods in Figure 12."},
-   {"t":"forgotten section of alt","task":"<p>In the diagram <code>alt [to‘lov ok]</code> there is, but <code>[else]</code> The programmer wrote code based on the diagram.</p>","predict":{"q":"What happens to the storehouse when the ransom is rejected?","o":["It remains in a busy state The item is sold out Disappears from sale","Cancels automatically","Xaridorga yetkaziladi","Storage is self-cleaning"],"a":0},"result":"Backed up <b>will hang</b>.","why":"Diagrammada ko‘rsatilmagan oqim kodda ham bo‘lmaydi. <code>zaxiraniBekorQil()</code> faqat else bo‘limida paydo bo‘lishi kerak edi.","more":"This error is captured in the testing phase (Lecture 14) by negative-scenario tests, but it's much cheaper to capture on a diagram."},
-   {"t":"Qatlam sakrashi","task":"<p><code>:SavatchaUI</code> to‘g‘ridan-to‘g‘ri <code>:OmborServis.zaxiralash()</code> ni chaqiradi, kontroller chetlab o‘tiladi.</p>","predict":{"q":"What's the biggest problem?","o":["Business rules (limit, discount, check) are spread across the UI","The diagram doesn ' t look pretty","Storage service not working","The arrow remains long"],"a":0},"result":"Logic is <b>will spread</b> mobile app, web and checkout each replicate it separately.","why":"The BCE rule: the boundary only talks to the control.","more":"This is a diagram of the low dependence, high internal unity principle from talk 11."},
-   {"t":"In-loop call","task":"<p>HEMIS diagrammasida <code>loop [har bir talaba]</code> ichida <code>saqla(baho)</code> — ma’lumotlar bazasiga alohida so‘rov. Guruhda 30 talaba, fakultetda bir vaqtda 200 o‘qituvchi.</p>","predict":{"q":"What does the designer deduce from this diagram?","o":["Sometimes you need to store too many packets (single call)","No problem, the loop is beautiful","Need to reduce students","Loop should be replaced with alt"],"a":0},"result":"30 × 200 = <b>6000</b> ta so‘rov bir vaqtda — paketli <code>saqlaRoyxat(baholar)</code> yaxshiroq.","why":"Sequence diagramma xabarlar sonini ko‘rinadigan qiladi; loop ichidagi tashqi chaqiruv — unumdorlik xavfining belgisi.","more":"This is linked to the non-functional requirement (practice 7): At the end of a session, keep the log in 2 seconds."}]
+  [{"t":"Synchronous SMS","task":"<p>A designer drew the message <code>smsYubor()</code> as synchronous. The SMS provider sometimes does not reply for 8–10 seconds.</p>","predict":{"q":"What will the customer experience?","o":["After “Place order” the screen “freezes” for up to 10 seconds","Nothing — the SMS goes in the background","The order is created twice","The SMS is not sent at all"],"a":0},"result":"The screen <b>keeps waiting</b>: the controller does not return the number to the UI until it gets the SMS reply.","why":"With a synchronous message the sender’s activation lasts until the reply arrives. A slow external service stops the whole chain.","more":"The solution is an asynchronous message (queue, event). This is the practical reason for the data exchange methods in Lecture 12."},
+   {"t":"The forgotten branch of alt","task":"<p>The diagram has <code>alt [payment ok]</code>, but the <code>[else]</code> section is not drawn. A programmer wrote code from the diagram.</p>","predict":{"q":"What happens to the warehouse reservation when the payment is declined?","o":["It stays reserved — the item “disappears” from sale","It is cancelled automatically","It is delivered to the customer","The warehouse cleans it up itself"],"a":0},"result":"The reservation <b>is left hanging</b>.","why":"A flow not shown in the diagram will not be in the code either. <code>zaxiraniBekorQil()</code> should have appeared in the else section.","more":"Such an error is caught at the testing stage (Lecture 14) by “negative scenario” tests — but catching it in the diagram is far cheaper."},
+   {"t":"Layer skipping","task":"<p><code>:SavatchaUI</code> calls <code>:OmborServis.zaxiralash()</code> directly, bypassing the controller.</p>","predict":{"q":"What is the biggest problem?","o":["Business rules (limits, discounts, checks) get scattered into the UI","The diagram will not look neat","The warehouse service will not work","The arrow ends up too long"],"a":0},"result":"The logic <b>gets scattered</b> — the mobile app, the web and the till each repeat it separately.","why":"BCE rule: the boundary talks only to the control. The controller is the single place for the scenario rules.","more":"This is how the “low coupling, high cohesion” principle from Lecture 11 looks in a diagram."},
+   {"t":"A call inside a loop","task":"<p>In a HEMIS diagram, inside <code>loop [for each student]</code> there is <code>saqla(baho)</code> — a separate database query. The group has 30 students and 200 teachers in the faculty work at the same time.</p>","predict":{"q":"What should the designer conclude from the diagram?","o":["There are far too many database queries — batch saving (one call) is needed","No problem, the loop looks neat","The number of students should be reduced","The loop should be replaced with an alt"],"a":0},"result":"30 × 200 = <b>6000</b> queries at once — a batch <code>saqlaRoyxat(baholar)</code> is better.","why":"A sequence diagram makes the number of messages visible; an external call inside a loop is a sign of a performance risk.","more":"This links to non-functional requirements (Practical class 7): “the grade sheet at the end of the session is saved within 2 seconds”."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -946,42 +946,42 @@ UI --&gt; Xaridor : natija ekrani
   <p class="lead-p">Seven tasks ordered from easy to hard. Tasks 1–6 are checked automatically; task 7 is the interaction model of your project.</p>
 
   <div class="w-match" data-title="1. Symbol and its meaning"><script type="application/json">
-  [["Continuous line, filled triangle","synchronous message: the sender is waiting for a response"],
-   ["Continuous line, open triangle","asynchronous message: the sender does not wait"],
-   ["A straight line, an open triangle","javob (return) xabari"],
-   ["A thin rectangle on the lifeline","activity block object is running"],
-   ["X at the end of life line","destruction of the object"],
-   ["The arrow that returns to its life line","self-message: internal method"],
-   ["Ramka «ref»","link to another sequence diagram"],
-   ["Ramka «par»","groups of messages that are executed simultaneously"]]
+  [["Solid line, filled head","synchronous message: the sender waits for a reply"],
+   ["Solid line, open head","asynchronous message: the sender does not wait"],
+   ["Dashed line, open head","reply (return) message"],
+   ["A thin rectangle on a lifeline","activation bar — the object is working"],
+   ["An X at the end of a lifeline","destruction of the object"],
+   ["An arrow returning to its own lifeline","message to self (self-message): an internal method"],
+   ["“ref” frame","a reference to another sequence diagram"],
+   ["“par” frame","groups of messages executed at the same time"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Which fragment is needed?"><script type="application/json">
-  [{"q":"Avtovokzal: yo‘lovchi tanlagan har bir o‘rindiq uchun <code>bandmi(orin)</code> tekshiriladi.","o":["loop","alt","opt","par"],"a":0,"e":"Repeats for each element loop."},
-   {"q":"Uzum: promokod kiritilgan bo‘lsa, <code>chegirmaHisobla(kod)</code> chaqiriladi; kiritilmasa hech narsa bo‘lmaydi.","o":["opt","alt","loop","ref"],"a":0,"e":"Just one conditional, no else opt."},
-   {"q":"Clinic: When the test result is ready, both an SMS and a push notification are sent to the patient and doctor simultaneously.","o":["par","loop","opt","alt"],"a":0,"e":"Two independent currents are parallel par."},
-   {"q":"HEMIS: If the score is ≥ 55, then you have passed, otherwise you will be added to the list of debtors.","o":["alt","opt","par","loop"],"a":0,"e":"The two alternate paths alt (ifelse)."},
-   {"q":"The process of making a payment is detailed in another diagram, which you just need to point out here.","o":["ref","alt","par","opt"],"a":0,"e":"ref interaction use: reusing another diagram."},
-   {"q":"The courier application requests the status of an order from the server every 30 seconds, until it is delivered.","o":["loop","par","alt","opt"],"a":0,"e":"Repeat loop [state ≠ reached] until the condition is met."}]
+  [{"q":"Bus station: <code>bandmi(orin)</code> is checked for every seat the passenger has chosen.","o":["loop","alt","opt","par"],"a":0,"e":"Repeated for every item — loop."},
+   {"q":"Uzum: if a promo code is entered, <code>chegirmaHisobla(kod)</code> is called; if not, nothing happens.","o":["opt","alt","loop","ref"],"a":0,"e":"Only one conditional section, no else — opt."},
+   {"q":"Clinic: when a test result is ready, an SMS to the patient and a push notification to the doctor are sent at the same time.","o":["par","loop","opt","alt"],"a":0,"e":"Two independent flows in parallel — par."},
+   {"q":"HEMIS: if the score is ≥ 55, the status is “passed”, otherwise the student is added to the debtors list.","o":["alt","opt","par","loop"],"a":0,"e":"Two alternative paths — alt (if–else)."},
+   {"q":"The “Make a payment” process is drawn in detail in another diagram; here you only need to point to it.","o":["ref","alt","par","opt"],"a":0,"e":"ref — interaction use: reusing another diagram."},
+   {"q":"The courier app asks the server for the order status every 30 seconds until the order is delivered.","o":["loop","par","alt","opt"],"a":0,"e":"Repeat until the condition is met — loop [status ≠ delivered]."}]
   </script></div>
 
   <div class="w-order" data-title="3. From a use case to a sequence: the order of steps"><script type="application/json">
-  ["Select a use case and one of its scenarios",
-   "Separate the participants from the scenario and place them left-to-right in BCE",
-   "Draw the actor ' s first message to a boundary",
-   "Add script steps as messages in chronological order",
-   "Select synchronous or asynchronous type for each message and paste replies",
-   "Wrap resolutions and iterations with alt, opt, loop fragments",
-   "Check consistency by comparing messages with methods in the class diagram"]
+  ["Choose a use case and one of its scenarios",
+   "Pick out the participants from the scenario and place them left to right by BCE",
+   "Draw the actor’s first message to the boundary",
+   "Add the scenario steps as messages in time order",
+   "Choose synchronous or asynchronous for each message and add replies",
+   "Wrap decisions and repetitions in alt, opt, loop fragments",
+   "Check consistency by comparing the messages with the methods in the class diagram"]
   </script></div>
 
   <div class="w-tf" data-title="4. Is there an error in this diagram?"><script type="application/json">
-  [{"s":"Aktyor «Kassir» <code>:ChiptaRepo.saqla()</code> ni to‘g‘ridan-to‘g‘ri chaqiradi — bu normal.","a":false,"e":"Aktyor faqat boundary (kassa ekrani) bilan gaplashadi; repozitoriyga kontroller orqali boriladi."},
-   {"s":"Asinxron <code>pushYubor()</code> xabaridan keyin javob strelkasi chizilishi shart.","a":false,"e":"Asinxron xabar javobsiz; agar natija kerak bo‘lsa, u alohida asinxron xabar (callback) bo‘lib keladi."},
-   {"s":"<code>tekshir(ball)</code> kontrollerning o‘ziga xabari sifatida chizilishi mumkin.","a":true,"e":"Self-message — ob’ektning ichki metodi; uning faollik bloki asosiy blok ustiga qo‘yiladi."},
-   {"s":"Bitta xabar nomi diagrammada <code>tolovSorash()</code>, class diagrammasida esa <code>payRequest()</code> — muammo emas.","a":false,"e":"Models need to be consistent: one method one name. Otherwise, traceability is lost."},
-   {"s":"A sequence diagram shows the messages between system components, not which button is clicked by an actor.","a":true,"e":"Diagramma — ob’ektlar suhbati; tugma va ekran dizayni — 16-amaliydagi interfeys mavzusi."},
-   {"s":"If an object is created during a script, its life-line begins where the message \"create\" comes from, not at the top of the diagram.","a":true,"e":"Masalan, <code>b1:Buyurtma</code> to‘rtburchagi <code>buyurtmaYarat()</code> strelkasi balandligida chiziladi."}]
+  [{"s":"The actor “Cashier” calls <code>:ChiptaRepo.saqla()</code> directly — that is normal.","a":false,"e":"The actor talks only to the boundary (the till screen); the repository is reached through the controller."},
+   {"s":"After an asynchronous <code>pushYubor()</code> message a reply arrow must be drawn.","a":false,"e":"An asynchronous message has no reply; if a result is needed, it arrives as a separate asynchronous message (callback)."},
+   {"s":"<code>tekshir(ball)</code> can be drawn as the controller’s message to itself.","a":true,"e":"A self-message is an internal method of the object; its activation bar is placed on top of the main one."},
+   {"s":"One message is named <code>tolovSorash()</code> in the diagram and <code>payRequest()</code> in the class diagram — that is not a problem.","a":false,"e":"The models must be consistent: one method, one name. Otherwise traceability is lost."},
+   {"s":"A sequence diagram shows not which button the actor pressed but the messages between parts of the system.","a":true,"e":"The diagram is a conversation of objects; button and screen design is the interface topic of Practical class 16."},
+   {"s":"If an object is created during the scenario, its lifeline starts not at the top of the diagram but where the “create” message arrives.","a":true,"e":"For example, the <code>b1:Buyurtma</code> rectangle is drawn at the height of the <code>buyurtmaYarat()</code> arrow."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Message statistics" data-desc="The first line is the number of messages n, the next n lines are the messages: «kimdan;kimga;tur;nom» (tur: sync, async or return). Print three lines: «sync: X», «async: Y», «return: Z»." data-stdin="5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija">
@@ -991,7 +991,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # turlarni sanang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"faqat asinxron"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nXaridor;UI;sync;rasmiylashtirish\nUI;Ctrl;sync;buyurtmaYarat\nCtrl;SMS;async;smsYubor\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"sync: 2\nasync: 1\nreturn: 2"},{"in":"1\nCtrl;Push;async;push","out":"sync: 0\nasync: 1\nreturn: 0","nom":"asynchronous only"},{"in":"4\nA;B;sync;f\nB;C;sync;g\nC;B;return;x\nB;A;return;y","out":"sync: 2\nasync: 0\nreturn: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {"sync": 0, "async": 0, "return": 0}
@@ -1009,7 +1009,7 @@ stek = []
 for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"birinchi chaqiruv yopilmagan"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"tartib buzilgan"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async e’tiborsiz"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"asinxronga javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam\nUI;Xaridor;return;natija","out":"Izchil"},{"in":"3\nXaridor;UI;sync;rasm\nUI;Ctrl;sync;yarat\nCtrl;UI;return;raqam","out":"Javobsiz: Xaridor->UI","nom":"the first call is not closed"},{"in":"3\nA;B;sync;f\nB;C;sync;g\nB;A;return;x","out":"Xato: kutilmagan javob B->A","nom":"order is broken"},{"in":"4\nCtrl;SMS;async;sms\nA;B;sync;f\nB;C;sync;g\nC;B;return;x","out":"Javobsiz: A->B","nom":"async is ignored"},{"in":"2\nA;B;sync;f\nC;D;sync;g","out":"Javobsiz: A->B\nJavobsiz: C->D"},{"in":"1\nSMS;Ctrl;return;ok","out":"Xato: kutilmagan javob SMS->Ctrl","nom":"reply to an asynchronous call"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 stek = []
@@ -1075,7 +1075,7 @@ for _ in range(n):
     kimdan, kimga, tur, nom = input().split(";")
     # sync va async xabarlarni kimga.lstrip(":") klassiga qo‘shing
     </script>
-    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return metod emas"}]</script>
+    <script type="application/json" class="testlar">[{"in":"9\nXaridor;:SavatchaUI;sync;rasmiylashtirish\n:SavatchaUI;:BuyurtmaController;sync;buyurtmaYarat\n:BuyurtmaController;:OmborServis;sync;zaxiralash\n:OmborServis;:BuyurtmaController;return;zaxira_ok\n:BuyurtmaController;:ToluvShlyuzi;sync;tolovSorash\n:ToluvShlyuzi;:BuyurtmaController;return;tasdiq\n:BuyurtmaController;:BildirishnomaServis;async;smsYubor\n:BuyurtmaController;:OmborServis;sync;zaxiraniBekorQil\n:BuyurtmaController;:SavatchaUI;return;raqam","out":"BildirishnomaServis: smsYubor\nBuyurtmaController: buyurtmaYarat\nOmborServis: zaxiralash, zaxiraniBekorQil\nSavatchaUI: rasmiylashtirish\nToluvShlyuzi: tolovSorash","nom":"Uzum checkout"},{"in":"5\nOqituvchi;:QaydnomaUI;sync;ochish\n:QaydnomaUI;:BahoController;sync;bahoSaqla\n:BahoController;:BahoController;sync;tekshir\n:BahoController;:BahoController;return;ok\n:QaydnomaUI;:BahoController;sync;bahoSaqla","out":"BahoController: bahoSaqla, tekshir\nQaydnomaUI: ochish","nom":"self-message va takror"},{"in":"2\nA;:B;return;x\nA;:C;async;f","out":"C: f","nom":"return is not a method"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 metodlar = {}
@@ -1095,11 +1095,11 @@ for klass in sorted(metodlar):
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What does the vertical axis of a sequence diagram represent?","o":["Time from top to bottom","Ishtirokchilar ro‘yxatini","Ma’lumotlar hajmini","Qatlamlar ierarxiyasini"],"a":0,"e":"Horizontal who, vertical when."},
-   {"q":"How does the message Send and wait appear?","o":["Continuous line, open triangle","Continuous line, filled triangle","A straight line, an open triangle","Double-sided arrow"],"a":0,"e":"Asinxron xabar — ochiq uch; to‘ldirilgan uch — sinxron, uzuq chiziq — javob."},
-   {"q":"Which message is the default BCE <b>not true</b>?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Yo‘lovchi → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"Boundary faqat control bilan gaplashadi; aktyor faqat boundary bilan."},
-   {"q":"Which fragment shows the flow of two different messages for a successful and rejected ransom?","o":["alt","opt","loop","par"],"a":0,"e":"Two mutually exclusive clauses alt."},
-   {"q":"<code>:OmborServis</code> hayot chizig‘iga <code>zaxiralash(tovarlar)</code> sinxron xabari keladi. Class diagrammasida bu nima bo‘ladi?","o":["OmborServis klassining <code>zaxiralash()</code> metodi","Attribute of the commandController class","Attribute of the class OmborService","A class of reservation"],"a":0,"e":"The message becomes an operation of the receiver sequence and class diagrams."}]
+  [{"q":"What does the vertical axis of a sequence diagram represent?","o":["Time — from top to bottom","The list of participants","The volume of data","The hierarchy of layers"],"a":0,"e":"Horizontal — who, vertical — when."},
+   {"q":"How is a “send and don’t wait” message drawn?","o":["Solid line, open head","Solid line, filled head","Dashed line, open head","A two-headed arrow"],"a":0,"e":"An asynchronous message has an open head; a filled head is synchronous, a dashed line is a reply."},
+   {"q":"Which message is <b>correct</b> by the BCE pattern?","o":["<code>:KassaUI → :ChiptaController : sotish(reys, orin)</code>","<code>Kassir → :ChiptaRepo : saqla()</code>","<code>:KassaUI → :ChiptaRepo : saqla()</code>","<code>Passenger → :ToluvShlyuzi : tola()</code>"],"a":0,"e":"A boundary talks only to a control; an actor only to a boundary."},
+   {"q":"Which fragment shows two different message flows for a successful and a declined payment?","o":["alt","opt","loop","par"],"a":0,"e":"Two mutually exclusive sections — alt."},
+   {"q":"The synchronous message <code>zaxiralash(tovarlar)</code> arrives at the <code>:OmborServis</code> lifeline. What does it become in the class diagram?","o":["The <code>zaxiralash()</code> method of the OmborServis class","An attribute of the BuyurtmaController class","An attribute of the OmborServis class","A separate “zaxiralash” class"],"a":0,"e":"The message becomes an operation of the receiver — consistency of sequence and class diagrams."}]
   </script></div>
 </section>
 
@@ -1121,18 +1121,18 @@ for klass in sorted(metodlar):
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete the part on interaction diagrams: for a use case in your variant, a <b>sequence diagram of the main scenario</b> (at least 8 messages, one <code>alt</code>, one <code>opt</code> or <code>loop</code>), a second diagram or an <code>alt</code> compartment for an alternative scenario, and a “Class → methods” table derived from the messages.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The bus station: Online ticket purchase Select the flight, book a seat, pay (with delivery), send the QR-ticket.",
-   "Clinic: Cancellation of admission The patient cancels the appointment, the slot is vacated, and a text message goes to the next patient in line.",
-   "HEMIS: Application for re-entry The student submits an application, is approved by the dean, and a payment receipt is generated.",
-   "Grape: Return of the product Buyer sends a request, seller confirms, refund is given (Pay/Click), stock balance restored.",
-   "Banking application: Credit card transfer Verification of the recipient, SMS-code (loop: 3 attempts), wire transfer and a note.",
-   "Library: Booking a book Search the catalog, check for copies (bottom), book and note.",
-   "Delivery of food: Delivering order Restaurant confirmation, courier assignment (par: message to the restaurant and courier), follow-up.",
-   "Hotel: Room reservation Available by date, prepayment, cancellation policy (opt).",
-   "Portal of government services: Get references Login through OneID, query the register, create and send PDF.",
-   "Autoschool: Enrollment for practical driving Instructor's schedule, car occupancy, other time offer if there is a collision (below).",
-   "Pharmacy network: Prescription sales Prescription checking, residual (multiple branches, loops), check and tax information is provided.",
-   "Public transportation card: Filling the card online Checking the number of the card, payment, updating the balance, synchronization with validators (asynchronous)."]
+  ["Bus station: “Buy a ticket online” — choosing a trip, booking a seat, payment (including decline), sending a QR ticket.",
+   "Clinic: “Cancel an appointment” — the patient cancels, the slot is freed, the next waiting patient gets an SMS.",
+   "HEMIS: “Retake application” — the student applies, the dean’s office approves, a payment receipt is created.",
+   "Uzum: “Return a product” — the buyer sends a request, the seller approves, the money is refunded (Payme/Click), warehouse stock is restored.",
+   "Banking app: “Card transfer” — checking the recipient, SMS code (loop: 3 attempts), transfer and notification.",
+   "Library: “Reserve a book” — searching the catalogue, checking whether a copy is taken (alt), reservation and reminder.",
+   "Food delivery: “Place an order” — restaurant confirmation, courier assignment (par: messages to the restaurant and the courier), status tracking.",
+   "Hotel: “Book a room” — a free room for the dates, prepayment, cancellation policy (opt).",
+   "Public services portal: “Get a certificate” — sign-in through OneID, a registry query, creating and sending a PDF.",
+   "Driving school: “Book practical driving” — instructor schedule, car availability, offering another time if there is a clash (alt).",
+   "Pharmacy chain: “Prescription sale” — prescription check, stock (several branches, loop), receipt and data for the tax service.",
+   "Public transport card: “Top up the card online” — card number check, payment, balance update, syncing to validators (asynchronous)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1352,7 +1352,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

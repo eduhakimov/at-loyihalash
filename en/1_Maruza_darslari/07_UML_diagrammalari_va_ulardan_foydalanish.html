@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"UML (Unified Modeling Language)","d":"A unified modeling language for visualizing, specifying, constructing and documenting software systems. OMG standard, also adopted as ISO/IEC 19505."},
-   {"t":"OMG (Object Management Group)","d":"An international non-profit consortium that develops and supports modeling standards such as UML, BPMN, SysML."},
-   {"t":"Aktyor (actor)","d":"An external role that interacts with the system: a human (the patient), another system (an SMS service) or time (a timer)."},
-   {"t":"Use case","d":"It's a coherent sequence of actions that the system performs that gives value to the actor: Subscribe, Purchase onboard."},
-   {"t":"Klass (class)","d":"A description of a set of objects with the same attributes, operations and relationships: Patient, Receiver, Doctor."},
-   {"t":"Assotsiatsiya (association)","d":"A structural relationship between two class objects with multiplicity: Patient 1 0..* Accept."},
-   {"t":"Umumlashtirish (generalization)","d":"Turi (is-a) attitude: Physician Type of employee. Directed to parent-class with an empty triangle arrow inside."},
-   {"t":"Kompozitsiya (composition)","d":"A strong part-whole relationship: if the whole is destroyed, so are the parts (Buyurtma and its rows)."},
-   {"t":"Stereotip (stereotype)","d":"The character that extends the meaning of a UML element is interface, entity, controller, device."},
-   {"t":"Lifeline","d":"A vertical dashed line showing the presence of an object or participant over time in a sequence diagram."}
+   {"t":"UML (Unified Modeling Language)","d":"A unified modelling language for visualising, specifying, constructing and documenting software systems. An OMG standard, also adopted as ISO/IEC 19505."},
+   {"t":"OMG (Object Management Group)","d":"An international non-profit consortium that develops and maintains modelling standards such as UML, BPMN and SysML."},
+   {"t":"Actor","d":"An external role that interacts with the system: a person (Patient), another system (SMS service) or time (a timer). An actor is a role, not a particular person."},
+   {"t":"Use case","d":"A complete sequence of actions performed by the system that gives an actor value: “Book an appointment”, “Buy a ticket”."},
+   {"t":"Class","d":"A description of a set of objects with the same attributes, operations and relationships: Patient, Appointment, Doctor."},
+   {"t":"Association","d":"A structural link between the objects of two classes. With multiplicity: Patient 1 — 0..* Appointment."},
+   {"t":"Generalization","d":"An “is-a” (kind of) relationship: a Doctor is a kind of Employee. It points to the parent class with a hollow triangular arrowhead."},
+   {"t":"Composition","d":"A strong “part–whole” relationship: if the whole is destroyed, the parts disappear too (an Order and its lines). A filled diamond."},
+   {"t":"Stereotype","d":"A mark that extends the meaning of a UML element: “interface”, “entity”, “controller”, “device”. Written in guillemets."},
+   {"t":"Lifeline","d":"A vertical dashed line in a sequence diagram showing the existence of an object or participant over time."}
   ]
   </script></div>
 </section>
@@ -766,14 +766,14 @@ Shifokor "1" -- "0..*" Qabul
 @enduml</pre>
 
   <div class="w-match" data-title="The symbol and its meaning"><script type="application/json">
-  [["A continuous line with a hollow triangle inside","Umumlashtirish (merosxo‘rlik)"],["Stripe with hollow triangle inside","Realization (realisation of the interface)"],["To‘ldirilgan romb","Kompozitsiya"],["The interior is a hollow rhombus","Agregatsiya"],["Open streaked shtrix","Dependency"],["«entity» yozuvi","Stereotip"],["{ball &gt;= 0}","Cheklov"]]
+  [["Solid line with a hollow triangle","Generalisation (inheritance)"],["Dashed line with a hollow triangle","Realisation (implementing an interface)"],["Filled diamond","Composition"],["Hollow diamond","Aggregation"],["Dashed line with an open arrowhead","Dependency"],["the «entity» label","Stereotype"],["{ball &gt;= 0}","Limitation"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 7.1"><script type="application/json">
-  [{"s":"UML is the methodology that determines how and who draws a diagram.","a":false,"e":"The process is defined by methodologies such as RUP, ICONIX or Agile."},
-   {"s":"In a composition, if the whole is destroyed, so are its parts.","a":true,"e":"For example, if you delete a sequence, its rows will no longer exist."},
-   {"s":"<code>#</code> belgisi private (yopiq) a’zoni bildiradi.","a":false,"e":"<code>#</code> — protected, private esa <code>-</code>."},
-   {"s":"UML 2.5.1 — 2017-yilda chiqarilgan versiya.","a":true,"e":"Hozirgi amaldagi versiya — UML 2.5.1 (2017)."}]
+  [{"s":"UML is a methodology that determines in what order and by whom diagrams are drawn.","a":false,"e":"UML is a language. The process is defined by methodologies such as RUP, ICONIX or Agile."},
+   {"s":"In composition, if the whole is destroyed, its parts are destroyed too.","a":true,"e":"For example, if an order is deleted, its lines no longer exist either."},
+   {"s":"The <code>#</code> symbol means a private member.","a":false,"e":"<code>#</code> is protected, while private is <code>-</code>."},
+   {"s":"UML 2.5.1 is the version released in 2017.","a":true,"e":"The current version is UML 2.5.1 (2017)."}]
   </script></div>
 </section>
 
@@ -853,21 +853,21 @@ Shifokor "1" -- "0..*" Qabul
         ['S','X','O'].forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.textContent=N[k]; b.addEventListener('click',function(){ bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=k; c.classList.remove('ok','no'); var s=c.querySelector('small'); if(s) s.remove(); }); bt.appendChild(b); });
         g.appendChild(c); }); }
     w.querySelector('.m07-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<D.length){ res.innerHTML='Hali '+(D.length-n)+' There are no diagrams.'; return; }
+      var n=Object.keys(ch).length; if(n<D.length){ res.innerHTML='Not yet '+(D.length-n)+' diagram(s) not placed.'; return; }
       var ok=0, cs=g.querySelectorAll('.m07-c');
-      D.forEach(function(d,i){ var t=ch[i]===d[1]; if(t) ok++; cs[i].classList.toggle('ok',t); cs[i].classList.toggle('no',!t); var s=cs[i].querySelector('small'); if(s) s.remove(); if(!t){ var m=document.createElement('small'); m.innerHTML=':ik-xato: To‘g‘risi: '+N[d[1]]; cs[i].appendChild(m);} });
-      res.innerHTML='Natija: <b>'+ok+' / 14</b>. '+(ok===14?'OK, structural is 7, behavioral is 3 + 4 interactions.':'Maslahat: «Bu diagrammada vaqt yoki ketma-ketlik bormi?» deb so‘rang. Bor bo‘lsa — xulq-atvor; xabarlar almashinuvi bo‘lsa — o‘zaro ta’sir.');
+      D.forEach(function(d,i){ var t=ch[i]===d[1]; if(t) ok++; cs[i].classList.toggle('ok',t); cs[i].classList.toggle('no',!t); var s=cs[i].querySelector('small'); if(s) s.remove(); if(!t){ var m=document.createElement('small'); m.innerHTML=':ik-xato: Correct answer: '+N[d[1]]; cs[i].appendChild(m);} });
+      res.innerHTML='Result: <b>'+ok+' / 14</b>. '+(ok===14?'Excellent! Structural: 7; behaviour: 3 + 4 interaction.':'Tip: ask “Is there time or sequence in this diagram?” If so, it is behavioural; if messages are exchanged, it is interaction.');
     });
     w.querySelector('.m07-rs').addEventListener('click',build); build();
   })();
   </script>
 
   <div class="w-quiz" data-title="Which diagram would you draw?"><script type="application/json">
-  [{"q":"The bus station manager asks, \"What do the cashier, passenger and carrier get out of this system?\"","o":["Use Case","Deployment","Class","Timing"],"a":0,"e":"Actors and the value they receive Use Case diagram."},
-   {"q":"The DevOps engineer asks, \"Which server is the database on and how many copies will it run?\"","o":["Deployment","Sequence","Activity","Object"],"a":0,"e":"Location of physical nodes and artifacts Deployment."},
-   {"q":"At the time of payment, you need to specify the order of messages between the app, server, Payme and bank.","o":["Sequence","Class","Package","Use Case"],"a":0,"e":"The time sequence of messages Sequence"},
-   {"q":"How does the Chipta object go from occupied, sold, returned?","o":["State machine","Component","Communication","Profile"],"a":0,"e":"The states and transitions of a single object State machine."},
-   {"q":"The student's scholarship application process is validated in parallel through several sections.","o":["Activity","Object","Deployment","Class"],"a":0,"e":"Steps, conditions and forks/joins Activity."}]
+  [{"q":"The bus station manager asks, “What do the cashier, the passenger and the carrier get from the system?” Which diagram?","o":["Use Case","Deployment","Class","Timing"],"a":0,"e":"Actors and the value they get: a Use Case diagram."},
+   {"q":"A DevOps engineer asks, “Which server is the database on, and in how many copies does the application run?”","o":["Deployment","Sequence","Activity","Object"],"a":0,"e":"The layout of physical nodes and artefacts: Deployment."},
+   {"q":"You need to show the order of messages between the app, the server, Payme and the bank during payment.","o":["Sequence","Class","Package","Use Case"],"a":0,"e":"The order of messages over time: Sequence."},
+   {"q":"How does a “Ticket” object move between the booked, sold and returned states?","o":["State machine","Component","Communication","Profile"],"a":0,"e":"The states and transitions of one object: State machine."},
+   {"q":"A student's scholarship application is approved in parallel by several departments.","o":["Activity","Object","Deployment","Class"],"a":0,"e":"Steps, conditions and parallel branches (fork/join): Activity."}]
   </script></div>
 </section>
 
@@ -896,15 +896,15 @@ Shifokor "1" -- "0..*" Qabul
   <script>
   (function(){
     var w=document.getElementById('m07-uc'); if(!w) return;
-    var A=[['Bemor',60,95],['Registrator',60,265],['Shifokor',620,95],['SMS-xizmat',620,265]];
-    var U=[['Qabulga yozilish',340,78],['Cancel the Acceptance',340,138],['View the work schedule',340,198],['Enter the result of acceptance',340,258],['Eslatma yuborish',340,318]];
+    var A=[['Bemor',60,95],['Registrator',60,265],['Shifokor',620,95],['SMS service',620,265]];
+    var U=[['Book an appointment',340,78],['Cancel an appointment',340,138],['View the work schedule',340,198],['Enter the appointment result',340,258],['Send a reminder',340,318]];
     var NEED={'0-0':1,'0-1':1,'1-0':1,'1-1':1,'2-2':1,'2-3':1,'3-4':1};
-    var WHY={'0-2':'The requirement does not specify that the patient see a doctor \' s schedule (empty slots are shown in Admission).','0-3':'Only a doctor can enter the result.','0-4':'The patient receives the reminder, but it\'s sent by an SMS service -- and usually the person who receives the reminder doesn\'t connect to this precedent -- that\'s a matter of team consensus.','1-2':'This function of the register is not specified in the requirements.','1-3':'The medical result is not entered by the registrar.','1-4':'The reminder is sent by an external SMS service.','2-0':'The doctor doesn\'t write a prescription.','2-1':'The doctor won\'t cancel.','2-4':'The reminder is sent by SMS.','3-0':'The SMS service only participates in the reminder.','3-1':'The SMS service only participates in the reminder.','3-2':'The SMS service only participates in the reminder.','3-3':'The SMS service only participates in the reminder.'};
+    var WHY={'0-2':'The requirements do not say that a patient views a doctor\'s schedule (free slots are shown within “Book an appointment”).','0-3':'Only a doctor enters the result.','0-4':'The patient receives the reminder, but the SMS service sends it. Usually the patient who receives a reminder is not linked to this use case; this is something the team agrees on.','1-2':'The requirements do not mention this function for the registrar.','1-3':'A registrar does not enter medical results.','1-4':'The external SMS service sends the reminder.','2-0':'A doctor does not book patients.','2-1':'A doctor does not cancel.','2-4':'The SMS service sends the reminder.','3-0':'The SMS service takes part only in reminders.','3-1':'The SMS service takes part only in reminders.','3-2':'The SMS service takes part only in reminders.','3-3':'The SMS service takes part only in reminders.'};
     var L={}, selA=-1, checked=false, svg=w.querySelector('.m07-svg'), res=w.querySelector('.m07-res');
     function lc(k){ if(!checked) return '#FDE68A'; return NEED[k]?'#4ADE80':'#F87171'; }
     function draw(){
       var h='<defs><pattern id="m07-gu" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern></defs><rect width="680" height="370" fill="#0B1B33"/><rect width="680" height="370" fill="url(#m07-gu)"/>';
-      h+='<rect x="190" y="30" width="300" height="320" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="200" y="48" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12">System of healing queues</text>';
+      h+='<rect x="190" y="30" width="300" height="320" fill="none" stroke="#7DD3FC" stroke-width="1.5"/><text x="200" y="48" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12">Shifo queue system</text>';
       Object.keys(L).forEach(function(k){ var p=k.split('-'), a=A[+p[0]], u=U[+p[1]], ux=a[1]<340?u[1]-92:u[1]+92; h+='<path d="M'+(a[1]<340?a[1]+18:a[1]-18)+' '+(a[2]+8)+'L'+ux+' '+u[2]+'" stroke="'+lc(k)+'" stroke-width="2"/>'; });
       if(checked){ Object.keys(NEED).forEach(function(k){ if(!L[k]){ var p=k.split('-'), a=A[+p[0]], u=U[+p[1]], ux=a[1]<340?u[1]-92:u[1]+92; h+='<path d="M'+(a[1]<340?a[1]+18:a[1]-18)+' '+(a[2]+8)+'L'+ux+' '+u[2]+'" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="5 4"/>'; } }); }
       U.forEach(function(u,i){ h+='<g class="m07-hit" data-u="'+i+'"><ellipse cx="'+u[1]+'" cy="'+u[2]+'" rx="92" ry="22" fill="#0B1B33" stroke="#EAF4FF" stroke-width="1.5"/><text x="'+u[1]+'" y="'+(u[2]+4)+'" fill="#EAF4FF" font-family="IBM Plex Mono, monospace" font-size="11.5" text-anchor="middle">'+u[0]+'</text></g>'; });
@@ -913,17 +913,17 @@ Shifokor "1" -- "0..*" Qabul
       svg.innerHTML=h;
       w.querySelector('.m07-cnt').textContent=Object.keys(L).length;
       svg.querySelectorAll('[data-a]').forEach(function(g){ g.addEventListener('click',function(){ selA=+g.getAttribute('data-a'); draw(); }); });
-      svg.querySelectorAll('[data-u]').forEach(function(g){ g.addEventListener('click',function(){ if(selA<0){ res.innerHTML='First, choose an actor.'; return; } var k=selA+'-'+g.getAttribute('data-u'); if(L[k]) delete L[k]; else L[k]=1; checked=false; res.textContent=''; draw(); }); });
+      svg.querySelectorAll('[data-u]').forEach(function(g){ g.addEventListener('click',function(){ if(selA<0){ res.innerHTML='Choose an actor first.'; return; } var k=selA+'-'+g.getAttribute('data-u'); if(L[k]) delete L[k]; else L[k]=1; checked=false; res.textContent=''; draw(); }); });
     }
     w.querySelector('.m07-chk').addEventListener('click',function(){
       checked=true; draw();
       var ok=0, miss=[], extra=[];
       Object.keys(NEED).forEach(function(k){ if(L[k]) ok++; else { var p=k.split('-'); miss.push(A[+p[0]][0]+' — '+U[+p[1]][0]); } });
-      Object.keys(L).forEach(function(k){ if(!NEED[k]){ var p=k.split('-'); extra.push('<b>'+A[+p[0]][0]+' — '+U[+p[1]][0]+'</b>: '+(WHY[k]||'talablarda yo‘q.')); } });
-      var s='To‘g‘ri bog‘lanishlar: <b>'+ok+' / 7</b>, ortiqcha: <b>'+extra.length+'</b>.';
-      if(miss.length) s+='<br>:ik-ogoh: Tushib qolgan (yashil shtrix bilan ko‘rsatildi): '+miss.join('; ')+'.';
-      if(extra.length) s+='<br>:ik-xato: Ortiqcha: '+extra.join(' ');
-      if(ok===7&&!extra.length) s+='<br>:ik-ok: Diagramma talablarga to‘liq mos. E’tibor bering: «Bemor» va «Registrator» bir xil pretsedentlarda ishtirok etadi — buni umumlashtirish bilan soddalashtirish mumkin (pastda).';
+      Object.keys(L).forEach(function(k){ if(!NEED[k]){ var p=k.split('-'); extra.push('<b>'+A[+p[0]][0]+' — '+U[+p[1]][0]+'</b>: '+(WHY[k]||'is not in the requirements.')); } });
+      var s='Correct links: <b>'+ok+' / 7</b>, extra: <b>'+extra.length+'</b>.';
+      if(miss.length) s+='<br>:ik-ogoh: Missed (shown with a green dashed line): '+miss.join('; ')+'.';
+      if(extra.length) s+='<br>:ik-xato: Extra: '+extra.join(' ');
+      if(ok===7&&!extra.length) s+='<br>:ik-ok: The diagram fully matches the requirements. Note that the “Patient” and the “Registrar” take part in the same use cases; this can be simplified with generalisation (below).';
       res.innerHTML=s;
     });
     w.querySelector('.m07-rs').addEventListener('click',function(){ L={}; selA=-1; checked=false; res.textContent=''; draw(); });
@@ -955,7 +955,7 @@ Shifokor "1" -- "0..*" Qabul
         <circle cx="60" cy="22" r="7" fill="none" stroke="#7DD3FC" stroke-width="1.6"/><path d="M60 29V44M50 35H70M60 44L52 54M60 44L68 54" stroke="#7DD3FC" stroke-width="1.6" fill="none"/><text x="60" y="68" fill="#7DD3FC" text-anchor="middle">Patient</text>
         <rect x="160" y="20" width="120" height="30" fill="none" stroke="#7DD3FC"/><text x="220" y="40" fill="#7DD3FC" text-anchor="middle">:MobilIlova</text>
         <rect x="320" y="20" width="120" height="30" fill="none" stroke="#7DD3FC"/><text x="380" y="40" fill="#7DD3FC" text-anchor="middle">:NavbatAPI</text>
-        <rect x="480" y="20" width="90" height="30" fill="none" stroke="#7DD3FC"/><text x="525" y="40" fill="#7DD3FC" text-anchor="middle">and: MB</text>
+        <rect x="480" y="20" width="90" height="30" fill="none" stroke="#7DD3FC"/><text x="525" y="40" fill="#7DD3FC" text-anchor="middle">:MB</text>
         <rect x="600" y="20" width="110" height="30" fill="none" stroke="#7DD3FC"/><text x="655" y="40" fill="#7DD3FC" text-anchor="middle">:SMSxizmat</text>
         <path d="M60 74V410M220 50V410M380 50V410M525 50V410M655 50V410" stroke="#AFC6E2" stroke-dasharray="4 4"/>
         <rect x="214" y="88" width="12" height="300" fill="#0B1B33" stroke="#7DD3FC"/>
@@ -983,7 +983,7 @@ Shifokor "1" -- "0..*" Qabul
   <div class="callout tip"><span class="ct">Combined fragments</span><p><code>alt</code> — alternative branches (if/else), <code>opt</code> — an optional part (if only), <code>loop</code> — repetition, <code>par</code> — parallel execution, <code>ref</code> — a reference to another diagram. These fragments make a sequence diagram as precise as pseudocode, but if you overuse them, you end up writing code in pictures — algorithm details belong in an activity diagram or in the code.</p></div>
 
   <div class="w-order" data-title="AvtoBilet: put the messages in order" data-desc="A passenger is buying a bus ticket in the mobile app. Put the messages of the sequence diagram in the correct time order."><script type="application/json">
-  ["Passenger → Appendix: selecting a flight and seat","Attachment → TicketAPI: POST / booking (reserving a seat for 10 minutes)","ChiptaAPI → MB: change the seat position to band","TicketsAPI → Appendix: booking number and payment link","Appendix → Payment system: making the payment","Payment system → ChiptaAPI: confirmation of payment (webhook)","ChiptaAPI → MB: change the seat status to Sold","TicketAPI → Appendix: electronic ticket (QR-code) is provided"]
+  ["Passenger → App: choose a trip and a seat","App → ChiptaAPI: POST /bron (hold the seat for 10 minutes)","ChiptaAPI → DB: change the seat status to “band” (booked)","ChiptaAPI → App: booking number and payment link","App → Payment system: make the payment","Payment system → ChiptaAPI: payment confirmation (webhook)","ChiptaAPI → DB: change the seat status to “sotilgan” (sold)","ChiptaAPI → App: electronic ticket (QR code)"]
   </script></div>
 
   <h3>Step 3. Class: which objects are needed?</h3>
@@ -1028,20 +1028,20 @@ Qabul "1" *-- "0..1" QabulNatijasi
   <script>
   (function(){
     var w=document.getElementById('m07-st'); if(!w) return;
-    var ST={Y:['Yaratilgan',30,105],T:['Tasdiqlangan',210,105],J:['Jarayonda',390,105],K:['Yakunlangan',560,105],B:['Bekor qilingan',210,195],N:['Kelmadi',390,20]};
-    var TR=[['Y','T','tasdiqlash'],['Y','B','bekor qilish'],['T','B','cancel [≥ 2 hours]'],['T','J','bemor keldi'],['T','N','vaqt o‘tdi'],['J','K','complete / save the result']];
-    var EV=[['tasdiqlash','tasdiqlash'],['bekor','bekor qilish'],['keldi','bemor keldi'],['otdi','vaqt o‘tdi'],['yakun','yakunlash']];
+    var ST={Y:['Created',30,105],T:['Tasdiqlangan',210,105],J:['Jarayonda',390,105],K:['Yakunlangan',560,105],B:['Cancelled',210,195],N:['No-show',390,20]};
+    var TR=[['Y','T','tasdiqlash'],['Y','B','cancel'],['T','B','cancel [≥ 2 hours]'],['T','J','patient arrived'],['T','N','time passed'],['J','K','complete / save the result']];
+    var EV=[['tasdiqlash','tasdiqlash'],['bekor','cancel'],['keldi','patient arrived'],['otdi','time passed'],['yakun','yakunlash']];
     var cur='Y', svg=w.querySelector('.m07-svg'), log=w.querySelector('.m07-log'), hr=w.querySelector('.m07-h');
     function draw(){
       var h='<defs><pattern id="m07-gs" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DD3FC" stroke-opacity=".12"/></pattern><marker id="m07-sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FDE68A"/></marker></defs><rect width="700" height="250" fill="#0B1B33"/><rect width="700" height="250" fill="url(#m07-gs)"/>';
       h+='<g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#EAF4FF">';
       h+='<circle cx="12" cy="125" r="6" fill="#FDE68A"/><path d="M18 125H28" stroke="#FDE68A" marker-end="url(#m07-sa)"/>';
-      h+='<path d="M140 125H208" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="146" y="118">tasdiqlash</text>';
-      h+='<path d="M85 145V215H208" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="90" y="240">bekor qilish</text>';
-      h+='<path d="M265 145V193" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="270" y="175">bekor [≥2 soat]</text>';
-      h+='<path d="M320 125H388" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="324" y="118">bemor keldi</text>';
-      h+='<path d="M300 105V40H388" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="306" y="34">vaqt o‘tdi</text>';
-      h+='<path d="M500 125H558" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="503" y="146">yakunlash</text>';
+      h+='<path d="M140 125H208" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="146" y="118">confirm</text>';
+      h+='<path d="M85 145V215H208" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="90" y="240">cancel</text>';
+      h+='<path d="M265 145V193" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="270" y="175">cancel [≥2 hours]</text>';
+      h+='<path d="M320 125H388" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="324" y="118">patient arrived</text>';
+      h+='<path d="M300 105V40H388" stroke="#FDE68A" fill="none" marker-end="url(#m07-sa)"/><text x="306" y="34">time passed</text>';
+      h+='<path d="M500 125H558" stroke="#FDE68A" marker-end="url(#m07-sa)"/><text x="503" y="146">complete</text>';
       h+='</g>';
       Object.keys(ST).forEach(function(k){ var s=ST[k], on=k===cur, fin=(k==='K'||k==='B'||k==='N');
         h+='<rect x="'+s[1]+'" y="'+s[2]+'" width="110" height="40" rx="12" fill="'+(on?'#FDE68A':'#0B1B33')+'" stroke="'+(on?'#FDE68A':'#7DD3FC')+'" stroke-width="'+(fin?3:1.6)+'"/><text x="'+(s[1]+55)+'" y="'+(s[2]+25)+'" fill="'+(on?'#0B1B33':'#EAF4FF')+'" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle" font-weight="'+(on?700:400)+'">'+s[0]+'</text>'; });
@@ -1052,21 +1052,21 @@ Qabul "1" *-- "0..1" QabulNatijasi
       var h=+hr.value, from=ST[cur][0], to=null, why='';
       if(e==='tasdiqlash'&&cur==='Y') to='T';
       else if(e==='bekor'&&cur==='Y') to='B';
-      else if(e==='bekor'&&cur==='T'){ if(h>=2) to='B'; else why='condition not fulfilled: up to acceptance '+h+' hour left, should be at least 2 hours'; }
+      else if(e==='bekor'&&cur==='T'){ if(h>=2) to='B'; else why='condition not met: time left before the appointment is '+h+' h, at least 2 hours are required'; }
       else if(e==='keldi'&&cur==='T') to='T2J';
       else if(e==='otdi'&&cur==='T') to='N';
       else if(e==='yakun'&&cur==='J') to='K';
       if(to==='T2J') to='J';
-      if(to){ cur=to; add(':ik-ok: '+from+' --['+name+']--> '+ST[to][0]+(to==='K'?' / natija saqlandi':'')+(to==='B'?' / slot bo‘shatildi, SMS yuborildi':''),'k'); }
-      else add(':ik-xato: «'+name+'» hodisasi «'+from+'» holatida '+(why||'unauthorized such a transition is not in the diagram')+'.','x');
-      if(cur==='K'||cur==='B'||cur==='N') add('Final state. Click Restart to start a new recording');
+      if(to){ cur=to; add(':ik-ok: '+from+' --['+name+']--> '+ST[to][0]+(to==='K'?' / result saved':'')+(to==='B'?' / the slot was freed and an SMS sent':''),'k'); }
+      else add(':ik-xato: “'+name+'” event “'+from+'» state: '+(why||'not allowed: there is no such transition in the diagram')+'.','x');
+      if(cur==='K'||cur==='B'||cur==='N') add('Final state. For a new appointment press “Start over”.');
       draw();
     }
     var ev=w.querySelector('.m07-ev');
     EV.forEach(function(e){ var b=document.createElement('button'); b.type='button'; b.textContent=e[1]; b.addEventListener('click',function(){ fire(e[0],e[1]); }); ev.appendChild(b); });
-    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Qayta boshlash'; r.addEventListener('click',function(){ cur='Y'; log.innerHTML=''; add('A new reception has been created.'); draw(); }); ev.appendChild(r);
+    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Restart'; r.addEventListener('click',function(){ cur='Y'; log.innerHTML=''; add('A new appointment has been created.'); draw(); }); ev.appendChild(r);
     hr.addEventListener('input',function(){ w.querySelector('.m07-hv').textContent=hr.value; });
-    add('A new custom has been created. Send events in a sequence: for example, press next now.'); draw();
+    add('A new appointment has been created. Send events one after another: for example, try pressing “complete” now.'); draw();
   })();
   </script>
 
@@ -1082,10 +1082,10 @@ Qabul "1" *-- "0..1" QabulNatijasi
   </tbody></table></div>
 
   <div class="w-tf" data-title="Quick check: Topic 7.3"><script type="application/json">
-  [{"s":"The precedent added in the relationship include only works if a certain condition is met.","a":false,"e":"This is the definition of extend. include is a common part that always gets done."},
-   {"s":"Sequence diagrammada shtrix chiziqli strelka odatda javob (return) xabarini bildiradi.","a":true,"e":"A continuously filled arrow synchronous call, a shtrix response, an open-ended three asynchronous message."},
-   {"s":"In a state machine, the transition entry is in the form event [condition] / action.","a":true,"e":"For example: cancel [≥ 2 hours before acceptance] / empty slot."},
-   {"s":"A good precedent for a Use Case diagram is Click the button.","a":false,"e":"Pretsedent aktyorga yaxlit qiymat berishi kerak; tugma bosish — interfeys darajasidagi qadam."}]
+  [{"s":"In an “include” relationship the included use case runs only when a certain condition is met.","a":false,"e":"That is the definition of “extend”. “include” is a shared part that is always executed."},
+   {"s":"In a sequence diagram a dashed arrow usually denotes a return message.","a":true,"e":"A solid filled arrow is a synchronous call, a dashed one a reply, an open-headed one an asynchronous message."},
+   {"s":"In a state machine a transition is labelled in the form “event [condition] / action”.","a":true,"e":"For example: cancel [≥ 2 hours before the appointment] / free the slot."},
+   {"s":"“Press a button” is a good use case for a Use Case diagram.","a":false,"e":"A use case must give the actor complete value; pressing a button is an interface-level step."}]
   </script></div>
 </section>
 
@@ -1116,30 +1116,30 @@ Qabul "1" *-- "0..1" QabulNatijasi
     <div><span class="e">:ik-avtobus:</span><b>Bus station</b>Deployment diagram: which network the ticket office terminals, central server and backup server are on.</div>
   </div>
   <div class="w-match" data-title="Diagram and its element"><script type="application/json">
-  [["Use Case","Actor, precedent, boundary of the system"],["Sequence","The lifeline, the activity rectangle, the message"],["Class","Attribute, operation, multiple"],["State machine","The state, transition, event [condition] / action"],["Activity","Move, decision button, fork/join, and swimlane"],["Deployment","Node, artifact and path"]]
+  [["Use Case","Actor, use case, system boundary"],["Sequence","Lifeline, activation bar, message"],["Class","Attribute, operation, multiplicity"],["State machine","State, transition, event [condition] / action"],["Activity","Action, decision node, fork/join, swimlane"],["Deployment","Node, artefact, communication path"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Actor a specific person, such as registrar Malika Karimova.","a":false,"e":"Actor is a role. One person can play multiple roles, and many people can play the same role."},
-   {"s":"An external system (such as an SMS service) can also be an actor.","a":true,"e":"An actor is any external role that interacts with the system."},
-   {"s":"A deployment diagram is a type of behavior diagram.","a":false,"e":"Deployment structural diagram: physical nodes and artifacts."},
-   {"s":"In an aggregation, the part can exist independently of the whole.","a":true,"e":"If a department closes, the teacher can move to another department aggregation."},
-   {"s":"Sequence and Communication diagrams can emphasize the same information in different ways.","a":true,"e":"Sequence emphasizes the order of time, Communication emphasizes connections between objects."}]
+  [{"s":"An actor is a particular person, for example the registrar Malika Karimova.","a":false,"e":"An actor is a role. One person can play several roles, and many people can perform one role."},
+   {"s":"An external system (for example, an SMS service) can also be an actor.","a":true,"e":"Any external role that interacts with the system counts as an actor."},
+   {"s":"A deployment diagram belongs to the group of behaviour diagrams.","a":false,"e":"Deployment is a structural diagram: physical nodes and artefacts."},
+   {"s":"In aggregation a part can live independently of the whole.","a":true,"e":"If a department is closed, a lecturer can move to another one: aggregation."},
+   {"s":"Sequence and Communication diagrams can show the same information with different emphasis.","a":true,"e":"Sequence emphasises the order in time, Communication the links between objects."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
-  [{"q":"Which organization supports the UML standard?","o":["OMG (Object Management Group)","W3C","IEEE Computer Society was founded","Apple"],"a":0,"e":"UML — OMG standarti; ISO/IEC 19505 sifatida ham nashr etilgan."},
-   {"q":"Which of these is true about UML?","o":["It's a modeling language, not a design methodology.","This is a programming language","This is a database design method only","This is a project management standard"],"a":0,"e":"The process is defined by methodologies like RUP, Agile."},
-   {"q":"UML 2.5 da nechta diagramma turi bor?","o":["14","9","7","21"],"a":0,"e":"7 structural and 7 behavioral diagrams."},
-   {"q":"Which diagram is a structural group?","o":["Component","Sequence","Activity","Use Case"],"a":0,"e":"Component The structure of software components."},
-   {"q":"If you delete the constriction, you also lose the constraint.","o":["Kompozitsiya","Agregatsiya","Dependency","Realizatsiya"],"a":0,"e":"The life of a piece is dependent on the whole composition (complete rhombus)."},
-   {"q":"Next to class member <code>-</code> what does the sign mean?","o":["private","public","protected","package"],"a":0,"e":"+ public, - private, # protected, ~ package."},
-   {"q":"Online payment is added to the subscriptiononly in paid service.","o":["«extend»","«include»","Umumlashtirish","Kompozitsiya"],"a":0,"e":"Conditional extension extend"},
-   {"q":"Sequence diagram <code>alt</code> What does the fragment represent?","o":["Alternate networks (if / if not)","Takrorlashni","Parallel bajarishni","Link to another diagram"],"a":0,"e":"loop repetition, par parallel, ref the link."},
-   {"q":"What is [≥ 2 hours] in the state machine record of delete [≥ 2 hours] / slot release?","o":["Shart (guard)","Hodisa","Harakat","Holat nomi"],"a":0,"e":"The switch only happens when the condition is met."},
-   {"q":"What should a message in the Sequence diagram match in the Class diagram?","o":["to the operation of a receiving class","Atributga","Paketga","Tugunga"],"a":0,"e":"That's the basic principle of diagram consistency."}]
+  [{"q":"Which organisation maintains the UML standard?","o":["OMG (Object Management Group)","W3C","IEEE Computer Society","Apple"],"a":0,"e":"UML is an OMG standard; it has also been published as ISO/IEC 19505."},
+   {"q":"Which statement about UML is correct?","o":["It is a modelling language, not a development methodology","It is a programming language","It is only a database design method","It is a project management standard"],"a":0,"e":"The process is defined by methodologies such as RUP and Agile."},
+   {"q":"How many diagram types are there in UML 2.5?","o":["14","9","7","21"],"a":0,"e":"7 structural and 7 behaviour diagrams."},
+   {"q":"Which diagram belongs to the structural group?","o":["Component","Sequence","Activity","Use Case"],"a":0,"e":"Component: the structure of software components."},
+   {"q":"If an “Order” is deleted, the “Order line” disappears too. Which relationship is this?","o":["Composition","Aggregation","Dependency","Realization"],"a":0,"e":"The life of the part depends on the whole: composition (filled diamond)."},
+   {"q":"What does the <code>-</code> sign before a class member mean?","o":["private","public","protected","package"],"a":0,"e":"+ public, - private, # protected, ~ package."},
+   {"q":"“Online payment” is added to “Book an appointment” only for a paid service. Which relationship?","o":["«extend»","«include»","Generalization","Composition"],"a":0,"e":"A conditional extension is “extend”."},
+   {"q":"What does the <code>alt</code> fragment in a sequence diagram express?","o":["Alternative branches (if/else)","Repetition","Parallel execution","A reference to another diagram"],"a":0,"e":"loop is repetition, par is parallel, ref is a reference."},
+   {"q":"In the state machine label “cancel [≥ 2 hours] / free the slot”, what is “[≥ 2 hours]”?","o":["Guard","Event","Action","State name"],"a":0,"e":"The transition happens only when the condition is met."},
+   {"q":"What must a message in a sequence diagram correspond to in the class diagram?","o":["An operation of the receiving class","An attribute","A package","A node"],"a":0,"e":"This is the basic rule of consistency between diagrams."}]
   </script></div>
 </section>
 
@@ -1170,7 +1170,7 @@ Qabul "1" *-- "0..1" QabulNatijasi
     <li>Check the consistency between the four diagrams in the form of Table 7.6 and write down the result. Prepare the diagrams in PlantUML, StarUML or draw.io.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the system to be described with UML"><script type="application/json">
-  ["Electronic library of the university (booking, return and fine)","Accommodation and payment system for students","The system of selling city bus tickets via mobile application","Online food delivery service (customer, catering and courier)","System of enrollment and receipt of results for laboratory tests in the polyclinic","Reservation and registration system for hotel rooms","System of admission commission for graduate studies","System of repair orders and spare parts in the auto service","Fitness club subscriptions and group training system","Online system for the sale of cinema tickets","Electrical self-charging system for rent","System of reception and execution of appeals to communal services"]
+  ["University electronic library (book reservation, return, fine)","Student dormitory placement and payment system","System for selling city bus tickets through a mobile app","Online food delivery service (customer, kitchen, courier)","System for booking laboratory tests and getting results at a polyclinic","Hotel room booking and check-in system","University master's admissions committee system","Car service repair order and spare parts system","Fitness club memberships and group classes system","Online cinema ticket sales system","Electric scooter rental system","System for receiving and fulfilling utility service requests"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1392,7 +1392,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1515,7 +1515,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"База данных (database, MB)","d":"Совокупность связанных и упорядоченных данных, относящихся к определенной предметной области."},
-   {"t":"MBBT (DBMS)","d":"Система управления базами данных Программа для создания, хранения, изменения, защиты и запроса MB: PostgreSQL, MySQL, Oracle, SQLite, MongoDB."},
-   {"t":"Sxema (schema)","d":"Описание структуры СБ: таблицы, столбцы, типы, ключи и ограничения."},
-   {"t":"Tranzaksiya (transaction)","d":"Последовательность действий , выполняемых как одно логическое задание: либо все (COMMIT), либо ни одного (ROLLBACK)."},
-   {"t":"ACID","d":"Свойства транзакции: атомарность, консистентность, изоляция, долговечность."},
-   {"t":"ER-model","d":"Entity-Relationship Концептуальная модель, описывающая предметную область через сущности, их атрибуты и связи (П. Чен, 1976)."},
-   {"t":"Mohiyat (entity)","d":"Тип объекта, в котором хранятся данные, отличающийся от других: Студент, Рейс, Билет."},
-   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir mohiyatning nechta nusxasi ikkinchisining nechta nusxasiga mos kelishi: 1:1, 1:N, M:N."},
-   {"t":"Funksional bog‘liqlik","d":"A → B: значение A определяет значение B. Например, код предмета → название предмета."},
-   {"t":"Normallashtirish (normalization)","d":"Процесс деления таблиц на основе функциональных связей для устранения дублирования и аномалий: 1NF, 2NF, 3NF, BCNF."}
+   {"t":"База данных (database, БД)","d":"Совокупность взаимосвязанных и упорядоченно хранимых данных о конкретной предметной области."},
+   {"t":"СУБД (DBMS)","d":"Система управления базами данных — программа для создания, хранения, изменения, защиты и запросов к БД: PostgreSQL, MySQL, Oracle, SQLite, MongoDB."},
+   {"t":"Схема (schema)","d":"Описание структуры БД: таблицы, столбцы, типы, ключи и ограничения. Не сами данные, а их «форма»."},
+   {"t":"Транзакция (transaction)","d":"Последовательность операций, выполняемая как одна логическая работа: либо все (COMMIT), либо ни одной (ROLLBACK)."},
+   {"t":"ACID","d":"Свойства транзакции: атомарность, согласованность (consistency), изолированность, долговечность (durability)."},
+   {"t":"ER-модель","d":"Entity-Relationship — концептуальная модель, описывающая предметную область через сущности, их атрибуты и связи (П. Чен, 1976)."},
+   {"t":"Сущность (entity)","d":"Тип объекта, отличимого от других, о котором хранятся данные: Студент, Рейс, Билет."},
+   {"t":"Кардинальность (cardinality)","d":"Сколько экземпляров одной сущности соответствует скольким экземплярам другой в связи: 1:1, 1:N, M:N."},
+   {"t":"Функциональная зависимость","d":"A → B: значение A однозначно определяет значение B. Например, fan_kodi → fan_nomi."},
+   {"t":"Нормализация (normalization)","d":"Процесс разделения таблиц на основе функциональных зависимостей для устранения избыточности и аномалий: 1NF, 2NF, 3NF, BCNF."}
   ]
   </script></div>
 </section>
@@ -727,26 +727,26 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-tx'); if(!w) return;
-    var ST=['1. UPDATE место 14 → band','2 . UPDATE счет: -120 000 сумов','3. INSERT chipta №5521','4. COMMIT / Отправка SMS'];
+    var ST=['1. UPDATE место 14 → «band» (занято)','2. UPDATE счёт: −120 000 сум','3. INSERT билет №5521','4. COMMIT / отправка SMS'];
     var box=w.querySelector('.m08-steps'), tb=w.querySelector('.m08-tb'), v=w.querySelector('.m08-v'), busy=false;
     ST.forEach(function(s){ var d=document.createElement('div'); d.className='m08-s'; d.textContent=s; box.appendChild(d); });
-    function show(st){ var r=[['14-o‘rindiq holati','bo‘sh',st.seat],['Yo‘lovchi hisobi','350 000',st.bal],['Chipta №5521','yo‘q',st.tic]]; tb.innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><b>'+x[2]+'</b></td></tr>';}).join(''); }
-    show({seat:'bo‘sh',bal:'350 000',tic:'yo‘q'});
+    function show(st){ var r=[['Состояние места 14','пусто',st.seat],['Счёт пассажира','350 000',st.bal],['Билет №5521','нет',st.tic]]; tb.innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><b>'+x[2]+'</b></td></tr>';}).join(''); }
+    show({seat:'пусто',bal:'350 000',tic:'нет'});
     w.querySelector('.m08-go').addEventListener('click',function(){
       if(busy) return; busy=true;
       var tx=w.querySelector('.m08-mode').value==='1', cr=+w.querySelector('.m08-cr').value, el=box.querySelectorAll('.m08-s');
       el.forEach(function(e){ e.className='m08-s'; });
-      var st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st); v.innerHTML='Bajarilmoqda...';
+      var st={seat:'пусто',bal:'350 000',tic:'нет'}; show(st); v.innerHTML='Bajarilmoqda...';
       var i=0;
       function step(){
         if(i>0) el[i-1].classList.remove('run');
         if(i>=cr && cr<4){
           el[i-1].classList.add('crash');
-          if(tx){ for(var j=0;j<i;j++) el[j].classList.add('undo'); st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st);
-            v.innerHTML=':ik-ok: <b>Uzilish!</b> Qayta ishga tushganda MBBT jurnal bo‘yicha yakunlanmagan tranzaksiyani <b>ROLLBACK</b> qildi. Baza boshlang‘ich izchil holatda: pul ham, o‘rindiq ham joyida. Yo‘lovchi qaytadan sotib olishi mumkin.'; }
-          else { v.innerHTML=':ik-xato: <b>Uzilish!</b> Bajarilgan amallar bazada qoldi, qolganlari bajarilmadi. Baza <b>izchil emas</b>: '+(cr===1?'У меня не было ни денег, ни билетов.':cr===2?'Выброшенные деньги, занятое место, но нет билета - это ситуация на крючке.':'пассажир не знает о наличии билета.'); }
+          if(tx){ for(var j=0;j<i;j++) el[j].classList.add('undo'); st={seat:'пусто',bal:'350 000',tic:'нет'}; show(st);
+            v.innerHTML=':ik-ok: <b>Сбой!</b> После перезапуска СУБД по журналу выполнила <b>ROLLBACK</b> незавершённой транзакции. База в исходном согласованном состоянии: и деньги, и место на месте. Пассажир может купить снова.'; }
+          else { v.innerHTML=':ik-xato: <b>Сбой!</b> Выполненные операции остались в базе, остальные не выполнены. База <b>несогласованна</b>: '+(cr===1?'место занято, но нет ни денег, ни билета — место «зависло».':cr===2?'деньги списаны, место занято, но билета нет — ситуация из начала урока.':'билет записан, но нет подтверждения и SMS — пассажир не знает, что билет у него есть.'); }
           busy=false; return; }
-        if(i>=4){ v.innerHTML=':ik-ok: Barcha amallar bajarildi'+(tx?' и COMMIT':'')+'. Baza izchil holatda. Endi uzilish nuqtasini tanlab, farqni ko‘ring.'; busy=false; return; }
+        if(i>=4){ v.innerHTML=':ik-ok: Все операции выполнены'+(tx?' и зафиксированы (COMMIT)':'')+'. База в согласованном состоянии. Теперь выберите точку сбоя и посмотрите на разницу.'; busy=false; return; }
         el[i].classList.add('run');
         setTimeout(function(){ el[i].classList.add('done');
           if(i===0) st.seat='band'; if(i===1) st.bal='230 000'; if(i===2) st.tic='yozildi';
@@ -768,10 +768,10 @@ code{color:var(--accent)}
     <tr><td>Колоночные / временные ряды</td><td>Хранение по столбцам</td><td>Большие аналитические запросы</td><td>ClickHouse, TimescaleDB</td><td>Аналитика, мониторинг, логи</td></tr>
   </tbody></table></div>
   <div class="w-quiz" data-title="Быстрая проверка: тема 8.1"><script type="application/json">
-  [{"q":"В Grape Market нужно прочитать сессию пользователя и корзину за миллисекунды.","o":["Kalit-qiymat (Redis)","Graf","JOIN с таблицей отношений","Аналитическая база с колонками"],"a":0,"e":"Очень быстрый доступ по ключу хранилище ключа-ценности."},
-   {"q":"Какое свойство ACID гарантирует, что два кассира не смогут продать одно место одновременно?","o":["Izolyatsiya","Mustahkamlik","Atomarlik","Hech qaysi"],"a":0,"e":"Параллельные транзакции не видят промежуточного состояния друг друга, и столкновение обнаруживается."},
-   {"q":"Какова вероятность того, что COMMIT-билет останется в базе после отключения электричества?","o":["Mustahkamlik (durability)","Izchillik","Izolyatsiya","Normallashtirish"],"a":0,"e":"Durability Журнал (WAL) записывается на диск, поэтому результат не будет потерян."},
-   {"q":"Какова наиболее подходящая модель расчета цен, кредитов и стипендий?","o":["Relyatsion","Hujjatli","Graf","Ключ-значение"],"a":0,"e":"Твердая структура, целостность и ACID имеют важное значение в реляционной модели."}]
+  [{"q":"В Uzum Market сессию пользователя и корзину нужно читать за миллисекунды. Какая модель подходит?","o":["Ключ-значение (Redis)","Граф","Реляционная таблица с JOIN","Колоночная аналитическая база"],"a":0,"e":"Очень быстрый доступ по ключу — хранилище «ключ-значение»."},
+   {"q":"Какое свойство ACID гарантирует, что два кассира не продадут одно место одновременно?","o":["Изоляция","Устойчивость","Атомарность","Ни один"],"a":0,"e":"Параллельные транзакции не видят промежуточные состояния друг друга, а конфликт обнаруживается."},
+   {"q":"Какое свойство означает, что зафиксированный (COMMIT) билет останется в базе даже после отключения электричества?","o":["Долговечность (durability)","Последовательность","Изоляция","Нормализация"],"a":0,"e":"Durability — результат не теряется, потому что журнал (WAL) записан на диск."},
+   {"q":"Какая модель лучше всего подходит для расчёта оценок, кредитов и стипендий?","o":["Реляционная","Документная","Граф","Ключ-значение"],"a":0,"e":"Важны строгая структура, целостность и ACID — реляционная модель."}]
   </script></div>
 </section>
 
@@ -787,17 +787,17 @@ code{color:var(--accent)}
       <rect width="720" height="290" fill="#0B1B33"/><rect width="720" height="290" fill="url(#m08-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <text x="20" y="40" fill="#7DD3FC" font-weight="600">ВНЕШНИЙ</text><text x="20" y="58" fill="#AFC6E2" font-size="10.5">пользователь</text><text x="20" y="72" fill="#AFC6E2" font-size="10.5">представления</text>
-        <rect x="150" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="230" y="44" fill="#EAF4FF" text-anchor="middle">Студент: свои</text><text x="230" y="62" fill="#EAF4FF" text-anchor="middle">baholari</text>
+        <rect x="150" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="230" y="44" fill="#EAF4FF" text-anchor="middle">Студент: свои</text><text x="230" y="62" fill="#EAF4FF" text-anchor="middle">оценки</text>
         <rect x="330" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="44" fill="#EAF4FF" text-anchor="middle">Деканат: группа</text><text x="410" y="62" fill="#EAF4FF" text-anchor="middle">vedomostlari</text>
-        <rect x="510" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="590" y="44" fill="#EAF4FF" text-anchor="middle">Бухгалтерия:</text><text x="590" y="62" fill="#EAF4FF" text-anchor="middle">stipendiya</text>
+        <rect x="510" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="590" y="44" fill="#EAF4FF" text-anchor="middle">Бухгалтерия:</text><text x="590" y="62" fill="#EAF4FF" text-anchor="middle">стипендия</text>
         <path d="M230 72L360 120M410 72V120M590 72L460 120" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="20" y="145" fill="#7DD3FC" font-weight="600">KONSEPTUAL</text><text x="20" y="163" fill="#AFC6E2" font-size="10.5">вся организация</text>
+        <text x="20" y="145" fill="#7DD3FC" font-weight="600">КОНЦЕПТУАЛЬНЫЙ</text><text x="20" y="163" fill="#AFC6E2" font-size="10.5">вся организация</text>
         <rect x="200" y="120" width="420" height="50" fill="none" stroke="#FDE68A" stroke-width="2"/><text x="410" y="142" fill="#FDE68A" text-anchor="middle">Студент, Группа, Предмет, Оценка, Стипендия</text><text x="410" y="160" fill="#AFC6E2" text-anchor="middle" font-size="11">сущности, связи, ограничения</text>
         <path d="M410 170V218" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="20" y="240" fill="#7DD3FC" font-weight="600">ВНУТРЕННИЙ</text><text x="20" y="258" fill="#AFC6E2" font-size="10.5">физическое хранение</text>
         <rect x="200" y="218" width="420" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="240" fill="#EAF4FF" text-anchor="middle">файлы, страницы, B-tree индексы,</text><text x="410" y="258" fill="#EAF4FF" text-anchor="middle">секционирование (partition), сжатие</text>
-        <text x="660" y="104" fill="#AFC6E2" font-size="10.5" text-anchor="middle">логический</text><text x="660" y="118" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
-        <text x="660" y="200" fill="#AFC6E2" font-size="10.5" text-anchor="middle">физический</text><text x="660" y="214" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
+        <text x="660" y="104" fill="#AFC6E2" font-size="10.5" text-anchor="middle">логический</text><text x="660" y="118" fill="#AFC6E2" font-size="10.5" text-anchor="middle">независимость</text>
+        <text x="660" y="200" fill="#AFC6E2" font-size="10.5" text-anchor="middle">физический</text><text x="660" y="214" fill="#AFC6E2" font-size="10.5" text-anchor="middle">независимость</text>
       </g>
     </svg>
     <figcaption><b>Рис. 8.1.</b> Архитектура ANSI/SPARC: внешние представления (VIEW), единая концептуальная схема и внутренняя (физическая) схема</figcaption>
@@ -811,7 +811,7 @@ code{color:var(--accent)}
   <p>Самое распространённое средство проектирования концептуальной схемы — <b>ER-модель</b>. Её предложил Питер Чен в 1976 году; на практике чаще используется нотация «вороньи лапки» (Crow’s foot, IE).</p>
   <div class="table-wrap"><div class="cap">Таблица 8.4. Понятия ER-модели</div>
   <table><thead><tr><th>Понятие</th><th>Значение</th><th>Пример AvtoBilet</th></tr></thead><tbody>
-    <tr><td>Mohiyat (entity)</td><td>Тип объекта, о котором хранятся данные</td><td>Рейс, Автобус, Пассажир, Билет</td></tr>
+    <tr><td>Сущность (entity)</td><td>Тип объекта, о котором хранятся данные</td><td>Рейс, Автобус, Пассажир, Билет</td></tr>
     <tr><td>Слабая сущность (weak entity)</td><td>Не имеет собственного ключа, определяется через владельца</td><td>Место (номер автобуса + номер места)</td></tr>
     <tr><td>Простой атрибут</td><td>Неделимое значение</td><td>davlat_raqami</td></tr>
     <tr><td>Составной атрибут</td><td>Делится на части</td><td>ФИО = фамилия + имя + отчество</td></tr>
@@ -844,12 +844,12 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m08-er'); if(!w) return;
     var R=[
-      ['Yo‘nalish','Reys','Andijon–Toshkent yo‘nalishi bo‘yicha har kuni bir nechta reys bor; har bir reys bitta yo‘nalishda.','1N','Bitta yo‘nalish — ko‘p reys: 1:N. Reys jadvaliga yo‘nalish_id tashqi kaliti qo‘shiladi.'],
-      ['Avtobus','Reys','Bitta avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi.','1N','1:N — reys jadvalida avtobus_id.'],
-      ['Reys','Chipta','Har bir reysga ko‘p chipta sotiladi; chipta aniq bitta reys uchun.','1N','1:N — chiptada reys_id.'],
-      ['Yo‘lovchi','Chipta','Yo‘lovchi yil davomida ko‘p chipta oladi; chipta bitta yo‘lovchiga rasmiylashtiriladi.','1N','1:N — chiptada yolovchi_id.'],
-      ['Haydovchi','Reys','Uzoq reyslarda 2 ta haydovchi navbatma-navbat boshqaradi; haydovchi ko‘p reysga chiqadi.','MN','M:N — oraliq jadval reys_haydovchi(reys_id, haydovchi_id) kerak.'],
-      ['Chipta','To‘lov','Har bir chipta uchun bitta to‘lov tranzaksiyasi; har bir to‘lov bitta chipta uchun.','11','1:1 — ko‘pincha bitta jadvalga birlashtiriladi yoki to‘lovda UNIQUE chipta_id.']
+      ['Направление','Reys','По направлению Андижан–Ташкент каждый день несколько рейсов; каждый рейс относится к одному направлению.','1N','Одно направление — много рейсов: 1:N. В таблицу рейсов добавляется внешний ключ yo‘nalish_id (направление).'],
+      ['Avtobus','Reys','Один автобус в разные дни выходит на много рейсов; за рейсом закрепляется один автобус.','1N','1:N — reys jadvalida avtobus_id.'],
+      ['Reys','Chipta','На каждый рейс продаётся много билетов; билет — ровно на один рейс.','1N','1:N — chiptada reys_id.'],
+      ['Пассажир','Chipta','Пассажир за год покупает много билетов; билет оформляется на одного пассажира.','1N','1:N — chiptada yolovchi_id.'],
+      ['Haydovchi','Reys','В дальних рейсах по очереди ведут 2 водителя; водитель выходит на много рейсов.','MN','M:N — нужна промежуточная таблица reys_haydovchi(reys_id, haydovchi_id).'],
+      ['Chipta','Оплата','Для каждого билета одна платёжная транзакция; каждый платёж — за один билет.','11','1:1 — часто объединяют в одну таблицу или ставят UNIQUE chipta_id в платежах.']
     ];
     var ch={}, list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res');
     function end(x,y,many,dir){ var s=''; if(many){ var c=x-14*dir; s+='<path d="M'+c+' '+y+'L'+x+' '+(y-9)+'M'+c+' '+y+'L'+x+' '+(y+9)+'M'+c+' '+y+'L'+x+' '+y+'" stroke="#FDE68A" stroke-width="2" fill="none"/>'; } else { s+='<path d="M'+(x-10*dir)+' '+(y-9)+'V'+(y+9)+'M'+(x-16*dir)+' '+(y-9)+'V'+(y+9)+'" stroke="#FDE68A" stroke-width="2"/>'; } return s; }
@@ -864,10 +864,10 @@ code{color:var(--accent)}
         [['11','1:1'],['1N','1:N'],['MN','M:N']].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.addEventListener('click',function(){ bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=o[0]; d.querySelector('.pic').innerHTML=svg(r,o[0]); d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); }); bt.appendChild(b); });
         list.appendChild(d); }); }
     w.querySelector('.m08-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<R.length){ res.innerHTML='Hali '+(R.length-n)+' Нет выделенной ссылки'; return; }
+      var n=Object.keys(ch).length; if(n<R.length){ res.innerHTML='Пока '+(R.length-n)+' связ. не отмечено.'; return; }
       var ok=0, rows=list.querySelectorAll('.m08-r');
       R.forEach(function(r,i){ var g=ch[i]===r[3]; if(g) ok++; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g); var s=rows[i].querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: ')+r[4]; rows[i].appendChild(m); });
-      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'Прекрасно! Теперь эта модель превращается в 7 таблиц и 1 промежуточную таблицу ( 6 при сочетании с оплатой билета).':'Совет: прочитайте каждую ссылку с обеих сторон скольких A в B? и сколько А в B?.');
+      res.innerHTML='Результат: <b>'+ok+' / 6</b>. '+(ok===6?'Отлично! Теперь эта модель превращается в 7 таблиц и 1 промежуточную (если объединить платёж с билетом — 6).':'Совет: читайте каждую связь с двух сторон — «сколько B у одного A?» и «сколько A у одного B?».');
     });
     w.querySelector('.m08-rs').addEventListener('click',build); build();
   })();
@@ -965,8 +965,8 @@ HAVING COUNT(DISTINCT fan_nomi) > 1;
   <script>
   (function(){
     var w=document.getElementById('m08-norm'); if(!w) return;
-    var T=[['talaba','talaba_id PK'],['guruh','guruh PK'],['fan','fan_kodi PK'],['baho','student_id, предмет_код , семестр PK']];
-    var A=[['talaba_fish','talaba','student_id → студент_fish: зависит только от студента (остается в таблице цены , нарушает 2NF).'],['guruh','talaba','student_id → группа: как внешний ключ в таблице студента'],['kurator','guruh','группа → куратор: транзитная зависимость, поэтому отдельная таблица групп (3NF).'],['fan_nomi','fan','fan_code → fan_name: таблица предметов (2NF), связанная с частью ключа .'],['kredit','fan','fan_kodi → кредит .'],['ball','baho','Оценка зависит от ключа: какой студент, какой предмет, какой семестр.']];
+    var T=[['talaba','talaba_id PK'],['guruh','guruh PK'],['fan','fan_kodi PK'],['baho','talaba_id, fan_kodi, semestr PK']];
+    var A=[['talaba_fish','talaba','talaba_id → talaba_fish: зависит только от студента (если оставить в таблице оценок — нарушается 2NF).'],['guruh','talaba','talaba_id → guruh: как внешний ключ в таблице студентов.'],['kurator','guruh','guruh → kurator: транзитивная зависимость, поэтому отдельная таблица групп (3NF).'],['fan_nomi','fan','fan_kodi → fan_nomi: зависит от части ключа — в таблицу дисциплин (2NF).'],['kredit','fan','fan_kodi → kredit.'],['ball','baho','Балл зависит от всего ключа: какой студент, какая дисциплина, какой семестр.']];
     var ch={}, chk=false, at=w.querySelector('.m08-attrs'), tb=w.querySelector('.m08-tbls'), res=w.querySelector('.m08-res');
     function drawT(){ tb.innerHTML=''; T.forEach(function(t){ var d=document.createElement('div'); d.className='m08-t'; var h='<h5>'+t[0]+'</h5><span class="k">'+t[1]+'</span>';
       A.forEach(function(a,i){ if(ch[i]===t[0]) h+='<span class="a'+(chk?(a[1]===t[0]?' ok':' no'):'')+'">'+a[0]+'</span>'; }); d.innerHTML=h; tb.appendChild(d); }); }
@@ -975,10 +975,10 @@ HAVING COUNT(DISTINCT fan_nomi) > 1;
         T.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t[0]; b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=t[0]; chk=false; drawT(); }); d.appendChild(b); });
         at.appendChild(d); }); drawT(); }
     w.querySelector('.m08-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<A.length){ res.innerHTML='Hali '+(A.length-n)+' ни одного атрибута не размещено.'; return; }
+      var n=Object.keys(ch).length; if(n<A.length){ res.innerHTML='Пока '+(A.length-n)+' атриб. не размещено.'; return; }
       chk=true; drawT(); var ok=0, msg=[];
       A.forEach(function(a,i){ if(ch[i]===a[1]) ok++; else msg.push(':ik-xato: <code>'+a[0]+'</code> — '+a[2]); });
-      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'Теперь каждый факт хранится в одном месте: переименование предмета одно UPDATE.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      res.innerHTML='Результат: <b>'+ok+' / 6</b>. '+(ok===6?'Отлично! Теперь каждый факт хранится в одном месте: изменить название дисциплины — один UPDATE.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
     });
     w.querySelector('.m08-rs').addEventListener('click',build); build();
   })();
@@ -1024,7 +1024,7 @@ SELECT * FROM fanlar;
   </div>
 
   <div class="w-order" data-title="Расставьте этапы проектирования БД по порядку"><script type="application/json">
-  ["Собирать запросы и заявки на данные","Строительство и согласование концептуальной ЭР-модели","Преобразование ER-модели в таблицы","Нормирование таблиц до 3NF","Выбор типов , индексов и разделений СБУ","Запись DDL- скриптов и миграций","Отслеживать и настраивать запросы в процессе эксплуатации"]
+  ["Сбор требований к данным и запросов","Построение и согласование концептуальной ER-модели","Преобразование ER-модели в таблицы","Нормализация таблиц до 3NF","Выбор типов СУБД, индексов и секционирования","Написание DDL-скриптов и миграций","Мониторинг и настройка запросов при эксплуатации"]
   </script></div>
 </section>
 
@@ -1055,30 +1055,30 @@ SELECT * FROM fanlar;
     <div><span class="e">:ik-savat:</span><b>Маркетплейс</b>Заказы — в реляционной базе, корзина — в Redis, рекомендации — в графовой базе: полиглотное хранение.</div>
   </div>
   <div class="w-match" data-title="Понятие и пример"><script type="application/json">
-  [["Atomarlik","Все этапы продажи билетов либо выполнены, либо отменены"],["Логическая независимость","Приложение , использующее VIEW , будет работать даже при добавлении новой колонки"],["Слабая сущность","Место (автобус + номер)"],["Многозначный атрибут","Несколько телефонов пассажира"],["Tranzitiv bog‘liqlik","talaba_id → guruh → kurator"],["Qisman bog‘liqlik","(talaba_id, fan_kodi) kalitida fan_kodi → fan_nomi"]]
+  [["Атомарность","Все шаги продажи билета либо выполняются, либо отменяются"],["Логическая независимость","Приложение, использующее VIEW, продолжает работать и после добавления нового столбца"],["Слабая сущность","Место (автобус + номер)"],["Многозначный атрибут","Несколько телефонов пассажира"],["Транзитивная зависимость","talaba_id → guruh → kurator"],["Частичная зависимость","При ключе (talaba_id, fan_kodi): fan_kodi → fan_nomi"]]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"M:N bog‘lanish relyatsion sxemada oraliq jadval bilan ifodalanadi.","a":true,"e":"В промежуточной таблице есть внешние ключи к обоим значениям."},
-   {"s":"1:N bog‘lanishda tashqi kalit «1» tomondagi jadvalga qo‘yiladi.","a":false,"e":"Внешний ключ находится на стороне N: каждый билет указывает свой рейс."},
-   {"s":"Konseptual ER-model aniq MBBT turlarini (VARCHAR(100)) ko‘rsatishi kerak.","a":false,"e":"Konseptual model MBBTdan mustaqil; turlar fizik bosqichda."},
-   {"s":"Денормализация всегда является ошибкой.","a":false,"e":"Для проблемы измеряемой производительности разумная денормирование является законным методом физического проектирования."},
-   {"s":"Если транзакция ROLLBACK, все изменения в ней будут отменены.","a":true,"e":"Атомарность: база возвращается в предыдущее состояние."}]
+  [{"s":"Связь M:N в реляционной схеме выражается промежуточной таблицей.","a":true,"e":"В промежуточной таблице есть внешние ключи на обе сущности."},
+   {"s":"В связи 1:N внешний ключ ставят в таблицу на стороне «1».","a":false,"e":"Внешний ключ — на стороне «N»: каждый билет указывает на свой рейс."},
+   {"s":"Концептуальная ER-модель должна указывать конкретные типы СУБД (VARCHAR(100)).","a":false,"e":"Концептуальная модель не зависит от СУБД; типы появляются на физическом этапе."},
+   {"s":"Денормализация всегда считается ошибкой.","a":false,"e":"Осознанная денормализация ради измеренной проблемы производительности — законный приём физического проектирования."},
+   {"s":"Если транзакция откатывается (ROLLBACK), отменяются все изменения внутри неё.","a":true,"e":"Атомарность: база возвращается в состояние до транзакции."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 8"><script type="application/json">
-  [{"q":"MBBT nima?","o":["Программная система для создания, управления и доступа к базе данных","Ma’lumotlarning o‘zi","Jadval dasturi","Server uskunasi"],"a":0,"e":"PostgreSQL, MySQL, Oracle, SQLite примеры MBBT."},
-   {"q":"Что означает буква I в ACID?","o":["Izolyatsiya","Indeks","Integratsiya","Interfeys"],"a":0,"e":"Изоляция разделение параллельных транзакций."},
-   {"q":"Продажа билета была отменена, а билет не был подписан. Какая характеристика будет нарушена?","o":["Atomarlik","Mustahkamlik","Normallashtirish","Физическая независимость"],"a":0,"e":"Действия не подчиняются принципу \"все или ничего\"."},
-   {"q":"Какова степень пользовательского интерфейса в архитектуре ANSI/SPARC?","o":["Tashqi","Ichki","Konseptual","Fizik"],"a":0,"e":"Внешний уровень Вид каждой группы пользователей (VIEW)."},
-   {"q":"Какая независимость сохраняется при добавлении индекса?","o":["Физическая независимость","Логическая независимость","Tashqi mustaqillik","Tranzaksion mustaqillik"],"a":0,"e":"Изменение физического содержания не влияет на концептуальную схему."},
-   {"q":"Haydovchi va Reys o‘rtasidagi M:N bog‘lanish qanday amalga oshiriladi?","o":["Промежуточная таблица через reys_driver","Столбец списка водителей в расписании","reys_id в таблице драйверов","Объединить две таблицы"],"a":0,"e":"M:N — har doim oraliq jadval."},
-   {"q":"Какой атрибут имеет несколько телефонов пассажира?","o":["Ko‘p qiymatli","Hosila","Tarkibli","Kalit"],"a":0,"e":"Многозначный атрибут выводится в отдельную таблицу."},
-   {"q":"(talaba_id, fan_kodi) kalitli jadvalda fan_nomi faqat fan_kodi ga bog‘liq. Qaysi normal shakl buzilgan?","o":["2NF","1NF","3NF","Hech qaysi"],"a":0,"e":"Частичная зависимость от части ключа частичная зависимость, нарушает 2NF."},
-   {"q":"Какую нормальную форму нарушает зависимость student_id → group → curator?","o":["3NF","1NF","2NF","Hech qaysini"],"a":0,"e":"Транзитивная зависимость исчезает в 3NF."},
-   {"q":"На каком этапе в основном выполняется нормализация при проектировании ОС?","o":["Логическое проектирование","Talablar tahlili","Физическое проектирование","Ekspluatatsiya"],"a":0,"e":"Когда модель ЭР превращается в таблицы, они нормализуются."}]
+  [{"q":"Что такое СУБД?","o":["Программная система для создания, управления и доступа к базе данных","Сами данные","Табличный редактор","Серверное оборудование"],"a":0,"e":"PostgreSQL, MySQL, Oracle, SQLite — примеры СУБД."},
+   {"q":"Что означает буква «I» в ACID?","o":["Изоляция","Индекс","Интеграция","Интерфейс"],"a":0,"e":"Isolation — изоляция параллельных транзакций друг от друга."},
+   {"q":"При продаже билета деньги списались, но до записи билета произошёл сбой. Какое свойство было бы нарушено?","o":["Атомарность","Устойчивость","Нормализация","Физическая независимость"],"a":0,"e":"Операции не подчинились принципу «всё или ничего»."},
+   {"q":"На каком уровне архитектуры ANSI/SPARC находятся представления пользователей?","o":["Внешний","Внутренний","Концептуальный","Физическая"],"a":0,"e":"Внешний уровень — представление каждой группы пользователей (VIEW)."},
+   {"q":"Запросы не меняются при добавлении индекса. Какая это независимость?","o":["Физическая независимость","Логическая независимость","Внешняя независимость","Транзакционная независимость"],"a":0,"e":"Изменение физического хранения не влияет на концептуальную схему."},
+   {"q":"Как реализуется связь M:N между «Водителем» и «Рейсом»?","o":["Через промежуточную таблицу reys_haydovchi","Столбцом со списком водителей в таблице рейсов","reys_id в таблице водителей","Объединением двух таблиц"],"a":0,"e":"M:N — всегда промежуточная таблица."},
+   {"q":"Каким атрибутом являются несколько телефонов пассажира?","o":["Многозначным","Производный","Составной","Ключ"],"a":0,"e":"Многозначный атрибут выносится в отдельную таблицу."},
+   {"q":"В таблице с ключом (talaba_id, fan_kodi) fan_nomi зависит только от fan_kodi. Какая нормальная форма нарушена?","o":["2NF","1NF","3NF","Ни один"],"a":0,"e":"Зависимость от части ключа — частичная зависимость, нарушается 2NF."},
+   {"q":"Какую нормальную форму нарушает зависимость talaba_id → guruh → kurator?","o":["3NF","1NF","2NF","Ни на какой из них"],"a":0,"e":"Транзитивная зависимость устраняется в 3NF."},
+   {"q":"На каком этапе проектирования БД в основном выполняется нормализация?","o":["Логическое проектирование","Анализ требований","Физическое проектирование","Эксплуатация"],"a":0,"e":"После преобразования ER-модели в таблицы их нормализуют."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ SELECT * FROM fanlar;
     <li>Для основной бизнес-операции (например, «бронирование») напишите, какие действия входят в одну транзакцию.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: предметная область для проектирования БД"><script type="application/json">
-  ["Университетская библиотека: книги, экземпляры, студенты, аренда, штрафы","Проживание студентов: здания, комнаты, помещения, студенты, плата","Поликлиника: врачи, пациенты, приемы, диагнозы, рецепты","Интернет-магазин: продукты, категории, продавцы, заказы, доставка","Автовокзал: маршруты, рейсы, автобусы, водители, билеты","Гостиница: номера, категории, гости, бронирование, услуги","Фитнес-клуб: абонементы, члены, тренеры, занятия, посещения","Автосервис: клиенты, автомобили, заказы, работы, запасные части","Кинотеатр: залы, сиденья, фильмы, сеансы, билеты","Школьный электронный дневник: учащиеся, классы, предметы, оценки","Аптечная отрасль: лекарства, филиалы, остатки, рецепты, продажи","Система конференции: участники, статьи, рецензенты, секции, доклады"]
+  ["Библиотека университета: книги, экземпляры, читатели, выдачи, штрафы","Студенческое общежитие: корпуса, комнаты, места, студенты, платежи","Поликлиника: врачи, пациенты, приёмы, диагнозы, рецепты","Интернет-магазин: товары, категории, продавцы, заказы, доставка","Автовокзал: направления, рейсы, автобусы, водители, билеты","Гостиница: номера, категории, гости, брони, услуги","Фитнес-клуб: абонементы, члены, тренеры, занятия, посещения","Автосервис: клиенты, автомобили, заказы, работы, запчасти","Кинотеатр: залы, места, фильмы, сеансы, билеты","Электронный дневник школы: ученики, классы, предметы, оценки, посещаемость","Сеть аптек: лекарства, филиалы, остатки, рецепты, продажи","Система конференции: участники, статьи, рецензенты, секции, доклады"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1330,7 +1330,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1453,7 +1453,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

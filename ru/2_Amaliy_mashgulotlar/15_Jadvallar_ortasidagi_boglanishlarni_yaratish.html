@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 терминов, которые понадобятся при работе со связями. Прежде чем открыть карточку, дайте определение сами.</p>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Внешний ключ (foreign key, внешний ключ)","d":"Bola jadvaldagi ustun bo‘lib, ota jadvalning birlamchi (yoki UNIQUE) kalitiga havola qiladi: <code>chipta.reys_id → reys.id</code>."},
-   {"t":"Референциальная целостность","d":"Правило, согласно которому каждое значение внешнего ключа должно указывать на существующую запись в материнской таблице или быть NULL. MBBT проверяет это автоматически."},
-   {"t":"Таблица родителей / детей","d":"Справочная таблица (<b>рейс</b>), таблица с внешним ключом (<b>билеты</b>ФК всегда на стороне \"многих\"."},
-   {"t":"1:N bog‘lanish (birga-ko‘p)","d":"Одно родительское письмо может соответствовать нескольким детям: много билетов на один рейс, много товаров у одного продавца."},
-   {"t":"M:N bog‘lanish (ko‘pga-ko‘p)","d":"Talaba ko‘p fanga yoziladi, fanda ko‘p talaba. Relyatsion modelda to‘g‘ridan-to‘g‘ri bo‘lmaydi — <b>oraliq jadval</b> orqali ikkita 1:N ga ajratiladi."},
-   {"t":"Таблица соотношений","d":"M:N ni amalga oshiruvchi jadval: <code>yozilish(talaba_id, fan_id, ...)</code>. Odatda tarkibiy PK va o‘z atributlari (sana, baho) bo‘ladi."},
-   {"t":"ON DELETE siyosati","d":"Что делать с детьми , когда отцовская запись исчезает: <b>CASCADE</b> (замыкается), <b>RESTRICT</b> (запрещает удаление), <b>SET NULL</b> (ФК будет NULL)."},
-   {"t":"Самореференция","d":"Jadval o‘ziga FK bilan bog‘lanadi: <code>kategoriya.ota_id → kategoriya.id</code>. Ierarxiyalar uchun: kategoriyalar daraxti, xodim–rahbar."}
+   {"t":"Внешний ключ (foreign key)","d":"Столбец дочерней таблицы, ссылающийся на первичный (или UNIQUE) ключ родительской: <code>chipta.reys_id → reys.id</code>."},
+   {"t":"Ссылочная целостность (referential integrity)","d":"Правило: каждое значение внешнего ключа должно указывать на существующую запись родительской таблицы или быть NULL. СУБД проверяет это автоматически."},
+   {"t":"Родительская и дочерняя таблицы (parent / child)","d":"Родительская — таблица, на которую ссылаются (<b>reys</b>), дочерняя — таблица с внешним ключом (<b>chipta</b>). FK всегда на стороне «много»."},
+   {"t":"Связь 1:N (один-ко-многим)","d":"Одной родительской записи соответствует много дочерних: в рейсе много билетов, у продавца много товаров. Самый частый вид."},
+   {"t":"Связь M:N (многие-ко-многим)","d":"Студент записывается на много предметов, на предмете много студентов. В реляционной модели напрямую нельзя — разбивается на две 1:N через <b>промежуточную таблицу</b>."},
+   {"t":"Промежуточная таблица (junction / associative table)","d":"Таблица, реализующая M:N: <code>yozilish(talaba_id, fan_id, ...)</code>. Обычно имеет составной PK и свои атрибуты (дата, оценка)."},
+   {"t":"Политика ON DELETE","d":"Что делать с дочерними записями при удалении родительской: <b>CASCADE</b> (удаляются вместе), <b>RESTRICT</b> (запрещает удаление), <b>SET NULL</b> (FK становится NULL)."},
+   {"t":"Ссылка на себя (self-reference)","d":"Таблица связана FK сама с собой: <code>kategoriya.ota_id → kategoriya.id</code>. Для иерархий: дерево категорий, сотрудник–руководитель."}
   ]
   </script></div>
 </section>
@@ -680,17 +680,17 @@ code{color:var(--accent)}
         <path d="M232 24V42M240 24V42M488 24V42M480 24V42" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="360" y="70" fill="#AFC6E2" text-anchor="middle">FK + UNIQUE: talaba_pasport.talaba_id</text>
 
-        <text x="20" y="134" fill="#FDE68A" font-weight="600">1: N</text>
+        <text x="20" y="134" fill="#FDE68A" font-weight="600">1:N</text>
         <rect x="70" y="116" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="138" fill="#EAF4FF" text-anchor="middle">reys</text>
-        <rect x="500" y="116" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="138" fill="#EAF4FF" text-anchor="middle">chipta</text>
+        <rect x="500" y="116" width="190" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="595" y="138" fill="#EAF4FF" text-anchor="middle">билет</text>
         <path d="M220 133H500" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M232 124V142M240 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M480 133L500 122M480 133L500 144M478 124V142" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="360" y="170" fill="#AFC6E2" text-anchor="middle">FK на стороне «много»: chipta.reys_id → reys.id</text>
 
-        <text x="20" y="234" fill="#FDE68A" font-weight="600">М: Н</text>
+        <text x="20" y="234" fill="#FDE68A" font-weight="600">M:N</text>
         <rect x="70" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="145" y="238" fill="#EAF4FF" text-anchor="middle">студент</text>
-        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">yozilish</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
+        <rect x="290" y="210" width="150" height="46" rx="4" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/><text x="365" y="230" fill="#34D399" text-anchor="middle">запись</text><text x="365" y="247" fill="#AFC6E2" text-anchor="middle" font-size="10">PK(talaba_id, fan_id)</text>
         <rect x="540" y="216" width="150" height="34" rx="4" stroke="#7DD3FC" stroke-width="1.6"/><text x="615" y="238" fill="#EAF4FF" text-anchor="middle">fan</text>
         <path d="M220 233H290M440 233H540" stroke="#FDE68A" stroke-width="1.6"/>
         <path d="M230 224V242M270 233L290 222M270 233L290 244M460 222L440 233L460 244M530 224V242" stroke="#FDE68A" stroke-width="1.6"/>
@@ -702,9 +702,9 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Таблица 15.1. От типа связи к SQL: правила реализации</div>
   <table><thead><tr><th>Тип</th><th>Пример</th><th>Где FK</th><th>Дополнительное ограничение</th></tr></thead><tbody>
-    <tr><td><b>1: N</b></td><td>рейс — билет</td><td>на стороне «много»: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — если билет не бывает без рейса</td></tr>
+    <tr><td><b>1:N</b></td><td>рейс — билет</td><td>на стороне «много»: <code>chipta.reys_id</code></td><td><code>NOT NULL</code> — если билет не бывает без рейса</td></tr>
     <tr><td><b>1:1</b></td><td>talaba — talaba_pasport</td><td>на необязательной стороне (часть с меньшим числом записей, необязательная)</td><td><code>UNIQUE</code> — иначе связь останется 1:N</td></tr>
-    <tr><td><b>М: Н</b></td><td>студент — предмет</td><td>два FK в промежуточной таблице</td><td>составной PK <code>(talaba_id, fan_id)</code> запрещает повторную запись</td></tr>
+    <tr><td><b>M:N</b></td><td>студент — предмет</td><td>два FK в промежуточной таблице</td><td>составной PK <code>(talaba_id, fan_id)</code> запрещает повторную запись</td></tr>
     <tr><td><b>Иерархия</b></td><td>категория — подкатегория</td><td>в той же таблице: <code>ota_id</code></td><td>для корня разрешён NULL; при удалении обычно RESTRICT</td></tr>
   </tbody></table></div>
 
@@ -720,10 +720,10 @@ code{color:var(--accent)}
 <span class="tc">-- FOREIGN KEY (reys_id) REFERENCES reys(id) ON DELETE RESTRICT</span></pre>
 
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"1:N bog‘lanishda tashqi kalit «bir» tomondagi jadvalga qo‘yiladi.","a":false,"e":"Наоборот: FK находится на много сторон. Если вписать в расписание ticket_id, то за один рейс может поместиться только один билет."},
-   {"s":"M:N bog‘lanishni ikki jadvalning birida vergul bilan ajratilgan ID lar ro‘yxati sifatida saqlash mumkin.","a":false,"e":"Это нарушает 1NF: строка 1,5,7 не может быть проиндексирована JOIN и проверена FK."},
-   {"s":"1:1 bog‘lanishni oddiy FK ga UNIQUE cheklovini qo‘shib amalga oshirish mumkin.","a":true,"e":"UNIQUE запрещает, чтобы запись принадлежала более чем одному ребенку."},
-   {"s":"SQLite’da PRAGMA foreign_keys = ON yozilmasa, FK cheklovlari tekshirilmaydi.","a":true,"e":"Для обеспечения обратной совместимости в SQLite проверка FK включается отдельно при каждом подключении. PostgreSQL и MySQL (InnoDB) не всегда включены."}]
+  [{"s":"В связи 1:N внешний ключ ставят в таблицу на стороне «один».","a":false,"e":"Наоборот: FK на стороне «много». Если поставить «chipta_id» в таблицу Reys, на рейс поместился бы только один билет."},
+   {"s":"Связь M:N можно хранить списком ID через запятую в одной из двух таблиц.","a":false,"e":"Это нарушает 1NF: строку «1,5,7» нельзя соединить через JOIN, проиндексировать и проверить внешним ключом. Правильный путь — промежуточная таблица."},
+   {"s":"Связь 1:1 можно реализовать, добавив к обычному FK ограничение UNIQUE.","a":true,"e":"UNIQUE не позволяет связать с одной родительской записью более одной дочерней."},
+   {"s":"В SQLite без PRAGMA foreign_keys = ON ограничения FK не проверяются.","a":true,"e":"Ради обратной совместимости проверку FK в SQLite включают отдельно в каждом соединении. В PostgreSQL и MySQL (InnoDB) она включена всегда."}]
   </script></div>
 </section>
 
@@ -782,10 +782,10 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <p>Одна и та же техническая связь в разном бизнесе требует разной политики. Таблица ниже — образец <b>матрицы связей</b>, входящей в проектный документ.</p>
   <div class="table-wrap"><div class="cap">Таблица 15.2. Матрица связей (образец)</div>
   <table><thead><tr><th>Родитель → потомок</th><th>Тип</th><th>Обязательна?</th><th>ON DELETE</th><th>Основание (бизнес-правило)</th></tr></thead><tbody>
-    <tr><td>buyurtma → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>CASCADE</b></td><td>строки без заказа бессмысленны — композиция</td></tr>
-    <tr><td>mahsulot → buyurtma_qatori</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>история проданного товара обязана сохраняться (отчётность, налоги)</td></tr>
-    <tr><td>kuryer → buyurtma</td><td>1: N</td><td>нет</td><td><b>SET NULL</b></td><td>если курьер увольняется, заказ остаётся и назначается новый курьер</td></tr>
-    <tr><td>reys → chipta</td><td>1: N</td><td>ha</td><td><b>RESTRICT</b></td><td>история билетов нужна для возврата денег и отчётности</td></tr>
+    <tr><td>buyurtma → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>CASCADE</b></td><td>строки без заказа бессмысленны — композиция</td></tr>
+    <tr><td>mahsulot → buyurtma_qatori</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>история проданного товара обязана сохраняться (отчётность, налоги)</td></tr>
+    <tr><td>kuryer → buyurtma</td><td>1:N</td><td>нет</td><td><b>SET NULL</b></td><td>если курьер увольняется, заказ остаётся и назначается новый курьер</td></tr>
+    <tr><td>reys → chipta</td><td>1:N</td><td>ha</td><td><b>RESTRICT</b></td><td>история билетов нужна для возврата денег и отчётности</td></tr>
     <tr><td>kategoriya → kategoriya</td><td>1:N (иерархия)</td><td>нет</td><td><b>RESTRICT</b></td><td>раздел с подкатегориями не должен случайно удаляться</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Для магистранта</span><p>CASCADE — мощное оружие. Оно подходит для <b>композиции</b> (потомок рождается и умирает вместе с родителем: заказ и его строки) и опасно для <b>ассоциации</b> (независимые сущности: товар и заказ). Чёрный ромб (композиция) на диаграмме классов UML в базе часто превращается именно в CASCADE — свяжите это с 12-м занятием.</p></div>
@@ -821,31 +821,31 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     var CASES=[
       {nom:'Uzum Market',ent:[['sotuvchi',40,20],['mahsulot',280,20],['kategoriya',540,20],['xaridor',40,150],['buyurtma',280,150],['buyurtma_qatori',520,150]],
        rel:[
-        {a:0,b:1,s:'Sotuvchi ko‘p mahsulot joylaydi; mahsulot bitta sotuvchiniki. Sotuvchi o‘chirilsa ham sotilgan mahsulotlar tarixi kerak.',t:'1:N',fk:'mahsulot',d:'RESTRICT',e:'FK mahsulot.sotuvchi_id; sotuv tarixi uchun RESTRICT (sotuvchi odatda bloklanadi, o‘chirilmaydi).'},
-        {a:2,b:1,s:'Продукт находится в одной категории, а в категории много продуктов. Если категорию удалить, продукт может остаться без категории.',t:'1:N',fk:'mahsulot',d:'SET NULL',e:'Продукт живёт самостоятельно category_id будет NULL, а затем модератор снова присоединится.'},
-        {a:3,b:4,s:'Xaridor ko‘p buyurtma beradi; buyurtma bitta xaridorniki. Buyurtmalar soliq hisoboti uchun saqlanadi.',t:'1:N',fk:'buyurtma',d:'RESTRICT',e:'Финансовые документы не должны быть удалены RESTRICT. Вместо удаления учетной записи клиента она анонимизируется.'},
-        {a:4,b:5,s:'Buyurtma bir nechta qatordan iborat; qator faqat o‘z buyurtmasi ichida ma’noga ega.',t:'1:N',fk:'buyurtma_qatori',d:'CASCADE',e:'Композиция: строки не существуют без заказа CASCADE.'},
-        {a:1,b:4,s:'Большое количество продукции в заказе, продукция с большим количеством заказов (в количестве и цене).',t:'M:N',fk:'oraliq',d:'RESTRICT',e:'M:N — oraliq jadval (buyurtma_qatori) orqali; mahsulot tomonidan RESTRICT.'}]},
+        {a:0,b:1,s:'Продавец размещает много товаров; товар принадлежит одному продавцу. История проданных товаров нужна, даже если продавца удаляют.',t:'1:N',fk:'mahsulot',d:'RESTRICT',e:'FK mahsulot.sotuvchi_id; ради истории продаж — RESTRICT (продавца обычно блокируют, а не удаляют).'},
+        {a:2,b:1,s:'Товар находится в одной категории, в категории много товаров. При удалении категории товар может остаться «без категории».',t:'1:N',fk:'mahsulot',d:'SET NULL',e:'Товар живёт самостоятельно — kategoriya_id становится NULL, модератор потом назначит заново.'},
+        {a:3,b:4,s:'Покупатель делает много заказов; заказ принадлежит одному покупателю. Заказы хранятся для налоговой отчётности.',t:'1:N',fk:'buyurtma',d:'RESTRICT',e:'Финансовые документы не должны удаляться — RESTRICT. Вместо удаления аккаунт покупателя обезличивают.'},
+        {a:4,b:5,s:'Заказ состоит из нескольких строк; строка имеет смысл только внутри своего заказа.',t:'1:N',fk:'buyurtma_qatori',d:'CASCADE',e:'Композиция: строки не живут без заказа — CASCADE.'},
+        {a:1,b:4,s:'В заказе много товаров, товар — во многих заказах (с количеством и ценой).',t:'M:N',fk:'oraliq',d:'RESTRICT',e:'M:N — oraliq jadval (buyurtma_qatori) orqali; mahsulot tomonidan RESTRICT.'}]},
       {nom:'Avtovokzal',ent:[['yonalish',40,20],['reys',280,20],['avtobus',540,20],['haydovchi',540,150],['chipta',280,150],['yolovchi',40,150]],
        rel:[
-        {a:0,b:1,s:'Yo‘nalish bo‘yicha har kuni ko‘p reys; reys bitta yo‘nalishniki. Reyslari bor yo‘nalish o‘chirilmaydi.',t:'1:N',fk:'reys',d:'RESTRICT',e:'FK reys.yonalish_id, RESTRICT.'},
-        {a:2,b:1,s:'Avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi. Avtobus hisobdan chiqarilsa, kelgusi reyslarga boshqasi qo‘yiladi.',t:'1:N',fk:'reys',d:'SET NULL',e:'Рейс временно доступен без автобуса (autobus_id NULL) диспетчер присоединяет новый.'},
-        {a:1,b:4,s:'Reysda ko‘p chipta; chipta bitta reysga. Sotilgan chiptali reys o‘chirilmaydi.',t:'1:N',fk:'chipta',d:'RESTRICT',e:'Pul qaytarish tarixi uchun RESTRICT; bekor qilish — holat ustuni.'},
-        {a:5,b:4,s:'Yo‘lovchi ko‘p chipta oladi; chipta bitta yo‘lovchiga. Yo‘lovchi o‘z hisobini o‘chirsa, chiptalar hisobot uchun qoladi.',t:'1:N',fk:'chipta',d:'SET NULL',e:'Есть также билеты, которые не зарегистрированы (проданы в кассе) sender_id необязательный, SET NULL.'},
-        {a:3,b:2,s:'Каждый автобус имеет одного постоянного водителя, каждый водитель - один постоянный автобус.',t:'1:1',fk:'avtobus',d:'SET NULL',e:'1:1 — avtobus.haydovchi_id UNIQUE; haydovchi ketsa — NULL.'}]},
+        {a:0,b:1,s:'По маршруту каждый день много рейсов; рейс относится к одному маршруту. Маршрут с рейсами не удаляют.',t:'1:N',fk:'reys',d:'RESTRICT',e:'FK reys.yonalish_id, RESTRICT.'},
+        {a:2,b:1,s:'Автобус в разные дни выходит на много рейсов; на рейс назначается один автобус. Если автобус списан, на будущие рейсы ставят другой.',t:'1:N',fk:'reys',d:'SET NULL',e:'Рейс временно существует без автобуса (avtobus_id NULL) — диспетчер назначит новый.'},
+        {a:1,b:4,s:'На рейс много билетов; билет — на один рейс. Рейс с проданными билетами не удаляют.',t:'1:N',fk:'chipta',d:'RESTRICT',e:'RESTRICT ради истории возвратов; отмена — это столбец статуса.'},
+        {a:5,b:4,s:'Пассажир берёт много билетов; билет — на одного пассажира. Если пассажир удаляет аккаунт, билеты остаются для отчётности.',t:'1:N',fk:'chipta',d:'SET NULL',e:'Есть и билеты без регистрации (проданные в кассе) — yolovchi_id необязателен, SET NULL.'},
+        {a:3,b:2,s:'У каждого автобуса один постоянный водитель, у каждого водителя один постоянный автобус.',t:'1:1',fk:'avtobus',d:'SET NULL',e:'1:1 — avtobus.haydovchi_id UNIQUE; haydovchi ketsa — NULL.'}]},
       {nom:'HEMIS',ent:[['fakultet',40,20],['guruh',280,20],['talaba',540,20],['fan',40,150],['yozilish',280,150],['talaba_pasport',520,150]],
        rel:[
-        {a:0,b:1,s:'Fakultetda ko‘p guruh; guruh bitta fakultetga tegishli. Guruhlari bor fakultet o‘chirilmaydi.',t:'1:N',fk:'guruh',d:'RESTRICT',e:'FK guruh.fakultet_id, RESTRICT.'},
-        {a:1,b:2,s:'Guruhda ko‘p talaba; talaba bitta guruhda. Guruh tarqatilsa, talabalar qayta taqsimlanguncha guruhsiz turadi.',t:'1:N',fk:'talaba',d:'SET NULL',e:'Независимая сущность студента SET NULL, затем команда деканата с новой группой.'},
-        {a:2,b:3,s:'Talaba ko‘p fanga yoziladi, fanda ko‘p talaba; yozilishda ball saqlanadi.',t:'M:N',fk:'oraliq',d:'CASCADE',e:'Oraliq jadval yozilish; talaba tomondan CASCADE (xato kiritilgan talaba bilan yozilishlari ham ketadi).'},
-        {a:2,b:5,s:'У каждого студента есть одна запись в паспорте, и она принадлежит только этому студенту.',t:'1:1',fk:'talaba_pasport',d:'CASCADE',e:'1:1 — talaba_pasport.talaba_id UNIQUE NOT NULL; pasport talabasiz ma’nosiz — CASCADE.'},
-        {a:1,b:1,s:'Начальник группы один из студентов в этой же группе (группа имеет одного руководителя).',t:'1:1',fk:'guruh',d:'SET NULL',e:'guruh.sardor_id → talaba.id UNIQUE; talaba ketsa sardor NULL bo‘ladi. (Diagrammada guruh–talaba ikkinchi chiziq.)',bb:2}]}
+        {a:0,b:1,s:'На факультете много групп; группа относится к одному факультету. Факультет с группами не удаляют.',t:'1:N',fk:'guruh',d:'RESTRICT',e:'FK guruh.fakultet_id, RESTRICT.'},
+        {a:1,b:2,s:'В группе много студентов; студент — в одной группе. При расформировании группы студенты остаются без группы, пока их не распределят.',t:'1:N',fk:'talaba',d:'SET NULL',e:'Студент — самостоятельная сущность: SET NULL, затем новая группа по приказу деканата.'},
+        {a:2,b:3,s:'Студент записывается на много предметов, на предмете много студентов; в записи хранится балл.',t:'M:N',fk:'oraliq',d:'CASCADE',e:'Промежуточная таблица yozilish; со стороны студента CASCADE (с ошибочно внесённым студентом уходят и его записи).'},
+        {a:2,b:5,s:'У каждого студента есть одна паспортная запись, и она принадлежит только ему.',t:'1:1',fk:'talaba_pasport',d:'CASCADE',e:'1:1 — talaba_pasport.talaba_id UNIQUE NOT NULL; pasport talabasiz ma’nosiz — CASCADE.'},
+        {a:1,b:1,s:'Староста группы — один из студентов этой группы (у группы один староста).',t:'1:1',fk:'guruh',d:'SET NULL',e:'guruh.sardor_id → talaba.id UNIQUE; если студент уходит, староста становится NULL. (Вторая линия группа–студент на диаграмме.)',bb:2}]}
     ];
     var TUR=['—','1:1','1:N','M:N'], DEL=['—','CASCADE','RESTRICT','SET NULL'];
     var cur=0, ans=[];
     var tabs=w.querySelector('.a15-tabs'), rows=w.querySelector('.a15-rows'), svg=w.querySelector('.a15-svg'), fb=w.querySelector('.a15-fb'), sc=w.querySelector('.a15-sc');
     function fkOpts(r){ var C=CASES[cur]; var o=['—',C.ent[r.a][0],C.ent[r.bb!=null?r.bb:r.b][0],'oraliq']; return o; }
-    function opt(sel,list,val){ sel.innerHTML=''; list.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=(x==='oraliq'?'oraliq jadvalda':x); if(x===val) o.selected=true; sel.appendChild(o); }); }
+    function opt(sel,list,val){ sel.innerHTML=''; list.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=(x==='oraliq'?'в промежуточной таблице':x); if(x===val) o.selected=true; sel.appendChild(o); }); }
     function draw(){
       var C=CASES[cur], h='<rect width="720" height="230" fill="#0B1B33"/>';
       for(var gx=0;gx<720;gx+=20) h+='<path d="M'+gx+' 0V230" stroke="#7DD3FC" stroke-opacity=".08"/>';
@@ -875,7 +875,7 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
         var d=document.createElement('div'); d.className='a15-row';
         var p=document.createElement('p'); p.textContent=(k+1)+'. '+r.s; d.appendChild(p);
         var s1=document.createElement('select'), s2=document.createElement('select'), s3=document.createElement('select');
-        s1.setAttribute('aria-label','Bog‘lanish turi'); s2.setAttribute('aria-label','FK joyi'); s3.setAttribute('aria-label','ON DELETE');
+        s1.setAttribute('aria-label','Тип связи'); s2.setAttribute('aria-label','Место FK'); s3.setAttribute('aria-label','ON DELETE');
         opt(s1,TUR,ans[k].t); opt(s2,fkOpts(r),ans[k].f); opt(s3,DEL,ans[k].d);
         s1.onchange=function(){ ans[k].t=s1.value; draw(); }; s2.onchange=function(){ ans[k].f=s2.value; }; s3.onchange=function(){ ans[k].d=s3.value; draw(); };
         d.appendChild(s1); d.appendChild(s2); d.appendChild(s3); rows.appendChild(d);
@@ -885,12 +885,12 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     w.querySelector('.a15-chk').onclick=function(){
       var C=CASES[cur], ok=0, msg=[], els=rows.querySelectorAll('.a15-row');
       C.rel.forEach(function(r,k){ var a=ans[k], e=[];
-        if(a.t!==r.t) e.push('tur: '+r.t); if(a.f!==r.fk) e.push('FK: '+(r.fk==='oraliq'?'oraliq jadvalda':r.fk)); if(a.d!==r.d) e.push('ON DELETE: '+r.d);
+        if(a.t!==r.t) e.push('tur: '+r.t); if(a.f!==r.fk) e.push('FK: '+(r.fk==='oraliq'?'в промежуточной таблице':r.fk)); if(a.d!==r.d) e.push('ON DELETE: '+r.d);
         els[k].classList.remove('ok','bad'); els[k].classList.add(e.length?'bad':'ok');
-        if(!e.length) ok++; else msg.push('✗ '+(k+1)+'-gap → to‘g‘risi '+e.join(', ')+'. '+r.e);
+        if(!e.length) ok++; else msg.push('✗ '+(k+1)+'-е утверждение → правильно: '+e.join(', ')+'. '+r.e);
       });
       sc.textContent=ok+' / '+C.rel.length;
-      fb.innerHTML= ok===C.rel.length ? ':ik-kubok: Matritsa to‘liq to‘g‘ri! «'+C.nom+'Теперь можно преобразовать схему в CREATE TABLE.Попробуйте другой ключ.' : msg.join('<br>');
+      fb.innerHTML= ok===C.rel.length ? ':ik-kubok: Матрица полностью верна! «'+C.nom+'» — эту схему теперь можно превратить в CREATE TABLE. Попробуйте и другой кейс.' : msg.join('<br>');
     };
     w.querySelector('.a15-rst').onclick=function(){ ans=[]; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -932,13 +932,13 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     function init(){
       K=[{id:1,ism:'Bekzod',ok:1},{id:2,ism:'Shoxrux',ok:1}];
       B=[{id:101,kuryer:1,summa:185000,ok:1},{id:102,kuryer:1,summa:96000,ok:1},{id:103,kuryer:2,summa:420000,ok:1}];
-      Q=[{id:1,b:101,m:'Quloqchin',ok:1},{id:2,b:101,m:'G‘ilof',ok:1},{id:3,b:102,m:'Termos',ok:1},{id:4,b:103,m:'Planshet',ok:1},{id:5,b:103,m:'Stilus',ok:1}];
-      log.textContent='База восстановлена. Выберите политику и нажмите "Удалить"...'; draw();
+      Q=[{id:1,b:101,m:'Наушники',ok:1},{id:2,b:101,m:'Чехол',ok:1},{id:3,b:102,m:'Termos',ok:1},{id:4,b:103,m:'Planshet',ok:1},{id:5,b:103,m:'Stilus',ok:1}];
+      log.textContent='База восстановлена. Выберите политику и нажмите «удалить»…'; draw();
     }
     function p1(){ return w.querySelector('.a15-p1').value; } function p2(){ return w.querySelector('.a15-p2').value; }
     function tbl(el,cols,data,fkc,kind){
       var h='<tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'<th></th></tr>';
-      data.forEach(function(r){ h+='<tr class="'+(r.ok?'':'gone')+(r.nul?' nul':'')+'">'+cols.map(function(c){ var v=r[c[1]]; return '<td class="'+(c[1]===fkc?'fk':'')+'">'+(v===null?'NULL':v)+'</td>'; }).join('')+'<td>'+(r.ok&&kind?'<button class="x" type="button" data-k="'+kind+'" data-id="'+r.id+'">o‘chirish</button>':'')+'</td></tr>'; });
+      data.forEach(function(r){ h+='<tr class="'+(r.ok?'':'gone')+(r.nul?' nul':'')+'">'+cols.map(function(c){ var v=r[c[1]]; return '<td class="'+(c[1]===fkc?'fk':'')+'">'+(v===null?'NULL':v)+'</td>'; }).join('')+'<td>'+(r.ok&&kind?'<button class="x" type="button" data-k="'+kind+'" data-id="'+r.id+'">удалить</button>':'')+'</td></tr>'; });
       el.innerHTML=h;
     }
     function draw(){
@@ -949,23 +949,23 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
     }
     function delB(id,lines){
       var kids=Q.filter(function(q){return q.ok&&q.b===id;}), pol=p1();
-      if(kids.length&&pol==='RESTRICT'){ lines.push('✗ buyurtma '+id+' o‘chirilmadi: unga '+kids.length+' строка с привязкой (RESTRICT).'); return false; }
-      if(pol==='CASCADE') kids.forEach(function(q){ q.ok=0; lines.push('  → buyurtma_qatori '+q.id+' ('+q.m+') также отключена (CASCADE)'); });
+      if(kids.length&&pol==='RESTRICT'){ lines.push('✗ заказ '+id+' не удалено: связанных с ним строк — '+kids.length+' (RESTRICT).'); return false; }
+      if(pol==='CASCADE') kids.forEach(function(q){ q.ok=0; lines.push('  → buyurtma_qatori '+q.id+' ('+q.m+') тоже удалено (CASCADE)'); });
       if(pol==='SET NULL') kids.forEach(function(q){ q.b=null; q.nul=1; lines.push('  → buyurtma_qatori '+q.id+'.buyurtma_id = NULL (SET NULL) — yetim qator! Bu yerda NOT NULL bo‘lishi kerak edi.'); });
-      B.forEach(function(b){ if(b.id===id) b.ok=0; }); lines.push('✓ buyurtma '+id+' o‘chdi.'); return true;
+      B.forEach(function(b){ if(b.id===id) b.ok=0; }); lines.push('✓ заказ '+id+' — удалено.'); return true;
     }
     function del(k,id){
       var lines=['DELETE FROM '+(k==='k'?'kuryer':'buyurtma')+' WHERE id = '+id+';'];
       if(k==='b'){ delB(id,lines); }
       else {
         var kids=B.filter(function(b){return b.ok&&b.kuryer===id;}), pol=p2();
-        if(kids.length&&pol==='RESTRICT'){ lines.push('✗ kuryer '+id+' o‘chirilmadi: '+kids.length+' закрепленного за ним (RESTRICT).'); }
+        if(kids.length&&pol==='RESTRICT'){ lines.push('✗ курьер '+id+' не удалено: привязано заказов — '+kids.length+' (RESTRICT).'); }
         else {
-          if(pol==='SET NULL') kids.forEach(function(b){ b.kuryer=null; b.nul=1; lines.push('  → buyurtma '+b.id+'.kuryer_id = NULL (SET NULL) — buyurtma saqlandi, yangi kuryer kutilmoqda'); });
+          if(pol==='SET NULL') kids.forEach(function(b){ b.kuryer=null; b.nul=1; lines.push('  → заказ '+b.id+'.kuryer_id = NULL (SET NULL) — buyurtma saqlandi, yangi kuryer kutilmoqda'); });
           var stop=false;
-          if(pol==='CASCADE') kids.forEach(function(b){ if(stop) return; lines.push('  → buyurtma '+b.id+' (CASCADE) финансовый документ отсутствует!'); if(!delB(b.id,lines)) stop=true; });
-          if(stop){ lines.push('Цепочка остановилась: транзакция отменена, ничего не удалено.'); init(); }
-          else { K.forEach(function(x){ if(x.id===id) x.ok=0; }); lines.push('✓ kuryer '+id+' o‘chdi.'); }
+          if(pol==='CASCADE') kids.forEach(function(b){ if(stop) return; lines.push('  → заказ '+b.id+' тоже удаляется (CASCADE) — финансовый документ потерян!'); if(!delB(b.id,lines)) stop=true; });
+          if(stop){ lines.push('✗ Цепочка остановилась: транзакция отменена, ничего не удалено.'); init(); }
+          else { K.forEach(function(x){ if(x.id===id) x.ok=0; }); lines.push('✓ курьер '+id+' — удалено.'); }
         }
       }
       log.textContent=lines.join('\n'); draw();
@@ -977,10 +977,10 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"PRAGMA unutildi","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"INSERT natijasi?","o":["Muvaffaqiyatli qo‘shiladi","FOREIGN KEY constraint failed","Sintaksis xatosi","77 автоматически добавляется в расписание рейса"],"a":0},"result":"Строка <b>добавляется</b> 77-й рейс не существует.","why":"SQLite’da FK tekshiruvi har bir ulanishda <code>PRAGMA foreign_keys = ON</code> bilan yoqiladi. Yozilmasa, REFERENCES faqat «hujjat» bo‘lib qoladi.","more":"В проектной документации такие настройки, характерные для ОСМД, записываются в отдельном пункте \"Примечания к физической модели\"."},
-   {"t":"CASCADE zanjiri","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). Bitta xaridorning 3 ta buyurtmasi va jami 8 ta qatori bor. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"Сколько всего строк будет удалено?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Xato beradi"],"a":0},"result":"<b>12 единиц</b> ряд: покупатель, 3 заказа и 8 очередей заказов.","why":"Каскад распространяется по цепочке. Один DELETE стирает всю финансовую историю.","more":"Поэтому в цепочке , ведущей к финансовым документам , должен быть как минимум один RESTRICT (покупатель → заказ)."},
-   {"t":"UNIQUE’siz 1:1","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"Второй результат INSERT?","o":["Добавляется теперь у 7-го студента есть 2 паспорта","UNIQUE constraint failed","FOREIGN KEY constraint failed","Первая запись будет заменена"],"a":0},"result":"<b>Qo‘shiladi</b>: bog‘lanish amalda 1:N bo‘lib qoldi.","why":"FK o‘zi kardinallikni cheklamaydi. 1:1 uchun <code>talaba_id</code> ga <code>UNIQUE</code> kerak.","more":"Diagrammada «1:1» deb chizilgan, lekin bazada UNIQUE yo‘q bo‘lgan sxema — eng ko‘p uchraydigan model va kod nomuvofiqligi."},
-   {"t":"Повторить в промежуточной таблице","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Nima bo‘ladi?","o":["Сложить обе строки","Отказать второму","Второй обновляет первый","Sintaksis xatosi"],"a":0},"result":"Обе строки соединяются студент написал дважды на одной фигуре.","why":"Суррогат <code>id</code> ПК не может задержать дубликат. Обычный ключ <code>(talaba_id, fan_id)</code> Должен быть PK или UNIQUE.","more":"Surrogat id ni qoldirish mumkin, lekin unda albatta <code>UNIQUE(talaba_id, fan_id)</code> qo‘shing."}]
+  [{"t":"забыли PRAGMA","task":"<pre class=\"code\">-- PRAGMA foreign_keys yozilmagan\nCREATE TABLE reys (id INTEGER PRIMARY KEY);\nCREATE TABLE chipta (id INTEGER PRIMARY KEY,\n  reys_id INTEGER REFERENCES reys(id));\nINSERT INTO chipta VALUES (1, 77);</pre>","predict":{"q":"Результат INSERT?","o":["Добавится успешно","FOREIGN KEY constraint failed","Синтаксическая ошибка","77 автоматически добавится в таблицу reys"],"a":0},"result":"Строка <b>добавляется</b> — даже если рейса 77 нет.","why":"В SQLite проверка FK включается в каждом соединении: <code>PRAGMA foreign_keys = ON</code>. Без этого REFERENCES остаётся лишь «документацией».","more":"В проектном документе такие настройки конкретной СУБД записывают в отдельный пункт «Примечания к физической модели»."},
+   {"t":"Цепочка CASCADE","task":"<p>xaridor → buyurtma (CASCADE), buyurtma → buyurtma_qatori (CASCADE). У одного покупателя 3 заказа и всего 8 строк. <code>DELETE FROM xaridor WHERE id = 5;</code></p>","predict":{"q":"Сколько всего строк удалится?","o":["12 ta (1 + 3 + 8)","1 ta","4 ta","Выдаст ошибку"],"a":0},"result":"<b>12</b> строк: покупатель, 3 заказа и 8 строк заказов.","why":"CASCADE распространяется по цепочке. Один DELETE уничтожил всю финансовую историю.","more":"Поэтому в цепочке, ведущей к финансовым документам, должен быть хотя бы один RESTRICT (xaridor → buyurtma)."},
+   {"t":"1:1 без UNIQUE","task":"<pre class=\"code\">CREATE TABLE talaba_pasport (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER NOT NULL REFERENCES talaba(id),\n  seriya TEXT);\nINSERT INTO talaba_pasport VALUES (1, 7, 'AD1234567');\nINSERT INTO talaba_pasport VALUES (2, 7, 'AE7654321');</pre>","predict":{"q":"Результат второго INSERT?","o":["Добавится — теперь у студента 7 два паспорта","UNIQUE constraint failed","FOREIGN KEY constraint failed","Первая запись будет заменена"],"a":0},"result":"<b>Добавится</b>: связь фактически стала 1:N.","why":"Сам по себе FK не ограничивает кардинальность. Для 1:1 нужен <code>UNIQUE</code> на <code>talaba_id</code>.","more":"Схема, нарисованная на диаграмме как «1:1», но без UNIQUE в базе, — самое частое несоответствие модели и кода."},
+   {"t":"Дубликат в промежуточной таблице","task":"<pre class=\"code\">CREATE TABLE yozilish (\n  id INTEGER PRIMARY KEY,\n  talaba_id INTEGER, fan_id INTEGER);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);\nINSERT INTO yozilish(talaba_id, fan_id) VALUES (1, 3);</pre>","predict":{"q":"Что произойдёт?","o":["Добавятся обе строки","Вторая будет отклонена","Вторая обновит первую","Синтаксическая ошибка"],"a":0},"result":"Добавятся обе строки — студент «записан» на один предмет дважды.","why":"Суррогатный PK <code>id</code> не ловит дубликаты. Естественный ключ <code>(talaba_id, fan_id)</code> должен быть PK или UNIQUE.","more":"Суррогатный id можно оставить, но тогда обязательно добавьте <code>UNIQUE(talaba_id, fan_id)</code>."}]
   </script></div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
@@ -1002,20 +1002,20 @@ INSERT INTO chipta VALUES (5, 99, 1, 'Ergasheva D.', 120000);
   <p class="lead-p">8 заданий от простого к сложному. Задания 1–7 проверяются автоматически. В SQL-заданиях кнопка «Проверить» сравнивает итоговое состояние базы (структуру таблиц, внешние ключи, данные) с ожидаемым.</p>
 
   <div class="w-match" data-title="1. Утверждение и тип связи"><script type="application/json">
-  [["У каждого пациента в клинике есть медицинская карточка.","1:1 (FK + UNIQUE)"],
-   ["Врач проводит много приемов, прием у одного врача","1:N (FK qabul jadvalida)"],
-   ["Пациент принимает много лекарств, лекарство назначается большому количеству пациентов (с дозировкой)","M:N (oraliq jadval retsept)"],
-   ["Работник имеет одного непосредственного руководителя, и руководитель","Ссылка на себя (refer_id)"],
-   ["Без заказа в очереди - бессмысленно","Композиция → ON DELETE CASCADE"],
-   ["История реализации продукции сохраняется для налогообложения","Ассоциация → ON DELETE RESTRICT"]]
+  [["В клинике у каждого пациента одна медкарта, карта принадлежит одному пациенту","1:1 (FK + UNIQUE)"],
+   ["Врач проводит много приёмов, приём — у одного врача","1:N (FK в таблице приёмов)"],
+   ["Пациент получает много лекарств, лекарство назначают многим пациентам (с дозой)","M:N (промежуточная таблица рецептов)"],
+   ["У сотрудника один непосредственный руководитель, руководитель тоже сотрудник","Ссылка на себя (rahbar_id)"],
+   ["Строка заказа без заказа бессмысленна","Композиция → ON DELETE CASCADE"],
+   ["История проданных товаров хранится для налоговой","Ассоциация → ON DELETE RESTRICT"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Куда поставить внешний ключ?"><script type="application/json">
-  [{"q":"Много мест в автобусе, место в одном автобусе Где ФК?","o":["orindiq.avtobus_id","avtobus.orindiq_id","oraliq jadvalda","ikkala jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda (o‘rindiq)."},
-   {"q":"Ученик входит во многие кружки, а в кружке много учеников Как это сделать?","o":["azolik(talaba_id, togarak_id) oraliq jadvali","talaba.togarak_id","togarak.talaba_id","столбец TEXT в таблице студента"],"a":0,"e":"M:N — oraliq jadval; TEXT ro‘yxat 1NF ni buzadi."},
-   {"q":"У каждого магазина есть один склад, который обслуживает только один магазин","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (UNIQUE’siz)","промежуточная таблица доп_ омбор","FK не нужен"],"a":0,"e":"1:1 = FK + UNIQUE. UNIQUE’siz bir do‘konga ko‘p ombor bog‘lanib qoladi."},
-   {"q":"Категория содержит внутренние категории ФК?","o":["kategoriya.ota_id → kategoriya.id","таблица внутри_категории (отдельно для каждого уровня)","kategoriya.ichki_idlar TEXT","mahsulot.ota_kategoriya"],"a":0,"e":"Ierarxiya — o‘z-o‘ziga havola; chuqurlik cheksiz bo‘lishi mumkin."},
-   {"q":"В каких случаях разрешено, чтобы столбец ФП был NULL?","o":["Если подключение не обязательно (курьер еще не привязан к заказу)","Har doim","Hech qachon","Faqat M:N da"],"a":0,"e":"Обязательность от бизнес-правила: Заказ может быть без курьера → NULL разрешение."}]
+  [{"q":"«В автобусе много мест, место — в одном автобусе» — где FK?","o":["orindiq.avtobus_id","avtobus.orindiq_id","в промежуточной таблице","в обеих таблицах"],"a":0,"e":"1:N — FK на стороне «много» (место)."},
+   {"q":"«Студент состоит во многих кружках, в кружке много студентов» — как это реализовать?","o":["Промежуточная таблица azolik(talaba_id, togarak_id)","talaba.togarak_id","togarak.talaba_id","Столбец togaraklar TEXT в таблице talaba"],"a":0,"e":"M:N — промежуточная таблица; список TEXT нарушает 1NF."},
+   {"q":"«У каждого магазина один склад, склад обслуживает только один магазин»","o":["ombor.dokon_id UNIQUE","ombor.dokon_id (без UNIQUE)","Промежуточная таблица dokon_ombor","FK не нужен"],"a":0,"e":"1:1 = FK + UNIQUE. Без UNIQUE к одному магазину привяжется много складов."},
+   {"q":"«Внутри категории есть подкатегории» — FK?","o":["kategoriya.ota_id → kategoriya.id","Таблица ichki_kategoriya (отдельная на каждый уровень)","kategoriya.ichki_idlar TEXT","mahsulot.ota_kategoriya"],"a":0,"e":"Иерархия — ссылка на себя; глубина может быть неограниченной."},
+   {"q":"Когда столбцу FK разрешается быть NULL?","o":["Когда связь необязательна (к заказу ещё не назначен курьер)","Всегда","Никогда","Только при M:N"],"a":0,"e":"Обязательность следует из бизнес-правила: «заказ может быть без курьера» → NULL разрешён."}]
   </script></div>
 
   <div class="w-sql" data-title="3. Свяжите таблицу chipta с рейсом" data-rows="10" data-tekshir="SELECT [table], [from], on_delete FROM pragma_foreign_key_list('chipta') UNION ALL SELECT 'notnull', name, [notnull] FROM pragma_table_info('chipta') WHERE name = 'reys_id'" data-desc="Создайте таблицу chipta(id INTEGER PRIMARY KEY, reys_id INTEGER, orindiq INTEGER, narx INTEGER): reys_id — обязательный (NOT NULL), ссылается на reys(id), ON DELETE RESTRICT.">
@@ -1234,11 +1234,11 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"M:N bog‘lanish relyatsion bazada qanday amalga oshiriladi?","o":["С промежуточной таблицей с двумя ФК и структурными ПК","По одной ФП в обе таблицы","Записать список идентификаторов в одну таблицу","Только в коде приложения"],"a":0,"e":"M:N = ikki 1:N + oraliq jadval; tarkibiy kalit takrorni taqiqlaydi."},
-   {"q":"Как удалить ON DELETE, чтобы установить связь между строкой и командой?","o":["CASCADE","RESTRICT","SET NULL","Hech qanday"],"a":0,"e":"Композиция: строки не существуют без порядка."},
-   {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — muammo nimada?","o":["Не удалось записать NULL в столбец NOT NULL Ошибка при отключении курьера","Muammo yo‘q","Имя столбца после REFERENCES","SET NULL faqat M:N uchun"],"a":0,"e":"SET NULL имеет значение только в тех случаях, когда допускается ФК NULL."},
-   {"q":"1:1 bog‘lanishni 1:N dan nima ajratib turadi (SQL darajasida)?","o":["Предел UNIQUE в графе ГК","Наличие PRIMARY KEY","CHECK cheklovi","Ustun turi"],"a":0,"e":"UNIQUE запрещает более одного ребенка связывать запись с одним отцом."},
-   {"q":"Автовокзал: Как в базе данных выражается правило проданный билет нельзя отменить?","o":["chipta.reys_id … ON DELETE RESTRICT","chipta.reys_id … ON DELETE CASCADE","reys.chipta_id UNIQUE","CHECK (reys_id > 0)"],"a":0,"e":"RESTRICT bolalari bor ota yozuvni o‘chirishni rad etadi; bekor qilish — holat ustuni bilan."}]
+  [{"q":"Как реализуется связь M:N в реляционной базе?","o":["Промежуточной таблицей с двумя FK и составным PK","Добавив по одному FK в обе таблицы","Записав список ID в одну таблицу","Только в коде программы"],"a":0,"e":"M:N = две связи 1:N + промежуточная таблица; составной ключ запрещает повторы."},
+   {"q":"Какой ON DELETE лучше всего подходит для связи заказа и его строк?","o":["CASCADE","RESTRICT","SET NULL","Никакой"],"a":0,"e":"Композиция: строки не живут без заказа."},
+   {"q":"<code>kuryer_id INTEGER NOT NULL REFERENCES kuryer(id) ON DELETE SET NULL</code> — в чём проблема?","o":["В столбец NOT NULL нельзя записать NULL — ошибка при удалении курьера","Проблемы нет","После REFERENCES не пишется имя столбца","SET NULL только для M:N"],"a":0,"e":"SET NULL имеет смысл только для FK, где разрешён NULL."},
+   {"q":"Что отличает связь 1:1 от 1:N (на уровне SQL)?","o":["Ограничение UNIQUE на столбце FK","Наличие PRIMARY KEY","Ограничение CHECK","Тип столбца"],"a":0,"e":"UNIQUE запрещает связывать с одной родительской записью более одной дочерней."},
+   {"q":"Автовокзал: как в базе выразить правило «рейс с проданными билетами удалить нельзя»?","o":["chipta.reys_id … ON DELETE RESTRICT","chipta.reys_id … ON DELETE CASCADE","reys.chipta_id UNIQUE","CHECK (reys_id > 0)"],"a":0,"e":"RESTRICT не даёт удалить родительскую запись с дочерними; отмена — через столбец статуса."}]
   </script></div>
 </section>
 
@@ -1261,17 +1261,17 @@ INSERT INTO buyurtma_qatori VALUES (1, 1, 1, 185000), (1, 2, 2, 35000);
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Проектирование базы данных, создание таблиц и связей между ними»</b> (10 часов). Для системы из вашего варианта подготовьте ER-диаграмму (не менее 6 сущностей), матрицу связей (тип, обязательность, ON DELETE и обоснование), полный скрипт SQLite (CREATE TABLE + тестовые INSERT) и отчёт о «тесте на слом».</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Автовокзал: маршрут, рейс, автобус, водитель, пассажир, билет, возврат билета.",
-   "Oilaviy poliklinika: bemor, tibbiy karta (1:1), shifokor, mutaxassislik, qabul, tashxis, retsept (M:N dori).",
-   "Маркетплейс: продавец, категория (иерархия), продукт, покупатель, заказ, очередь заказов, обзор.",
-   "HEMIS: fakultet, kafedra, guruh, talaba, fan, o‘qituvchi, yozilish (M:N), dars jadvali.",
-   "Kutubxona: kitob, muallif (M:N), nusxa, o‘quvchi, berish yozuvi, jarima.",
-   "Mehmonxona: xona turi, xona, mehmon, bron (M:N sanalar bilan), to‘lov, qo‘shimcha xizmat.",
-   "Доставка пищи: ресторан, меню, еда, клиент, заказ, курьер (SET NULL), цена.",
-   "Avtomaktab: guruh, o‘quvchi, instruktor, avtomobil (1:1 instruktor), amaliy dars, imtihon.",
-   "Dorixonalar tarmog‘i: dorixona, dori, partiya, qoldiq (M:N dorixona-dori), sotuv, sotuv qatori.",
-   "Fitnes-klub: a’zo, abonement turi, abonement, murabbiy, mashg‘ulot, yozilish (M:N).",
-   "Shahar transport kartasi: karta, yo‘lovchi (1:1 ixtiyoriy), to‘ldirish, yo‘nalish, validator, safar.",
-   "Konferensiya tizimi: tadbir, seksiya (ierarxiya), ma’ruzachi, ma’ruza (M:N mualliflar), ishtirokchi, ro‘yxatdan o‘tish."]
+   "Семейная поликлиника: пациент, медкарта (1:1), врач, специальность, приём, диагноз, рецепт (M:N с лекарством).",
+   "Маркетплейс: продавец, категория (иерархия), товар, покупатель, заказ, строка заказа, отзыв.",
+   "HEMIS: факультет, кафедра, группа, студент, предмет, преподаватель, запись (M:N), расписание занятий.",
+   "Библиотека: книга, автор (M:N), экземпляр, читатель, запись о выдаче, штраф.",
+   "Гостиница: тип номера, номер, гость, бронь (M:N с датами), платёж, дополнительная услуга.",
+   "Доставка еды: ресторан, раздел меню, блюдо, клиент, заказ, курьер (SET NULL), оценка.",
+   "Автошкола: группа, ученик, инструктор, автомобиль (1:1 с инструктором), практическое занятие, экзамен.",
+   "Сеть аптек: аптека, лекарство, партия, остаток (M:N аптека-лекарство), продажа, строка продажи.",
+   "Фитнес-клуб: член клуба, вид абонемента, абонемент, тренер, занятие, запись (M:N).",
+   "Городская транспортная карта: карта, пассажир (1:1 необязательно), пополнение, маршрут, валидатор, поездка.",
+   "Система конференций: мероприятие, секция (иерархия), докладчик, доклад (M:N авторы), участник, регистрация."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1491,7 +1491,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1614,7 +1614,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

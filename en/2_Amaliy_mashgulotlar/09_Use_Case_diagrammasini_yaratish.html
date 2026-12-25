@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">You met these terms in Lecture 7. Today we put them to use — recall the definition before clicking a card.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Use case","d":"For actor <b>observed useful result</b> The name of the service is verb + object Buying on a ship."},
-   {"t":"Aktyor (actor)","d":"Interacting with the system <b>role</b>A role is defined as a human being (a passenger, a cashier) or an external system (a payment gateway, SMS)."},
-   {"t":"System boundary","d":"It's a rectangle surrounding the precedent, with the system we build inside and the actors outside."},
-   {"t":"Assotsiatsiya","d":"There's a simple line between the actor and the precedent: the actor participates in that precedent."},
-   {"t":"«include» (kiritish)","d":"The main precedent always follows the other precedent. <b>from base to input</b>: Buying a ticket → Making the payment."},
-   {"t":"«extend» (kengaytirish)","d":"A voluntary behavior that is added to the mainstream when a condition is met. <b>extender to main</b>: Apply the discount → Purchase a ticket."},
-   {"t":"Umumlashtirish (generalization)","d":"This is the relation between the particular type of that thing. <b>father</b> It looks at the following element: Regular Passenger → Passenger."},
-   {"t":"Use Case specification","d":"A textual description of a precedent: the actor, the antecedent, the mainstream, the alternative currents, the postcondition."}
+   {"t":"Use case","d":"A system service that gives an actor an <b>observable useful result</b>. Named verb + object: “Buy a ticket”."},
+   {"t":"Actor","d":"A <b>role</b> that interacts with the system: a person (passenger, cashier) or an external system (Payme, SMS gateway). Not a specific individual but a role."},
+   {"t":"System boundary","d":"The rectangle enclosing the use cases. Inside is the system we build, outside are the actors."},
+   {"t":"Association","d":"A simple line between an actor and a use case: the actor takes part in that use case."},
+   {"t":"“include”","d":"The base use case always performs another use case. The arrow goes <b>from the base to the included one</b>: Buy ticket → Make payment."},
+   {"t":"“extend”","d":"Optional behaviour added to the main flow when a condition is met. The arrow goes <b>from the extension to the base</b>: Apply discount → Buy ticket."},
+   {"t":"Generalization","d":"An “is a special kind of” relationship. The hollow triangle points to the <b>parent</b> element: Regular passenger → Passenger."},
+   {"t":"Use Case specification","d":"A textual description of a use case: actor, precondition, main flow, alternative flows, postcondition. The diagram is the table of contents, the specification is the content."}
   ]
   </script></div>
 </section>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Memory aid</span><p>“include” means <b>“I cannot work without you”</b> (the arrow points at the helper). “extend” means <b>“I join in sometimes”</b> (the arrow points at the place I join). In both, the arrow starts from the side that “knows”: the base use case knows whom it includes, and the extending one knows where it plugs in.</p></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A payment system can be an actor in a Use Case diagram.","a":true,"e":"External systems are also actors: they're outside the boundaries of our system and interact with it, usually defined by a stereotype of \"system\"."},
-   {"s":"Push button A good precedent name.","a":false,"e":"It's an interface step, not a useful outcome."},
-   {"s":"The extend arrow is drawn from the main precedent to the extender.","a":false,"e":"Reverse: extended (Apply Discount) → basic (Buy at the store)."},
-   {"s":"Use Case diagrams do not show the order in which precedents are executed.","a":true,"e":"Order The function of the Activity and Sequence diagrams (a10, a11). Use Case is only for what and who."}]
+  [{"s":"The Payme payment system can be an actor in a Use Case diagram.","a":true,"e":"External systems are actors too: they are outside our system boundary and interact with it. Usually marked with the “system” stereotype."},
+   {"s":"“Press the button” is a good use case name.","a":false,"e":"It is an interface step, not a useful result. A use case is an actor's goal, such as “Buy a ticket”."},
+   {"s":"The “extend” arrow is drawn from the base use case to the extension.","a":false,"e":"The other way round: from the extension (Apply discount) → to the base (Buy ticket)."},
+   {"s":"A Use Case diagram does not show the order in which use cases are performed.","a":true,"e":"Order is the job of Activity and Sequence diagrams (a10, a11). Use Case is only “what” and “who”."}]
   </script></div>
 </section>
 
@@ -808,16 +808,16 @@ code{color:var(--accent)}
     var SETS=[
       {nom:'Avtovokzal',tizim:'Bus station ticketing system',
        n:{A1:['a','Passenger',60,95],A2:['a','Regular passenger',60,255],A3:['a','Kassir',60,405],A4:['a','Payment system',700,175],A5:['a','Administrator',700,385],
-          U1:['u','Search trips',270,70],U2:['u','Buy a ticket',270,175],U3:['u','Select a seat',485,80],U4:['u','Make the payment',485,185],U5:['u','Apply a discount',485,285],U6:['u','Return a ticket',270,290],U7:['u','Manage flight schedules',485,395],U8:['u','Get a report',270,405]},
-       ref:[['as','A1','U1','A passenger is searching for flights FR-01.'],['as','A1','U2','The main purpose of the passenger is to buy a ticket.'],['as','A1','U6','The passenger can return the ticket (FR-07).'],['as','A3','U2','The cashier sells a ticket at the counter.'],['as','A3','U6','The cashier returns the ticket at the checkout.'],['as','A4','U4','The payment system authenticates the payment external actor.'],['as','A5','U7','The administrator maintains the flight schedule.'],['as','A5','U8','The administrator receives a daily report.'],
-            ['in','U2','U3','Location selection is mandatory at each sale include, with the arrow to select a location from the sale.'],['in','U2','U4','No sale without payment include, arrow from sale to payment.'],['ex','U5','U2','The discount is only added when the condition extend, an arrow, is met on a sale with no discount.'],['ge','A2','A1','Doimiy yo‘lovchi — yo‘lovchining xususiy turi; uchburchak yo‘lovchiga qaraydi.']],
-       opt:[['as','A3','U1','The cashier can also search for a train is acceptable, but not mandatory.'],['in','U6','U4','A refund on a return also goes through the payment system reasonable option.']]},
-      {nom:'Klinika',tizim:'Clinical queue system',
-       n:{A1:['a','Bemor',60,95],A2:['a','Registrator',60,255],A3:['a','Shifokor',60,405],A4:['a','SMS-shlyuz',700,175],A5:['a','Bosh shifokor',700,385],
-          U1:['u','Jadvalni ko‘rish',270,70],U2:['u','Qabulga yozilish',270,175],U3:['u','Select a Free Time',485,80],U4:['u','Eslatma yuborish',485,185],U5:['u','Navbatsiz yozish',485,285],U6:['u','Cancel the Acceptance',270,290],U7:['u','Enter the result of acceptance',270,405],U8:['u','Get a report',485,395]},
-       ref:[['as','A1','U1','The patient sees the doctor\'s schedule.'],['as','A1','U2','The patient\'s primary goal is to get admitted.'],['as','A1','U6','The patient can cancel the treatment.'],['as','A2','U2','The registrar keeps a record of all phone calls.'],['as','A2','U6','The registrar also performs the cancellation.'],['as','A3','U7','The doctor enters the result of admission (diagnosis, recommendation).'],['as','A4','U4','An SMS gateway is an external message delivery system.'],['as','A5','U8','The chief physician gets the reports.'],
-            ['in','U2','U3','You can\'t write without choosing a time include.'],['in','U2','U4','Confirmation SMS include after each subscription.'],['ex','U5','U2','Write out of order only in case of emergency extend, with an arrow to the main entry.'],['ge','A5','A3','The chief physician is also a doctor: he can enter the result of an admission and get additional reports.']],
-       opt:[['as','A3','U1','The doctor can see his schedule is accepted.'],['as','A2','U1','Registrar views the table Accepted'],['in','U6','U4','Sending a message even when cancelled reasonable option.']]}
+          U1:['u','Search trips',270,70],U2:['u','Buy a ticket',270,175],U3:['u','Select a seat',485,80],U4:['u','Make the payment',485,185],U5:['u','Apply a discount',485,285],U6:['u','Return a ticket',270,290],U7:['u','Manage the trip timetable',485,395],U8:['u','Get a report',270,405]},
+       ref:[['as','A1','U1','The passenger searches for trips — FR-01.'],['as','A1','U2','The passenger\'s main goal is to buy a ticket.'],['as','A1','U6','The passenger can refund the ticket on their own (FR-07).'],['as','A3','U2','The cashier sells tickets at the cash desk.'],['as','A3','U6','The cashier refunds tickets at the cash desk.'],['as','A4','U4','The payment system confirms the payment — an external actor.'],['as','A5','U7','The administrator maintains the trip timetable.'],['as','A5','U8','The administrator gets the daily report.'],
+            ['in','U2','U3','Seat selection is mandatory in every sale — “include”, arrow from the sale to seat selection.'],['in','U2','U4','There is no sale without payment — “include”, arrow from the sale to payment.'],['ex','U5','U2','The discount is added only when a condition is met — “extend”, arrow from the discount to the sale.'],['ge','A2','A1','A regular passenger is a special kind of passenger; the triangle points to the passenger.']],
+       opt:[['as','A3','U1','The cashier can also search for trips — accepted, but not required.'],['in','U6','U4','During a refund the money is also returned through the payment system — a justified option.']]},
+      {nom:'Klinika',tizim:'Clinic queue system',
+       n:{A1:['a','Bemor',60,95],A2:['a','Registrator',60,255],A3:['a','Shifokor',60,405],A4:['a','SMS-shlyuz',700,175],A5:['a','Chief physician',700,385],
+          U1:['u','View the schedule',270,70],U2:['u','Book an appointment',270,175],U3:['u','Choose a free time',485,80],U4:['u','Send a reminder',485,185],U5:['u','Book without queue',485,285],U6:['u','Cancel an appointment',270,290],U7:['u','Enter the appointment result',270,405],U8:['u','Get a report',485,395]},
+       ref:[['as','A1','U1','The patient views the doctors\' schedule.'],['as','A1','U2','The patient\'s main goal is to book an appointment.'],['as','A1','U6','The patient can cancel an appointment.'],['as','A2','U2','The registrar books those who phone in.'],['as','A2','U6','The registrar also performs cancellation.'],['as','A3','U7','The doctor enters the appointment result (diagnosis, recommendation).'],['as','A4','U4','The SMS gateway is an external system that delivers messages.'],['as','A5','U8','The chief physician receives reports.'],
+            ['in','U2','U3','One cannot book without choosing a time — “include”.'],['in','U2','U4','A confirmation SMS after every booking — “include”.'],['ex','U5','U2','Booking without queue happens only in urgent cases — “extend”, arrow to the base booking.'],['ge','A5','A3','The chief physician is also a doctor: they can enter appointment results and also get extra reports.']],
+       opt:[['as','A3','U1','The doctor may view their own schedule — accepted.'],['as','A2','U1','The registrar views the schedule — accepted.'],['in','U6','U4','Sending a message on cancellation too — a justified option.']]}
     ];
     var cur=0, mode='as', sel=null, E=[], checked=false;
     var svg=w.querySelector('.a09-svg'), hint=w.querySelector('.a09-hint'), fb=w.querySelector('.a09-fb'), sc=w.querySelector('.a09-sc');
@@ -828,19 +828,19 @@ code{color:var(--accent)}
       if(n[0]==='a'){ return [x+dx/d*34, y+dx*0+dy/d*40]; }
       var t=1/Math.sqrt(Math.pow(dx/86,2)+Math.pow(dy/24,2)); return [x+dx*t, y+dy*t]; }
     function bars(){
-      var s=w.querySelector('.a09-sets'); s.innerHTML='<b style="font-size:.88rem">Tizim:</b>';
+      var s=w.querySelector('.a09-sets'); s.innerHTML='<b style="font-size:.88rem">System:</b>';
       SETS.forEach(function(st,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=st.nom; b.onclick=function(){ cur=k; E=[]; sel=null; checked=false; fb.textContent=''; sc.textContent=''; bars(); draw(); }; s.appendChild(b); });
-      var m=w.querySelector('.a09-modes'); m.innerHTML='<b style="font-size:.88rem">Munosabat:</b>';
-      MODES.forEach(function(md){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(md[0]===mode?' on':''); b.textContent=md[1]; b.onclick=function(){ mode=md[0]; sel=null; bars(); draw(); hint.textContent='Rejim: '+TN[mode]+'. Avval manbani bosing.'; }; m.appendChild(b); });
+      var m=w.querySelector('.a09-modes'); m.innerHTML='<b style="font-size:.88rem">Relation:</b>';
+      MODES.forEach(function(md){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(md[0]===mode?' on':''); b.textContent=md[1]; b.onclick=function(){ mode=md[0]; sel=null; bars(); draw(); hint.textContent='Mode: '+TN[mode]+'. First click the source.'; }; m.appendChild(b); });
     }
     function status(r){
       var S=SETS[cur], i;
       for(i=0;i<S.ref.length;i++){ if(key(S.ref[i])===key(r)) return ['ok',S.ref[i][3]]; }
       for(i=0;i<S.opt.length;i++){ if(key(S.opt[i])===key(r)) return ['opt',S.opt[i][3]]; }
       for(i=0;i<S.ref.length;i++){ var q=S.ref[i];
-        if(q[0]===r[0] && q[1]===r[2] && q[2]===r[1]) return ['dir','Yo‘nalish teskari: '+q[3]];
-        if((q[1]===r[1]&&q[2]===r[2])||(q[1]===r[2]&&q[2]===r[1])) return ['typ','This couple is connected, but the type of relationship '+TN[q[0]]+' bo‘lishi kerak. '+q[3]]; }
-      return ['bad','This relationship is absent from the pattern: either the actor does not participate in this service, or the association is unfounded.'];
+        if(q[0]===r[0] && q[1]===r[2] && q[2]===r[1]) return ['dir','The direction is reversed: '+q[3]];
+        if((q[1]===r[1]&&q[2]===r[2])||(q[1]===r[2]&&q[2]===r[1])) return ['typ','This pair is linked, but it needs the relationship type '+TN[q[0]]+' instead. '+q[3]]; }
+      return ['bad','The sample has no such relationship: the actor does not take part in this service or the dependency is unfounded.'];
     }
     function draw(){
       var S=SETS[cur]; svg.innerHTML='';
@@ -861,7 +861,7 @@ code{color:var(--accent)}
         if(r[0]==='ge'){ at['marker-end']='url(#a09-m-tri)'; }
         mk('line',at,g); mk('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:'transparent','stroke-width':'12'},g);
         if(r[0]==='in'||r[0]==='ex'){ var lb=mk('text',{x:(p1[0]+p2[0])/2+4,y:(p1[1]+p2[1])/2-4,fill:'#FDE68A','font-size':'11','font-family':'IBM Plex Mono, monospace'},g); lb.textContent=r[0]==='in'?'«include»':'«extend»'; }
-        g.addEventListener('click',function(ev){ ev.stopPropagation(); E.splice(i,1); checked=false; fb.textContent='Munosabat o‘chirildi.'; draw(); });
+        g.addEventListener('click',function(ev){ ev.stopPropagation(); E.splice(i,1); checked=false; fb.textContent='Relationship removed.'; draw(); });
       });
       Object.keys(S.n).forEach(function(id){
         var n=S.n[id], g=mk('g',{'class':'a09-n'+(sel===id?' sel':'')},ng);
@@ -879,17 +879,17 @@ code{color:var(--accent)}
     }
     function pick(id){
       var S=SETS[cur];
-      if(sel===null){ sel=id; hint.textContent='Manba: «'+nm(id)+'Now click on the icon (cancel click again).'; draw(); return; }
-      if(sel===id){ sel=null; hint.textContent='The selection is canceled. mode: '+TN[mode]+'.'; draw(); return; }
+      if(sel===null){ sel=id; hint.textContent='Source: “'+nm(id)+'”. Now click the target (to cancel, click the same one again).'; draw(); return; }
+      if(sel===id){ sel=null; hint.textContent='Selection cancelled. Mode: '+TN[mode]+'.'; draw(); return; }
       var a=S.n[sel][0], b=S.n[id][0], msg='';
-      if(mode==='as' && a===b) msg='The association is drawn between the actor and the precedent. '+(a==='a'?'aktyor':'pretsedent')+'You can\'t tie it like that.';
-      if((mode==='in'||mode==='ex') && (a!=='u'||b!=='u')) msg=TN[mode]+' You connect the actor to the precedent by association.';
-      if(mode==='ge' && a!==b) msg='Generalization is only between elements of the same type: actor actor or precedent precedent.';
+      if(mode==='as' && a===b) msg='An association is drawn between an actor and a use case. Two '+(a==='a'?'aktyor':'pretsedent')+'elements cannot be linked this way.';
+      if((mode==='in'||mode==='ex') && (a!=='u'||b!=='u')) msg=TN[mode]+' exists only between two use cases. Link an actor to a use case with an association.';
+      if(mode==='ge' && a!==b) msg='Generalisation is only between elements of the same type: actor — actor or use case — use case.';
       if(msg){ fb.textContent=msg; sel=null; draw(); return; }
       var r=[mode, (mode==='as'&&a==='u')?id:sel, (mode==='as'&&a==='u')?sel:id];
       var dup=E.some(function(q){ return (q[1]===r[1]&&q[2]===r[2])||(q[1]===r[2]&&q[2]===r[1]); });
-      if(dup){ fb.textContent='These two elements are already linked. Scroll down on the existing line first.'; sel=null; draw(); return; }
-      E.push(r); sel=null; checked=false; fb.textContent=''; hint.textContent='Qo‘shildi: '+TN[r[0]]+' «'+nm(r[1])+'» → «'+nm(r[2])+'. Click on the next source'; draw();
+      if(dup){ fb.textContent='These two elements are already linked. First click the existing line to delete it.'; sel=null; draw(); return; }
+      E.push(r); sel=null; checked=false; fb.textContent=''; hint.textContent='Added: '+TN[r[0]]+' «'+nm(r[1])+'» → «'+nm(r[2])+'”. Click the next source.'; draw();
     }
     w.querySelector('.a09-chk').onclick=function(){
       var S=SETS[cur], ok=0, out=[], have={};
@@ -899,22 +899,22 @@ code{color:var(--accent)}
       var miss=S.ref.filter(function(q){ return !have[key(q)]; });
       var wrong=E.filter(function(r){ var s=status(r)[0]; return s!=='ok'&&s!=='opt'; }).length;
       checked=true; draw();
-      sc.textContent='To‘g‘ri: '+ok+' / '+S.ref.length+(wrong?' · ortiqcha/xato: '+wrong:'');
-      if(ok===S.ref.length && !wrong){ fb.innerHTML=':ik-kubok: Ajoyib! «'+S.nom+'diagram is perfectly consistent with the sample. '+(out.length?'<br>'+out.join('<br>'):'')+'<br>Now try to select a different system.'; }
-      else { fb.innerHTML=(out.length?out.join('<br>')+'<br>':'')+(miss.length?'<b>Yetishmayapti: '+miss.length+' It\'s not a relationship.</b> Suggestion: '+(function(){ var c={}; miss.forEach(function(q){ var k='«'+nm(q[1])+'» dan chiquvchi '+TN[q[0]]; c[k]=(c[k]||0)+1; }); return Object.keys(c).slice(0,3).map(function(k){ return k+' ('+c[k]+' ta)'; }).join('; '); })()+'.':''); }
+      sc.textContent='Correct: '+ok+' / '+S.ref.length+(wrong?' · extra/wrong: '+wrong:'');
+      if(ok===S.ref.length && !wrong){ fb.innerHTML=':ik-kubok: Excellent! “'+S.nom+'” diagram fully matches the sample. '+(out.length?'<br>'+out.join('<br>'):'')+'<br>Now choose another system and try it.'; }
+      else { fb.innerHTML=(out.length?out.join('<br>')+'<br>':'')+(miss.length?'<b>Missing: '+miss.length+' relationship(s).</b> Hint: '+(function(){ var c={}; miss.forEach(function(q){ var k='«'+nm(q[1])+'” has an outgoing '+TN[q[0]]; c[k]=(c[k]||0)+1; }); return Object.keys(c).slice(0,3).map(function(k){ return k+' ('+c[k]+' ta)'; }).join('; '); })()+'.':''); }
     };
     w.querySelector('.a09-rst').onclick=function(){ E=[]; sel=null; checked=false; fb.textContent=''; sc.textContent=''; draw(); };
-    w.querySelector('.a09-show').onclick=function(){ if(!confirm('A pattern diagram is drawn, and your relationship fades.')) return; E=SETS[cur].ref.map(function(q){ return [q[0],q[1],q[2]]; }); sel=null; checked=false; fb.textContent='Note the orientation of each line.'; sc.textContent=''; draw(); };
+    w.querySelector('.a09-show').onclick=function(){ if(!confirm('The sample diagram will be drawn and your relationships will be erased. Continue?')) return; E=SETS[cur].ref.map(function(q){ return [q[0],q[1],q[2]]; }); sel=null; checked=false; fb.textContent='The sample is drawn. Pay attention to the direction of each line.'; sc.textContent=''; draw(); };
     bars(); draw();
   })();
   </script>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the designer’s decisions"><script type="application/json">
-  [{"t":"Where's the login?","task":"<p>The student adds the include precedent to the diagram, linking it with all of the precedents from Passenger.</p>","predict":{"q":"How would the designer rate this solution?","o":["Redundant: login prerequisite, not specific goal","Correct and necessary","Login must only be extend","Login must be active"],"a":0},"result":"Usually <b>excess</b> is considered.","why":"The passenger doesn't come to log in, he comes to get a ticket. <b>previous condition</b> And it doesn't fill the diagram with dozens of identical arrows.","more":"Exception: if the login process itself has complex requirements (login via OneID, two-factor authentication), it can be drawn as a separate precedent or a separate diagram."},
-   {"t":"Teskari strelka","task":"<p>In the diagram, the arrow points are plotted as extend from buy in a chip to apply discount.</p>","predict":{"q":"What does this picture mean?","o":["Error: ticket purchase became an extension of discount","To‘g‘ri chizilgan","Same meaning as include","The direction is irrelevant"],"a":0},"result":"<b>The error</b> has the opposite meaning.","why":"The extend arrow points from the extender to the main, so that in a current diagram, discounting is the primary process and selling is an occasional subprocess.","more":"Test question: Which precedent has a self-contained content? The same key, the arrow looks at it."},
-   {"t":"Is Cassir a passenger too?","task":"<p>Both the Cashier and the Passenger are associated with Buying a Ticket and Returning a Ticket.</p>","predict":{"q":"Is that a generalization?","o":["No: the cashier is not a private passenger","Yes, because they have the same antecedent.","Yes, only the triangle has to be inverse","Farqi yo‘q"],"a":0},"result":"<b>Noto‘g‘ri</b> umumlashtirish.","why":"Generalizing is a type of that means the offender, not the passenger, can get an account or close the shift.","more":"If the common denominator is too large, you can add an abstract Chippa salesman actor and inherit a Cashier and Online channel from him but it has to fit in with the logic of real roles."},
-   {"t":"Pretsedent hajmi","task":"<p>In the diagram, there are four ellipses: Input flight data, Change flight price, Remove flight, and Edit flight time.</p>","predict":{"q":"What does the designer offer?","o":["Merge into one Schedule Management (CRUD) predecessor","Divide each by two more","Link all with extend","Remove from Diagram"],"a":0},"result":"<b>Combine with</b> is a CRUD precedent.","why":"Bir aktyorning bir ob’ekt ustidagi oddiy yaratish-o‘qish-tahrirlash-o‘chirish amallari odatda bitta pretsedent bo‘ladi; farqlar spetsifikatsiyaning muqobil oqimlarida yoziladi.","more":"If the graph is more than 15×20 ellipses, divide it into packages: Sales, Travels, Reports."}]
+  [{"t":"Where is sign-in (login)?","task":"<p>A student added a “Sign in to the system” use case to the diagram and linked it with “include” to every use case of the Passenger.</p>","predict":{"q":"How does a designer assess this solution?","o":["Superfluous: login is a precondition, not a separate goal","Correct and necessary","Login must only be an “extend”","Login must be an actor"],"a":0},"result":"It is usually considered <b>superfluous</b>.","why":"A passenger does not come to the system “to sign in” — they come to get a ticket. Authentication is written as a <b>precondition</b> in the specification and does not clutter the diagram with dozens of identical arrows.","more":"Exception: if signing in itself has complex requirements (login through OneID, two-factor confirmation), it can be drawn as a separate use case or a separate diagram."},
+   {"t":"Reverse arrow","task":"<p>In the diagram a dashed arrow is drawn from “Buy a ticket” to “Apply discount” and labelled “extend”.</p>","predict":{"q":"What does this drawing mean?","o":["Error: buying a ticket has become an extension of the discount","It is drawn correctly","The same meaning as “include”","The direction does not matter"],"a":0},"result":"<b>Error</b> — the meaning is reversed.","why":"The “extend” arrow points from the extension to the base. In this drawing it looks as if the discount is the main process and the sale is a part sometimes added to it.","more":"The test question: “Which use case makes sense on its own without the other?” — that is the base, and the arrow points to it."},
+   {"t":"Is the cashier also a passenger?","task":"<p>The Cashier and the Passenger are both linked to “Buy a ticket” and “Refund a ticket”. A student drew the generalisation “Cashier → Passenger”.</p>","predict":{"q":"Is this generalisation correct?","o":["No: a cashier is not a special kind of passenger","Yes, because their use cases are the same","Yes, only the triangle should be reversed","It makes no difference"],"a":0},"result":"<b>Wrong</b> generalisation.","why":"Generalisation means “this is a kind of that”. A cashier is not a passenger; they may get a report or close a shift. Shared use cases are not enough grounds for generalisation.","more":"If the shared part is very large, you can introduce an abstract actor “Ticket seller” and let the Cashier and the “Online channel” inherit from it — but this too must match the logic of real roles."},
+   {"t":"Size of the use case","task":"<p>The diagram has four ellipses: “Enter trip data”, “Change trip price”, “Delete trip”, “Edit trip time”.</p>","predict":{"q":"What does the designer propose?","o":["Merge them into one use case “Manage the trip timetable” (CRUD)","Split each into two more","Link them all with “extend”","Remove them from the diagram"],"a":0},"result":"<b>Merge</b> — one CRUD use case.","why":"One actor's simple create-read-update-delete operations on one object are usually one use case; the differences are written in the alternative flows of the specification.","more":"If a diagram has more than 15–20 ellipses, split it into packages: “Sales”, “Trips”, “Reports”."}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -935,67 +935,67 @@ code{color:var(--accent)}
   <p class="lead-p">Eight tasks ordered from easy to hard. Tasks 1–7 are checked automatically; task 8 is the Use Case package of your project.</p>
 
   <div class="w-match" data-title="1. Symbol and its meaning"><script type="application/json">
-  [["System boundary (rectangular)","We're going to build a system of scope: inside precedents, outside actors."],
-   ["Actor (character)","system-interacting role or external system"],
-   ["Ellips","service (pretsedent) with a beneficial result to the actor"],
-   ["Oddiy chiziq","the actor participates in the precedent (association)"],
-   ["Point to arrow include","the main precedent always follows another precedent"],
-   ["Point by arrow extend","behavior that is added to the mainstream when a condition is met"],
-   ["Empty triangle line","child element is the parent element ' s own type"],
-   ["«system» stereotipi","the actor is not a human, but an external software system."]]
+  [["System boundary (rectangle)","the scope of the system we build: use cases inside, actors outside"],
+   ["Actor (stick figure)","a role or external system that works with the system"],
+   ["Ellipse","a service giving an actor a useful result (use case)"],
+   ["Plain line","the actor takes part in the use case (association)"],
+   ["Dashed arrow “include”","the base use case always performs another use case"],
+   ["Dashed arrow “extend”","behaviour added to the main flow when a condition is met"],
+   ["Line with a hollow triangle","the child element is a special kind of the parent element"],
+   ["«system» stereotype","indicates that the actor is not a person but an external software system"]]
   </script></div>
 
   <div class="w-tf" data-title="2. “include” or “extend”?"><script type="application/json">
-  [{"s":"Purchase on the spot → Payment made include, because there is no sale without payment.","a":true,"e":"The mandatory part include, from the arrow base."},
-   {"s":"Additional baggage charges (only for large loads) Expanded on-board purchases.","a":true,"e":"Conditional behavior extend, arrow from trunk to sale."},
-   {"s":"The extended precedent knows nothing about the original.","a":false,"e":"Aksincha: kengaytiruvchi qaysi pretsedentning qaysi kengaytirish nuqtasiga qo‘shilishini biladi; asosiy pretsedent esa u haqida bilmaydi."},
-   {"s":"A single precedent can be include to multiple primary precedents.","a":true,"e":"For example, Payment processing is included in both online sales and baggage payments the main reason for recycling."},
-   {"s":"Even if the condition for extend is never met, it should still be left on the diagram.","a":false,"e":"Behavior that never works is not a requirement. Eliminate it or clarify with the client."},
-   {"s":"include for functional decomposition Splitting each step into separate ellipses is a good practice.","a":false,"e":"This converts the Use Case diagram into a block diagram. include is only for reusable or very large independent components."}]
+  [{"s":"“Buy a ticket” → “Make payment” is “include”, because there is no sale without payment.","a":true,"e":"A mandatory part is “include”, with the arrow from the base."},
+   {"s":"“Pay extra for luggage” (only if there is large luggage) extends “Buy a ticket”.","a":true,"e":"Conditional behaviour is “extend”, with the arrow from luggage to the sale."},
+   {"s":"The extending use case knows nothing about the base use case.","a":false,"e":"The other way round: the extension knows which use case and which extension point it is added to; the base use case knows nothing about it."},
+   {"s":"One use case can be included in several base use cases.","a":true,"e":"For example, “Make payment” is included both in online sales and in luggage payment — the main reason for reuse."},
+   {"s":"Even if the “extend” condition is never met, it should be kept in the diagram.","a":false,"e":"Behaviour that never runs is not a requirement. Remove it or clarify with the customer."},
+   {"s":"Using “include” for functional decomposition — splitting every step into a separate ellipse — is good practice.","a":false,"e":"This turns the Use Case diagram into a flowchart. “include” is only for reusable or very large independent parts."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Clinic: identify the actor"><script type="application/json">
-  [{"q":"The patient receives a text message the day before admission. Which external actor is involved in this sentence?","o":["SMS gateway (external system)","Telefon","Eslatma","Bir kun"],"a":0,"e":"The external service that delivers the message actor."},
-   {"q":"The chief physician receives a monthly report and also conducts an appointment as a physician. What is the appropriate attitude?","o":["General physician → Summary of a doctor","Physician → General practitioner include","Both the same actor","Chief physician president"],"a":0,"e":"The chief physician is a private type of doctor: all doctors inherit their predecessors, additional report."},
-   {"q":"A cron task on the clinic server will convert all missed appointments to missed every night.","o":["The Taymer (time) actor and the Figuring of Missing Persons precedent","No automated tasks are shown","Link to patient actuator","With extend and Accept subscription"],"a":0,"e":"Time-dependent launches are often displayed by the Time/Timer actuator, which ensures that demand is not lost."},
-   {"q":"Which actor <b>not</b>?","o":["Database (part of the system itself)","Registrator","DMED state medical system","Payment system"],"a":0,"e":"The internal components of the system inside the boundary, they are not actors."},
-   {"q":"The patient's relative is being enrolled in his place.","o":["Usually not: the role is still Bemor user name, an existing actor suffices","Yes, a separate actor for each person","Yes, Related External system","Qarindosh — pretsedent"],"a":0,"e":"The actor is the role, not the person; only when rights or precedents differ, a new actor is introduced."}]
+  [{"q":"“An SMS reminder is sent to the patient a day before the appointment.” Which external actor is in this sentence?","o":["SMS gateway (external system)","Phone","Note","One day"],"a":0,"e":"The external service delivering the message is the actor. The phone is a device, the reminder is data."},
+   {"q":"“The chief physician receives the monthly report and also sees patients as a doctor.” Which relationship fits?","o":["Generalisation Chief physician → Doctor","Doctor → Chief physician “include”","Both are one actor","The chief physician is a use case"],"a":0,"e":"The chief physician is a special kind of doctor: inherits all the doctor's use cases, plus the report."},
+   {"q":"A cron job on the clinic server moves missed appointments to “no-show” status every night. How can it be shown in the diagram?","o":["A “Timer (time)” actor and a “Mark no-shows” use case","Not at all — automatic jobs are not shown","Link it to the Patient actor","With “extend” to “Book an appointment”"],"a":0,"e":"Time-triggered operations are often shown through a “Time/Timer” actor — this ensures the requirement is not lost."},
+   {"q":"Which of these is <b>not</b> an actor?","o":["The database (part of the system itself)","Registrar","DMED state medical system","Payment system"],"a":0,"e":"Internal components of the system are inside the boundary; they are not actors."},
+   {"q":"A patient's relative is booking on their behalf. Is a new actor needed?","o":["Usually not: the role is still “a user acting for the Patient”, the existing actor is enough","Yes, a separate actor for every person","Yes, “Relative” is an external system","Related — use case"],"a":0,"e":"An actor is a role, not a person. A new actor is introduced only if the rights or use cases differ."}]
   </script></div>
 
   <div class="w-order" data-title="4. Main flow of “Return a ticket”"><script type="application/json">
-  ["The passenger selects the ticket to be returned from My tickets",
-   "The system checks the remaining time to departure and return conditions",
-   "The system displays the amount to be refunded and the fine that will be withheld",
-   "The passenger confirms the return",
-   "The system sends a refund request to the Payment System",
-   "Payment system confirms the return",
-   "The system will free up space and make the ticket status restored",
-   "The system sends confirmation to the passenger via SMS"]
+  ["The passenger selects the ticket to refund in the “My tickets” section",
+   "The system checks the time left before departure and the refund conditions",
+   "The system shows the refund amount and the penalty withheld",
+   "The passenger confirms the refund",
+   "The system sends a refund request to the Payment system",
+   "The payment system confirms the refund",
+   "The system frees the seat and sets the ticket status to “refunded”",
+   "The system sends the passenger a confirmation by SMS"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Use case name and size"><script type="application/json">
-  [{"q":"What's the best name for a president?","o":["Buy a ticket","Chipta","Buy and Sell button","ChiptaController.buy()"],"a":0,"e":"The verb + the object is an actor, not a name, interface element or code name."},
-   {"q":"Why is this a bad precedent?","o":["Not a useful result for the actor, an internal technical action","Juda uzun","For a verb","It doesn ' t have an object"],"a":0,"e":"Saqlash — har qanday pretsedentning ichki qadami; aktyor uni maqsad qilmaydi."},
-   {"q":"What's a good benchmark to check the size of one precedent?","o":["The actor does it in one sitting and leaves with the result.","Must be at least 20 steps","Whether one button matches","Equal to one SQL query"],"a":0,"e":"It's a basic business process, one goal per session."},
-   {"q":"There are 35 ellipses in the diagram.","o":["Divide them into packages (Sales, Flights, Reports) and draw several diagrams","Fit them all on one A3 sheet","Delete the half","Group to a single predecessor with include"],"a":0,"e":"A large system can be divided into multiple diagrams by packets or subsystems."},
-   {"q":"What does the designer do when he adds a line, edits a line, or deletes a line?","o":["One Precedent of flight scheduling, the differences in alternating currents","Each with a separate actor","Link all three with extend","Diagrammaga kiritmaslik"],"a":0,"e":"CRUD actions are typically modeled as a single precedent."}]
+  [{"q":"Which name is best for a use case?","o":["Buy a ticket","Ticket","“Purchase” button","ChiptaController.buy()"],"a":0,"e":"Verb + object, in the actor's language. Not a noun, interface element or code name."},
+   {"q":"Why is “Save data” a poor use case?","o":["It is not a useful result for an actor but an internal technical operation","Too long","Because it starts with a verb","It has no object"],"a":0,"e":"Saving is an internal step of any use case; an actor does not set it as a goal."},
+   {"q":"What is a convenient criterion for checking the size of a use case?","o":["The actor completes it in one sitting and leaves with a result","Having at least 20 steps","Matching one button","Being equal to one SQL query"],"a":0,"e":"The “one session, one goal” (elementary business process) criterion."},
+   {"q":"The diagram has 35 ellipses. What is the best way forward?","o":["Split them into packages (Sales, Trips, Reports) and draw several diagrams","Squeeze them all onto one A3 sheet","Delete half of them","Gather them into one use case with “include”"],"a":0,"e":"A large system is split into several diagrams by packages or subsystems."},
+   {"q":"“Add a trip”, “Edit a trip”, “Delete a trip” — what does the designer do?","o":["One use case “Manage the trip timetable”, with differences in alternative flows","Each with a separate actor","Link all three to one another with “extend”","Leave them out of the diagram"],"a":0,"e":"CRUD operations are usually modelled as one use case."}]
   </script></div>
 
   <div class="w-match" data-title="6. Clinic: a use case and its actor"><script type="application/json">
-  [["Qabulga yozilish","Bemor, Registrator"],
-   ["Enter the result of acceptance","Shifokor"],
-   ["Eslatma yuborish","SMS-shlyuz"],
-   ["Get monthly upload reports","Bosh shifokor"],
-   ["Introduction of the doctor ' s work schedule","Administrator"],
-   ["Load the scan results","Laboratory information system"]]
+  [["Book an appointment","Patient, Registrar"],
+   ["Enter the appointment result","Doctor"],
+   ["Send a reminder","SMS gateway"],
+   ["Get the monthly workload report","Chief physician"],
+   ["Enter a doctor's work schedule","Administrator"],
+   ["Upload test results","Laboratory information system"]]
   </script></div>
 
   <div class="w-tf" data-title="7. Check the specification"><script type="application/json">
-  [{"s":"Precondition: the patient is enrolled in an admission Enrollment The precondition for a precedent.","a":false,"e":"This is the next condition (outcome). The previous condition will be true before it starts: the patient logged in."},
-   {"s":"In the main stream, you should write Please click the blue button in the top right corner of the screen.","a":false,"e":"Interface details are not written in the specification they are dealt with in a16 (UI design)."},
-   {"s":"The alternating current number is associated with the step in the main stream: 5a 5th-step network.","a":true,"e":"This agreement specifies exactly what happens at each step."},
-   {"s":"Each alternating current then becomes at least one test key.","a":true,"e":"The specification is a ready source of the test plan (a20)."},
-   {"s":"In specification, the mainstream consists only of system steps.","a":false,"e":"The mainstream is the sequence of actions (dialogue) between an actor and a system ."}]
+  [{"s":"“Precondition: the patient has booked an appointment” is a correct precondition for the “Book an appointment” use case.","a":false,"e":"That is a postcondition (result). A precondition is true before the start: “the patient has signed in to the system”."},
+   {"s":"The main flow should say, “The patient presses the blue button in the right corner of the screen”.","a":false,"e":"Interface details are not written into the specification — they are decided in a16 (UI design)."},
+   {"s":"An alternative flow number is tied to a step of the main flow: “5a” is a branch at step 5.","a":true,"e":"This convention shows clearly what happens at which step."},
+   {"s":"Every alternative flow later becomes at least one test case.","a":true,"e":"The specification is a ready source for the test plan (a20)."},
+   {"s":"In a specification the main flow consists only of system steps.","a":false,"e":"The main flow is the alternating actions of the actor and the system (a dialogue)."}]
   </script></div>
 
   <h3>8. Project artifact: the Use Case package of your own system</h3>
@@ -1043,11 +1043,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What stereotype defines the arrow Applying a discount → Buying in a store?","o":["«extend»","«include»","«use»","umumlashtirish"],"a":0,"e":"Shartli, ixtiyoriy xulq asosiy pretsedentni kengaytiradi; strelka kengaytiruvchidan."},
-   {"q":"What question does the Use Case diagram not answer?","o":["What is the order of precedents?","Who uses the system?","What services does the system provide?","What external systems are involved?"],"a":0,"e":"Function of order and time Activity and Sequence diagrams."},
-   {"q":"Where does the payroll system fit on a bus station diagram?","o":["Outside the boundary, as an actor of system","As a predecessor within the boundary","Umuman ko‘rsatilmaydi","Within the database"],"a":0,"e":"The system, which we don't write but interact with, is an external actor."},
-   {"q":"What does the next conditional clause of the specification mean?","o":["Changes the system state after successfully completing a precedent","The next predecessor to be executed","List of alternate streams","The actor is logged in"],"a":0,"e":"Postcondition — natijaviy holat: yozuv yaratildi, joy band qilindi va h.k."},
-   {"q":"Where is the generalization triangle between a Frequent Rider and a Passenger drawn?","o":["On the passenger side","Always on the passenger side","Ikkala tomonda","Triangle not needed"],"a":0,"e":"The empty triangle looks at the more general (base) element."}]
+  [{"q":"With which stereotype is the dashed arrow “Apply discount” → “Buy a ticket” labelled?","o":["«extend»","«include»","“use”","generalization"],"a":0,"e":"Conditional, optional behaviour extends the base use case; the arrow starts from the extension."},
+   {"q":"Which question does a Use Case diagram not answer?","o":["In what order are the use cases performed?","Who uses the system?","What services does the system provide?","Which external systems are involved?"],"a":0,"e":"Order and time are the job of Activity and Sequence diagrams."},
+   {"q":"Where is the Payme payment system placed in the bus station diagram?","o":["Outside the boundary, as a “system” actor","Inside the boundary, as a use case","Nowhere at all","Inside the database"],"a":0,"e":"A system we do not write but interact with is an external actor."},
+   {"q":"What does the “postcondition” item of a specification express?","o":["The system state after the use case ends successfully","The next use case to be performed","The list of alternative flows","That the actor has signed in to the system"],"a":0,"e":"A postcondition is the resulting state: a record was created, a seat reserved and so on."},
+   {"q":"Where is the generalisation triangle drawn between Regular passenger and Passenger?","o":["On the Passenger (parent) side","On the Regular passenger side","On both sides","No triangle is needed"],"a":0,"e":"The hollow triangle points to the more general (parent) element."}]
   </script></div>
 </section>
 
@@ -1069,18 +1069,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Studying the main types of UML diagrams and preparing practical examples”</b> (10 hours). In this practical class you complete its first part: a <b>Use Case package</b> for the system in your variant — a diagram drawn in a CASE tool (at least 4 actors, 8–15 use cases, “include”, “extend”, generalization), specifications of the two most important use cases and a traceability table against the requirements. In the following practical classes you will add Activity, Sequence and Class diagrams for the same system.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Universitet axborot-resurs markazi: kitob qidirish, band qilish, berish, qaytarish, jarima; aktyorlar — talaba, kutubxonachi, HEMIS.",
-   "Ovqat yetkazib berish xizmati: menyu, buyurtma, to‘lov, kuryer tayinlash, baholash; aktyorlar — mijoz, restoran, kuryer, to‘lov tizimi.",
-   "The booking system of the hotel: room search, reservation, prepayment, check-in/check-out and cancellation.",
-   "Auto school system: enrollment in a group, practical driving schedule, assignment of an instructor, internal examination, information exchange with the Public Safety Bureau.",
-   "The pharmacy network: drug discovery, prescription sales, online booking, the stockpile, and the supplier.",
-   "Fitness club: purchase of a subscription, registration for training, schedule of the trainer, entrance tour (external system).",
-   "Sports hall rental (football field): search for free time, booking, prepayment, invitation of team members.",
-   "The school's electronic diary: entering grades and progress, homework, message to parents, teacher reports.",
-   "Car service: a subscription, the result of the diagnosis, an order for spare parts, payment, warranty.",
-   "City bicycle rental: QR code to open, time of rental, payment, failure report.",
-   "Internal corporate IT helpdesk: creating an appeal, appointment, escalation, closure and SLA reporting.",
-   "Sales of concert tickets: search for events, selection of seats from the hall scheme, promo-code, electronic ticket, QR check at entrance."]
+  ["University information resource centre: book search, reservation, lending, return, fine; actors — student, librarian, HEMIS.",
+   "Food delivery service: menu, order, payment, courier assignment, rating; actors — customer, restaurant, courier, payment system.",
+   "Hotel booking system: room search, booking, prepayment, check-in/check-out, cancellation.",
+   "Driving school system: enrolling in a group, driving practice schedule, instructor assignment, internal exam, data exchange with the traffic police.",
+   "Pharmacy chain: medicine search, prescription sales, online reservation, stock, supplier.",
+   "Fitness club: buying a membership, signing up for a class, trainer's schedule, entry turnstile (external system).",
+   "Sports venue rental (football pitch): free time search, booking, prepayment, inviting team members.",
+   "School electronic gradebook: entering grades and attendance, homework, messages to parents, teacher reports.",
+   "Car service: booking a repair, diagnostics result, spare part order, payment, warranty.",
+   "City bike rental: unlocking via QR, rental time calculation, payment, reporting a fault.",
+   "Internal corporate IT support (helpdesk): creating a request, assignment, escalation, closing, SLA report.",
+   "Concert ticket sales: event search, seat selection on the hall plan, promo code, e-ticket, QR check at the entrance."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1300,7 +1300,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1423,7 +1423,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

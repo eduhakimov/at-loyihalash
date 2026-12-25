@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">The 8 terms we rely on in this practical class. Define each one yourself first, then flip the card.</p>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"The entity (entity, essence)","d":"The category of discrete objects that the system should store information: <b>The patient</b>, <b>Doctor of Medicine</b>, <b>Accept</b>. Converted to table."},
-   {"t":"Atribut (attribute)","d":"Mohiyatning xossasi: bemorning F.I.Sh., telefoni, tug‘ilgan sanasi. Jadvalda ustunga aylanadi."},
-   {"t":"Primary key (PK)","d":"Har bir yozuvni yagona aniqlaydigan atribut(lar): <code>bemor_id</code>. Takrorlanmaydi va bo‘sh bo‘lmaydi."},
-   {"t":"Foreign key (FK)","d":"Boshqa jadvalning PK siga havola qiluvchi ustun: <code>qabul.bemor_id → bemor.bemor_id</code>. Bog‘lanishni amalga oshiradi."},
-   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir tomondagi bitta yozuvga ikkinchi tomondan nechta yozuv mos kelishi: 1:1, 1:N, M:N."},
-   {"t":"Functional dependency (FD)","d":"<code>A → B</code>: The value of A uniquely defines B. <code>bemor_id → telefon</code>, but <code>telefon ↛ tashxis</code>."},
-   {"t":"Normalizatsiya (normalization)","d":"The process of dividing tables by FDs to eliminate duplications and anomalies: 1NF → 2NF → 3NF (→ BCNF)."},
-   {"t":"Anomaliya (anomaly)","d":"Problems that arise due to incorrect structure: adding (a new doctor cannot be added without a reception), updating (the phone changes in one place), deleting (with the last reception , the doctor also disappears)."}
+   {"t":"Entity","d":"A category of distinguishable objects the system must store data about: <b>Bemor</b>, <b>Shifokor</b>, <b>Qabul</b>. It becomes a table."},
+   {"t":"Attribute","d":"A property of an entity: a patient’s full name, phone, date of birth. In a table it becomes a column."},
+   {"t":"Primary key (PK)","d":"The attribute(s) that uniquely identify each record: <code>bemor_id</code>. Never repeated and never empty."},
+   {"t":"Foreign key (FK)","d":"A column that references the PK of another table: <code>qabul.bemor_id → bemor.bemor_id</code>. It implements the relationship."},
+   {"t":"Cardinality","d":"How many records on the other side correspond to one record on one side of a relationship: 1:1, 1:N, M:N."},
+   {"t":"Functional dependency (FD)","d":"<code>A → B</code>: the value of A uniquely determines B. <code>bemor_id → telefon</code>, but <code>telefon ↛ tashxis</code>."},
+   {"t":"Normalization","d":"The process of splitting tables according to FDs to remove redundancy and anomalies: 1NF → 2NF → 3NF (→ BCNF)."},
+   {"t":"Anomaly","d":"A problem caused by a bad structure: insertion (a new doctor cannot be entered without an appointment), update (the phone changes in only one place), deletion (with the last appointment the doctor disappears too)."}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
       <rect width="720" height="250" fill="#0B1B33"/><rect width="720" height="250" fill="url(#a13-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="20" y="50" width="200" height="140" rx="6" fill="none" stroke="#7DD3FC" stroke-width="1.6"/>
-        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">KONSEPTUAL</text>
+        <text x="120" y="76" fill="#7DD3FC" text-anchor="middle" font-weight="600" font-size="13">CONCEPTUAL</text>
         <text x="120" y="100" fill="#AFC6E2" text-anchor="middle">ER model</text>
         <text x="120" y="122" fill="#AFC6E2" text-anchor="middle">Bemor —&lt; Qabul &gt;— Shifokor</text>
         <text x="120" y="146" fill="#AFC6E2" text-anchor="middle">“what is stored?”</text>
@@ -711,10 +711,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"When designing an ER model, it is important to first determine which MBBT (PostgreSQL or MySQL) will be used.","a":false,"e":"ER model <b>the conceptual</b> The layer is technology-independent."},
-   {"s":"Bemorning F.I.Sh. birlamchi kalit uchun yaxshi tanlov.","a":false,"e":"The name is duplicated and may change.<code>bemor_id</code>) or a persistent natural key (PNKI)."},
-   {"s":"M:N bog‘lanish relyatsion modelda oraliq (bog‘lovchi) jadval orqali amalga oshiriladi.","a":true,"e":"Masalan, Bemor M:N Shifokor bog‘lanishi <b>Qabul</b> jadvali orqali: unda ikkala FK bor."},
-   {"s":"A base in 3NF is always the fastest.","a":false,"e":"3NF yaxlitlik va to‘g‘rilikni ta’minlaydi; ba’zan hisobotlar uchun ongli ravishda denormalizatsiya qilinadi. Lekin bu — asoslangan qaror bo‘lishi kerak."}]
+  [{"s":"Before drawing an ER model you must decide which DBMS (PostgreSQL or MySQL) will be used.","a":false,"e":"An ER model is the <b>conceptual</b> layer, independent of technology. The DBMS is chosen in physical design."},
+   {"s":"A patient’s full name is a good choice for a primary key.","a":false,"e":"Names repeat and can change. A surrogate key (<code>bemor_id</code>) or a stable natural key (personal ID number, JShShIR) is chosen."},
+   {"s":"An M:N relationship is implemented in the relational model through a junction (linking) table.","a":true,"e":"For example, the Bemor M:N Shifokor relationship goes through the <b>Qabul</b> table, which holds both FKs."},
+   {"s":"A database brought to 3NF always runs fastest.","a":false,"e":"3NF ensures integrity and correctness; sometimes data is deliberately denormalised for reports. But that must be a justified decision."}]
   </script></div>
 </section>
 
@@ -819,14 +819,14 @@ code{color:var(--accent)}
     var w=document.getElementById('a13-kard'); if(!w) return;
     var OPT=['1:1','1:N','M:N'];
     var D=[
-      ['Mutaxassislik — Shifokor','Har bir shifokorning bitta asosiy mutaxassisligi bor; bir mutaxassislikda ko‘p shifokor.',1,'FK (mutax_id) is on the multiple side of the doctor table.'],
-      ['Bemor — Qabul','Bemor ko‘p marta yoziladi; har bir qabul bitta bemorniki.',1,'FK (bemor_id) is in the intake table.'],
-      ['Bemor — Shifokor','The patient sees different doctors, the doctor sees different patients.',2,'M:N — to‘g‘ridan-to‘g‘ri amalga oshirilmaydi, Qabul oraliq jadvali orqali yechiladi.'],
-      ['Xona — Qabul','Bir xonada kun bo‘yi ko‘p qabul o‘tadi; qabul bitta xonada.',1,'FK (room_number) is in the admissions table.'],
-      ['Doctor User account (login)','Each doctor has one account to log into the system, and that\'s just for one doctor.',0,'1:1 — FK istalgan tomonda UNIQUE cheklov bilan; jadvallarni birlashtirish ham mumkin, lekin xavfsizlik uchun ko‘pincha ajratiladi.'],
-      ['Receipt Payment cheque','For each admission, one check is issued, and the cheque belongs to one admission.',0,'1:1 — chek jadvalida qabul_id UNIQUE FK.'],
-      ['Receipt The medicine (recipe)','Bir qabulda bir nechta dori yoziladi; bir dori ko‘p qabullarda yoziladi.',2,'M:N — oraliq «retsept» jadvali (qabul_id, dori_id, doza).'],
-      ['Doctor Schedule of work (shift)','Shifokorning haftalik ko‘p smenasi bor; smena bitta shifokorga tegishli.',1,'FK (doctor_id) is in the schedule.']
+      ['Mutaxassislik — Shifokor','Each doctor has one main specialty; one specialty has many doctors.',1,'The FK (mutax_id) is in the Shifokor table — on the “many” side.'],
+      ['Patient — Appointment','A patient books many times; each appointment belongs to one patient.',1,'The FK (bemor_id) is in the Qabul table.'],
+      ['Patient — Doctor','A patient visits different doctors, and a doctor receives different patients.',2,'M:N is not implemented directly, it is resolved through the Qabul junction table.'],
+      ['Room — Appointment','Many appointments take place in one room during the day; an appointment is in one room.',1,'The FK (xona_raqami) is in the Qabul table.'],
+      ['Shifokor — Foydalanuvchi account (login)','Each doctor has one account for signing in, and the account belongs to only one doctor.',0,'1:1 — an FK on either side with a UNIQUE constraint; the tables could also be merged, but they are often separated for security.'],
+      ['Qabul — payment receipt','One receipt is issued for each appointment, and a receipt belongs to one appointment.',0,'1:1 — qabul_id is a UNIQUE FK in the chek table.'],
+      ['Qabul — Dori (prescription)','Several medicines are prescribed at one appointment; one medicine is prescribed at many appointments.',2,'M:N — the intermediate “retsept” table (qabul_id, dori_id, doza).'],
+      ['Shifokor — work schedule (shift)','A doctor has many shifts a week; a shift belongs to one doctor.',1,'The FK (shifokor_id) is in the Smena table.']
     ];
     var ans={}, list=w.querySelector('.a13-list'), sc=w.querySelector('.a13-sc');
     function render(){
@@ -843,10 +843,10 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').onclick=function(){
       var ok=0;
       list.querySelectorAll('.a13-row').forEach(function(r){ var i=+r.dataset.i, d=D[i], e=r.querySelector('.a13-ex');
-        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='Javob tanlanmagan.'; return; }
-        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ To‘g‘ri. '+d[3]; }
-        else { r.className='a13-row bad'; e.textContent='✗ Bu yerda '+OPT[d[2]]+'. '+d[3]; } });
-      sc.textContent=ok+' / '+D.length+(ok===D.length?' All links are valid':'');
+        if(ans[i]==null){ r.className='a13-row bad'; e.textContent='No answer selected.'; return; }
+        if(ans[i]===d[2]){ ok++; r.className='a13-row ok'; e.textContent='✓ Correct. '+d[3]; }
+        else { r.className='a13-row bad'; e.textContent='✗ Here '+OPT[d[2]]+'. '+d[3]; } });
+      sc.textContent=ok+' / '+D.length+(ok===D.length?' — all relationships are correct':'');
     };
     w.querySelector('.a13-rst').onclick=function(){ ans={}; sc.textContent=''; render(); };
     render();
@@ -922,20 +922,20 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <script>
   (function(){
     var w=document.getElementById('a13-norm'); if(!w) return;
-    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Qabul'];
+    var T=['Bemor','Shifokor','Mutaxassislik','Xona','Acceptance'];
     var K=[['bemor_id',0,1],['shifokor_id',1,1],['mutax_id',1,0],['mutax_id',2,1],['xona_raqami',3,1],['qabul_id',4,1],['bemor_id',4,0],['shifokor_id',4,0],['xona_raqami',4,0]];
     var A=[
-      ['bemor_fio',0,'patient_id → patient_fio. If it is accepted: the transitive of patient_id → patient-id → patient_fio'],
-      ['bemor_tel',0,'The phone is the patient\'s, not the doctor\'s: otherwise the call would be repeated at each appointment.'],
-      ['tugilgan_sana',0,'Depends only on patient_id.'],
-      ['shifokor_fio',1,'physician_id → physician_fio.'],
-      ['mutax_nomi',2,'physician_id → specialist_id → specialist_name: transitive, so a separate table.'],
-      ['narx',2,'According to business rules, the price depends on the specialty. refresh anomaly (150 000 / 180 000) if kept in receipt.'],
-      ['qavat',3,'room_number → floor. If it\'s in the reception, it repeats for each reception.'],
-      ['sana',4,'The property of acceptance itself: accept_id → date.'],
-      ['vaqt',4,'The property of the receiver itself.'],
-      ['holat',4,'Each admission has a separate status: arrived/not arrived.'],
-      ['tashxis',4,'The diagnosis is made at the specific reception, not as a \'permanent\' attribute of the patient.']
+      ['bemor_fio',0,'bemor_id → bemor_fio. If kept in Qabul: qabul_id → bemor_id → bemor_fio — transitive.'],
+      ['bemor_tel',0,'The phone belongs to the patient, not to the appointment: otherwise it would repeat at every appointment.'],
+      ['tugilgan_sana',0,'Depends only on bemor_id.'],
+      ['shifokor_fio',1,'shifokor_id → shifokor_fio.'],
+      ['mutax_nomi',2,'shifokor_id → mutax_id → mutax_nomi: transitive, hence a separate table.'],
+      ['narx',2,'By the business rule the price depends on the specialty. Stored in the appointment, it causes an update anomaly (150,000 / 180,000).'],
+      ['qavat',3,'xona_raqami → qavat. If kept in Qabul, it repeats at every appointment.'],
+      ['sana',4,'The appointment’s own property: qabul_id → sana.'],
+      ['vaqt',4,'The appointment’s own property.'],
+      ['holat',4,'Each appointment has its own status: attended / not attended.'],
+      ['tashxis',4,'A diagnosis is made at a particular appointment; it is not a “permanent” attribute of the patient.']
     ];
     var place={}, pk={}, sel=null;
     var pool=w.querySelector('.a13-pool'), bins=w.querySelector('.a13-bins'), fb=w.querySelector('.a13-fb'), sc=w.querySelector('.a13-sc2');
@@ -943,24 +943,24 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
     function render(){
       pool.innerHTML=''; var left=0;
       A.forEach(function(a,i){ if(place[i]==null){ left++; var b=btn(a[0],sel===i?'sel':''); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b);} });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All attributes are set. Check that you have selected the PKs and click Check.</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">All attributes are placed. Check that you have marked the PKs and press “Check”.</span>';
       bins.innerHTML='';
       T.forEach(function(t,ti){
         var d=document.createElement('div'); d.className='a13-bin'; d.innerHTML='<h5>'+t+'</h5>';
         K.forEach(function(k,ki){ if(k[1]!==ti) return; var b=btn((pk[ki]?'PK ':'FK? ')+k[0],'a13-k'+(pk[ki]?' pk':'')); b.dataset.k=ki;
           b.onclick=function(e){ e.stopPropagation(); pk[ki]=!pk[ki]; render(); }; d.appendChild(b); });
         A.forEach(function(a,i){ if(place[i]===ti){ var b=btn(a[0]); b.dataset.a=i; b.onclick=function(e){ e.stopPropagation(); delete place[i]; render(); }; d.appendChild(b);} });
-        d.onclick=function(){ if(sel==null){ fb.textContent='First select the attribute card from above (clicking on the key column replaces the PK symbol).'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='First pick an attribute card above (clicking a key column toggles the PK mark instead).'; return; } place[sel]=ti; sel=null; fb.textContent=''; render(); };
         bins.appendChild(d);
       });
     }
     w.querySelector('.a13-chk2').onclick=function(){
       var ok=0, tot=A.length+K.length, msg=[];
       A.forEach(function(a,i){ if(place[i]===a[1]) ok++; else msg.push('✗ '+a[0]+' → '+T[a[1]]+' jadvali: '+a[2]); });
-      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'the PK of this table (which uniquely identifies each entry).':'This is a link to another table, which can be replicated here.')); });
+      K.forEach(function(k,ki){ var p=!!pk[ki]; if(p===!!k[2]) ok++; else msg.push('✗ '+T[k[1]]+'.'+k[0]+' — '+(k[2]?'this is the table’s PK (it uniquely identifies each record).':'this is an FK: a reference to another table, it may repeat here.')); });
       bins.querySelectorAll('.a13-c').forEach(function(c){ if(c.dataset.a!=null){ var i=+c.dataset.a; c.classList.add(place[i]===A[i][1]?'ok':'bad'); } else if(c.dataset.k!=null){ var ki=+c.dataset.k; c.classList.add(!!pk[ki]===!!K[ki][2]?'ok':'bad'); } });
       sc.textContent=ok+' / '+tot;
-      if(ok===tot) fb.innerHTML=':ik-kubok: Sxema 3NF da! Har bir kalit bo‘lmagan atribut «kalitga, butun kalitga va faqat kalitga» bog‘liq. Qabul jadvalida faqat o‘z xossalari va 3 ta FK qoldi.';
+      if(ok===tot) fb.innerHTML=':ik-kubok: The schema is in 3NF! Every non-key attribute depends on “the key, the whole key and nothing but the key”. Only its own properties and 3 FKs remain in the Qabul table.';
       else fb.innerHTML=msg.join('<br>');
     };
     w.querySelector('.a13-rst2').onclick=function(){ place={}; pk={}; sel=null; fb.textContent=''; sc.textContent=''; render(); };
@@ -972,10 +972,10 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="A designer's decisions"><script type="application/json">
-  [{"t":"Yoshni saqlash","task":"<p>Programmer to Patient Schedule <code>tugilgan_sana</code> together with <code>yosh</code> I'd like to add a column: \"Useful for reports\".</p>","predict":{"q":"As a designer, what do you say?","o":["Not necessary: age is calculated from the date of birth and expires after one year","A good idea is both.","Just keep her young, don't need a date","Age should be listed separately"],"a":0},"result":"<b>Derivative Attribute</b> is not stored.","why":"<code>tugilgan_sana → yosh</code> A functional relationship is one that changes over time, and if it's stored now, tomorrow it will be incorrect.","more":"Age is calculated on demand or in view (VIEW). Exception: if the calculation is too expensive with an intelligent denormalization and update mechanism."},
-   {"t":"Narx qayerda?","task":"<p>The clinic raises prices every year. Accounting asks: Last year's admissions must be reported with last year's price.</p>","predict":{"q":"How do you keep the cost?","o":["Current price in the specialty + Acceptance calculated_summa (value at that time)","Faqat Mutaxassislikda","Only in the Reception, not in the Specialization","Do not save the price at all"],"a":0},"result":"Both but <b>various facts</b>.","why":"Mutaxassislik.narx — «hozirgi tarif». Qabul.tolangan_summa — «aynan shu qabulda olingan pul», u keyin o‘zgarmaydi. Bu takrorlanish emas: ikki xil FD.","more":"This is the snapshot principle, where the price on the check and order lines are always stored in this way."},
-   {"t":"Ikki telefon","task":"<p>Some patients give two phone numbers. <code>telefon1</code>, <code>telefon2</code> columns are added.</p>","predict":{"q":"Which normal form does this violate?","o":["1NF (repeating group)","2NF","3NF","Hech qaysi"],"a":0},"result":"<b>1NF</b> buzilgan.","why":"telefon1, telefon2 — bir xil ma’nodagi takrorlanuvchi guruh. Uchinchi raqam paydo bo‘lsa — sxema o‘zgaradi; qidiruv ikki ustun bo‘yicha.","more":"Yechim: <code>bemor_telefon(bemor_id, telefon, turi)</code> jadvali, 1:N bog‘lanish."},
-   {"t":"Konsilium","task":"<p>The clinic has opened a new service: in critical cases, 2-3 doctors participate in one appointment.</p>","predict":{"q":"What changes in the ER model?","o":["Qabul — Shifokor bog‘lanishi M:N bo‘ladi va oraliq jadval kerak","Nothing changes","Add doctor_id2 to the receiver , doctor_id3","Delete the doctor schedule"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"The business rule changed the cardinality changed. doctor_id2/3 column breaks 1NF.","more":"Therefore , the cardinalate has agreed with the customer <b>through sentences</b> It is confirmed: Is there always one doctor in a single appointment?"}]
+  [{"t":"Storing the age","task":"<p>A programmer wants to add a <code>yosh</code> column along with <code>tugilgan_sana</code> to the Bemor table: “handy for reports”.</p>","predict":{"q":"What do you say as the designer?","o":["Not needed: age is calculated from the date of birth and is out of date within a year","Good idea, let us have both","Keep only the age, the date is not needed","Age should be moved to a separate table"],"a":0},"result":"A <b>derived attribute</b> is not stored.","why":"It is the functional dependency <code>tugilgan_sana → yosh</code>, and what is more, it changes with time. Stored, it will be wrong tomorrow.","more":"Age is calculated in a query or a view (VIEW). Exception: if the calculation is very expensive, deliberate denormalisation with an update mechanism."},
+   {"t":"Where is the price?","task":"<p>The clinic raises its prices every year. Accounting demands: “Last year’s appointments must appear in reports at last year’s price”.</p>","predict":{"q":"What is the right way to store the price?","o":["The current price in Mutaxassislik + “tolangan_summa” in Qabul (the value at that time)","Only in Mutaxassislik","Only in Qabul, not in Mutaxassislik","Do not store the price at all"],"a":0},"result":"Both — but they are <b>different facts</b>.","why":"Mutaxassislik.narx is the “current tariff”. Qabul.tolangan_summa is “the money taken at this very appointment”, and it does not change later. This is not redundancy: they are two different FDs.","more":"This is the principle of keeping a historical value (snapshot). The price in a receipt or an order line is always stored this way."},
+   {"t":"Two phone numbers","task":"<p>Some patients give two phone numbers. <code>telefon1</code> and <code>telefon2</code> columns were added to the table.</p>","predict":{"q":"Which normal form does this violate?","o":["1NF (repeating group)","2NF","3NF","None of them"],"a":0},"result":"<b>1NF</b> is violated.","why":"telefon1 and telefon2 are a repeating group with the same meaning. If a third number appears, the schema changes; searching goes across two columns.","more":"Solution: a <code>bemor_telefon(bemor_id, telefon, turi)</code> table, a 1:N relationship."},
+   {"t":"Konsilium","task":"<p>The clinic has launched a new service: in complex cases 2–3 doctors take part in one appointment.</p>","predict":{"q":"What changes in the ER model?","o":["The Qabul — Shifokor relationship becomes M:N and needs a junction table","Nothing changes","shifokor_id2 and shifokor_id3 are added to Qabul","The Shifokor table is deleted"],"a":0},"result":"<b>M:N</b> → <code>qabul_shifokor(qabul_id, shifokor_id, roli)</code>.","why":"The business rule changed — the cardinality changed. The shifokor_id2/3 columns violate 1NF.","more":"That is why cardinality is confirmed with the customer <b>in sentences</b>: “Is there always one doctor per appointment?”"}]
   </script></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
@@ -997,40 +997,40 @@ HAVING COUNT(DISTINCT bemor_tel) > 1;
   <p class="lead-p">Nine tasks ordered from easy to hard. Tasks 1–8 are checked automatically; task 9 is your project's “Data model” artifact.</p>
 
   <div class="w-match" data-title="1. A situation and the violated normal form"><script type="application/json">
-  [["Bemor katagida «90 111 22 33, 93 444 55 66»","1NF: value that is not atomic"],
-   ["The columns subject1_ball, subject2_ball, and subject3_ball in the student table","1NF: repeating group"],
-   ["The key (student_id, fan_id), the attribute student_fio","2NF: Dependence on a part of the struct key"],
-   ["Key (order_id, product_id), attribute is product_name","2NF: product_name depends only on product_id"],
-   ["Specialist_id and specialist_name in the doctor ' s chart","3NF: transitive dependency"],
-   ["Bus_number and bus_sigma in the flight schedule","3NF: Capacity depends on the bus, not the train"],
-   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","There is no 3NF violation"]]
+  [["“90 111 22 33, 93 444 55 66” in the patient’s cell","1NF: non-atomic value"],
+   ["fan1_ball, fan2_ball, fan3_ball columns in the Talaba table","1NF: repeating group"],
+   ["Key (talaba_id, fan_id), attribute talaba_fio","2NF: dependency on part of a composite key"],
+   ["Key (buyurtma_id, mahsulot_id), attribute mahsulot_nomi","2NF: mahsulot_nomi depends only on mahsulot_id"],
+   ["mutax_id and mutax_nomi in the Shifokor table","3NF: transitive dependency"],
+   ["avtobus_raqami and avtobus_sigimi in the Reys table","3NF: capacity depends on the bus, not on the trip"],
+   ["Qabul(qabul_id, sana, vaqt, bemor_id, shifokor_id, holat)","No violation: 3NF"]]
   </script></div>
 
   <div class="w-tf" data-title="2. Keys and relationships"><script type="application/json">
-  [{"s":"A primary key can accept a NULL value if the record is not yet complete.","a":false,"e":"The PK is always unique: if it's NULL, the record cannot be determined (value integrity)."},
-   {"s":"1:N bog‘lanishda tashqi kalit «ko‘p» tomondagi jadvalga qo‘yiladi.","a":true,"e":"Qabul.bemor_id — har qabulda bitta qiymat. Bemorga qabullar ro‘yxatini yozish 1NF ni buzadi."},
-   {"s":"A student's personal identification number (PIN) can be a candidate for the natural key.","a":true,"e":"It's unique and stable, but the for personality is often used as an artificial PK key, whereas JSHRIR is a UNIQUE alternative key."},
-   {"s":"A phone number is the ideal primary key for a patient.","a":false,"e":"There's no number-sharing, and families share the same number - there's no uniqueness or stability."},
-   {"s":"The PK of an intermediate table is often a composite key with two KP's.","a":true,"e":"Masalan, retsept(qabul_id, dori_id). Yoki sun’iy id + (qabul_id, dori_id) UNIQUE."},
-   {"s":"If a table PK is in 1NF with only one column, it's also in 2NF.","a":true,"e":"A partial dependence can only exist on a content key."}]
+  [{"s":"A primary key may take a NULL value if the record is not yet complete.","a":false,"e":"A PK is always defined and unique: with NULL the record cannot be identified (entity integrity)."},
+   {"s":"In a 1:N relationship the foreign key goes into the table on the “many” side.","a":true,"e":"Qabul.bemor_id holds one value per appointment. Writing a list of appointments into the patient would violate 1NF."},
+   {"s":"A student’s JShShIR (personal identification number) can be a natural key candidate.","a":true,"e":"It is unique and stable. But it is personal data — usually a surrogate key is made the PK and JShShIR a UNIQUE alternate key."},
+   {"s":"A phone number is an ideal primary key for a patient.","a":false,"e":"Numbers change and family members share one number — neither uniqueness nor stability."},
+   {"s":"The PK of a junction table is often a composite key made of two FKs.","a":true,"e":"For example, retsept(qabul_id, dori_id). Or a surrogate id + UNIQUE (qabul_id, dori_id)."},
+   {"s":"If a table’s PK is a single column and it is in 1NF, it is also in 2NF.","a":true,"e":"A partial dependency is possible only with a composite key."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Cardinality and keys"><script type="application/json">
-  [{"q":"HEMIS: A student is studying multiple subjects, a lot of students are studying science, and each pair has a grade.","o":["Talaba, Fan va oraliq Baho(talaba_id, fan_id, ball) jadvali","Column listing subjects in the student table","Column student_id in the subject table","One shared table"],"a":0,"e":"M:N + bog‘lanish atributi (ball) → oraliq jadval."},
-   {"q":"Grape: Each order is from a single customer, who has multiple orders.","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","ikkala jadvalda","alohida jadvalda"],"a":0,"e":"1:N — FK «ko‘p» tomonda, ya’ni buyurtmada."},
-   {"q":"Bus station: multiple tickets on one flight, a ticket for one flight. One passenger gets multiple tickets. What is the relationship between the passenger and the flight?","o":["M:N, Chipta orqali","1:1","1:N, Reys tomonida FK","Bog‘lanish yo‘q"],"a":0,"e":"Chipta — Yo‘lovchi va Reys o‘rtasidagi M:N ni yechuvchi mohiyat (o‘rindiq, narx atributlari bilan)."},
-   {"q":"What Attribute <b>derivative</b> And how do you know that it's not usually preserved?","o":["Total amount of the order (in rows)","Mahsulot narxi","Patient’s date of birth","Departure time of flight"],"a":0,"e":"Jami = SUM(soni × narx). Faqat hisobot tezligi kerak bo‘lsa, ongli ravishda saqlanadi."},
-   {"q":"Which one <b>artificial</b> What is a surrogate key?","o":["Automatically adding accept_id","Passport series and number","State number of the car","ISBN"],"a":0,"e":"The artificial key has no business significance, just a number created for identification."}]
+  [{"q":"HEMIS: a student studies several subjects, a subject is studied by many students, each pair has a grade. What structure?","o":["Talaba, Fan and a junction table Baho(talaba_id, fan_id, ball)","A column with a list of subjects in the Talaba table","A talaba_id column in the Fan table","One shared table"],"a":0,"e":"M:N + a relationship attribute (score) → a junction table."},
+   {"q":"Uzum: each order belongs to one buyer, a buyer has many orders. Where is the FK?","o":["buyurtma.xaridor_id","xaridor.buyurtma_id","in both tables","in a separate table"],"a":0,"e":"1:N — the FK is on the “many” side, that is, in the order."},
+   {"q":"Bus station: one trip has many tickets, a ticket is for one trip. One passenger buys many tickets. What is the relationship between Yo‘lovchi and Reys?","o":["M:N, via Ticket","1:1","1:N, FK on the Flight side","There is no relationship"],"a":0,"e":"Chipta is the entity that resolves the M:N between Yo‘lovchi and Reys (with seat and price attributes)."},
+   {"q":"Which attribute is <b>derived</b> and usually not stored?","o":["The order total (calculated from the lines)","Product price","Patient's date of birth","The trip departure time"],"a":0,"e":"Total = SUM(quantity × price). It is stored deliberately only when report speed requires it."},
+   {"q":"Which one is a <b>surrogate</b> key?","o":["Auto-increment qabul_id","Passport series and number","Car registration number","ISBN"],"a":0,"e":"A surrogate key is a number with no business meaning, created only for identification."}]
   </script></div>
 
   <div class="w-order" data-title="4. The order of designing a database structure"><script type="application/json">
-  ["Description of the subject area and collection of requirements",
-   "Separation of containers (cells)",
-   "Determine the attributes and primary key of each entity",
-   "Identifying links and their cardinality",
-   "M:N bog‘lanishlarni oraliq mohiyatlar bilan yechish, FK larni joylash",
-   "Write the functional relationships and bring tables into 3NF",
-   "Create a data dictionary and validate the model with the client"]
+  ["Collect the domain description and requirements",
+   "Pick out the entities (nouns)",
+   "Define the attributes and primary key of each entity",
+   "Define the relationships and their cardinality",
+   "Resolve M:N relationships with junction entities and place the FKs",
+   "Write down the functional dependencies and bring the tables to 3NF",
+   "Compile a data dictionary and confirm the model with the customer"]
   </script></div>
 
   <div class="w-sql" data-title="5. Extract the list of patients" data-rows="5" data-desc="From the old journal output a list of patients without repeats: bemor_id, bemor_fio (the phone is not needed yet — it is contradictory). Order by bemor_id.">
@@ -1172,11 +1172,11 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which layer of the ER-model is discussed independently from and with a client?","o":["Konseptual","Fizik","Indekslar darajasi","Tranzaksiyalar darajasi"],"a":0,"e":"A conceptual model is a technology-free answer to the question, \"What's stored?\""},
-   {"q":"Which condition is missing for a table to be in 3NF: It's in 2NF, but <code>shifokor_id → mutax_id → mutax_nomi</code> Do you have it?","o":["Lose the transitive relation","Atomar qiymatlar","Adding a PK","Indeks qo‘shish"],"a":0,"e":"mutax_name is mapped to the key by mutax_id in a separate table"},
-   {"q":"Bemor M:N Shifokor bog‘lanishi qanday amalga oshiriladi?","o":["Schedule of admission intervals (with patient_id, physician_id FK)","Doctors column in the patient table","Patient_id in the physician table","Merge both tables"],"a":0,"e":"M:N ikki 1:N ga ajraladi."},
-   {"q":"So when the old journal took out the pediatrician's only receipt, the pediatric fee went away as well.","o":["O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Yangilash anomaliyasi","Normal holat"],"a":0,"e":"Deleting one fact also erased another (unrelated) fact."},
-   {"q":"What must be written before we start normalizing?","o":["List of functional dependencies","SQL indekslari","Foydalanuvchi interfeysi","Server konfiguratsiyasi"],"a":0,"e":"Normal forms are defined in terms of FDs FD you become the normalization approximation."}]
+  [{"q":"Which layer of the ER model is independent of the DBMS and is discussed with the customer?","o":["Conceptual","Physical","The index level","The transaction level"],"a":0,"e":"The conceptual model answers “what is stored?” without any technology."},
+   {"q":"What is missing for the table to be in 3NF: it is in 2NF but has <code>shifokor_id → mutax_id → mutax_nomi</code>?","o":["Removing the transitive dependency","Atomic values","Adding a PK","Adding an index"],"a":0,"e":"mutax_nomi depends on the key through mutax_id — it is moved to a separate table."},
+   {"q":"How is the Bemor M:N Shifokor relationship implemented?","o":["A Qabul junction table (with bemor_id and shifokor_id FKs)","A doctors column in the Bemor table","A bemor_id in the Shifokor table","Merging the two tables"],"a":0,"e":"M:N splits into two 1:N."},
+   {"q":"In an old logbook, deleting the paediatrician’s only appointment also lost the paediatrician’s price. This is…","o":["Deletion anomaly","Insertion anomaly","Update anomaly","Normal case"],"a":0,"e":"Deleting one fact also lost another (unrelated) fact."},
+   {"q":"What must be written down before starting normalisation?","o":["The list of functional dependencies","SQL indexes","User interface","Server configuration"],"a":0,"e":"Normal forms are defined from FDs — without FDs normalisation is guesswork."}]
   </script></div>
 </section>
 
@@ -1198,18 +1198,18 @@ CREATE TABLE chipta AS SELECT chipta_id, reys_kodi, pasport, orindiq, narx FROM 
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Designing a database, creating tables and the relationships between them”</b> (10 hours). In this practical class you complete its first part: for the system in your variant an <b>ER diagram</b> (at least 5–6 entities), a <b>data dictionary</b>, a <b>list of FDs</b> and a justification of 3NF. In the next practical class you will write the CREATE TABLE script from this model.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The regional bus station: flights, buses, drivers, passengers, tickets and returns.",
-   "The family clinic: patients, doctors, specialties, appointments, diagnoses and prescriptions.",
-   "Universitet axborot-resurs markazi: kitoblar, mualliflar (M:N), nusxalar, o‘quvchilar, berish va qaytarish.",
-   "Marketplace sales cabinet: vendors, products, categories, orders and rows of orders.",
-   "The HEMIS module includes students, groups, subjects, teachers, curriculum, and grades.",
-   "Fitness club: members, subscription types, coaches, schedule of workouts, visits.",
-   "The hotel: rooms, room types, guests, bookings, fees and amenities.",
-   "Delivery of food: restaurants, menus, customers, couriers, orders, the composition of the order.",
-   "The driving school: students, groups, instructors, cars, practical driving lessons, exams.",
-   "The pharmacy network: branches, drugs, manufacturers, lots (expiration date), and sales.",
-   "The city transport card: the cards, owners, additions, validators, directions and transactions.",
-   "It's the center of courses: courses, modules, teachers, audience, groups, fees, certificates."]
+  ["Regional bus station: trips, buses, drivers, passengers, tickets, refunds.",
+   "Family polyclinic: patients, doctors, specialties, appointments, diagnoses, prescriptions.",
+   "University information resource centre: books, authors (M:N), copies, readers, lending and returns.",
+   "Marketplace seller account: sellers, products, categories, orders, order lines.",
+   "HEMIS module: students, groups, subjects, teachers, curriculum, grades.",
+   "Fitness club: members, membership types, trainers, class schedule, visits.",
+   "Hotel: rooms, room types, guests, bookings, payments, extra services.",
+   "Food delivery: restaurants, menu, customers, couriers, orders, order contents.",
+   "Driving school: learners, groups, instructors, cars, practical driving lessons, exams.",
+   "Pharmacy chain: branches, medicines, manufacturers, batches (expiry date), sales.",
+   "City transport card: cards, holders, top-ups, validators, routes, transactions.",
+   "IT course centre: courses, modules, teachers, trainees, groups, payments, certificates."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1429,7 +1429,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1552,7 +1552,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

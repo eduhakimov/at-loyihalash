@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Say the definition yourself first, then open the card.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Talab (requirement)","d":"Foydalanuvchi muammosini hal qilish yoki maqsadga erishish uchun tizim bajarishi kerak bo‘lgan funksiya yoki u ega bo‘lishi kerak bo‘lgan xususiyat; shartnoma yoki standartni bajarish uchun zarur shart."},
-   {"t":"Biznes talabi","d":"The organizational goal: Reducing waiting time at the registration from 40 minutes to 10 minutes."},
-   {"t":"Foydalanuvchi talabi","d":"The task that the user should be able to do using the system: The patient can make a doctor's appointment online."},
-   {"t":"Funksional talab","d":"What the system needs to do: log in, process, exit, act. The system creates a QR card after payment."},
-   {"t":"Nofunksional talab","d":"Tizim QANDAY darajada ishlashi kerakligi — sifat atributi: unumdorlik, ishonchlilik, xavfsizlik, foydalanuvchanlik va h.k."},
-   {"t":"Cheklov (constraint)","d":"Condition limiting the project's decisions: data will be stored on servers located in Uzbekistan, PostgreSQL will be used."},
-   {"t":"User story","d":"The short form of the username for a claim is: [Role] I want to make [effort], so that [benefit]."},
-   {"t":"The acceptance criteria","d":"Conditions to verify that a request has been fulfilled. It is often written in the form Given/When/Then."},
-   {"t":"MoSCoW","d":"Prioritize: Must , Should , Could , Won ' t this time ."},
-   {"t":"The traceability matrix (RTM)","d":"Requirements Traceability Matrix A table that links each requirement to its source, project elements and tests."}
+   {"t":"Requirement","d":"A function the system must perform, or a property it must have, so that a user can solve a problem or reach a goal; a condition needed to meet a contract or standard."},
+   {"t":"Business requirement","d":"An organisation-level goal: “reduce the waiting time at reception from 40 minutes to 10”."},
+   {"t":"User requirement","d":"A task the user must be able to do with the system: “a patient can book a doctor online”."},
+   {"t":"Functional requirement","d":"WHAT the system must do: input, processing, output, behaviour. “The system creates a QR ticket after payment”."},
+   {"t":"Non-functional requirement","d":"HOW WELL the system must work, a quality attribute: performance, reliability, security, usability and so on."},
+   {"t":"Constraint","d":"A condition that limits design decisions: “data is stored on servers in Uzbekistan”, “PostgreSQL is used”."},
+   {"t":"User story","d":"A short way of writing a requirement from the user's point of view: “As a [role], I want to [action] so that [benefit]”."},
+   {"t":"Acceptance criteria","d":"Conditions for checking that a requirement is met. Often written as Given/When/Then."},
+   {"t":"MoSCoW","d":"A prioritisation method: Must (mandatory), Should (needed), Could (nice to have), Won’t (not this time)."},
+   {"t":"Requirements traceability matrix (RTM)","d":"Requirements Traceability Matrix: a table linking each requirement to its source, design elements and tests."}
   ]
   </script></div>
 </section>
@@ -741,13 +741,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m04-lint'); if(!w) return;
-    var STEM=['tez','tezkor','qulay','oson','sodda','yaxshi','chiroyli','zamonaviy','tushunarli','ishonchli','xavfsiz','samarali','optimal','maqbul','katta','kichik','ko‘p','kam','yetarli','moslashuvchan','intuitiv','kuchli','barqaror','universal'];
-    var NUMOK=['kam','ko‘p','katta','kichik','tez'];
+    var STEM=['tez','tezkor','qulay','oson','sodda','yaxshi','chiroyli','zamonaviy','tushunarli','ishonchli','xavfsiz','samarali','optimal','maqbul','katta','kichik','many','kam','yetarli','moslashuvchan','intuitiv','kuchli','barqaror','universal'];
+    var NUMOK=['kam','many','katta','kichik','tez'];
     var SUF=['','roq','ligi','lik','gina','dir','lar','li','ligini','ligida'];
-    var PHR=['imkon qadar','iloji boricha','va hokazo','va boshqalar','va h.k.','va/yoki','kerak bo‘lsa','zarur hollarda','odatda','bir nechta','foydalanuvchiga do‘stona','eng yaxshi','minimal darajada','maksimal darajada','har qanday','qisqa vaqtda','tez orada','user-friendly'];
+    var PHR=['imkon qadar','iloji boricha','and so on','and others','etc.','va/yoki','if necessary','where necessary','odatda','a few','user-friendly','the best','to a minimal degree','to the maximum degree','any','in a short time','tez orada','user-friendly'];
     var UNIT=/\d+([.,]\d+)?\s*(%|foiz|soniya|sekund|s\b|ms|millisekund|daqiqa|soat|kun|hafta|oy|yil|foydalanuvchi|so‘rov|ta|mb|gb|kb|marta|qadam|bosish|ball|so‘m|belgi|yozuv|tranzaksiya|tps|rps)/i;
     var ACT=/(tizim|foydalanuvchi|xaridor|talaba|o‘qituvchi|admin|administrator|bemor|shifokor|registrator|sotuvchi|kassir|yo‘lovchi|haydovchi|menejer|dekan|ilova|server)/i;
-    var EX=[['Noaniq','The system must be fast and convenient.'],['«va hokazo»','The search should be as good as possible, there should be filters and so on.'],['Two requirements in one','The student should be able to view the grades and export them to PDF.'],['Xavfsizlik','Make the site secure.'],['Yaxshi namuna','A student can see the current semester grades in less than 2 seconds on 95% of mobile applications.']];
+    var EX=[['Vague','The system must be fast and convenient.'],['“and so on”','The search should give the best possible results, have filters and so on.'],['Two requirements in one','A student must be able to view their grades and export them to PDF.'],['Security','The site should be secure.'],['Good example','A student can view the current semester\'s grades in the mobile app in under 2 seconds in 95% of requests.']];
     var ex=w.querySelector('.m04-ex'), ta=w.querySelector('.m04-in');
     EX.forEach(function(e){ var b=document.createElement('button'); b.type='button'; b.textContent=e[0]; b.addEventListener('click',function(){ ta.value=e[1]; run(); }); ex.appendChild(b); });
     function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -759,17 +759,17 @@ code{color:var(--accent)}
       R.sort(function(a,b){return a[0]-b[0];}); var C=[], last=-1; R.forEach(function(r){ if(r[0]>=last){ C.push(r); last=r[1]; } });
       var h='', p=0; C.forEach(function(r){ h+=esc(t.slice(p,r[0]))+'<mark>'+esc(t.slice(r[0],r[1]))+'</mark>'; p=r[1]; }); h+=esc(t.slice(p));
       var um=t.match(UNIT); if(um){ h=h.replace(esc(um[0]),'<mark class="u">'+esc(um[0])+'</mark>'); }
-      w.querySelector('.m04-hl').innerHTML=h||'<i>Bo‘sh</i>';
+      w.querySelector('.m04-hl').innerHTML=h||'<i>Empty</i>';
       var ck=[], sc=100;
-      if(C.length){ ck.push(['n','Noaniq so‘zlar: «'+C.map(function(r){return t.slice(r[0],r[1]);}).join('», «')+'Replace them with a measurable condition.']); sc-=Math.min(50,C.length*18); } else ck.push(['y','No definite word was found.']);
-      if(um) ck.push(['y','It has a unit:'+um[0]+'can check the request.']); else { ck.push(['n','There\'s no number or measurement, but there is a qualitative requirement: how much? under what conditions? (e.g., less than 2 seconds in 95% of queries).']); sc-=25; }
-      if(ACT.test(t)) ck.push(['y','The subject is specified (who or what will do it).']); else { ck.push(['w','It\'s not clear who will do it: start with Service ... or Student ....']); sc-=10; }
+      if(C.length){ ck.push(['n','Vague words: “'+C.map(function(r){return t.slice(r[0],r[1]);}).join('», «')+'”. Replace them with a measurable condition.']); sc-=Math.min(50,C.length*18); } else ck.push(['y','No vague words found.']);
+      if(um) ck.push(['y','There is a unit of measurement: “'+um[0]+'”, so the requirement can be checked.']); else { ck.push(['n','There is no number or unit. For a quality requirement ask: how much? under what conditions? (for example, “under 2 seconds in 95% of requests”).']); sc-=25; }
+      if(ACT.test(t)) ck.push(['y','The subject is stated (who or what performs it).']); else { ck.push(['w','It is unclear who performs it: start with “The system …” or “The student …”.']); sc-=10; }
       var vaN=(lo.match(/\sva\s/g)||[]).length, fe=(lo.match(/(oladi|olishi|qiladi|beradi|yuboradi|ko‘radi|kerak|lozim|shart)/g)||[]).length;
-      if(vaN>0 && fe>=2){ ck.push(['w','There are several actions associated with and , which may be two separate requirements (atomicity).']); sc-=15; } else ck.push(['y','The demand seems atomic.']);
-      if(t.trim().length<25){ ck.push(['w','Too short context (conditions, boundary values) may be missing.']); sc-=10; }
+      if(vaN>0 && fe>=2){ ck.push(['w','There are several actions joined by “va” (and); perhaps these are two separate requirements (atomicity).']); sc-=15; } else ck.push(['y','The requirement looks atomic.']);
+      if(t.trim().length<25){ ck.push(['w','Very short: the context (conditions, limit values) may be missing.']); sc-=10; }
       sc=Math.max(0,sc);
       w.querySelector('.m04-ck').innerHTML=ck.map(function(c){ return '<div class="'+c[0]+'">'+(c[0]==='y'?':ik-ok: ':(c[0]==='n'?':ik-yoq: ':':ik-ogoh: '))+c[1]+'</div>'; }).join('');
-      w.querySelector('.m04-score').textContent='Sifat: '+sc+'/100';
+      w.querySelector('.m04-score').textContent='Quality: '+sc+'/100';
     }
     w.querySelector('.m04-go').addEventListener('click',run);
     run();
@@ -827,23 +827,23 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m04-fn'); if(!w) return;
-    var Q=['Unumdorlik','Moslik','Foydalanuvchanlik','Ishonchlilik','Xavfsizlik','Qo‘llab-quvvatlanuvchanlik','Ko‘chiriluvchanlik'];
+    var Q=['Unumdorlik','Match','Foydalanuvchanlik','Reliability','Security','Maintainability','Portability'];
     var R=[
-      ['The buyer can add the product to a basket and change the amount in the basket.','F','','The behavior of the system is functional.'],
-      ['The catalog page loads faster than 1.5 seconds in 95% of requests.','NF','Unumdorlik','Behavior in time.'],
-      ['The system is available 99.9% of the time.','NF','Ishonchlilik','Mavjudlik — ishonchlilikning sub-xarakteristikasi (25010:2011).'],
-      ['The card number is not stored in the system, but only the payment provider\'s token.','NF','Xavfsizlik','Maxfiylik talabi.'],
-      ['The seller downloads the monthly sales report for their products in an Excel file.','F','','Definite function report creation and export.'],
-      ['A new user can place their first order without instructions in 3 minutes.','NF','Foydalanuvchanlik','Flexibility and ease of use.'],
-      ['The mobile app is compatible with Android 9+ and iOS 15+.','NF','Ko‘chiriluvchanlik','Adaptability to different environments.'],
-      ['Adding a new payment provider does not require changing the code of existing modules.','NF','Qo‘llab-quvvatlanuvchanlik','Variability and modularity.'],
-      ['Orders are exchanged via JSON API, which is agreed with the delivery service partner systems.','NF','Moslik','Interoperability with other systems .'],
-      ['Once the payment is confirmed, the system sends an SMS to the customer with the order number.','F','','The reaction of the system is functional.'],
-      ['The administrator can block the violating product.','F','','Role-dependent function']
+      ['A buyer can add a product to the cart and change the quantity in the cart.','F','','System behaviour is functional.'],
+      ['The catalogue page loads in under 1.5 seconds in 95% of requests.','NF','Unumdorlik','Time behaviour.'],
+      ['The system is available 99.9% of the time in a year.','NF','Reliability','Availability is a sub-characteristic of reliability (25010:2011).'],
+      ['The card number is not stored in the system, only the payment provider\'s token.','NF','Security','A confidentiality requirement.'],
+      ['A seller downloads a monthly sales report on their products as an Excel file.','F','','A specific function: creating and exporting a report.'],
+      ['A new user can place a first order in 3 minutes without instructions.','NF','Foydalanuvchanlik','Learnability and ease of use.'],
+      ['The mobile app runs on Android 9+ and iOS 15+ devices.','NF','Portability','Adaptability to different environments.'],
+      ['Adding a new payment provider does not require changing the code of existing modules.','NF','Maintainability','Modifiability and modularity.'],
+      ['Orders are exchanged with partner delivery services\' systems through an agreed JSON API.','NF','Match','Working together with other systems (interoperability).'],
+      ['Once payment is confirmed, the system sends the buyer an SMS with the order number.','F','','The system\'s reaction is functional.'],
+      ['An administrator can block a product that breaks the rules.','F','','A role-based function.']
     ];
     var list=w.querySelector('.m04-list'), st=[];
     R.forEach(function(r,i){ st[i]={t:'',q:''}; var d=document.createElement('div'); d.className='m04-r';
-      var o='<option value="">xarakteristika…</option>'; Q.forEach(function(q){o+='<option>'+q+'</option>';});
+      var o='<option value="">characteristic…</option>'; Q.forEach(function(q){o+='<option>'+q+'</option>';});
       d.innerHTML='<div class="tx">'+(i+1)+'. '+r[0]+'</div><button type="button" data-t="F">FR</button><button type="button" data-t="NF">NFR</button><select disabled>'+o+'</select>';
       var sel=d.querySelector('select');
       d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on','nf');}); b.classList.add('on'); var t=b.getAttribute('data-t'); if(t==='NF') b.classList.add('nf'); st[i].t=t; sel.disabled=(t!=='NF'); if(t!=='NF'){ sel.value=''; st[i].q=''; } d.classList.remove('ok','no'); }); });
@@ -853,8 +853,8 @@ code{color:var(--accent)}
       var ok=0, half=0; list.querySelectorAll('.m04-r').forEach(function(d,i){ var r=R[i], s=st[i], g=(s.t===r[1]&&(r[1]==='F'||s.q===r[2])), hg=(s.t===r[1]);
         if(g) ok++; else if(hg) half++;
         d.classList.toggle('ok',g); d.classList.toggle('no',!g); var sm=d.querySelector('small'); if(sm) sm.remove(); var m=document.createElement('small');
-        m.textContent=(g?'To‘g‘ri. ':'Javob: '+(r[1]==='F'?'FR':'NFR — '+r[2])+'. ')+r[3]; d.querySelector('.tx').appendChild(m); });
-      w.querySelector('.m04-out').innerHTML='To‘liq to‘g‘ri: <b>'+ok+' / '+R.length+'</b>'+(half?' (yana '+half+' type is true, characteristic false)':'')+'.';
+        m.textContent=(g?'Correct. ':'Answer: '+(r[1]==='F'?'FR':'NFR — '+r[2])+'. ')+r[3]; d.querySelector('.tx').appendChild(m); });
+      w.querySelector('.m04-out').innerHTML='Completely correct: <b>'+ok+' / '+R.length+'</b>'+(half?' (another '+half+' with the correct type but the wrong characteristic)':'')+'.';
     });
   })();
   </script>
@@ -873,10 +873,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Remember</span><p>Writing “in 95% of requests” (the 95th percentile, p95) is more honest than an average: even if the average is 1 second, every 20th user may be waiting 10 seconds.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.2"><script type="application/json">
-  [{"s":"The system sends a notification to the doctor when an admission is canceled.","a":true,"e":"The system's response to a given event."},
-   {"s":"Mavjudlik (availability) ISO/IEC 25010:2011 da xavfsizlik xarakteristikasiga kiradi.","a":false,"e":"Availability is a sub-characteristic of reliability."},
-   {"s":"Make the app beautiful Well-written nonfunctional requirement.","a":false,"e":"It's not measurable or verifiable. Replace it with, for example, the result of a design compatibility or usability test."},
-   {"s":"Data is stored on servers located in Uzbekistan.","a":true,"e":"Restricts project decisions (hosting selection)."}]
+  [{"s":"“The system notifies the doctor when an appointment is cancelled” is a functional requirement.","a":true,"e":"The system's reaction to a particular event."},
+   {"s":"In ISO/IEC 25010:2011 availability belongs to the security characteristic.","a":false,"e":"Availability is a sub-characteristic of reliability."},
+   {"s":"“The app should be beautiful” is a well-written non-functional requirement.","a":false,"e":"It cannot be measured or checked. Replace it, for example, with compliance with a design system or a usability test result."},
+   {"s":"“Data is stored on servers in Uzbekistan” is a constraint.","a":true,"e":"It limits design decisions (the choice of hosting)."}]
   </script></div>
 </section>
 
@@ -886,7 +886,7 @@ code{color:var(--accent)}
 
   <h3>The requirements engineering process</h3>
   <div class="w-order" data-title="Order the stages of the process" data-desc="Arrange the stages of requirements engineering in the correct sequence."><script type="application/json">
-  ["Identification of stakeholders","Gathering of requirements (elicitation)","Analysis: conflicts, gaps and priorities","Specifications: SRS, user story and acceptance criteria","Validation: verification and approval with the customer","Change management and traceability"]
+  ["Identifying stakeholders","Requirements elicitation","Analysis: conflicts, gaps, priorities","Specification: SRS, user stories, acceptance criteria","Validation: checking and approving with the customer","Change management and traceability"]
   </script></div>
 
   <h3>Stakeholders</h3>
@@ -904,7 +904,7 @@ code{color:var(--accent)}
     <tr><td><b>Brainstorming</b> (brainstorming)</td><td>New ideas</td><td>Unstructured, needs sorting</td><td>An idea for a new product</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Match each situation with a technique"><script type="application/json">
-  [["Find out which payment method is most convenient from thousands of passengers","So‘rovnoma"],["See how the registry actually works, what kind of shortcuts are there","Kuzatish"],["Coordination of conflicting requirements of the Dean, accounting and IT departments","Seminar (JAD)"],["Determination of legal requirements for the storage of medical data","Hujjatlar tahlili"],["The customer says look and see","Prototiplash"],["A deeper understanding of the goals and challenges faced by the chief medical officer","Intervyu"]]
+  [["Finding out which payment method is convenient for thousands of passengers","Survey"],["Seeing how the registrar actually works and what workarounds exist","Observation"],["Reconciling conflicting requirements of the dean's office, accounting and the IT department","Seminar (JAD)"],["Identifying legal requirements for storing medical data","Document analysis"],["When the customer says “you'll understand when you see it”","Prototyping"],["Understanding the chief physician's goals and problems in depth","Interview"]]
   </script></div>
 
   <h3>User stories and acceptance criteria</h3>
@@ -957,7 +957,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m04-msc'); if(!w) return;
     var CAP=48;
-    var I=[['Search for flights by city and date',5,'M','You cannot buy a ticket without searching.'],['Payment by Click',8,'M','The core value of MVP is online shopping.'],['Receiving QR-cards after payment',5,'M','A passenger cannot board a bus without a ticket.'],['Scan the QR card in the driver app',5,'M','If you can\'t verify the ticket, the system won\'t work.'],['Admin: entering flight schedules',5,'M','If you don\'t have sales, you don\'t have anything to sell.'],['Select a seat from the bus schedule',8,'S','It\'s important, but a temporary seat can be assigned automatically.'],['Return of ticket and refund',5,'S','Muhim; birinchi oylarda qo‘lda (kassa orqali) bajarish mumkin.'],['Interface in Uzbek and Russian',3,'S','It\'s important for the audience, but you might start with one language in the first few weeks.'],['SMS notification 2 hours before departure',3,'C','It\'s useful, but it works without you.'],['Program of bonus points',8,'C','A loyalty program is a good idea for future releases.'],['Buying tickets via the voice assistant',13,'W','Value and MVP are independent of purpose.']];
+    var I=[['Searching trips by city and date',5,'M','You cannot sell a ticket without search.'],['Online payment (Payme / Click)',8,'M','The main value of the MVP is buying online.'],['Receiving a QR ticket after payment',5,'M','A passenger cannot board the bus without a ticket.'],['Scanning the QR ticket in the driver\'s app',5,'M','If a ticket cannot be checked, the system does not work.'],['Admin: entering the trip timetable',5,'M','Without trips there is nothing to sell.'],['Choosing a seat from the bus layout',8,'S','Important, but for a while the seat can be assigned automatically.'],['Ticket return and refund',5,'S','Important; in the first months it can be done manually (at the ticket office).'],['Interface in Uzbek and Russian',3,'S','Important for the audience, but the first weeks can start with one language.'],['SMS reminder 2 hours before the trip',3,'C','Useful, but the system works without it.'],['Bonus points programme',8,'C','A loyalty programme is a good idea for later releases.'],['Buying a ticket through a voice assistant',13,'W','Expensive and unrelated to the goal of the MVP.']];
     var list=w.querySelector('.m04-list'), v=[];
     I.forEach(function(it,i){ v[i]=''; var d=document.createElement('div'); d.className='m04-it';
       d.innerHTML='<div class="nm">'+it[0]+'</div><span class="sp">'+it[1]+' SP</span><button type="button" data-v="M">M</button><button type="button" data-v="S">S</button><button type="button" data-v="C">C</button><button type="button" data-v="W">W</button>';
@@ -968,13 +968,13 @@ code{color:var(--accent)}
       var m=sum('M'), s=sum('S'), c=sum('C');
       w.querySelector('.m04-cap .m').style.width=Math.min(100,m*100/CAP)+'%'; w.querySelector('.m04-cap .m').textContent=m?'M '+m:'';
       w.querySelector('.m04-cap .s').style.width=Math.max(0,Math.min(100-m*100/CAP,s*100/CAP))+'%'; w.querySelector('.m04-cap .s').textContent=s?'S '+s:'';
-      var msg='Must: '+m+' SP ('+Math.round(m*100/CAP)+'%), Should: '+s+' SP, Could: '+c+' SP. Sig‘im: '+CAP+' SP.';
-      if(m>CAP) msg+=' Must capacity exceeded release not possible!'; else if(m>CAP*0.6) msg+=' Must be more than 60% very low reserve.'; if(m+s>CAP) msg+=' Must + Should not hold: Part of should goes to the next release.';
+      var msg='Must: '+m+' SP ('+Math.round(m*100/CAP)+'%), Should: '+s+' SP, Could: '+c+' SP. Capacity: '+CAP+' SP.';
+      if(m>CAP) msg+=' Must exceeds capacity: the release cannot be delivered!'; else if(m>CAP*0.6) msg+=' Must is over 60%: too little reserve.'; if(m+s>CAP) msg+=' Must + Should does not fit the capacity: part of Should moves to the next release.';
       w.querySelector('.m04-info').textContent=msg;
     }
     w.querySelector('.m04-chk').addEventListener('click',function(){
       var ok=0; list.querySelectorAll('.m04-it').forEach(function(d,i){ var g=v[i]===I[i][2]; if(g) ok++; d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var e=document.createElement('small'); e.textContent=(g?'Mos. ':'Ekspert: '+I[i][2]+'. ')+I[i][3]; d.querySelector('.nm').appendChild(e); });
-      w.querySelector('.m04-out').innerHTML='Compatibility with expert assessment: <b>'+ok+' / '+I.length+'</b>. Ekspert variantida Must = 28 SP (58%), Should = 16 SP — jami 44 SP, sig‘imga sig‘adi; Could bandlar vaqt qolsa olinadi. Ustuvorlik — muhokama mavzusi: farqli javobingizni argument bilan himoya qila olsangiz, u ham to‘g‘ri bo‘lishi mumkin.';
+      w.querySelector('.m04-out').innerHTML='Match with the expert assessment: <b>'+ok+' / '+I.length+'</b>. In the expert version Must = 28 SP (58%), Should = 16 SP: 44 SP in total, which fits the capacity; Could items are taken if time remains. Priority is a matter for discussion: if you can defend your different answer with arguments, it may also be right.';
     });
     bar();
   })();
@@ -1027,27 +1027,27 @@ code{color:var(--accent)}
     <div><span class="e">:ik-talaba:</span><b>User story</b>“As a student, I want to get a notification when my grades are published, so that I learn them in time”.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Business requirements dictate which buttons in the system work how.","a":false,"e":"Biznes talabi — tashkilot darajasidagi maqsad; tugmaning xatti-harakati — tizim talabi."},
-   {"s":"The letter T in the INVEST criterion means that Testable is verifiable.","a":true,"e":"Each story needs to be checked against acceptance criteria."},
-   {"s":"Prototyping is especially useful when the interface requirements are unclear.","a":true,"e":"The user sees it and makes a definite comment."},
-   {"s":"The W Want in MoSCoW, the most desired requirement.","a":false,"e":"Wonʼt (this time) is a requirement that cannot be met in this release."},
-   {"s":"The traceability matrix indicates which tests need to be updated as demand changes.","a":true,"e":"The RTM links the requirement, project element and test."}]
+  [{"s":"A business requirement specifies how a particular button of the system works.","a":false,"e":"A business requirement is an organisation-level goal; a button's behaviour is a system requirement."},
+   {"s":"The letter “T” in the INVEST criteria stands for “Testable”.","a":true,"e":"Every story must be checkable against acceptance criteria."},
+   {"s":"Prototyping is especially useful when interface requirements are unclear.","a":true,"e":"The user sees it and gives a clear opinion."},
+   {"s":"The “W” in MoSCoW means “Want”, that is, the most wanted requirements.","a":false,"e":"Won’t (this time) means requirements that will not be done in this release."},
+   {"s":"A traceability matrix shows which tests need updating when a requirement changes.","a":true,"e":"An RTM links requirements, design elements and tests."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
-  [{"q":"Reducing the waiting time at the register by 4 times What level of demand is this?","o":["Biznes talabi","Tizim talabi","Cheklov","Qabul mezoni"],"a":0,"e":"Tashkilot maqsadi."},
-   {"q":"Which one is a functional requirement?","o":["The system returns the seat to sale when a ticket is returned","Page opens in 2 seconds","Tizim 99,9% mavjud","The app works on iOS 15+"],"a":0,"e":"Tizimning xatti-harakati."},
-   {"q":"«Yillik mavjudlik ≥ 99,9%» ISO/IEC 25010:2011 ning qaysi xarakteristikasiga tegishli?","o":["Ishonchlilik","Unumdorlik","Ko‘chiriluvchanlik","Foydalanuvchanlik"],"a":0,"e":"Availability is a sub-characteristic of reliability."},
-   {"q":"What is the best written requirement?","o":["The report is generated in less than 5 seconds for up to 10,000 records","The report will be generated quickly","Report as soon as possible","Make reports and more accessible"],"a":0,"e":"Uniform and measurable."},
-   {"q":"What's the best way to see how a registry actually works?","o":["Kuzatish","So‘rovnoma","Aqliy hujum","Hujjatlar tahlili"],"a":0,"e":"Watch shows the hidden steps."},
-   {"q":"What is the correct form of a user story?","o":["[Rol] sifatida men [harakat]ni xohlayman, toki [foyda]","The system performs [function]","If the [condition] is true, then the [result]","[Modul] → [modul]"],"a":0,"e":"Role, purpose and profit."},
-   {"q":"What is the name of the language for Given/When/Then admissions criteria?","o":["Gherkin","UML","BPMN","SQL"],"a":0,"e":"Cucumber and Behave use the tools."},
-   {"q":"According to the DSDM recommendation, how much of the release volume should the mandatory requirements not exceed?","o":["Taxminan 60%","100%","10%","90%"],"a":0,"e":"The rest is for emergencies."},
-   {"q":"The data is stored on servers in Uzbekistan.","o":["Cheklov","Funksional talab","User story","Biznes maqsadi"],"a":0,"e":"A constraint on the project decision."},
-   {"q":"What is the response measure in an attribute scenario?","o":["95% of requests are faster than 2 seconds","Talabalar","Cho‘qqi yuklama","Baholar xizmati"],"a":0,"e":"Source students, environment peak load, artifact service."}]
+  [{"q":"“Cut the waiting time at reception by a factor of 4”: what level of requirement is this?","o":["Business requirement","System requirement","Limitation","Acceptance criterion"],"a":0,"e":"An organisational goal."},
+   {"q":"Which one is a functional requirement?","o":["The system puts a seat back on sale when a ticket is returned","The page opens in 2 seconds","The system is 99.9% available","The app runs on iOS 15+"],"a":0,"e":"The behaviour of the system."},
+   {"q":"Which ISO/IEC 25010:2011 characteristic does “Annual availability ≥ 99.9%” belong to?","o":["Reliability","Performance","Portability","Usability"],"a":0,"e":"Availability is a sub-characteristic of reliability."},
+   {"q":"Which requirement is written best?","o":["A report of up to 10,000 records is generated in under 5 seconds","The report is generated quickly","The report should be as fast as possible","Reports and so on should be convenient"],"a":0,"e":"Unambiguous and measurable."},
+   {"q":"What is the best method for seeing how the registrar actually works?","o":["Observation","Survey","Brainstorming","Document analysis"],"a":0,"e":"Observation reveals “hidden” steps."},
+   {"q":"What is the correct form of a user story?","o":["As a [role], I want [action] so that [benefit]","The system performs [a function]","If [condition], then [result]","[Module] → [module]"],"a":0,"e":"Role, goal and benefit."},
+   {"q":"What is the language of acceptance criteria written as Given/When/Then called?","o":["Gherkin","UML","BPMN","SQL"],"a":0,"e":"It is used by the Cucumber and Behave tools."},
+   {"q":"According to the DSDM recommendation, Must requirements should not exceed what share of the release size?","o":["About 60%","100%","10%","90%"],"a":0,"e":"The rest is a reserve against risk."},
+   {"q":"“Data is stored on servers in Uzbekistan” is…","o":["Limitation","Functional requirement","User story","A business goal"],"a":0,"e":"A condition that limits a design decision."},
+   {"q":"In a quality attribute scenario, which is the “response measure”?","o":["95% of requests are faster than 2 seconds","Students","Peak load","The grades service"],"a":0,"e":"The source is students, the environment is peak load, the artefact is the service."}]
   </script></div>
 </section>
 
@@ -1077,7 +1077,7 @@ code{color:var(--accent)}
     <li>Prioritise all requirements by MoSCoW (with story points) and build a traceability matrix for 5 requirements.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: the system"><script type="application/json">
-  ["Electronic book delivery system of the University library","System of allocation of student dormitories","Fitness club subscription and training system","Online ordering system of a pharmacy chain","Application of the city taxi service","Hotel booking system","School electronic diary","Online system for the sale of cinema tickets","The system of autoservice orders","Utility payments portal","Recruitment portal","Food delivery service"]
+  ["University library e-book lending system","Student dormitory allocation system","Fitness club membership and classes system","Online ordering system of a pharmacy chain","City taxi service app","Hotel booking system","School electronic diary","Online cinema ticket sales system","Car service order system","Utility payments portal","Job portal","Food delivery service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1422,7 +1422,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

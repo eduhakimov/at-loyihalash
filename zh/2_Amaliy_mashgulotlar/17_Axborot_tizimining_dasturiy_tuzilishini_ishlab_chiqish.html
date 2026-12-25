@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "信息系统软件结构的开发", "lead": "需求、图表、数据库模式和界面都已就绪。现在的问题是：代码要分成哪些<b>部分</b>，它们之间如何连接？今天，以电商平台订单系统和诊所为例，你将设计软件结构：C4模型、分层、组件与接口、依赖规则、耦合（coupling）度量以及架构决策记录（ADR）。", "duration": "2 个学时（80 分钟）", "goals": ["在C4模型的上下文、容器和组件层级描述系统", "将组件正确分配到各层（表示、业务逻辑、数据访问、集成）", "找出违反依赖规则的问题以及模块之间的循环依赖", "计算传入/传出耦合及不稳定性（I = Ce/(Ca+Ce)）度量", "根据具体情况有依据地选择分层单体、模块化单体或微服务架构", "为自己的项目编写组件图和ADR文档"], "plan": ["信息系统软件结构的开发"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "atl", "title": "信息系统软件结构的开发", "lead": "需求、图表、数据库模式和界面都已就绪。现在的问题是：代码要分成哪些<b>部分</b>，它们之间如何连接？今天，以电商平台订单系统和诊所为例，你将设计软件结构：C4模型、分层、组件与接口、依赖规则、耦合（coupling）度量以及架构决策记录（ADR）。", "duration": "2课时（80分钟）", "goals": ["在C4模型的上下文、容器和组件层级描述系统", "将组件正确分配到各层（表示、业务逻辑、数据访问、集成）", "找出违反依赖规则的问题以及模块之间的循环依赖", "计算传入/传出耦合及不稳定性（I = Ce/(Ca+Ce)）度量", "根据具体情况有依据地选择分层单体、模块化单体或微服务架构", "为自己的项目编写组件图和ADR文档"], "plan": ["信息系统软件结构的开发"], "file": "17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">描述软件结构时使用的 8 个术语。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Komponent (component)","d":"具有明确的功能，通过界面提供服务并可更换的程序部分： <b>订单服务</b>, <b>连续适配器</b>."},
-   {"t":"Interfeys (shartnoma)","d":"Komponent tashqariga beradigan operatsiyalar to‘plami: <code>tolov_yarat(summa, buyurtma_id)</code>. Ichki tuzilish yashiriladi (inkapsulyatsiya)."},
-   {"t":"有层架构 （layered）","d":"代码按职责分为层次：演示 → 业务逻辑 → 数据访问. 关联性只从上到下."},
-   {"t":"依赖性规则","d":"下层不知道上层的存在.如果存储库调用控制器，则有违规行为."},
-   {"t":"连接和凝聚力","d":"Coupling — modullar orasidagi bog‘liqlik darajasi (kam bo‘lishi kerak); cohesion — modul ichidagi vazifalarning bir-biriga yaqinligi (yuqori bo‘lishi kerak)."},
-   {"t":"不稳定性指标","d":"<code>I = Ce / (Ca + Ce)</code>: Ce — modul bog‘liq bo‘lgan tashqi modullar, Ca — unga bog‘liq modullar. I = 0 — barqaror (ko‘pchilik unga tayanadi), I = 1 — beqaror."},
-   {"t":"C4 modeli","d":"构建架构的4个层次： Context （系统和外部世界）， Container （应用程序，数据库）， Component （容器中的组件）， Code （类）."},
-   {"t":"ADR （架构决策记录）","d":"建筑决策的概述：背景，决定，考虑的选择，后果. 为什么我们这样做？"}
+   {"t":"组件（component）","d":"职责明确、通过接口提供服务、可被替换的程序部分：<b>BuyurtmaXizmati</b>、<b>TolovAdapteri</b>。"},
+   {"t":"接口（契约）","d":"组件对外提供的一组操作：<code>tolov_yarat(summa, buyurtma_id)</code>。内部结构被隐藏（封装）。"},
+   {"t":"分层架构（layered）","d":"代码按职责分层：表示层 → 业务逻辑层 → 数据访问层。依赖只能自上而下。"},
+   {"t":"依赖规则（dependency rule）","d":"下层对上层一无所知。如果仓储（repository）调用控制器，规则就被破坏了。"},
+   {"t":"耦合与内聚（coupling / cohesion）","d":"Coupling（耦合）是模块之间的依赖程度（应当低）；cohesion（内聚）是模块内部任务的相关程度（应当高）。"},
+   {"t":"不稳定性度量（instability）","d":"<code>I = Ce / (Ca + Ce)</code>：Ce 是该模块依赖的外部模块数，Ca 是依赖它的模块数。I = 0 稳定（很多模块依赖它），I = 1 不稳定。"},
+   {"t":"C4 模型","d":"从 4 个层次描述架构：Context（系统与外部世界）、Container（应用、数据库）、Component（容器内部的组成部分）、Code（类）。"},
+   {"t":"ADR（Architecture Decision Record，架构决策记录）","d":"对架构决策的简要记录：背景、决策、考虑过的备选方案、后果。它回答“当初为什么这么做？”。"}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">MVC 在哪里？</span><p>MVC（Model–View–Controller）是<b>表示层内部</b>的一种模式：它把用户界面与数据模型分开。而分层架构划分的是整个系统。在许多 Web 框架（Django、Laravel、Spring MVC）中，“Controller”位于表示层，“Model”则与业务层和数据层相衔接。</p></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"微服务总是比单一的架构更好.","a":false,"e":"微服务增加了操作的复杂性.对于一个小团队和普通行业来说，一个精心设计的单元体通常是最好的选择."},
-   {"s":"在层次架构中，数据访问层不应该调用呈现层的类.","a":true,"e":"这违反了相关性规则：下层不知道上层在做什么."},
-   {"s":"Beqarorlik I = 1 bo‘lgan modul — yomon modul.","a":false,"e":"I = 1 — modul boshqalarga tayanadi, unga hech kim tayanmaydi (masalan, UI). Bu tabiiy. Muammo — ko‘pchilik tayanadigan modulning beqaror bo‘lishi."},
-   {"s":"在ADR中，只记录选项的结果，而不是被拒绝的结果.","a":false,"e":"其他选择和他们被拒绝的原因： ADR 最有价值的一部分是，我们为什么不做微服务呢？"}]
+  [{"s":"微服务架构总是优于单体架构。","a":false,"e":"微服务会增加运维复杂度。对小团队和简单领域，结构良好的单体往往是更合适的选择。"},
+   {"s":"在分层架构中，数据访问层不应调用表示层的类。","a":true,"e":"这违反依赖规则：下层不知道上层。"},
+   {"s":"不稳定性 I = 1 的模块是糟糕的模块。","a":false,"e":"I = 1 表示模块依赖别人而没有模块依赖它（如 UI），这很正常。问题在于被许多模块依赖的模块不稳定。"},
+   {"s":"ADR 只记录选定的方案，不记录被否决的方案。","a":false,"e":"备选方案及其被否决的原因是 ADR 中最有价值的部分：一年后“当初为什么没用微服务？”的答案就在这里。"}]
   </script></div>
 </section>
 
@@ -799,7 +799,7 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-lay'); if(!w) return;
-    var LAY=['Taqdimot','Biznes-mantiq','Ma’lumotlarga kirish','Integratsiya (adapterlar)'];
+    var LAY=['表示','Biznes-mantiq','数据访问','集成（适配器）'];
     var CASES=[
       {nom:'Marketpleys',c:[['BuyurtmaKontrolleri',0],['SavatchaSahifasi',0],['BuyurtmaXizmati',1],['ChegirmaQoidalari',1],['BuyurtmaOmbori',2],['MahsulotOmbori',2],['PaymeAdapter',3],['SmsAdapter',3]],
        d:[[0,2],[1,0],[2,3],[2,4],[2,5],[2,6],[4,0],[5,1],[2,7]]},
@@ -824,11 +824,11 @@ print(xizmat.rasmiylashtir(102, 5000))
       tabs.innerHTML=''; CASES.forEach(function(c,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' on':''); b.textContent=c.nom; b.onclick=function(){ cur=k; place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); }; tabs.appendChild(b); });
       pool.innerHTML=''; var left=0;
       CASES[cur].c.forEach(function(c,i){ if(place[i]==null){ left++; var b=chip(i); b.onclick=function(e){ e.stopPropagation(); sel=(sel===i?null:i); render(); }; pool.appendChild(b); } });
-      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">所有组件都安装了  点击查看</span>';
+      if(!left) pool.innerHTML='<span style="color:var(--muted);font-size:.88rem">所有组件已放置完毕——请点击“检查”。</span>';
       lays.innerHTML='';
       LAY.forEach(function(l,k){ var d=document.createElement('div'); d.className='a17-L'; d.innerHTML='<h5>'+l+'</h5>';
         CASES[cur].c.forEach(function(c,i){ if(place[i]===k){ var b=chip(i); b.onclick=function(e){ e.stopPropagation(); delete place[i]; checked=false; render(); }; d.appendChild(b); } });
-        d.onclick=function(){ if(sel==null){ fb.textContent='首先，请选择上面的一个组件.'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
+        d.onclick=function(){ if(sel==null){ fb.textContent='请先从上方选择一个组件。'; return; } place[sel]=k; sel=null; checked=false; fb.textContent=''; render(); };
         lays.appendChild(d); });
       draw();
     }
@@ -840,7 +840,7 @@ print(xizmat.rasmiylashtir(102, 5000))
       if(ok<C.c.length){ checked=false; fb.innerHTML=msg.join('<br>'); draw(); return; }
       checked=true; draw();
       var v=C.d.filter(function(e){ return C.c[e[1]][1]<C.c[e[0]][1]; }).map(function(e){ return C.c[e[0]][0]+' → '+C.c[e[1]][0]; });
-      fb.innerHTML=':ik-ok: Joylashuv to‘g‘ri! Endi diagrammaga qarang: '+v.length+' ta 相关性是向上的 （红色）：<br>'+v.join('<br>')+'<br><b>修复想法：</b> 下层不会直接调用上层，而是通过接口 （端口） 或事件传递信息.';
+      fb.innerHTML=':ik-ok: 摆放正确！现在看一下图： '+v.length+' 条依赖指向上方（红色）：<br>'+v.join('<br>')+'<br><b>修正思路：</b>下层不直接调用上层，而是通过接口（port）或事件（event）发出通知。';
     };
     w.querySelector('.a17-rst').onclick=function(){ place={}; sel=null; checked=false; fb.textContent=''; sc.textContent=''; render(); };
     render();
@@ -868,26 +868,26 @@ print(xizmat.rasmiylashtir(102, 5000))
   <script>
   (function(){
     var w=document.getElementById('a17-adv'); if(!w) return;
-    var P=[['jamoa','程序员人数 （单位）',2,60,6,''],['jamoalar','独立团队的数量',1,10,1,''],['murakkab','领域复杂性 （模块数）',1,30,6,''],['farq','分量负载的差异 （1 是平面，5 是非常不同的）',1,5,2,''],['muddat','截至第一个版本的时间 （月）',1,24,4,''],['devops','DevOps 经验 （不到 1 年，5 年）',1,5,2,'']];
+    var P=[['jamoa','开发人员数量（团队）',2,60,6,''],['jamoalar','独立团队数量',1,10,1,''],['murakkab','领域复杂度（模块数量）',1,30,6,''],['farq','各部分负载差异（1 — 均匀，5 — 差异很大）',1,5,2,''],['muddat','首版上线期限（月）',1,24,4,''],['devops','DevOps 经验（1 — 无，5 — 很强）',1,5,2,'']];
     var v={}; var sl=w.querySelector('.a17-sl');
     P.forEach(function(p){ v[p[0]]=p[4]; var d=document.createElement('div'); d.className='a17-s'; d.innerHTML='<label>'+p[1]+'<input type="range" min="'+p[2]+'" max="'+p[3]+'" value="'+p[4]+'"></label><span class="a17-v">'+p[4]+'</span>'; var r=d.querySelector('input'); r.oninput=function(){ v[p[0]]=+r.value; d.querySelector('.a17-v').textContent=r.value; upd(); }; sl.appendChild(d); });
     function cl(x){ return Math.max(0,Math.min(100,Math.round(x))); }
     function upd(){
       var s={
-        'Qatlamli monolit': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
-        'Modulli monolit': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
+        '分层单体': 90 - v.jamoa*1.2 - v.murakkab*1.8 - (v.jamoalar-1)*8 - (v.farq-1)*6 + (12-v.muddat)*1.5,
+        '模块化单体': 70 + Math.min(v.murakkab,20)*1.2 - Math.max(0,v.jamoalar-3)*7 - (v.farq-1)*4 + Math.min(v.jamoa,25)*0.4,
         'Mikroservislar': 10 + (v.jamoalar-1)*9 + (v.farq-1)*9 + (v.devops-1)*7 + Math.max(0,v.jamoa-20)*0.6 - Math.max(0,6-v.muddat)*5
       };
       var keys=Object.keys(s), best=keys.reduce(function(a,b){ return s[a]>=s[b]?a:b; });
       w.querySelector('.a17-res').innerHTML=keys.map(function(k){ return '<div class="a17-bar'+(k===best?' top':'')+'"><span>'+k+'</span><div class="a17-b"><i style="width:'+cl(s[k])+'%"></i></div><span>'+cl(s[k])+'</span></div>'; }).join('');
       var why=[];
-      if(v.jamoalar>=4) why.push('独立团队多 ， 有利于自主部署');
-      if(v.farq>=4) why.push('零件负载非常不同 ，可能需要单独调整');
-      if(v.devops<=2) why.push('缺乏 DevOps 经验  运行分布式系统会变得昂贵');
-      if(v.muddat<=4) why.push('时间短 简单的配置单位优先');
-      if(v.murakkab>=10) why.push('必须严格设定复杂领域模块的边界');
-      if(!why.length) why.push('参数从一个模块化单体开始，如果需要的话，可以分离模块');
-      w.querySelector('.a17-why').innerHTML='<b>Tavsiya: '+best+'.</b> Asoslar: '+why.join('; ')+'.';
+      if(v.jamoalar>=4) why.push('独立团队多——独立部署有利');
+      if(v.farq>=4) why.push('各部分负载差异大——可能需要分别扩容');
+      if(v.devops<=2) why.push('DevOps 经验少——运维分布式系统代价高');
+      if(v.muddat<=4) why.push('期限短——宜用单一的简单部署单元');
+      if(v.murakkab>=10) why.push('领域复杂——需严格划定模块边界');
+      if(!why.length) why.push('各项参数中等——先从模块化单体开始，需要时再拆分模块');
+      w.querySelector('.a17-why').innerHTML='<b>建议： '+best+'。</b> 依据： '+why.join('; ')+'.';
     }
     upd();
   })();
@@ -910,10 +910,10 @@ print(xizmat.rasmiylashtir(102, 5000))
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="提前预见架构带来的后果"><script type="application/json">
-  [{"t":"Sikl","task":"<p>订单模块调用仓库_账户 （以减少剩余），而仓库_帐户则调用订单 （以在剩余结束时停止订单）.</p>","predict":{"q":"什么是主要的结果？","o":["两个模块实际上变成了一个模块：不能单独修改，测试或分离","没有任何问题","让系统运行更快","只有编译速度会变慢"],"a":0},"result":"循环关系是两个模块接在一起.","why":"Biri o‘zgarsa, ikkinchisi ham qayta sinalishi kerak; ularni alohida xizmatga ajratish imkonsiz.","more":"解决方案：仓库_账户将宣布一个剩余事件，订单会对此进行订阅 （关联是单向的）."},
-   {"t":"SQL kontrollerda","task":"<p>直接在控制器内 <code>SELECT … FROM buyurtma</code> 现在，我们需要在另一个移动应用程序API中找到相同的信息.</p>","predict":{"q":"Nima bo‘ladi?","o":["将 SQL 和业务规则迁移到第二个控制器上 重复和不一致","没有 控制器重用","自动缓存数据库","移动应用程序无法工作"],"a":0},"result":"Kod takrorlanadi; bir joyda qoida o‘zgarsa, ikkinchisi eskicha qoladi.","why":"呈现层也可以作为数据存取和业务逻辑 （凝聚力低，没有层边界）.","more":"So‘rov — omborga (repository), qoidalar — xizmatga; ikkala kontroller ham xizmatni chaqiradi."},
-   {"t":"微服务和交易","task":"<p>订单和付款是两个独立的微服务，每个都有自己的数据库. 付款成功了，但是订单服务失败了.</p>","predict":{"q":"数据的状态如何？","o":["Pul yechilgan, buyurtma yo‘q — nomuvofiqlik; kompensatsiya mexanizmi kerak","两个都会自动取消","返回所有基础交易","可能不是问题"],"a":0},"result":"分布不匹配：一个交易不能覆盖两个数据库.","why":"Mikroservislarda bitta ACID tranzaksiya yo‘q; saga naqshi, qayta urinish va kompensatsiya (pulni qaytarish) loyihalanishi kerak.","more":"这些微服务的隐性成本，当然也会被写入ADR中. 我们将在第18个操作中继续进行消息排序."},
-   {"t":"Barqaror modul","task":"<p><code>umumiy</code> modulidan 12 ta modul foydalanadi (Ca = 12), uning o‘zi hech kimga tayanmaydi (Ce = 0). Dasturchi unga «tezroq bo‘lsin» deb Payme kutubxonasini import qildi.</p>","predict":{"q":"Nima o‘zgaradi?","o":["稳定模块连接到不稳定的外部库  12个模块可能会受到修改的威胁","Hech narsa","只有通用模块会减速","Payme tezlashadi"],"a":0},"result":"Ce从0增加到1，最大的依赖模块变成了外部供应商.","why":"稳定关系原理：一个模块只能依赖比它更稳定的模块.","more":"只有在接口/适配器内才能使用."}]
+  [{"t":"循环","task":"<p>buyurtma 模块调用 ombor_hisobi（用于扣减库存），ombor_hisobi 又调用 buyurtma（库存耗尽时暂停下单）。</p>","predict":{"q":"主要后果是什么？","o":["两个模块实际上合成了一个：无法单独修改、测试或拆分","没有任何问题","系统运行更快","只是编译变慢"],"a":0},"result":"循环依赖——两个模块“粘在一起”了。","why":"改一个，另一个也得重新测试；不可能拆成独立服务。","more":"解决办法：ombor_hisobi 发布“库存耗尽”事件，buyurtma 订阅该事件（依赖变为单向）。"},
+   {"t":"控制器里写 SQL","task":"<p>控制器里直接写了 <code>SELECT … FROM buyurtma</code>。现在移动应用的另一个 API 也需要同样的数据。</p>","predict":{"q":"会发生什么？","o":["SQL 和业务规则被复制到第二个控制器——重复且不一致","没什么——控制器可以复用","数据库自动缓存","移动应用无法运行"],"a":0},"result":"代码重复；一处规则改了，另一处还是旧的。","why":"表示层同时承担了数据访问和业务逻辑（内聚低，层次没有边界）。","more":"查询放入仓储（repository），规则放入服务；两个控制器都调用该服务。"},
+   {"t":"微服务与事务","task":"<p>订单和支付是两个独立的微服务，各有自己的数据库。支付成功了，但订单服务恰在此时宕机。</p>","predict":{"q":"数据处于什么状态？","o":["钱扣了、订单没有——数据不一致，需要补偿机制","两者会自动取消","数据库事务会全部回滚","不可能出问题"],"a":0},"result":"分布式不一致：一个事务无法覆盖两个数据库。","why":"微服务中没有单一的 ACID 事务；必须设计 saga 模式、重试和补偿（退款）。","more":"这就是微服务的“隐性代价”——必须写进 ADR。第18次实践课我们接着讲消息队列。"},
+   {"t":"稳定的模块","task":"<p><code>umumiy</code> 模块被 12 个模块使用（Ca = 12），自身不依赖任何模块（Ce = 0）。程序员“为了快一点”在其中导入了 Payme 库。</p>","predict":{"q":"会有什么变化？","o":["稳定模块绑上了不稳定的外部库——Payme 一变，12 个模块都有风险","什么都没有","只有 umumiy 模块变慢","Payme 变快"],"a":0},"result":"Ce 从 0 变为 1，被依赖最多的模块受制于外部供应商。","why":"稳定依赖原则：模块只应依赖比自己更稳定的模块。","more":"Payme 只应留在 tolov/adapterlar 内部。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -935,22 +935,22 @@ print(xizmat.rasmiylashtir(102, 5000))
   <p class="lead-p">8 道任务，由易到难。第 3–5 题是架构分析的小型“linter”：在实际项目中它们被用作自动检查。</p>
 
   <div class="w-match" data-title="1. 架构的概念与示例"><script type="application/json">
-  [["Taqdimot qatlami","命令控制器：接收并返回 HTTP 请求"],
-   ["Biznes-mantiq qatlami","优惠条件：免费送货超过50万苏姆"],
-   ["数据访问层","订单存储器： 将订单写入数据库并读取"],
-   ["Integratsiya adapteri","PaymeAdapter：与提供者 API 进行对话"],
-   ["Port (interfeys)","TolovPorti: yarat(summa, buyurtma_id)"],
-   ["ADR","答案是：为什么不是微服务，而是模块化单体？"],
-   ["C4 konteyner diagrammasi","移动应用程序，API应用程序，数据库，消息队列和它们之间的联系"]]
+  [["表示层","BuyurtmaKontrolleri：接收 HTTP 请求并返回响应"],
+   ["业务逻辑层","ChegirmaQoidalari：满 500 000 苏姆免配送费"],
+   ["数据访问层","BuyurtmaOmbori：向数据库写入和读取订单"],
+   ["集成适配器","PaymeAdapter：与供应商 API 交互"],
+   ["端口（接口）","TolovPorti: yarat(summa, buyurtma_id)"],
+   ["ADR","回答“为什么选模块化单体而不是微服务？”的文档"],
+   ["C4 容器图","移动应用、API 应用、数据库、消息队列及它们之间的通信"]]
   </script></div>
 
   <div class="w-order" data-title="2. 制定软件结构的步骤"><script type="application/json">
-  ["识别系统边界和外部参与者 （C4背景）",
-   "分离容器 （附属物，基地，队列）",
-   "将主容器分成组件并写出它们的责任",
-   "将组件放置在层中并定义接口",
-   "检查相关性：循环，上升关联，指标",
-   "写入ADR的决定和选择"]
+  ["确定系统边界和外部参与者（C4 上下文）",
+   "划分部署单元——容器（应用、数据库、队列）",
+   "把主容器划分为组件并写明各自职责",
+   "把组件放入各层并定义接口",
+   "检查依赖：循环、向上依赖、度量指标",
+   "把决策和备选方案写入 ADR"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. 依赖指标：Ca、Ce、I" data-desc="第一行为 n（依赖数量），随后是 n 行 “A B”（模块 A 依赖 B，即调用 B）。对每个模块（按名称字母顺序）输出 «modul: Ca=… Ce=… I=…»；I 保留 2 位小数，若 Ca + Ce = 0 则 I = 0。" data-stdin="5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth">
@@ -979,7 +979,7 @@ for m in sorted(modullar):
 import heapq
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"uchburchak sikl"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"takroriy qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nweb api\napi xizmat\nxizmat ombor\napi auth\nxizmat auth","out":"Yig‘ish tartibi: auth, ombor, xizmat, api, web"},{"in":"3\na b\nb c\nc a","out":"Sikl bor","nom":"三角循环"},{"in":"4\nui api\napi db\nui db\nlog db","out":"Yig‘ish tartibi: db, api, log, ui"},{"in":"2\nb a\nb a","out":"Yig‘ish tartibi: a, b","nom":"重复行"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 n = int(input())
@@ -1013,7 +1013,7 @@ else:
 k = int(input())
 qatlam = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"toza arxitektura"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"bir qatlam ichida — qatlam qoidasi buzilmaydi (lekin sikl!)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nUI 1\nService 2\nRepo 3\nPayme 3\n4\nUI Service\nService Repo\nRepo Service\nPayme UI","out":"Repo -> Service (qatlam 3 -> 2)\nPayme -> UI (qatlam 3 -> 1)\nBuzilishlar: 2"},{"in":"3\nA 1\nB 2\nC 3\n2\nA B\nB C","out":"Buzilishlar: 0","nom":"整洁架构"},{"in":"2\nX 2\nY 2\n2\nX Y\nY X","out":"Buzilishlar: 0","nom":"同一层内部——未违反分层规则（但存在循环！）"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1031,19 +1031,19 @@ print("Buzilishlar:", soni)
   </script></div>
 
   <div class="w-quiz" data-title="6. 情境题：架构决策"><script type="application/json">
-  [{"q":"地方诊所： 3个程序员，需要3个月才能运行，负载小且平稳.","o":["层 （或模块） 的单体","20 ta mikroservis","每个屏幕的独立服务器","无服务器功能和5种不同的数据库"],"a":0,"e":"小团队，短时间，单重负载 统的简单性占优势."},
-   {"q":"在Marketplace，目录搜索在促销日上被加载了20次，订单模块几乎没有变化. 有6个团队. 什么样的决定是合理的？","o":["将目录搜索分为可单独排序的服务","将整个系统迁移到一个更强大的服务器","关闭搜索","什么都不做"],"a":0,"e":"根据分离不同载荷的部分和独立集合."},
-   {"q":"在HEMIS，评估规则每年都会改变. 规则应该在哪里？","o":["在业务逻辑层的单独价值规则组件 （可调整）","在每个控制器上","在数据库触发器中分散","在前端 JavaScript 代码中"],"a":0,"e":"变化是便宜的，只要变化发生在一个地方."},
-   {"q":"在公交车站，税务支票系统的API经常发生变化. 你如何保护自己？","o":["隐藏在适配器 （端口 + 适配器） 下","在整个代码中直接使用它的类","复制 API 并将其添加到您的代码中","放弃限制"],"a":0,"e":"Tashqi o‘zgaruvchanlik — adapter ichida; biznes-mantiq barqaror qoladi."},
-   {"q":"在模块化单体中，如何控制模块边界？","o":["架构测试 / linter：自动检查禁止进口","只有口头协议","将所有模块写入一个文件","取消代码检查"],"a":0,"e":"今天的3×5是简单化版的子."}]
+  [{"q":"州门诊部：3 名开发人员，须 3 个月内上线，负载小且均匀。最合适的架构风格是？","o":["分层（或模块化）单体","20 个微服务","每个界面单独一台服务器","Serverless 函数加 5 种不同数据库"],"a":0,"e":"团队小、期限短、负载均匀——单体的简单性更占优势。"},
+   {"q":"某电商平台的目录搜索在促销日负载增至 20 倍，订单模块几乎不变。共有 6 个团队。哪个决定更合理？","o":["把目录搜索拆成可单独扩容的服务","把整个系统迁到一台更强的服务器上","关闭搜索","什么都不做"],"a":0,"e":"负载不同的部分加上独立团队，是拆分的依据。"},
+   {"q":"HEMIS 中评分办法每年都改。规则应放在哪里？","o":["业务逻辑层中单独的“评分规则”组件（可配置）","每个控制器里","分散在数据库触发器中","前端 JavaScript 代码中"],"a":0,"e":"易变的东西集中在一处，修改成本就低。"},
+   {"q":"汽车站的税控小票系统 API 经常变化。如何应对？","o":["用适配器（port + adapter）隔离","在全部代码中直接使用它的类","把 API 复制到自己的代码里","放弃开小票"],"a":0,"e":"外部的变化留在适配器内部；业务逻辑保持稳定。"},
+   {"q":"在模块化单体中怎样控制模块边界？","o":["架构测试 / linter：自动检查被禁止的 import","仅靠口头约定","把所有模块写在一个文件里","取消代码评审"],"a":0,"e":"今天的第 3–5 题就是这类 linter 的简化版。"}]
   </script></div>
 
   <div class="w-tf" data-title="7. 检查依赖规则"><script type="application/json">
-  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"演示 → 商业逻辑：向下，符合规则."},
-   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"数据访问 → 演示：上方，违规."},
-   {"s":"值服务 → SmsPort （接口）， SmsAdapter → SmsPort","a":true,"e":"这两种方法都依赖于抽象化."},
-   {"s":"注意服务 → 医生日程表页面 （调用页面的方法）","a":false,"e":"Biznes-mantiq UI ni bilmasligi kerak; xabar hodisa yoki javob orqali qaytadi."},
-   {"s":"控制器 → 存储 （直接绕过服务）","a":false,"e":"严格的层模型中，禁止跳过该层：规则被绕过.有些项目允许使用ADR进行读取请求."}]
+  [{"s":"QabulKontrolleri → NavbatXizmati","a":true,"e":"表示层 → 业务逻辑层：向下，符合规则。"},
+   {"s":"QabulOmbori → QabulKontrolleri","a":false,"e":"数据访问层 → 表示层：向上，违反规则。"},
+   {"s":"NavbatXizmati → SmsPorti（接口），SmsAdapter → SmsPorti","a":true,"e":"两者都依赖抽象——Dependency Inversion（依赖倒置）。"},
+   {"s":"EslatmaXizmati → ShifokorJadvaliSahifasi（调用页面的方法）","a":false,"e":"业务逻辑不应知道 UI；消息通过事件或返回值传回。"},
+   {"s":"控制器 → 仓储（绕过服务，直接访问）","a":false,"e":"在严格分层模型中禁止“跳层”：规则会被绕过。有些项目通过 ADR 仅对只读查询放行。"}]
   </script></div>
 
   <h3>8. 项目成果：“软件结构”部分</h3>
@@ -1131,7 +1131,7 @@ n = int(input())
 qirralar = [tuple(input().split()) for _ in range(n)]
 # 1) buzilishlar  2) sikl  3) metrikalar
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"marketpleys"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"toza, teng I da alifbo"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"bir qatlamdagi sikl"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nWeb 1\nBuyurtma 2\nTolov 2\nOmbor 3\nPayme 3\n6\nWeb Buyurtma\nBuyurtma Ombor\nBuyurtma Tolov\nTolov Payme\nOmbor Buyurtma\nWeb Tolov","out":"BUZILISH: Ombor -> Buyurtma\nBuzilishlar: 1\nSikl: bor\nEng beqaror: Web (I=1.00)\nEng barqaror: Payme (I=0.00)","nom":"电商平台"},{"in":"4\nUI 1\nCore 2\nDB 3\nLog 3\n3\nUI Core\nCore DB\nCore Log","out":"Buzilishlar: 0\nSikl: yo‘q\nEng beqaror: UI (I=1.00)\nEng barqaror: DB (I=0.00)","nom":"无违规，I 相同时按字母顺序"},{"in":"3\nA 1\nB 1\nC 2\n3\nA B\nB A\nC A","out":"BUZILISH: C -> A\nBuzilishlar: 1\nSikl: bor\nEng beqaror: C (I=1.00)\nEng barqaror: A (I=0.33)","nom":"单层内的循环"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 qatlam = {}
@@ -1189,11 +1189,11 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在一个分层架构中，关联应该是什么方向？","o":["从上层到下层","Quyidan yuqoriga","Istalgan yo‘nalishda","仅在一个层内"],"a":0,"e":"下面的人不知道上面的情况."},
-   {"q":"Modul uchun Ca = 3, Ce = 1. Beqarorlik I = ?","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
-   {"q":"我应该在哪里发布 Payme 的代码？","o":["集成层的适配器，而商业逻辑使用端口接口","Kontrollerga","启动数据库","复制到每个服务"],"a":0,"e":"端口 + 适配器：当你更换提供商时，只会改变适配器."},
-   {"q":"在C4模型中，第二层表示什么？","o":["容器：应用程序，数据库，队列和它们之间的连接","类和方法","Faqat foydalanuvchilarni","服务器空间图"],"a":0,"e":"环境 → 容器 → 组件 → 代码."},
-   {"q":"什么是ADR最有价值的部分？","o":["考虑的替代方案及其拒绝原因","Muallifning ismi","字体和颜色","代码行数"],"a":0,"e":"这就是我们将来重新审视决定的背景."}]
+  [{"q":"分层架构中依赖应朝哪个方向？","o":["从上层到下层","自下而上","任意方向","只在同一层内"],"a":0,"e":"下层不知道上层。"},
+   {"q":"某模块 Ca = 3，Ce = 1。不稳定性 I = ？","o":["0,25","0,75","3","0,33"],"a":0,"e":"I = Ce/(Ca+Ce) = 1/4."},
+   {"q":"与 Payme 对接的代码应放在哪里？","o":["放在集成层的适配器中，业务逻辑使用端口接口","交给控制器","放在数据库触发器中","复制到每个服务里"],"a":0,"e":"端口 + 适配器：更换供应商时只需改适配器。"},
+   {"q":"C4 模型的第二层展示什么？","o":["容器：应用、数据库、队列及它们之间的通信","类和方法","只有用户","机房布局图"],"a":0,"e":"Context → Container → Component → Code。"},
+   {"q":"ADR 中最有价值的部分之一是什么？","o":["考虑过的备选方案及否决原因","作者姓名","字体和颜色","代码行数"],"a":0,"e":"将来重新审视决策时，背景就在这里。"}]
   </script></div>
 </section>
 
@@ -1215,18 +1215,18 @@ print(f"Eng barqaror: {eng_bar} (I={beq(eng_bar):.2f})")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“学习信息系统的软件结构与数据交换的组织”</b>（12 学时）。本次实践课完成第一部分——<b>软件结构</b>（第二部分在实践课 18）。针对您的题目，准备：C4 系统上下文图和容器图、主容器的组件图、组件职责表、依赖分析（Ca/Ce/I）以及一份 ADR。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["公交车站的票务系统：收银台，网上销售，支付，财政支票和司机应用程序.",
-   "临床上排队系统：病名表，医生日程表，短信提醒，护理卡.",
-   "市场：目录，篮子，订单，支付，物流，销售员.",
-   "这是一个类似于HEMIS的系统：学员队伍，课程计划，评估，时间表和报告.",
-   "图书馆系统：目录，送/退，罚款，电子资源.",
-   "酒店的预订系统：房间，预订，付款，入住，清洁服务.",
-   "餐饮服务：餐厅的分类板，客户应用程序，快递应用程序，付款.",
-   "汽车学校：小组，实践课程时间表，考试，学费.",
-   "药房网络：库存，销售，检查处方和供应商.",
-   "健身俱乐部：会员资格，活动时间表，入场费.",
-   "城市交通卡：填写，验证人，费用计算，报告.",
-   "会议系统：注册，演讲回顾，节目，证书."]
+  ["汽车站售票系统：窗口、在线销售、支付、税控小票、司机应用。",
+   "门诊排队系统：预约、医生排班、短信提醒、病历。",
+   "电商平台：商品目录、购物车、订单、支付、物流、卖家中心。",
+   "类似 HEMIS 的系统：学籍、教学计划、成绩评定、课表、报表。",
+   "图书馆系统：目录、借还、罚款、电子资源。",
+   "酒店预订系统：客房、预订、支付、入住、保洁服务。",
+   "外卖配送：餐厅后台、顾客应用、骑手应用、支付。",
+   "驾校：班组、实车课安排、考试、缴费。",
+   "连锁药店：仓库、销售、处方核验、供应商。",
+   "健身俱乐部：会员卡、课程表、入口闸机、支付。",
+   "城市交通卡：充值、验票机、票价计算、报表。",
+   "会议系统：注册、论文评审、日程、证书。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1423,7 +1423,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1437,7 +1437,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1446,7 +1446,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1569,7 +1569,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

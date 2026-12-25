@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "atl", "title": "在数据库中创建表和关联", "lead": "第 8 讲中我们画出了数据库的“图纸”：实体、联系、范式。现在按图纸砌砖：<b>表</b>、它们的<b>字段</b>、<b>键</b>，以及把各表牢牢连接在一起的<b>外键</b>。本课你将在 SQL 中创建带约束的表，在寻键模拟器中找出候选键，并在 CASCADE 模拟器中得到“如果删除会怎样？”的答案。", "duration": "2 个学时（80 分钟）", "goals": ["准确运用关系表（关系）、行、列、域、度和基数等概念", "正确选择表的属性和字段的数据类型", "区分超键、候选键、主键、备用键和外键，并在自然键与代理键之间做出有依据的选择", "创建带有NOT NULL、UNIQUE、CHECK、DEFAULT、PRIMARY KEY和FOREIGN KEY约束的表", "在 SQL 中实现 1:1、1:N 和 M:N 联系", "根据具体情况选择ON DELETE / ON UPDATE动作（RESTRICT、CASCADE、SET NULL）"], "plan": ["数据库中表的概念", "表的字段与键", "建立表之间的联系"], "file": "09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "atl", "title": "在数据库中创建表和关联", "lead": "第 8 讲中我们画出了数据库的“图纸”：实体、联系、范式。现在按图纸砌砖：<b>表</b>、它们的<b>字段</b>、<b>键</b>，以及把各表牢牢连接在一起的<b>外键</b>。本课你将在 SQL 中创建带约束的表，在寻键模拟器中找出候选键，并在 CASCADE 模拟器中得到“如果删除会怎样？”的答案。", "duration": "2课时（80分钟）", "goals": ["准确运用关系表（关系）、行、列、域、度和基数等概念", "正确选择表的属性和字段的数据类型", "区分超键、候选键、主键、备用键和外键，并在自然键与代理键之间做出有依据的选择", "创建带有NOT NULL、UNIQUE、CHECK、DEFAULT、PRIMARY KEY和FOREIGN KEY约束的表", "在 SQL 中实现 1:1、1:N 和 M:N 联系", "根据具体情况选择ON DELETE / ON UPDATE动作（RESTRICT、CASCADE、SET NULL）"], "plan": ["数据库中表的概念", "表的字段与键", "建立表之间的联系"], "file": "09_Malumotlar_bazasida_jadvallar_va_boglanishlarni_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"表 （关系）","d":"一样结构的记录集：列属性，行记录 （cortex）."},
-   {"t":"域（domain）","d":"Atribut qabul qilishi mumkin bo‘lgan qiymatlar to‘plami: ball — 0..100 butun sonlar, holat — {yangi, tasdiqlangan, bekor}."},
-   {"t":"Superkalit (superkey)","d":"Har bir satrni yagona aniqlaydigan ustunlar to‘plami; ortiqcha ustunlar ham bo‘lishi mumkin."},
-   {"t":"候选密钥 （candidate key）","d":"最小的超级体：只要你去掉其中的一根柱子，那么它就不再是单一的."},
-   {"t":"主键 （PK）","d":"从候选密钥中选择的，是定义行的主要密码. 不能为NULL并且不会重复."},
-   {"t":"另一个密钥 （alternate key）","d":"Birlamchi sifatida tanlanmagan kalit nomzodi; odatda UNIQUE cheklovi bilan himoyalanadi (pasport, email)."},
-   {"t":"外部密钥 （FK）","d":"Bir jadvaldagi ustun(lar) qiymati boshqa jadvalning kalitiga havola qiladi: chipta.reys_id → reys.id."},
-   {"t":"替代密钥 （代码）","d":"系统生成的无意义密钥：自动加密 id 或 UUID."},
-   {"t":"Referensial yaxlitlik","d":"外部密钥值要么是指现有记录，要么是NULL  没有记录."},
-   {"t":"连接表","d":"M:N bog‘lanishni ikki 1:N bog‘lanishga aylantiruvchi jadval: reys_haydovchi(reys_id, haydovchi_id)."}
+   {"t":"表（关系，relation）","d":"结构相同的记录集合：列是属性，行是记录（元组）。"},
+   {"t":"域（domain）","d":"属性可取值的集合：分数为0..100的整数，状态为{新建、已确认、已取消}。"},
+   {"t":"超键（superkey）","d":"能唯一标识每一行的列集合；其中可能含有多余的列。"},
+   {"t":"候选键（candidate key）","d":"最小超键：去掉其中任何一列，唯一性就会丧失。"},
+   {"t":"主键（primary key，PK）","d":"从候选键中选出、用于标识行的主要键。不能为 NULL，也不能重复。"},
+   {"t":"备用键（alternate key）","d":"未被选为主键的候选键；通常用 UNIQUE 约束保护（护照、email）。"},
+   {"t":"外键（foreign key，FK）","d":"一张表中某列（或几列）的值引用另一张表的键：chipta.reys_id → reys.id。"},
+   {"t":"代理键（surrogate key）","d":"由系统生成、不带业务含义的键：自增 id 或 UUID。"},
+   {"t":"参照完整性","d":"外键值要么引用已存在的记录，要么为 NULL，不存在“孤儿”记录。"},
+   {"t":"中间表（junction table）","d":"把 M:N 关系转化为两个 1:N 关系的表：reys_haydovchi(reys_id, haydovchi_id)。"}
   ]
   </script></div>
 </section>
@@ -724,9 +724,9 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
   </script></div>
 
   <div class="w-trials" data-title="约束实战：请预测结果"><script type="application/json">
-  [{"t":"Bo‘sh F.I.Sh.","task":"<p>Yuqoridagi jadvalga quyidagini qo‘shamiz: <code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["错误： NOT NULL 的限制已被打破","添加行，留下一个空格","这里是 ' fish 自动 '","只显示警告"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL 值是强制性的.即使应用程序忘记了检查，数据库也不会接受错误的输入."},
-   {"t":"一样的护照","task":"<p>在表中 <code>AB1234567</code> 另一名乘客用相同的护照重新登录.</p>","predict":{"q":"Natija?","o":["UNIQUE 限制错误","第二个条目将取代第一个","两个都保存","自动更换护照"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"护照是另类的 （自然） 密钥. 在 UNIQUE hook 中，一个单一的护照完全消除了两个学生的问题."},
-   {"t":"Telefon kiritilmadi","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"Nima bo‘ladi?","o":["添加行，使电话为NULL","错误：电话必须","id 也是NULL","错误： 不正确的顺序"],"a":0},"result":"Satr qo‘shildi, <code>id</code> avtomatik berildi, <code>telefon</code> = NULL.","why":"电话列没有 NOT NULL 可选. <code>INTEGER PRIMARY KEY</code> 在 SQLite 中，它会自动获取值."}]
+  [{"t":"姓名为空","task":"<p>向上面的表中添加以下内容：<code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES (NULL, 'AB1234567', '2004-05-01');</code></p>","predict":{"q":"会发生什么？","o":["错误：违反了 NOT NULL 约束","添加该行，fish 留空","fish 自动变为 ''","只显示警告"],"a":0},"result":"<code>NOT NULL constraint failed: yolovchilar.fish</code>","why":"NOT NULL 表示必须有值。即使应用忘了检查，数据库也不会接受错误记录。"},
+   {"t":"相同的护照","task":"<p>表中已有护照号为 <code>AB1234567</code> 的乘客。现在又用同一护照录入另一个姓名。</p>","predict":{"q":"结果是什么？","o":["UNIQUE 约束错误","第二条记录覆盖第一条","两条都保存","护照号自动被修改"],"a":0},"result":"<code>UNIQUE constraint failed: yolovchilar.pasport</code>","why":"护照是备用（自然）键。UNIQUE 彻底消除了开头引例中“一本护照对应两名学生”的问题。"},
+   {"t":"未录入电话","task":"<p><code>INSERT INTO yolovchilar(fish, pasport, tugilgan_sana) VALUES ('Malika Karimova', 'AC7654321', '2005-02-14');</code></p>","predict":{"q":"会发生什么？","o":["添加该行，telefon 为 NULL","错误：telefon 为必填项","id 也为 NULL","错误：顺序不对"],"a":0},"result":"该行已添加，<code>id</code> 自动分配，<code>telefon</code> = NULL。","why":"telefon 列没有 NOT NULL，因此是可选的。而在 SQLite 中 <code>INTEGER PRIMARY KEY</code> 会自动赋值。"}]
   </script></div>
 </section>
 
@@ -796,14 +796,14 @@ SELECT name, type, [notnull], pk FROM pragma_table_info('yolovchilar');
       t.innerHTML=h;
       if(!ix.length){ out.innerHTML='请至少选择一列。'; return; }
       var nm='{'+ix.map(function(i){return C[i];}).join(', ')+'}';
-      if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' — <b>不是密钥</b>： 红行是重复值.'; return; }
+      if(Object.keys(dup).length){ out.innerHTML=':ik-xato: '+nm+' <b>不是键</b>：红色行中的值有重复。'; return; }
       var minimal=ix.every(function(j){ var r=ix.filter(function(x){return x!==j;}); return !r.length || Object.keys(uniq(r)).length>0; });
       var sem='';
-      if(ix.length===1&&ix[0]===0) sem=' 这是一个很好的自然初级密钥选择：门票号码在实体领域也是唯一的.';
-      else if(ix.length===2&&sel[1]&&sel[2]) sem=' Bu predmet sohasi qoidasi: bitta reysda bitta o‘rindiq bir marta sotiladi. UNIQUE(reys_id, orindiq) cheklovi bilan himoyalang.';
-      else if(sel[3]&&sel[4]&&ix.length===2) sem=' 注意：数据没有重复，但这是一个偶然的乘客可以在一天内购买两张机票.从语义上来说不是关键！';
-      else if(sel[3]&&sel[1]&&ix.length===2) sem=' 据说是单一的，但是一个乘客可以为全家买几张机票吗？答案取决于商业规则.';
-      out.innerHTML=(minimal?':ik-ok: '+nm+' — <b>候选的密钥</b> 根据这些数据，最小超级值是什么？':':ik-info: '+nm+' — <b>超级石</b>但这并不是最小值，只要你去掉一根柱子就能保持单元.')+sem;
+      if(ix.length===1&&ix[0]===0) sem=' 这是自然主键的好选择：车票号在业务领域中本身也是唯一的。';
+      else if(ix.length===2&&sel[1]&&sel[2]) sem=' 这是业务领域的规则：同一班次的一个座位只能售出一次。请用 UNIQUE(reys_id, orindiq) 约束加以保护。';
+      else if(sel[3]&&sel[4]&&ix.length===2) sem=' 注意：数据中没有重复，但这只是巧合，乘客可能在同一天购买两个班次的票。从语义上说它不是键！';
+      else if(sel[3]&&sel[1]&&ix.length===2) sem=' 从现有数据看是唯一的。但乘客能否为家人购买同一班次的多张票？答案取决于业务规则。';
+      out.innerHTML=(minimal?':ik-ok: '+nm+' 按这些数据是一个<b>候选键</b>（最小超键）。':':ik-info: '+nm+' 是<b>超键</b>，但不是最小的：去掉一列后唯一性仍然保持。')+sem;
     }
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',function(){ sel[i]=!sel[i]; b.classList.toggle('on',!!sel[i]); draw(); }); cols.appendChild(b); });
     draw();
@@ -856,10 +856,10 @@ CREATE TABLE chiptalar (
   </script></div>
 
   <div class="w-tf" data-title="快速检测：主题 9.2"><script type="application/json">
-  [{"s":"每个候选钥匙都是超级密码.","a":true,"e":"Kalit nomzodi — minimal superkalit; demak u superkalitlar to‘plamiga kiradi."},
-   {"s":"任何一个列都会是键，而不是表中的当前数据中重复的.","a":false,"e":"Kalit predmet sohasi qoidasidan kelib chiqadi; joriy ma’lumot uni faqat rad eta oladi."},
-   {"s":"主键列可能包含NULL值.","a":false,"e":"PK 必须是唯一的 ，不能为 NULL （实体完整性）."},
-   {"s":"即使使用了代码id，也建议将UNIQUE放在自然密钥上.","a":true,"e":"不然，同一个人可能会被两个不同的ID输入两次."}]
+  [{"s":"每个候选键都是超键。","a":true,"e":"候选键是最小超键，因此属于超键的集合。"},
+   {"s":"表中当前数据里没有重复值的任何列都是键。","a":false,"e":"键来自业务领域的规则；当前数据只能否定它。"},
+   {"s":"主键列中可以有 NULL 值。","a":false,"e":"主键必须唯一且非 NULL（实体完整性）。"},
+   {"s":"即使使用代理 id，也建议给自然键加 UNIQUE。","a":true,"e":"否则同一个人可能以两个不同的 id 录入两次。"}]
   </script></div>
 </section>
 
@@ -948,23 +948,23 @@ CREATE TABLE chiptalar (
   <script>
   (function(){
     var w=document.getElementById('m09-fk'); if(!w) return;
-    var M=[['RESTRICT','禁止删除包含子项的父项.'],['CASCADE','孩子们和父亲一起被杀了.'],['SET NULL','留下孩子，链接为NULL （列必须允许NULL）.']];
-    var P0=[[1,'Andijon–Toshkent','08:00'],[2,'Andijon–Farg‘ona','09:30'],[3,'Andijon–Namangan','11:00'],[4,'Andijon–Qo‘qon','14:00']];
+    var M=[['RESTRICT','禁止删除仍有子记录的父记录。'],['CASCADE','子记录随父记录一起删除。'],['SET NULL','子记录保留，引用变为 NULL（该列必须允许 NULL）。']];
+    var P0=[[1,'安集延–塔什干','08:00'],[2,'Andijon–Farg‘ona','09:30'],[3,'安集延—纳曼干','11:00'],[4,'Andijon–Qo‘qon','14:00']];
     var C0=[[101,1,3],[102,1,4],[103,2,1],[104,2,7],[105,2,8],[106,3,2]];
     var mode=0, P, C, ctl=w.querySelector('.m09-ctl'), msg=w.querySelector('.m09-msg'), sq=w.querySelector('.m09-sql'), busy=false;
     function reset(){ P=P0.map(function(r){return r.slice();}); C=C0.map(function(r){return r.slice();}); msg.textContent=''; draw(); }
     function draw(hit,nul){
       ctl.querySelectorAll('button[data-m]').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-m')===mode); });
       sq.textContent='reys_id INTEGER '+(mode===2?'':'NOT NULL ')+'REFERENCES reyslar(id) ON DELETE '+M[mode][0];
-      w.querySelector('.m09-p').innerHTML='<tr><th>id 是一个</th><th>方向表示</th><th>时间</th><th></th></tr>'+P.map(function(r){ return '<tr'+(hit==='p'+r[0]?' class="hit"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button type="button" data-d="'+r[0]+'">DELETE</button></td></tr>'; }).join('');
-      w.querySelector('.m09-c').innerHTML='<tr><th>id 是一个</th><th>reys_id</th><th>座位</th></tr>'+C.map(function(r){ var cl=(hit&&hit.c&&hit.c.indexOf(r[0])>=0)?' class="hit"':((nul&&nul.indexOf(r[0])>=0)?' class="nul"':''); return '<tr'+cl+'><td>'+r[0]+'</td><td>'+(r[1]===null?'<i>NULL</i>':r[1])+'</td><td>'+r[2]+'</td></tr>'; }).join('');
+      w.querySelector('.m09-p').innerHTML='<tr><th>id</th><th>yo‘nalish</th><th>vaqt</th><th></th></tr>'+P.map(function(r){ return '<tr'+(hit==='p'+r[0]?' class="hit"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button type="button" data-d="'+r[0]+'">DELETE</button></td></tr>'; }).join('');
+      w.querySelector('.m09-c').innerHTML='<tr><th>id</th><th>reys_id</th><th>o‘rindiq</th></tr>'+C.map(function(r){ var cl=(hit&&hit.c&&hit.c.indexOf(r[0])>=0)?' class="hit"':((nul&&nul.indexOf(r[0])>=0)?' class="nul"':''); return '<tr'+cl+'><td>'+r[0]+'</td><td>'+(r[1]===null?'<i>NULL</i>':r[1])+'</td><td>'+r[2]+'</td></tr>'; }).join('');
       w.querySelectorAll('button[data-d]').forEach(function(b){ b.addEventListener('click',function(){ del(+b.getAttribute('data-d')); }); });
     }
     function del(id){
       if(busy) return;
       var kids=C.filter(function(r){return r[1]===id;}).map(function(r){return r[0];});
       var s='DELETE FROM reyslar WHERE id = '+id+';\n';
-      if(mode===0&&kids.length){ sq.textContent=s+'-- 错误： FOREIGN KEY限制失败'; msg.innerHTML=':ik-xato: <b>Rad etildi.</b> '+id+'-reysga '+kids.length+' 首先，我们需要通过退款程序来处理这些问题.这正是 RESTRICT 所做的.'; draw('p'+id); return; }
+      if(mode===0&&kids.length){ sq.textContent=s+'-- Error: FOREIGN KEY constraint failed'; msg.innerHTML=':ik-xato: <b>被拒绝。</b> '+id+'号班次 '+kids.length+' 张车票与之关联。必须先走退票（refund）流程，RESTRICT 强制要求的正是这一点。'; draw('p'+id); return; }
       busy=true;
       draw({c:mode===1?kids:[]}, null); var tr=w.querySelectorAll('.m09-p tr'); P.forEach(function(r,i){ if(r[0]===id) tr[i+1].classList.add('hit'); });
       setTimeout(function(){
@@ -973,12 +973,12 @@ CREATE TABLE chiptalar (
         if(mode===1) C=C.filter(function(r){return r[1]!==id;});
         if(mode===2) C.forEach(function(r){ if(r[1]===id){ r[1]=null; nul.push(r[0]); } });
         draw(null,nul);
-        sq.textContent=s+(mode===1?'-- + '+kids.length+' 已自动删除':mode===2?'-- '+kids.length+' ta chiptada reys_id = NULL':'-- OK');
-        msg.innerHTML=kids.length?(mode===1?':ik-ogoh: Reys va <b>'+kids.length+' 每张门票</b> 票的CASCADE是危险的选择！':':ik-info: Reys o‘chdi, <b>'+kids.length+' ta chipta</b> egasiz (reys_id = NULL) qoldi. Yozuv saqlandi, lekin «qaysi reys edi?» degan ma’lumot yo‘qoldi.'):':ik-ok: Bu reysga chipta sotilmagan edi, shuning uchun har qanday rejimda xavfsiz o‘chirildi.';
+        sq.textContent=s+(mode===1?'-- + '+kids.length+' 张车票被自动删除':mode===2?'-- '+kids.length+' 张车票的 reys_id = NULL':'-- OK');
+        msg.innerHTML=kids.length?(mode===1?':ik-ogoh: 班次和 <b>'+kids.length+' 张车票</b>被删除。付过钱的乘客记录也没了，对车票使用 CASCADE 很危险！':':ik-info: 班次已删除，<b>'+kids.length+' 张车票</b>成了无主记录（reys_id = NULL）。记录保住了，但“原来是哪个班次？”的信息丢失了。'):':ik-ok: 该班次没有售出车票，所以在任何模式下都能安全删除。';
         busy=false; },600);
     }
     M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-m',i); b.textContent='ON DELETE '+m[0]; b.title=m[1]; b.addEventListener('click',function(){ mode=i; reset(); }); ctl.appendChild(b); });
-    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: Qayta'; r.addEventListener('click',reset); ctl.appendChild(r);
+    var r=document.createElement('button'); r.type='button'; r.innerHTML=':ik-takror: 重来'; r.addEventListener('click',reset); ctl.appendChild(r);
     reset();
   })();
   </script>
@@ -1077,30 +1077,30 @@ ORDER BY r.yonalish;
     <div><span class="e">:ik-avtobus:</span><b>汽车站</b>UNIQUE(reys_id, orindiq) 在数据库层面禁止同一座位卖两次。</div>
   </div>
   <div class="w-match" data-title="情景与正确解答"><script type="application/json">
-  [["如果删除命令，则将其行也删除","在 DELETE CASCADE"],["不能取消已售票的航班","删除限制"],["如果策展人离职，那么团队就没有策展人了","ON DELETE SET NULL"],["Talaba va fanlar o‘rtasidagi M:N","带有中位表结构键"],["每张机票只需支付一次","FK + UNIQUE (1:1)"],["科目的先决条件是","引用的FK"]]
+  [["删除订单时其明细行也应一并删除","ON DELETE CASCADE"],["已售出车票的班次不得删除","ON DELETE RESTRICT"],["班主任离职后，班级保留但暂无班主任","ON DELETE SET NULL"],["学生与课程之间的 M:N 关系","带复合键的中间表"],["一张车票对应一笔支付","FK + UNIQUE (1:1)"],["课程的先修课也是课程","自引用外键"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"在关系表中，行序是保证的，并且第一个被添加的行始终是第一位.","a":false,"e":"只有在 ORDER BY 中才能保证顺序."},
-   {"s":"外部密钥列可以接受NULL值 （除非 NOT NULL）.","a":true,"e":"NULL — «bog‘lanish yo‘q» degani; bu ixtiyoriy bog‘lanishda normal holat."},
-   {"s":"在 SQLite 中，外部密钥检查已被默认.","a":false,"e":"PRAGMA foreign_keys = ON bilan yoqish kerak."},
-   {"s":"M:N oraliq jadvalida qo‘shimcha atributlar (rol, sana) saqlanishi mumkin.","a":true,"e":"例如，驾驶员在飞行中的角色是连接本身的属性."},
-   {"s":"对于财务记录，ON DELETE CASCADE 是最安全的选择.","a":false,"e":"Aksincha: CASCADE tarixni yo‘q qiladi; RESTRICT yoki soft delete afzal."}]
+  [{"s":"关系表中行的顺序有保证，最先添加的行总是最先输出。","a":false,"e":"只有 ORDER BY 能保证顺序。"},
+   {"s":"外键列可以取 NULL 值（未设置 NOT NULL 时）。","a":true,"e":"NULL 表示“没有联系”；在可选联系中这是正常状态。"},
+   {"s":"SQLite 默认启用外键检查。","a":false,"e":"需要用 PRAGMA foreign_keys = ON 启用。"},
+   {"s":"M:N 的中间表中可以保存附加属性（角色、日期）。","a":true,"e":"例如司机在班次中的角色就是联系本身的属性。"},
+   {"s":"对财务记录来说，ON DELETE CASCADE 是最安全的选择。","a":false,"e":"恰恰相反：CASCADE 会抹掉历史；应优先使用 RESTRICT 或软删除。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"什么是度？","o":["列数 （属性）","Satrlar soni","Kalitlar soni","Indekslar soni"],"a":0,"e":"行数  电量 （卡丁值）."},
-   {"q":"什么是候选密钥？","o":["Minimal superkalit","任意的列集合","仅使用替代密钥","Tashqi kalit"],"a":0,"e":"如果把其中一个柱子移走，那么它就不再是个性."},
-   {"q":"如果没有选择为主键的候选密钥，该如何命名？","o":["Muqobil kalit","Tashqi kalit","Superkalit","Surrogat kalit"],"a":0,"e":"通常使用UNIQUE进行保护."},
-   {"q":"替代密钥的主要优点是什么？","o":["稳定和紧，快速的JOIN","在问题领域中有实际含义","自动禁止副本","Shifrlangan bo‘ladi"],"a":0,"e":"自然密钥仍然需要UNIQUE来阻止重复."},
-   {"q":"在同一航班上，哪些限制可以确保不出售同一个座位？","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"这是一个 UNIQUE  的替代密钥."},
-   {"q":"1:N bog‘lanishda tashqi kalit qayerda bo‘ladi?","o":["在N （多） 边的表格中","«1» tomondagi jadvalda","Oraliq jadvalda","Ikkala jadvalda"],"a":0,"e":"每张机票都有自己的航班."},
-   {"q":"M:N bog‘lanish qanday amalga oshiriladi?","o":["带有两个外部密钥的间隔表","在一个列中显示税收清单","Jadvallarni birlashtirib","仅使用 VIEW"],"a":0,"e":"Oraliq jadval M:N ni ikki 1:N ga ajratadi."},
-   {"q":"删除一个命令时，该如何将其行也删除？","o":["在 DELETE CASCADE","删除限制","ON DELETE SET NULL","在 UPDATE 处"],"a":0,"e":"Kompozitsiya — CASCADE."},
-   {"q":"引用整体需要什么？","o":["是否引用已有的父记录或为NULL","在每个表中是否有索引","所有列为 NOT NULL","如果表数相同"],"a":0,"e":"没有\"孤儿\"的记录."},
-   {"q":"如何在 SQLite 中启用外部密钥检查？","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","没有任何东西始终打开"],"a":0,"e":"每个连接都会提供PRAGMA."}]
+  [{"q":"表的“度”（degree）是什么？","o":["列（属性）的数量","行的数量","密钥数量","索引的数量"],"a":0,"e":"行数称为基数（cardinality）。"},
+   {"q":"候选键是什么样的键？","o":["最小超键","任意一组列","只能是代理键","外键"],"a":0,"e":"从中去掉任意一列，唯一性就丧失。"},
+   {"q":"未被选为主键的候选键叫什么？","o":["备用键","外键","超键","代理键"],"a":0,"e":"通常用 UNIQUE 保护。"},
+   {"q":"代理键的主要优点是什么？","o":["稳定且紧凑，JOIN 速度快","在问题领域中有实际含义","自动禁止重复记录","它是经过加密的"],"a":0,"e":"要禁止重复，仍需在自然键上加 UNIQUE。"},
+   {"q":"用哪种约束保证同一班次的同一座位不会卖两次？","o":["UNIQUE(reys_id, orindiq)","CHECK(orindiq &gt; 0)","NOT NULL","DEFAULT"],"a":0,"e":"复合 UNIQUE 即备用键。"},
+   {"q":"在 1:N 关系中外键放在哪里？","o":["放在“N”（多）端的表中","在“1”方的表中","在中间表中","在两个表中"],"a":0,"e":"每张车票指向自己的班次。"},
+   {"q":"M:N 关系如何实现？","o":["用含两个外键的中间表","在一列中存逗号分隔的清单","将两个表合并","只用 VIEW"],"a":0,"e":"中间表把 M:N 拆成两个 1:N。"},
+   {"q":"删除订单时要让明细行一并删除，应使用哪种动作？","o":["ON DELETE CASCADE","ON DELETE RESTRICT","ON DELETE SET NULL","ON UPDATE NO ACTION"],"a":0,"e":"组合——CASCADE。"},
+   {"q":"参照完整性要求什么？","o":["外键值引用已存在的父记录或为 NULL","每张表都有索引","所有列都是 NOT NULL","表的数量相等"],"a":0,"e":"不得存在“孤儿”记录。"},
+   {"q":"在 SQLite 中启用外键检查需要做什么？","o":["PRAGMA foreign_keys = ON;","SET FOREIGN_KEYS = 1;","ENABLE CONSTRAINTS;","什么都不用做，它一直开启"],"a":0,"e":"每个连接都要执行一次 PRAGMA。"}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ ORDER BY r.yonalish;
     <li>编写 2 个至少连接 3 张表的 JOIN 查询（其中一个使用 LEFT JOIN 和 GROUP BY）。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：需要建表的问题领域"><script type="application/json">
-  ["大学图书馆：书籍，副本，学生，租金，罚款","学生的住所：建筑物，房间，地址，学生，费用","诊所：医生，患者，接待，诊断和处方","在线商店：产品，类别，卖家，订单，订单列","汽车站：航线，航班，巴士，司机，票","酒店：房间，类别，客人，预订，服务","健身俱乐部：订阅，会员，教练，训练，参观","汽车服务：客户，汽车，订单，工作，零部件","电影院：剧场，座位，电影，演出，门票","学校电子日记：学生，班级，科目，成绩和记录","药房行业：药品，分店，残留物，食谱，销售","大学科目：科目，预备课程，教师，小组，课程表"]
+  ["大学图书馆：图书、副本、读者、借阅、罚款","学生宿舍：楼栋、房间、床位、学生、缴费","门诊部：医生、病人、就诊、诊断、处方","网店：商品、类别、卖家、订单、订单明细","长途汽车站：线路、班次、车辆、司机、车票","酒店：客房、房型、客人、预订、服务","健身俱乐部：会员卡、会员、教练、课程、到访","汽车维修店：客户、车辆、订单、工项、配件","影院：影厅、座位、影片、场次、影票","学校电子记事本：学生、班级、科目、成绩、出勤","连锁药店：药品、分店、库存、处方、销售","大学课程：课程、先修课、教师、班级、课表"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1329,7 +1329,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1343,7 +1343,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1352,7 +1352,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

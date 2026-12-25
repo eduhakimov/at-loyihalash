@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/1_Maruza_darslari/13_Axborot_tizimlarida_xavfsizlikni_taminlash.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "atl", "title": "保障信息系统安全", "lead": "安全无法在系统建成后“再加上去”——就像楼房盖好之后无法再打地基一样。本课我们借助风险矩阵、RBAC 构造器和 SQL 注入实验室，以设计者的视角学习信息安全的基本概念（机密性、完整性、可用性）、信息系统面临的威胁（STRIDE、OWASP Top 10、社会工程）以及数据保护方法——身份认证、基于角色的访问控制、加密、哈希和备份。", "duration": "2 个学时（80 分钟）", "goals": ["结合具体实例区分机密性、完整性、可用性（CIA）以及身份认证、授权、可问责性", "解释资产、脆弱性、威胁、风险和防护措施之间的关系", "依据STRIDE模型和OWASP Top 10清单识别信息系统面临的威胁", "按可能性和影响评估风险，并编制风险登记册", "在设计中纳入身份认证方法、密码安全存储（加盐 + 慢哈希）和多因素认证", "基于RBAC设计符合最小权限原则和职责分离原则的访问权限矩阵", "正确选择加密、参数化查询、审计日志和备份（3-2-1、RPO/RTO）等措施"], "plan": ["信息安全的基本概念", "信息系统中的风险与威胁", "数据保护方法"], "file": "13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "atl", "title": "保障信息系统安全", "lead": "安全无法在系统建成后“再加上去”——就像楼房盖好之后无法再打地基一样。本课我们借助风险矩阵、RBAC 构造器和 SQL 注入实验室，以设计者的视角学习信息安全的基本概念（机密性、完整性、可用性）、信息系统面临的威胁（STRIDE、OWASP Top 10、社会工程）以及数据保护方法——身份认证、基于角色的访问控制、加密、哈希和备份。", "duration": "2课时（80分钟）", "goals": ["结合具体实例区分机密性、完整性、可用性（CIA）以及身份认证、授权、可问责性", "解释资产、脆弱性、威胁、风险和防护措施之间的关系", "依据STRIDE模型和OWASP Top 10清单识别信息系统面临的威胁", "按可能性和影响评估风险，并编制风险登记册", "在设计中纳入身份认证方法、密码安全存储（加盐 + 慢哈希）和多因素认证", "基于RBAC设计符合最小权限原则和职责分离原则的访问权限矩阵", "正确选择加密、参数化查询、审计日志和备份（3-2-1、RPO/RTO）等措施"], "plan": ["信息安全的基本概念", "信息系统中的风险与威胁", "数据保护方法"], "file": "13_Axborot_tizimlarida_xavfsizlikni_taminlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"信息安全（information security）","d":"保护信息的机密性，完整性和可访问性免受未经授权的访问，更改，破坏和其他威胁以及采取的措施."},
-   {"t":"Maxfiylik (confidentiality)","d":"只有被授权的人才可以访问数据. 泄露：患者的诊断信息."},
-   {"t":"Yaxlitlik (integrity)","d":"信息未经授权或偶然修改. 破坏：有人秘密地改变了学生的评分."},
-   {"t":"可用性：","d":"授权用户可以在任何时候访问数据和服务. 破坏：由于DDoS而导致网站失效."},
-   {"t":"Autentifikatsiya (authentication)","d":"用户身份验证：密码，短信代码，指纹和ERI钥匙."},
-   {"t":"Avtorizatsiya (authorization)","d":"识别和控制被身份验证用户允许的操作."},
-   {"t":"Tahdid (threat)","d":"潜在的事件或行为可能会损害资产：破坏者，员工错误，火灾，磁盘故障."},
-   {"t":"Zaiflik (vulnerability)","d":"让威胁成为可能的缺陷：未经检查的输入，过时的库和弱密码."},
-   {"t":"Risk","d":"威胁是利用弱点造成损害的可能性和这种损失的总量：风险≈概率×影响."},
-   {"t":"基于角色的访问控制","d":"Huquqlar foydalanuvchilarga to‘g‘ridan-to‘g‘ri emas, rollarga beriladi; foydalanuvchi rolga biriktiriladi (talaba, o‘qituvchi, dekanat)."}
+   {"t":"信息安全（information security）","d":"使信息的机密性、完整性和可用性免受未授权访问、篡改、销毁及其他威胁的状态，以及保障这一状态的措施。"},
+   {"t":"机密性（confidentiality）","d":"只有经授权的人员才能使用数据。违反示例：病人诊断信息泄露。"},
+   {"t":"完整性（integrity）","d":"数据未被擅自或意外改动。违反示例：有人偷偷改了学生的成绩。"},
+   {"t":"可用性（availability）","d":"授权用户在需要时能够使用数据和服务。违反示例：网站因 DDoS 无法访问。"},
+   {"t":"身份认证（authentication）","d":"验证用户确是其声称的身份：密码、短信验证码、指纹、电子签名密钥。"},
+   {"t":"授权（authorization）","d":"确定并控制通过身份认证的用户可以执行哪些操作。"},
+   {"t":"威胁（threat）","d":"可能损害资产的潜在事件或行为：攻击者、员工失误、火灾、磁盘故障。"},
+   {"t":"漏洞（vulnerability）","d":"使威胁得以实现的缺陷：未校验的输入、过时的库、弱密码。"},
+   {"t":"风险","d":"威胁利用脆弱点造成损害的可能性与损害大小的结合：风险 ≈ 可能性 × 影响。"},
+   {"t":"RBAC（Role-Based Access Control，基于角色的访问控制）","d":"权限授予角色而非直接授予用户；用户被分配到角色（学生、教师、教务办公室）。"}
   ]
   </script></div>
 </section>
@@ -700,7 +700,7 @@ code{color:var(--accent)}
     <tr><td>不可否认性（non-repudiation）</td><td>事后能否抵赖该操作？</td><td>指令用电子数字签名（ERI）确认</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="将安全事件与被破坏的属性配对"><script type="application/json">
-  [["登记员已将病人的名单发送到个人Telegram频道","机密性"],["学生知道老师的密码，把自己的评分从55提高到85","Yaxlitlik"],["由于DDoS攻击 ，网站在接待活动当天未能开放6小时","无障碍性"],["员工说：\"我没有删除这条记录\"，但日志上什么也没有.","Hisobdorlik"],["用密码登录的破坏者表示自己是院长","Autentifikatsiya"],["老师评价了其他系的科目组","Avtorizatsiya"]]
+  [["挂号员把病人名单发到了个人 Telegram 频道","机密性"],["学生得知教师密码后把自己的成绩从55改成85","完整性"],["招生当天网站因 DDoS 攻击6小时打不开","无障碍性"],["员工说“我没删过这条记录”，但日志里什么都没有","可问责性"],["攻击者凭一个密码登录后冒充院长","身份认证"],["教师能给别的教研室课程的班级打分","授权"]]
   </script></div>
 
   <h3>资产、漏洞、威胁、风险</h3>
@@ -729,10 +729,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">规范依据</span><p>在国际实践中，信息安全管理体系以 <b>ISO/IEC 27001</b>（要求）和 <b>ISO/IEC 27002</b>（控制措施指南）标准为依据。乌兹别克斯坦现行《个人数据法》（2019）和《网络安全法》（2022）：它们规定了处理个人数据的条件、保护个人数据的义务，以及对关键信息基础设施安全的要求。在设计中确定哪些数据属于个人数据，是制定安全要求的第一步。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 13.1"><script type="application/json">
-  [{"s":"认证是关于什么被允许，授权则是关于谁.","a":false,"e":"认证是验证身份，授权是识别权限."},
-   {"s":"DDoS攻击主要是针对可用性.","a":true,"e":"系统可以运行，数据不变，但用户无法访问."},
-   {"s":"在菜单中隐藏一个按是授权.","a":false,"e":"完整的中介原则：请求可以直接发送到API，因此权限在服务器上被检查."},
-   {"s":"如果采取正确的措施，风险可以降至零.","a":false,"e":"Har doim qoldiq risk bo‘ladi; uni rahbariyat ongli ravishda qabul qiladi."}]
+  [{"s":"身份认证回答“他被允许做什么？”，授权回答“他是谁？”。","a":false,"e":"恰恰相反：身份认证是核实身份，授权是确定权限。"},
+   {"s":"DDoS 攻击主要破坏可用性（availability）。","a":true,"e":"系统在运行，数据没有改变，但用户进不去。"},
+   {"s":"做授权控制只需在菜单中隐藏按钮即可。","a":false,"e":"完全仲裁原则：请求可以直接发给 API，所以权限要在服务器端检查。"},
+   {"s":"措施得当的话，风险会降为零。","a":false,"e":"残余风险始终存在，由管理层有意识地接受。"}]
   </script></div>
 </section>
 
@@ -767,7 +767,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 13.5　OWASP Top 10（2021）与设计中的预防措施</div>
   <table><thead><tr><th>№</th><th>漏洞</th><th>在设计中如何预防</th></tr></thead><tbody>
     <tr><td>A01</td><td>访问控制失效（Broken Access Control）</td><td>每次请求在服务器端检查权限，“默认拒绝”，校验对象的所有者</td></tr>
-    <tr><td>A02</td><td>Kriptografik nosozliklar</td><td>全程使用 TLS，加密敏感数据，用慢速哈希存储密码</td></tr>
+    <tr><td>A02</td><td>加密机制失效</td><td>全程使用 TLS，加密敏感数据，用慢速哈希存储密码</td></tr>
     <tr><td>A03</td><td>注入（SQL、命令等）</td><td>参数化查询、ORM、输入校验</td></tr>
     <tr><td>A04</td><td>不安全的设计（Insecure Design）</td><td>威胁建模（STRIDE）、安全需求、安全设计模式</td></tr>
     <tr><td>A05</td><td>安全配置错误</td><td>修改默认密码、关闭多余服务、配置自动化</td></tr>
@@ -841,17 +841,17 @@ print("Xavfsiz natija:", xavfsiz)
     var w=document.getElementById('m13-risk'); if(!w) return;
     // [tahdid, ekspert E, ekspert T, tavsiya etilgan chora]
     var R=[
-      ['通过鱼窃取注册机密码',4,4,'减少： 2FA，员工培训，尝试限制'],
-      ['在线注册表中的 SQL 注入',3,5,'减小：参数查询，代码分析，WAF'],
-      ['服务器磁盘故障，备份已过时',3,5,'减小：自动日备份 （3-2-1），恢复练习'],
-      ['恶意软件 （勒索病毒）',3,5,'减少：线下备份，更新，细分'],
-      ['员工打开好奇病人的卡片',4,3,'减少：RBAC，入口审计期刊，纪律条例'],
-      ['DDoS 攻击登录页面',2,3,'传输/减轻：CDN和DDoS保护服务，限速'],
-      ['短信提供商已停机几个小时',3,2,'接收或备份通道 （电报机器人，电子邮件）'],
-      ['停电 （没有UPS）',2,2,'接收或安装UPS']
+      ['通过钓鱼窃取挂号员密码',4,4,'降低：2FA、员工培训、限制尝试次数'],
+      ['通过网上预约表单进行 SQL 注入',3,5,'降低：参数化查询、代码审查、WAF'],
+      ['服务器磁盘损坏，且备份过旧',3,5,'降低：每日自动备份（3-2-1）、恢复演练'],
+      ['勒索软件（ransomware）',3,5,'降低：离线备份、及时更新、网络分段'],
+      ['员工出于好奇翻看熟人的病历',4,3,'降低：RBAC、访问审计日志、纪律规定'],
+      ['针对注册页面的 DDoS',2,3,'转移/降低：CDN 和 DDoS 防护服务、限流'],
+      ['短信服务商数小时不可用',3,2,'接受风险，或启用备用渠道（Telegram 机器人、电子邮件）'],
+      ['停电（没有 UPS）',2,2,'接受风险，或安装 UPS']
     ];
     var v=R.map(function(){return [3,3];}), list=w.querySelector('.m13-list');
-    function lvl(s){ return s>=15?['Kritik','#F87171']:s>=10?['Yuqori','#FB923C']:s>=5?['O‘rta','#FDE68A']:['Past','#86EFAC']; }
+    function lvl(s){ return s>=15?['Kritik','#F87171']:s>=10?['高','#FB923C']:s>=5?['中等','#FDE68A']:['低','#86EFAC']; }
     function sel(i,k){ var h='<select data-i="'+i+'" data-k="'+k+'">'; for(var x=1;x<=5;x++) h+='<option'+(x===v[i][k]?' selected':'')+'>'+x+'</option>'; return h+'</select>'; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m13-row'; d.innerHTML='<span>'+(i+1)+'. '+r[0]+'</span>'+sel(i,0)+sel(i,1); list.appendChild(d); });
     list.addEventListener('change',function(e){ var s=e.target; if(s.tagName!=='SELECT') return; v[+s.getAttribute('data-i')][+s.getAttribute('data-k')]=+s.value; draw(false); });
@@ -863,11 +863,11 @@ print("Xavfsiz natija:", xavfsiz)
       h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="m13-ax">'+t2+'</div>';
       mx.innerHTML=h;
       var idx=R.map(function(r,i){return i;}).sort(function(a,b){ return v[b][0]*v[b][1]-v[a][0]*v[a][1]; });
-      var tb='<div class="table-wrap"><table><thead><tr><th>№</th><th>Tahdid</th><th>E×T</th><th>Daraja</th>'+(ex?'<th>Ekspert</th><th>Tavsiya</th>':'')+'</tr></thead><tbody>', far=0;
+      var tb='<div class="table-wrap"><table><thead><tr><th>序号</th><th>威胁</th><th>E×T</th><th>等级</th>'+(ex?'<th>专家</th><th>建议</th>':'')+'</tr></thead><tbody>', far=0;
       idx.forEach(function(i){ var s=v[i][0]*v[i][1], L=lvl(s), es=R[i][1]*R[i][2], EL=lvl(es); if(ex&&L[0]!==EL[0]) far++;
         tb+='<tr><td>'+(i+1)+'</td><td>'+R[i][0]+'</td><td>'+s+'</td><td><span class="lv" style="background:'+L[1]+'">'+L[0]+'</span></td>'+(ex?'<td><span class="lv" style="background:'+EL[1]+'">'+es+' '+EL[0]+'</span></td><td>'+R[i][3]+'</td>':'')+'</tr>'; });
       tb+='</tbody></table></div>';
-      if(ex) tb+='<p>'+(far===0?':ik-ok: Barcha darajalar ekspert bahosi bilan mos keldi!':':ik-info: '+far+' 风险评估与专家的评价有所不同.这是正常的：风险评估是主观的，所以它是由一个团队和预先规定的标准进行的.讨论差异：哪些证据让你做出不同的判断？')+'</p>';
+      if(ex) tb+='<p>'+(far===0?':ik-ok: 所有等级都与专家评定一致！':':ik-info: '+far+' 项威胁等级与专家评定不同。这很正常：风险评估带有主观性，所以要由团队进行，并事先写明标准。请讨论分歧：是什么依据让你做出不同评定？')+'</p>';
       w.querySelector('.m13-reg').innerHTML=tb;
     }
     w.querySelector('.m13-ex').addEventListener('click',function(){ draw(true); });
@@ -876,10 +876,10 @@ print("Xavfsiz natija:", xavfsiz)
   </script>
 
   <div class="w-quiz" data-title="快速检测：13.2 节"><script type="application/json">
-  [{"q":"这位乘客在浏览器中修改了查询，降低了机票价格到1000苏姆. 根据STRIDE的说法，这是什么威胁？","o":["Tampering (soxtalashtirish)","Spoofing","Repudiation","拒绝服务（Denial of service）"],"a":0,"e":"数据的完整性被破坏了. 只能在服务器上计算价格."},
-   {"q":"在OWASP前10名 （2021） 排行榜中，哪个漏洞排在第一位？","o":["访问控制失效（Broken Access Control）","SQL in’eksiya","XSS","Kriptografik nosozliklar"],"a":0,"e":"2021-yilgi nashrda A01 — Broken Access Control; in’eksiyalar A03 ga tushgan."},
-   {"q":"在5×5矩阵中，风险是多少？ 概率为4，影响为4 （根据本课程的比例）？","o":["Kritik (16)","Past (8)","O‘rta (8)","Risk emas"],"a":0,"e":"4 × 4 = 16 ≥ 15 — kritik."},
-   {"q":"购买风险保险是什么类型的决定？","o":["Riskni o‘tkazish","接受风险","预防风险","Riskni kamaytirish"],"a":0,"e":"财务损失会被转移到第三方."}]
+  [{"q":"一名乘客在浏览器中篡改请求，把票价改成1 000苏姆。按 STRIDE 这属于哪种威胁？","o":["Tampering（篡改）","Spoofing","Repudiation","Denial of service"],"a":0,"e":"数据完整性被破坏。对策是只在服务器端计算价格。"},
+   {"q":"OWASP Top 10（2021）榜首是哪个漏洞？","o":["访问控制失效（Broken Access Control）","SQL 注入","XSS","加密机制失效"],"a":0,"e":"2021版中 A01 是 Broken Access Control（访问控制失效）；注入类降到了 A03。"},
+   {"q":"可能性为4、影响为4的风险在5×5矩阵中属于哪个等级（按本课的评分标准）？","o":["严重（16）","低（8）","中（8）","不是风险"],"a":0,"e":"4 × 4 = 16 ≥ 15——严重。"},
+   {"q":"为风险购买保险属于哪类应对决策？","o":["转移风险","接受风险","规避风险","降低风险"],"a":0,"e":"财务后果转由第三方承担。"}]
   </script></div>
 </section>
 
@@ -954,8 +954,8 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   (function(){
     var w=document.getElementById('m13-parol'); if(!w) return;
     var LUG=['admin','password','parol','qwerty','123456','111111','andijon','toshkent','salom','iloveyou','letmein','user'];
-    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31557600*1e9,'mlrd yil'],[31557600*1e6,'mln yil'],[31557600,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
-      for(var i=0;i<u.length;i++) if(s>=u[i][0]){ var x=s/u[i][0]; return (x>=1000?'> 1000':x.toFixed(x<10?1:0))+' '+u[i][1]; } return 'bir zumda'; }
+    function vaqt(s){ if(s<1) return '瞬间'; var u=[[31557600*1e9,'mlrd yil'],[31557600*1e6,'百万年'],[31557600,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++) if(s>=u[i][0]){ var x=s/u[i][0]; return (x>=1000?'> 1000':x.toFixed(x<10?1:0))+' '+u[i][1]; } return '瞬间'; }
     function hisob(){
       var p=w.querySelector('.m13-in').value, N=0;
       if(/[a-z]/.test(p)) N+=26; if(/[A-Z]/.test(p)) N+=26; if(/[0-9]/.test(p)) N+=10; if(/[^a-zA-Z0-9]/.test(p)) N+=33;
@@ -965,8 +965,8 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
       w.querySelector('.m13-n').textContent=N; w.querySelector('.m13-h').textContent=Hf.toFixed(1)+(lug.length?' *':'');
       w.querySelector('.m13-f').textContent=vaqt(kombo/1e10); w.querySelector('.m13-s').textContent=vaqt(kombo/1e4);
       var pc=Math.min(100,Hf/80*100), col=Hf<40?'#F87171':Hf<60?'#FDE68A':'#86EFAC'; var b=w.querySelector('.m13-bar div'); b.style.width=pc+'%'; b.style.background=col;
-      var o=lug.length?':ik-ogoh: Parolda lug‘atdagi so‘z bor («'+lug[0]+'攻击者首先测试字典和常见密码列表，因此实际值要低得多 （* 修正估计）.':(Hf<40?':ik-xato: Juda zaif: avval uzunlikni oshiring.':(Hf<60?':ik-info: O‘rtacha. Uzunlikni 14+ belgiga yetkazing yoki 4–5 tasodifiy so‘zdan iborat «parol-ibora» ishlating.':':ik-ok: Kuchli. Endi uni boshqa saytlarda takrorlamang va 2FA yoqing.'));
-      w.querySelector('.m13-o').innerHTML=o+' <span style="color:var(--text-2)">设计者得出结论：缓慢的哈希 （bcrypt/Argon2） 使同样的密码难以破解数百万倍.</span>';
+      var o=lug.length?':ik-ogoh: 密码中含有词典单词（“'+lug[0]+'”）。攻击者会先尝试词典和常见密码列表，所以实际熵要低得多（* 为修正后的估值）。':(Hf<40?':ik-xato: 太弱：请先增加长度。':(Hf<60?':ik-info: 中等。请把长度增加到14位以上，或使用由4–5个随机单词组成的密码短语。':':ik-ok: 强。现在不要在其他网站重复使用它，并开启 2FA。'));
+      w.querySelector('.m13-o').innerHTML=o+' <span style="color:var(--text-2)">给设计者的结论：慢速哈希（bcrypt/Argon2）能让同一个密码的破解难度提高数百万倍。</span>';
     }
     w.querySelector('.m13-in').addEventListener('input',hisob); hisob();
   })();
@@ -1010,14 +1010,14 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   <script>
   (function(){
     var w=document.getElementById('m13-rbac'); if(!w) return;
-    var RL=['Talaba','O‘qituvchi','Dekanat','Administrator','Auditor'];
-    var PR=['查看自己的评分','查看群组评价','Baho qo‘yish','修改已关闭的注册','编辑学生信息','管理用户和角色','查看审计日志'];
+    var RL=['Talaba','教师','Dekanat','管理员','Auditor'];
+    var PR=['查看自己的成绩','查看班级成绩','录入成绩','修改已关闭的成绩单','编辑学生信息','管理用户和角色','查看审计日志'];
     var TO=[[1,0,0,0,0,0,0],[0,1,1,0,0,0,0],[0,1,0,1,1,0,0],[0,0,0,0,0,1,0],[0,0,0,0,0,0,1]];
     var BOSH=[[1,1,0,0,0,0,0],[0,1,1,1,0,0,0],[0,1,0,1,1,0,0],[1,1,1,1,1,1,1],[0,0,0,0,0,0,1]];
     var M;
-    function reset(){ M=BOSH.map(function(r){return r.slice();}); draw(); w.querySelector('.m13-r').innerHTML='点击赋值或取消权限 （有✓ 权限）.'; }
+    function reset(){ M=BOSH.map(function(r){return r.slice();}); draw(); w.querySelector('.m13-r').innerHTML='点击单元格授予或收回权限（✓ 表示允许）。'; }
     function draw(mark){
-      var h='<thead><tr><th>Huquq \\ Rol</th>'+RL.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>';
+      var h='<thead><tr><th>权限 \\ 角色</th>'+RL.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>';
       PR.forEach(function(p,j){ h+='<tr><td>'+p+'</td>'; RL.forEach(function(r,i){ var on=M[i][j], cl='c'+(on?' on':'');
         if(mark){ if(TO[i][j]&&!on) cl+=' miss'; if(!TO[i][j]&&on) cl+=' extra'; }
         h+='<td class="'+cl+'" data-i="'+i+'" data-j="'+j+'">'+(on?'✓':'·')+'</td>'; }); h+='</tr>'; });
@@ -1029,9 +1029,9 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
       RL.forEach(function(r,i){ PR.forEach(function(p,j){ if(TO[i][j]&&!M[i][j]) miss.push(r+': '+p); if(!TO[i][j]&&M[i][j]) extra.push(r+': '+p); }); });
       draw(true);
       var h='';
-      if(!miss.length&&!extra.length) h=':ik-ok: <b>Matritsa siyosatga to‘liq mos!</b> Eng kam imtiyoz va vazifalarni ajratish tamoyillari bajarilgan: administrator baholarni o‘zgartira olmaydi, auditor esa faqat kuzatadi. Esda tuting: «faqat o‘z guruhi» sharti RBAC bilan emas, atribut (ABAC) tekshiruvi bilan serverda amalga oshiriladi.';
-      else { if(miss.length) h+='<p>:ik-xato: <b>Yetishmayotgan huquqlar</b> (qizil ramka — funksiya ishlamaydi): '+miss.join('; ')+'.</p>';
-             if(extra.length) h+='<p>:ik-ogoh: <b>Ortiqcha huquqlar</b> (to‘q sariq ramka — eng kam imtiyoz buzilgan): '+extra.join('; ')+'.</p>'; }
+      if(!miss.length&&!extra.length) h=':ik-ok: <b>权限矩阵完全符合策略！</b>最小权限原则和职责分离原则均已落实：管理员不能修改成绩，审计员只能查看。请记住：“仅限本班”这一条件不是靠 RBAC，而是靠服务器端的属性（ABAC）检查实现。';
+      else { if(miss.length) h+='<p>:ik-xato: <b>缺少的权限</b>（红框：功能无法使用）： '+miss.join('; ')+'.</p>';
+             if(extra.length) h+='<p>:ik-ogoh: <b>多余的权限</b>（橙框：违反最小权限原则）： '+extra.join('; ')+'.</p>'; }
       w.querySelector('.m13-r').innerHTML=h;
     });
     w.querySelector('.m13-rrs').addEventListener('click',reset);
@@ -1075,7 +1075,7 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
   </tbody></table></div>
 
   <div class="w-order" data-title="将安全设计的各阶段排序" data-desc="按照从项目开始到结束的逻辑顺序进行排列。"><script type="application/json">
-  ["确定资产和个人资料","威胁建模 （STRIDE） 和风险评估","将安全要求写入SRS （2FA，RBAC，加密，RPO/RTO）","在架构中设计措施 （TLS，密钥库，审计日志）","安全编码与代码分析","安全测试 （脆弱性扫描，透测试）","监测，更新和响应事件"]
+  ["识别资产和个人数据","威胁建模（STRIDE）并评估风险","将安全需求写入 SRS（2FA、RBAC、加密、RPO/RTO）","在架构中设计安全措施（TLS、密钥库、审计日志）","安全编码与代码分析","安全测试（漏洞扫描、渗透测试）","运行阶段的监控、更新和事件响应"]
   </script></div>
 </section>
 
@@ -1106,27 +1106,27 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
     <div><span class="e">:ik-talaba:</span><b>大学</b>已结账的成绩单中的成绩只能由院系办公室凭书面指令修改，新旧值都记入日志。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"盐可以为相同的密码生成不同的哈希.","a":true,"e":"这样一来，既有\"形表\"，又同时破坏多个账户是没有效果的."},
-   {"s":"这是一种可返回的加密.","a":false,"e":"哈希是单向的：它无法恢复原始数据，而被加密的数据则需要一个钥匙来解开."},
-   {"s":"RPO = 0 talabi kunlik zaxira nusxa bilan bajariladi.","a":false,"e":"每日备份可能会丢失一天的数据. 对于 RPO ≈ 0，需要同步复制."},
-   {"s":"参数化查询中输入的文本不能作为 SQL 指令的一部分执行.","a":true,"e":"联合国将其视为一种价值."},
-   {"s":"根据分类原则，角色管理员应该能够删除审计日志.","a":false,"e":"相反，管理员可以删除自己的记录，而不会被监控."}]
+  [{"s":"盐（salt）保证相同的密码生成不同的哈希值。","a":true,"e":"因此现成的“彩虹表”和同时破解大量账户的做法都会失效。"},
+   {"s":"哈希是一种可逆的加密。","a":false,"e":"哈希是单向的，无法由它还原原始数据。加密数据则可以用密钥解开。"},
+   {"s":"每日备份即可满足 RPO = 0 的要求。","a":false,"e":"每日备份可能丢失一天的数据。要做到 RPO ≈ 0 需要同步复制。"},
+   {"s":"在参数化查询中，输入的文本不会作为 SQL 语句的一部分执行。","a":true,"e":"数据库管理系统只把它当作一个值。"},
+   {"s":"按职责分离原则，管理角色的管理员应当能够删除审计日志。","a":false,"e":"恰恰相反：能抹掉自己痕迹的管理员将无人监督。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
-  [{"q":"学生知道老师的密码，因此改变了自己的评分.","o":["Yaxlitlik","无障碍性","Faqat maxfiylik","Hech biri"],"a":0,"e":"未经授权更改数据 （包括失败的身份验证）."},
-   {"q":"Autentifikatsiya nima?","o":["验证用户是自己声称的身份","赋予用户权限","Ma’lumotni shifrlash","备份"],"a":0,"e":"«Bu kim?» — autentifikatsiya; «nimaga ruxsat?» — avtorizatsiya."},
-   {"q":"对于STRIDE中的R （Repudiation） 威胁，主要的防范是什么？","o":["不变的审计期刊和数字签名","Rate limiting","AES shifrlash","CDN"],"a":0,"e":"需要一份证据 - - 一份日志和签名."},
-   {"q":"下面哪一个是最好的保存密码？","o":["阿贡2 或 bcrypt + 盐","MD5","Ochiq matn","Base64"],"a":0,"e":"缓慢，的哈希函数使得bruteforce变得昂贵."},
-   {"q":"通过密码和单次代码来验证用户身份是什么？","o":["两个因素 （所知道 + 所拥有的）","Bir faktorli","Biometrik","Anonim"],"a":0,"e":"这两种因素是2FA."},
-   {"q":"权限归属角色，而角色归属用户.","o":["RBAC","DAC","MAC","ABAC"],"a":0,"e":"Role-Based Access Control."},
-   {"q":"避免SQL注入的主要方法是什么？","o":["Parametrlangan so‘rovlar","长的密码","HTTPS","Zaxira nusxa"],"a":0,"e":"输入的值不是命令，而是参数."},
-   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少存储一个副本在另一个位置 （如果需要的话 ，则离线）","一台服务器就够了","每天备份一次","Bitta administrator"],"a":0,"e":"3 份副本，2 种介质，1 份在异地。"},
-   {"q":"什么是RTO？","o":["设置系统恢复的最大时间","允许丢失的数据量","Parol uzunligini","设置加密密钥的长度"],"a":0,"e":"Recovery Time Objective; RPO esa ma’lumot yo‘qotish chegarasi."},
-   {"q":"对于萨尔茨-施罗德的原则来说，安全默认是什么？","o":["禁止偷偷进入，允许直接进入","允许所有人使用静音","Xatolarni yashirish","将密码设置为默认"],"a":0,"e":"除非明确授权，否则新功能或用户无法访问任何东西."}]
+  [{"q":"学生得知教师密码后改了自己的成绩。主要破坏了哪项属性？","o":["完整性","无障碍性","仅机密性","以上都不是"],"a":0,"e":"数据被擅自修改（身份认证也被突破）。"},
+   {"q":"什么是身份认证？","o":["验证用户确是其声称的身份","向用户授予权限","数据加密","备份"],"a":0,"e":"“这是谁？”是认证；“允许做什么？”是授权。"},
+   {"q":"针对 STRIDE 中“R”（Repudiation，抵赖）威胁的主要措施是什么？","o":["不可篡改的审计日志和数字签名","速率限制（Rate limiting）","AES 加密","CDN"],"a":0,"e":"要让行为无法抵赖就需要证据，即日志和签名。"},
+   {"q":"下列哪种方式推荐用于存储密码？","o":["Argon2 或 bcrypt 加盐","MD5","明文","Base64"],"a":0,"e":"加盐的慢速哈希函数使暴力破解代价高昂。Base64 连加密都不是。"},
+   {"q":"密码加上发到手机的一次性验证码，这属于哪种认证？","o":["双因素（所知 + 所持）","单因素","生物识别","匿名"],"a":0,"e":"两种不同类型的因素，即 2FA。"},
+   {"q":"“权限授予角色，角色分配给用户”是哪种模型？","o":["RBAC","DAC","MAC","ABAC"],"a":0,"e":"Role-Based Access Control."},
+   {"q":"防止 SQL 注入的主要方法是什么？","o":["参数化查询","加长密码","HTTPS","备份"],"a":0,"e":"输入值作为参数传递，而不是作为命令。"},
+   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少一份副本存放在其他地点（尽量离线）","一台服务器就够了","每天备份一次","一名管理员"],"a":0,"e":"3 份副本，2 种介质，1 份在异地。"},
+   {"q":"RTO 表示什么？","o":["系统必须恢复的最长时间","可接受丢失的数据量","密码长度","加密密钥的长度"],"a":0,"e":"Recovery Time Objective（恢复时间目标）；RPO 则是数据丢失上限。"},
+   {"q":"Saltzer–Schroeder 原则中的“安全默认值”（fail-safe defaults）是什么意思？","o":["默认拒绝访问，权限须明确授予","默认所有人都允许","隐藏错误","默认保存密码"],"a":0,"e":"新功能或新用户在获得明确授权之前不能访问任何东西。"}]
   </script></div>
 </section>
 
@@ -1157,7 +1157,7 @@ print(f"Bitta xesh ~{dt*1000:.0f} ms -> sekundiga ~{1/dt:.0f} ta urinish (bitta 
     <li>按 SRS 风格撰写安全需求，涵盖密码策略、加密（传输中/存储时）、审计日志和备份（3-2-1、RPO/RTO）。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：为系统做安全设计"><script type="application/json">
-  ["大学图书馆的电子书发放系统","学生住房 （宿舍） 的安排和支付","健身俱乐部订阅和训练表系统","药房网络的处方和药物残留系统","城市出租车服务的订购和调度系统","预订酒店房间的系统","学校电子日记与家长联系系统","在线销售电影票","建筑材料商店的仓库和交易系统","接受公用事业费和计量指标的系统","招聘门户 （假期和简历）","汽车服务维修订单和备件系统"]
+  ["大学图书馆电子书借阅系统","学生宿舍入住与缴费系统","健身俱乐部会员卡与课程安排系统","连锁药店处方与药品库存系统","城市出租车订单与调度系统","酒店客房预订系统","学校电子记事本与家校联系系统","影院网上售票系统","建材商店仓储与销售系统","公用事业缴费与表读数采集系统","招聘门户系统（职位与简历）","汽车维修订单与配件系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1356,7 +1356,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1370,7 +1370,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1379,7 +1379,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

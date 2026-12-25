@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Before clicking the card, try to state the definition yourself.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Ma’lumot (data)","d":"Facts and values not reworked: 85, 2026-01-14, Aliyev. Doesn't make sense without context."},
-   {"t":"Axborot (information)","d":"The context is given, the data has been reworked: Aliyev got 85 points in database science."},
-   {"t":"Bilim (knowledge)","d":"The law and conclusion from the data: Students with less than 80% attendance typically score less than 60 points."},
-   {"t":"TPS (Transaction Processing System), which is","d":"A transactional system that records daily transactions (payment, order, receipt) The main requirement is reliability and speed."},
-   {"t":"This is the Management Information System (MIS)","d":"A management information system that prepares periodic and standard reports for middle managers."},
-   {"t":"DSS (Decision Support System) is used","d":"The decision support system: models, what if? analysis, optimization."},
-   {"t":"ERP","d":"Enterprise Resource Planning is a system that integrates the financial, warehouse, purchasing, production and human resources processes of an enterprise into a single database."},
-   {"t":"OLTP and OLAP","d":"OLTP writing a large number of short transactions . OLAP reading (analysing) large amounts of data in multiple dimensions"},
-   {"t":"Ta’minot turi","d":"The part that ensures the operation of IT: information, technical, software, mathematical, organizational, legal, linguistic and ergonomic support."},
-   {"t":"Emerjentlik (emergence)","d":"A property of a system that is not inherent in the individual parts, but occurs when they are combined together. For example, \"online queue\" does not exist separately on either server or user."}
+   {"t":"Data","d":"Unprocessed facts and values: “85”, “2026-01-14”, “Aliyev”. Without context they have no meaning."},
+   {"t":"Information","d":"Processed data given context: “Aliyev scored 85 points in Databases”."},
+   {"t":"Knowledge","d":"A pattern and conclusion drawn from information: “Students with attendance below 80% usually score under 60”."},
+   {"t":"TPS (Transaction Processing System)","d":"A transaction system that records daily operations (payments, orders, tickets). The main requirements are reliability and speed."},
+   {"t":"MIS (Management Information System)","d":"A management information system that prepares periodic, standard reports for middle managers."},
+   {"t":"DSS (Decision Support System)","d":"A system that supports decision making: models, “what if …?” analysis, optimisation."},
+   {"t":"ERP","d":"Enterprise Resource Planning: a system that unites a company's finance, warehouse, procurement, production and HR processes in a single database."},
+   {"t":"OLTP and OLAP","d":"OLTP: a large number of short transactions (writing). OLAP: multidimensional analysis of large volumes of data (reading)."},
+   {"t":"Type of support","d":"A part that keeps an IS running: information, technical, software, mathematical, organisational, legal, linguistic and ergonomic support."},
+   {"t":"Emergence","d":"A property that no part of a system has on its own and that appears only when the parts are combined. For example, an “online queue” exists separately neither in the server nor in a person."}
   ]
   </script></div>
 </section>
@@ -740,23 +740,23 @@ code{color:var(--accent)}
     function show(s){
       btns.forEach(function(b,i){ b.classList.toggle('on',i===s); b.classList.toggle('done',i<s); });
       if(s===0){
-        var h='<table><tr><th>buyurtma_id</th><th>the day</th><th>and category</th><th>sum of</th></tr>';
+        var h='<table><tr><th>buyurtma_id</th><th>kun</th><th>kategoriya</th><th>summa</th></tr>';
         rows.slice(0,12).forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+fmt(r[3])+'</td></tr>'; });
-        view.innerHTML=h+'<tr><td colspan="4">... a few hundred more lines</td></tr></table>';
-        note.innerHTML='This is <b>information</b>: Separate records in the OLTP database. Each one is correct, but still doesn\'t say anything for the supervisor.';
+        view.innerHTML=h+'<tr><td colspan="4">… several hundred more rows</td></tr></table>';
+        note.innerHTML='This is <b>data</b>: individual records in an OLTP database. Each one is correct, but to a manager they say nothing yet.';
       } else if(s===1){
         var h2='', mx=0, tot={}; K.forEach(function(k){ var t=0; base[k].forEach(function(n){ t+=n*avg[k]; }); tot[k]=t; mx=Math.max(mx,t); });
-        K.forEach(function(k){ h2+='<div class="m02-bar"><span class="nm">'+k+'</span><span class="f" style="width:'+(tot[k]*300/mx)+'px"></span><span>'+fmt(tot[k]/1e6)+' mln so‘m</span></div>'; });
+        K.forEach(function(k){ h2+='<div class="m02-bar"><span class="nm">'+k+'</span><span class="f" style="width:'+(tot[k]*300/mx)+'px"></span><span>'+fmt(tot[k]/1e6)+' million soum</span></div>'; });
         view.innerHTML='<b>Weekly revenue by category</b>'+h2;
-        note.innerHTML='<b>Other information</b>Now you have the context: which category brought in how much money.';
+        note.innerHTML='<b>Information</b>: the data has been grouped (GROUP BY) and totalled (SUM). Now there is context: how much money each category brought in.';
       } else if(s===2){
-        var h3='<b>Electronics: number of orders per day</b>';
+        var h3='<b>Electronics: number of orders by day</b>';
         base['Elektronika'].forEach(function(n,i){ h3+='<div class="m02-bar"><span class="nm">'+D[i]+'</span><span class="f'+(i>=5?' we':'')+'" style="width:'+(n*8)+'px"></span><span>'+n+'</span></div>'; });
         view.innerHTML=h3;
-        note.innerHTML='<b>Education</b>: legality found Electronic orders on weekends compared to business days <b>approximately 2 times</b> This conclusion is valid if it\'s repeated over a few weeks of data.';
+        note.innerHTML='<b>Knowledge</b>: a pattern has been found. Electronics orders are <b>about 2 times</b> higher at weekends than on weekdays, while other categories show no noticeable growth. If this conclusion repeats over several weeks of data, you can rely on it.';
       } else {
-        view.innerHTML='<ul><li>Calling extra staff to the electronics store on a Friday night.</li><li>Increase in the number of delivery couriers for Sunday.</li><li>Shifting the electronics stock to weekdays, aligning the load.</li><li><b>Conclusion of the project</b> The AT should handle the weekly peak load this should be written as a non-functional requirement.</li></ul>';
-        note.innerHTML='<b>A wise decision</b>Step 2 in this chain is supported by the MIS, step 3 by DSS/BI, and step 4 by the leader and EIS.';
+        view.innerHTML='<ul><li>Call in an extra employee to the electronics warehouse on Friday evening.</li><li>Increase the number of delivery couriers for Saturday and Sunday.</li><li>Move electronics promotions to weekdays to even out the load.</li><li><b>Project conclusion:</b> the IS must handle the weekly peak load; this should be written down as a non-functional requirement.</li></ul>';
+        note.innerHTML='<b>Decision (wisdom)</b>: knowledge has turned into action. In this chain MIS supports step 2, DSS/BI supports step 3, and the manager and EIS support step 4.';
       }
     }
     btns.forEach(function(b,i){ b.addEventListener('click',function(){ show(i); }); });
@@ -796,10 +796,10 @@ code{color:var(--accent)}
   </figure>
 
   <div class="w-tf" data-title="Quick check: Topic 2.1"><script type="application/json">
-  [{"s":"The number 85 is information itself.","a":false,"e":"Without context, it's just data. Aliyev got 85 in the MB subject information."},
-   {"s":"Emergence is a property of the system that occurs when its parts combine, rather than being isolated.","a":true,"e":"For example, the online queue."},
-   {"s":"Determining the boundary of a system is an important step in analysis.","a":true,"e":"The boundary defines what's inside the system and what's outside of it, as well as how much integration there is."},
-   {"s":"Protection is not an IT task, it's a purely administrative one.","a":false,"e":"Privacy, integrity and availability have to be built into the design of a system."}]
+  [{"s":"The number “85” on its own is information.","a":false,"e":"Without context it is only data. “Aliyev scored 85 points in Databases” is information."},
+   {"s":"Emergence is a property that the parts of a system do not have separately and that appears when they are combined.","a":true,"e":"For example, the ability to queue online."},
+   {"s":"Defining the system boundary is one of the important steps of analysis.","a":true,"e":"The boundary defines what is inside the system and what is the external environment; the scale of integration depends on it too."},
+   {"s":"Protection is not one of the tasks of an IS; it is only the administrator's job.","a":false,"e":"Confidentiality, integrity and availability must be built into the system design."}]
   </script></div>
 </section>
 
@@ -863,10 +863,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m02-cls'); if(!w) return;
     var BIN=['TPS','MIS','DSS','EIS'];
     var IT=[
-      ['POS system at the supermarket counter','TPS'],['Sale of bus tickets and seat reservation','TPS'],['Withdraw cash from ATM','TPS'],
-      ['Report on the number of groups sent to the deanate every month','MIS'],['Weekly sales and balance report for the store manager','MIS'],['Monthly statistics of admissions by clinic departments','MIS'],
-      ['Bank credit scoring: risk score and recommendation to give / not to give','DSS'],['If ... if? model to select a new storage location','DSS'],['Model for optimizing the work schedule of doctors','DSS'],
-      ['The main KPI panel of the university for the rector','EIS'],['Company indicators panel on the CEO \' s dashboard','EIS']
+      ['POS system at a supermarket checkout','TPS'],['Selling bus tickets and reserving seats','TPS'],['Withdrawing cash from an ATM','TPS'],
+      ['A monthly group attendance report sent to the dean\'s office','MIS'],['A weekly sales and stock report for a store manager','MIS'],['Monthly appointment statistics by clinic department','MIS'],
+      ['Bank credit scoring: a risk score and a “lend / do not lend” recommendation','DSS'],['A “what if …?” model for choosing a new warehouse location','DSS'],['A model for optimising doctors\' work schedules','DSS'],
+      ['A panel of the university\'s key KPIs for the rector','EIS'],['A company indicator dashboard on the chief executive\'s tablet','EIS']
     ];
     var pool=w.querySelector('.m02-pool'), bins=w.querySelector('.m02-bins'), sel=null, chips=[];
     function mk(){
@@ -880,7 +880,7 @@ code{color:var(--accent)}
     w.querySelector('.m02-chk').addEventListener('click',function(){
       var ok=0, left=0; chips.forEach(function(c){ var b=c.getAttribute('data-in'); if(!b){ left++; return; } var g=b===c.getAttribute('data-k'); if(g) ok++; c.classList.toggle('ok',g); c.classList.toggle('no',!g); });
       var r=w.querySelector('.m02-res');
-      r.innerHTML=(left?'Joylanmagan kartalar: '+left+'. ':'')+'To‘g‘ri: <b>'+ok+' / '+chips.length+'</b>. '+(ok===chips.length?':ik-kubok: A’lo! Endi har bir tur uchun loyihadagi ustuvor talabni eslang: TPS — ishonchlilik, MIS — standart hisobot, DSS — model, EIS — soddalik.':'Maslahat: kundalik bitta operatsiya — TPS; davriy standart hisobot — MIS; model va tavsiya — DSS; strategik «bir qarashda» panel — EIS.');
+      r.innerHTML=(left?'Unplaced cards: '+left+'. ':'')+'Correct: <b>'+ok+' / '+chips.length+'</b>. '+(ok===chips.length?':ik-kubok: Excellent! Now recall the priority requirement in a project for each type: TPS is reliability, MIS is standard reports, DSS is a model, EIS is simplicity.':'Tip: a single daily operation is TPS; a periodic standard report is MIS; a model and recommendation is DSS; a strategic “at a glance” panel is EIS.');
     });
     w.querySelector('.m02-rs').addEventListener('click',mk);
     mk();
@@ -913,7 +913,7 @@ code{color:var(--accent)}
     <tr><td><b>Education management</b></td><td>Student body, the teaching process</td><td>HEMIS (for higher education institutions)</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Match each system with its functional class"><script type="application/json">
-  [["Moodle","LMS"],["amoCRM","CRM"],["SAP S/4HANA","ERP"],["Kadastr xaritasi","GIS"],["Warehouse and supply chain system","SCM"],["Salary and vacation accounting","HRM"]]
+  [["Moodle","LMS"],["amoCRM","CRM"],["SAP S/4HANA","ERP"],["Cadastral map","GIS"],["Warehouse and supply chain system","SCM"],["Payroll and leave accounting","HRM"]]
   </script></div>
 
   <h3>4. Other classification criteria</h3>
@@ -985,24 +985,24 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m02-diag'); if(!w) return;
-    var T=['Axborot','Texnik','Dasturiy','Matematik','Tashkiliy','Huquqiy','Lingvistik','Ergonomik'];
+    var T=['Information','Technical','Software','Mathematical','Tashkiliy','Huquqiy','Lingvistik','Ergonomik'];
     var C=[
-      ['The computers in the registry are outdated: it takes 20 seconds to open a page, and the printer won\'t print an admission slip.','Texnik','The problem is the hardware computer and printer.'],
-      ['In one section, it\'s patient, in another client, and in the third patient.','Lingvistik','There is no single glossary of terms.'],
-      ['The queue allocation algorithm doesn\'t take into account the actual length of time a doctor is on duty, so it always stretches.','Matematik','The model and the algorithm are flawed.'],
-      ['It doesn\'t say who cancels the queue or who confirms the daily report.','Tashkiliy','There are no regulations or job guidelines.'],
-      ['The procedure for providing the patient\'s medical information to an insurance company and the patient\'s consent are not formalized.','Huquqiy','There is no legal basis or consent.'],
-      ['There is no XKT-10 database for diagnoses Each physician writes a diagnosis in free text.','Axborot','Classifier and reference part of the information supply.'],
-      ['The mobile app stopped running on older versions of Android after an update.','Dasturiy','The application itself (software) is incorrect.'],
-      ['Registrator ekranida tugmalar juda kichik va bir-biriga yaqin; kun oxirida noto‘g‘ri shifokorni tanlash holatlari ko‘payadi.','Ergonomik','The ease of human-system interaction has been disrupted.']
+      ['The reception computers are outdated: a page takes 20 seconds to open and the printer does not print the appointment slip.','Technical','The problem is in the hardware: the computer and the printer.'],
+      ['One department says “bemor”, another “mijoz” and a third “pasiyent” for a patient, so the reports cannot be combined.','Lingvistik','There is no single glossary of terms.'],
+      ['The queue allocation algorithm ignores how long doctors\' appointments really last, so the queue always drags on.','Mathematical','The model and algorithm are wrong.'],
+      ['It is not written anywhere who cancels a queue ticket and who approves the daily report.','Tashkiliy','There are no regulations and job descriptions.'],
+      ['The procedure for passing a patient\'s medical data to an insurance company, and the patient\'s consent, have not been formalised.','Huquqiy','There is no legal basis and no consent documents.'],
+      ['The database has no ICD-10 reference list for diagnoses: each doctor types the diagnosis as free text.','Information','Classifiers and reference books are part of information support.'],
+      ['After an update, the mobile app stopped launching on older Android versions.','Software','The app itself (the software) has a bug.'],
+      ['The buttons on the registrar\'s screen are very small and close together; by the end of the day, picking the wrong doctor happens more often.','Ergonomik','The usability of the interaction between the person and the system is poor.']
     ];
     var list=w.querySelector('.m02-list');
     C.forEach(function(c,i){ var d=document.createElement('div'); d.className='m02-inc';
-      var o='<option value="">— ta’minotni tanlang —</option>'; T.forEach(function(t){ o+='<option>'+t+'</option>'; });
+      var o='<option value="">— select the type of support —</option>'; T.forEach(function(t){ o+='<option>'+t+'</option>'; });
       d.innerHTML='<p><b>'+(i+1)+'.</b> '+c[0]+'</p><select>'+o+'</select>'; list.appendChild(d); });
     w.querySelector('.m02-chk').addEventListener('click',function(){
       var ok=0; list.querySelectorAll('.m02-inc').forEach(function(d,i){ var v=d.querySelector('select').value, g=v===C[i][1]; if(g) ok++;
-        d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.textContent=(g?'To‘g‘ri. ':'To‘g‘ri javob: '+C[i][1]+'. ')+C[i][2]; d.appendChild(m); });
+        d.classList.toggle('ok',g); d.classList.toggle('no',!g); var s=d.querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.textContent=(g?'Correct. ':'Correct answer: '+C[i][1]+'. ')+C[i][2]; d.appendChild(m); });
       w.querySelector('.m02-sc').textContent=ok+' / '+C.length;
     });
   })();
@@ -1039,27 +1039,27 @@ code{color:var(--accent)}
     <div><span class="e">:ik-bino:</span><b>Bank scoring</b>DSS: the model estimates the probability that an applicant will repay, and an employee makes the decision.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The CIS primarily produces periodic standard reports.","a":true,"e":"For middle managers."},
-   {"s":"In OLAP systems, the schema is normally strictly normalized to 3NF.","a":false,"e":"OLAP typically uses a denormalized star scheme requests are faster."},
-   {"s":"The XKT-10 code reference is included in the information supply.","a":true,"e":"Classifiers and reference books information provision."},
-   {"s":"The instructions of my position are part of the legal support.","a":false,"e":"Instructions and regulations organizational support. legal laws, contracts."},
-   {"s":"The same system can be an ERP, corporate and web-based at the same time.","a":true,"e":"The criteria are different, and they're not mutually exclusive."}]
+  [{"s":"MIS mainly prepares periodic standard reports.","a":true,"e":"For middle managers."},
+   {"s":"In OLAP systems the schema is usually strictly normalised up to 3NF.","a":false,"e":"OLAP usually uses a denormalised “star” schema, which makes queries faster."},
+   {"s":"The ICD-10 code reference list belongs to information support.","a":true,"e":"Classifiers and reference books are information support."},
+   {"s":"Job descriptions belong to legal support.","a":false,"e":"Job descriptions and regulations are organisational support. Legal support means laws and contracts."},
+   {"s":"One system can be an ERP, a corporate system and a web system all at once.","a":true,"e":"The classification criteria differ and do not exclude one another."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
-  [{"q":"Which of the following is information (not information)?","o":["Group mean score of 82.7","«82»","«2026-01-14»","«Aliyev»"],"a":0,"e":"Given the context and processed result information."},
-   {"q":"What is the system that records daily transactions?","o":["TPS","EIS","DSS","OLAP"],"a":0,"e":"This is the Transaction Processing System"},
-   {"q":"What type of system is credit scoring close to?","o":["DSS","TPS","Fayl-server","LMS"],"a":0,"e":"Supports model-based decision making."},
-   {"q":"What is the key metric of an OLTP system?","o":["Number of transactions in seconds and response time","Number of graphs in the report","Number of measurements in the data store","Color of the user interface"],"a":0,"e":"OLTP is a large number of short transactions."},
-   {"q":"Which scheme is typical for OLAP?","o":["Scheme of stars","Qat’iy 3NF","Fayl-server","Ierarxik katalog"],"a":0,"e":"Fact tables and measure tables are useful for analytical queries."},
-   {"q":"What functional class does Moodle fall into?","o":["LMS","CRM","GIS","SCM"],"a":0,"e":"This is a Learning Management System."},
-   {"q":"What type of supply does the queuing algorithm fall under?","o":["Matematik","Tashkiliy","Huquqiy","Lingvistik"],"a":0,"e":"Models and algorithms mathematical supply."},
-   {"q":"What are the provisions of the Personal Data Act and the Patient Consent Form?","o":["Huquqiy","Texnik","Ergonomik","Dasturiy"],"a":0,"e":"Laws, treaties, agreements legal support."},
-   {"q":"Emerjentlik nima?","o":["A property that is not separated in parts, but occurs when they are combined","Emergency system shutdown","Backup","Ma’lumotlarni shifrlash"],"a":0,"e":"A system is more than the sum of its parts."},
-   {"q":"What is the process of moving data from an OLTP database to analytics repository?","o":["ETL","CRUD","DNS","MVC"],"a":0,"e":"This is the extract transform load."}]
+  [{"q":"Which of the following is information (not data)?","o":["“The group's average score is 82.7”","«82»","«2026-01-14»","«Aliyev»"],"a":0,"e":"A processed result given context is information."},
+   {"q":"Which system records daily operations?","o":["TPS","EIS","DSS","OLAP"],"a":0,"e":"Transaction Processing System."},
+   {"q":"Credit scoring is closest to which type of system?","o":["DSS","TPS","File server","LMS"],"a":0,"e":"It supports decision making based on a model."},
+   {"q":"What is the main metric of an OLTP system?","o":["Transactions per second and response time","The number of charts in a report","The number of dimensions in a data warehouse","The colour of the user interface"],"a":0,"e":"OLTP means a large number of short transactions."},
+   {"q":"Which schema is typical of OLAP?","o":["Star schema","Strict 3NF","File server","Hierarchical catalogue"],"a":0,"e":"A fact table and dimension tables are convenient for analytical queries."},
+   {"q":"To which functional class does Moodle belong?","o":["LMS","CRM","GIS","SCM"],"a":0,"e":"Learning Management System."},
+   {"q":"Which type of support does the queue allocation algorithm belong to?","o":["Mathematical","Organisational","Legal","Linguistic"],"a":0,"e":"Models and algorithms are mathematical support."},
+   {"q":"Which type of support covers the personal data law and the patient consent form?","o":["Legal","Technical","Ergonomic","Software"],"a":0,"e":"Laws, contracts and consents are legal support."},
+   {"q":"What is emergence?","o":["A property absent in the parts that appears when they are combined","An emergency shutdown of the system","Backup","Data encryption"],"a":0,"e":"A system is more than the sum of its parts."},
+   {"q":"What is the process of moving data from an OLTP database to an analytical warehouse called?","o":["ETL","CRUD","DNS","MVC"],"a":0,"e":"Extract – Transform – Load."}]
   </script></div>
 </section>
 
@@ -1089,7 +1089,7 @@ code{color:var(--accent)}
     <li>Justify in 5–7 sentences whether this system requires OLTP, OLAP or both.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: the field"><script type="application/json">
-  ["Banking and microfinance services","Tax and customs services","Logistics and freight transport","Agriculture and farmers","Energy (electricity and gas supply)","Tourism and hotel business","Health care (policlinics and hospitals)","Oliy ta’lim","Urban public transport","Retail and marketplaces","Industrial enterprise (manufacturing)","State services and authorities"]
+  ["Banking and microfinance services","Tax and customs services","Logistics and freight transport","Agriculture and farms","Energy (electricity and gas supply)","Tourism and hotel business","Healthcare (polyclinics and hospitals)","Higher education","Urban public transport","Retail and marketplaces","Industrial enterprise (manufacturing)","Public services and local administrations"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1311,7 +1311,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1434,7 +1434,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

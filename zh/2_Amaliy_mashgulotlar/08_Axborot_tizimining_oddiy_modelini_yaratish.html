@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/08_Axborot_tizimining_oddiy_modelini_yaratish.html">
 </head>
 <body data-prog="atl">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "atl", "title": "创建信息系统的简单模型", "lead": "讲座中你了解了什么是模型，以及 IDEF0、DFD、CRUD 矩阵如何工作。今天拿起铅笔（准确地说是鼠标）：为诊所排队系统绘制<b>上下文图</b>、<b>1 层 DFD</b>和<b>CRUD 矩阵</b>，为汽车站售票系统绘制<b>IDEF0 A-0</b>图。DFD 构造器会按规则检查你画的每一个箭头——就像一位严格的总架构师。", "duration": "2 个学时（80 分钟）", "goals": ["确定系统边界，并绘制上下文图（0层）", "将上下文图分解为1层DFD，并正确布置加工、数据存储、外部实体和数据流", "运用DFD规则（不经加工的数据流、“黑洞”、“奇迹”、平衡）找出模型中的错误", "区分IDEF0方框的输入、控制、输出和机制（ICOM）箭头", "用CRUD矩阵检查模型的完整性，并用SQL查询实现检查自动化", "为自己的项目制作“简单模型”工件（3张图 + 矩阵）"], "plan": ["创建信息系统的简单模型"], "file": "08_Axborot_tizimining_oddiy_modelini_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "atl", "title": "创建信息系统的简单模型", "lead": "讲座中你了解了什么是模型，以及 IDEF0、DFD、CRUD 矩阵如何工作。今天拿起铅笔（准确地说是鼠标）：为诊所排队系统绘制<b>上下文图</b>、<b>1 层 DFD</b>和<b>CRUD 矩阵</b>，为汽车站售票系统绘制<b>IDEF0 A-0</b>图。DFD 构造器会按规则检查你画的每一个箭头——就像一位严格的总架构师。", "duration": "2课时（80分钟）", "goals": ["确定系统边界，并绘制上下文图（0层）", "将上下文图分解为1层DFD，并正确布置加工、数据存储、外部实体和数据流", "运用DFD规则（不经加工的数据流、“黑洞”、“奇迹”、平衡）找出模型中的错误", "区分IDEF0方框的输入、控制、输出和机制（ICOM）箭头", "用CRUD矩阵检查模型的完整性，并用SQL查询实现检查自动化", "为自己的项目制作“简单模型”工件（3张图 + 矩阵）"], "plan": ["创建信息系统的简单模型"], "file": "08_Axborot_tizimining_oddiy_modelini_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AT</span><span>信息系统设计</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">今天画图用的 8 块“积木”。翻开卡片前，先试着自己说出定义。</p>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"语境图 （语境图）","d":"最高的DFD，0级：整个系统 <b>一个进程</b> 它们是系统的边界，也就是周围的外在物体和与之交换的流."},
-   {"t":"外部实体 （external entity）","d":"任何一个在系统之外的个人，组织或其他系统：患者，医生，SMS."},
-   {"t":"Jarayon (process)","d":"Kiruvchi ma’lumotni chiquvchiga aylantiruvchi amal. Nomi — fe’l + ot: «Qabulga yozish», «Hisobot tuzish». Raqamlanadi: 1, 2, 3 yoki 1.1, 1.2."},
-   {"t":"数据存储（data store）","d":"数据的临时或永久存储位置：表，文件，文件.标记为D1，D2...随后通常转换为MB表."},
-   {"t":"数据流（data flow）","d":"数据在两个元素之间移动. <b>马的</b> 每个流的某一端必然存在着一个过程."},
-   {"t":"平衡规则 （平衡）","d":"低级图表显示了与外部世界之间的高级流 <b>这就是</b> 没有新增的，也没有被取消的."},
-   {"t":"ICOM strelkalari","d":"一个IDEF0区块的四面：输入 （左，输入），控制 （上，管理规则，标准），输出 （右，输出），机制 （下，执行者人，程序，设备）."},
-   {"t":"CRUD-matritsa","d":"进程 × 数据对象表：每个单元格中的C （创建），R （阅读），U （更新），D （删除） 在模型中找到被遗漏的数据."}
+   {"t":"上下文图（context diagram）","d":"DFD 的最高层即第 0 层：整个系统作为<b>一个处理过程</b>，周围是外部实体及与之交换的数据流。它确定系统边界。"},
+   {"t":"外部实体（external entity）","d":"位于系统之外、向系统提供数据或从系统接收数据的人员、组织或其他系统：患者、医生、短信网关。"},
+   {"t":"处理框","d":"把输入数据转换为输出数据的操作。命名为动词＋名词：“预约挂号”、“编制报表”。编号为 1、2、3 或 1.1、1.2。"},
+   {"t":"数据存储（data store）","d":"临时或永久保存数据的地方：数据表、文件、卡片柜。标记为 D1、D2……之后通常成为数据库表。"},
+   {"t":"数据流（data flow）","d":"在两个元素之间流动的数据。用箭头和<b>名词</b>命名：“预约请求”、“就诊结果”。每条数据流的一端必须是处理过程。"},
+   {"t":"平衡规则（balancing）","d":"下层图与外部世界交换的数据流必须和上层<b>完全一致</b>：不增加新的，也不丢失任何一条。"},
+   {"t":"ICOM 箭头","d":"IDEF0 方框的四个边：Input（左，输入）、Control（上，控制——规则、规范）、Output（右，输出）、Mechanism（下，执行者——人员、软件、设备）。"},
+   {"t":"CRUD 矩阵","d":"处理过程 × 数据对象的表：每个单元格填 C（创建）、R（读取）、U（更新）、D（删除）。可发现模型中“无人问津”的数据。"}
   ]
   </script></div>
 </section>
@@ -688,12 +688,12 @@ code{color:var(--accent)}
         <text x="270" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">动词 + 名词</text>
         <path d="M385 65h150M385 105h150M385 65v40M425 65v40" fill="none" stroke="#EAF4FF" stroke-width="1.6"/>
         <text x="405" y="90" fill="#7DD3FC" text-anchor="middle">D1</text>
-        <text x="478" y="90" fill="#EAF4FF" text-anchor="middle">表格</text>
-        <text x="460" y="160" fill="#EAF4FF" text-anchor="middle" font-size="12">OMBOR</text>
+        <text x="478" y="90" fill="#EAF4FF" text-anchor="middle">排班表</text>
+        <text x="460" y="160" fill="#EAF4FF" text-anchor="middle" font-size="12">数据存储</text>
         <text x="460" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">存储的数据</text>
         <path d="M575 85H700" stroke="#FDE68A" stroke-width="2" marker-end="url(#a08-ar)"/>
         <text x="637" y="75" fill="#AFC6E2" text-anchor="middle" font-size="11">预约请求</text>
-        <text x="637" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">OQIM</text>
+        <text x="637" y="160" fill="#FDE68A" text-anchor="middle" font-size="12">数据流</text>
         <text x="637" y="178" fill="#AFC6E2" text-anchor="middle" font-size="11">用名词命名</text>
       </g>
     </svg>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"背景图还显示数据库.","a":false,"e":"在上下文层面，整个系统是一个黑盒子，存储器就在里面，所以它是第一层."},
-   {"s":"在DFD中，Bemor可以直接写入D2收件.","a":false,"e":"外部对象只能通过进程访问存储器，否则谁会检查数据？"},
-   {"s":"在IDEF0中，有关税规则控制箭头.","a":true,"e":"规则，准则，标准是指一个函数的执行方式，但它本身不变.所以从上面开始."},
-   {"s":"DFD是指序列 （什么先，什么后）.","a":false,"e":"DFD <b>有关信息</b> 流动，而不是控制流. 在活动图 （实践10） 中显示程序和条件."}]
+  [{"s":"上下文图中也要画出数据存储。","a":false,"e":"在上下文层，整个系统是一个“黑箱”。数据存储在它内部，因此到第 1 层才出现。"},
+   {"s":"在 DFD 中，“患者”可以直接写入“D2 就诊预约”存储。","a":false,"e":"外部实体只能通过处理过程访问数据存储——否则谁来校验数据？"},
+   {"s":"在 IDEF0 中，“费率规定”是控制（Control）箭头。","a":true,"e":"规则、规范、标准决定功能如何执行，而自身不变化。所以从上方进入。"},
+   {"s":"DFD 表示操作的先后顺序（先做什么、后做什么）。","a":false,"e":"DFD 表示的是<b>数据</b>流，而不是控制流。顺序和条件在 Activity 图中表示（实践课 10）。"}]
   </script></div>
 </section>
 
@@ -751,7 +751,7 @@ code{color:var(--accent)}
         <path d="M150 58C220 60 250 100 285 118" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="200" y="48" fill="#AFC6E2" font-size="11">预约请求</text>
         <path d="M272 140C230 120 190 90 152 78" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
-        <text x="160" y="120" fill="#AFC6E2" font-size="11">tasdiq (talon)</text>
+        <text x="160" y="120" fill="#AFC6E2" font-size="11">确认（回执单）</text>
         <path d="M150 262C210 250 245 225 280 213" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
         <text x="160" y="232" fill="#AFC6E2" font-size="11">电话预约记录</text>
         <path d="M300 217C280 260 220 285 152 282" fill="none" stroke="#FDE68A" stroke-width="1.6" marker-end="url(#a08-ar2)"/>
@@ -771,9 +771,9 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表8.2 诊所 1 层 DFD 的 CRUD 矩阵</div>
   <table><thead><tr><th>进程</th><th>D1 排班表</th><th>D2 就诊记录</th><th>D3 患者</th></tr></thead><tbody>
-    <tr><td>1. 预约就诊</td><td>R, U（占用空闲时段）</td><td>C 类型</td><td>C, R</td></tr>
-    <tr><td>2. 接诊</td><td>—</td><td>R, U（写入结果）</td><td>时间：</td></tr>
-    <tr><td>3. 编制报告</td><td>—</td><td>时间：</td><td>时间：</td></tr>
+    <tr><td>1. 预约就诊</td><td>R, U（占用空闲时段）</td><td>C</td><td>C, R</td></tr>
+    <tr><td>2. 接诊</td><td>—</td><td>R, U（写入结果）</td><td>R</td></tr>
+    <tr><td>3. 编制报告</td><td>—</td><td>R</td><td>R</td></tr>
     <tr><td><i>谁创建 D1？</i></td><td><b style="color:var(--bad)">？——找到了！</b></td><td></td><td></td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">设计者的发现</span><p>矩阵第一次就暴露了错误：<b>D1 排班表</b>没有 C——没有任何处理过程创建医生排班。有两种解决办法：(a) 增加第四个处理过程“4. 维护排班表”（由挂号员录入）；(b) 从外部系统（人事部门）导入排班表，并在环境图上增加一个新的外部实体。无论选哪种，都要<b>与客户商定</b>——这正是建模的真正好处：问题在写代码之前就冒出来了。</p></div>
@@ -810,11 +810,11 @@ code{color:var(--accent)}
         <text x="600" y="100" fill="#FDE68A" font-size="11">O — 输出</text>
         <path d="M300 30V103M360 30V103M420 30V103" stroke="#34D399" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
         <text x="300" y="22" fill="#AFC6E2" text-anchor="middle">班次时刻表</text>
-        <text x="380" y="50" fill="#AFC6E2" text-anchor="middle">tariflar</text>
+        <text x="380" y="50" fill="#AFC6E2" text-anchor="middle">收费标准</text>
         <text x="470" y="40" fill="#AFC6E2" text-anchor="start">退票规则</text>
         <text x="560" y="70" fill="#34D399" font-size="11">C — 控制</text>
         <path d="M300 270V197M360 270V197M420 270V197" stroke="#7DD3FC" stroke-width="1.6" marker-end="url(#a08-ar3)"/>
-        <text x="300" y="288" fill="#AFC6E2" text-anchor="middle">kassir</text>
+        <text x="300" y="288" fill="#AFC6E2" text-anchor="middle">收银员</text>
         <text x="380" y="262" fill="#AFC6E2" text-anchor="start">软件</text>
         <text x="440" y="288" fill="#AFC6E2" text-anchor="start">POS 终端</text>
         <text x="40" y="262" fill="#7DD3FC" font-size="11">M — 机制</text>
@@ -859,12 +859,12 @@ code{color:var(--accent)}
       D3:{t:'D',nom:'D3 Bemorlar',x:190,y:272,w:150,h:34}
     };
     var REF={
-      'E1>P1':'预约请求','P1>E1':'tasdiq (talon)','E3>P1':'电话预约记录',
-      'D1>P1':'bo‘sh vaqtlar','P1>D1':'已使用的时间','P1>D2':'yangi qabul','P1>D3':'yangi bemor',
-      'P1>E4':'提醒内容','D2>P2':'kunlik qabullar','D3>P2':'bemor kartasi','E2>P2':'诊断与结论',
-      'P2>D2':'qabul natijasi','P2>E2':'当日名单','D2>P3':'qabullar statistikasi','P3>E3':'爽约报告'
+      'E1>P1':'预约请求','P1>E1':'确认（回执单）','E3>P1':'电话预约记录',
+      'D1>P1':'空闲时段','P1>D1':'已预约时间','P1>D2':'新预约','P1>D3':'新患者',
+      'P1>E4':'提醒内容','D2>P2':'当日就诊','D3>P2':'患者病历卡','E2>P2':'诊断与结论',
+      'P2>D2':'就诊结果','P2>E2':'当日名单','D2>P3':'就诊统计','P3>E3':'爽约报告'
     };
-    var OPT={'D3>P1':'mavjud bemor','D3>P3':'bemor kontaktlari'};
+    var OPT={'D3>P1':'已有患者','D3>P3':'患者联系方式'};
     var flows=[], sel=null, checked=false;
     function mk(tag,a,txt){ var e=document.createElementNS(NS,tag); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
     function cen(n){ return {x:n.x+n.w/2,y:n.y+n.h/2}; }
@@ -872,9 +872,9 @@ code{color:var(--accent)}
     function bad(f){ var a=N[f.a].t, b=N[f.b].t; return a!=='P' && b!=='P'; }
     function why(f){
       var a=N[f.a].t, b=N[f.b].t;
-      if(a==='E'&&b==='E') return '外部物体之间的流量在系统界限之外  DFD 不绘制';
-      if(a==='D'&&b==='D') return '数据不会自行移动： 两个仓库之间必须有流程';
-      return '外部对象不能直接访问仓库 流必须通过过程';
+      if(a==='E'&&b==='E') return '外部实体之间的数据流在系统边界之外——DFD 中不画';
+      if(a==='D'&&b==='D') return '数据不会自己移动：两个数据存储之间必须有处理过程';
+      return '外部实体不能直接访问数据存储——数据流必须经过处理过程';
     }
     function draw(){
       svg.innerHTML='';
@@ -911,12 +911,12 @@ code{color:var(--accent)}
       });
     }
     function clickNode(k){
-      if(sel===null){ sel=k; fb.textContent='Manba: «'+N[k].nom+'.现在点击接收器.'; draw(); return; }
+      if(sel===null){ sel=k; fb.textContent='来源：“'+N[k].nom+'”。现在请点击接收方。'; draw(); return; }
       if(sel===k){ sel=null; fb.textContent=''; draw(); return; }
       var a=sel; sel=null;
-      if(flows.some(function(f){ return f.a===a && f.b===k; })){ fb.textContent='这种流已经存在.'; draw(); return; }
+      if(flows.some(function(f){ return f.a===a && f.b===k; })){ fb.textContent='该数据流已经存在。'; draw(); return; }
       flows.push({a:a,b:k}); checked=false; st.textContent='';
-      fb.textContent='Oqim qo‘shildi: '+N[a].nom+' → '+N[k].nom+(REF[a+'>'+k]||OPT[a+'>'+k]?' («'+(REF[a+'>'+k]||OPT[a+'>'+k])+'»)':' (namunada bunday oqim nomi yo‘q)');
+      fb.textContent='已添加数据流： '+N[a].nom+' → '+N[k].nom+(REF[a+'>'+k]||OPT[a+'>'+k]?' («'+(REF[a+'>'+k]||OPT[a+'>'+k])+'»)':' （范例中没有这个名称的数据流）');
       draw();
     }
     w.querySelector('.a08-chk').onclick=function(){
@@ -925,39 +925,39 @@ code{color:var(--accent)}
       Object.keys(N).forEach(function(k){
         var n=N[k], inn=flows.filter(function(f){ return f.b===k; }).length, out=flows.filter(function(f){ return f.a===k; }).length;
         if(n.t==='P'){
-          if(inn===0 && out===0) err.push('✗ «'+n.nom+'没有流动 （单一的过程）.');
-          else if(inn===0) err.push('✗ «'+n.nom+'奇迹：没有输入的输出.数据来自哪里？');
-          else if(out===0) err.push('✗ «'+n.nom+'黑洞：进入，但什么也没有出来.');
+          if(inn===0 && out===0) err.push('✗ «'+n.nom+'”——没有任何数据流（孤立的处理过程）。');
+          else if(inn===0) err.push('✗ «'+n.nom+'”——“奇迹”：没有输入却有输出。数据从哪里来？');
+          else if(out===0) err.push('✗ «'+n.nom+'”——“黑洞”：只进不出。');
         }
         if(n.t==='D'){
           var w1=flows.some(function(f){ return f.b===k && N[f.a].t==='P'; }), r1=flows.some(function(f){ return f.a===k && N[f.b].t==='P'; });
-          if(!w1 && !r1) err.push('✗ «'+n.nom+'» — ombor ishlatilmayapti.');
-          else if(!w1) err.push('✗ «'+n.nom+'只读：谁会写它？ （CRUD没有C）');
-          else if(!r1) err.push('✗ «'+n.nom+'只是写下：谁会使用这些信息？ （没有R）');
+          if(!w1 && !r1) err.push('✗ «'+n.nom+'”——该数据存储未被使用。');
+          else if(!w1) err.push('✗ «'+n.nom+'”只被读取：谁向它写入？（CRUD 中缺 C）');
+          else if(!r1) err.push('✗ «'+n.nom+'”只被写入：谁使用这些数据？（缺 R）');
         }
       });
       Object.keys(REF).forEach(function(key){ if(flows.some(function(f){ return f.a+'>'+f.b===key; })) ok++; else { var p=key.split('>'); warn.push('• Yetishmaydi: '+N[p[0]].nom+' → '+N[p[1]].nom); } });
-      flows.forEach(function(f){ var key=f.a+'>'+f.b; if(!bad(f) && !REF[key] && !OPT[key]) warn.push('• 过度 （不违反规则，但没有条件）： '+N[f.a].nom+' → '+N[f.b].nom); });
-      st.textContent='Zarur oqimlar: '+ok+' / 15 · qoida xatolari: '+err.length;
-      if(ok===15 && err.length===0 && warn.length===0){ fb.innerHTML=':ik-kubok: Mukammal! DFD qoidalarga mos va kontekst diagramma bilan muvozanatda: 7 ta tashqi oqimning hammasi joyida. Endi CRUD-matritsani (8.2-jadval) shu chizma bo‘yicha tekshirib ko‘ring.'; }
-      else { fb.innerHTML=(err.length?'<b>Qoida xatolari:</b><br>'+err.join('<br>')+'<br>':'<b>没有规则错误.</b><br>')+(warn.length?'<b>与样本进行比较：</b><br>'+warn.slice(0,10).join('<br>')+(warn.length>10?'<br>… yana '+(warn.length-10)+' ta':''):''); }
+      flows.forEach(function(f){ var key=f.a+'>'+f.b; if(!bad(f) && !REF[key] && !OPT[key]) warn.push('• 多余（不违反规则，但题目中没有）： '+N[f.a].nom+' → '+N[f.b].nom); });
+      st.textContent='必需的数据流： '+ok+' / 15 · 规则错误： '+err.length;
+      if(ok===15 && err.length===0 && warn.length===0){ fb.innerHTML=':ik-kubok: 完美！DFD 符合规则，且与上下文图保持平衡：7 条外部数据流全部到位。现在请对照此图检查 CRUD 矩阵（表 8.2）。'; }
+      else { fb.innerHTML=(err.length?'<b>规则错误：</b><br>'+err.join('<br>')+'<br>':'<b>没有违反规则的错误。</b><br>')+(warn.length?'<b>与范例比较：</b><br>'+warn.slice(0,10).join('<br>')+(warn.length>10?'<br>……还有 '+(warn.length-10)+' ta':''):''); }
       draw();
     };
-    w.querySelector('.a08-ref').onclick=function(){ flows=Object.keys(REF).map(function(k){ var p=k.split('>'); return {a:p[0],b:p[1]}; }); sel=null; checked=true; st.textContent='样本： 15 个流'; fb.innerHTML='这是一个典型的解决方案.请注意，每一个字符串至少有一个进程，每个存储器可以被读写.'; draw(); };
+    w.querySelector('.a08-ref').onclick=function(){ flows=Object.keys(REF).map(function(k){ var p=k.split('>'); return {a:p[0],b:p[1]}; }); sel=null; checked=true; st.textContent='范例：15 条数据流'; fb.innerHTML='这是参考解答。请注意：每条箭头至少有一端是处理过程，每个数据存储既被写入也被读取。'; draw(); };
     w.querySelector('.a08-rst').onclick=function(){ flows=[]; sel=null; checked=false; fb.textContent=''; st.textContent=''; draw(); };
     svg.addEventListener('click',function(){ if(sel!==null){ sel=null; fb.textContent=''; draw(); } });
     flows=[{a:'E1',b:'P1'},{a:'E1',b:'D3'},{a:'P1',b:'E1'}];
-    fb.textContent='在初始状态下，有三个流，其中一个是违规的. 能拿球吗？ 点击"检查"，或者自己继续.';
+    fb.textContent='初始状态下有 3 条数据流，其中一条违反规则。你能找出来吗？请点击“检查”，或自己继续。';
     draw();
   })();
   </script>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="试着“弄坏”模型"><script type="application/json">
-  [{"t":"新的外部流","task":"<p>在上下文图中，病人只发送了\"写入请求\".在第1级，分析师将患者的\"付款流\"添加到录取过程中.</p>","predict":{"q":"哪个规则被打破了？","o":["Muvozanat qoidasi","黑洞法则","Hech qaysi","Omborlar qoidasi"],"a":0},"result":"<b>Muvozanat</b> buzildi.","why":"下层与外界之间没有交流，而上层则是不流通的.这两种模式相互冲突了.","more":"解决方案：如果付款真的需要，请将其添加到背景图中，并告诉客户这是项目的扩展 （与支付系统的整合单独的工作量）."},
-   {"t":"Hisobot jarayoni","task":"<p>3. 在报告过程中，D2存储器的流量进入了数据库，但没有任何流量从它出来.</p>","predict":{"q":"这个错误叫什么？","o":["Qora tuynuk","Mo‘jiza","Muvozanat buzilishi","这不是错误"],"a":0},"result":"<b>一个黑洞</b> 这是一个黑洞 .","why":"这种过程会把信息\"消耗掉\"，结果是没有人知道.","more":"这里是被遗忘的输出：  客户报告 → 注册员.反向连接通过这个流程运行."},
-   {"t":"IDEF0 strelkasi","task":"<p>在巴士站的IDEF0区块售票. 新规则：50%折扣7岁以下儿童门票.</p>","predict":{"q":"这一原则包括哪些方面？","o":["Tepadan — boshqaruv (C)","Chapdan — kirish (I)","Pastdan — mexanizm (M)","O‘ngdan — chiqish (O)"],"a":0},"result":"<b>Boshqaruv</b> (Control).","why":"规则规定了如何计算票价，但它本身不会在销售过程中被消耗或改变.","more":"项目控制箭头 <b>商业规则</b> 而不是硬编码它们，而是把它们存储在设置中."},
-   {"t":"CRUD bo‘shlig‘i","task":"<p>在巴士站模型的 CRUD 矩阵中，所有过程中只有 R.</p>","predict":{"q":"这意味着什么？","o":["模型中没有创建航班的进程","模型完整且准确","Reyslar keraksiz","禁止取消航班"],"a":0},"result":"在模型中 <b>航班时间表管理</b> jarayoni tushib qolgan.","why":"每个数据对象都必须由某人创建.如果每个人都只能读，那么数据如何进入系统？","more":"在下面的使用案例图中，这个过程将是\"管理员\"的前身."}]
+  [{"t":"新的外部数据流","task":"<p>在上下文图中，患者只发送“预约请求”。但在第 1 层，分析员给处理过程“1. 预约挂号”添加了来自患者的“付款”数据流。</p>","predict":{"q":"违反了哪条规则？","o":["平衡规则","黑洞规则","都不是","数据存储规则"],"a":0},"result":"<b>平衡</b>被破坏。","why":"下层与外部世界交换了上层没有的数据流。两个模型出现了矛盾。","more":"解决办法：如果确实需要“付款”，就把它也加到上下文图中——并告诉客户这扩大了项目范围（与支付系统集成是一块单独的工作量）。"},
+   {"t":"报表过程","task":"<p>处理过程“3. 编制报表”有来自“D2 就诊预约”存储的数据流进入，但没有任何数据流流出。</p>","predict":{"q":"这种错误叫什么？","o":["黑洞","奇迹","平衡被破坏","这不是错误"],"a":0},"result":"<b>黑洞</b>（black hole）。","why":"该处理过程“吞掉”了数据：结果到不了任何人手里。这样的处理过程要么多余，要么漏画了输出。","more":"这里漏掉的输出是“爽约报表”→ 挂号员。反馈正是通过这条数据流起作用的。"},
+   {"t":"IDEF0 箭头","task":"<p>汽车站的 IDEF0 方框“售票”。新规则：7 岁以下儿童车票五折。</p>","predict":{"q":"这条规则从哪一侧进入？","o":["从上方——控制（C）","从左侧——输入（I）","从下方——机制（M）","从右侧——输出（O）"],"a":0},"result":"<b>控制</b>（Control）。","why":"该规则规定票价如何计算，但在售票过程中它本身不被消耗，也不改变。","more":"在项目中，控制箭头会变成<b>业务规则</b>清单。应把它们作为配置保存，而不是写死在代码里。"},
+   {"t":"CRUD 缺口","task":"<p>在汽车站模型的 CRUD 矩阵中，“班次”对象在所有处理过程中都只有 R。</p>","predict":{"q":"这说明什么？","o":["模型中缺少创建班次的处理过程","模型完整且正确","班次没有必要","禁止删除班次"],"a":0},"result":"模型中遗漏了<b>“维护班次时刻表”</b>处理过程。","why":"每个数据对象都必须有人创建（C）。如果大家都只读，数据是怎么进入系统的？","more":"下一次实践课中，这个处理过程在 Use Case 图中将成为用例“管理员——管理班次”。"}]
   </script></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
@@ -979,42 +979,42 @@ code{color:var(--accent)}
   <p class="lead-p">8 项任务由易到难。任务 1–7 自动批改；任务 5–7 中你要用 SQL 把模型检查自动化——CASE 工具内部正是这样工作的。任务 8 是你自己项目的成果。</p>
 
   <div class="w-match" data-title="1. 符号及其含义"><script type="application/json">
-  [["矩形 （含阴影）","外部对象 系统外的源或接收器"],
-   ["角为圆形的正方形，有数字","进程 （GaneSarson） 改变数据的操作"],
-   ["两条平行线，左侧封闭","Ma’lumotlar ombori (D1, D2…)"],
-   ["Nomlangan strelka","Ma’lumot oqimi"],
-   ["IDEF0 块的顶部","管理规则，准则和计划"],
-   ["IDEF0 块的底部","机器人，程序或设备"],
-   ["在上下文图中唯一的进程","将整个系统作为一个黑子"]]
+  [["矩形（带阴影）","外部实体——系统之外的数据来源或接收方"],
+   ["带编号的圆角矩形","处理过程——转换数据的操作（Gane–Sarson）"],
+   ["两条平行线，左端封闭","数据存储（D1、D2……）"],
+   ["已命名的箭头","数据流"],
+   ["IDEF0 方框的上边","控制——规则、规范、计划"],
+   ["IDEF0 方框的下边","机制——执行任务的人员、软件或设备"],
+   ["上下文图中唯一的处理过程","整个系统视为“黑箱”"]]
   </script></div>
 
   <div class="w-tf" data-title="2. DFD 规则：对不对？"><script type="application/json">
-  [{"s":"两个外在物体 （病人→医生） 的流动也会显示在 DFD 中，因为它对临床很重要.","a":false,"e":"这种流动是通过系统的边界，而不是被系统看到和处理.模型只显示了该系统参与的流动."},
-   {"s":"无法直接从D2接收存储器到D3患者存储器.","a":true,"e":"存储器不活跃：需要进程来移动数据."},
-   {"s":"这个过程的名称可能是 病患.","a":false,"e":"过程名称： 动词 + 名字： 船注册. 船员 仓库或物体的名称"},
-   {"s":"流的名称是马： 接收结果， 注册请求.","a":true,"e":"流动是指数据在移动，所以它被命名为马."},
-   {"s":"一级的DFD有15个进程，很好看系统细节.","a":false,"e":"建议在一个级别进行37 （最多9） 的分解.如果更多，请将分解到下一个级别."},
-   {"s":"同一个仓库可以在图表上绘制两次 （以免线条交叉），但名称和号码相同.","a":true,"e":"Bu qabul qilingan amaliyot; takror nusxa odatda qo‘shimcha vertikal chiziq bilan belgilanadi."}]
+  [{"s":"两个外部实体之间的数据流（患者 → 医生）要画在 DFD 中，因为它在诊所里很重要。","a":false,"e":"这条数据流发生在系统边界之外——系统看不到也不处理它。模型只表示系统参与的数据流。"},
+   {"s":"不能从“D2 就诊预约”存储直接向“D3 患者”存储画数据流。","a":true,"e":"数据存储是被动的：搬移数据需要处理过程。"},
+   {"s":"处理过程可以命名为“患者”。","a":false,"e":"处理过程的名称是动词＋名词：“登记患者”。“患者”是数据存储或对象的名称。"},
+   {"s":"数据流名称是名词：“就诊结果”、“预约请求”。","a":true,"e":"数据流表示正在流动的数据，因此用名词命名。"},
+   {"s":"第 1 层 DFD 有 15 个处理过程是好事——系统看得更细。","a":false,"e":"每层建议 3–7 个（最多 9 个）处理过程。如果更多，就分解到下一层。"},
+   {"s":"同一数据存储可以在图中画两次（避免连线交叉），但名称和编号必须相同。","a":true,"e":"这是通行做法；副本通常加一条竖线作标记。"}]
   </script></div>
 
   <div class="w-quiz" data-title="3. 汽车站：判断 ICOM 箭头"><script type="application/json">
-  [{"q":"对于零售区块 ， 乘客的路线和日期请求","o":["Kirish (I)","Boshqaruv (C)","Chiqish (O)","Mexanizm (M)"],"a":0,"e":"函数将这个请求转换为一个票，然后它会被处理."},
-   {"q":"为儿童和养老金领取者提供优惠的规定","o":["Boshqaruv (C)","Kirish (I)","Mexanizm (M)","Chiqish (O)"],"a":0,"e":"规则会影响结果，但不会被消耗掉."},
-   {"q":"收银汇总报告","o":["Chiqish (O)","Kirish (I)","Boshqaruv (C)","Mexanizm (M)"],"a":0,"e":"函数的结果是."},
-   {"q":"«POS-terminal» —","o":["Mexanizm (M)","Kirish (I)","Boshqaruv (C)","Chiqish (O)"],"a":0,"e":"执行一个函数的工具是机器."},
-   {"q":"航班时间表售票","o":["Boshqaruv (C)","Mexanizm (M)","Chiqish (O)","Kirish (I)"],"a":0,"e":"时间表决定了哪些航班可以出售，这并没有改变. （如果函数是\"编程\"，那么它就是输出的内容）"},
-   {"q":"什么情况会导致一个东西在第一块是输出，而第二块是控制？","o":["A1 定价出口 A2 零售的关税","这样做是因为它可以在A1和A2上运行.","乘客请求属于两个块","这不可能是"],"a":0,"e":"在A0图中，块是这样连接的：一个函数的结果会影响到下一个."}]
+  [{"q":"对“售票”方框来说，“乘客关于线路和日期的请求”是——","o":["输入（I）","控制 (C)","输出（O）","机制（M）"],"a":0,"e":"该功能正是把这个请求变成车票——它被加工处理了。"},
+   {"q":"“儿童和退休人员优惠规定”是——","o":["控制 (C)","输入（I）","机制（M）","输出（O）"],"a":0,"e":"规则影响结果，但不被消耗。"},
+   {"q":"“收银班次结账报表”是——","o":["输出（O）","输入（I）","控制 (C)","机制（M）"],"a":0,"e":"功能的结果属于输出。"},
+   {"q":"«POS-terminal» —","o":["机制（M）","输入（I）","控制 (C)","输出（O）"],"a":0,"e":"执行功能的手段属于机制。"},
+   {"q":"对售票来说，“班次时刻表”是——","o":["控制 (C)","机制（M）","输出（O）","输入（I）"],"a":0,"e":"时刻表决定哪些班次可以售票，在售票过程中不变。（如果功能是“编制时刻表”，它就是输出——语境很重要。）"},
+   {"q":"什么情况下同一事物在第一个方框是输出、在第二个方框是控制？","o":["A1“制定费率”的输出——供 A2“售票”使用的费率","收银员在 A1 和 A2 中都工作","乘客请求进入两个方框","不可能出现这种情况"],"a":0,"e":"A0 图中的方框就是这样连接的：一个功能的结果控制下一个功能。"}]
   </script></div>
 
   <div class="w-order" data-title="4. 构建简单模型的步骤"><script type="application/json">
-  ["将系统的目标和局限性写成一个句子",
-   "识别外部对象 （谁提供和接收信息）",
-   "绘制上下文图：单个流程和外部流",
-   "通过对外流的分组，将37个主要过程分开",
-   "查找进程间存储",
-   "连接内部流并检查 DFD 规则",
-   "平衡检查 （上下文  1级）",
-   "与CRUD-matrix进行完整性检查并与客户协商"]
+  ["用一句话写出系统的目标和边界",
+   "确定外部实体（谁提供和接收数据）",
+   "画上下文图：一个处理过程和外部数据流",
+   "将外部数据流分组，划分出 3–7 个主要处理过程",
+   "确定处理过程之间的数据存储",
+   "连接内部数据流并检查 DFD 规则",
+   "检查平衡（上下文图 ↔ 第 1 层）",
+   "用 CRUD 矩阵检查完整性并与客户商定"]
   </script></div>
 
   <div class="w-sql" data-title="5. CRUD 矩阵：对象覆盖情况" data-rows="6" data-desc="crud 表中列出汽车站模型的每个“处理过程 × 对象”单元格（c、r、u、d 为 0 或 1）。求每个对象的覆盖情况：列为 obyekt、c、r、u、d（用 MAX）。按对象名称排序。">
@@ -1182,11 +1182,11 @@ WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在上下文图中，有多少个过程？","o":["一个 整个系统","3–7 ta","每个演员一个","Jarayon bo‘lmaydi"],"a":0,"e":"0级表示整个系统是一个单一的\"黑子\"."},
-   {"q":"在DFD中，有哪些流量违反了规则？","o":["Shifokor → D2 Qabullar","医生 → 2 . 接待","D2 接收 → 3. 报告","1. 写入 → D2 接收"],"a":0,"e":"外部对象只能通过一个过程来写入存储器."},
-   {"q":"在第1级，我们没有在背景图中看到的 支付外流. 这就是","o":["Muvozanat buzilishi","Qora tuynuk","Mo‘jiza","Normal holat"],"a":0,"e":"底层和顶部的外流应该是相同的."},
-   {"q":"在IDEF0中，哪些方面包括\"临床内部规则\"？","o":["Yuqoridan (boshqaruv)","Chapdan (kirish)","Pastdan (mexanizm)","O‘ngdan (chiqish)"],"a":0,"e":"规则是控制：影响结果，但不花钱."},
-   {"q":"在 CRUD 矩阵中，Bemor对象只有 C，没有 R. 这是一个正确的结论吗？","o":["收集患者数据，但没有任何过程使用这些数据","Model to‘liq","需要删除患者","这只是设计问题."],"a":0,"e":"或是数据多余 （不必要的个人信息收集也是安全问题），或读取过程被遗忘了."}]
+  [{"q":"上下文图中有几个处理过程？","o":["一个——整个系统","3–7 ta","每个参与者一个","没有处理过程"],"a":0,"e":"第 0 层把系统表示为单一的“黑箱”。"},
+   {"q":"DFD 中哪条数据流违反规则？","o":["医生 → D2 就诊预约","医生 → 2. 接诊","D2 就诊预约 → 3. 编制报表","1. 预约挂号 → D2 就诊预约"],"a":0,"e":"外部实体只能通过处理过程向数据存储写入。"},
+   {"q":"第 1 层出现了上下文图中没有的外部数据流“付款”。这是——","o":["平衡被破坏","黑洞","奇迹","正常情况"],"a":0,"e":"下层与上层的外部数据流必须一致。"},
+   {"q":"在 IDEF0 中，“诊所内部规章”从哪一侧进入？","o":["从上方（控制）","从左侧（输入）","从下方（机制）","从右侧（输出）"],"a":0,"e":"规则属于控制：影响结果但不被消耗。"},
+   {"q":"CRUD 矩阵中“患者”对象只有 C、没有 R。哪个结论正确？","o":["患者数据在采集，但没有任何处理过程使用","模型是完整的","应删除患者","这只是界面设计问题"],"a":0,"e":"要么这些数据多余（采集不需要的个人数据也是安全问题），要么漏掉了读取它的处理过程。"}]
   </script></div>
 </section>
 
@@ -1208,18 +1208,18 @@ WHERE t.tur = 'P' AND NOT EXISTS (SELECT 1 FROM oqim WHERE qabul = t.kod);
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“学习信息系统分析与建模方法”</b>（10 学时）。针对你所分变体的系统，准备<b>“简单模型”图纸</b>：环境图、1 层 DFD（3–7 个处理过程）、CRUD 矩阵、一项主要功能的 IDEF0 A-0 和 A0（3–4 个方框），以及针对发现的空白向客户提出的 3 个问题。用 draw.io（diagrams.net）或其他 CASE 工具绘图。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["区域车站的在线售票系统 （航班，地点，付款，退货，司机名单）.",
-   "家庭诊所的排队系统 （登记，医生表格，短信提醒，缺席报告）.",
-   "大学院长的学术负债表 （注册，重新提交申请，许可证，报告）.",
-   "市场卖家的订单处理系统 （订单，仓库，收集点，交付点）.",
-   "信息资源中心的图书发放系统 （目录，预订，发放，退还，借款）.",
-   "提供餐饮服务 （餐厅菜单，订购，快递，付款，评级）.",
-   "学生住宿系统 （申请，优惠，房间分配和支付控制）.",
-   "自动驾驶学校的学习过程 （小组，理论课程，实践驾驶时间表，内部考试）.",
-   "药房行业的库存 （收入，销售，剩余，过期药物）.",
-   "酒店的预订系统 （房间，日期，预付费，入住和退出）.",
-   "城市公共交通卡系统 （填写卡，验证器，费用，统计）.",
-   "体育馆的会员系统 （订阅，训练时间表，教练，参观监督）."]
+  ["州汽车站在线售票系统（班次、座位、支付、退票、司机名单）。",
+   "家庭综合门诊排队系统（挂号处、医生排班、短信提醒、爽约报表）。",
+   "大学院系办公室的欠科管理系统（成绩单、补考申请、准考单、报表）。",
+   "电商平台卖家的订单处理系统（订单、仓库、拣货、自提点）。",
+   "信息资源中心的图书借阅系统（目录、预约、借出、归还、欠还者）。",
+   "外卖配送服务（餐厅菜单、订单、骑手、支付、评分）。",
+   "学生宿舍入住系统（申请、优待条件、房间分配、缴费管理）。",
+   "驾校教学过程（班组、理论课、实操练车时间表、内部考试）。",
+   "连锁药店仓储管理（入库、销售、库存、临期药品）。",
+   "酒店预订系统（房间、日期、预付款、check-in、check-out）。",
+   "城市公共交通卡系统（充值、验票机、车费、统计）。",
+   "健身房会员系统（会员卡、课程表、教练、到访管理）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1416,7 +1416,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1430,7 +1430,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1439,7 +1439,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1562,7 +1562,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

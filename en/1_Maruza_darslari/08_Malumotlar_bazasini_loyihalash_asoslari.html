@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Database (database, MB) is the","d":"An organized, interconnected set of data about a particular subject area."},
-   {"t":"MBBT (DBMS)","d":"It is a database management system that creates, stores, modifies, protects and queries MB: PostgreSQL, MySQL, Oracle, SQLite, MongoDB."},
-   {"t":"Sxema (schema)","d":"The description of the MB structure: tables, columns, types, keys, and constraints."},
-   {"t":"Tranzaksiya (transaction)","d":"A sequence of actions that can be performed as a single logical operation: either all (COMMIT) or none (ROLLBACK)."},
-   {"t":"ACID","d":"Transactional properties include atomicity, consistency, isolation and durability."},
-   {"t":"ER-model","d":"Entity-Relationship A conceptual model that describes the subject area through entities, their attributes and relationships (P. Chen, 1976)."},
-   {"t":"Mohiyat (entity)","d":"The type of object that stores the data, which stands out from the rest: Student, Race, Ticket."},
-   {"t":"Kardinallik (cardinality)","d":"Bog‘lanishda bir mohiyatning nechta nusxasi ikkinchisining nechta nusxasiga mos kelishi: 1:1, 1:N, M:N."},
-   {"t":"Funksional bog‘liqlik","d":"A → B: The value of A uniquely determines the value of B. For example, subject_code → subject_name."},
-   {"t":"Normallashtirish (normalization)","d":"The process of dividing tables by functional dependencies to avoid duplication and anomalies: 1NF, 2NF, 3NF, BCNF."}
+   {"t":"Database (DB)","d":"An interrelated, orderly stored collection of data about a particular subject area."},
+   {"t":"DBMS","d":"Database management system: software for creating, storing, changing, protecting and querying a database: PostgreSQL, MySQL, Oracle, SQLite, MongoDB."},
+   {"t":"Schema","d":"A description of a database's structure: tables, columns, types, keys and constraints. Not the data itself but its “mould”."},
+   {"t":"Transaction","d":"A sequence of operations performed as one logical unit of work: either all are done (COMMIT) or none (ROLLBACK)."},
+   {"t":"ACID","d":"Transaction properties: Atomicity, Consistency, Isolation, Durability."},
+   {"t":"ER model","d":"Entity-Relationship: a conceptual model describing a subject area through entities, their attributes and relationships (P. Chen, 1976)."},
+   {"t":"Entity","d":"A type of object, distinct from others, about which data is stored: Student, Trip, Ticket."},
+   {"t":"Cardinality","d":"How many instances of one entity correspond to how many instances of the other in a relationship: 1:1, 1:N, M:N."},
+   {"t":"Functional dependency","d":"A → B: the value of A uniquely determines the value of B. For example, fan_kodi → fan_nomi."},
+   {"t":"Normalisation","d":"The process of splitting tables according to functional dependencies to remove redundancy and anomalies: 1NF, 2NF, 3NF, BCNF."}
   ]
   </script></div>
 </section>
@@ -727,26 +727,26 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-tx'); if(!w) return;
-    var ST=['1. UPDATE seat 14 → band','2 . UPDATE account: -120 000 soums (including cash)','3. INSERT chipta №5521','4 . COMMIT / Sending by SMS'];
+    var ST=['1. UPDATE seat 14 → “band” (booked)','2. UPDATE account: −120,000 soum','3. INSERT ticket No. 5521','4. COMMIT / send SMS'];
     var box=w.querySelector('.m08-steps'), tb=w.querySelector('.m08-tb'), v=w.querySelector('.m08-v'), busy=false;
     ST.forEach(function(s){ var d=document.createElement('div'); d.className='m08-s'; d.textContent=s; box.appendChild(d); });
-    function show(st){ var r=[['14-o‘rindiq holati','bo‘sh',st.seat],['Yo‘lovchi hisobi','350 000',st.bal],['Chipta №5521','yo‘q',st.tic]]; tb.innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><b>'+x[2]+'</b></td></tr>';}).join(''); }
-    show({seat:'bo‘sh',bal:'350 000',tic:'yo‘q'});
+    function show(st){ var r=[['Status of seat 14','empty',st.seat],['Passenger\'s account','350 000',st.bal],['Ticket No. 5521','no',st.tic]]; tb.innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><b>'+x[2]+'</b></td></tr>';}).join(''); }
+    show({seat:'empty',bal:'350 000',tic:'no'});
     w.querySelector('.m08-go').addEventListener('click',function(){
       if(busy) return; busy=true;
       var tx=w.querySelector('.m08-mode').value==='1', cr=+w.querySelector('.m08-cr').value, el=box.querySelectorAll('.m08-s');
       el.forEach(function(e){ e.className='m08-s'; });
-      var st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st); v.innerHTML='Bajarilmoqda...';
+      var st={seat:'empty',bal:'350 000',tic:'no'}; show(st); v.innerHTML='Bajarilmoqda...';
       var i=0;
       function step(){
         if(i>0) el[i-1].classList.remove('run');
         if(i>=cr && cr<4){
           el[i-1].classList.add('crash');
-          if(tx){ for(var j=0;j<i;j++) el[j].classList.add('undo'); st={seat:'bo‘sh',bal:'350 000',tic:'yo‘q'}; show(st);
-            v.innerHTML=':ik-ok: <b>Uzilish!</b> Qayta ishga tushganda MBBT jurnal bo‘yicha yakunlanmagan tranzaksiyani <b>ROLLBACK</b> qildi. Baza boshlang‘ich izchil holatda: pul ham, o‘rindiq ham joyida. Yo‘lovchi qaytadan sotib olishi mumkin.'; }
-          else { v.innerHTML=':ik-xato: <b>Uzilish!</b> Bajarilgan amallar bazada qoldi, qolganlari bajarilmadi. Baza <b>izchil emas</b>: '+(cr===1?'The seat was occupied, but they had neither money nor a ticket.':cr===2?'A situation in which the money is withdrawn, the seat is occupied, but there are no tickets.':'A ticket is written, but no confirmation or SMS The passenger does not know that there is a ticket.'); }
+          if(tx){ for(var j=0;j<i;j++) el[j].classList.add('undo'); st={seat:'empty',bal:'350 000',tic:'no'}; show(st);
+            v.innerHTML=':ik-ok: <b>Outage!</b> On restart, the DBMS used the log to <b>ROLLBACK</b> the unfinished transaction. The database is in its initial consistent state: both the money and the seat are in place. The passenger can buy again.'; }
+          else { v.innerHTML=':ik-xato: <b>Outage!</b> The completed operations stayed in the database, the rest were not done. The database is <b>inconsistent</b>: '+(cr===1?'the seat is booked, but there is neither money nor a ticket: the seat is left “hanging”.':cr===2?'the money is debited and the seat booked, but there is no ticket: the situation from the hook.':'the ticket is recorded, but there is no confirmation or SMS: the passenger does not know the ticket exists.'); }
           busy=false; return; }
-        if(i>=4){ v.innerHTML=':ik-ok: Barcha amallar bajarildi'+(tx?' and COMMITed':'')+'. Baza izchil holatda. Endi uzilish nuqtasini tanlab, farqni ko‘ring.'; busy=false; return; }
+        if(i>=4){ v.innerHTML=':ik-ok: All operations were performed'+(tx?' and committed (COMMIT)':'')+'. The database is in a consistent state. Now choose a point of outage and see the difference.'; busy=false; return; }
         el[i].classList.add('run');
         setTimeout(function(){ el[i].classList.add('done');
           if(i===0) st.seat='band'; if(i===1) st.bal='230 000'; if(i===2) st.tic='yozildi';
@@ -768,10 +768,10 @@ code{color:var(--accent)}
     <tr><td>Columnar / time series</td><td>Column-wise storage</td><td>Large analytical queries</td><td>ClickHouse, TimescaleDB</td><td>Analytics, monitoring, logs</td></tr>
   </tbody></table></div>
   <div class="w-quiz" data-title="Quick check: Topic 8.1"><script type="application/json">
-  [{"q":"The Grape Market needs to read the user session and cart in milliseconds.","o":["Kalit-qiymat (Redis)","Graf","JOIN with a relational table","Analytical base with columns"],"a":0,"e":"Very fast access to the key Key-value store."},
-   {"q":"What ACID property ensures that no two cashiers can sell the same seat at the same time?","o":["Izolyatsiya","Mustahkamlik","Atomarlik","Hech qaysi"],"a":0,"e":"Parallel transactions do not see each other's intermediate state, and a collision is detected."},
-   {"q":"What is the property of a COMMITED ticket that remains in the database after an electrical power failure?","o":["Mustahkamlik (durability)","Izchillik","Izolyatsiya","Normallashtirish"],"a":0,"e":"Durability Because the WAL log is written to disk, the result will not be lost."},
-   {"q":"What's the best model for calculating rates, loans and scholarships?","o":["Relyatsion","Hujjatli","Graf","Key-value"],"a":0,"e":"Solid structure, integrity and ACID are important in the relational model."}]
+  [{"q":"On Uzum Market, the user session and shopping cart must be read within milliseconds. Which model fits?","o":["Key-value (Redis)","Graph","A relational table with JOIN","A columnar analytical database"],"a":0,"e":"Very fast access by key means a key-value store."},
+   {"q":"Which ACID property ensures that two cashiers cannot sell the same seat at the same time?","o":["Isolation","Robustness","Atomicity","None of them"],"a":0,"e":"Parallel transactions do not see each other's intermediate state, and the conflict is detected."},
+   {"q":"Which property keeps a committed ticket in the database even after a power cut?","o":["Durability","Consistency","Isolation","Normalization"],"a":0,"e":"Durability: the result is not lost because the log (WAL) has been written to disk."},
+   {"q":"The most suitable model for calculating grades, credits and scholarships?","o":["Relational","Document-oriented","Graph","Key-value"],"a":0,"e":"A strict structure, integrity and ACID matter: the relational model."}]
   </script></div>
 </section>
 
@@ -787,17 +787,17 @@ code{color:var(--accent)}
       <rect width="720" height="290" fill="#0B1B33"/><rect width="720" height="290" fill="url(#m08-grid)"/>
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <text x="20" y="40" fill="#7DD3FC" font-weight="600">EXTERNAL</text><text x="20" y="58" fill="#AFC6E2" font-size="10.5">user</text><text x="20" y="72" fill="#AFC6E2" font-size="10.5">views</text>
-        <rect x="150" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="230" y="44" fill="#EAF4FF" text-anchor="middle">Student: own</text><text x="230" y="62" fill="#EAF4FF" text-anchor="middle">baholari</text>
+        <rect x="150" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="230" y="44" fill="#EAF4FF" text-anchor="middle">Student: own</text><text x="230" y="62" fill="#EAF4FF" text-anchor="middle">grades</text>
         <rect x="330" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="44" fill="#EAF4FF" text-anchor="middle">Dean's office: group</text><text x="410" y="62" fill="#EAF4FF" text-anchor="middle">vedomostlari</text>
-        <rect x="510" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="590" y="44" fill="#EAF4FF" text-anchor="middle">Accounting:</text><text x="590" y="62" fill="#EAF4FF" text-anchor="middle">stipendiya</text>
+        <rect x="510" y="22" width="160" height="50" fill="none" stroke="#EAF4FF"/><text x="590" y="44" fill="#EAF4FF" text-anchor="middle">Accounting:</text><text x="590" y="62" fill="#EAF4FF" text-anchor="middle">scholarship</text>
         <path d="M230 72L360 120M410 72V120M590 72L460 120" stroke="#FDE68A" stroke-width="1.6"/>
-        <text x="20" y="145" fill="#7DD3FC" font-weight="600">KONSEPTUAL</text><text x="20" y="163" fill="#AFC6E2" font-size="10.5">the whole organisation</text>
+        <text x="20" y="145" fill="#7DD3FC" font-weight="600">CONCEPTUAL</text><text x="20" y="163" fill="#AFC6E2" font-size="10.5">the whole organisation</text>
         <rect x="200" y="120" width="420" height="50" fill="none" stroke="#FDE68A" stroke-width="2"/><text x="410" y="142" fill="#FDE68A" text-anchor="middle">Student, Group, Subject, Grade, Scholarship</text><text x="410" y="160" fill="#AFC6E2" text-anchor="middle" font-size="11">entities, relationships, constraints</text>
         <path d="M410 170V218" stroke="#FDE68A" stroke-width="1.6"/>
         <text x="20" y="240" fill="#7DD3FC" font-weight="600">INTERNAL</text><text x="20" y="258" fill="#AFC6E2" font-size="10.5">physical storage</text>
         <rect x="200" y="218" width="420" height="50" fill="none" stroke="#EAF4FF"/><text x="410" y="240" fill="#EAF4FF" text-anchor="middle">files, pages, B-tree indexes,</text><text x="410" y="258" fill="#EAF4FF" text-anchor="middle">partitioning (partition), compression</text>
-        <text x="660" y="104" fill="#AFC6E2" font-size="10.5" text-anchor="middle">logical</text><text x="660" y="118" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
-        <text x="660" y="200" fill="#AFC6E2" font-size="10.5" text-anchor="middle">physical</text><text x="660" y="214" fill="#AFC6E2" font-size="10.5" text-anchor="middle">mustaqillik</text>
+        <text x="660" y="104" fill="#AFC6E2" font-size="10.5" text-anchor="middle">logical</text><text x="660" y="118" fill="#AFC6E2" font-size="10.5" text-anchor="middle">independence</text>
+        <text x="660" y="200" fill="#AFC6E2" font-size="10.5" text-anchor="middle">physical</text><text x="660" y="214" fill="#AFC6E2" font-size="10.5" text-anchor="middle">independence</text>
       </g>
     </svg>
     <figcaption><b>Fig. 8.1.</b> The ANSI/SPARC architecture: external views (VIEW), a single conceptual schema and the internal (physical) schema</figcaption>
@@ -811,7 +811,7 @@ code{color:var(--accent)}
   <p>The most common tool for designing a conceptual schema is the <b>ER model</b>. Peter Chen proposed it in 1976; in practice the “Crow's foot” (IE) notation is used more often.</p>
   <div class="table-wrap"><div class="cap">Table 8.4. ER model concepts</div>
   <table><thead><tr><th>Concept</th><th>Meaning</th><th>AvtoBilet example</th></tr></thead><tbody>
-    <tr><td>Mohiyat (entity)</td><td>A type of object about which data is stored</td><td>Service (trip), Bus, Passenger, Ticket</td></tr>
+    <tr><td>Entity</td><td>A type of object about which data is stored</td><td>Service (trip), Bus, Passenger, Ticket</td></tr>
     <tr><td>Weak entity</td><td>Has no key of its own; identified through its owner</td><td>Seat (bus number + seat number)</td></tr>
     <tr><td>Simple attribute</td><td>An indivisible value</td><td>davlat_raqami</td></tr>
     <tr><td>Composite attribute</td><td>Can be split into parts</td><td>Full name = surname + first name + patronymic</td></tr>
@@ -844,12 +844,12 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m08-er'); if(!w) return;
     var R=[
-      ['Yo‘nalish','Reys','Andijon–Toshkent yo‘nalishi bo‘yicha har kuni bir nechta reys bor; har bir reys bitta yo‘nalishda.','1N','Bitta yo‘nalish — ko‘p reys: 1:N. Reys jadvaliga yo‘nalish_id tashqi kaliti qo‘shiladi.'],
-      ['Avtobus','Reys','Bitta avtobus turli kunlarda ko‘p reysga chiqadi; reysga bitta avtobus biriktiriladi.','1N','1:N — reys jadvalida avtobus_id.'],
-      ['Reys','Chipta','Har bir reysga ko‘p chipta sotiladi; chipta aniq bitta reys uchun.','1N','1:N — chiptada reys_id.'],
-      ['Yo‘lovchi','Chipta','Yo‘lovchi yil davomida ko‘p chipta oladi; chipta bitta yo‘lovchiga rasmiylashtiriladi.','1N','1:N — chiptada yolovchi_id.'],
-      ['Haydovchi','Reys','Uzoq reyslarda 2 ta haydovchi navbatma-navbat boshqaradi; haydovchi ko‘p reysga chiqadi.','MN','M:N — oraliq jadval reys_haydovchi(reys_id, haydovchi_id) kerak.'],
-      ['Chipta','To‘lov','Har bir chipta uchun bitta to‘lov tranzaksiyasi; har bir to‘lov bitta chipta uchun.','11','1:1 — ko‘pincha bitta jadvalga birlashtiriladi yoki to‘lovda UNIQUE chipta_id.']
+      ['Area','Reys','There are several trips a day on the Andijan–Tashkent route; each trip is on one route.','1N','One route, many trips: 1:N. A yo‘nalish_id (route) foreign key is added to the Trip table.'],
+      ['Avtobus','Reys','One bus makes many trips on different days; one bus is assigned to a trip.','1N','1:N — reys jadvalida avtobus_id.'],
+      ['Reys','Chipta','Many tickets are sold for each trip; a ticket is for exactly one trip.','1N','1:N — chiptada reys_id.'],
+      ['Passenger','Chipta','A passenger buys many tickets during a year; a ticket is issued to one passenger.','1N','1:N — chiptada yolovchi_id.'],
+      ['Haydovchi','Reys','On long trips 2 drivers take turns; a driver goes on many trips.','MN','M:N: a junction table reys_haydovchi(reys_id, haydovchi_id) is needed.'],
+      ['Chipta','Payment','One payment transaction for each ticket; each payment is for one ticket.','11','1:1: often merged into one table, or a UNIQUE chipta_id in the payment table.']
     ];
     var ch={}, list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res');
     function end(x,y,many,dir){ var s=''; if(many){ var c=x-14*dir; s+='<path d="M'+c+' '+y+'L'+x+' '+(y-9)+'M'+c+' '+y+'L'+x+' '+(y+9)+'M'+c+' '+y+'L'+x+' '+y+'" stroke="#FDE68A" stroke-width="2" fill="none"/>'; } else { s+='<path d="M'+(x-10*dir)+' '+(y-9)+'V'+(y+9)+'M'+(x-16*dir)+' '+(y-9)+'V'+(y+9)+'" stroke="#FDE68A" stroke-width="2"/>'; } return s; }
@@ -864,10 +864,10 @@ code{color:var(--accent)}
         [['11','1:1'],['1N','1:N'],['MN','M:N']].forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.addEventListener('click',function(){ bt.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=o[0]; d.querySelector('.pic').innerHTML=svg(r,o[0]); d.classList.remove('ok','no'); var s=d.querySelector('small'); if(s) s.remove(); }); bt.appendChild(b); });
         list.appendChild(d); }); }
     w.querySelector('.m08-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<R.length){ res.innerHTML='Hali '+(R.length-n)+' no link is specified.'; return; }
+      var n=Object.keys(ch).length; if(n<R.length){ res.innerHTML='Not yet '+(R.length-n)+' relationship(s) not marked.'; return; }
       var ok=0, rows=list.querySelectorAll('.m08-r');
       R.forEach(function(r,i){ var g=ch[i]===r[3]; if(g) ok++; rows[i].classList.toggle('ok',g); rows[i].classList.toggle('no',!g); var s=rows[i].querySelector('small'); if(s) s.remove(); var m=document.createElement('small'); m.innerHTML=(g?':ik-ok: ':':ik-xato: ')+r[4]; rows[i].appendChild(m); });
-      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'Great! Now this model turns into 7 tables and 1 intermediate table ( 6 if the payment is combined with a ticket).':'Tip: Read each link from both sides bitta A how many B? and bitta B how many A?.');
+      res.innerHTML='Result: <b>'+ok+' / 6</b>. '+(ok===6?'Great! This model now becomes 7 tables and 1 junction table (6 if payment is merged with the ticket).':'Tip: read each relationship from both sides: “how many B for one A?” and “how many A for one B?”.');
     });
     w.querySelector('.m08-rs').addEventListener('click',build); build();
   })();
@@ -965,8 +965,8 @@ HAVING COUNT(DISTINCT fan_nomi) > 1;
   <script>
   (function(){
     var w=document.getElementById('m08-norm'); if(!w) return;
-    var T=[['talaba','talaba_id PK'],['guruh','guruh PK'],['fan','fan_kodi PK'],['baho','student_id, subject_code, term PK']];
-    var A=[['talaba_fish','talaba','student_id → student_fish: depends only on the student (if it stays in the price table , breaks 2NF).'],['guruh','talaba','student_id → group: as an external key in the student table.'],['kurator','guruh','group → curator: a transitive relation, hence the separate group table (3NF).'],['fan_nomi','fan','science_code → science_name: a table of sciences (2NF) that depends on part of the key .'],['kredit','fan','fan_code → credit'],['ball','baho','The score is all about the key: which student, which subject, which semester.']];
+    var T=[['talaba','talaba_id PK'],['guruh','guruh PK'],['fan','fan_kodi PK'],['baho','talaba_id, fan_kodi, semestr PK']];
+    var A=[['talaba_fish','talaba','talaba_id → talaba_fish: depends only on the student (leaving it in the grade table breaks 2NF).'],['guruh','talaba','talaba_id → guruh: as a foreign key in the student table.'],['kurator','guruh','guruh → kurator: a transitive dependency, hence a separate group table (3NF).'],['fan_nomi','fan','fan_kodi → fan_nomi: depends on part of the key, so it goes to the subject table (2NF).'],['kredit','fan','fan_kodi → kredit.'],['ball','baho','The score depends on the whole key: which student, which subject, which semester.']];
     var ch={}, chk=false, at=w.querySelector('.m08-attrs'), tb=w.querySelector('.m08-tbls'), res=w.querySelector('.m08-res');
     function drawT(){ tb.innerHTML=''; T.forEach(function(t){ var d=document.createElement('div'); d.className='m08-t'; var h='<h5>'+t[0]+'</h5><span class="k">'+t[1]+'</span>';
       A.forEach(function(a,i){ if(ch[i]===t[0]) h+='<span class="a'+(chk?(a[1]===t[0]?' ok':' no'):'')+'">'+a[0]+'</span>'; }); d.innerHTML=h; tb.appendChild(d); }); }
@@ -975,10 +975,10 @@ HAVING COUNT(DISTINCT fan_nomi) > 1;
         T.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t[0]; b.addEventListener('click',function(){ d.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ch[i]=t[0]; chk=false; drawT(); }); d.appendChild(b); });
         at.appendChild(d); }); drawT(); }
     w.querySelector('.m08-chk').addEventListener('click',function(){
-      var n=Object.keys(ch).length; if(n<A.length){ res.innerHTML='Hali '+(A.length-n)+' no attributes are placed.'; return; }
+      var n=Object.keys(ch).length; if(n<A.length){ res.innerHTML='Not yet '+(A.length-n)+' attribute(s) not placed.'; return; }
       chk=true; drawT(); var ok=0, msg=[];
       A.forEach(function(a,i){ if(ch[i]===a[1]) ok++; else msg.push(':ik-xato: <code>'+a[0]+'</code> — '+a[2]); });
-      res.innerHTML='Natija: <b>'+ok+' / 6</b>. '+(ok===6?'Great! Now every fact is stored in one place: renaming a subject one UPDATE.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      res.innerHTML='Result: <b>'+ok+' / 6</b>. '+(ok===6?'Excellent! Now each fact is stored in one place: renaming a subject is a single UPDATE.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
     });
     w.querySelector('.m08-rs').addEventListener('click',build); build();
   })();
@@ -1024,7 +1024,7 @@ SELECT * FROM fanlar;
   </div>
 
   <div class="w-order" data-title="Put the stages of database design in order"><script type="application/json">
-  ["Collect data requests and queries","Construction and approval of the conceptual ER-model","Convert ER model to tables","Normalizing tables to 3NF","Select the types, indexes and partitions of UNIX","Writing DDL scripts and migrations","Monitor and configure queries in the operation"]
+  ["Collect data requirements and queries","Build and agree on the conceptual ER model","Convert the ER model into tables","Normalise the tables to 3NF","Choose DBMS types, indexes and partitioning","Write DDL scripts and migrations","Monitor and tune queries in operation"]
   </script></div>
 </section>
 
@@ -1055,30 +1055,30 @@ SELECT * FROM fanlar;
     <div><span class="e">:ik-savat:</span><b>Marketplace</b>Orders in a relational database, the cart in Redis, recommendations in a graph database — polyglot persistence.</div>
   </div>
   <div class="w-match" data-title="Concept and example"><script type="application/json">
-  [["Atomarlik","All ticketing steps are either completed or canceled"],["Logical independence","The VIEW user app will continue to run even if a new column is added"],["Weak entity","Seat (bus + number)"],["Multivalued attribute","More than one passenger phone"],["Tranzitiv bog‘liqlik","talaba_id → guruh → kurator"],["Qisman bog‘liqlik","(talaba_id, fan_kodi) kalitida fan_kodi → fan_nomi"]]
+  [["Atomicity","All the steps of a ticket sale are either done or cancelled"],["Logical independence","An application that uses a VIEW keeps working even when a new column is added"],["Weak entity","Seat (bus + number)"],["Multivalued attribute","A passenger's several telephone numbers"],["Transitive dependency","talaba_id → guruh → kurator"],["Partial dependency","In the key (talaba_id, fan_kodi): fan_kodi → fan_nomi"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"M:N bog‘lanish relyatsion sxemada oraliq jadval bilan ifodalanadi.","a":true,"e":"The table in between contains the external keys to both entities."},
-   {"s":"1:N bog‘lanishda tashqi kalit «1» tomondagi jadvalga qo‘yiladi.","a":false,"e":"The outer key is on the N side: each ticket represents its own flight."},
-   {"s":"Konseptual ER-model aniq MBBT turlarini (VARCHAR(100)) ko‘rsatishi kerak.","a":false,"e":"Konseptual model MBBTdan mustaqil; turlar fizik bosqichda."},
-   {"s":"Denormalization is always an error.","a":false,"e":"Conscious denormalization is a legitimate method of physical design for the problem of measured productivity."},
-   {"s":"When a transaction is ROLLBACKed, all changes made to it are reversed.","a":true,"e":"Atomicity: the base returns to its pre-transaction state."}]
+  [{"s":"An M:N relationship is represented in a relational schema by a junction table.","a":true,"e":"A junction table has foreign keys to both entities."},
+   {"s":"In a 1:N relationship the foreign key is placed in the table on the “1” side.","a":false,"e":"The foreign key is on the “N” side: each ticket points to its trip."},
+   {"s":"A conceptual ER model must show specific DBMS types (VARCHAR(100)).","a":false,"e":"A conceptual model is independent of the DBMS; types come at the physical stage."},
+   {"s":"Denormalisation is always a mistake.","a":false,"e":"Deliberate denormalisation for a measured performance problem is a legitimate method of physical design."},
+   {"s":"If a transaction is rolled back (ROLLBACK), all changes inside it are cancelled.","a":true,"e":"Atomicity: the database returns to the state before the transaction."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
-  [{"q":"MBBT nima?","o":["A software system for creating, managing and accessing a database","Ma’lumotlarning o‘zi","Jadval dasturi","Server uskunasi"],"a":0,"e":"PostgreSQL, MySQL, Oracle, SQLite are examples of MBBT."},
-   {"q":"What does the letter I in ACID stand for?","o":["Izolyatsiya","Indeks","Integratsiya","Interfeys"],"a":0,"e":"Isolation is the separation of parallel transactions."},
-   {"q":"The ticket was sold at a discount, and the ticket was cancelled.","o":["Atomarlik","Mustahkamlik","Normallashtirish","Physical independence"],"a":0,"e":"It's not all or nothing."},
-   {"q":"What is the level of user experience in ANSI/SPARC architecture?","o":["Tashqi","Ichki","Konseptual","Fizik"],"a":0,"e":"External level View of each user group ."},
-   {"q":"What is the independence that will not change when indexing queries?","o":["Physical independence","Logical independence","Tashqi mustaqillik","Tranzaksion mustaqillik"],"a":0,"e":"A change in physical storage does not affect the conceptual schema."},
-   {"q":"Haydovchi va Reys o‘rtasidagi M:N bog‘lanish qanday amalga oshiriladi?","o":["Intermediate table via the flight_driver","Pillar of the driver list in a flight schedule","In the driver table , reys_id","Merge two tables"],"a":0,"e":"M:N — har doim oraliq jadval."},
-   {"q":"What is the attribute of a passenger's multiple phone?","o":["Ko‘p qiymatli","Hosila","Tarkibli","Kalit"],"a":0,"e":"A multivalued attribute is listed in a separate table."},
-   {"q":"(talaba_id, fan_kodi) kalitli jadvalda fan_nomi faqat fan_kodi ga bog‘liq. Qaysi normal shakl buzilgan?","o":["2NF","1NF","3NF","Hech qaysi"],"a":0,"e":"A partial dependence of the key is a partial dependence, breaking 2NF."},
-   {"q":"Which normal form does the relation student_id → group → curator violate?","o":["3NF","1NF","2NF","Hech qaysini"],"a":0,"e":"The transitive dependency is lost in 3NF."},
-   {"q":"In the design of a CPU, at what stage is normalization mostly done?","o":["Logical design","Talablar tahlili","Physical design","Ekspluatatsiya"],"a":0,"e":"When the ER model is converted to tables, they are normalized."}]
+  [{"q":"What is a DBMS?","o":["A software system for creating, managing and accessing a database","The data itself","Spreadsheet program","Server hardware"],"a":0,"e":"PostgreSQL, MySQL, Oracle and SQLite are examples of a DBMS."},
+   {"q":"What does the letter “I” in ACID stand for?","o":["Isolation","Index","Integration","Interface"],"a":0,"e":"Isolation: parallel transactions are separated from one another."},
+   {"q":"During a ticket sale the money was debited but an outage occurred before the ticket was recorded. Which property would have been violated?","o":["Atomicity","Robustness","Normalization","Physical independence"],"a":0,"e":"The operations did not follow the “all or nothing” principle."},
+   {"q":"At which level of the ANSI/SPARC architecture are user views?","o":["External","Internal","Conceptual","Physical"],"a":0,"e":"The external level is the view of each user group (VIEW)."},
+   {"q":"Queries do not change when an index is added. Which independence is this?","o":["Physical independence","Logical independence","External independence","Transactional independence"],"a":0,"e":"A change in physical storage does not affect the conceptual schema."},
+   {"q":"How is the M:N relationship between Driver and Trip implemented?","o":["Through the junction table reys_haydovchi","A column with a list of drivers in the Trip table","reys_id in the Driver table","By merging the two tables"],"a":0,"e":"M:N always needs a junction table."},
+   {"q":"What kind of attribute is a passenger's several telephone numbers?","o":["Multivalued","Derived","Composite","Key"],"a":0,"e":"A multivalued attribute is moved to a separate table."},
+   {"q":"In a table with key (talaba_id, fan_kodi), fan_nomi depends only on fan_kodi. Which normal form is violated?","o":["2NF","1NF","3NF","None of them"],"a":0,"e":"Dependence on part of the key is a partial dependency: 2NF is violated."},
+   {"q":"Which normal form does the dependency talaba_id → guruh → kurator violate?","o":["3NF","1NF","2NF","None of them"],"a":0,"e":"A transitive dependency is removed in 3NF."},
+   {"q":"At which stage of database design is normalisation mainly performed?","o":["Logical design","Requirements analysis","Physical design","Operation"],"a":0,"e":"After the ER model is converted into tables, they are normalised."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ SELECT * FROM fanlar;
     <li>For the main business operation (for example, “making a reservation”), write which operations belong to one transaction.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the subject area for database design"><script type="application/json">
-  ["Library of the University: books, copies, students, rentals and fines","Student accommodation: buildings, rooms, places, students and fees","The polyclinic: doctors, patients, appointments, diagnoses and prescriptions","The online store: products, categories, sellers, orders and delivery","The bus station: routes, flights, buses, drivers and tickets","Hotel: rooms, categories, guests, bookings and services","Fitness club: subscriptions, members, coaches, training and visits","Car service: customers, cars, orders, work and spare parts","Cinema: rooms, seats, films, shows and tickets","The electronic school diary: students, classes, subjects, grades, course","The pharmacy sector: drugs, branches, residues, prescriptions and sales","Conference system: participants, articles, reviewers, sections and lectures"]
+  ["University library: books, copies, readers, loans, fines","Student dormitory: buildings, rooms, beds, students, payments","Polyclinic: doctors, patients, appointments, diagnoses, prescriptions","Online shop: products, categories, sellers, orders, delivery","Bus station: routes, trips, buses, drivers, tickets","Hotel: rooms, categories, guests, bookings, services","Fitness club: memberships, members, coaches, classes, visits","Car service: customers, cars, orders, jobs, spare parts","Cinema: halls, seats, films, screenings, tickets","School electronic diary: pupils, classes, subjects, grades, attendance","Pharmacy chain: medicines, branches, stock, prescriptions, sales","Conference system: participants, papers, reviewers, sections, talks"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1330,7 +1330,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1453,7 +1453,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
