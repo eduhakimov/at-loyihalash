@@ -6,7 +6,7 @@
 <title>实践课 18. 组织信息系统中的数据交换 — 信息系统设计</title>
 <meta name="description" content="信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
+<link rel="canonical" href="https://eduhakimov.uz/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 <meta name="theme-color" content="#0B1B33">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('atl26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/at-loyihalash/en/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/at-loyihalash/ru/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/at-loyihalash/zh/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/at-loyihalash/2_Amaliy_mashgulotlar/18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html">
 </head>
 <body data-prog="atl">
 <script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "atl", "title": "组织信息系统中的数据交换", "lead": "信息系统从来不是孤立存在的：Uzum要与支付系统、物流和短信网关交换数据，诊所要与短信和政务服务交换数据，大学要与银行交换数据。今天你将设计这种数据交换：选择集成方式、REST API契约、JSON校验、格式转换、同步与异步（通过队列）通信、重试、幂等性以及带签名的Webhook。", "duration": "2课时（80分钟）", "goals": ["根据具体情况有依据地选择集成方式（文件、共享数据库、API、消息队列）", "设计面向资源的REST API，包括方法、URL和状态码", "依据契约（模式）校验传入的JSON消息", "编写将一个系统的格式转换为另一个系统格式的映射（mapping）", "比较同步通信与异步通信对用户等待时间和可靠性的影响", "实现重试退避（backoff）、幂等性和webhook签名验证"], "plan": ["组织信息系统中的数据交换"], "file": "18_Axborot_tizimida_malumotlar_almashinuvini_tashkil_etish.html"}</script>
@@ -1214,7 +1214,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="17_Axborot_tizimining_dasturiy_tuzilishini_ishlab_chiqish.html"><small>← 上一课</small><b>实践课 17. 开发信息系统的软件结构</b></a><a class="next" href="19_Axborot_tizimi_xavfsizligini_tashkil_etish.html"><small>下一课 →</small><b>实践课 19. 组织信息系统安全</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息系统设计》课程大纲（ATL1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息系统设计》课程大纲（ATL1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

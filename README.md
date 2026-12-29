@@ -2,7 +2,7 @@
 
 Axborot tizimlarini loyihalash – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/at-loyihalash/
+**Ochish:** https://eduhakimov.uz/at-loyihalash/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 
