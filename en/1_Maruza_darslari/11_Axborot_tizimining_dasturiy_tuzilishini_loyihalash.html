@@ -1109,7 +1109,7 @@ for t in (101, 102, 103):
   <h3>Architecture styles (patterns)</h3>
   <p>Principles give us “how to think”, styles give us “ready-made forms”. Below are the styles most often found in information systems:</p>
   <div class="tabs">
-    <div class="tab" data-label="Qatlamli">
+    <div class="tab" data-label="Layered">
       <p><b>Layered (n-tier)</b> architecture is the most widespread style. The system is divided into horizontal layers: presentation → business logic → data access → DB. In the <b>strict</b> version each layer calls only the layer directly below it. Advantage: it is easy to understand, and teams can readily work by layer. Drawback: even a small change “passes through” all the layers, and business logic often ends up tied to the data layer.</p>
       <p>Its variants: <b>two-tier</b> (client–server: a “thick” client talks to the DB directly) and <b>three-tier</b> (browser — application server — DB server). Modern interpretations are <b>hexagonal (ports and adapters)</b> and <b>“clean architecture”</b>: the business core is in the centre, the DB and UI are outer “adapters”, and dependencies point only inwards.</p>
     </div>
@@ -1134,7 +1134,7 @@ for t in (101, 102, 103):
       </figure>
       <p>An important subtlety: MVC is a pattern for <b>organising the interface</b>, not the architecture of the whole system. In a large system MVC usually works within the presentation part of a layered architecture. Its variants: MVP (Presenter), MVVM (ViewModel — common in mobile and SPA apps).</p>
     </div>
-    <div class="tab" data-label="Monolit va mikroxizmatlar">
+    <div class="tab" data-label="Monolith and microservices">
       <p><b>Monolith</b> — the whole system is one deployment unit. <b>Modular monolith</b> — one program, but with strictly bounded modules inside (each module has its own tables and reaches others only through an interface). <b>Microservices</b> — each business capability (Catalogue, Order, Payment) is a separate service with its own DB, deployed independently and communicating over the network.</p>
       <div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Monolith</th><th>Modular monolith</th><th>Microservices</th></tr></thead><tbody>
         <tr><td>Speed of getting started</td><td>Very fast</td><td>Fast</td><td>Slow (infrastructure is needed)</td></tr>
@@ -1146,7 +1146,7 @@ for t in (101, 102, 103):
       </tbody></table></div>
       <p>Many experts (for example, M. Fowler's “MonolithFirst” approach) recommend starting a new system as a <b>modular monolith</b> and, once the boundaries have stabilised, splitting the most heavily loaded or fastest-changing modules into services.</p>
     </div>
-    <div class="tab" data-label="Boshqa uslublar">
+    <div class="tab" data-label="Other styles">
       <ul>
         <li><b>Event-driven</b> — components publish events and subscribe to them (Kafka, RabbitMQ). Coupling is low, but the flow is harder to trace.</li>
         <li><b>Service-oriented (SOA)</b> — corporate services and a shared enterprise service bus (ESB). The “big brother” of microservices.</li>

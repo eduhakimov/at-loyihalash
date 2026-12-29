@@ -1109,7 +1109,7 @@ for t in (101, 102, 103):
   <h3>架构风格（模式）</h3>
   <p>原则告诉我们“如何思考”，风格则提供“现成的形态”。下面是信息系统中最常见的几种风格：</p>
   <div class="tabs">
-    <div class="tab" data-label="Qatlamli">
+    <div class="tab" data-label="分层">
       <p><b>分层（layered，n-tier）</b>架构是最常见的风格。系统分为若干水平层：表现层 → 业务逻辑层 → 数据访问层 → 数据库。在<b>严格</b>分层中，每一层只调用其直接下层。优点：易于理解，团队便于按层分工。缺点：即使很小的改动也要“穿过”所有层；业务逻辑常常与数据层绑在一起。</p>
       <p>它的变体有：<b>两层</b>（客户端—服务器：“胖”客户端直接访问数据库）和<b>三层</b>（浏览器—应用服务器—数据库服务器）。现代的演绎是<b>六边形架构（端口与适配器）</b>和<b>“整洁架构”（clean architecture）</b>：业务核心位于中心，数据库和 UI 是外围的“适配器”，依赖只指向内部。</p>
     </div>
@@ -1134,7 +1134,7 @@ for t in (101, 102, 103):
       </figure>
       <p>一个重要的细节：MVC 是<b>组织界面</b>的模式，而不是整个系统的架构。在大型系统中，MVC 通常运行在分层架构的表现层。其变体有 MVP（Presenter）和 MVVM（ViewModel——常见于移动端和 SPA 应用）。</p>
     </div>
-    <div class="tab" data-label="Monolit va mikroxizmatlar">
+    <div class="tab" data-label="单体与微服务">
       <p><b>单体</b>——整个系统是一个部署单元。<b>模块化单体</b>——是一个程序，但内部模块边界严格（每个模块拥有自己的表，只能通过接口访问其他模块）。<b>微服务</b>——每项业务能力（目录、订单、支付）都是一个独立服务，拥有自己的数据库，独立部署，通过网络通信。</p>
       <div class="table-wrap"><table><thead><tr><th>评分标准</th><th>单体</th><th>模块化单体</th><th>微服务</th></tr></thead><tbody>
         <tr><td>起步速度</td><td>很快</td><td>快</td><td>慢（需要基础设施）</td></tr>
@@ -1146,7 +1146,7 @@ for t in (101, 102, 103):
       </tbody></table></div>
       <p>许多专家（例如 M. Fowler 的“MonolithFirst”主张）建议新系统从<b>模块化单体</b>起步，待边界稳定后，再把负载最高或变化最快的模块拆成服务。</p>
     </div>
-    <div class="tab" data-label="Boshqa uslublar">
+    <div class="tab" data-label="其他风格">
       <ul>
         <li><b>事件驱动（event-driven）</b>——组件发布事件并订阅事件（Kafka、RabbitMQ）。耦合低，但流程较难追踪。</li>
         <li><b>面向服务（SOA）</b>——企业级服务加公共企业服务总线（ESB）。可以说是微服务的“老大哥”。</li>
